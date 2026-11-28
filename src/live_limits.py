@@ -111,6 +111,8 @@ def engine_record(engine):
 def paused(engine):
     """(True, reason) if this live engine's own record says stop; (False, '') otherwise."""
     if engine in _DRIFT: return _DRIFT[engine]
+    mp = {k.lower(): v for k, v in C.get("manual_pause", {}).items()}   # 28 Nov (doc 285): Claude may take an engine OFF live (risk cut); DK removes the entry to restore
+    if engine.lower() in mp: _DRIFT[engine] = (True, f"manual pause: {engine} — {mp[engine.lower()]}"); return _DRIFT[engine]
     if engine.lower() in [e.lower() for e in C.get("drift_override", [])]: _DRIFT[engine] = (False, ""); return _DRIFT[engine]
     n, m, t = engine_record(engine)
     _DRIFT[engine] = (True, f"drift pause: {engine} live n{n}, £{m:+.2f}/trade, t {t:.2f}") if n >= DRIFT_N and m < 0 and t <= DRIFT_T else (False, "")
