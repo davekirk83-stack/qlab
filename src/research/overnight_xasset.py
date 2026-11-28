@@ -34,14 +34,18 @@ def sessions(x, tz, cl, op):
 def run(instr, x):
     lab, tz, cl, op, spr, fund = M[instr]; S = sessions(x, tz, cl, op)
     S["next_o"] = S.o.shift(-1); S["nights"] = (S.index.to_series().shift(-1) - S.index.to_series()).dt.days.values
-    S = S[(S.nights >= 1) & (S.nights <= 4)]
+    # checker 28 Nov: ~10% of sessions are missing in the Dukascopy files; a trade "to the next session in the data" then holds through a
+    # whole missing trading day. Keep only true overnights: next calendar day, or Friday -> Monday. RSI diffs across a gap are dropped too.
+    wd = S.index.to_series().dt.weekday.values
+    ok = (S.nights == 1) | ((S.nights == 3) & (wd == 4)); S["gap_prev"] = ~pd.Series(ok, index=S.index).shift(1, fill_value=True).values
+    S["ok"] = ok; S = S[(S.nights >= 1) & (S.nights <= 4)]          # keep every session for indicators/holds; only true overnights are traded
     S["gross"] = S.next_o / S.c - 1; S["cost"] = (spr + fund * S.nights) / 1e4; S["net"] = S.gross - S.cost
     d = S.c.diff(); u = d.clip(lower=0).ewm(alpha=0.5, adjust=False).mean(); dn = (-d.clip(upper=0)).ewm(alpha=0.5, adjust=False).mean(); S["rsi2"] = 100 - 100 / (1 + u / dn)
     r2 = S.c / S.c.shift(2) - 1; S["z"] = r2 / (S.c.pct_change().rolling(60).std() * np.sqrt(2)); S["ibs"] = (S.c - S.l) / (S.h - S.l)
     S = S.iloc[60:]; out = []
     for sg, m in (("every night", S.index == S.index), ("R10: RSI2<10", S.rsi2 < 10), ("R5: RSI2<5", S.rsi2 < 5), ("Z15: 2-day drop > 1.5 sd", S.z < -1.5),
                   ("IBS<0.2", S.ibs < 0.2), ("R10 + IBS<0.2", (S.rsi2 < 10) & (S.ibs < 0.2)), ("short: RSI2>90", S.rsi2 > 90)):
-        g = S[m]; r = (g.net if not sg.startswith("short") else (-g.gross - g.cost)) * 1e4
+        m = m & S.ok; g = S[m]; r = (g.net if not sg.startswith("short") else (-g.gross - g.cost)) * 1e4
         if len(r) < 15: out.append(dict(market=lab, signal=sg, n=len(r))); continue
         h = len(r) // 2; y = r.groupby(g.index.year).sum()
         out.append(dict(market=lab, signal=sg, n=len(r), per_yr=round(len(r) / ((g.index[-1] - g.index[0]).days / 365.25 + 1e-9), 1), net_bp=round(r.mean(), 2), gross_bp=round(g.gross.mean() * 1e4 * (1 if not sg.startswith("short") else -1), 2),

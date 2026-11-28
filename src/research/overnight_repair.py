@@ -33,15 +33,15 @@ if __name__ == "__main__":
         lab, tz, cl, op, spr, fund = O.M[instr]; _, S = O.run(instr, x)
         S["ma200"] = S.c.rolling(200, min_periods=150).mean(); S["p05"] = S.rsi2.rolling(500, min_periods=250).quantile(0.05).shift(); S["p10"] = S.rsi2.rolling(500, min_periods=250).quantile(0.10).shift()
         if instr == "USA500IDXUSD": spx = S[["rsi2"]].copy()
-        r = lambda m: S.net[m] * 1e4
+        r = lambda m: S.net[m & S.ok] * 1e4
         tests = {"R10 (base)": S.rsi2 < 10, "R10 + above 200": (S.rsi2 < 10) & (S.c > S.ma200), "R10 + below 200": (S.rsi2 < 10) & (S.c <= S.ma200),
                  "own bottom 5%": S.rsi2 < S.p05, "own bottom 10%": S.rsi2 < S.p10, "R10 ex-2020": (S.rsi2 < 10) & (S.index.year > 2020)}
-        for k, m in tests.items(): rows.append(dict(market=lab, test=k, **st(r(m), S.index[m])))
+        for k, m in tests.items(): rows.append(dict(market=lab, test=k, **st(r(m), S.index[m & S.ok])))
         o, ix = hold_ma5(S, S.rsi2 < 10, spr, fund); rows.append(dict(market=lab, test="R10 hold to close > 5-day mean", **st(o, ix)))
         o, ix = hold_ma5(S, (S.rsi2 < 10) & (S.c > S.ma200), spr, fund); rows.append(dict(market=lab, test="R10 + above 200, hold to > 5-day mean", **st(o, ix)))
         if tz.startswith(("Asia", "Australia")) and spx is not None:
             # US close of calendar day D-1 (NY) happens before the Asian session of day D; use the latest US session strictly before D
-            u = spx.rsi2.reindex(S.index - pd.Timedelta(days=1), method="ffill").values < 10
+            u = (spx.rsi2.reindex(S.index - pd.Timedelta(days=1), method="ffill").values < 10) & S.ok.values
             rows.append(dict(market=lab, test="US-led: US500 R10 last night", **st(r(u), S.index[u])))
     R = pd.DataFrame(rows); R.to_csv("runs/research/overnight_repair.csv", index=False); pd.set_option("display.width", 250)
     print(R.to_string(index=False))
