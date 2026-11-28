@@ -5,6 +5,8 @@ Usage: python dukas_candles.py INSTR 2020-01-01 2026-11-27 -> data_dukas/{INSTR}
 import sys, os, lzma, time, urllib.request, datetime as dt, numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 INSTR, START, END = sys.argv[1], sys.argv[2], sys.argv[3]
+TAG = sys.argv[4] if len(sys.argv) > 4 else ""          # e.g. "_2021" -> data_dukas/{INSTR}_2021_1m.csv.gz (per-year chunks so a slow job loses one year, not all)
+THREADS = int(os.environ.get("DUKAS_THREADS", "8"))
 BASE = "https://datafeed.dukascopy.com/datafeed"
 def day(d):
     url = f"{BASE}/{INSTR}/{d.year}/{d.month-1:02d}/{d.day:02d}/BID_candles_min_1.bi5"
@@ -26,6 +28,10 @@ def day(d):
     x = pd.DataFrame({"open": a["o"].astype("int64") / 1000, "high": a["h"].astype("int64") / 1000, "low": a["l"].astype("int64") / 1000, "close": a["c"].astype("int64") / 1000, "vol": a["v"].astype("float64")}, index=t)
     return x[x.vol > 0]
 days = [x.date() for x in pd.date_range(START, END)]
-with ThreadPoolExecutor(max_workers=8) as ex: parts = [p for p in ex.map(day, days) if p is not None and len(p)]
+parts = []
+with ThreadPoolExecutor(max_workers=THREADS) as ex:
+    for i, p in enumerate(ex.map(day, days)):
+        if p is not None and len(p): parts.append(p)
+        if i % 30 == 0: print("progress", i, "of", len(days), time.strftime("%H:%M:%S"), flush=True)
 D = pd.concat(parts).sort_index(); D.index.name = "ts"; os.makedirs("data_dukas", exist_ok=True)
-D.to_csv(f"data_dukas/{INSTR}_1m.csv.gz", compression="gzip"); print(INSTR, len(D), D.index[0], D.index[-1], "days with data", len(parts), "of", len(days))
+D.to_csv(f"data_dukas/{INSTR}{TAG}_1m.csv.gz", compression="gzip"); print(INSTR, len(D), D.index[0], D.index[-1], "days with data", len(parts), "of", len(days))

@@ -1,0 +1,27 @@
+name: dukas-years
+# doc 286: Dukascopy minute candles, one job per instrument x year (the single 7-year job per market ran >4h). Data only.
+on:
+  workflow_dispatch:
+    inputs:
+      instr: { description: "JSON list of instruments", default: '["USA500IDXUSD"]' }
+      years: { description: "JSON list of years", default: '[2020,2021,2022,2023,2024,2025,2026]' }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { instr: "${{ fromJSON(github.event.inputs.instr) }}", year: "${{ fromJSON(github.event.inputs.years) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy
+      - run: |
+          E=${{ matrix.year }}-12-31; [ ${{ matrix.year }} = 2026 ] && E=2026-11-27
+          DUKAS_THREADS=24 python src/dukas_candles.py ${{ matrix.instr }} ${{ matrix.year }}-01-01 $E _${{ matrix.year }}
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "dukas"; git config user.email "dukas@users.noreply.github.com"
+          git add -f data_dukas/${{ matrix.instr }}_${{ matrix.year }}_1m.csv.gz 2>/dev/null || true; git commit -m "Dukascopy 1m ${{ matrix.instr }} ${{ matrix.year }}" || true
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done

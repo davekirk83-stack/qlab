@@ -50,10 +50,10 @@ def run(instr, x):
 
 if __name__ == "__main__":
     rows = []
-    for f in sorted(glob.glob("data_dukas/*_1m.csv.gz")):
-        instr = os.path.basename(f).replace("_1m.csv.gz", "")
-        if instr not in M: continue
-        x = pd.read_csv(f, index_col=0, parse_dates=True)
+    for instr in M:
+        fs = sorted(glob.glob(f"data_dukas/{instr}_1m.csv.gz") + glob.glob(f"data_dukas/{instr}_20[0-9][0-9]_1m.csv.gz"))
+        if not fs: print("no data:", instr); continue
+        x = pd.concat([pd.read_csv(f, index_col=0, parse_dates=True) for f in fs]); x = x[~x.index.duplicated(keep="last")].sort_index()
         if x.index[0] > pd.Timestamp("2021-01-01"): print("short history:", instr, x.index[0]);
         o, _ = run(instr, x); rows += o; print(instr, "done", flush=True)
     R = pd.DataFrame(rows); R.to_csv("runs/research/overnight_xasset.csv", index=False); pd.set_option("display.width", 250)
