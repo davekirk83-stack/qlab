@@ -1,0 +1,26 @@
+name: dukas-candles
+# doc 286: Dukascopy minute candles for many IG-tradeable markets (overnight-pullback test across markets). Data only.
+on:
+  workflow_dispatch:
+    inputs:
+      instr: { description: "JSON list of Dukascopy instruments", default: '["USA500IDXUSD","USATECHIDXUSD","USA30IDXUSD","USSC2000IDXUSD","DEUIDXEUR","GBRIDXGBP","FRAIDXEUR","JPNIDXJPY","AUSIDXAUD","HKGIDXHKD","XAUUSD","XAGUSD","LIGHTCMDUSD","BRENTCMDUSD","EURUSD","GBPUSD","USDJPY","AUDUSD","BTCUSD"]' }
+      start: { description: "start date", default: "2020-01-01" }
+      end: { description: "end date", default: "2026-11-27" }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { instr: "${{ fromJSON(github.event.inputs.instr) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy
+      - run: python src/dukas_candles.py ${{ matrix.instr }} ${{ github.event.inputs.start }} ${{ github.event.inputs.end }}
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "dukas"; git config user.email "dukas@users.noreply.github.com"
+          git add -f data_dukas/${{ matrix.instr }}_1m.csv.gz 2>/dev/null; git commit -m "Dukascopy 1m ${{ matrix.instr }}" || true
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done

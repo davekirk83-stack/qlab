@@ -1,0 +1,31 @@
+"""Doc 286: Dukascopy MINUTE candles (BID) for any instrument -> 1-minute OHLC CSV (one request per day, fast; no ticks).
+URL: datafeed/{INSTR}/{yyyy}/{mm-1:02d}/{dd:02d}/BID_candles_min_1.bi5 ; record = >i4 seconds, >i4 open, >i4 close, >i4 low, >i4 high, >f4 volume.
+Prices are kept in raw integer units / 1000 (the scale does not matter for returns; checked against the NQ tick build for USATECHIDXUSD).
+Usage: python dukas_candles.py INSTR 2020-01-01 2026-11-27 -> data_dukas/{INSTR}_1m.csv.gz"""
+import sys, os, lzma, time, urllib.request, datetime as dt, numpy as np, pandas as pd
+from concurrent.futures import ThreadPoolExecutor
+INSTR, START, END = sys.argv[1], sys.argv[2], sys.argv[3]
+BASE = "https://datafeed.dukascopy.com/datafeed"
+def day(d):
+    url = f"{BASE}/{INSTR}/{d.year}/{d.month-1:02d}/{d.day:02d}/BID_candles_min_1.bi5"
+    for a in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r: raw = r.read(); break
+        except Exception as e:
+            if "404" in str(e): return None
+            time.sleep(1 + 2 * a)
+    else:
+        print("FAILED", d, flush=True); return None
+    if not raw: return None
+    try: b = lzma.LZMADecompressor().decompress(raw)
+    except Exception: return None
+    n = len(b) // 24
+    if not n: return None
+    a = np.frombuffer(b[:n * 24], dtype=np.dtype([("s", ">i4"), ("o", ">i4"), ("c", ">i4"), ("l", ">i4"), ("h", ">i4"), ("v", ">f4")]))
+    t = np.datetime64(dt.datetime(d.year, d.month, d.day)) + a["s"].astype("timedelta64[s]")
+    x = pd.DataFrame({"open": a["o"] / 1000, "high": a["h"] / 1000, "low": a["l"] / 1000, "close": a["c"] / 1000, "vol": a["v"]}, index=t)
+    return x[x.vol > 0]
+days = [x.date() for x in pd.date_range(START, END)]
+with ThreadPoolExecutor(max_workers=8) as ex: parts = [p for p in ex.map(day, days) if p is not None and len(p)]
+D = pd.concat(parts).sort_index(); D.index.name = "ts"; os.makedirs("data_dukas", exist_ok=True)
+D.to_csv(f"data_dukas/{INSTR}_1m.csv.gz", compression="gzip"); print(INSTR, len(D), D.index[0], D.index[-1], "days with data", len(parts), "of", len(days))
