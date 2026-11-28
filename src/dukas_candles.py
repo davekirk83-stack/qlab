@@ -22,8 +22,8 @@ def day(d):
     n = len(b) // 24
     if not n: return None
     a = np.frombuffer(b[:n * 24], dtype=np.dtype([("s", ">i4"), ("o", ">i4"), ("c", ">i4"), ("l", ">i4"), ("h", ">i4"), ("v", ">f4")]))
-    t = np.datetime64(dt.datetime(d.year, d.month, d.day)) + a["s"].astype("timedelta64[s]")
-    x = pd.DataFrame({"open": a["o"] / 1000, "high": a["h"] / 1000, "low": a["l"] / 1000, "close": a["c"] / 1000, "vol": a["v"]}, index=t)
+    t = np.datetime64(dt.datetime(d.year, d.month, d.day)) + a["s"].astype("int64").astype("timedelta64[s]")
+    x = pd.DataFrame({"open": a["o"].astype("int64") / 1000, "high": a["h"].astype("int64") / 1000, "low": a["l"].astype("int64") / 1000, "close": a["c"].astype("int64") / 1000, "vol": a["v"].astype("float64")}, index=t)
     return x[x.vol > 0]
 days = [x.date() for x in pd.date_range(START, END)]
 with ThreadPoolExecutor(max_workers=8) as ex: parts = [p for p in ex.map(day, days) if p is not None and len(p)]
