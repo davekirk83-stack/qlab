@@ -1,0 +1,26 @@
+name: dukas-refill
+# doc 287: refetch Dukascopy days with no bars (data gate). Data only.
+on:
+  workflow_dispatch:
+    inputs:
+      pairs: { description: "JSON list of INSTR:CAL", default: '["USATECHIDXUSD:XNYS"]' }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { p: "${{ fromJSON(github.event.inputs.pairs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy exchange_calendars
+      - run: |
+          P="${{ matrix.p }}"; python src/dukas_refill.py "${P%%:*}" "${P##*:}"
+      - name: Commit
+        if: always()
+        run: |
+          P="${{ matrix.p }}"; I="${P%%:*}"
+          git config user.name "dukas"; git config user.email "dukas@users.noreply.github.com"
+          git add -f data_dukas/${I}_fill_1m.csv.gz 2>/dev/null || true; git commit -m "Dukascopy refill $I" || true
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done

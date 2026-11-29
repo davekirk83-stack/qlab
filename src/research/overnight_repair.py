@@ -6,7 +6,7 @@ import warnings; warnings.filterwarnings("ignore")
 import sys, os, glob, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import overnight_xasset as O
 def load(instr):
-    fs = sorted(glob.glob(f"data_dukas/{instr}_1m.csv.gz") + glob.glob(f"data_dukas/{instr}_20[0-9][0-9]_1m.csv.gz"))
+    fs = sorted(glob.glob(f"data_dukas/{instr}_1m.csv.gz") + glob.glob(f"data_dukas/{instr}_20[0-9][0-9]_1m.csv.gz") + glob.glob(f"data_dukas/{instr}_fill_1m.csv.gz"))
     if not fs: return None
     x = pd.concat([pd.read_csv(f, index_col=0, parse_dates=True) for f in fs]); return x[~x.index.duplicated(keep="last")].sort_index()
 def st(r, idx):

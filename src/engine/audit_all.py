@@ -9,7 +9,7 @@ def load(fs):
     x.index = pd.to_datetime(x.index, utc=True); return x
 rows = []; miss = {}
 for k, cal in CAL.items():
-    fs = sorted(glob.glob(f"data_dukas/{k}_1m.csv.gz") + glob.glob(f"data_dukas/{k}_20[0-9][0-9]_1m.csv.gz"))
+    fs = sorted(glob.glob(f"data_dukas/{k}_1m.csv.gz") + glob.glob(f"data_dukas/{k}_20[0-9][0-9]_1m.csv.gz") + glob.glob(f"data_dukas/{k}_fill_1m.csv.gz"))
     if not fs: continue
     a = G.audit(load(fs), cal, 1, "2020-01-02", "2026-11-26"); miss[k] = [str(d) for d in a["missing_days"] + a["thin_days"]]
     rows.append(dict(data=f"dukas {k}", **{kk: a[kk] for kk in ("cal", "sessions_expected", "sessions_present", "missing_share", "thin_share", "bar_coverage")})); print(rows[-1], flush=True)

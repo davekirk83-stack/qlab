@@ -1,0 +1,30 @@
+"""Doc 286: Dukascopy MINUTE candles (BID) for any instrument -> 1-minute OHLC CSV (one request per day, fast; no ticks).
+URL: datafeed/{INSTR}/{yyyy}/{mm-1:02d}/{dd:02d}/BID_candles_min_1.bi5 ; record = >i4 seconds, >i4 open, >i4 close, >i4 low, >i4 high, >f4 volume.
+Prices are kept in raw integer units / 1000 (the scale does not matter for returns; checked against the NQ tick build for USATECHIDXUSD).
+Usage: python dukas_candles.py INSTR 2020-01-01 2026-11-27 -> data_dukas/{INSTR}_1m.csv.gz"""
+import sys, os, lzma, time, urllib.request, datetime as dt, numpy as np, pandas as pd
+from concurrent.futures import ThreadPoolExecutor
+INSTR = os.environ.get('DUKAS_INSTR', sys.argv[1] if len(sys.argv) > 1 else '')
+START = END = None
+TAG = ""          # e.g. "_2021" -> data_dukas/{INSTR}_2021_1m.csv.gz (per-year chunks so a slow job loses one year, not all)
+THREADS = int(os.environ.get("DUKAS_THREADS", "8"))
+BASE = "https://datafeed.dukascopy.com/datafeed"
+def day(d):
+    url = f"{BASE}/{INSTR}/{d.year}/{d.month-1:02d}/{d.day:02d}/BID_candles_min_1.bi5"
+    for a in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r: raw = r.read(); break
+        except Exception as e:
+            if "404" in str(e): return None
+            time.sleep(1 + 2 * a)
+    else:
+        print("FAILED", d, flush=True); return None
+    if not raw: return None
+    try: b = lzma.LZMADecompressor().decompress(raw)
+    except Exception: return None
+    n = len(b) // 24
+    if not n: return None
+    a = np.frombuffer(b[:n * 24], dtype=np.dtype([("s", ">i4"), ("o", ">i4"), ("c", ">i4"), ("l", ">i4"), ("h", ">i4"), ("v", ">f4")]))
+    t = np.datetime64(dt.datetime(d.year, d.month, d.day)) + a["s"].astype("int64").astype("timedelta64[s]")
+    x = pd.DataFrame({"open": a["o"].astype("int64") / 1000, "high": a["h"].astype("int64") / 1000, "low": a["l"].astype("int64") / 1000, "close": a["c"].astype("int64") / 1000, "vol": a["v"].astype("float64")}, index=t)
+    return x[x.vol > 0]
