@@ -1,5 +1,5 @@
 """Doc 289: combined book in GBP at the £500 pot (and at larger pots), 2016 - Nov 2026, clean Alpaca SIP data, IG costs.
-Streams (each at 100% of book equity in notional when in a trade; book exposure therefore <= 4x, inside the 5x cap):
+Streams (each at 100% of book equity in notional when in a trade). Checker 29 Nov: with ORB (own cap 4x) the book peaks at 6x and breaks the 5x cap; ex ORB it peaks at 2x:
   NM   noise-area intraday momentum, US Tech 100 (QQQ 5-min, TWAP, 2.5-pt spread)               - engine
   ORB  5-min opening range breakout, US Tech 100 (QQQ 1-min, 2.5-pt spread), 1% risk, 4x cap     - engine (own sizing)
   S3   US500 dip: buy the cash close when RSI(2) of closes < 10, sell at the first close above the 5-day mean (max 10 days);
