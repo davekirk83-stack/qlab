@@ -23,17 +23,19 @@ def precompute(x):
     O = r.groupby("d").open.first(); Cl = r.groupby("d").close.last()          # last in-session print (half days: 12:59 bar)
     mov = (C.div(O, axis=0) - 1).abs(); sig = mov.rolling(14, min_periods=14).mean().shift(1)
     dret = Cl.pct_change(); dvol = dret.rolling(14, min_periods=14).std().shift(1)
-    return dict(sig=sig, prev_close=Cl.shift(1), dvol=dvol)
+    big = (Cl.pct_change().abs() > 0.03).shift(1).fillna(False)            # doc 290: yesterday's close-to-close move was over 3%
+    return dict(sig=sig, prev_close=Cl.shift(1), dvol=dvol, big_move_yday=big)
 
 class NoiseMomo:
-    def __init__(self, P, vm=1.0, stop="vwap", sizing="dynamic", target_vol=0.02, max_lev=4.0):
-        self.P, self.vm, self.stopm, self.sizing, self.tv, self.ml = P, vm, stop, sizing, target_vol, max_lev
+    def __init__(self, P, vm=1.0, stop="vwap", sizing="dynamic", target_vol=0.02, max_lev=4.0, brake=False):
+        self.P, self.vm, self.stopm, self.sizing, self.tv, self.ml, self.brake = P, vm, stop, sizing, target_vol, max_lev, brake
     def on_session_start(self, c):
         d = c.t.tz_convert("America/New_York").normalize().tz_localize(None)
         self.ok = d in self.P["sig"].index and not np.isnan(self.P["sig"].loc[d].iloc[30]) and not np.isnan(self.P["prev_close"].loc[d])
         if self.ok:
             self.sig = self.P["sig"].loc[d].values; self.pc = self.P["prev_close"].loc[d]; dv = self.P["dvol"].loc[d]
             self.lev = 1.0 if self.sizing == "base" else (min(self.ml, self.tv / dv) if dv and dv == dv and dv > 0 else 1.0)
+        if self.ok and self.brake and bool(self.P["big_move_yday"].get(d, False)): self.ok = False   # doc 290 brake: sit out the day after a 3%+ move
         self.o = None; self.pv = 0.0; self.v = 0.0; self.want = 0
     def on_bar(self, c):
         o, h, l, cl = c.bar(); tny = c.t.tz_convert("America/New_York")

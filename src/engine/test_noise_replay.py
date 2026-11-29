@@ -8,7 +8,7 @@ x = pd.read_csv("data_alpaca/QQQ_1m.csv.gz", index_col=0, parse_dates=True); x.i
 x = x[(x.index >= "2025-05-01") & (x.index < "2025-09-01")]
 x5 = x.resample("5min", label="left", closed="left").agg({"open": "first", "high": "max", "low": "min", "close": "last", "vol": "sum"}).dropna(subset=["open"])
 # backtest engine (sigma from 1-min table as in the backtest)
-R = Engine(x5.assign(vol=1.0), Instrument("NQ", "XNYS", spread_bp=0.87), NoiseMomo(precompute(x), stop="vwap", sizing="base"), 100000, 4.0).run(); T = R["trades"]
+R = Engine(x5.assign(vol=1.0), Instrument("NQ", "XNYS", spread_bp=0.87), NoiseMomo(precompute(x), stop="vwap", sizing="base", brake=True), 100000, 4.0).run(); T = R["trades"]
 eng = set((pd.Timestamp(t).floor("5min"), int(s)) for t, s in zip(T.entry_t, T.side))
 # live decide() replay: decisions on the bar ending at each decision minute; market fill at the next bar open (bar start = decision end)
 lt = x5.index.tz_convert("America/New_York"); live = set(); cur = 0

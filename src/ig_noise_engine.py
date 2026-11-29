@@ -23,6 +23,7 @@ from ig_mode import OUT, LIVE
 STATE = f"{OUT}/noise_state.json"; TRADES = f"{OUT}/noise_trades.csv"
 TZ = "America/New_York"; DECIDE = [600 + 30 * k for k in range(12)]   # 10:00 .. 15:30 as minutes after midnight NY
 DISASTER = 0.015
+BRAKE = os.environ.get("IG_NOISE_BRAKE", "1") == "1"   # doc 290: no trading the day after a 3%+ close-to-close move (2016-26: Sharpe 1.25 -> 1.61, both halves)
 
 
 def utcnow(): return dt.datetime.now(dt.timezone.utc)
@@ -63,6 +64,7 @@ def decide(d5, end_minute, day, cur_side):
     mv = (C.loc[hist, end_minute] / O.reindex(hist) - 1).abs().dropna()
     if len(mv) < 10: return None, "too few history points"
     sig = float(mv.mean()); pc = float(last.loc[prior[-1]]); op = float(O.loc[day])
+    if BRAKE and abs(pc / float(last.loc[prior[-2]]) - 1) > 0.03: return None, "brake: yesterday's move was over 3% - sitting out today (doc 290)"
     today = x[x.day == day]; today = today[today.end <= end_minute]
     if not len(today) or today.end.iloc[-1] != end_minute: return None, "decision bar missing"
     cl = float(today.close.iloc[-1]); twap = float(((today.high + today.low + today.close) / 3).mean())
