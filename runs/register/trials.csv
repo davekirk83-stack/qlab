@@ -5258,3 +5258,73 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-11-29,crypto DayBreak,filt=calm side=long exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.92,TRAIN,,293,src/engine/retest_crypto.py
 2026-11-29,crypto DayBreak,best: filt=trend side=long exit=d1,10-coin book,Binance 15m,2021-Oct 2026,perp 10bp,5398,0.0738,0.95,2.25,FAIL,G2_holdout;G4_evidence,293,src/engine/retest_crypto.py
 2026-11-29,crypto DayBreak,best: filt=trend side=long exit=d1,10-coin book,Binance 15m,2021-Oct 2026,"Revolut X spot 28bp, long only",5398,0.0202,0.3,0.73,FAIL,G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_crypto.py
+2026-11-29,pairs z-score,look=20 zin=1.5,SPY/QQQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,146,,,-2.87,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,SPY/QQQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,102,,,-2.06,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,SPY/QQQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,41,,,-2.6,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,SPY/QQQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,92,,,-2.27,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,SPY/QQQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,59,,,-1.53,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,SPY/QQQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,32,,,-1.27,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=60 zin=2.5,SPY/QQQ,,2016-2026,,32,-0.0075,-0.32,-1.47,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=1.5,DIA/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,153,,,-3.62,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,DIA/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,108,,,-2.66,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,DIA/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,54,,,-2.41,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,DIA/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,90,,,-3.46,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,DIA/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,61,,,-2.82,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,DIA/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,37,,,-2.09,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=60 zin=2.5,DIA/SPY,,2016-2026,,37,-0.0114,-0.69,-2.54,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=1.5,IWM/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,146,,,-2.35,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,IWM/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,100,,,-1.58,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,IWM/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,39,,,-1.09,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,IWM/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,93,,,-2.01,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,IWM/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,54,,,-2.33,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,IWM/SPY,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,26,,,-2.02,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=20 zin=2.5,IWM/SPY,,2016-2026,,39,-0.0149,-0.52,-1.51,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=1.5,GLD/SLV,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,146,,,-2.82,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,GLD/SLV,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,98,,,-2.41,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,GLD/SLV,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,57,,,-1.71,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,GLD/SLV,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,87,,,-1.89,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,GLD/SLV,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,54,,,-1.92,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,GLD/SLV,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,30,,,-1.67,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=60 zin=2.5,GLD/SLV,,2016-2026,,30,-0.0387,-0.62,-1.82,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=1.5,EWG/EWQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,148,,,-2.69,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,EWG/EWQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,106,,,-2.78,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,EWG/EWQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,47,,,-2.09,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,EWG/EWQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,103,,,-2.6,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,EWG/EWQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,63,,,-1.9,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,EWG/EWQ,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,31,,,-2.45,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=60 zin=2.0,EWG/EWQ,,2016-2026,,63,-0.02,-0.85,-2.47,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=1.5,EWU/EWG,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,164,,,-0.58,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,EWU/EWG,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,96,,,-1.14,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,EWU/EWG,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,44,,,-0.39,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,EWU/EWG,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,97,,,-1.51,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,EWU/EWG,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,68,,,-1.03,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,EWU/EWG,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,30,,,-0.97,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=20 zin=2.5,EWU/EWG,,2016-2026,,44,-0.0105,-0.39,-1.28,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=1.5,BNO/USO,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,148,,,-3.25,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,BNO/USO,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,103,,,-2.16,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,BNO/USO,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,47,,,-0.92,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,BNO/USO,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,92,,,-1.54,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,BNO/USO,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,60,,,-1.31,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,BNO/USO,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,42,,,-0.73,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=60 zin=2.5,BNO/USO,,2016-2026,,42,-0.0177,-0.39,-0.78,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=1.5,FXE/FXB,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,160,,,-0.29,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,FXE/FXB,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,102,,,-0.43,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,FXE/FXB,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,41,,,-1.05,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,FXE/FXB,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,94,,,0.45,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,FXE/FXB,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,64,,,1.38,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,FXE/FXB,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,28,,,2.12,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=60 zin=2.5,FXE/FXB,,2016-2026,,28,0.0053,0.34,1.39,FAIL,G2_holdout;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=1.5,TLT/IEF,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,156,,,-1.54,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,TLT/IEF,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,111,,,-1.77,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,TLT/IEF,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,40,,,-0.31,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,TLT/IEF,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,89,,,-1.1,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,TLT/IEF,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,63,,,-1.38,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,TLT/IEF,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,32,,,-1.3,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=20 zin=2.5,TLT/IEF,,2016-2026,,40,-0.0039,-0.18,-0.61,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=1.5,EWJ/EWA,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,155,,,-1.98,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.0,EWJ/EWA,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,97,,,-1.15,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=20 zin=2.5,EWJ/EWA,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,30,,,-1.12,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=1.5,EWJ/EWA,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,92,,,-1.11,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.0,EWJ/EWA,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,59,,,-1.8,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,look=60 zin=2.5,EWJ/EWA,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,34,,,-1.04,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-29,pairs z-score,best: look=60 zin=2.5,EWJ/EWA,,2016-2026,,34,-0.0103,-0.19,-0.83,FAIL,G1_profit;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
