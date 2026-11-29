@@ -5,6 +5,7 @@ on:
     inputs:
       syms: { description: "comma-separated symbols (blank = default list)", default: "" }
       tf: { description: "bar size (15Min, 5Min, 1Min)", default: "15Min" }
+      start: { description: "start (ISO)", default: "2021-01-01T00:00:00Z" }
 permissions: { contents: write }
 jobs:
   run:
@@ -21,6 +22,7 @@ jobs:
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           SYMS: ${{ github.event.inputs.syms }}
           TF: ${{ github.event.inputs.tf }}
+          START: ${{ github.event.inputs.start }}
       - name: Commit
         if: always()
         run: |
