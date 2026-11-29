@@ -194,7 +194,7 @@ class Engine:
             # 5) end of session
             if self.last[j]:
                 if self.flat_eod and self.pos is not None: self._close(c_, j, "end of day")
-                self.pending = [od for od in self.pending if getattr(od, "gtc", False)]
+                if self.flat_eod: self.pending = [od for od in self.pending if getattr(od, "gtc", False)]   # daily-bar mode (flatten_eod=False) keeps orders for the next bar
             m2m = 0.0
             if self.pos is not None: m2m = self.pos.side * (c_ - self.pos.entry) * self.pos.size * self.inst.point_value
             eqc[j] = self.equity + m2m
