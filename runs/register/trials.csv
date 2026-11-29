@@ -1,0 +1,381 @@
+date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,reason,doc,script
+2026-11-29,noise momentum,"VWAP stop, 100%, 3% brake",US Tech 100 (QQQ),Alpaca SIP 1-min 2016-Nov 2026,2016-2026,"IG spread, flat nightly / funding",2372,0.1325,1.65,5.56,PASS,all gates,288/290,src/engine/calibrate_gates.py
+2026-11-29,S3 dip,"RSI2<10, exit >5d mean",US500 (SPY),Alpaca SIP 1-min 2016-Nov 2026,2016-2026,"IG spread, flat nightly / funding",128,0.0454,0.47,2.11,PASS,all gates,280/289,src/engine/calibrate_gates.py
+2026-11-29,overnight fear,RSI2<10 close -> next open,US Tech 100 (QQQ),Alpaca SIP 1-min 2016-Nov 2026,2016-2026,"IG spread, flat nightly / funding",248,0.0454,0.85,2.84,PASS,all gates,284/289,src/engine/calibrate_gates.py
+2026-11-29,noise momentum,"VWAP stop, 100%",US500 (SPY),Alpaca SIP 1-min 2016-Nov 2026,2016-2026,"IG spread, flat nightly / funding",2555,0.0294,0.47,1.63,FAIL,G2_holdout;G4_evidence,288,src/engine/calibrate_gates.py
+2026-11-29,noise momentum,"VWAP stop, 100%",Russell 2000 (IWM),Alpaca SIP 1-min 2016-Nov 2026,2016-2026,"IG spread, flat nightly / funding",2830,-0.0636,-0.72,-2.13,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence,288,src/engine/calibrate_gates.py
+2026-11-29,ORB,"5-min, 10R, 1% risk",US500 (SPY),Alpaca SIP 1-min 2016-Nov 2026,2016-2026,"IG spread, flat nightly / funding",2710,-0.0445,-0.09,-0.33,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence,288,src/engine/calibrate_gates.py
+2026-11-29,ORB,"5-min, 10R, 1% risk",US Tech 100 (QQQ),Alpaca SIP 1-min 2016-Nov 2026,2016-2026,"IG spread, flat nightly / funding",2690,0.1441,0.62,2.27,FAIL,G2_holdout;G4_evidence,288,src/engine/calibrate_gates.py
+2026-11-28,overnight pullback,every night,US500,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1314,,,-0.19,FAIL,"net -0.36bp/trade, halves -1.97/1.26",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,US500,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,128,,,1.73,FAIL,"net 14.74bp/trade, halves 4.29/25.19",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,US500,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,56,,,1.83,FAIL,"net 25.69bp/trade, halves 10.37/41.01",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,US500,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,84,,,0.89,FAIL,"net 11.72bp/trade, halves 3.54/19.9",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,US500,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,255,,,0.95,FAIL,"net 4.91bp/trade, halves 1.56/8.23",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,US500,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,70,,,0.42,FAIL,"net 5.43bp/trade, halves -5.25/16.11",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,US500,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,253,,,-2.24,FAIL,"net -6.93bp/trade, halves -2.83/-10.99",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,US Tech 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1356,,,0.95,FAIL,"net 2.21bp/trade, halves -0.39/4.81",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,US Tech 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,140,,,2.08,PASS,"net 20.87bp/trade, halves 9.56/32.19",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,US Tech 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,61,,,0.83,FAIL,"net 13.01bp/trade, halves 5.67/20.11",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,US Tech 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,87,,,0.96,FAIL,"net 12.0bp/trade, halves -1.74/25.43",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,US Tech 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,256,,,1.68,FAIL,"net 10.73bp/trade, halves 2.22/19.25",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,US Tech 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,79,,,1.02,FAIL,"net 12.96bp/trade, halves 5.6/20.13",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,US Tech 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,256,,,-1.48,FAIL,"net -5.55bp/trade, halves -3.12/-7.98",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Wall St,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1291,,,0.04,FAIL,"net 0.08bp/trade, halves 0.17/-0.01",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Wall St,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,133,,,0.42,FAIL,"net 3.31bp/trade, halves 1.68/4.92",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Wall St,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,70,,,0.65,FAIL,"net 7.27bp/trade, halves -4.77/19.3",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Wall St,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,79,,,0.79,FAIL,"net 9.35bp/trade, halves 8.77/9.92",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Wall St,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,243,,,0.49,FAIL,"net 2.33bp/trade, halves 1.93/2.72",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Wall St,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,58,,,-0.09,FAIL,"net -1.16bp/trade, halves -2.0/-0.31",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Wall St,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,224,,,-1.35,FAIL,"net -4.64bp/trade, halves -3.22/-6.07",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Russell 2000,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1310,,,0.66,FAIL,"net 1.72bp/trade, halves 3.07/0.36",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Russell 2000,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,149,,,-0.28,FAIL,"net -2.84bp/trade, halves 6.48/-12.04",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Russell 2000,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,70,,,0.22,FAIL,"net 2.98bp/trade, halves -4.15/10.11",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Russell 2000,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,72,,,-0.04,FAIL,"net -0.69bp/trade, halves 16.02/-17.39",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Russell 2000,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,275,,,0.75,FAIL,"net 4.94bp/trade, halves 5.85/4.03",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Russell 2000,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,69,,,0.71,FAIL,"net 9.63bp/trade, halves 15.85/3.59",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Russell 2000,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,179,,,-1.76,FAIL,"net -12.26bp/trade, halves -9.65/-14.84",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Germany 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1297,,,-0.24,FAIL,"net -0.5bp/trade, halves -1.24/0.24",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Germany 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,108,,,-0.11,FAIL,"net -1.38bp/trade, halves 14.73/-17.48",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Germany 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,51,,,0.01,FAIL,"net 0.12bp/trade, halves 23.9/-22.75",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Germany 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,60,,,-1.07,FAIL,"net -19.95bp/trade, halves 6.32/-46.22",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Germany 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,229,,,-0.56,FAIL,"net -3.17bp/trade, halves -8.15/1.76",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Germany 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,44,,,-0.71,FAIL,"net -13.2bp/trade, halves -13.48/-12.93",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Germany 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,211,,,0.06,FAIL,"net 0.2bp/trade, halves 5.41/-4.96",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,FTSE 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1407,,,-1.8,FAIL,"net -2.69bp/trade, halves -4.08/-1.31",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,FTSE 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,133,,,0.92,FAIL,"net 6.88bp/trade, halves 8.17/5.6",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,FTSE 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,75,,,1.67,FAIL,"net 18.26bp/trade, halves 17.65/18.86",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,FTSE 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,76,,,1.02,FAIL,"net 11.27bp/trade, halves 17.87/4.67",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,FTSE 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,272,,,-1.12,FAIL,"net -4.39bp/trade, halves -4.78/-3.99",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,FTSE 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,55,,,-0.01,FAIL,"net -0.14bp/trade, halves -3.4/3.0",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,FTSE 100,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,218,,,0.36,FAIL,"net 1.08bp/trade, halves 4.78/-2.63",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,France 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1452,,,-1.07,FAIL,"net -2.06bp/trade, halves -1.32/-2.81",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,France 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,147,,,0.28,FAIL,"net 2.43bp/trade, halves -1.81/6.62",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,France 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,66,,,0.13,FAIL,"net 1.8bp/trade, halves 12.59/-8.99",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,France 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,80,,,-0.42,FAIL,"net -5.8bp/trade, halves -7.8/-3.79",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,France 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,298,,,-1.87,FAIL,"net -9.21bp/trade, halves -16.04/-2.38",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,France 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,64,,,-0.78,FAIL,"net -9.83bp/trade, halves -33.46/13.81",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,France 40,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,228,,,-0.65,FAIL,"net -2.05bp/trade, halves -5.03/0.93",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Japan 225,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1242,,,0.51,FAIL,"net 1.68bp/trade, halves -1.14/4.5",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Japan 225,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,129,,,2.17,PASS,"net 33.4bp/trade, halves 36.16/30.68",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Japan 225,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,58,,,2.15,PASS,"net 62.84bp/trade, halves 50.26/75.42",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Japan 225,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,62,,,2.02,PASS,"net 56.6bp/trade, halves 24.39/88.82",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Japan 225,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,245,,,0.74,FAIL,"net 5.6bp/trade, halves 12.06/-0.81",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Japan 225,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,41,,,1.15,FAIL,"net 37.25bp/trade, halves 72.52/3.66",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Japan 225,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,203,,,-1.73,FAIL,"net -10.49bp/trade, halves -5.86/-15.07",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Australia 200,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1357,,,0.31,FAIL,"net 0.59bp/trade, halves 2.93/-1.74",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Australia 200,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,124,,,-0.58,FAIL,"net -4.82bp/trade, halves 5.97/-15.6",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Australia 200,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,63,,,0.35,FAIL,"net 3.52bp/trade, halves 16.18/-8.74",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Australia 200,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,77,,,-1.18,FAIL,"net -14.94bp/trade, halves 3.05/-32.46",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Australia 200,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,265,,,0.39,FAIL,"net 1.92bp/trade, halves 7.46/-3.59",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Australia 200,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,40,,,-1.91,FAIL,"net -35.79bp/trade, halves -32.03/-39.55",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Australia 200,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,188,,,-0.81,FAIL,"net -4.0bp/trade, halves -10.86/2.86",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Hong Kong HS50,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1339,,,-1.12,FAIL,"net -2.97bp/trade, halves -3.13/-2.8",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Hong Kong HS50,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,184,,,0.04,FAIL,"net 0.3bp/trade, halves -6.64/7.24",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Hong Kong HS50,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,89,,,0.28,FAIL,"net 3.23bp/trade, halves -6.21/12.46",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Hong Kong HS50,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,78,,,1.73,FAIL,"net 23.64bp/trade, halves 7.76/39.52",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Hong Kong HS50,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,288,,,0.69,FAIL,"net 3.61bp/trade, halves -2.08/9.3",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Hong Kong HS50,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,75,,,0.79,FAIL,"net 8.52bp/trade, halves -1.07/17.85",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Hong Kong HS50,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,178,,,-2.24,FAIL,"net -15.96bp/trade, halves -9.1/-22.81",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Gold,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1306,,,0.82,FAIL,"net 2.01bp/trade, halves -0.75/4.76",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Gold,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,134,,,0.74,FAIL,"net 6.65bp/trade, halves 6.94/6.37",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Gold,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,73,,,0.8,FAIL,"net 10.61bp/trade, halves 9.95/11.26",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Gold,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,72,,,1.6,FAIL,"net 23.41bp/trade, halves 16.59/30.22",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Gold,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,248,,,0.04,FAIL,"net 0.22bp/trade, halves -8.84/9.29",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Gold,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,57,,,-1.06,FAIL,"net -15.52bp/trade, halves 1.01/-31.48",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Gold,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,203,,,0.77,FAIL,"net 5.72bp/trade, halves 11.68/-0.18",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Silver,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1243,,,-0.27,FAIL,"net -1.44bp/trade, halves -2.48/-0.4",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Silver,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,154,,,-1.5,FAIL,"net -20.8bp/trade, halves -34.82/-6.79",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Silver,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,79,,,-0.97,FAIL,"net -20.15bp/trade, halves -47.21/6.24",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Silver,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,59,,,1.02,FAIL,"net 28.01bp/trade, halves -17.55/72.06",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Silver,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,229,,,-0.63,FAIL,"net -8.09bp/trade, halves 1.27/-17.37",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Silver,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,54,,,-1.35,FAIL,"net -38.59bp/trade, halves -47.32/-29.86",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Silver,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,183,,,-0.79,FAIL,"net -13.69bp/trade, halves -14.58/-12.8",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,US crude,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1411,,,0.47,FAIL,"net 3.19bp/trade, halves 11.51/-5.12",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,US crude,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,144,,,0.9,FAIL,"net 20.29bp/trade, halves 37.15/3.43",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,US crude,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,67,,,0.94,FAIL,"net 39.84bp/trade, halves 89.32/-8.18",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,US crude,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,94,,,2.15,PASS,"net 88.65bp/trade, halves 165.89/11.41",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,US crude,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,265,,,1.56,FAIL,"net 21.31bp/trade, halves 35.32/7.4",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,US crude,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,51,,,1.8,FAIL,"net 40.44bp/trade, halves 93.55/-10.62",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,US crude,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,230,,,-2.03,FAIL,"net -28.6bp/trade, halves -33.67/-23.52",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Brent,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1342,,,-0.08,FAIL,"net -0.43bp/trade, halves 6.55/-7.42",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Brent,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,143,,,1.55,FAIL,"net 33.34bp/trade, halves 69.87/-2.68",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Brent,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,65,,,1.42,FAIL,"net 53.51bp/trade, halves 94.55/13.72",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Brent,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,92,,,1.18,FAIL,"net 27.2bp/trade, halves 66.14/-11.73",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Brent,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,267,,,0.89,FAIL,"net 9.54bp/trade, halves 20.07/-0.92",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Brent,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,65,,,1.86,FAIL,"net 42.32bp/trade, halves 98.43/-12.1",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Brent,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,199,,,-0.51,FAIL,"net -7.27bp/trade, halves 6.33/-20.72",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,EUR/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1468,,,-1.07,FAIL,"net -1.02bp/trade, halves -1.51/-0.52",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,EUR/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,199,,,-0.19,FAIL,"net -0.52bp/trade, halves -4.14/3.06",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,EUR/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,110,,,1.24,FAIL,"net 4.55bp/trade, halves 0.05/9.05",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,EUR/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,87,,,-0.45,FAIL,"net -1.97bp/trade, halves -4.64/0.65",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,EUR/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,346,,,-0.57,FAIL,"net -1.13bp/trade, halves -0.64/-1.62",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,EUR/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,81,,,-1.12,FAIL,"net -4.68bp/trade, halves -8.15/-1.29",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,EUR/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,182,,,-1.13,FAIL,"net -3.27bp/trade, halves 0.32/-6.86",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,GBP/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1424,,,-1.48,FAIL,"net -1.58bp/trade, halves -2.52/-0.64",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,GBP/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,164,,,-0.35,FAIL,"net -1.12bp/trade, halves -6.08/3.84",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,GBP/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,83,,,-0.34,FAIL,"net -1.55bp/trade, halves -7.12/3.88",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,GBP/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,94,,,-0.33,FAIL,"net -1.36bp/trade, halves -4.89/2.17",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,GBP/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,308,,,-0.8,FAIL,"net -1.67bp/trade, halves -4.16/0.83",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,GBP/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,69,,,-1.07,FAIL,"net -4.81bp/trade, halves -15.04/5.13",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,GBP/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,201,,,0.46,FAIL,"net 1.22bp/trade, halves 6.9/-4.4",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,USD/JPY,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1325,,,-1.5,FAIL,"net -2.04bp/trade, halves -0.37/-3.71",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,USD/JPY,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,121,,,-0.46,FAIL,"net -2.68bp/trade, halves 0.04/-5.36",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,USD/JPY,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,62,,,-0.71,FAIL,"net -5.92bp/trade, halves 1.66/-13.49",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,USD/JPY,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,75,,,-0.8,FAIL,"net -6.6bp/trade, halves 2.96/-15.91",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,USD/JPY,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,189,,,-2.49,FAIL,"net -9.79bp/trade, halves -2.75/-16.76",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,USD/JPY,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,34,,,-1.32,FAIL,"net -19.39bp/trade, halves -3.16/-35.62",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,USD/JPY,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,233,,,-0.87,FAIL,"net -2.62bp/trade, halves -10.48/5.18",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,AUD/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1345,,,-1.08,FAIL,"net -1.51bp/trade, halves -1.78/-1.23",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,AUD/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,157,,,1.51,FAIL,"net 5.78bp/trade, halves 1.06/10.43",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,AUD/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,84,,,0.78,FAIL,"net 4.23bp/trade, halves -10.09/18.56",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,AUD/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,79,,,2.31,PASS,"net 13.71bp/trade, halves 6.85/20.39",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,AUD/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,280,,,0.99,FAIL,"net 3.21bp/trade, halves 5.1/1.31",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,AUD/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,63,,,0.46,FAIL,"net 3.12bp/trade, halves -6.43/12.36",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,AUD/USD,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,171,,,-1.58,FAIL,"net -5.41bp/trade, halves -7.45/-3.39",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,every night,Bitcoin,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,1919,,,-0.03,FAIL,"net -0.15bp/trade, halves -1.12/0.83",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10: RSI2<10,Bitcoin,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,224,,,0.44,FAIL,"net 10.13bp/trade, halves -18.35/38.61",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R5: RSI2<5,Bitcoin,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,105,,,0.14,FAIL,"net 5.98bp/trade, halves -5.39/17.14",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,Z15: 2-day drop > 1.5 sd,Bitcoin,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,100,,,0.93,FAIL,"net 26.77bp/trade, halves 23.46/30.08",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,IBS<0.2,Bitcoin,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,296,,,1.54,FAIL,"net 21.28bp/trade, halves 14.82/27.75",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,R10 + IBS<0.2,Bitcoin,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,74,,,2.66,PASS,"net 81.34bp/trade, halves 93.0/69.68",286,src/research/overnight_xasset.py
+2026-11-28,overnight pullback,short: RSI2>90,Bitcoin,Dukascopy 1m 2020-26,2020-2026,IG spread+funding,274,,,-1.12,FAIL,"net -17.04bp/trade, halves -18.49/-15.59",286,src/research/overnight_xasset.py
+2026-11-29,ORB,or5 paper none both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1737,0.2402,,2.22,TRAIN,"R 0.12, halves 0.1311/0.109",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper none long,QQQ,Alpaca 1m,train 2016-2022,IG spread,881,0.1219,,1.95,TRAIN,"R 0.1422, halves 0.1406/0.1438",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper min_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1641,0.2143,,1.97,TRAIN,"R 0.1015, halves 0.1195/0.0835",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper min_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,830,0.1276,,1.99,TRAIN,"R 0.1407, halves 0.146/0.1354",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper max_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1320,0.263,,2.49,TRAIN,"R 0.1693, halves 0.1757/0.163",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper max_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,679,0.1503,,2.31,TRAIN,"R 0.2134, halves 0.2249/0.2018",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper gap both,QQQ,Alpaca 1m,train 2016-2022,IG spread,814,0.1763,,2.44,TRAIN,"R 0.1941, halves 0.2366/0.1517",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper gap long,QQQ,Alpaca 1m,train 2016-2022,IG spread,475,0.1109,,2.34,TRAIN,"R 0.2425, halves 0.2019/0.283",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod none both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1737,0.2222,,1.97,TRAIN,"R 0.1101, halves 0.111/0.1092",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod none long,QQQ,Alpaca 1m,train 2016-2022,IG spread,881,0.1267,,1.88,TRAIN,"R 0.1349, halves 0.1197/0.15",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod min_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1641,0.2158,,1.84,TRAIN,"R 0.1004, halves 0.1006/0.1002",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod min_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,830,0.1293,,1.93,TRAIN,"R 0.138, halves 0.1345/0.1415",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod max_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1320,0.2424,,2.26,TRAIN,"R 0.1552, halves 0.1472/0.1632",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod max_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,679,0.1553,,2.25,TRAIN,"R 0.2039, halves 0.1979/0.2098",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod gap both,QQQ,Alpaca 1m,train 2016-2022,IG spread,814,0.1808,,2.15,TRAIN,"R 0.174, halves 0.1942/0.1539",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod gap long,QQQ,Alpaca 1m,train 2016-2022,IG spread,475,0.1109,,2.18,TRAIN,"R 0.2151, halves 0.1537/0.2763",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail none both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1737,0.1412,,1.79,TRAIN,"R 0.0603, halves 0.0416/0.079",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail none long,QQQ,Alpaca 1m,train 2016-2022,IG spread,881,0.1236,,2.1,TRAIN,"R 0.1095, halves 0.0869/0.132",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail min_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1641,0.132,,1.58,TRAIN,"R 0.0534, halves 0.0508/0.0559",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail min_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,830,0.1148,,1.98,TRAIN,"R 0.0973, halves 0.0924/0.1021",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail max_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1320,0.1176,,1.73,TRAIN,"R 0.0699, halves 0.0373/0.1024",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail max_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,679,0.1113,,2.19,TRAIN,"R 0.1332, halves 0.0968/0.1696",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail gap both,QQQ,Alpaca 1m,train 2016-2022,IG spread,814,0.1455,,2.55,TRAIN,"R 0.1472, halves 0.1257/0.1686",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail gap long,QQQ,Alpaca 1m,train 2016-2022,IG spread,475,0.0928,,2.34,TRAIN,"R 0.1834, halves 0.1114/0.2551",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper none both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1745,0.0045,,-0.06,TRAIN,"R -0.0026, halves -0.01/0.0047",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper none long,QQQ,Alpaca 1m,train 2016-2022,IG spread,911,0.0578,,0.74,TRAIN,"R 0.0402, halves -0.0289/0.1091",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper min_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1730,-0.0035,,-0.14,TRAIN,"R -0.0059, halves -0.0177/0.0059",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper min_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,904,0.0651,,0.86,TRAIN,"R 0.0468, halves -0.0112/0.1048",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper max_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,637,0.0246,,0.2,TRAIN,"R 0.0161, halves -0.0872/0.1191",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper max_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,346,0.0577,,0.98,TRAIN,"R 0.1108, halves -0.0291/0.2507",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper gap both,QQQ,Alpaca 1m,train 2016-2022,IG spread,848,0.0509,,0.63,TRAIN,"R 0.0401, halves 0.0582/0.022",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper gap long,QQQ,Alpaca 1m,train 2016-2022,IG spread,505,0.06,,1.26,TRAIN,"R 0.093, halves 0.0972/0.0888",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod none both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1745,0.0152,,0.1,TRAIN,"R 0.0045, halves 0.009/-0.0",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod none long,QQQ,Alpaca 1m,train 2016-2022,IG spread,911,0.0563,,0.65,TRAIN,"R 0.0366, halves -0.0204/0.0936",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod min_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1730,0.0025,,-0.02,TRAIN,"R -0.0008, halves -0.0027/0.0011",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod min_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,904,0.0636,,0.76,TRAIN,"R 0.0433, halves -0.0026/0.0892",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod max_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,637,0.0312,,0.4,TRAIN,"R 0.0358, halves -0.0348/0.1062",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod max_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,346,0.0561,,0.83,TRAIN,"R 0.1014, halves -0.0069/0.2097",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod gap both,QQQ,Alpaca 1m,train 2016-2022,IG spread,848,0.0549,,0.63,TRAIN,"R 0.0401, halves 0.0508/0.0295",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod gap long,QQQ,Alpaca 1m,train 2016-2022,IG spread,505,0.0627,,1.33,TRAIN,"R 0.1016, halves 0.1125/0.0907",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail none both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1745,0.0052,,-0.24,TRAIN,"R -0.0079, halves -0.0277/0.0119",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail none long,QQQ,Alpaca 1m,train 2016-2022,IG spread,911,0.057,,0.71,TRAIN,"R 0.0304, halves -0.0417/0.1023",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail min_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1730,-0.0024,,-0.33,TRAIN,"R -0.0107, halves -0.0366/0.0152",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail min_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,904,0.059,,0.77,TRAIN,"R 0.0331, halves -0.036/0.1022",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail max_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,637,0.0086,,-0.16,TRAIN,"R -0.0094, halves -0.0559/0.0368",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail max_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,346,0.0338,,0.48,TRAIN,"R 0.0388, halves -0.078/0.1556",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail gap both,QQQ,Alpaca 1m,train 2016-2022,IG spread,848,0.0262,,0.22,TRAIN,"R 0.0097, halves -0.0048/0.0243",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail gap long,QQQ,Alpaca 1m,train 2016-2022,IG spread,505,0.0349,,0.77,TRAIN,"R 0.044, halves 0.0394/0.0485",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper none both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1748,0.0473,,0.7,TRAIN,"R 0.0235, halves 0.0072/0.0398",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper none long,QQQ,Alpaca 1m,train 2016-2022,IG spread,928,0.0339,,0.4,TRAIN,"R 0.0174, halves 0.034/0.0008",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper min_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1733,0.0484,,0.71,TRAIN,"R 0.024, halves -0.0003/0.0484",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper min_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,921,0.0399,,0.5,TRAIN,"R 0.022, halves 0.0466/-0.0026",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper max_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,276,0.0053,,0.11,TRAIN,"R 0.0133, halves -0.1008/0.1274",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper max_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,155,0.0002,,0.18,TRAIN,"R 0.0267, halves 0.1997/-0.144",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper gap both,QQQ,Alpaca 1m,train 2016-2022,IG spread,848,0.0377,,0.72,TRAIN,"R 0.0349, halves 0.0639/0.0059",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper gap long,QQQ,Alpaca 1m,train 2016-2022,IG spread,513,0.0668,,1.78,TRAIN,"R 0.0987, halves 0.112/0.0853",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod none both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1748,0.0417,,0.47,TRAIN,"R 0.016, halves 0.0047/0.0273",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod none long,QQQ,Alpaca 1m,train 2016-2022,IG spread,928,0.0355,,0.52,TRAIN,"R 0.0233, halves 0.0457/0.0008",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod min_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1733,0.0427,,0.48,TRAIN,"R 0.0164, halves -0.0029/0.0358",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod min_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,921,0.0415,,0.62,TRAIN,"R 0.0279, halves 0.0585/-0.0026",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod max_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,276,0.0082,,0.29,TRAIN,"R 0.0386, halves -0.0614/0.1385",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod max_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,155,0.0017,,0.38,TRAIN,"R 0.0618, halves 0.2703/-0.144",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod gap both,QQQ,Alpaca 1m,train 2016-2022,IG spread,848,0.0393,,0.82,TRAIN,"R 0.0413, halves 0.0767/0.0059",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod gap long,QQQ,Alpaca 1m,train 2016-2022,IG spread,513,0.0684,,1.85,TRAIN,"R 0.1093, halves 0.1333/0.0853",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail none both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1748,0.0627,,0.94,TRAIN,"R 0.0251, halves 0.0134/0.0368",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail none long,QQQ,Alpaca 1m,train 2016-2022,IG spread,928,0.1058,,1.84,TRAIN,"R 0.0767, halves 0.1131/0.0403",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail min_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,1733,0.0646,,0.97,TRAIN,"R 0.026, halves 0.0067/0.0453",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail min_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,921,0.1079,,1.88,TRAIN,"R 0.0786, halves 0.1202/0.0371",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail max_atr both,QQQ,Alpaca 1m,train 2016-2022,IG spread,276,0.0272,,0.7,TRAIN,"R 0.0658, halves 0.0301/0.1015",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail max_atr long,QQQ,Alpaca 1m,train 2016-2022,IG spread,155,0.015,,0.6,TRAIN,"R 0.0712, halves 0.2045/-0.0605",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail gap both,QQQ,Alpaca 1m,train 2016-2022,IG spread,848,0.0411,,1.02,TRAIN,"R 0.0387, halves 0.0537/0.0236",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail gap long,QQQ,Alpaca 1m,train 2016-2022,IG spread,513,0.0707,,2.11,TRAIN,"R 0.1029, halves 0.1324/0.0735",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper none both,SPY,Alpaca 1m,train 2016-2022,IG spread,1735,0.0033,,-0.29,TRAIN,"R -0.0159, halves -0.0788/0.0468",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper none long,SPY,Alpaca 1m,train 2016-2022,IG spread,868,0.035,,0.67,TRAIN,"R 0.0542, halves -0.0219/0.1303",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper min_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1458,0.0121,,-0.46,TRAIN,"R -0.0284, halves -0.1735/0.1167",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper min_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,728,0.0525,,0.76,TRAIN,"R 0.0686, halves -0.0471/0.1843",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper max_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1501,-0.0405,,-0.67,TRAIN,"R -0.0417, halves -0.125/0.0415",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper max_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,756,0.0304,,0.73,TRAIN,"R 0.0667, halves -0.0054/0.1387",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper gap both,SPY,Alpaca 1m,train 2016-2022,IG spread,821,0.0133,,0.33,TRAIN,"R 0.0274, halves -0.075/0.1296",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper gap long,SPY,Alpaca 1m,train 2016-2022,IG spread,467,0.0216,,1.07,TRAIN,"R 0.128, halves 0.0029/0.2526",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod none both,SPY,Alpaca 1m,train 2016-2022,IG spread,1735,-0.0317,,-0.53,TRAIN,"R -0.0312, halves -0.0944/0.032",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod none long,SPY,Alpaca 1m,train 2016-2022,IG spread,868,0.0311,,0.5,TRAIN,"R 0.0414, halves -0.0448/0.1276",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod min_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1458,0.0005,,-0.47,TRAIN,"R -0.0295, halves -0.1507/0.0917",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod min_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,728,0.0524,,0.84,TRAIN,"R 0.0765, halves -0.023/0.1759",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod max_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1501,-0.0729,,-0.87,TRAIN,"R -0.0582, halves -0.1409/0.0244",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod max_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,756,0.0265,,0.55,TRAIN,"R 0.052, halves -0.0316/0.1355",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod gap both,SPY,Alpaca 1m,train 2016-2022,IG spread,821,0.012,,0.21,TRAIN,"R 0.0175, halves -0.0579/0.0926",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod gap long,SPY,Alpaca 1m,train 2016-2022,IG spread,467,0.0201,,0.92,TRAIN,"R 0.1126, halves 0.0022/0.2226",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail none both,SPY,Alpaca 1m,train 2016-2022,IG spread,1735,-0.0258,,-1.33,TRAIN,"R -0.0475, halves -0.0878/-0.0072",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail none long,SPY,Alpaca 1m,train 2016-2022,IG spread,868,0.0055,,-0.38,TRAIN,"R -0.0198, halves -0.1082/0.0687",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail min_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1458,0.011,,-0.56,TRAIN,"R -0.0225, halves -0.0972/0.0521",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail min_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,728,0.0285,,0.33,TRAIN,"R 0.019, halves -0.0777/0.1157",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail max_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1501,-0.0463,,-1.82,TRAIN,"R -0.0689, halves -0.1182/-0.0196",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail max_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,756,-0.0031,,-0.46,TRAIN,"R -0.0256, halves -0.1049/0.0537",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail gap both,SPY,Alpaca 1m,train 2016-2022,IG spread,821,0.0101,,-0.32,TRAIN,"R -0.0163, halves -0.0928/0.0601",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail gap long,SPY,Alpaca 1m,train 2016-2022,IG spread,467,0.0209,,0.69,TRAIN,"R 0.0511, halves -0.0847/0.1862",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper none both,SPY,Alpaca 1m,train 2016-2022,IG spread,1750,-0.0084,,-0.5,TRAIN,"R -0.02, halves -0.1299/0.0899",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper none long,SPY,Alpaca 1m,train 2016-2022,IG spread,892,-0.0134,,-0.23,TRAIN,"R -0.0143, halves -0.1805/0.1518",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper min_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1717,-0.0024,,-0.36,TRAIN,"R -0.0147, halves -0.1331/0.1037",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper min_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,876,-0.001,,-0.03,TRAIN,"R -0.002, halves -0.1668/0.1628",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper max_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,940,0.0331,,0.24,TRAIN,"R 0.0158, halves -0.1565/0.188",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper max_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,503,0.025,,0.54,TRAIN,"R 0.0529, halves -0.2492/0.3539",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper gap both,SPY,Alpaca 1m,train 2016-2022,IG spread,843,-0.0078,,0.18,TRAIN,"R 0.011, halves -0.0983/0.1199",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper gap long,SPY,Alpaca 1m,train 2016-2022,IG spread,488,-0.0025,,0.3,TRAIN,"R 0.0272, halves -0.1874/0.2417",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod none both,SPY,Alpaca 1m,train 2016-2022,IG spread,1750,-0.0093,,-0.67,TRAIN,"R -0.0274, halves -0.1355/0.0806",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod none long,SPY,Alpaca 1m,train 2016-2022,IG spread,892,-0.0183,,-0.38,TRAIN,"R -0.0229, halves -0.1802/0.1345",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod min_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1717,-0.0037,,-0.54,TRAIN,"R -0.0224, halves -0.1392/0.0942",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod min_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,876,-0.006,,-0.17,TRAIN,"R -0.0107, halves -0.1666/0.1452",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod max_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,940,0.0297,,-0.04,TRAIN,"R -0.0027, halves -0.1764/0.1711",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod max_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,503,0.0199,,0.38,TRAIN,"R 0.0378, halves -0.2489/0.3233",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod gap both,SPY,Alpaca 1m,train 2016-2022,IG spread,843,-0.0001,,0.35,TRAIN,"R 0.0224, halves -0.0783/0.1228",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod gap long,SPY,Alpaca 1m,train 2016-2022,IG spread,488,-0.0024,,0.33,TRAIN,"R 0.0302, halves -0.187/0.2474",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail none both,SPY,Alpaca 1m,train 2016-2022,IG spread,1750,-0.0179,,-0.79,TRAIN,"R -0.0238, halves -0.0949/0.0473",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail none long,SPY,Alpaca 1m,train 2016-2022,IG spread,892,-0.0234,,-0.74,TRAIN,"R -0.0332, halves -0.1488/0.0825",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail min_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1717,-0.0189,,-0.77,TRAIN,"R -0.0229, halves -0.0975/0.0515",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail min_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,876,-0.0185,,-0.65,TRAIN,"R -0.0293, halves -0.1414/0.0828",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail max_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,940,0.0036,,-0.41,TRAIN,"R -0.0188, halves -0.1231/0.0856",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail max_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,503,-0.0081,,-0.37,TRAIN,"R -0.0233, halves -0.2207/0.1734",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail gap both,SPY,Alpaca 1m,train 2016-2022,IG spread,843,-0.0228,,-0.73,TRAIN,"R -0.0283, halves -0.1083/0.0514",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail gap long,SPY,Alpaca 1m,train 2016-2022,IG spread,488,-0.0195,,-0.6,TRAIN,"R -0.0339, halves -0.1757/0.1078",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper none both,SPY,Alpaca 1m,train 2016-2022,IG spread,1748,0.0295,,0.32,TRAIN,"R 0.0121, halves -0.0333/0.0576",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper none long,SPY,Alpaca 1m,train 2016-2022,IG spread,890,0.0277,,0.8,TRAIN,"R 0.0401, halves 0.0074/0.0727",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper min_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1733,0.0358,,0.39,TRAIN,"R 0.0148, halves -0.0229/0.0523",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper min_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,884,0.0368,,0.94,TRAIN,"R 0.0472, halves 0.0253/0.0691",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper max_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,526,0.0084,,0.18,TRAIN,"R 0.0152, halves -0.1448/0.1751",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper max_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,280,0.0279,,1.05,TRAIN,"R 0.1305, halves -0.0514/0.3124",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper gap both,SPY,Alpaca 1m,train 2016-2022,IG spread,843,0.0007,,0.51,TRAIN,"R 0.0266, halves -0.016/0.0692",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper gap long,SPY,Alpaca 1m,train 2016-2022,IG spread,485,0.0325,,1.45,TRAIN,"R 0.11, halves 0.0132/0.2065",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod none both,SPY,Alpaca 1m,train 2016-2022,IG spread,1748,0.0237,,0.06,TRAIN,"R 0.0023, halves -0.056/0.0606",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod none long,SPY,Alpaca 1m,train 2016-2022,IG spread,890,0.0233,,0.65,TRAIN,"R 0.0323, halves 0.0124/0.0521",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod min_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1733,0.03,,0.13,TRAIN,"R 0.0049, halves -0.0457/0.0554",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod min_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,884,0.0323,,0.8,TRAIN,"R 0.0394, halves 0.0303/0.0484",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod max_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,526,0.0008,,-0.14,TRAIN,"R -0.0116, halves -0.1823/0.1591",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod max_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,280,0.023,,0.83,TRAIN,"R 0.1019, halves -0.0433/0.2471",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod gap both,SPY,Alpaca 1m,train 2016-2022,IG spread,843,0.0025,,0.41,TRAIN,"R 0.0225, halves -0.0394/0.0843",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod gap long,SPY,Alpaca 1m,train 2016-2022,IG spread,485,0.033,,1.44,TRAIN,"R 0.1124, halves 0.0179/0.2065",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail none both,SPY,Alpaca 1m,train 2016-2022,IG spread,1748,-0.001,,-0.19,TRAIN,"R -0.0054, halves -0.0328/0.022",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail none long,SPY,Alpaca 1m,train 2016-2022,IG spread,890,0.0249,,0.44,TRAIN,"R 0.0176, halves 0.0048/0.0303",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail min_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,1733,0.0044,,-0.13,TRAIN,"R -0.0036, halves -0.0309/0.0237",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail min_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,884,0.0308,,0.56,TRAIN,"R 0.0222, halves 0.0179/0.0265",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail max_atr both,SPY,Alpaca 1m,train 2016-2022,IG spread,526,-0.0176,,-0.55,TRAIN,"R -0.0282, halves -0.0813/0.0248",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail max_atr long,SPY,Alpaca 1m,train 2016-2022,IG spread,280,0.0122,,0.6,TRAIN,"R 0.044, halves -0.0468/0.1348",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail gap both,SPY,Alpaca 1m,train 2016-2022,IG spread,843,0.0056,,0.2,TRAIN,"R 0.0089, halves -0.0419/0.0596",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail gap long,SPY,Alpaca 1m,train 2016-2022,IG spread,485,0.0375,,1.31,TRAIN,"R 0.0719, halves -0.0189/0.1624",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper none both,IWM,Alpaca 1m,train 2016-2022,IG spread,1737,0.0924,,0.98,TRAIN,"R 0.0496, halves 0.0284/0.0709",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper none long,IWM,Alpaca 1m,train 2016-2022,IG spread,861,0.0157,,-0.31,TRAIN,"R -0.0199, halves -0.0812/0.0413",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper min_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1663,0.1251,,1.31,TRAIN,"R 0.069, halves 0.062/0.0759",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper min_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,823,0.0299,,0.03,TRAIN,"R 0.002, halves -0.0737/0.0776",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper max_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1183,0.084,,0.88,TRAIN,"R 0.0595, halves 0.0919/0.0271",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper max_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,596,0.0215,,-0.26,TRAIN,"R -0.0207, halves -0.0512/0.0099",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper gap both,IWM,Alpaca 1m,train 2016-2022,IG spread,843,0.1239,,1.83,TRAIN,"R 0.1443, halves 0.0595/0.2288",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 paper gap long,IWM,Alpaca 1m,train 2016-2022,IG spread,482,0.0699,,1.07,TRAIN,"R 0.1063, halves 0.0213/0.1912",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod none both,IWM,Alpaca 1m,train 2016-2022,IG spread,1737,0.0955,,1.05,TRAIN,"R 0.0628, halves 0.0567/0.0688",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod none long,IWM,Alpaca 1m,train 2016-2022,IG spread,861,0.0107,,-0.42,TRAIN,"R -0.0293, halves -0.1122/0.0534",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod min_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1663,0.1185,,1.18,TRAIN,"R 0.0722, halves 0.0706/0.0738",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod min_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,823,0.0203,,-0.2,TRAIN,"R -0.0144, halves -0.1192/0.0902",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod max_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1183,0.0939,,1.06,TRAIN,"R 0.0859, halves 0.1334/0.0385",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod max_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,596,0.0191,,-0.34,TRAIN,"R -0.031, halves -0.059/-0.0029",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod gap both,IWM,Alpaca 1m,train 2016-2022,IG spread,843,0.133,,1.8,TRAIN,"R 0.1599, halves 0.0808/0.2389",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 eod gap long,IWM,Alpaca 1m,train 2016-2022,IG spread,482,0.0622,,0.74,TRAIN,"R 0.0722, halves -0.023/0.1674",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail none both,IWM,Alpaca 1m,train 2016-2022,IG spread,1737,0.0112,,-0.2,TRAIN,"R -0.0065, halves -0.0417/0.0287",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail none long,IWM,Alpaca 1m,train 2016-2022,IG spread,861,-0.0347,,-1.38,TRAIN,"R -0.0643, halves -0.1405/0.0117",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail min_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1663,0.0264,,0.2,TRAIN,"R 0.0068, halves -0.0234/0.037",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail min_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,823,-0.0276,,-1.24,TRAIN,"R -0.0589, halves -0.1472/0.0291",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail max_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1183,-0.0105,,-0.48,TRAIN,"R -0.0199, halves -0.0495/0.0096",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail max_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,596,-0.0322,,-1.5,TRAIN,"R -0.0853, halves -0.1411/-0.0294",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail gap both,IWM,Alpaca 1m,train 2016-2022,IG spread,843,0.0178,,-0.28,TRAIN,"R -0.0141, halves -0.1159/0.0874",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or5 trail gap long,IWM,Alpaca 1m,train 2016-2022,IG spread,482,-0.001,,-0.83,TRAIN,"R -0.0519, halves -0.2076/0.1038",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper none both,IWM,Alpaca 1m,train 2016-2022,IG spread,1750,0.0499,,0.62,TRAIN,"R 0.0275, halves 0.0658/-0.0109",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper none long,IWM,Alpaca 1m,train 2016-2022,IG spread,860,0.0203,,0.28,TRAIN,"R 0.0172, halves 0.0515/-0.017",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper min_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1734,0.0649,,0.75,TRAIN,"R 0.0336, halves 0.0807/-0.0135",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper min_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,853,0.0302,,0.42,TRAIN,"R 0.0258, halves 0.0615/-0.0099",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper max_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,485,-0.0099,,0.08,TRAIN,"R 0.0088, halves 0.0911/-0.0731",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper max_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,263,0.0035,,0.19,TRAIN,"R 0.0264, halves 0.0613/-0.0082",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper gap both,IWM,Alpaca 1m,train 2016-2022,IG spread,859,0.0119,,0.69,TRAIN,"R 0.0439, halves 0.0941/-0.0062",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 paper gap long,IWM,Alpaca 1m,train 2016-2022,IG spread,485,-0.0009,,0.07,TRAIN,"R 0.0056, halves 0.0505/-0.0391",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod none both,IWM,Alpaca 1m,train 2016-2022,IG spread,1750,0.0277,,0.27,TRAIN,"R 0.012, halves 0.0355/-0.0115",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod none long,IWM,Alpaca 1m,train 2016-2022,IG spread,860,0.0045,,-0.1,TRAIN,"R -0.0061, halves 0.0049/-0.017",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod min_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1734,0.0424,,0.4,TRAIN,"R 0.018, halves 0.0502/-0.0141",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod min_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,853,0.0142,,0.04,TRAIN,"R 0.0023, halves 0.0144/-0.0099",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod max_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,485,-0.0143,,-0.21,TRAIN,"R -0.0202, halves 0.0976/-0.1374",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod max_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,263,0.0027,,-0.09,TRAIN,"R -0.0113, halves 0.0694/-0.0915",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod gap both,IWM,Alpaca 1m,train 2016-2022,IG spread,859,0.0093,,0.54,TRAIN,"R 0.0342, halves 0.0781/-0.0097",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 eod gap long,IWM,Alpaca 1m,train 2016-2022,IG spread,485,-0.0028,,-0.21,TRAIN,"R -0.0152, halves 0.0088/-0.0391",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail none both,IWM,Alpaca 1m,train 2016-2022,IG spread,1750,0.0454,,0.51,TRAIN,"R 0.0169, halves -0.0334/0.0671",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail none long,IWM,Alpaca 1m,train 2016-2022,IG spread,860,0.0135,,0.2,TRAIN,"R 0.0092, halves -0.0545/0.0729",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail min_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1734,0.0482,,0.55,TRAIN,"R 0.0181, halves -0.0275/0.0637",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail min_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,853,0.0187,,0.3,TRAIN,"R 0.0135, halves -0.0539/0.0806",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail max_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,485,0.0128,,0.3,TRAIN,"R 0.0182, halves 0.0483/-0.0117",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail max_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,263,-0.0018,,-0.02,TRAIN,"R -0.0018, halves 0.0516/-0.0548",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail gap both,IWM,Alpaca 1m,train 2016-2022,IG spread,859,-0.003,,-0.1,TRAIN,"R -0.0038, halves -0.0437/0.0361",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or15 trail gap long,IWM,Alpaca 1m,train 2016-2022,IG spread,485,0.0094,,0.07,TRAIN,"R 0.0034, halves -0.0391/0.0457",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper none both,IWM,Alpaca 1m,train 2016-2022,IG spread,1744,0.059,,0.67,TRAIN,"R 0.0245, halves 0.0213/0.0276",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper none long,IWM,Alpaca 1m,train 2016-2022,IG spread,849,0.0152,,0.26,TRAIN,"R 0.012, halves 0.0003/0.0238",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper min_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1729,0.0633,,0.71,TRAIN,"R 0.0262, halves 0.0189/0.0335",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper min_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,842,0.0243,,0.42,TRAIN,"R 0.0195, halves 0.0232/0.0158",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper max_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,150,-0.043,,-1.6,TRAIN,"R -0.2473, halves -0.1897/-0.3049",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper max_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,80,-0.0177,,-1.07,TRAIN,"R -0.1757, halves 0.0211/-0.3725",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper gap both,IWM,Alpaca 1m,train 2016-2022,IG spread,869,0.0114,,0.34,TRAIN,"R 0.015, halves -0.0107/0.0407",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 paper gap long,IWM,Alpaca 1m,train 2016-2022,IG spread,487,0.0074,,0.03,TRAIN,"R 0.0015, halves -0.0239/0.0268",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod none both,IWM,Alpaca 1m,train 2016-2022,IG spread,1744,0.0507,,0.46,TRAIN,"R 0.0165, halves 0.0119/0.0211",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod none long,IWM,Alpaca 1m,train 2016-2022,IG spread,849,0.0152,,0.26,TRAIN,"R 0.012, halves 0.0003/0.0238",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod min_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1729,0.055,,0.5,TRAIN,"R 0.0182, halves 0.0094/0.027",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod min_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,842,0.0243,,0.42,TRAIN,"R 0.0195, halves 0.0232/0.0158",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod max_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,150,-0.0444,,-1.76,TRAIN,"R -0.2606, halves -0.2163/-0.3049",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod max_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,80,-0.0177,,-1.07,TRAIN,"R -0.1757, halves 0.0211/-0.3725",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod gap both,IWM,Alpaca 1m,train 2016-2022,IG spread,869,0.0088,,0.2,TRAIN,"R 0.009, halves -0.0295/0.0474",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 eod gap long,IWM,Alpaca 1m,train 2016-2022,IG spread,487,0.0074,,0.03,TRAIN,"R 0.0015, halves -0.0239/0.0268",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail none both,IWM,Alpaca 1m,train 2016-2022,IG spread,1744,0.0184,,0.28,TRAIN,"R 0.0076, halves -0.0141/0.0293",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail none long,IWM,Alpaca 1m,train 2016-2022,IG spread,849,0.0198,,0.47,TRAIN,"R 0.0175, halves -0.0433/0.0781",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail min_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,1729,0.0252,,0.38,TRAIN,"R 0.0103, halves -0.0137/0.0343",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail min_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,842,0.027,,0.63,TRAIN,"R 0.0234, halves -0.0264/0.0732",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail max_atr both,IWM,Alpaca 1m,train 2016-2022,IG spread,150,-0.0221,,-1.26,TRAIN,"R -0.1259, halves -0.1625/-0.0894",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail max_atr long,IWM,Alpaca 1m,train 2016-2022,IG spread,80,-0.012,,-0.68,TRAIN,"R -0.0891, halves 0.0358/-0.2141",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail gap both,IWM,Alpaca 1m,train 2016-2022,IG spread,869,0.0136,,0.33,TRAIN,"R 0.0116, halves -0.0107/0.0338",288,src/engine/orb_make_it_work.py
+2026-11-29,ORB,or30 trail gap long,IWM,Alpaca 1m,train 2016-2022,IG spread,487,0.0221,,0.62,TRAIN,"R 0.0287, halves -0.0145/0.0716",288,src/engine/orb_make_it_work.py
+2026-11-29,calendar sit-out,CPI day,NM,Alpaca 1m,2016-2026 walk-forward,IG,66,,,,FAIL,"profit +77.2% -> +72.5%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,FOMC day,NM,Alpaca 1m,2016-2026 walk-forward,IG,52,,,,FAIL,"profit +77.2% -> +71.8%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Jobs Friday (1st Fri),NM,Alpaca 1m,2016-2026 walk-forward,IG,89,,,,FAIL,"profit +77.2% -> +77.2%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Monthly opex,NM,Alpaca 1m,2016-2026 walk-forward,IG,76,,,,FAIL,"profit +77.2% -> +77.2%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Day after US holiday,NM,Alpaca 1m,2016-2026 walk-forward,IG,60,,,,FAIL,"profit +77.2% -> +77.2%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Quarter end,NM,Alpaca 1m,2016-2026 walk-forward,IG,22,,,,FAIL,"profit +77.2% -> +77.2%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Month end,NM,Alpaca 1m,2016-2026 walk-forward,IG,73,,,,FAIL,"profit +77.2% -> +71.3%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Christmas-New Year,NM,Alpaca 1m,2016-2026 walk-forward,IG,28,,,,FAIL,"profit +77.2% -> +77.2%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Day before CPI,NM,Alpaca 1m,2016-2026 walk-forward,IG,71,,,,FAIL,"profit +77.2% -> +77.2%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Day before FOMC,NM,Alpaca 1m,2016-2026 walk-forward,IG,50,,,,FAIL,"profit +77.2% -> +76.8%, DD -9.9% -> -9.9%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Jobs Friday (1st Fri),ONF,Alpaca 1m,2016-2026 walk-forward,IG,18,,,,FAIL,"profit +44.3% -> +39.4%, DD -8.0% -> -8.0%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,CPI day,S3,Alpaca 1m,2016-2026 walk-forward,IG,20,,,,FAIL,"profit +51.5% -> +49.5%, DD -22.6% -> -22.6%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Jobs Friday (1st Fri),S3,Alpaca 1m,2016-2026 walk-forward,IG,23,,,,FAIL,"profit +51.5% -> +50.8%, DD -22.6% -> -22.6%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Monthly opex,S3,Alpaca 1m,2016-2026 walk-forward,IG,20,,,,PASS,"profit +51.5% -> +52.7%, DD -22.6% -> -22.6%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Month end,S3,Alpaca 1m,2016-2026 walk-forward,IG,17,,,,FAIL,"profit +51.5% -> +50.5%, DD -22.6% -> -22.6%",290,src/engine/calendar_stack.py
+2026-11-29,calendar sit-out,Day before CPI,S3,Alpaca 1m,2016-2026 walk-forward,IG,20,,,,FAIL,"profit +51.5% -> +48.2%, DD -22.6% -> -25.9%",290,src/engine/calendar_stack.py
+2026-11-29,drawdown brake,A stand aside after -5% until new high,NM+ONF stack,Alpaca 1m,2016-2026,IG,,,,,FAIL,DD worse -11.5%,290,src/engine/dd_brakes.py
+2026-11-29,drawdown brake,B half size >5% under water,NM+ONF stack,Alpaca 1m,2016-2026,IG,,,,,FAIL,no DD gain,290,src/engine/dd_brakes.py
+2026-11-29,drawdown brake,C sit out day after 3%+ move (NM only),NM+ONF stack,Alpaca 1m,2016-2026,IG,,,,,PASS,"Sharpe 1.26->1.65, both halves, random p<0.0002",290,src/engine/dd_brakes.py
+2026-11-29,drawdown brake,D half size when vol >2x,NM+ONF stack,Alpaca 1m,2016-2026,IG,,,,,FAIL,less profit,290,src/engine/dd_brakes.py
+2026-11-28,intraday indicator search,"~55 conditions x pairs x 6 exits, US indices",various,old datasets,,,,,,,FAIL,0 out-of-sample survivors (flawed per-day method later corrected; re-test pending in the new engine),283,
+2026-11-28,NQ order-flow search,delta/divergence/absorption conditions,various,old datasets,,,,,,,FAIL,0 out-of-sample survivors (old data with 19% missing bars),283,
+2026-11-28,crypto intraday search,"same grid, Revolut X costs",various,old datasets,,,,,,,FAIL,none at 0.14% round trip,283,
+2026-11-28,daily indicator search,"~55 conditions, pairs, 4 exits",various,old datasets,,,,,,,FAIL,only family A (S3-like) survived,282,
