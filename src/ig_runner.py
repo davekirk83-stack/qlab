@@ -137,6 +137,12 @@ class Runner:
                 from ig_emac_engine import EMACEngine
                 self.emac = EMACEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, [x.strip() for x in os.environ["IG_EMAC"].split(",")])
             except BaseException: log("EMA contraction engine failed to start:", traceback.format_exc()); self.emac = None
+        self.noise = None
+        if os.environ.get("IG_NOISE", "") == "1" and self.engine:   # docs 287/288: noise-area intraday momentum on US Tech 100, DEMO ONLY (the engine refuses live)
+            try:
+                from ig_noise_engine import NoiseEngine
+                self.noise = NoiseEngine(self.ig, self.ccy, dry, self.state, self.engine, self.beq, self.open_notional, "NQ")
+            except BaseException: log("noise engine failed to start:", traceback.format_exc()); self.noise = None
         self.news = None
         if os.environ.get("IG_NEWS", "1") == "1":
             try: self.news = NewsFade(self.ig, EPIC, self.expiry, self.ccy, dry, self.state, self.beq, self.min_size, log, notional_fn=self.open_notional)
@@ -221,6 +227,9 @@ class Runner:
         if getattr(self, "emac", None):
             try: self.emac.on_bar5(epic, c)
             except Exception: log("EMA contraction engine error:", traceback.format_exc())
+        if getattr(self, "noise", None):
+            try: self.noise.on_bar5(epic, c)
+            except Exception: log("noise engine error:", traceback.format_exc())
         if epic != EPIC: return
         log(f"bar {c['ts']:%H:%M} o {c['open']:.1f} h {c['high']:.1f} l {c['low']:.1f} c {c['close']:.1f} ticks {c['vol']} delta {c['delta']:+.0f}")
         row = pd.DataFrame([dict(open=c["open"], high=c["high"], low=c["low"], close=c["close"], vol=c["vol"], delta=c["delta"], spread=c["spread_sum"]/max(c["vol"], 1))], index=[pd.Timestamp(c["ts"])])
@@ -499,6 +508,9 @@ class Runner:
         if getattr(self, "emac", None):
             try: self.emac.end_of_job()
             except Exception: pass
+        if getattr(self, "noise", None):
+            try: self.noise.end_of_job()
+            except Exception: log("noise engine end:", traceback.format_exc())
         if getattr(self, "wvb", None):
             try: self.wvb.end_of_job()
             except Exception: log("Williams breakout engine end:", traceback.format_exc())

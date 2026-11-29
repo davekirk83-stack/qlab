@@ -36,7 +36,8 @@ class NoiseMomo:
             self.lev = 1.0 if self.sizing == "base" else (min(self.ml, self.tv / dv) if dv and dv == dv and dv > 0 else 1.0)
         self.o = None; self.pv = 0.0; self.v = 0.0; self.want = 0
     def on_bar(self, c):
-        o, h, l, cl = c.bar(); tny = c.t.tz_convert("America/New_York"); m = tny.hour * 60 + tny.minute - 570   # minute-of-day (checker fix)
+        o, h, l, cl = c.bar(); tny = c.t.tz_convert("America/New_York")
+        m = tny.hour * 60 + tny.minute - 570 + c.e.bm - 1      # minute-of-day of this bar's CLOSE (works for 1-min and 5-min bars; checker fix)
         if self.o is None: self.o = o
         vol = c.e.b["vol"].values[c.i] if "vol" in c.e.b else 1.0
         self.pv += (h + l + cl) / 3 * vol; self.v += vol

@@ -165,7 +165,7 @@ class RangeEngine:
         if os.path.exists(f):
             t = pd.read_csv(f, header=None, names="ts,open,high,low,close,vol,delta,spread".split(",")); t.index = pd.to_datetime(t.ts, utc=True)
             b5 = pd.concat([b5, t[["open", "high", "low", "close"]]]); b5 = b5[~b5.index.duplicated(keep="last")].sort_index()
-        self.bars5[name] = b5.tail(4000); self.bars15[name] = to15(self.bars5[name]).tail(1500)
+        self.bars5[name] = b5.tail(6000); self.bars15[name] = to15(self.bars5[name]).tail(1500)
         # containment median from the full cache (the registered switch threshold, doc 91)
         try:
             full = to15(c if len(c) else b5); ema, lo, hi, a, _ = P6.indicators(full)
@@ -178,7 +178,7 @@ class RangeEngine:
         name = self.epic2name.get(epic)
         if not name: return
         row = pd.DataFrame([dict(open=c["open"], high=c["high"], low=c["low"], close=c["close"])], index=[pd.Timestamp(c["ts"])])
-        self.bars5[name] = pd.concat([self.bars5[name], row]); self.bars5[name] = self.bars5[name][~self.bars5[name].index.duplicated(keep="last")].tail(4000)
+        self.bars5[name] = pd.concat([self.bars5[name], row]); self.bars5[name] = self.bars5[name][~self.bars5[name].index.duplicated(keep="last")].tail(6000)
         with open(f"{OUT}/bars_{name}_{c['ts']:%Y-%m-%d}.csv", "a") as f:
             f.write(f"{c['ts'].isoformat()},{c['open']:.2f},{c['high']:.2f},{c['low']:.2f},{c['close']:.2f},{c['vol']},{c['delta']},{c['spread_sum']/max(c['vol'],1):.2f}\n")
         if c["ts"].minute % 15 == 10:

@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q trading-ig pandas numpy
+      - run: pip install -q trading-ig pandas numpy exchange_calendars
       - run: echo "T0=$(date -u +%s)" >> $GITHUB_ENV
       - name: Arm the options-demo open (22 Nov - its Friday cron fired 5h late on 20 Nov and missed the entry)
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -69,6 +69,7 @@ jobs:
           IG_RANGE_SIZE: "0.14"   # doc 137: ladder sized as for a £1,000 account (20% of equity as margin at 5% = £4,000 notional on US Tech 100)
           IG_RANGE_INSTR: "NQ,US500,FTSE,GBPUSD,USDJPY,GOLD"   # doc 186 (DK 4 Nov): + GBP/USD and USD/JPY ladders, London hours. doc 175: the ladder on US Tech 100 + US 500 (NY hours) + FTSE 100 (London hours)    # doc 137: US Tech 100 only — best return per margin-hour; Wall Street / Germany 40 dropped
           IG_SPIKE_STOP: "spike"   # 27 Nov (doc 268): wider spike-bar stop on demo first
+          IG_NOISE: "1"   # docs 287/288 (29 Nov): noise-area intraday momentum on US Tech 100, demo; promotion rule applies
           IG_SPIKE: "NQ,US500"         # doc 191 (DK 8 Nov): spike continuation engine on the demo
           IG_SHOCK_PAUSE: "NQ,FTSE"    # doc 190 S1 / 191: no ladder rungs against an abnormal 15-min bar for 2h
           IG_EMAC: "US500,WALLST,DAX,NQ"      # doc 252 (DK 22 Nov "Yes do all of those on your list"): EMA contraction breakout, 1h, stop 1.5 ATR, limit 3 ATR, 48h max
