@@ -1,0 +1,121 @@
+strategy,market,best,train_t,verdict,annual,sharpe,sharpe_in,sharpe_out,windows_pos,t_month,t_needed,trades,failed
+Dip,US500,trend/long/cap10,2.23,FAIL,0.0544,1.12,0.99,1.45,0.9,3.49,2.78,56.0,G5_sample
+Donchian,US500,calm/long/base,1.7,FAIL,0.0506,0.54,0.81,-0.29,0.75,1.51,2.78,29.0,G2_holdout;G4_evidence;G5_sample
+Bollinger,US500,trend/long/base,1.74,FAIL,0.0383,0.92,0.9,1.0,0.82,2.6,2.78,15.0,G4_evidence;G5_sample
+MACross,US500,none/long/10_30,1.08,FAIL,0.0615,0.56,0.55,0.59,0.72,1.45,2.78,22.0,G4_evidence;G5_sample
+TSMOM,US500,none/long/both,1.15,FAIL,0.0727,0.66,0.95,0.07,0.8,1.57,2.78,12.0,G2_holdout;G4_evidence;G5_sample
+QHigh,US500,calm/long/d20,0.57,FAIL,0.0259,0.36,0.47,0.07,0.73,1.07,2.78,35.0,G2_holdout;G4_evidence;G5_sample
+Dip,US Tech 100,trend/long/cap10,1.89,FAIL,0.0447,0.67,0.75,0.53,0.97,2.27,2.78,50.0,G4_evidence;G5_sample
+Donchian,US Tech 100,calm/long/d20,2.08,FAIL,0.115,0.79,0.89,0.55,0.86,2.16,2.78,15.0,G4_evidence;G5_sample
+Bollinger,US Tech 100,trend/long/base,1.34,FAIL,0.0158,0.29,0.23,0.5,0.64,1.57,2.78,11.0,G3_stability;G4_evidence;G5_sample
+MACross,US Tech 100,none/long/30_50,2.11,FAIL,0.1058,0.69,0.87,0.28,0.76,1.93,2.78,10.0,G2_holdout;G4_evidence;G5_sample
+TSMOM,US Tech 100,trend/long/base,1.85,FAIL,0.0917,0.62,0.72,0.36,0.74,1.64,2.78,21.0,G4_evidence;G5_sample
+QHigh,US Tech 100,trend/long/tight,1.1,FAIL,0.0566,0.59,0.61,0.53,0.76,1.41,2.78,20.0,G4_evidence;G5_sample
+Dip,Wall St,trend/long/cap10,1.26,FAIL,0.0237,0.55,0.75,0.13,0.89,1.32,2.78,44.0,G2_holdout;G4_evidence;G5_sample
+Donchian,Wall St,none/long/d20,0.92,FAIL,0.0154,0.2,0.43,-0.37,0.61,0.52,2.78,21.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+Bollinger,Wall St,trend/long/base,1.44,FAIL,0.0123,0.32,0.43,0.15,0.49,1.24,2.78,13.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+MACross,Wall St,none/long/10_30,0.56,FAIL,0.0147,0.19,0.27,-0.03,0.6,0.5,2.78,24.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+TSMOM,Wall St,none/long/both,0.23,FAIL,0.0016,0.07,0.29,-0.42,0.52,0.18,2.78,21.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+QHigh,Wall St,-,-0.14,FAIL (nothing positive on train),,,,,,,,,
+Dip,Russell 2000,trend/both/base,0.69,FAIL,0.0493,0.66,0.5,1.04,0.83,1.92,2.78,61.0,G4_evidence;G5_sample
+Donchian,Russell 2000,calm/long/d20,0.88,FAIL,0.0276,0.25,0.27,0.19,0.52,0.65,2.78,19.0,G3_stability;G4_evidence;G5_sample
+Bollinger,Russell 2000,trend/long/break,1.19,FAIL,0.0035,0.09,0.06,0.18,0.59,0.25,2.78,26.0,G3_stability;G4_evidence;G5_sample
+MACross,Russell 2000,none/long/base,0.54,FAIL,0.0193,0.2,0.16,0.29,0.5,0.53,2.78,18.0,G3_stability;G4_evidence;G5_sample
+TSMOM,Russell 2000,calm/long/m126,0.59,FAIL,0.0068,0.13,0.15,0.08,0.41,0.33,2.78,32.0,G3_stability;G4_evidence;G5_sample
+QHigh,Russell 2000,trend/long/base,0.36,FAIL,-0.0141,-0.03,0.02,-0.14,0.34,-0.08,2.78,14.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Dip,Germany 40,trend/long/cap10,1.79,FAIL,0.023,0.46,0.73,-0.05,0.72,1.64,2.78,35.0,G2_holdout;G4_evidence;G5_sample
+Donchian,Germany 40,-,-0.04,FAIL (nothing positive on train),,,,,,,,,
+Bollinger,Germany 40,trend/long/base,2.15,FAIL,0.0262,0.46,0.57,0.36,0.86,2.48,2.78,15.0,G4_evidence;G5_sample
+MACross,Germany 40,calm/long/10_30,0.95,FAIL,0.0224,0.23,0.34,-0.04,0.67,0.7,2.78,29.0,G2_holdout;G4_evidence;G5_sample
+TSMOM,Germany 40,trend/long/both,0.63,FAIL,-0.02,-0.09,0.21,-0.6,0.63,-0.24,2.78,34.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+QHigh,Germany 40,-,-0.06,FAIL (nothing positive on train),,,,,,,,,
+Dip,FTSE 100,none/long/base,0.2,FAIL,-0.018,-0.13,0.07,-0.82,0.53,-0.47,2.78,76.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Donchian,FTSE 100,-,-1.18,FAIL (nothing positive on train),,,,,,,,,
+Bollinger,FTSE 100,trend/long/base,1.46,FAIL,0.0168,0.38,0.61,0.11,0.87,1.92,2.78,10.0,G2_holdout;G4_evidence;G5_sample
+MACross,FTSE 100,-,-0.95,FAIL (nothing positive on train),,,,,,,,,
+TSMOM,FTSE 100,-,-0.92,FAIL (nothing positive on train),,,,,,,,,
+QHigh,FTSE 100,-,-0.93,FAIL (nothing positive on train),,,,,,,,,
+Dip,France 40,-,-0.27,FAIL (nothing positive on train),,,,,,,,,
+Donchian,France 40,trend/long/base,0.39,FAIL,-0.0374,-0.38,0.02,-1.32,0.4,-1.0,2.78,28.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Bollinger,France 40,trend/long/far,1.86,FAIL,0.0568,0.64,0.88,0.03,0.79,1.9,2.78,10.0,G2_holdout;G4_evidence;G5_sample
+MACross,France 40,none/long/base,0.57,FAIL,-0.0341,-0.21,0.13,-0.98,0.46,-0.56,2.78,17.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+TSMOM,France 40,calm/long/m126,1.21,FAIL,-0.0126,-0.03,0.34,-0.93,0.48,-0.07,2.78,25.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+QHigh,France 40,-,-0.21,FAIL (nothing positive on train),,,,,,,,,
+Dip,Japan 225,trend/long/d3,0.96,FAIL,-0.0055,-0.04,0.06,-0.2,0.5,-0.13,2.78,45.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Donchian,Japan 225,calm/long/base,0.71,FAIL,0.0447,0.41,0.35,0.52,0.64,0.99,2.78,29.0,G3_stability;G4_evidence;G5_sample
+Bollinger,Japan 225,trend/long/base,2.04,FAIL,0.0135,0.25,0.47,0.03,0.67,1.12,2.78,9.0,G2_holdout;G4_evidence;G5_sample
+MACross,Japan 225,calm/long/10_30,0.36,FAIL,0.03,0.27,0.15,0.5,0.61,0.74,2.78,36.0,G3_stability;G4_evidence;G5_sample
+TSMOM,Japan 225,none/long/base,0.21,FAIL,0.0252,0.23,-0.01,0.61,0.55,0.56,2.78,42.0,G3_stability;G4_evidence;G5_sample
+QHigh,Japan 225,trend/long/tight,1.01,FAIL,0.0588,0.58,0.48,0.77,0.76,1.35,2.78,17.0,G4_evidence;G5_sample
+Dip,Australia 200,trend/long/cap10,1.44,FAIL,0.0089,0.28,0.91,-0.67,0.73,0.8,2.78,34.0,G2_holdout;G4_evidence;G5_sample
+Donchian,Australia 200,-,-0.04,FAIL (nothing positive on train),,,,,,,,,
+Bollinger,Australia 200,trend/both/far,0.41,FAIL,0.0134,0.22,0.22,0.21,0.7,0.72,2.78,14.0,G4_evidence;G5_sample
+MACross,Australia 200,-,-0.25,FAIL (nothing positive on train),,,,,,,,,
+TSMOM,Australia 200,-,-0.36,FAIL (nothing positive on train),,,,,,,,,
+QHigh,Australia 200,-,-0.22,FAIL (nothing positive on train),,,,,,,,,
+Dip,Hong Kong HS50,trend/both/cap10,1.35,FAIL,-0.0101,-0.05,-0.17,0.37,0.69,-0.12,2.78,50.0,G1_profit;G4_evidence;G5_sample
+Donchian,Hong Kong HS50,none/long/s55,0.25,FAIL,-0.0056,0.01,0.24,-0.43,0.48,0.05,2.78,9.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Bollinger,Hong Kong HS50,trend/long/base,2.06,FAIL,0.0204,0.56,0.72,0.24,0.8,2.42,2.78,6.0,G2_holdout;G4_evidence;G5_sample
+MACross,Hong Kong HS50,calm/both/30_50,0.64,FAIL,-0.0265,-0.02,0.22,-0.56,0.48,-0.05,2.78,36.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+TSMOM,Hong Kong HS50,calm/both/both,1.3,FAIL,0.0181,0.2,0.46,-0.33,0.55,0.52,2.78,50.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+QHigh,Hong Kong HS50,trend/both/d20,0.24,FAIL,-0.0503,-0.27,0.16,-1.42,0.29,-0.68,2.78,29.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Dip,Gold,trend/long/cap10,0.9,FAIL,0.0281,0.49,0.89,0.15,0.74,1.23,2.78,40.0,G2_holdout;G4_evidence;G5_sample
+Donchian,Gold,none/long/s55,0.45,FAIL,0.0634,0.52,0.44,0.66,0.74,1.33,2.78,11.0,G4_evidence;G5_sample
+Bollinger,Gold,none/long/far,1.08,FAIL,0.0002,0.06,0.54,-0.62,0.67,0.19,2.78,17.0,G2_holdout;G4_evidence;G5_sample
+MACross,Gold,calm/long/10_30,0.67,FAIL,0.0719,0.67,0.6,0.81,0.81,1.43,2.78,33.0,G4_evidence;G5_sample
+TSMOM,Gold,calm/long/base,0.08,FAIL,0.0381,0.36,0.38,0.32,0.65,0.83,2.78,32.0,G3_stability;G4_evidence;G5_sample
+QHigh,Gold,trend/long/d20,0.44,FAIL,0.0468,0.45,0.48,0.48,0.64,1.59,2.78,25.0,G3_stability;G4_evidence;G5_sample
+Dip,Silver,-,-0.68,FAIL (nothing positive on train),,,,,,,,,
+Donchian,Silver,calm/long/d20,0.24,FAIL,0.0698,0.41,0.32,0.58,0.51,0.93,2.78,16.0,G3_stability;G4_evidence;G5_sample
+Bollinger,Silver,trend/both/far,1.08,FAIL,0.0475,0.47,0.62,0.12,0.8,1.41,2.78,6.0,G2_holdout;G4_evidence;G5_sample
+MACross,Silver,trend/long/base,0.23,FAIL,0.0731,0.42,0.21,0.76,0.49,0.98,2.78,28.0,G3_stability;G4_evidence;G5_sample
+TSMOM,Silver,none/long/m126,0.2,FAIL,0.1064,0.52,0.42,0.69,0.73,1.35,2.78,14.0,G4_evidence;G5_sample
+QHigh,Silver,-,-0.23,FAIL (nothing positive on train),,,,,,,,,
+Dip,US crude,none/long/cap10,0.65,FAIL,0.0111,0.17,0.33,-0.38,0.72,0.62,2.78,78.0,G2_holdout;G4_evidence;G5_sample
+Donchian,US crude,none/long/base,1.86,FAIL,0.1102,0.54,0.64,0.38,0.49,1.3,2.78,20.0,G3_stability;G4_evidence;G5_sample
+Bollinger,US crude,trend/long/break,1.87,FAIL,0.0941,0.53,0.69,0.33,0.67,1.37,2.78,19.0,G2_holdout;G4_evidence;G5_sample
+MACross,US crude,trend/long/30_50,1.62,FAIL,0.0351,0.27,0.46,-0.04,0.55,0.69,2.78,23.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+TSMOM,US crude,trend/long/both,1.33,FAIL,0.0088,0.18,0.38,-0.15,0.52,0.46,2.78,27.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+QHigh,US crude,trend/long/d20,2.33,FAIL,0.0992,0.59,0.62,0.55,0.53,1.63,2.78,17.0,G3_stability;G4_evidence;G5_sample
+Dip,Brent,trend/long/d3,1.92,FAIL,0.0139,0.19,0.8,-1.07,0.47,0.53,2.78,28.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+Donchian,Brent,none/long/base,1.87,FAIL,0.0716,0.4,0.58,0.14,0.65,1.05,2.78,21.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+Bollinger,Brent,trend/long/base,1.58,FAIL,-0.0141,-0.07,0.41,-0.83,0.45,-0.21,2.78,8.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+MACross,Brent,trend/long/30_50,1.21,FAIL,0.008,0.18,0.38,-0.19,0.63,0.45,2.78,27.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+TSMOM,Brent,none/both/m126,2.35,FAIL,0.0474,0.32,0.56,0.01,0.54,0.84,2.78,28.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+QHigh,Brent,calm/long/d20,1.89,FAIL,0.0423,0.37,0.79,-0.3,0.73,0.96,2.78,15.0,G2_holdout;G4_evidence;G5_sample
+Dip,EUR/USD,trend/both/d3,2.57,FAIL,0.0111,0.46,0.78,-0.44,0.7,1.38,2.78,74.0,G2_holdout;G4_evidence;G5_sample
+Donchian,EUR/USD,trend/long/base,0.64,FAIL,-0.0019,-0.03,-0.08,0.08,0.46,-0.07,2.78,24.0,G1_profit;G3_stability;G4_evidence;G5_sample
+Bollinger,EUR/USD,trend/both/base,0.99,FAIL,0.0093,0.42,0.26,0.81,0.6,1.22,2.78,18.0,G3_stability;G4_evidence;G5_sample
+MACross,EUR/USD,trend/both/10_30,0.75,FAIL,0.0109,0.2,0.16,0.27,0.54,0.52,2.78,58.0,G3_stability;G4_evidence;G5_sample
+TSMOM,EUR/USD,trend/both/m126,0.5,FAIL,-0.0131,-0.17,-0.02,-0.49,0.43,-0.42,2.78,42.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+QHigh,EUR/USD,-,-0.31,FAIL (nothing positive on train),,,,,,,,,
+Dip,GBP/USD,trend/long/d3,0.74,FAIL,-0.0011,-0.05,0.1,-0.52,0.52,-0.15,2.78,44.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Donchian,GBP/USD,trend/long/base,0.53,FAIL,-0.0192,-0.41,0.01,-1.61,0.38,-1.09,2.78,28.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Bollinger,GBP/USD,trend/long/base,1.09,FAIL,0.0082,0.41,0.42,0.38,0.64,1.83,2.78,10.0,G3_stability;G4_evidence;G5_sample
+MACross,GBP/USD,calm/both/30_50,0.37,FAIL,-0.0094,-0.09,0.11,-0.64,0.48,-0.21,2.78,30.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+TSMOM,GBP/USD,calm/both/both,0.81,FAIL,-0.0273,-0.39,0.24,-1.93,0.35,-0.91,2.78,58.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+QHigh,GBP/USD,-,-0.04,FAIL (nothing positive on train),,,,,,,,,
+Dip,USD/JPY,none/long/d3,0.33,FAIL,-0.0031,-0.05,0.01,-0.22,0.58,-0.13,2.78,90.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Donchian,USD/JPY,calm/long/base,1.49,FAIL,0.0244,0.43,0.9,-0.63,0.72,0.99,2.78,23.0,G2_holdout;G4_evidence;G5_sample
+Bollinger,USD/JPY,trend/long/break,1.32,FAIL,-0.0005,0.01,0.56,-1.26,0.49,0.03,2.78,29.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+MACross,USD/JPY,none/long/base,1.29,FAIL,0.0351,0.52,0.79,-0.15,0.8,1.15,2.78,15.0,G2_holdout;G4_evidence;G5_sample
+TSMOM,USD/JPY,trend/both/base,1.32,FAIL,0.0071,0.12,0.45,-0.62,0.63,0.3,2.78,37.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+QHigh,USD/JPY,trend/both/tight,1.3,FAIL,0.0042,0.1,0.57,-1.11,0.49,0.24,2.78,25.0,G2_holdout;G3_stability;G4_evidence;G5_sample
+Dip,AUD/USD,trend/long/cap10,0.71,FAIL,0.0043,0.17,-0.23,1.27,0.45,0.4,2.78,34.0,G3_stability;G4_evidence;G5_sample
+Donchian,AUD/USD,none/long/base,0.39,FAIL,-0.0162,-0.23,-0.15,-0.45,0.18,-0.55,2.78,24.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+Bollinger,AUD/USD,trend/long/far,0.56,FAIL,0.0064,0.24,0.19,0.31,0.57,0.61,2.78,4.0,G3_stability;G4_evidence;G5_sample
+MACross,AUD/USD,none/long/10_30,0.22,FAIL,-0.018,-0.23,-0.24,-0.21,0.22,-0.57,2.78,27.0,G1_profit;G2_holdout;G3_stability;G4_evidence;G5_sample
+TSMOM,AUD/USD,-,-0.25,FAIL (nothing positive on train),,,,,,,,,
+QHigh,AUD/USD,-,-0.1,FAIL (nothing positive on train),,,,,,,,,
+Dip,Bitcoin,trend/long/cap10,1.58,FAIL,0.0469,0.41,0.28,1.17,0.8,1.09,2.78,57.0,G4_evidence;G5_sample
+Donchian,Bitcoin,none/long/base,2.59,FAIL,0.3704,1.04,1.14,0.78,0.79,2.59,2.78,33.0,G4_evidence;G5_sample
+Bollinger,Bitcoin,trend/long/break,2.33,FAIL,0.293,1.04,1.18,0.6,0.7,2.64,2.78,35.0,G4_evidence;G5_sample
+MACross,Bitcoin,trend/both/base,2.8,FAIL,0.2703,0.76,0.71,0.95,0.7,1.91,2.78,49.0,G4_evidence;G5_sample
+TSMOM,Bitcoin,trend/long/m126,2.32,FAIL,0.3041,0.91,1.02,0.59,0.59,2.17,2.78,21.0,G3_stability;G4_evidence;G5_sample
+QHigh,Bitcoin,trend/long/base,2.06,FAIL,0.2874,0.93,0.99,0.77,0.74,2.35,2.78,15.0,G4_evidence;G5_sample
+"Dip BOOK (17 mkts, equal weight)",portfolio,per-market best,,FAIL,0.02,0.76,0.99,0.12,0.88,2.42,2.78,,G2_holdout;G4_evidence
+"Donchian BOOK (16 mkts, equal weight)",portfolio,per-market best,,FAIL,0.0659,0.97,1.14,0.56,0.86,2.4,2.78,,G2_holdout;G4_evidence
+"Bollinger BOOK (19 mkts, equal weight)",portfolio,per-market best,,FAIL,0.0385,1.32,1.79,0.3,0.97,3.41,2.78,,G2_holdout
+"MACross BOOK (17 mkts, equal weight)",portfolio,per-market best,,FAIL,0.055,0.81,0.91,0.55,0.81,2.16,2.78,,G4_evidence
+"TSMOM BOOK (16 mkts, equal weight)",portfolio,per-market best,,FAIL,0.057,0.8,1.1,0.11,0.87,2.08,2.78,,G2_holdout;G4_evidence
+"QHigh BOOK (10 mkts, equal weight)",portfolio,per-market best,,FAIL,0.0639,1.03,1.27,0.42,0.95,2.53,2.78,,G2_holdout;G4_evidence
