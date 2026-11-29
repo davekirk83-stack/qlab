@@ -19,6 +19,7 @@ if __name__ == "__main__":
         x5 = bars(sym); eng0 = Engine(x5, Instrument(sym, "XNYS", spread_bp=sp), S.Base(None), 100000, 4.0)
         x5c = eng0.b[["open", "high", "low", "close", "vol"]]; C = S.daily_context(x5c); tr = x5c[x5c.index < "2023-01-01"]
         for name in names:
+            if f"{sym}:{name}" in os.environ.get("SKIP", "").split(","): continue
             cls = S.STRATS[name]; grid = list(itertools.product(("none", "trend", "brake", "calm"), ("both", "long"), cls.exits)); res = []
             for f, sd, ex in grid:
                 R = Engine(tr, Instrument(sym, "XNYS", spread_bp=sp), cls(C, filt=f, side=sd, exit=ex), 100000, 4.0).run(); r = daily_ret(R)
@@ -38,4 +39,4 @@ if __name__ == "__main__":
             print(out[-1], flush=True)
             register.log(idea=name, variant=f"best: filt={f} side={sd} exit={ex}", market=mkt, data="Alpaca SIP 1m->5m", period="2016-2026", costs=f"IG spread {sp}bp",
                          trades=g["trades"], annual=g["annual"], sharpe=g["sharpe"], t_month=g["t_month"], verdict="PASS" if g["passed"] else "FAIL", reason=out[-1]["failed"] or "all gates", doc="293", script="src/engine/retest_intraday.py")
-    pd.set_option("display.width", 280); O = pd.DataFrame(out); print(O.to_string(index=False)); O.to_csv(f"runs/research/retest_intraday_{'_'.join(names) if len(names) < 7 else 'all'}.csv", index=False)
+    pd.set_option("display.width", 280); O = pd.DataFrame(out); print(O.to_string(index=False)); O.to_csv(f"runs/research/retest_intraday_{os.environ.get('TAG', 'all')}.csv", index=False)

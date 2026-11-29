@@ -85,9 +85,10 @@ class LastHalfHour(Base):
     exits = ("base", "late")
     def on_bar(self, c):
         o, h, l, cl = self.track(c); m = self.minute(c)
-        if m == 30: self.state["r1"] = cl / self.row.pc - 1 if self.row is not None and not pd.isna(self.row.pc) else 0.0
+        if m == 30: self.state["r1"] = cl / self.row.pc - 1 if self.row is not None and not pd.isna(self.row.pc) else float("nan")
         if self.done or m != 360 or self.row is None: return
         self.done = True; r = (cl / self.row.pc - 1) if self.exit == "late" else self.state.get("r1", 0.0)
+        if r != r: return
         side = int(np.sign(r))
         if side == 0 or not self.allowed(side): return
         c.place(Order(side, "market", size=c.equity / cl, tag="LHH"))
