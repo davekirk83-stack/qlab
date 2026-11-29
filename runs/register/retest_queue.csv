@@ -1,0 +1,27 @@
+batch,idea,original_doc,why_it_failed_then,retest_plan,status
+A,Williams volatility breakout (WVB),228/235/285,live record poor; 6-yr NQ thin (+0.05R),engine 5-min QQQ/SPY + improvement menu,running
+A,Spike continuation,191/267,stops too tight; small sample,engine + menu (t2 / hold exits),running
+A,Ignition v1 (AuclairsDad),90/92/285,no OOS edge on long NQ history (gappy data),engine QQQ/SPY (no delta) + menu; true-delta version after NQ hole refill,running
+A,US-open first-move fade (froth reversal),22/244,never wired; small,engine + menu,running
+A,Late-day intraday momentum (Gao),283,failed at IG costs (old engine),engine + menu,running
+A,VWAP fade,283,loses per trade,engine + menu,running
+A,Gap fade,new in set,n/a,engine + menu,running
+A,Opening range breakout,283/288,weak after 2023,done 29 Nov (doc 288): weak; revisit with menu,queued
+A,Intraday indicator combination search,283,0 OOS survivors (per-day bug then strict train t>=3),redo per trade in engine framework on clean Alpaca data,queued
+A,NQ order-flow conditions (delta/divergence/absorption),283/153/156/158,no forward information,needs true delta: refill NQ tick holes first,queued
+B,Overnight pullback on non-US markets,286,flat/negative except US & Japan,rerun on refilled Dukascopy data + menu,queued
+B,Daily indicator search (55 conditions),282,only S3-type survived,rerun with pass marks + menu,queued
+B,Breakouts MTT/Donchian on futures-like markets,284,~drift,rerun with menu,queued
+B,Bollinger / Donchian / swing break / quarter-high break / Ichimoku,early Oct,rejected,rerun on 19 markets daily with menu,queued
+B,TSMOM / directional equity short,finding 144,loses outside 2008,rerun with menu,queued
+B,TPS / RSI4 daily dip books (live),202-205,idle below 200-day; losses 17-20 Nov,rerun in engine vs S3,queued
+B,Structural / fib take-profits,early Oct,rejected,rerun on S3 + overnight,queued
+C,Crypto intraday indicator search,283,none at Revolut X costs,engine 24/7 + menu + perp-cost variant,queued
+C,Pump chase / dump-chase short,159,fat tails; crash artefact,engine + menu,queued
+C,15m crossovers / EMA cross trail,147/160,random,engine + menu,queued
+C,Alt directional short,149,loses,engine + menu,queued
+C,Hourly liquidation cascades,33-34,dedup t 0.4,engine + menu,queued
+C,Aggregate delta (AuclairsDad reconstruction on crypto),153/156/158,no forward information,true taker delta data + menu,queued
+C,Gooner SFP / RSI mean reversion (crypto),early Oct,rejected,engine + menu,queued
+D,Flags / ETF patterns / levels-trendlines,38-40/94,fail vs control,engine + menu,queued
+D,Dealer gamma filter / lower-high streak / RSI-W / CVD-up / EMA contraction / liquidation ladder,252/258/260/265,rejected or unproven,engine + menu,queued
