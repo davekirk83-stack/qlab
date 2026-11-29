@@ -5140,3 +5140,121 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-11-29,daily MACross book,15 markets equal weight,portfolio,,2020-2026,,,0.0299,0.46,1.45,FAIL,G4_evidence,293,src/engine/retest_daily.py
 2026-11-29,daily TSMOM book,15 markets equal weight,portfolio,,2020-2026,,,0.0166,0.29,0.93,FAIL,G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_daily.py
 2026-11-29,daily QHigh book,16 markets equal weight,portfolio,,2020-2026,,,0.0241,0.56,1.98,FAIL,G4_evidence,293,src/engine/retest_daily.py
+2026-11-29,crypto PumpChase,filt=none side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,1.5,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=none side=both exit=short,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.71,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=none side=both exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.05,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=none side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.79,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=none side=long exit=short,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.61,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=none side=long exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.4,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=trend side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,1.24,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=trend side=both exit=short,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.71,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=trend side=both exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.37,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=trend side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.41,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=trend side=long exit=short,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.12,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=trend side=long exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.24,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=calm side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,1.43,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=calm side=both exit=short,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.66,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=calm side=both exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.5,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=calm side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.93,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=calm side=long exit=short,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.73,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,filt=calm side=long exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.01,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,best: filt=none side=both exit=base,10-coin book,Binance 15m,2021-Oct 2026,perp 10bp,6931,0.1271,1.11,3.02,FAIL,G2_holdout,293,src/engine/retest_crypto.py
+2026-11-29,crypto PumpChase,best: filt=none side=long exit=base,10-coin book,Binance 15m,2021-Oct 2026,"Revolut X spot 28bp, long only",4258,-0.0298,-0.37,-0.96,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=none side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-2.07,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=none side=both exit=rev,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.45,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=none side=both exit=cap,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-3.07,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=none side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.09,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=none side=long exit=rev,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.51,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=none side=long exit=cap,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-2.56,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=trend side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.52,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=trend side=both exit=rev,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.74,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=trend side=both exit=cap,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.14,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=trend side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.29,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=trend side=long exit=rev,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,1.14,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=trend side=long exit=cap,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.43,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=calm side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.65,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=calm side=both exit=rev,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.74,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=calm side=both exit=cap,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-2.76,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=calm side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.81,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=calm side=long exit=rev,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.62,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,filt=calm side=long exit=cap,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-2.38,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,best: filt=trend side=long exit=rev,10-coin book,Binance 15m,2021-Oct 2026,perp 10bp,9439,0.0752,0.5,1.04,FAIL,G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_crypto.py
+2026-11-29,crypto EMACross,best: filt=trend side=long exit=rev,10-coin book,Binance 15m,2021-Oct 2026,"Revolut X spot 28bp, long only",9439,-0.1105,-0.66,-1.4,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=none side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.86,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=none side=both exit=mean,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.86,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=none side=both exit=level,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.99,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=none side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.86,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=none side=long exit=mean,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.86,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=none side=long exit=level,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.99,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=trend side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.45,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=trend side=both exit=mean,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.34,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=trend side=both exit=level,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.94,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=trend side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.45,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=trend side=long exit=mean,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.34,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=trend side=long exit=level,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.94,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=calm side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.0,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=calm side=both exit=mean,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-2.04,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=calm side=both exit=level,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.57,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=calm side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.0,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=calm side=long exit=mean,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-2.04,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,filt=calm side=long exit=level,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.57,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,best: filt=trend side=long exit=level,10-coin book,Binance 15m,2021-Oct 2026,perp 10bp,394,-0.0011,-0.15,-0.42,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_crypto.py
+2026-11-29,crypto Cascade1h,best: filt=trend side=long exit=level,10-coin book,Binance 15m,2021-Oct 2026,"Revolut X spot 28bp, long only",394,-0.0058,-0.81,-2.21,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=none side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-12.0,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=none side=both exit=d8,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.31,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=none side=both exit=t,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-13.98,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=none side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-8.07,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=none side=long exit=d8,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-6.61,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=none side=long exit=t,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.57,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=trend side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.12,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=trend side=both exit=d8,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-6.63,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=trend side=both exit=t,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-8.83,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=trend side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-4.41,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=trend side=long exit=d8,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-3.17,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=trend side=long exit=t,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-4.7,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=calm side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-12.22,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=calm side=both exit=d8,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.3,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=calm side=both exit=t,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-14.47,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=calm side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-8.29,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=calm side=long exit=d8,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-6.67,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,filt=calm side=long exit=t,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.69,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto RSI2MR,best of grid,10 coins,,,,,,,,FAIL,no variant positive on train,293,
+2026-11-29,crypto SFP,filt=none side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-17.92,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=none side=both exit=t3,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-12.8,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=none side=both exit=range,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.29,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=none side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-12.24,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=none side=long exit=t3,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-8.92,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=none side=long exit=range,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-7.84,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=trend side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-13.53,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=trend side=both exit=t3,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.49,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=trend side=both exit=range,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.27,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=trend side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-6.95,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=trend side=long exit=t3,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-5.54,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=trend side=long exit=range,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-5.38,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=calm side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-18.02,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=calm side=both exit=t3,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-13.87,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=calm side=both exit=range,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.52,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=calm side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-12.18,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=calm side=long exit=t3,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-9.06,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,filt=calm side=long exit=range,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-8.53,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto SFP,best of grid,10 coins,,,,,,,,FAIL,no variant positive on train,293,
+2026-11-29,crypto DayBreak,filt=none side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.71,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=none side=both exit=d1,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.86,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=none side=both exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.27,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=none side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.23,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=none side=long exit=d1,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.88,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=none side=long exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.72,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=trend side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.66,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=trend side=both exit=d1,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.66,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=trend side=both exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.22,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=trend side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,1.4,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=trend side=long exit=d1,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,1.71,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=trend side=long exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.1,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=calm side=both exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.34,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=calm side=both exit=d1,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.67,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=calm side=both exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-1.54,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=calm side=long exit=base,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,0.38,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=calm side=long exit=d1,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,1.05,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,filt=calm side=long exit=t2,BTC+ETH,Binance 15m,train 2021-2023,10bp rt (perp),,,,-0.92,TRAIN,,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,best: filt=trend side=long exit=d1,10-coin book,Binance 15m,2021-Oct 2026,perp 10bp,5398,0.0738,0.95,2.25,FAIL,G2_holdout;G4_evidence,293,src/engine/retest_crypto.py
+2026-11-29,crypto DayBreak,best: filt=trend side=long exit=d1,10-coin book,Binance 15m,2021-Oct 2026,"Revolut X spot 28bp, long only",5398,0.0202,0.3,0.73,FAIL,G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_crypto.py

@@ -1,0 +1,11 @@
+strategy,cost,best,train_t,verdict,coins_positive,annual,sharpe,sharpe_in,sharpe_out,windows_pos,t_month,t_needed,trades,failed
+PumpChase,perp 10bp,none/both/base,1.5,FAIL,6/10,0.1271,1.11,1.48,0.34,0.94,3.02,2.78,6931.0,G2_holdout
+PumpChase,"Revolut X spot 28bp, long only",none/long/base,1.5,FAIL,1/10,-0.0298,-0.37,0.01,-1.18,0.26,-0.96,2.78,4258.0,G1_profit;G2_holdout;G3_stability;G4_evidence
+EMACross,perp 10bp,trend/long/rev,1.14,FAIL,7/10,0.0752,0.5,0.86,-0.29,0.43,1.04,2.78,9439.0,G2_holdout;G3_stability;G4_evidence
+EMACross,"Revolut X spot 28bp, long only",trend/long/rev,1.14,FAIL,0/10,-0.1105,-0.66,-0.29,-1.48,0.06,-1.4,2.78,9439.0,G1_profit;G2_holdout;G3_stability;G4_evidence
+Cascade1h,perp 10bp,trend/long/level,0.94,FAIL,6/10,-0.0011,-0.15,-0.16,-0.12,0.35,-0.42,2.78,394.0,G1_profit;G2_holdout;G3_stability;G4_evidence
+Cascade1h,"Revolut X spot 28bp, long only",trend/long/level,0.94,FAIL,2/10,-0.0058,-0.81,-0.92,-0.45,0.18,-2.21,2.78,394.0,G1_profit;G2_holdout;G3_stability;G4_evidence
+RSI2MR,perp 10bp,-,-3.17,FAIL (nothing positive on train),,,,,,,,,,
+SFP,perp 10bp,-,-5.38,FAIL (nothing positive on train),,,,,,,,,,
+DayBreak,perp 10bp,trend/long/d1,1.71,FAIL,7/10,0.0738,0.95,1.27,0.29,0.89,2.25,2.78,5398.0,G2_holdout;G4_evidence
+DayBreak,"Revolut X spot 28bp, long only",trend/long/d1,1.71,FAIL,5/10,0.0202,0.3,0.64,-0.42,0.3,0.73,2.78,5398.0,G2_holdout;G3_stability;G4_evidence
