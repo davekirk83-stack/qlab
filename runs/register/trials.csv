@@ -478,3 +478,137 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-11-29,GapFade,filt=brake side=long exit=half,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,359,0.0075,,0.45,TRAIN,,293,src/engine/retest_intraday.py
 2026-11-29,GapFade,filt=calm side=both exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,863,-0.0449,,-1.39,TRAIN,,293,src/engine/retest_intraday.py
 2026-11-29,GapFade,filt=calm side=both exit=half,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,863,-0.0605,,-2.17,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,GapFade,filt=calm side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,358,0.0045,,0.28,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,GapFade,filt=calm side=long exit=half,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,358,-0.0065,,-0.28,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,GapFade,best: filt=brake side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,2016-2026,IG spread 0.87bp,582,-0.0002,0.03,0.11,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=none side=both exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,7096,-0.18,,-1.77,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=none side=both exit=nobe,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,6996,-0.1484,,-1.18,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=none side=both exit=wide,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,5982,-0.1287,,-1.44,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=none side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3886,-0.0232,,-0.03,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=none side=long exit=nobe,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3841,-0.0048,,0.3,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=none side=long exit=wide,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3348,0.0231,,0.69,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=trend side=both exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3920,-0.1318,,-1.71,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=trend side=both exit=nobe,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3879,-0.1308,,-1.64,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=trend side=both exit=wide,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3407,-0.0916,,-1.25,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=trend side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,2608,-0.0561,,-1.02,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=trend side=long exit=nobe,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,2589,-0.0479,,-0.75,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=trend side=long exit=wide,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,2227,-0.0251,,-0.4,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=brake side=both exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,6635,-0.1108,,-0.94,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=brake side=both exit=nobe,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,6548,-0.0638,,-0.26,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=brake side=both exit=wide,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,5568,-0.0505,,-0.33,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=brake side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3661,0.0182,,0.63,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=brake side=long exit=nobe,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3626,0.0439,,1.05,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=brake side=long exit=wide,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3145,0.0672,,1.34,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=calm side=both exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,6795,-0.1497,,-1.31,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=calm side=both exit=nobe,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,6700,-0.1174,,-0.79,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=calm side=both exit=wide,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,5712,-0.1001,,-0.97,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=calm side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3732,0.0103,,0.51,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=calm side=long exit=nobe,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3690,0.026,,0.77,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,filt=calm side=long exit=wide,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,3211,0.0524,,1.24,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Ignition,best: filt=brake side=long exit=wide,US Tech 100,Alpaca SIP 1m->5m,2016-2026,IG spread 0.87bp,5029,0.021,0.21,0.72,FAIL,G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=none side=both exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,433,-0.0067,,-0.12,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=none side=both exit=t2,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,408,0.0094,,0.38,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=none side=both exit=hold,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,433,-0.0085,,-0.18,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=none side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,178,-0.0101,,-0.4,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=none side=long exit=t2,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,179,-0.011,,-0.4,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=none side=long exit=hold,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,178,-0.0119,,-0.49,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=trend side=both exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,160,-0.0059,,-0.28,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=trend side=both exit=t2,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,158,-0.0051,,-0.15,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=trend side=both exit=hold,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,160,-0.0024,,-0.07,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=trend side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,116,-0.018,,-1.21,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=trend side=long exit=t2,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,117,-0.0164,,-1.02,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=trend side=long exit=hold,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,116,-0.0166,,-1.09,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=brake side=both exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,404,-0.0025,,0.01,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=brake side=both exit=t2,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,381,0.0306,,0.92,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=brake side=both exit=hold,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,404,-0.0054,,-0.1,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=brake side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,161,-0.0116,,-0.6,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=brake side=long exit=t2,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,162,-0.0036,,-0.1,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=brake side=long exit=hold,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,161,-0.0145,,-0.76,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=calm side=both exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,393,-0.0106,,-0.32,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=calm side=both exit=t2,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,370,-0.0008,,0.09,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=calm side=both exit=hold,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,393,-0.0138,,-0.44,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=calm side=long exit=base,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,155,-0.0198,,-1.09,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=calm side=long exit=t2,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,156,-0.0217,,-1.08,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,filt=calm side=long exit=hold,US Tech 100,Alpaca SIP 1m->5m,train 2016-2022,IG spread 0.87bp,155,-0.0229,,-1.29,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,Spike,best: filt=brake side=both exit=t2,US Tech 100,Alpaca SIP 1m->5m,2016-2026,IG spread 0.87bp,572,0.0212,0.27,0.88,FAIL,G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=none side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1313,0.0312,,1.06,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=none side=both exit=t2,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1313,0.0367,,1.2,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=none side=both exit=be,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1313,0.0356,,1.2,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=none side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,730,0.0121,,0.67,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=none side=long exit=t2,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,730,0.0136,,0.74,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=none side=long exit=be,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,730,0.0144,,0.77,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=trend side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,696,0.0399,,1.93,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=trend side=both exit=t2,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,696,0.043,,2.04,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=trend side=both exit=be,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,696,0.0426,,2.07,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=trend side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,484,0.0213,,1.39,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=trend side=long exit=t2,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,484,0.0259,,1.65,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=trend side=long exit=be,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,484,0.0236,,1.54,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=brake side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1281,0.0359,,1.19,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=brake side=both exit=t2,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1281,0.0413,,1.32,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=brake side=both exit=be,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1281,0.0403,,1.33,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=brake side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,715,0.0157,,0.84,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=brake side=long exit=t2,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,715,0.0172,,0.91,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=brake side=long exit=be,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,715,0.018,,0.94,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=calm side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1272,0.0349,,1.19,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=calm side=both exit=t2,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1272,0.0404,,1.33,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=calm side=both exit=be,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1272,0.0393,,1.34,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=calm side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,712,0.0144,,0.79,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=calm side=long exit=t2,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,712,0.0159,,0.87,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,filt=calm side=long exit=be,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,712,0.0167,,0.89,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,WVB,best: filt=trend side=both exit=be,US500,Alpaca SIP 1m->5m,2016-2026,IG spread 1.2bp,1108,0.0347,0.57,2.12,FAIL,G2_holdout;G4_evidence,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=none side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,568,-0.0577,,-3.02,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=none side=both exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,568,-0.0627,,-3.02,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=none side=both exit=half,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,568,-0.0481,,-3.25,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=none side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,272,-0.0326,,-2.27,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=none side=long exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,272,-0.0382,,-2.5,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=none side=long exit=half,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,272,-0.0211,,-1.83,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=trend side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,307,-0.0365,,-2.51,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=trend side=both exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,307,-0.0397,,-2.39,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=trend side=both exit=half,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,307,-0.0262,,-2.18,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=trend side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,210,-0.026,,-2.63,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=trend side=long exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,210,-0.0328,,-2.96,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=trend side=long exit=half,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,210,-0.0177,,-1.96,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=brake side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,559,-0.0711,,-4.22,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=brake side=both exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,559,-0.076,,-4.07,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=brake side=both exit=half,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,559,-0.0566,,-3.97,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=brake side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,267,-0.0396,,-3.2,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=brake side=long exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,267,-0.0452,,-3.36,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=brake side=long exit=half,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,267,-0.0279,,-2.58,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=calm side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,553,-0.0521,,-2.83,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=calm side=both exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,553,-0.0599,,-3.07,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=calm side=both exit=half,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,553,-0.0529,,-3.51,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=calm side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,267,-0.0277,,-1.97,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=calm side=long exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,267,-0.0333,,-2.22,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,filt=calm side=long exit=half,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,267,-0.0255,,-2.34,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,OpenFade,best of grid,US500,,2016-2026,,,,,,FAIL,no variant positive on train,293,
+2026-11-29,LastHalfHour,filt=none side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1724,-0.0499,,-1.85,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=none side=both exit=late,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1720,0.0042,,0.24,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=none side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,946,-0.0354,,-1.78,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=none side=long exit=late,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,953,-0.0082,,-0.44,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=trend side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,878,-0.0296,,-2.05,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=trend side=both exit=late,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,906,-0.0027,,-0.14,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=trend side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,643,-0.0211,,-2.95,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=trend side=long exit=late,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,660,-0.0097,,-1.57,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=brake side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1675,-0.054,,-2.77,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=brake side=both exit=late,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1671,0.0062,,0.39,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=brake side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,923,-0.0453,,-3.52,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=brake side=long exit=late,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,933,-0.0152,,-1.31,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=calm side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1633,-0.0634,,-3.99,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=calm side=both exit=late,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1630,-0.0141,,-0.96,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=calm side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,897,-0.041,,-3.41,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,filt=calm side=long exit=late,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,903,-0.0161,,-1.69,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,LastHalfHour,best: filt=brake side=both exit=late,US500,Alpaca SIP 1m->5m,2016-2026,IG spread 1.2bp,2634,-0.0193,-0.49,-1.42,FAIL,G1_profit;G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=none side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1369,-0.1597,,-3.85,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=none side=both exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1369,-0.1556,,-3.47,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=none side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,835,-0.0954,,-2.82,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=none side=long exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,835,-0.0853,,-2.42,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=trend side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,835,-0.0949,,-2.7,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=trend side=both exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,835,-0.0904,,-2.44,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=trend side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,566,-0.0531,,-1.98,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=trend side=long exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,566,-0.0433,,-1.57,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=brake side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1324,-0.1562,,-3.88,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=brake side=both exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1324,-0.1538,,-3.55,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=brake side=long exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,808,-0.0867,,-2.75,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=brake side=long exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,808,-0.0781,,-2.35,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=calm side=both exit=base,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1290,-0.1644,,-4.22,TRAIN,,293,src/engine/retest_intraday.py
+2026-11-29,VWAPFade,filt=calm side=both exit=eod,US500,Alpaca SIP 1m->5m,train 2016-2022,IG spread 1.2bp,1290,-0.1601,,-3.83,TRAIN,,293,src/engine/retest_intraday.py
