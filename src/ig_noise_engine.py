@@ -64,7 +64,11 @@ def decide(d5, end_minute, day, cur_side):
     mv = (C.loc[hist, end_minute] / O.reindex(hist) - 1).abs().dropna()
     if len(mv) < 10: return None, "too few history points"
     sig = float(mv.mean()); pc = float(last.loc[prior[-1]]); op = float(O.loc[day])
-    if BRAKE and abs(pc / float(last.loc[prior[-2]]) - 1) > 0.03: return None, "brake: yesterday's move was over 3% - sitting out today (doc 290)"
+    try:                                                                    # checker 29 Nov: only compare consecutive NYSE sessions
+        import exchange_calendars as xc
+        consec = xc.get_calendar("XNYS").previous_session(pd.Timestamp(prior[-1])).date() == prior[-2]
+    except Exception: consec = True
+    if BRAKE and consec and abs(pc / float(last.loc[prior[-2]]) - 1) > 0.03: return None, "brake: yesterday's move was over 3% - sitting out today (doc 290)"
     today = x[x.day == day]; today = today[today.end <= end_minute]
     if not len(today) or today.end.iloc[-1] != end_minute: return None, "decision bar missing"
     cl = float(today.close.iloc[-1]); twap = float(((today.high + today.low + today.close) / 3).mean())
