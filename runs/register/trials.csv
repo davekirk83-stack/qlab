@@ -5546,3 +5546,17 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-11-30,month-end rebalancing fade,th=0.04 win=day,US Tech 100,Alpaca SIP 1m,train 2016-2022,IG 0.87bp,45,,,0.17,TRAIN,,299,src/engine/month_end_rebalance.py
 2026-11-30,month-end rebalancing fade,th=0.04 win=hour,US Tech 100,Alpaca SIP 1m,train 2016-2022,IG 0.87bp,45,,,-0.88,TRAIN,,299,src/engine/month_end_rebalance.py
 2026-11-30,month-end rebalancing fade,best th=0.02 win=day,US Tech 100,,2016-2026,,97,0.0104,0.35,,FAIL,G4_evidence;G5_sample,299,src/engine/month_end_rebalance.py
+2026-11-30,overnight long,nights=all filt=none,US Tech 100,Alpaca SIP 1m sessions,train 2016-2022,IG 0.87bp + 1.9bp/night,1762,,,0.2,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=all filt=trend,US Tech 100,Alpaca SIP 1m sessions,train 2016-2022,IG 0.87bp + 1.9bp/night,1232,,,1.38,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=all filt=calm,US Tech 100,Alpaca SIP 1m sessions,train 2016-2022,IG 0.87bp + 1.9bp/night,1252,,,1.1,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=weekdays filt=none,US Tech 100,Alpaca SIP 1m sessions,train 2016-2022,IG 0.87bp + 1.9bp/night,1382,,,1.69,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=weekdays filt=trend,US Tech 100,Alpaca SIP 1m sessions,train 2016-2022,IG 0.87bp + 1.9bp/night,969,,,2.43,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=weekdays filt=calm,US Tech 100,Alpaca SIP 1m sessions,train 2016-2022,IG 0.87bp + 1.9bp/night,980,,,2.22,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,best: weekdays/trend,US Tech 100,,2016-2026,,1665,0.0742,1.08,2.85,PASS,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=all filt=none,US500,Alpaca SIP 1m sessions,train 2016-2022,IG 1.2bp + 1.9bp/night,1762,,,-0.37,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=all filt=trend,US500,Alpaca SIP 1m sessions,train 2016-2022,IG 1.2bp + 1.9bp/night,1229,,,1.15,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=all filt=calm,US500,Alpaca SIP 1m sessions,train 2016-2022,IG 1.2bp + 1.9bp/night,1240,,,0.51,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=weekdays filt=none,US500,Alpaca SIP 1m sessions,train 2016-2022,IG 1.2bp + 1.9bp/night,1382,,,0.93,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=weekdays filt=trend,US500,Alpaca SIP 1m sessions,train 2016-2022,IG 1.2bp + 1.9bp/night,966,,,1.81,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,nights=weekdays filt=calm,US500,Alpaca SIP 1m sessions,train 2016-2022,IG 1.2bp + 1.9bp/night,973,,,1.53,TRAIN,,300,src/engine/overnight_nasdaq.py
+2026-11-30,overnight long,best: weekdays/trend,US500,,2016-2026,,1671,0.0403,0.85,2.25,FAIL,,300,src/engine/overnight_nasdaq.py
