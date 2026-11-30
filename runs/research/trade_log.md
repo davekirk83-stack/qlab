@@ -13,3 +13,10 @@ Columns: venue engine market side | entry (UTC, session) | result pts / £ | bes
 - DEMO range GBPUSD long | 15:30 US | −9.3 / −£0.28 (weekend flat) | MFE 3.5 | MAE 12.9 | held 4h40m into the weekend close | after exit −0.8.
 
 Today's lesson: both ignition winners hit their IG limits early (35–36 min to MFE); on the demo the move ran another 141 pts after the limit, live it reversed 52 — no case yet for widening the limit, keep logging. Late-US ignition entries (20:15) have little time to work before the session-end exit.
+
+## 2026-11-30 (Mon)
+
+- No live trades closed today (ignition, wvb, TPS paused; account £384.96, all books −£114.53; ledgers −£121.15, gap £6.62 within tolerance).
+- DEMO range GBPUSD long | 11:45 London | −1.6 pts / −£0.24 (break) | MFE 5.2, kept 0% | MAE 0.1 | WINNER TURNED LOSER (up 5.2 at 5 min, gave it all back and closed −1.6 at 10 min) | after exit −22.7 → the break exit saved a much bigger loss.
+
+Today's lesson: the range ladder's quick +5 then reversal repeats Friday's USDJPY pattern — a small breakeven/partial take at ~+3–5 pts would have turned both into scratches; keep logging before changing.
