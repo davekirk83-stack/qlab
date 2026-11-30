@@ -5494,3 +5494,55 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-11-30,noise momentum Germany 40,vm=1.5 stop=vwap,Germany 40,,train 2020-2023,,,,,1.84,TRAIN,,298,src/engine/nm_dax.py
 2026-11-30,noise momentum Germany 40,vm=1.5 stop=band,Germany 40,,train 2020-2023,,,,,1.84,TRAIN,,298,src/engine/nm_dax.py
 2026-11-30,noise momentum Germany 40,best: vm=1.5 stop=vwap,Germany 40,,2020-2026,,1223,0.0311,0.55,1.65,FAIL,,298,src/engine/nm_dax.py
+2026-11-30,US open leads Europe close,W=15 th=0.0,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,-0.57,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0025,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,-0.19,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,-0.89,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0025,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,-1.31,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,0.11,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0025,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,-0.3,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,best: W=60 th=0.0,Germany 40,,2020-2026,,143,0.0026,0.5,0.39,FAIL,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,1.84,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0025,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,1.39,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,-0.05,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0025,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,0.99,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,-1.25,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0025,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,-0.08,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,best: W=15 th=0.0,FTSE 100,,2020-2026,,10,0.0013,5.61,1.03,FAIL,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,0.18,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0025,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,0.43,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,-2.24,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0025,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,-1.56,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,2.57,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0025,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,1.13,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,best: W=60 th=0.0,France 40,,2020-2026,,14,0.0014,4.12,0.95,FAIL,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,-0.6,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0025,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,0.67,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,-0.18,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0025,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,-0.3,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,0.3,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0025,Germany 40,Dukascopy 1m,train 2020-2023,IG 0.7bp,,,,0.49,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,best: W=15 th=0.0025,Germany 40,,2020-2026,,745,0.0023,0.07,0.19,FAIL,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,-0.2,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0025,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,1.37,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,-0.88,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0025,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,-0.58,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,-0.26,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0025,FTSE 100,Dukascopy 1m,train 2020-2023,IG 1.2bp,,,,-0.4,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,best: W=15 th=0.0025,FTSE 100,,2020-2026,,742,0.0096,0.22,0.65,FAIL,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,-0.67,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=15 th=0.0025,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,0.95,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,-0.95,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=30 th=0.0025,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,-0.81,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,-0.82,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,W=60 th=0.0025,France 40,Dukascopy 1m,train 2020-2023,IG 1.3bp,,,,-0.65,TRAIN,,299,src/engine/us_lead_europe.py
+2026-11-30,US open leads Europe close,best: W=15 th=0.0025,France 40,,2020-2026,,750,0.0075,0.17,0.5,FAIL,,299,src/engine/us_lead_europe.py
+2026-11-30,month-end rebalancing fade,th=0.02 win=day,US500,Alpaca SIP 1m,train 2016-2022,IG 1.2bp,54,,,-0.54,TRAIN,,299,src/engine/month_end_rebalance.py
+2026-11-30,month-end rebalancing fade,th=0.02 win=hour,US500,Alpaca SIP 1m,train 2016-2022,IG 1.2bp,54,,,-0.97,TRAIN,,299,src/engine/month_end_rebalance.py
+2026-11-30,month-end rebalancing fade,th=0.04 win=day,US500,Alpaca SIP 1m,train 2016-2022,IG 1.2bp,29,,,-0.06,TRAIN,,299,src/engine/month_end_rebalance.py
+2026-11-30,month-end rebalancing fade,th=0.04 win=hour,US500,Alpaca SIP 1m,train 2016-2022,IG 1.2bp,29,,,-0.24,TRAIN,,299,src/engine/month_end_rebalance.py
+2026-11-30,month-end rebalancing fade,best th=0.04 win=day,US500,,2016-2026,,44,-0.0011,-0.05,,FAIL,G1_profit;G3_stability;G4_evidence;G5_sample,299,src/engine/month_end_rebalance.py
+2026-11-30,month-end rebalancing fade,th=0.02 win=day,US Tech 100,Alpaca SIP 1m,train 2016-2022,IG 0.87bp,60,,,0.72,TRAIN,,299,src/engine/month_end_rebalance.py
+2026-11-30,month-end rebalancing fade,th=0.02 win=hour,US Tech 100,Alpaca SIP 1m,train 2016-2022,IG 0.87bp,60,,,-0.92,TRAIN,,299,src/engine/month_end_rebalance.py
+2026-11-30,month-end rebalancing fade,th=0.04 win=day,US Tech 100,Alpaca SIP 1m,train 2016-2022,IG 0.87bp,45,,,0.17,TRAIN,,299,src/engine/month_end_rebalance.py
+2026-11-30,month-end rebalancing fade,th=0.04 win=hour,US Tech 100,Alpaca SIP 1m,train 2016-2022,IG 0.87bp,45,,,-0.88,TRAIN,,299,src/engine/month_end_rebalance.py
+2026-11-30,month-end rebalancing fade,best th=0.02 win=day,US Tech 100,,2016-2026,,97,0.0104,0.35,,FAIL,G4_evidence;G5_sample,299,src/engine/month_end_rebalance.py
