@@ -1,0 +1,40 @@
+name: alpaca-flow
+# doc 301 (AuclairsDad rebuild): real Nasdaq order flow from QQQ trades (Alpaca SIP), 1-min buy/sell volume. Data only, no orders.
+# One job per year, one at a time (the Alpaca rate limit is per key); each month is committed as soon as it is built, so a re-run resumes.
+on:
+  workflow_dispatch:
+    inputs:
+      years: { description: "JSON list of years", default: "[2026,2025,2024,2023,2022,2021,2020,2019,2018,2017,2016]" }
+      sym: { description: "symbol", default: "QQQ" }
+permissions: { contents: write }
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix: { year: "${{ fromJSON(github.event.inputs.years) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy exchange_calendars
+      - name: Build and commit month by month
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          SYM: ${{ github.event.inputs.sym }}
+          YEAR: ${{ matrix.year }}
+        run: |
+          git config user.name "alpaca-flow"; git config user.email "alpaca@users.noreply.github.com"
+          python src/alpaca_flow.py &
+          PID=$!
+          while kill -0 $PID 2>/dev/null; do
+            sleep 300
+            git add -f data_alpaca/flow/*.csv.gz 2>/dev/null && git commit -qm "QQQ order flow ${{ matrix.year }} (partial)" && for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done || true
+          done
+          wait $PID; S=$?
+          git add -f data_alpaca/flow/*.csv.gz 2>/dev/null; git commit -qm "QQQ order flow ${{ matrix.year }}" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done
+          exit $S
