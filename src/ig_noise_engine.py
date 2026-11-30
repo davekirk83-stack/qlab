@@ -86,7 +86,11 @@ def decide(d5, end_minute, day, cur_side):
 
 class NoiseEngine:
     def __init__(self, ig, ccy, dry, gov, range_engine, book, notional_fn, name="NQ"):
-        if LIVE: raise SystemExit("noise engine is DEMO ONLY until it passes the promotion rule (2 weeks, 20+ trades, inside the backtest range)")
+        if LIVE:   # doc 297 (DK 30 Nov 16:58 "Yes okay then"): live only once "noise" is in config/live_pot.json intraday engines and not paused
+            import live_limits as L
+            if "noise" not in [e.lower() for e in L.engines("intraday")]: raise SystemExit("noise engine: not in the live intraday engines (config/live_pot.json)")
+            pz, why = L.paused("noise")
+            if pz: raise SystemExit(f"noise engine paused on live: {why}")
         self.ig, self.ccy, self.dry, self.gov, self.eng, self.beq, self.notional_fn, self.name = ig, ccy, dry, gov, range_engine, book, notional_fn, name
         self.st = json.load(open(STATE)) if os.path.exists(STATE) else {}
         self.st.setdefault("pos", None)

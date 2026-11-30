@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q trading-ig pandas numpy
+      - run: pip install -q trading-ig pandas numpy exchange_calendars
       - name: Run (LIVE account; secrets never printed)
         env:
           IG_USERNAME: ${{ secrets.IG_USERNAME_LIVE || secrets.IG_USERNAME }}   # DK 4 Nov: live login is in IG_USERNAME / IG_PASSWORD
@@ -74,6 +74,7 @@ jobs:
           ADSTACK_ON: ${{ vars.IG_ADSTACK_LIVE_ENABLED == 'true' && '1' || '0' }}
           WVB_ON: ${{ vars.IG_WVB_LIVE_ENABLED == 'true' && '1' || '0' }}
           IG_WVB_LIVE: "1"
+          IG_NOISE: "1"                     # doc 297: noise momentum on US Tech 100 - only trades once "noise" is in config/live_pot.json intraday engines (minimum stake at this pot size)
           IG_SPIKE: "NQ,US500"              # 27 Nov audit (doc 269): US500 restored — the removal used the wrong unit (per spike range, not R); in R both markets are noise at n<35. doc 194: spike continuation engine (doc 191) on live, minimum stakes, 2% risk cap
           IG_SHOCK_PAUSE: "NQ,FTSE"         # doc 190 S1 / 191: no ladder rungs against an abnormal 15-min bar for 2h (as on the demo)
           IG_GOV_SPLIT: "1"                 # doc 189: each engine/market its own 8 trades a day; Ignition cap in points, ladders in £
