@@ -143,6 +143,12 @@ class Runner:
                 from ig_noise_engine import NoiseEngine
                 self.noise = NoiseEngine(self.ig, self.ccy, dry, self.state, self.engine, self.beq, self.open_notional, "NQ")
             except BaseException: log("noise engine failed to start:", traceback.format_exc()); self.noise = None
+        self.overnight = None
+        if os.environ.get("IG_OVERNIGHT", "") == "1" and self.engine:   # doc 300: overnight Nasdaq (close -> next open, weeknights, above the 200-day)
+            try:
+                from ig_overnight_engine import OvernightEngine
+                self.overnight = OvernightEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(self.engine.mkt["NQ"]["epic"], "DAY", 220, "NQ_daily"), "NQ")
+            except BaseException: log("overnight engine failed to start:", traceback.format_exc()); self.overnight = None
         self.news = None
         if os.environ.get("IG_NEWS", "1") == "1":
             try: self.news = NewsFade(self.ig, EPIC, self.expiry, self.ccy, dry, self.state, self.beq, self.min_size, log, notional_fn=self.open_notional)
@@ -161,7 +167,7 @@ class Runner:
         os.makedirs(f"{OUT}/hist_cache", exist_ok=True); f = f"{OUT}/hist_cache/{epic.replace('.', '_')}_{res}.csv"; cols = ["open", "high", "low", "close", "vol", "delta", "spread"]
         try: c = pd.read_csv(f, index_col=0); c.index = pd.to_datetime(c.index, utc=True)
         except Exception: c = pd.DataFrame(columns=cols)
-        step = pd.Timedelta(res.replace("Min", "min")) if "Min" in res else pd.Timedelta("1h")
+        step = pd.Timedelta(res.replace("Min", "min")) if "Min" in res else pd.Timedelta("1D") if res == "DAY" else pd.Timedelta("1h")
         need = n if not len(c) else int(min(n, max(3, (utcnow() - c.index[-1]) / step + 2)))
         fresh = pd.DataFrame(columns=cols)
         try: fresh = self._rest_fetch(epic, res, need)
@@ -230,6 +236,9 @@ class Runner:
         if getattr(self, "noise", None):
             try: self.noise.on_bar5(epic, c)
             except Exception: log("noise engine error:", traceback.format_exc())
+        if getattr(self, "overnight", None):
+            try: self.overnight.on_bar5(epic, c)
+            except Exception: log("overnight engine error:", traceback.format_exc())
         if epic != EPIC: return
         log(f"bar {c['ts']:%H:%M} o {c['open']:.1f} h {c['high']:.1f} l {c['low']:.1f} c {c['close']:.1f} ticks {c['vol']} delta {c['delta']:+.0f}")
         row = pd.DataFrame([dict(open=c["open"], high=c["high"], low=c["low"], close=c["close"], vol=c["vol"], delta=c["delta"], spread=c["spread_sum"]/max(c["vol"], 1))], index=[pd.Timestamp(c["ts"])])
@@ -445,7 +454,9 @@ class Runner:
             except Exception: pass
             other |= {v["pos"]["deal_id"] for v in self.state.get("news", {}).values() if v.get("pos")}
             for f, get in ((f"{OUT}/wvb_state.json", lambda st: [m.get("pos") for m in st.values() if isinstance(m, dict)]),     # doc 228: the Williams breakout's positions
-                           (f"{OUT}/spike_state.json", lambda st: list((st.get("pos") or {}).values()))):                     # the spike engine's positions
+                           (f"{OUT}/spike_state.json", lambda st: list((st.get("pos") or {}).values())),                      # the spike engine's positions
+                           (f"{OUT}/noise_state.json", lambda st: [st.get("pos")]),                                           # doc 300 fix: noise momentum's position
+                           (f"{OUT}/overnight_state.json", lambda st: [st.get("pos")])):                                      # doc 300: the overnight Nasdaq position
                 try: other |= {p.get("deal_id") for p in get(json.load(open(f))) if p}
                 except FileNotFoundError: pass
                 except Exception as e: log(f"{f} unreadable — not adopting any unknown position:", e); return
