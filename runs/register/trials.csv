@@ -5416,3 +5416,32 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-11-30,stack core: NM + WVB (US Tech 100),sum of sleeves,US Tech 100 (+US500 S3/ONF),,2016-2026,,,0.258,1.64,5.89,PASS,,294,src/engine/stack_book.py
 2026-11-30,stack core + overnight: + ONF + S3,sum of sleeves,US Tech 100 (+US500 S3/ONF),,2016-2026,,,0.3726,1.7,6.93,PASS,,294,src/engine/stack_book.py
 2026-11-30,stack full stack: + TOM + pre-holiday,sum of sleeves,US Tech 100 (+US500 S3/ONF),,2016-2026,,,0.4345,1.68,6.78,PASS,,294,src/engine/stack_book.py
+2026-11-30,equity-index dip book,Bollinger long none,10 equity indices,Alpaca 1Day ETF proxy,2016-2026,IG spread + funding,457,0.0294,0.32,1.75,FAIL,G4_evidence,295,src/engine/improve_dipbook.py
+2026-11-30,equity-index dip book,Bollinger long calm,10 equity indices,Alpaca 1Day ETF proxy,2016-2026,IG spread + funding,396,0.0352,0.64,2.83,PASS,all gates,295,src/engine/improve_dipbook.py
+2026-11-30,equity-index dip book,Dip long none,10 equity indices,Alpaca 1Day ETF proxy,2016-2026,IG spread + funding,1271,0.0063,0.11,0.56,FAIL,G3_stability;G4_evidence,295,src/engine/improve_dipbook.py
+2026-11-30,equity-index dip book,Dip long calm,10 equity indices,Alpaca 1Day ETF proxy,2016-2026,IG spread + funding,1108,0.0156,0.33,1.33,FAIL,G4_evidence,295,src/engine/improve_dipbook.py
+2026-11-30,NM gated,"(1.0, 'none')",US500,,train 2016-2022,IG 1.2bp,1563,,,2.45,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,NM gated,"(1.0, 'high')",US500,,train 2016-2022,IG 1.2bp,703,,,2.33,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,NM gated,"(1.25, 'none')",US500,,train 2016-2022,IG 1.2bp,1178,,,3.19,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,NM gated,"(1.25, 'high')",US500,,train 2016-2022,IG 1.2bp,521,,,2.79,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,NM gated,"best: (1.25, 'none')",US500,,2016-2026,,1927,0.0459,0.83,2.85,FAIL,G2_holdout,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.3, 'none')",US500,,train 2016-2022,IG 1.2bp,1656,,,1.16,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.3, 'trend')",US500,,train 2016-2022,IG 1.2bp,1063,,,1.24,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.3, 'calm')",US500,,train 2016-2022,IG 1.2bp,1581,,,1.38,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.5, 'none')",US500,,train 2016-2022,IG 1.2bp,1313,,,1.06,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.5, 'trend')",US500,,train 2016-2022,IG 1.2bp,696,,,1.93,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.5, 'calm')",US500,,train 2016-2022,IG 1.2bp,1272,,,1.19,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.7, 'none')",US500,,train 2016-2022,IG 1.2bp,943,,,1.0,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.7, 'trend')",US500,,train 2016-2022,IG 1.2bp,460,,,2.36,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.7, 'calm')",US500,,train 2016-2022,IG 1.2bp,919,,,1.12,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"best: (0.7, 'trend')",US500,,2016-2026,,752,0.0165,0.44,1.53,FAIL,G2_holdout;G4_evidence,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.3, 'none')",Russell 2000,,train 2016-2022,IG 1.3bp,1687,,,0.96,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.3, 'trend')",Russell 2000,,train 2016-2022,IG 1.3bp,1039,,,-0.05,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.3, 'calm')",Russell 2000,,train 2016-2022,IG 1.3bp,1649,,,1.12,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.5, 'none')",Russell 2000,,train 2016-2022,IG 1.3bp,1367,,,1.49,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.5, 'trend')",Russell 2000,,train 2016-2022,IG 1.3bp,709,,,0.19,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.5, 'calm')",Russell 2000,,train 2016-2022,IG 1.3bp,1351,,,1.62,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.7, 'none')",Russell 2000,,train 2016-2022,IG 1.3bp,981,,,0.51,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.7, 'trend')",Russell 2000,,train 2016-2022,IG 1.3bp,476,,,0.13,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"(0.7, 'calm')",Russell 2000,,train 2016-2022,IG 1.3bp,976,,,0.57,TRAIN,,295,src/engine/improve_intraday.py
+2026-11-30,WVB tuned,"best: (0.5, 'calm')",Russell 2000,,2016-2026,,2116,0.0183,0.25,0.86,FAIL,G2_holdout;G3_stability;G4_evidence,295,src/engine/improve_intraday.py

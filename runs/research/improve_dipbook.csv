@@ -1,0 +1,5 @@
+rule,train_t,annual,sharpe,sharpe_in,sharpe_out,windows_pos,t_month,t_needed,trades,mkts_positive,verdict,failed
+Bollinger long calm,2.0,0.0352,0.64,0.63,0.68,0.85,2.83,2.3,396,10/10,PASS,
+Dip long calm,0.84,0.0156,0.33,0.31,0.4,0.65,1.33,2.3,1108,9/10,FAIL,G4_evidence
+Bollinger long none,0.83,0.0294,0.32,0.22,0.74,0.8,1.75,2.3,457,10/10,FAIL,G4_evidence
+Dip long none,-0.06,0.0063,0.11,0.01,0.48,0.62,0.56,2.3,1271,6/10,FAIL,G3_stability;G4_evidence
