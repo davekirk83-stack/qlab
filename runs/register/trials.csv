@@ -5477,3 +5477,20 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-11-30,NM carry,never,US Tech 100,Alpaca SIP 1m->5m + 1Day,2016-2026,IG 0.87bp + 1.9bp/night,,0.1325,1.65,5.56,PASS,,296,src/engine/nm_carry.py
 2026-11-30,NM carry,every long close,US Tech 100,Alpaca SIP 1m->5m + 1Day,2016-2026,IG 0.87bp + 1.9bp/night,,0.15,1.63,6.04,PASS,,296,src/engine/nm_carry.py
 2026-11-30,NM carry,long close after +0.5% day,US Tech 100,Alpaca SIP 1m->5m + 1Day,2016-2026,IG 0.87bp + 1.9bp/night,,0.1505,1.64,6.11,PASS,,296,src/engine/nm_carry.py
+2026-11-30,noise momentum own session,live rule,Germany 40,Dukascopy 1m->5m XETR session,2020-2026,IG 0.7bp,1909,0.0372,0.54,1.54,FAIL,,298,src/engine/nm_local.py
+2026-11-30,noise momentum own session,live rule,FTSE 100,Dukascopy 1m->5m XLON session,2020-2026,IG 1.2bp,1940,-0.0127,-0.17,-0.48,FAIL,,298,src/engine/nm_local.py
+2026-11-30,noise momentum own session,live rule,France 40,Dukascopy 1m->5m XPAR session,2020-2026,IG 1.3bp,2041,-0.0439,-0.6,-1.8,FAIL,,298,src/engine/nm_local.py
+2026-11-30,noise momentum own session,live rule,Australia 200,Dukascopy 1m->5m XASX session,2020-2026,IG 1.3bp,735,-0.012,-0.43,-1.01,FAIL,,298,src/engine/nm_local.py
+2026-11-30,noise momentum own session,live rule,US Tech 100,Dukascopy 1m->5m XNYS session,2020-2026,IG 0.5bp,1472,0.1499,1.74,5.16,PASS,,298,src/engine/nm_local.py
+2026-11-30,noise momentum own session,live rule,US500,Dukascopy 1m->5m XNYS session,2020-2026,IG 0.7bp,1549,0.0658,1.02,2.63,FAIL,,298,src/engine/nm_local.py
+2026-11-30,noise momentum own session,live rule,Wall St,Dukascopy 1m->5m XNYS session,2020-2026,IG 0.6bp,1654,0.0034,0.09,0.21,FAIL,,298,src/engine/nm_local.py
+2026-11-30,noise momentum own session,live rule,Russell 2000,Dukascopy 1m->5m XNYS session,2020-2026,IG 1.3bp,1652,-0.0646,-0.78,-2.42,FAIL,,298,src/engine/nm_local.py
+2026-11-30,noise momentum own-session book,4 markets,portfolio,,2020-2026,,,0.0641,1.3,3.5,FAIL,,298,src/engine/nm_local.py
+2026-11-30,noise momentum own-session book ex US Tech 100,3 markets,portfolio,,2020-2026,,,0.0363,0.8,2.03,FAIL,,298,src/engine/nm_local.py
+2026-11-30,noise momentum Germany 40,vm=1.0 stop=vwap,Germany 40,,train 2020-2023,,,,,1.28,TRAIN,,298,src/engine/nm_dax.py
+2026-11-30,noise momentum Germany 40,vm=1.0 stop=band,Germany 40,,train 2020-2023,,,,,1.28,TRAIN,,298,src/engine/nm_dax.py
+2026-11-30,noise momentum Germany 40,vm=1.25 stop=vwap,Germany 40,,train 2020-2023,,,,,1.35,TRAIN,,298,src/engine/nm_dax.py
+2026-11-30,noise momentum Germany 40,vm=1.25 stop=band,Germany 40,,train 2020-2023,,,,,1.35,TRAIN,,298,src/engine/nm_dax.py
+2026-11-30,noise momentum Germany 40,vm=1.5 stop=vwap,Germany 40,,train 2020-2023,,,,,1.84,TRAIN,,298,src/engine/nm_dax.py
+2026-11-30,noise momentum Germany 40,vm=1.5 stop=band,Germany 40,,train 2020-2023,,,,,1.84,TRAIN,,298,src/engine/nm_dax.py
+2026-11-30,noise momentum Germany 40,best: vm=1.5 stop=vwap,Germany 40,,2020-2026,,1223,0.0311,0.55,1.65,FAIL,,298,src/engine/nm_dax.py
