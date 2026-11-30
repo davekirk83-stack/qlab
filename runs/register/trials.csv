@@ -5445,3 +5445,35 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-11-30,WVB tuned,"(0.7, 'trend')",Russell 2000,,train 2016-2022,IG 1.3bp,476,,,0.13,TRAIN,,295,src/engine/improve_intraday.py
 2026-11-30,WVB tuned,"(0.7, 'calm')",Russell 2000,,train 2016-2022,IG 1.3bp,976,,,0.57,TRAIN,,295,src/engine/improve_intraday.py
 2026-11-30,WVB tuned,"best: (0.5, 'calm')",Russell 2000,,2016-2026,,2116,0.0183,0.25,0.86,FAIL,G2_holdout;G3_stability;G4_evidence,295,src/engine/improve_intraday.py
+2026-11-30,noise momentum all markets,live rule,US500,Dukascopy 1m->5m NY hours,2020-2026,IG 0.7bp,1549,0.0658,1.02,2.63,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,US Tech 100,Dukascopy 1m->5m NY hours,2020-2026,IG 0.5bp,1472,0.1499,1.74,5.16,PASS,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Wall St,Dukascopy 1m->5m NY hours,2020-2026,IG 0.6bp,1654,0.0034,0.09,0.21,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Russell 2000,Dukascopy 1m->5m NY hours,2020-2026,IG 1.3bp,1652,-0.0646,-0.78,-2.42,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Germany 40,Dukascopy 1m->5m NY hours,2020-2026,IG 0.7bp,1385,-0.0023,-0.02,-0.06,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,FTSE 100,Dukascopy 1m->5m NY hours,2020-2026,IG 1.2bp,1444,-0.0369,-0.93,-2.34,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,France 40,Dukascopy 1m->5m NY hours,2020-2026,IG 1.3bp,1312,-0.0172,-0.34,-0.84,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Japan 225,Dukascopy 1m->5m NY hours,2020-2026,IG 1.8bp,1318,0.0113,0.23,0.6,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Australia 200,Dukascopy 1m->5m NY hours,2020-2026,IG 1.3bp,1347,-0.0375,-1.0,-2.49,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Hong Kong HS50,Dukascopy 1m->5m NY hours,2020-2026,IG 3.2bp,784,-0.0068,-0.16,-0.37,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Gold,Dukascopy 1m->5m NY hours,2020-2026,IG 1.1bp,1476,0.0043,0.11,0.32,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Silver,Dukascopy 1m->5m NY hours,2020-2026,IG 6.5bp,1294,-0.0578,-0.55,-1.4,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,US crude,Dukascopy 1m->5m NY hours,2020-2026,IG 4.0bp,1266,-0.0883,-0.85,-1.97,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Brent,Dukascopy 1m->5m NY hours,2020-2026,IG 4.0bp,1307,-0.0703,-0.68,-1.48,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,EUR/USD,Dukascopy 1m->5m NY hours,2020-2026,IG 0.6bp,1505,-0.0128,-0.59,-1.52,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,GBP/USD,Dukascopy 1m->5m NY hours,2020-2026,IG 0.7bp,1513,-0.0201,-0.74,-2.07,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,USD/JPY,Dukascopy 1m->5m NY hours,2020-2026,IG 0.5bp,1463,-0.0063,-0.27,-0.74,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,AUD/USD,Dukascopy 1m->5m NY hours,2020-2026,IG 0.9bp,1441,-0.0209,-0.7,-2.16,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise momentum all markets,live rule,Bitcoin,Dukascopy 1m->5m NY hours,2020-2026,IG 6.7bp,1007,0.0815,0.61,1.5,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,NM book (train-chosen),4 markets equal weight,portfolio,,2020-2026,,,0.0766,1.24,3.08,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,"NM book (train-chosen, ex US Tech 100)",3 markets equal weight,portfolio,,2020-2026,,,0.0525,0.82,2.01,FAIL,,296,src/engine/nm_all_markets.py
+2026-11-30,noise fade,mirror of live NM rule,Russell 2000,Dukascopy 1m->5m NY hours,2020-2026,IG 1.3bp,1652,-0.0022,0.01,0.04,FAIL,,296,src/engine/nm_fade.py
+2026-11-30,noise fade,mirror of live NM rule,FTSE 100,Dukascopy 1m->5m NY hours,2020-2026,IG 1.2bp,1444,-0.0141,-0.34,-0.86,FAIL,,296,src/engine/nm_fade.py
+2026-11-30,noise fade,mirror of live NM rule,Australia 200,Dukascopy 1m->5m NY hours,2020-2026,IG 1.3bp,1347,-0.014,-0.36,-0.92,FAIL,,296,src/engine/nm_fade.py
+2026-11-30,noise fade,mirror of live NM rule,Silver,Dukascopy 1m->5m NY hours,2020-2026,IG 6.5bp,1294,-0.1767,-1.95,-5.39,FAIL,,296,src/engine/nm_fade.py
+2026-11-30,noise fade,mirror of live NM rule,US crude,Dukascopy 1m->5m NY hours,2020-2026,IG 4.0bp,1266,-0.0627,-0.59,-1.4,FAIL,,296,src/engine/nm_fade.py
+2026-11-30,noise fade,mirror of live NM rule,GBP/USD,Dukascopy 1m->5m NY hours,2020-2026,IG 0.7bp,1513,-0.011,-0.4,-1.12,FAIL,,296,src/engine/nm_fade.py
+2026-11-30,noise fade,mirror of live NM rule,AUD/USD,Dukascopy 1m->5m NY hours,2020-2026,IG 0.9bp,1441,-0.0172,-0.58,-1.78,FAIL,,296,src/engine/nm_fade.py
+2026-11-30,noise fade book,7 markets equal weight,portfolio,,2020-2026,,,-0.0427,-1.42,-3.86,FAIL,,296,src/engine/nm_fade.py
+2026-11-30,NM carry,never,US Tech 100,Alpaca SIP 1m->5m + 1Day,2016-2026,IG 0.87bp + 1.9bp/night,,0.1325,1.65,5.56,PASS,,296,src/engine/nm_carry.py
+2026-11-30,NM carry,every long close,US Tech 100,Alpaca SIP 1m->5m + 1Day,2016-2026,IG 0.87bp + 1.9bp/night,,0.15,1.63,6.04,PASS,,296,src/engine/nm_carry.py
+2026-11-30,NM carry,long close after +0.5% day,US Tech 100,Alpaca SIP 1m->5m + 1Day,2016-2026,IG 0.87bp + 1.9bp/night,,0.1505,1.64,6.11,PASS,,296,src/engine/nm_carry.py
