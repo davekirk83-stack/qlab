@@ -1,7 +1,13 @@
-20:36:29 job us_close; daily sub-book £500.00, open positions 0
-20:36:31 switch_account: error.switch.accountId-must-be-different
-20:36:33 US500: Yahoo ends 2026-11-25 and IG daily bars don't overlap — using Yahoo as is
-20:36:33 NQ: market OFFLINE — skipped
-20:36:34 WALLST: market OFFLINE — skipped
-20:36:34 GOLD: market OFFLINE — skipped
-20:36:34 done; book £500.00, open []
+20:37:27 job us_close; daily sub-book £500.00, open positions 5
+20:37:29 switch_account: error.switch.accountId-must-be-different
+20:37:30 SKIP TOM US500: already holding WALLST (one US index at a time)
+20:37:30 SKIP HALLO US500: already holding WALLST (one US index at a time)
+20:37:30 S3 US500: RSI2 87.1 IBS 0.84 no context sigma 0.0206 -> no entry
+20:37:31 SKIP TOM NQ: already holding WALLST (one US index at a time)
+20:37:31 SKIP HALLO NQ: already holding WALLST (one US index at a time)
+20:37:31 S3 NQ: RSI2 83.3 IBS 0.81 no context sigma 0.0305 -> no entry
+20:37:32 OPEN TOM WALLST 0.04/pt (counted at 0.0010/pt) at 50953.4 stop 46138.3
+20:37:32 SKIP HALLO WALLST: equity-index risk would be £31.00 > 6% of the book
+20:37:32 S3 WALLST: RSI2 92.2 IBS 0.62 no context sigma 0.0154 -> no entry
+20:37:32 OPEN TOM GOLD 1.0/pt (counted at 0.0086/pt) at 3628.7 stop 3047.6
+20:37:32 done; book £500.00, open [('TPSS', 'WALLST', 0.04), ('TOM', 'DAX', 0.04), ('HALLO', 'DAX', 0.04), ('TOM', 'FTSE', 0.04), ('HALLO', 'FTSE', 0.04), ('TOM', 'WALLST', 0.04), ('TOM', 'GOLD', 1.0)]
