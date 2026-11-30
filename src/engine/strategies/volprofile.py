@@ -16,13 +16,13 @@ def profiles(x5):
         t = tp.loc[g.index]; v = g.vol.values
         if v.sum() <= 0: continue
         step = float(t.mean()) * 0.0005; b = np.round(t.values / step).astype(int)
-        s = pd.Series(v).groupby(b).sum().sort_index(); poc = int(s.idxmax())
-        lo = hi = poc; tot = s.sum(); acc = s[poc]
-        while acc < 0.7 * tot:
-            nl = s.get(lo - 1, 0); nh = s.get(hi + 1, 0)
-            if lo - 1 < s.index.min() and hi + 1 > s.index.max(): break
+        s = pd.Series(v).groupby(b).sum(); b0 = int(s.index.min()); a = np.zeros(int(s.index.max()) - b0 + 1); a[s.index.values - b0] = s.values
+        k = int(a.argmax()); lo = hi = k; tot = a.sum(); acc = a[k]
+        while acc < 0.7 * tot and (lo > 0 or hi < len(a) - 1):          # expand toward the heavier neighbour, never past the range
+            nl = a[lo - 1] if lo > 0 else -1.0; nh = a[hi + 1] if hi < len(a) - 1 else -1.0
             if nh >= nl: hi += 1; acc += nh
             else: lo -= 1; acc += nl
+        poc, lo, hi = k + b0, lo + b0, hi + b0
         out[pd.Timestamp(d)] = (poc * step, lo * step, hi * step)
     P = pd.DataFrame(out, index=["poc", "val", "vah"]).T.sort_index(); return P.shift(1)    # yesterday's profile for today
 

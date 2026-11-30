@@ -5328,3 +5328,71 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-11-29,pairs z-score,look=60 zin=2.0,EWJ/EWA,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,59,,,-1.8,TRAIN,,293,src/engine/retest_batchE.py
 2026-11-29,pairs z-score,look=60 zin=2.5,EWJ/EWA,Alpaca 1Day,train 2016-2022,IG spreads both legs + funding,34,,,-1.04,TRAIN,,293,src/engine/retest_batchE.py
 2026-11-29,pairs z-score,best: look=60 zin=2.5,EWJ/EWA,,2016-2026,,34,-0.0103,-0.19,-0.83,FAIL,G1_profit;G3_stability;G4_evidence;G5_sample,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=none side=both exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,625,,,-1.53,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=none side=both exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,450,,,-0.68,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=none side=long exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,276,,,0.18,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=none side=long exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,199,,,0.92,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=trend side=both exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,252,,,0.4,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=trend side=both exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,197,,,1.37,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=trend side=long exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,166,,,-0.15,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=trend side=long exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,126,,,0.6,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=brake side=both exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,583,,,-1.35,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=brake side=both exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,422,,,-0.68,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=brake side=long exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,250,,,0.91,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=brake side=long exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,185,,,1.47,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=calm side=both exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,601,,,-1.92,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=calm side=both exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,435,,,-1.24,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=calm side=long exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,260,,,-0.17,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=calm side=long exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,189,,,0.65,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,best: filt=brake side=long exit=poc,US Tech 100,,2016-2026,,293,0.0111,0.45,1.69,FAIL,G2_holdout;G4_evidence,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=none side=both exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,458,,,0.66,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=none side=both exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,458,,,1.36,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=none side=long exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,264,,,0.01,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=none side=long exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,264,,,0.8,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=trend side=both exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,252,,,0.56,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=trend side=both exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,252,,,0.57,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=trend side=long exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,184,,,-0.01,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=trend side=long exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,184,,,0.01,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=brake side=both exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,434,,,0.82,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=brake side=both exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,434,,,1.38,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=brake side=long exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,251,,,0.08,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=brake side=long exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,251,,,0.59,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=calm side=both exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,446,,,0.67,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=calm side=both exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,446,,,1.39,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=calm side=long exit=base,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,258,,,0.11,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=calm side=long exit=poc,US Tech 100,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 0.87bp,258,,,0.93,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,best: filt=calm side=both exit=poc,US Tech 100,,2016-2026,,682,0.0124,0.24,0.72,FAIL,G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=none side=both exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,630,,,-0.04,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=none side=both exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,443,,,0.94,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=none side=long exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,296,,,-1.58,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=none side=long exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,216,,,-0.61,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=trend side=both exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,288,,,-0.65,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=trend side=both exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,221,,,0.45,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=trend side=long exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,204,,,-1.85,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=trend side=long exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,155,,,-0.77,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=brake side=both exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,612,,,-0.27,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=brake side=both exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,432,,,0.45,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=brake side=long exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,287,,,-1.61,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=brake side=long exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,209,,,-0.56,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=calm side=both exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,603,,,0.02,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=calm side=both exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,424,,,0.94,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=calm side=long exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,284,,,-1.59,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,filt=calm side=long exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,210,,,-0.88,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VAFill,best: filt=calm side=both exit=poc,US500,,2016-2026,,674,0.0007,0.04,0.13,FAIL,G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=none side=both exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,412,,,0.15,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=none side=both exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,412,,,-0.89,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=none side=long exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,226,,,0.14,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=none side=long exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,226,,,0.23,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=trend side=both exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,206,,,-0.07,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=trend side=both exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,206,,,-0.83,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=trend side=long exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,139,,,0.32,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=trend side=long exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,139,,,0.18,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=brake side=both exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,398,,,0.29,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=brake side=both exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,398,,,-0.84,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=brake side=long exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,220,,,0.22,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=brake side=long exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,220,,,0.3,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=calm side=both exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,386,,,0.79,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=calm side=both exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,386,,,-0.36,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=calm side=long exit=base,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,214,,,0.18,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,filt=calm side=long exit=poc,US500,Alpaca SIP 1m->5m with volume,train 2016-2022,IG 1.2bp,214,,,0.25,TRAIN,,293,src/engine/retest_batchE.py
+2026-11-30,VABreak,best: filt=calm side=both exit=base,US500,,2016-2026,,631,0.0111,0.2,0.65,FAIL,G2_holdout;G3_stability;G4_evidence,293,src/engine/retest_batchE.py

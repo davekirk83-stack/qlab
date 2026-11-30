@@ -1,0 +1,5 @@
+strategy,market,best,train_t,verdict,annual,sharpe,sharpe_in,sharpe_out,windows_pos,t_month,t_needed,trades,failed
+VAFill,US Tech 100,brake/long/poc,1.47,FAIL,0.0111,0.45,0.6,0.09,0.7,1.69,2.75,293,G2_holdout;G4_evidence
+VABreak,US Tech 100,calm/both/poc,1.39,FAIL,0.0124,0.24,0.35,-0.04,0.48,0.72,2.75,682,G2_holdout;G3_stability;G4_evidence
+VAFill,US500,calm/both/poc,0.94,FAIL,0.0007,0.04,0.34,-0.68,0.51,0.13,2.75,674,G2_holdout;G3_stability;G4_evidence
+VABreak,US500,calm/both/base,0.79,FAIL,0.0111,0.2,0.4,-0.24,0.57,0.65,2.75,631,G2_holdout;G3_stability;G4_evidence

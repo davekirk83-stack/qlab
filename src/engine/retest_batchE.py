@@ -5,7 +5,7 @@ import sys, os, math, itertools, numpy as np, pandas as pd, warnings; warnings.f
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, "strategies"))
 from core import Engine, Instrument; import intraday_set as S, volprofile as VP, gates, register, retest_intraday as RI, retest_daily as RD
 def vp_bars(sym):
-    x = pd.read_csv(f"data_alpaca/{sym}_1m.csv.gz", index_col=0, parse_dates=True); x.index = pd.to_datetime(x.index, utc=True)
+    x = pd.read_csv(f"data_alpaca/{sym}_1m.csv.gz", index_col=0); x.index = pd.to_datetime(x.index, utc=True, format="ISO8601")
     return x.resample("5min", label="left", closed="left").agg({"open": "first", "high": "max", "low": "min", "close": "last", "vol": "sum"}).dropna(subset=["open"])
 rows = []
 if "vp" in sys.argv[1:] or len(sys.argv) == 1:
