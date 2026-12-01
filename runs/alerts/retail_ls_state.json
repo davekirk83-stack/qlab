@@ -1,16 +1,16 @@
 {
- "last_alert_ts": "2026-11-21T17:00Z",
- "last_alert_price": 60397.09,
+ "last_alert_ts": "2026-12-01T07:00Z",
+ "last_alert_price": 60653.63,
  "fired": true,
- "armed": true,
- "max_7d": 3.54,
- "last_ratio": 3.52,
- "last_ratio_ts": 1796065200000,
- "last_btc": 58196.99,
- "updated": "2026-11-30",
- "fired_reason": "(b) ratio 2.24 is 37% below 7d high 3.56",
- "retire_when": "BTC UTC daily close >= 66436.80 (10% above alert price)",
+ "armed": false,
+ "max_7d": 3.63,
+ "last_ratio": 2.32,
+ "last_ratio_ts": 1796108400000,
+ "last_btc": 60653.63,
+ "updated": "2026-12-01",
+ "fired_reason": "(b) ratio 2.32 (69.9% long) is 36% below 7d high 3.63 (30 Nov 21:00Z)",
+ "retire_when": "BTC UTC daily close >= 66719.00 (10% above latest alert price 60653.63)",
  "notes": "armed=true once ratio>2.6; fire (a) ratio<2.0 while armed, or (b) ratio<=0.65*max_7d; 24h cooldown",
- "last_check_note": "30 Nov 19:00Z: ratio 3.52 (77.9% long), 7d max 3.54; armed; fire (b) level 2.30. No alert. BTC 58197; retire level 66436.80 not hit (max daily close since alert 61271).",
- "b_latched": false
+ "last_check_note": "1 Dec 07:00Z: ratio 2.32 (69.9% long), 7d max 3.63; fell 36% in 10h -> ALERT (b) sent. Second alert (first 21 Nov at 60397). BTC 60654.",
+ "b_latched": true
 }
