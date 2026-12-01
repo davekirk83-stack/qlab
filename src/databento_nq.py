@@ -19,6 +19,7 @@ os.makedirs("data_nq_cache", exist_ok=True); out = []
 months = pd.date_range(s.normalize(), END, freq="MS").tolist()
 edges = [s] + [m for m in months if m > s] + [END]
 for a, b in zip(edges[:-1], edges[1:]):
+    if a >= b: continue                     # 1 Dec fix: a month edge equal to END made an empty request and crashed AFTER the paid download
     store = c.timeseries.get_range(start=a.strftime("%Y-%m-%d"), end=b.strftime("%Y-%m-%d"), **q)
     for chunk in store.to_df(count=2_000_000):
         chunk = chunk[["price", "size", "side"]]
@@ -26,6 +27,7 @@ for a, b in zip(edges[:-1], edges[1:]):
         g = pd.DataFrame({"open": chunk.price, "high": chunk.price, "low": chunk.price, "close": chunk.price, "vol": chunk["size"], "buy": buy, "sell": sell})
         r = g.resample("5min").agg({"open": "first", "high": "max", "low": "min", "close": "last", "vol": "sum", "buy": "sum", "sell": "sum"}).dropna(subset=["close"])
         out.append(r)
+    pd.concat(out).to_csv((os.environ.get("DB_OUT") or "data_nq_cache/nq_true_delta_5m.csv.gz") + ".partial.csv.gz")   # save after every month
     print(f"done {a.date()} -> {b.date()}", flush=True)
 d = pd.concat(out); d = d.groupby(level=0).agg({"open": "first", "high": "max", "low": "min", "close": "last", "vol": "sum", "buy": "sum", "sell": "sum"})
 OUTF = os.environ.get("DB_OUT") or "data_nq_cache/nq_true_delta_5m.csv.gz"
