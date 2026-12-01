@@ -420,3 +420,36 @@ New fills on 27 Nov from trades.csv:
 Both runners' last_error.txt still end `error.public-api.exceeded-account-historical-data-allowance`.
 
 Running tally (from 2026-11-05; 27 Nov signals not yet counted): ig_demo agree 2/36, mean slippage -0.46 pts over 5 fills; ig_live agree 1/42 by script (2/43 adjusted), mean slippage +1.86 pts over 8 fills (-0.6, -1.6, +1.5, +2.9, +7.4, +2.9, +1.0, +1.4). Combined 3/78 by script (4/79 adjusted) — below 50% past the 10-signal mark. (Sign convention: positive slippage = against us.)
+
+## 2026-11-27 and 2026-11-30 (NY days) — checked 2026-12-01 ~08:55 UTC
+```
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-11-27 New York
+  12:50 NY BUY  IG only    paper close       nan  IG close   26593.8  lunch
+  13:20 NY BUY  IG only    paper close       nan  IG close   26710.3  ad_no_regime
+  15:15 NY BUY  IG only    paper close       nan  IG close   26705.5  taken
+  agreement: 0/3 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+  IG fill 15:15 NY side +1: filled 26706.9 vs IG signal close 26705.5 -> +1.4 pts against us; result -2.0 pts (session_end)
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-11-27 New York
+  12:50 NY BUY  IG only    paper close       nan  IG close   26586.2  ad_no_regime
+  agreement: 0/1 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-11-30 New York
+  15:30 NY BUY  paper only paper close   27099.5  IG close       nan  IG runner was live, its feed gave no signal
+  17:20 NY SELL IG only    paper close       nan  IG close   27038.0  drift_pause
+  17:35 NY SELL IG only    paper close       nan  IG close   27036.4  drift_pause
+  17:40 NY SELL IG only    paper close       nan  IG close   27017.5  drift_pause
+  agreement: 0/4 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+  paper trade 15:30 NY side +1: +0.5 pts (be)
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-11-30 New York
+  15:30 NY BUY  paper only paper close   27099.5  IG close       nan  IG runner was live, its feed gave no signal
+  17:20 NY SELL IG only    paper close       nan  IG close   27037.4  wide_spread
+  17:35 NY SELL IG only    paper close       nan  IG close   27035.5  wide_spread
+  17:40 NY SELL IG only    paper close       nan  IG close   27017.3  wide_spread
+  agreement: 0/4 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+  paper trade 15:30 NY side +1: +0.5 pts (be)
+```
+
+27 Nov (now scored): ig_live both 0 / paper-only-while-live 0 / IG-only 3 (one taken, 15:15 NY, +1.4 pts slippage, already in tally); ig_demo both 0 / 0 / 1.
+30 Nov: both runners — both 0 / paper-only-while-live 1 (15:30 NY BUY, paper +0.5 pts be; IG feed gave no signal) / IG-only 3 SELLs (ig_live skipped drift_pause, ig_demo skipped wide_spread). No new fills on either book (ig_live trades.csv last row 27 Nov, ig_demo 27 Nov).
+Both runners' last_error.txt still end `error.public-api.exceeded-account-historical-data-allowance`.
+
+Running tally (from 2026-11-05): ig_demo agree 2/41, mean slippage -0.46 pts over 5 fills; ig_live agree 1/49 by script (2/50 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/90 by script (4/91 adjusted) — below 50% past the 10-signal mark. (Sign convention: positive slippage = against us.)
