@@ -28,5 +28,6 @@ for a, b in zip(edges[:-1], edges[1:]):
         out.append(r)
     print(f"done {a.date()} -> {b.date()}", flush=True)
 d = pd.concat(out); d = d.groupby(level=0).agg({"open": "first", "high": "max", "low": "min", "close": "last", "vol": "sum", "buy": "sum", "sell": "sum"})
-d["delta"] = d.buy - d.sell; d.to_csv("data_nq_cache/nq_true_delta_5m.csv.gz")
+OUTF = os.environ.get("DB_OUT") or "data_nq_cache/nq_true_delta_5m.csv.gz"
+d["delta"] = d.buy - d.sell; d.to_csv(OUTF)
 print(f"saved {len(d)} 5-min bars {d.index[0]} -> {d.index[-1]}; spent about ${cost:.2f} of the free credit")
