@@ -38,9 +38,9 @@ def context(b, win_bars=78 * 20):
     return X
 
 class ADFlow:
-    def __init__(self, X, paths=("breakout", "conviction"), regime=True, stop=2.0, be=1.0, trail=1.0, target=9.0, hold=36, side="both", rq=80, aq=80, loc=0.7):
+    def __init__(self, X, paths=("breakout", "conviction"), regime=True, stop=2.0, be=1.0, trail=1.0, target=9.0, hold=36, side="both", rq=80, aq=80, loc=0.7, fade=False):
         self.X, self.paths, self.regime_on = X, paths, regime; self.S, self.B, self.T, self.tgt, self.H, self.sidem = stop, be, trail, target, hold, side
-        self.A = {k: X[k].values for k in X.columns}; self.rq, self.aq, self.loc = rq, aq, loc
+        self.A = {k: X[k].values for k in X.columns}; self.rq, self.aq, self.loc, self.fade = rq, aq, loc, fade
     def on_session_start(self, c):
         self.n = 0; self.cool = 0; self.dayR = 0.0; self.reg = 0; self.setup_age = 99; self.held = 0; self.eq0 = c.equity
     def on_bar(self, c):
@@ -79,5 +79,6 @@ class ADFlow:
         elif "breakout" in self.paths and self.setup_age <= 6: path = "BRK"
         elif "conviction" in self.paths and abs(sh) >= A["ash95"][i]: path = "CNV"
         if path is None: return
+        if self.fade: side = -side; path = "FADE"                      # his 4th algo type: mean reversion where the surge exhausts
         st = cl - side * self.S * atr; tg = cl + side * self.tgt * atr
         c.place(Order(side, "market", stop=st, target=tg, risk_frac=0.01, tag=path)); self.n += 1; self.held = 0; self.cool = 3; self._atr = atr
