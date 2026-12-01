@@ -20,3 +20,11 @@ Today's lesson: both ignition winners hit their IG limits early (35–36 min to 
 - DEMO range GBPUSD long | 11:45 London | −1.6 pts / −£0.24 (break) | MFE 5.2, kept 0% | MAE 0.1 | WINNER TURNED LOSER (up 5.2 at 5 min, gave it all back and closed −1.6 at 10 min) | after exit −22.7 → the break exit saved a much bigger loss.
 
 Today's lesson: the range ladder's quick +5 then reversal repeats Friday's USDJPY pattern — a small breakeven/partial take at ~+3–5 pts would have turned both into scratches; keep logging before changing.
+
+## 2026-12-01 (Tue)
+
+- LIVE noise NQ long | 15:00 US open (10:00 NY, first live trade of the new engine) | −171.9 pts / −£1.72 (band/TWAP stop at the 10:30 NY check) | MFE +14.1, kept 0% | MAE −254.6 | went more or less straight against (not a winner turned loser) | after exit +218.8 pts to 17:30 (high +271.8) → sold within ~85 pts of the day's low; price was back above the entry by 15:55.
+- No demo trades closed today. Account £384.13, all books −£115.33; ledgers −£122.87, gap £7.54 within tolerance. ignition, wvb, TPS still paused (no new pause).
+- Note: trade_excursions.py matched 0 trades today — it does not yet read runs/ig_live/noise_trades.csv; figures above are from bars_2026-12-01.csv by hand.
+
+Today's lesson: noise's 30-minute band/TWAP exit sold the opening flush at its worst and missed a full recovery; one trade proves nothing, but log whether its exits cluster at intraday lows before changing the rule.
