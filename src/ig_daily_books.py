@@ -264,7 +264,7 @@ def gex_negative():
         root = os.environ.get("QLAB_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         f = os.path.join(root, "runs", "gex", "gex_daily.csv")
         if os.path.exists(f):
-            g = _pd.read_csv(f); g = g[g.sym == "_SPX"]
+            g = _pd.read_csv(f); g = g[(g.sym == "_SPX") & (g.net_gex_bn.abs() >= 0.01)]   # skip junk ~0 readings (1 Dec, Yahoo off-hours)
             if len(g) and (_pd.Timestamp.utcnow().tz_localize(None) - _pd.Timestamp(g.date.iloc[-1])).days <= 5: _GEX = float(g.net_gex_bn.iloc[-1]) < 0; return _GEX
         g = _pd.read_csv(os.path.join(root, "runs", "gex", "squeezemetrics_dix.csv"))
         if (_pd.Timestamp.utcnow().tz_localize(None) - _pd.Timestamp(g.date.iloc[-1])).days <= 5: _GEX = float(g.gex.iloc[-1]) < 0

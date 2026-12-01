@@ -38,8 +38,9 @@ def levels(sym):
     except Exception: S, raw = chain_yahoo(sym); src = "yahoo"
     rows = []
     for exp, cp, k, oi, iv in raw:
-        if oi <= 0 or iv <= 0 or (exp - today).days > 90 or (exp - today).days < 0: continue
+        if oi <= 0 or not 0.03 <= iv <= 5 or (exp - today).days > 90 or (exp - today).days < 0: continue   # Yahoo off-hours IVs ~0 -> junk gamma
         T = max((exp - today).days, 0.5) / 365; rows.append((exp, cp, k, oi, iv, bs_gamma(S, k, T, iv), T))
+    if len(rows) < 50: raise ValueError(f"degraded chain: only {len(rows)} usable contracts (stale IV/OI) - not recorded")
     d = pd.DataFrame(rows, columns=["exp", "cp", "k", "oi", "iv", "gamma", "T"]); sgn = np.where(d.cp == "C", 1, -1)
     d["gex"] = sgn * d.gamma * d.oi * 100 * S * S * 0.01
     by = d.groupby("k").gex.sum(); calls = d[d.cp == "C"].groupby("k").gex.sum(); puts = d[d.cp == "P"].groupby("k").gex.sum()
@@ -49,6 +50,7 @@ def levels(sym):
         tot.append(g)
     tot = np.array(tot); cross = np.where(np.diff(np.sign(tot)) != 0)[0]
     flip = float(grid[cross[np.argmin(abs(grid[cross] - S))]]) if len(cross) else None
+    if abs(d.gex.sum()) < 1e7: raise ValueError(f"degraded chain: net GEX {d.gex.sum():.3g} ~ 0 - not recorded")   # 1 Dec: junk ~0 rows flipped the regime
     return dict(date=str(today), sym=sym, src=src, spot=round(S, 2), net_gex_bn=round(d.gex.sum() / 1e9, 3), regime="positive" if d.gex.sum() > 0 else "negative",
                 gamma_flip=round(flip, 1) if flip else None, call_wall=float(calls.idxmax()) if len(calls) else None,
                 put_wall=float(puts.idxmin()) if len(puts) else None, top_abs_strike=float(by.abs().idxmax()))
