@@ -4,13 +4,13 @@
  "fired": true,
  "armed": false,
  "max_7d": 3.63,
- "last_ratio": 2.32,
- "last_ratio_ts": 1796108400000,
- "last_btc": 60653.63,
+ "last_ratio": 2.13,
+ "last_ratio_ts": 1796151600000,
+ "last_btc": 60785.11,
  "updated": "2026-12-01",
  "fired_reason": "(b) ratio 2.32 (69.9% long) is 36% below 7d high 3.63 (30 Nov 21:00Z)",
  "retire_when": "BTC UTC daily close >= 66719.00 (10% above latest alert price 60653.63)",
  "notes": "armed=true once ratio>2.6; fire (a) ratio<2.0 while armed, or (b) ratio<=0.65*max_7d; 24h cooldown",
- "last_check_note": "1 Dec 07:00Z: ratio 2.32 (69.9% long), 7d max 3.63; fell 36% in 10h -> ALERT (b) sent. Second alert (first 21 Nov at 60397). BTC 60654.",
+ "last_check_note": "1 Dec 19:00Z: ratio 2.13 (68.1% long), 7d max 3.63; in 24h cooldown after 07:00Z alert -> no alert. BTC 60785.",
  "b_latched": true
 }
