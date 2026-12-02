@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q trading-ig pandas numpy exchange_calendars
+      - run: pip install -q trading-ig pandas numpy exchange_calendars yfinance
       - name: Run (LIVE account; secrets never printed)
         env:
           IG_USERNAME: ${{ secrets.IG_USERNAME_LIVE || secrets.IG_USERNAME }}   # DK 4 Nov: live login is in IG_USERNAME / IG_PASSWORD

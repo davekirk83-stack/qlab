@@ -43,6 +43,16 @@ class OvernightEngine:
         log("on" if self.ok else "idle (no bars)", name, "- buy 15:55 NY above the 200-day on weeknights, sell at the next open")
 
     def ma200(self):
+        # 2 Dec: primary source = Yahoo ^NDX daily closes (US Tech 100 cash tracks the index level; the backtest used official closes).
+        # IG daily history is the fallback - the demo account's weekly history allowance is often spent by the 5-min runner.
+        try:
+            import yfinance as yf
+            y = yf.download("^NDX", period="2y", interval="1d", auto_adjust=False, progress=False)
+            if isinstance(y.columns, pd.MultiIndex): y.columns = y.columns.get_level_values(0)
+            c = y["Close"].dropna(); today = pd.Timestamp(utcnow()).tz_convert(TZ).date()
+            c = c[[d.date() < today for d in pd.to_datetime(c.index)]]
+            if len(c) >= 200: m = float(c.tail(200).mean()); log(f"200-day from Yahoo ^NDX: {m:.1f} (last close {c.index[-1].date()})"); return m
+        except Exception as ex: log("Yahoo ^NDX daily:", str(ex)[:120])
         try:
             d = self.daily_fn(); c = d.close.astype(float)
             gap = pd.Series(c.index).diff().median()

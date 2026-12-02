@@ -9,12 +9,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q trading-ig pandas numpy
+      - run: pip install -q trading-ig pandas numpy yfinance
+      - name: Overnight 200-day from Yahoo (no keys)
+        run: |
+          cd src && python -c "
+          import ig_mode
+          " 2>/dev/null; cd src && python - <<'PY'
+          import types, sys; sys.modules['ig_mode'] = types.SimpleNamespace(OUT='/tmp', LIVE=False)
+          from ig_overnight_engine import OvernightEngine
+          e = OvernightEngine.__new__(OvernightEngine); e.daily_fn = lambda: (_ for _ in ()).throw(RuntimeError('no IG'))
+          print('MA200 =', e.ma200())
+          PY
       - name: Fetch NQ 5Min and D via src/ig_hist.py (demo account; no orders; secrets never printed)
         env:
           IG_USERNAME: ${{ secrets.IG_USERNAME_DEMO_ACCOUNT || secrets.IIG_USERNAME_DEMO_ACCOUNT }}
           IG_PASSWORD: ${{ secrets.IG_PASSWORD_DEMO_ACCOUNT }}
           IG_API_KEY: ${{ secrets.IG_API_KEY_DEMO_ACCOUNT }}
+        continue-on-error: true
         run: |
           cd src && python - <<'PY'
           import os, pandas as pd

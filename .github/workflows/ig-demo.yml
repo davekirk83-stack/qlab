@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q trading-ig pandas numpy exchange_calendars
+      - run: pip install -q trading-ig pandas numpy exchange_calendars yfinance
       - run: echo "T0=$(date -u +%s)" >> $GITHUB_ENV
       - name: Arm the options-demo open (22 Nov - its Friday cron fired 5h late on 20 Nov and missed the entry)
         env: { GH_TOKEN: "${{ github.token }}" }
