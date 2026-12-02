@@ -94,6 +94,8 @@ class Runner:
         self.ig_px = self.ig
         self.feed = None; self.ticks = 0; self.cur = {}; self.last_sign = {}; self.bars = pd.DataFrame(); self.engine = None; self.epics = [EPIC]
         self.ig_px = self.ig; self.bars = self.history(); log(f"history {len(self.bars)} bars to {self.bars.index[-1]}")
+        from ig_hist import clean_and_check
+        self.bars, self.input_probs = clean_and_check("primary", self.bars, BAR, 0, log=log)   # 2 Dec: no 1-min rows in Ignition's bars
         self.open_stream()
         for _ in range(20):
             if self.feed: break
@@ -207,6 +209,14 @@ class Runner:
                              vol=x.get("lastTradedVolume") or 0, delta=0.0, spread=(x["closePrice"]["ask"] - x["closePrice"]["bid"]) if x["closePrice"]["bid"] is not None else np.nan))
         d = pd.DataFrame(rows).dropna(subset=["close"]).set_index("ts").sort_index()
         d = d[~d.index.duplicated(keep="last")]
+        # 2 Dec: never hand back bars of the wrong size. Finer bars than asked for are resampled; daily asked but intraday got -> nothing.
+        if len(d) > 2:
+            gap = pd.Series(d.index).diff().median()
+            if "Min" in res and gap < pd.Timedelta(res.replace("Min", "min")):
+                k = res.replace("Min", "min"); log(f"{epic}: IG sent {gap} bars for {res} - resampled")
+                d = d.resample(k, label="left", closed="left").agg({"open": "first", "high": "max", "low": "min", "close": "last", "vol": "sum", "delta": "sum", "spread": "last"}).dropna(subset=["close"])
+            elif res in ("D", "DAY") and gap < pd.Timedelta("20h"):
+                log(f"{epic}: IG sent {gap} bars for daily - discarded"); d = d.iloc[0:0]
         return d
 
     def on_tick(self, item, epic=EPIC):
@@ -317,6 +327,7 @@ class Runner:
             if nyt.dayofweek in (1, 2): return "ad_tue_wed"
             if not rg: return "ad_no_regime"
             if not coil and getattr(self, "path", "breakout") == "breakout": return "ad_no_coil"
+        if getattr(self, "input_probs", None): log(f"bar {ts:%H:%M} sig {s}: inputs failed the session check ({self.input_probs[0]}) - skipped"); return "input_check"
         if in_blackout(utcnow()) or in_blackout(ts): log(f"bar {ts:%H:%M} sig {s} inside the FOMC blackout — skipped (doc 154)"); return "fomc_blackout"
         if V11 and nyt.hour in P7.V11_SKIP_HOURS: log(f"bar {ts:%H:%M} sig {s} in the US lunch window (12-15 New York) — skipped (v1.1)"); return "lunch"
         st = self.state

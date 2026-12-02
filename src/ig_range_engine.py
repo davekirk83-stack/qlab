@@ -165,6 +165,9 @@ class RangeEngine:
         if os.path.exists(f):
             t = pd.read_csv(f, header=None, names="ts,open,high,low,close,vol,delta,spread".split(",")); t.index = pd.to_datetime(t.ts, utc=True)
             b5 = pd.concat([b5, t[["open", "high", "low", "close"]]]); b5 = b5[~b5.index.duplicated(keep="last")].sort_index()
+        from ig_hist import clean_and_check
+        b5, probs = clean_and_check(name, b5, 5, 15, log=lambda *a: log(*a))
+        if probs: self.disabled.add(name); log(f"{name}: inputs failed the check - DISABLED for this session (no orders)")
         self.bars5[name] = b5.tail(6000); self.bars15[name] = to15(self.bars5[name]).tail(1500)
         # containment median from the full cache (the registered switch threshold, doc 91)
         try:
