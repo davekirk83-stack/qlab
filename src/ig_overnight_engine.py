@@ -45,6 +45,8 @@ class OvernightEngine:
     def ma200(self):
         try:
             d = self.daily_fn(); c = d.close.astype(float)
+            gap = pd.Series(c.index).diff().median()
+            if not gap >= pd.Timedelta("20h"): log(f"daily history is not daily (median gap {gap}) - refusing to trade on it"); return None   # 1 Dec: 'DAY' fetched 1-min bars
             c = c[c.index.tz_convert(TZ).date < pd.Timestamp(utcnow()).tz_convert(TZ).date()]   # completed days only
             return float(c.tail(200).mean()) if len(c) >= 150 else None
         except Exception: log("daily history:", traceback.format_exc()); return None

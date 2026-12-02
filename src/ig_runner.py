@@ -147,7 +147,7 @@ class Runner:
         if os.environ.get("IG_OVERNIGHT", "") == "1" and self.engine:   # doc 300: overnight Nasdaq (close -> next open, weeknights, above the 200-day)
             try:
                 from ig_overnight_engine import OvernightEngine
-                self.overnight = OvernightEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(self.engine.mkt["NQ"]["epic"], "DAY", 220, "NQ_daily"), "NQ")
+                self.overnight = OvernightEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(self.engine.mkt["NQ"]["epic"], "D", 220, "NQ_daily"), "NQ")
             except BaseException: log("overnight engine failed to start:", traceback.format_exc()); self.overnight = None
         self.news = None
         if os.environ.get("IG_NEWS", "1") == "1":
@@ -167,7 +167,7 @@ class Runner:
         os.makedirs(f"{OUT}/hist_cache", exist_ok=True); f = f"{OUT}/hist_cache/{epic.replace('.', '_')}_{res}.csv"; cols = ["open", "high", "low", "close", "vol", "delta", "spread"]
         try: c = pd.read_csv(f, index_col=0); c.index = pd.to_datetime(c.index, utc=True)
         except Exception: c = pd.DataFrame(columns=cols)
-        step = pd.Timedelta(res.replace("Min", "min")) if "Min" in res else pd.Timedelta("1D") if res == "DAY" else pd.Timedelta("1h")
+        step = pd.Timedelta(res.replace("Min", "min")) if "Min" in res else pd.Timedelta("1D") if res in ("D", "DAY") else pd.Timedelta("1h")
         need = n if not len(c) else int(min(n, max(3, (utcnow() - c.index[-1]) / step + 2)))
         fresh = pd.DataFrame(columns=cols)
         try: fresh = self._rest_fetch(epic, res, need)
