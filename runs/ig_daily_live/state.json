@@ -46,7 +46,6 @@
   }
  ],
  "done": [
-  "eu_open:2026-11-20",
   "us_open:2026-11-20",
   "eu_close:2026-11-20",
   "us_close:2026-11-20",
@@ -75,27 +74,29 @@
   "eu_open:2026-12-01",
   "us_open:2026-12-01",
   "eu_close:2026-12-01",
-  "us_close:2026-12-01"
+  "us_close:2026-12-01",
+  "eu_open:2026-12-02"
  ],
- "day": "2026-12-01",
+ "day": "2026-12-02",
  "day_eq": 456.128,
  "entries_ok": true,
  "stop_why": "",
  "pot": {
   "acc_start": 493.68,
   "start_date": "2026-11-10",
-  "day": "2026-12-01",
-  "acc_day": 379.05,
-  "cash_day": -0.54,
-  "acc": 377.81,
-  "cash": -0.54
+  "day": "2026-12-02",
+  "acc_day": 377.67,
+  "cash_day": -0.58,
+  "acc": 377.67,
+  "cash": -0.58
  },
- "pot_now": 384.13,
+ "pot_now": 383.99,
  "tps": {
   "open": 0,
-  "day": "2026-12-01",
+  "day": "2026-12-02",
   "day_start": -37.05,
-  "stopped": true,
-  "realised": -37.05
+  "stopped": false,
+  "realised": -37.05,
+  "base": -37.05
  }
 }
