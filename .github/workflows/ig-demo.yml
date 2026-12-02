@@ -116,6 +116,7 @@ jobs:
             case "${{ github.event.schedule }}" in "55 7 * * 1-5"|"55 6 * * 1-5"|"15 12 * * 1-5"|"15 13 * * 1-5") END="12:05";; "40 12 * * 1-5"|"10 13 * * 1-5"|"40 13 * * 1-5"|"10 14 * * 1-5") END="12:05";; *) END="17:00";; esac
             ARGS=$(( ($(TZ=America/New_York date -d "today $END" +%s) - $(date -u +%s)) / 60 ))
             if [ "$ARGS" -lt 10 ]; then echo "session window $END already over (cron ran late) — nothing to do"; exit 0; fi
+            [ "$ARGS" -gt 340 ] && ARGS=340   # 2 Dec health check: the 07:55 London session asked for 565 min (to 12:05 NY), hit the 350-min job timeout and its log never reached main; live has had this cap
             DRY=""
           elif [ -f runs/ig_demo/trigger.txt ] && [ -z "$ARGS" ]; then ARGS=$(cut -d' ' -f1 runs/ig_demo/trigger.txt); DRY=$(cut -s -d' ' -f2 runs/ig_demo/trigger.txt); fi
           [ "$DRY" = "true" ] || [ "$DRY" = "--dry" ] && DRYF="--dry" || DRYF=""
