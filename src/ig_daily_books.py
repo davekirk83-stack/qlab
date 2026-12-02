@@ -120,7 +120,8 @@ def patch_stale(name, h):
     if not len(hh) or ig is None or hh.index[-1] >= (day - pd.offsets.BDay(1)).normalize(): return h
     try:
         rows = []
-        for x in ig.ig.fetch_historical_prices_by_epic(MKT[name][1], resolution="D", numpoints=10)["prices"]:
+        from ig_hist import fetch_prices
+        for x in fetch_prices(ig.ig, MKT[name][1], "D", 10):
             m = lambda k: (x[k]["bid"] + x[k]["ask"]) / 2 if x[k]["bid"] is not None else np.nan
             rows.append(dict(ts=pd.Timestamp(x["snapshotTime"].replace("/", "-")).normalize(), open=m("openPrice"), high=m("highPrice"), low=m("lowPrice"), close=m("closePrice")))
         g = pd.DataFrame(rows).dropna().set_index("ts").sort_index(); g = g[~g.index.duplicated(keep="last")]
@@ -504,7 +505,7 @@ def job_gold_ldn(ig, s):
     today = utcnow().strftime("%Y-%m-%d")
     if s.get("gold", {}).get("day") == today: log("gold: already placed today"); return
     try:
-        h = ig.ig.fetch_historical_prices_by_epic(GOLD_EPIC, resolution="5Min", numpoints=80)["prices"]
+        from ig_hist import fetch_prices; h = fetch_prices(ig.ig, GOLD_EPIC, "5Min", 80)
         rows = []
         for b in h:
             t = pd.Timestamp(b.get("snapshotTimeUTC") or b["snapshotTime"].replace("/", "-"), tz="UTC" if b.get("snapshotTimeUTC") else None)

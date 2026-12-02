@@ -167,6 +167,10 @@ class Runner:
         os.makedirs(f"{OUT}/hist_cache", exist_ok=True); f = f"{OUT}/hist_cache/{epic.replace('.', '_')}_{res}.csv"; cols = ["open", "high", "low", "close", "vol", "delta", "spread"]
         try: c = pd.read_csv(f, index_col=0); c.index = pd.to_datetime(c.index, utc=True)
         except Exception: c = pd.DataFrame(columns=cols)
+        if len(c) > 1 and "Min" in res and res != "1Min":   # 2 Dec: drop 1-min rows left by the resolution bug (src/ig_hist.py)
+            k = int(res.replace("Min", "")); keep = (c.index.minute % k == 0) & (c.index.second == 0)
+            if not keep.all(): log(f"{name or epic}: {res} cache held {int((~keep).sum())} off-grid (1-min) rows - discarded, refetching"); c = pd.DataFrame(columns=cols)
+        if len(c) > 1 and res in ("D", "DAY") and pd.Series(c.index).diff().median() < pd.Timedelta("20h"): c = pd.DataFrame(columns=cols)
         step = pd.Timedelta(res.replace("Min", "min")) if "Min" in res else pd.Timedelta("1D") if res in ("D", "DAY") else pd.Timedelta("1h")
         need = n if not len(c) else int(min(n, max(3, (utcnow() - c.index[-1]) / step + 2)))
         fresh = pd.DataFrame(columns=cols)
@@ -191,7 +195,7 @@ class Runner:
         return d.tail(max(n, 300))
 
     def _rest_fetch(self, epic, res, n):
-        h = self.ig_px.fetch_historical_prices_by_epic(epic, resolution=res, numpoints=n)["prices"]
+        from ig_hist import fetch_prices; h = fetch_prices(self.ig_px, epic, res, n)
         rows = []
         for x in h:
             ts = pd.Timestamp(x["snapshotTimeUTC"] if "snapshotTimeUTC" in x else x["snapshotTime"]).tz_localize("UTC") if pd.Timestamp(x.get("snapshotTimeUTC", x["snapshotTime"])).tz is None else pd.Timestamp(x["snapshotTimeUTC"])
