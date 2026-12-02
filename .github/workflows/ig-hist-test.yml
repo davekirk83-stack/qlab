@@ -1,0 +1,28 @@
+name: IG history resolution test (DEMO, read-only)
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q trading-ig pandas numpy
+      - name: Fetch NQ 5Min and D via src/ig_hist.py (demo account; no orders; secrets never printed)
+        env:
+          IG_USERNAME: ${{ secrets.IG_USERNAME_DEMO_ACCOUNT || secrets.IIG_USERNAME_DEMO_ACCOUNT }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD_DEMO_ACCOUNT }}
+          IG_API_KEY: ${{ secrets.IG_API_KEY_DEMO_ACCOUNT }}
+        run: |
+          cd src && python - <<'PY'
+          import os, pandas as pd
+          from trading_ig import IGService
+          from ig_hist import fetch_prices
+          ig = IGService(*(os.environ[x].strip() for x in ("IG_USERNAME","IG_PASSWORD","IG_API_KEY")), acc_type="demo", return_dataframe=False); ig.create_session()
+          for res, n in (("5Min", 12), ("D", 5), ("1Min", 3)):
+              h = fetch_prices(ig, "IX.D.NASDAQ.CASH.IP", res, n)
+              ts = [x.get("snapshotTimeUTC") or x["snapshotTime"] for x in h]
+              print(res, len(h), ts[:3], "...", ts[-2:])
+          PY
