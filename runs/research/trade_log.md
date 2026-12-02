@@ -28,3 +28,7 @@ Today's lesson: the range ladder's quick +5 then reversal repeats Friday's USDJP
 - Note: trade_excursions.py matched 0 trades today — it does not yet read runs/ig_live/noise_trades.csv; figures above are from bars_2026-12-01.csv by hand.
 
 Today's lesson: noise's 30-minute band/TWAP exit sold the opening flush at its worst and missed a full recovery; one trade proves nothing, but log whether its exits cluster at intraday lows before changing the rule.
+
+## 2026-12-02 (Wed)
+- No live or demo trades closed today (noise: no entry at 10:00 NY, price stayed inside its band; range: regime ON for NQ/US500, no fills; daily books: 3 TOM positions still open — FTSE, US500, GOLD).
+- Account £386.06, all books −£113.36; closed-trade ledgers −£122.87, gap £9.51 within tolerance and explained by the open TOM positions' unrealised profit. ignition, wvb, TPS still paused (no new pause).
