@@ -195,7 +195,10 @@ class Runner:
         return d.tail(max(n, 300))
 
     def _rest_fetch(self, epic, res, n):
-        from ig_hist import fetch_prices; h = fetch_prices(self.ig_px, epic, res, n)
+        from ig_hist import fetch_prices
+        try: h = fetch_prices(self.ig_px, epic, res, n)
+        except Exception as ex:   # safety net (2 Dec): if the direct call fails, fall back to the library call rather than stop the runner
+            log(f"ig_hist fetch {epic} {res} failed ({str(ex)[:120]}) - falling back to the library call (1-min bars)"); h = self.ig_px.fetch_historical_prices_by_epic(epic, resolution=res, numpoints=n)["prices"]
         rows = []
         for x in h:
             ts = pd.Timestamp(x["snapshotTimeUTC"] if "snapshotTimeUTC" in x else x["snapshotTime"]).tz_localize("UTC") if pd.Timestamp(x.get("snapshotTimeUTC", x["snapshotTime"])).tz is None else pd.Timestamp(x["snapshotTimeUTC"])
