@@ -453,3 +453,25 @@ IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-11-30 New York
 Both runners' last_error.txt still end `error.public-api.exceeded-account-historical-data-allowance`.
 
 Running tally (from 2026-11-05): ig_demo agree 2/41, mean slippage -0.46 pts over 5 fills; ig_live agree 1/49 by script (2/50 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/90 by script (4/91 adjusted) — below 50% past the 10-signal mark. (Sign convention: positive slippage = against us.)
+
+## 2026-12-01 (NY day) — checked 2026-12-02 ~09:05 UTC
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-01 New York
+  01:35 NY SELL IG only    paper close       nan  IG close   27012.4  ad_tue_wed
+  17:20 NY SELL IG only    paper close       nan  IG close   27483.1  wide_spread
+  17:25 NY SELL IG only    paper close       nan  IG close   27466.8  wide_spread
+  17:30 NY SELL IG only    paper close       nan  IG close   27453.1  wide_spread
+  17:35 NY SELL IG only    paper close       nan  IG close   27408.9  wide_spread
+  17:40 NY SELL IG only    paper close       nan  IG close   27389.2  wide_spread
+  17:50 NY SELL IG only    paper close       nan  IG close   27375.8  wide_spread
+  agreement: 0/7 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-01 New York
+  01:35 NY SELL IG only    paper close       nan  IG close   27011.3  drift_pause
+  17:40 NY SELL IG only    paper close       nan  IG close   27391.7  drift_pause
+  agreement: 0/2 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+```
+
+1 Dec: ig_demo both 0 / paper-only-while-live 0 / IG-only 7 SELLs (all skipped: 1 ad_tue_wed, 6 wide_spread); ig_live both 0 / 0 / IG-only 2 SELLs (both skipped drift_pause). Paper feed gave no signal. No new fills (ig_live trades.csv last row 27 Nov, ig_demo 27 Nov).
+Both runners' last_error.txt still end `error.public-api.exceeded-account-historical-data-allowance` (runner fix pushed 2 Dec 08:41 UTC, not yet exercised in a session).
+
+Running tally (from 2026-11-05): ig_demo agree 2/48, mean slippage -0.46 pts over 5 fills; ig_live agree 1/51 by script (2/52 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/99 by script (4/100 adjusted) — below 50% past the 10-signal mark. (Sign convention: positive slippage = against us.)
