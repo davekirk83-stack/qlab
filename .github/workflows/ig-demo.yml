@@ -126,7 +126,7 @@ jobs:
         run: |
           git config user.name "ig-runner"; git config user.email "ig-runner@users.noreply.github.com"
           git add -f runs/ig_demo; git commit -m "ig demo run $(date -u +%Y-%m-%dT%H:%M)" || true
-          git push || (git fetch origin main && git rebase -X theirs origin/main && git push)
+          bash src/push_results.sh runs/ig_demo ig-demo   # 2 Dec: a modify/delete conflict lost a live session's results; same guard here
       - name: Hand over to the next session (22 Nov - demo dead 17-21 Nov because every cron fired 7-9h late)
         # Same chain as ig-live.yml (17 Nov): the first cron of the week starts it, then each session starts the next the moment it ends,
         # Mon-Fri round the clock, stopping Fri 21:00 UTC. Short chained runs retry after 5 min, 6 straight short runs stop the chain.

@@ -129,7 +129,7 @@ jobs:
         run: |
           git config user.name "ig-runner"; git config user.email "ig-runner@users.noreply.github.com"; mkdir -p runs/ig_live
           git add -f runs/ig_live; git commit -m "ig LIVE run $(date -u +%Y-%m-%dT%H:%M)" || true
-          git push || (git fetch origin main && git rebase -X theirs origin/main && git push)
+          bash src/push_results.sh runs/ig_live ig-live   # 2 Dec: a modify/delete conflict lost the whole 06:01-11:42 session's results
       - name: Hand over to the next session (17 Nov - no gaps, no waiting for GitHub's cron)
         # The first scheduled start of the week (Sunday 22:10/21:10 UTC overnight, or any weekday cron) begins the chain; after that each
         # session starts the next the moment it ends, so the book is watched round the clock Mon-Fri. Stops for the weekend at Fri 21:00 UTC.
