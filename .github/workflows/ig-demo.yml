@@ -107,6 +107,7 @@ jobs:
               "5 3 * * 1-5") NIGHT=1; ARGS=$(( ($(TZ=Europe/London date -d "today 07:50" +%s) - $(date -u +%s)) / 60 ));;
             esac
             if [ -n "$NIGHT" ]; then
+              [ "$ARGS" -gt 340 ] && ARGS=340   # 2 Dec: a 360-min night session hit the 350-min job timeout; the run was killed and its log never committed
               export IG_AD_STACK=1 IG_IGN_HOURS=all; echo "overnight session: AuclairsDad full stack (regime + coil + Ignition, Tue/Wed off), $ARGS minutes"
               [ "$ARGS" -lt 10 ] && { echo "night window over — exit"; exit 0; }
               QLAB_ROOT=$PWD python src/ig_runner.py $ARGS 2>&1 | tee runs/ig_demo/last_run.log; exit 0
