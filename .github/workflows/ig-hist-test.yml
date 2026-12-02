@@ -12,9 +12,7 @@ jobs:
       - run: pip install -q trading-ig pandas numpy yfinance
       - name: Overnight 200-day from Yahoo (no keys)
         run: |
-          cd src && python -c "
-          import ig_mode
-          " 2>/dev/null; cd src && python - <<'PY'
+          cd src && python - <<'PY'
           import types, sys; sys.modules['ig_mode'] = types.SimpleNamespace(OUT='/tmp', LIVE=False)
           from ig_overnight_engine import OvernightEngine
           e = OvernightEngine.__new__(OvernightEngine); e.daily_fn = lambda: (_ for _ in ()).throw(RuntimeError('no IG'))
