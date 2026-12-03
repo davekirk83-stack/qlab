@@ -60,6 +60,7 @@ BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"], "TPS": IDX + ["GOLD"],
          "LBS": IDX,    # LBS = dormant long-bear breakdown short (doc 222, DK 11:33: demo only) — wakes only in an established long bear
          "INS": ["US500"],   # INS = insurance short at each new ALL-TIME closing high of the US 500 (doc 223, DK 11:42: demo, 0.5% risk)
          "ONF": ["NQ"],   # ONF = overnight hold after a fear day (doc 284; QQQ was the strongest): DEMO ONLY
+         "IBS": ["NQ", "US500"],   # IBS < 0.2 (doc 306, published; checker 3 Dec: no look-ahead, NQ t 3.9, hold-out 2016-26 t 4.9): DEMO ONLY
          "S3": IDX}   # S3 = RSI(2) pullback in DK v2's context (docs 279-281, DK 27 Nov "creation mode"): DEMO ONLY until the promotion rule is met
 if LIVE: BOOKS = {k: v for k, v in BOOKS.items() if k in L.engines("daily")}   # live books listed in config/live_pot.json (DK-approved)
 
@@ -102,7 +103,7 @@ def entries(d, name):
             "TOM": bme, "SANTA": santa,
             "HALLO": bme & pd.Series(np.isin(nxt, [11, 12, 1, 2, 3, 4]), index=t)}[name]
 STOP_ATR = {"RSI4": 3, "RSI4L": 3, "TOM": 5, "SANTA": 5, "HALLO": 8, "USCL": 2}
-MAXD = {"ONF": 1, "S3": 10, "RSI4": 10, "RSI4L": 10, "TPS": 30, "TOM": 3, "SANTA": 7, "HALLO": 21, "TPSS": 30, "LBS": 60, "INS": 60}
+MAXD = {"ONF": 1, "IBS": 5, "S3": 10, "RSI4": 10, "RSI4L": 10, "TPS": 30, "TOM": 3, "SANTA": 7, "HALLO": 21, "TPSS": 30, "LBS": 60, "INS": 60}
 
 # ------------------------------------------------------------------ data
 def yahoo(tk):
@@ -358,6 +359,21 @@ def s3_close(ig, s, name, epic, d, k, mid, day):
     f_ = fit(s, stop_pts, atr_ig, ig.min_size(epic), name)
     if f_: sz, w, stp = f_; open_pos(ig, s, "S3", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp, extra={"tier": "A" if not up.iloc[-1] else "B"})
 
+def ibs_close(ig, s, name, epic, d, k, mid, day):
+    """IBS book (doc 306; published by QuantifiedStrategies / Pagonidis): buy the close when the day closes in the bottom 20% of its range
+    (IBS < 0.2); sell at the first close above the previous day's high, or after 5 days. Disaster stop 5 ATR. Backtest 2000-26 at IG costs:
+    US Tech 100 +0.40%/trade (t 3.9; hold-out 2016-26 t 4.9), US500 +0.23% (t 3.1). Compounded at 1x: NQ 11.9%/yr, worst DD -64% (2000-02),
+    -22% from 2003."""
+    b = d.iloc[-1]; ibs = (b.close - b.low) / (b.high - b.low) if b.high > b.low else 0.5
+    for p in [p for p in s["pos"] if p["market"] == name and p["book"] == "IBS"]:
+        p["days"] = int((d.index > pd.Timestamp(p["entered"])).sum())
+        if b.close > d.high.iloc[-2]: close_pos(ig, s, p, mid, "close above the prior day's high", day.date())
+        elif p["days"] >= MAXD["IBS"]: close_pos(ig, s, p, mid, f"{p['days']} days", day.date())
+    log(f"IBS {name}: IBS {ibs:.2f} -> {'ENTRY' if ibs < 0.2 else 'no entry'}")
+    if ibs >= 0.2 or any(q["book"] == "IBS" and q["market"] == name for q in s["pos"]): return
+    atr_ig = b.atr / k; f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
+    if f_: sz, w, stp = f_; open_pos(ig, s, "IBS", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp)
+
 def job_close(ig, s, group, hist_fn):
     """Calendar books: exits after their fixed number of days, entries on their known dates; USCL exits at the European close."""
     day = pd.Timestamp(utcnow().date())
@@ -376,6 +392,7 @@ def job_close(ig, s, group, hist_fn):
                 f_ = fit(s, round(STOP_ATR[bk] * atr_ig, 1), atr_ig, ig.min_size(epic), name)
                 if f_: sz, w, stop_pts = f_; open_pos(ig, s, bk, name, epic, sz, mid, k, stop_pts=stop_pts, want=w, risk=w * stop_pts)
             if "S3" in BOOKS and name in BOOKS["S3"]: s3_close(ig, s, name, epic, d, k, mid, day)   # same bar, same market (never a stale d)
+            if "IBS" in BOOKS and name in BOOKS["IBS"]: ibs_close(ig, s, name, epic, d, k, mid, day)
             if "ONF" in BOOKS and name in BOOKS["ONF"] and not any(q["book"] == "ONF" for q in s["pos"]):
                 # doc 284: daily RSI(2) < 10 on today's (near-final) close -> hold overnight, sell at the next 09:35 NY open. Alpaca 2021-26 net of IG
                 # spread + funding: QQQ +29 bp/night (t 2.7), SPY +19.5 bp (t 2.4), every year positive.
