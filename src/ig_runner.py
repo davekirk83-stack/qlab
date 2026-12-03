@@ -151,6 +151,12 @@ class Runner:
                 from ig_overnight_engine import OvernightEngine
                 self.overnight = OvernightEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(self.engine.mkt["NQ"]["epic"], "D", 220, "NQ_daily"), "NQ")
             except BaseException: log("overnight engine failed to start:", traceback.format_exc()); self.overnight = None
+        self.score = None
+        if os.environ.get("IG_SCORE", "") == "1" and self.engine:   # docs 307-311: AuclairsDad score book on US Tech 100, DEMO ONLY (the engine refuses live)
+            try:
+                from ig_score_engine import ScoreEngine
+                self.score = ScoreEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, "NQ")
+            except BaseException: log("score engine failed to start:", traceback.format_exc()); self.score = None
         self.news = None
         if os.environ.get("IG_NEWS", "1") == "1":
             try: self.news = NewsFade(self.ig, EPIC, self.expiry, self.ccy, dry, self.state, self.beq, self.min_size, log, notional_fn=self.open_notional)
@@ -256,6 +262,9 @@ class Runner:
         if getattr(self, "overnight", None):
             try: self.overnight.on_bar5(epic, c)
             except Exception: log("overnight engine error:", traceback.format_exc())
+        if getattr(self, "score", None):
+            try: self.score.on_bar5(epic, c)
+            except Exception: log("score engine error:", traceback.format_exc())
         if epic != EPIC: return
         log(f"bar {c['ts']:%H:%M} o {c['open']:.1f} h {c['high']:.1f} l {c['low']:.1f} c {c['close']:.1f} ticks {c['vol']} delta {c['delta']:+.0f}")
         row = pd.DataFrame([dict(open=c["open"], high=c["high"], low=c["low"], close=c["close"], vol=c["vol"], delta=c["delta"], spread=c["spread_sum"]/max(c["vol"], 1))], index=[pd.Timestamp(c["ts"])])
@@ -540,6 +549,9 @@ class Runner:
         if getattr(self, "noise", None):
             try: self.noise.end_of_job()
             except Exception: log("noise engine end:", traceback.format_exc())
+        if getattr(self, "score", None):
+            try: self.score.end_of_job()
+            except Exception: log("score engine end:", traceback.format_exc())
         if getattr(self, "wvb", None):
             try: self.wvb.end_of_job()
             except Exception: log("Williams breakout engine end:", traceback.format_exc())
