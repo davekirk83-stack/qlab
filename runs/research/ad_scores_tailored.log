@@ -1,0 +1,20 @@
+candidates 57602 train/val/test 31776 10964 14862 
+ridge weights (std inputs) setup[range,chan,activity,flat] trigger[vol,flow,range,close]: [-0.58  0.32  0.22  0.37 -0.59 -0.07  0.74 -0.49] intercept 0.41
+VALIDATION top 50%: n 1704  bp -0.94  t -0.82
+VALIDATION top 30%: n 1251  bp -1.73  t -1.27
+VALIDATION top 20%: n 951  bp -1.78  t -1.17
+VALIDATION top 10%: n 556  bp -2.25  t -1.14
+VALIDATION top 5%: n 327  bp -4.59  t -1.75
+chosen on validation: top 50 %
+
+TEST (all thresholds shown) top 50%: n 2370  bp -0.97  t -1.26   <== chosen
+TEST (all thresholds shown) top 30%: n 1725  bp -0.82  t -0.88
+TEST (all thresholds shown) top 20%: n 1323  bp -1.19  t -1.16
+TEST (all thresholds shown) top 10%: n 774  bp -2.02  t -1.49
+TEST (all thresholds shown) top 5%: n 471  bp -2.36  t -1.38
+
+CHOSEN base cost: n 2370 bp -0.97 t -1.26 win 49.1%  | stress: bp -2.17 t -2.81
+  by year {2024: -1.38, 2025: -1.66, 2026: 0.27}
+UNTAILORED baseline (trigger mean >= 60, same hold, test period): n 2084 bp -0.11 t -0.13
+
+PRE-REGISTERED VERDICT: FAIL (2024-25 -1.52, 2026 0.27)
