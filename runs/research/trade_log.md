@@ -32,3 +32,13 @@ Today's lesson: noise's 30-minute band/TWAP exit sold the opening flush at its w
 ## 2026-12-02 (Wed)
 - No live or demo trades closed today (noise: no entry at 10:00 NY, price stayed inside its band; range: regime ON for NQ/US500, no fills; daily books: 3 TOM positions still open — FTSE, US500, GOLD).
 - Account £386.06, all books −£113.36; closed-trade ledgers −£122.87, gap £9.51 within tolerance and explained by the open TOM positions' unrealised profit. ignition, wvb, TPS still paused (no new pause).
+
+## 2026-12-03 (Thu)
+- LIVE noise NQ long | 16:30 US (11:30 NY check) | −51.2 pts / −£0.51 (band/TWAP stop at 18:30) | MFE +100.1 at 17:50, kept 0% | MAE −85.8 at 18:20 | WINNER TURNED LOSER (was up 100 pts, about 2× its final loss, then gave it all back in 40 min) | after exit (bars only to 19:05): low −80, high +19, last −31 → the exit was on the right side this time.
+- LIVE TOM GOLD long | entered 30 Nov, held 2 days | +120.95 / +£1.21 (IG limit) | MFE +150.2, kept 81% | MAE −57.1 | clean winner.
+- LIVE TOM US500 long | entered 30 Nov, held 2 days | +44.2 / +£0.44 (IG limit) | MFE +69.6, kept 64% | MAE −53.7 | clean winner.
+- LIVE TOM FTSE long | entered 30 Nov, held 3 days | +207.7 / +£2.08 (3-day time exit) | no FTSE bars saved for these days, excursions not measured.
+- No demo trades closed today. Account £386.19, all books −£113.18; ledgers −£119.65, gap £6.47 within tolerance. ignition, wvb, TPS still paused (no new pause). TOM's first live round: 3 of 3 winners, +£3.73.
+- Note: trade_excursions.py still matched 0 trades (does not read noise_trades.csv or the daily books); figures above are from the saved bars by hand.
+
+Today's lesson: noise's second live trade is the opposite of Monday's — this time it had +100 pts open and the band/TWAP stop only fires at the 30-minute checks, so the whole gain went back; log whether a breakeven move after ~+1× the band width would have helped across more trades before changing it.
