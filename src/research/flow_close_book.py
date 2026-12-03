@@ -1,4 +1,4 @@
-"""Doc 315 - NEW BOOK: CLOSING-FLOW CARRY on QQQ, true buy/sell volume. Signal per day: imbalance of 15:30-15:59 ET = (buy-sell)/(buy+sell).
+"""Doc 315 - NEW BOOK: CLOSING-FLOW CARRY on QQQ, true buy/sell volume. Signal per day: imbalance of 15:30-15:54 ET (FIXED 3 Dec: first version used 15:30-15:59, which includes bars after the 15:55-bar entry price = look-ahead; checker caught it) = (buy-sell)/(buy+sell).
 Enter at the 15:55 bar's close in the direction of the sign (CONT) or opposite (FADE); exit either at the NEXT day's 09:30 open (ONIGHT) or the next day's 15:55 close (NDAY).
 Cost 1.3bp round trip + funding 1.9bp per night held (stress: 2.5bp + 1.9). 4 configs (CONT/FADE x ONIGHT/NDAY) x size filter {all, top half by |imbalance| on TRAIN} = 8; pick best TRAIN net bp (2016-2021).
 VERDICT on TEST 2022-Nov 2026, the pick run once. PASS (fixed now): TEST mean net bp > 0, t >= 2.0, positive in >= 3 of 5 years, positive at stress cost, train mean > 0. Else FAIL."""
@@ -8,7 +8,7 @@ fs = sorted(glob.glob("data_alpaca/flow/QQQ_20*.csv.gz"))
 m = pd.concat([pd.read_csv(f, parse_dates=["ts"]) for f in fs]).drop_duplicates("ts").set_index("ts").sort_index(); m.index = pd.to_datetime(m.index, utc=True).tz_convert("America/New_York")
 m["day"] = m.index.date; m["mm"] = m.index.hour * 60 + m.index.minute; rows = []
 for day, g in m.groupby("day"):
-    a = g[(g.mm >= 930) & (g.mm < 960)]; e = g[g.mm <= 955]; o = g[g.mm >= 570]
+    a = g[(g.mm >= 930) & (g.mm < 955)]; e = g[g.mm <= 955]; o = g[g.mm >= 570]
     if len(a) < 25 or len(e) < 300 or e.mm.max() < 955: continue
     imb = (a.buy.sum() - a.sell.sum()) / max(a.buy.sum() + a.sell.sum(), 1); rows.append((pd.Timestamp(day), imb, e.iloc[-1].close, o.iloc[0].open))
 D = pd.DataFrame(rows, columns=["day", "imb", "c", "o"]).set_index("day"); D["no"] = D.o.shift(-1); D["nc"] = D.c.shift(-1)
