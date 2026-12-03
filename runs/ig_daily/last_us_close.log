@@ -1,6 +1,10 @@
-20:37:37 job us_close; daily sub-book £500.00, open positions 8
-20:37:38 switch_account: error.switch.accountId-must-be-different
-20:37:39 S3 US500: RSI2 93.1 IBS 0.77 no context sigma 0.0198 -> no entry
-20:37:40 S3 NQ: RSI2 78.8 IBS 0.72 no context sigma 0.0296 -> no entry
-20:37:40 S3 WALLST: RSI2 97.8 IBS 0.84 no context sigma 0.0141 -> no entry
-20:37:40 done; book £500.00, open [('TPSS', 'WALLST', 0.04), ('TOM', 'DAX', 0.04), ('HALLO', 'DAX', 0.04), ('TOM', 'FTSE', 0.04), ('HALLO', 'FTSE', 0.04), ('TOM', 'WALLST', 0.04), ('TOM', 'GOLD', 1.0), ('TPSS', 'WALLST', 0.08)]
+20:40:00 job us_close; daily sub-book £502.62, open positions 6
+20:40:01 switch_account: error.switch.accountId-must-be-different
+20:40:03 S3 US500: RSI2 88.2 IBS 0.83 no context sigma 0.0193 -> no entry
+20:40:03 IBS US500: IBS 0.83 -> no entry
+20:40:03 S3 NQ: RSI2 82.1 IBS 0.82 no context sigma 0.0288 -> no entry
+20:40:03 IBS NQ: IBS 0.82 -> no entry
+20:40:04 CLOSE TOM WALLST 3 days: 0.04/pt 50953.4 -> 51136.6 = £+0.19 (book £502.81)
+20:40:04 S3 WALLST: RSI2 68.4 IBS 0.80 no context sigma 0.0141 -> no entry
+20:40:05 CLOSE TOM GOLD 3 days: 1.0/pt 3628.67 -> 3749.6 = £+1.04 (book £503.85)
+20:40:05 done; book £503.85, open [('TPSS', 'WALLST', 0.04), ('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'WALLST', 0.08)]
