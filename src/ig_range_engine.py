@@ -165,6 +165,19 @@ class RangeEngine:
         if os.path.exists(f):
             t = pd.read_csv(f, header=None, names="ts,open,high,low,close,vol,delta,spread".split(",")); t.index = pd.to_datetime(t.ts, utc=True)
             b5 = pd.concat([b5, t[["open", "high", "low", "close"]]]); b5 = b5[~b5.index.duplicated(keep="last")].sort_index()
+        # 3 Dec: fill holes in the cache (Dukascopy gaps, e.g. NQ 17/19 Nov 14:30-15:00 NY -> noise momentum 'too few history points')
+        # from our own logged IG 5-min bars of the last 30 days. Only missing stamps are filled; existing rows are kept.
+        try:
+            import glob as _g
+            pats = [f"{OUT}/bars_{name}_20*.csv"] + ([f"{OUT}/bars_20*.csv"] if epic == self.primary[0] else [])
+            fs = sorted(x for p in pats for x in _g.glob(p))[-30:]
+            if fs and len(b5):
+                o = pd.concat([pd.read_csv(x, header=None, usecols=range(5), names=["ts", "open", "high", "low", "close"]) for x in fs])
+                o = o[o.ts.astype(str).str.startswith("20")]; o.index = pd.to_datetime(o.ts, utc=True, format="ISO8601")
+                o = o[["open", "high", "low", "close"]].apply(pd.to_numeric, errors="coerce").dropna()
+                o = o[(o.index >= b5.index[-1] - pd.Timedelta(days=30)) & ~o.index.isin(b5.index)]
+                if len(o): b5 = pd.concat([b5, o]).sort_index(); log(f"{name}: filled {len(o)} missing 5-min bars from own logged IG bars")
+        except Exception as ex: log(name, "own-bar fill", str(ex)[:150])
         from ig_hist import clean_and_check
         b5, probs = clean_and_check(name, b5, 5, 15, log=lambda *a: log(*a))
         if probs: self.disabled.add(name); log(f"{name}: inputs failed the check - DISABLED for this session (no orders)")
