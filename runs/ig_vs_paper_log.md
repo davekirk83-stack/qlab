@@ -475,3 +475,23 @@ IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-01 New York
 Both runners' last_error.txt still end `error.public-api.exceeded-account-historical-data-allowance` (runner fix pushed 2 Dec 08:41 UTC, not yet exercised in a session).
 
 Running tally (from 2026-11-05): ig_demo agree 2/48, mean slippage -0.46 pts over 5 fills; ig_live agree 1/51 by script (2/52 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/99 by script (4/100 adjusted) — below 50% past the 10-signal mark. (Sign convention: positive slippage = against us.)
+
+## 2026-12-02 (NY day) — checked 2026-12-03 ~08:55 UTC
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-02 New York
+  17:45 NY SELL IG only    paper close       nan  IG close   27313.2  wide_spread
+  17:55 NY SELL IG only    paper close       nan  IG close   27315.4  wide_spread
+  agreement: 0/2 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-02 New York
+  17:05 NY SELL IG only    paper close       nan  IG close   27318.7  drift_pause
+  17:20 NY SELL IG only    paper close       nan  IG close   27317.8  drift_pause
+  17:35 NY SELL IG only    paper close       nan  IG close   27316.9  drift_pause
+  17:40 NY SELL IG only    paper close       nan  IG close   27313.0  drift_pause
+  17:55 NY SELL IG only    paper close       nan  IG close   27313.9  drift_pause
+  agreement: 0/5 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+```
+
+2 Dec: ig_demo both 0 / paper-only-while-live 0 / IG-only 2 SELLs (both skipped wide_spread); ig_live both 0 / 0 / IG-only 5 SELLs (all skipped drift_pause). Paper feed gave no signal. No new fills (ig_live trades.csv last row 27 Nov, ig_demo 27 Nov).
+last_error.txt files unchanged since 10 Nov (demo) and 23 Nov (live) — both runners committed runs at 07:49 UTC 3 Dec, so the allowance traceback is stale, not a new failure.
+
+Running tally (from 2026-11-05): ig_demo agree 2/50, mean slippage -0.46 pts over 5 fills; ig_live agree 1/56 by script (2/57 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/106 by script (4/107 adjusted) — below 50% past the 10-signal mark. (Sign convention: positive slippage = against us.)
