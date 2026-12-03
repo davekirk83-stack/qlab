@@ -1,0 +1,40 @@
+candidates 38907 train/val/test 16620 11009 11278 models ['L', 'I', 'T']
+VALIDATION L top 50%: n 1501  pts -3.78  t -2.77
+VALIDATION L top 30%: n 1119  pts -3.63  t -2.32
+VALIDATION L top 20%: n 869  pts -3.58  t -2.08
+VALIDATION L top 10%: n 537  pts -3.19  t -1.41
+VALIDATION L top 5%: n 308  pts 1.42  t 0.52
+VALIDATION I top 50%: n 1639  pts -1.85  t -1.33
+VALIDATION I top 30%: n 1206  pts -2.70  t -1.62
+VALIDATION I top 20%: n 915  pts -1.81  t -0.96
+VALIDATION I top 10%: n 510  pts -2.11  t -0.91
+VALIDATION I top 5%: n 266  pts -4.04  t -1.29
+VALIDATION T top 50%: n 1526  pts -1.68  t -1.2
+VALIDATION T top 30%: n 1117  pts -1.74  t -1.04
+VALIDATION T top 20%: n 842  pts -3.77  t -1.93
+VALIDATION T top 10%: n 469  pts -0.02  t -0.01
+VALIDATION T top 5%: n 343  pts -1.31  t -0.37
+
+chosen on validation: ('L', 5) 
+
+TEST (all shown) L top 50%: n 1622  pts -2.18  t -0.93
+TEST (all shown) L top 30%: n 1187  pts -0.13  t -0.05
+TEST (all shown) L top 20%: n 907  pts -0.77  t -0.25
+TEST (all shown) L top 10%: n 550  pts 0.43  t 0.1
+TEST (all shown) L top 5%: n 304  pts 0.07  t 0.01   <== chosen
+TEST (all shown) I top 50%: n 1660  pts -0.68  t -0.29
+TEST (all shown) I top 30%: n 1207  pts -3.06  t -1.08
+TEST (all shown) I top 20%: n 881  pts -1.16  t -0.34
+TEST (all shown) I top 10%: n 443  pts 1.23  t 0.23
+TEST (all shown) I top 5%: n 217  pts -3.00  t -0.36
+TEST (all shown) T top 50%: n 1579  pts -0.03  t -0.01
+TEST (all shown) T top 30%: n 1169  pts 0.91  t 0.34
+TEST (all shown) T top 20%: n 839  pts 3.60  t 1.12
+TEST (all shown) T top 10%: n 377  pts 11.33  t 2.24
+TEST (all shown) T top 5%: n 273  pts 10.41  t 1.66
+
+CHOSEN base cost: n 304 pts 0.07 t 0.01 win 48.7% trades/day 0.62 | stress: pts -2.23 t -0.37
+  by year {2025: 3.09, 2026: -2.88}
+UNTAILORED baseline (trigger mean >= 60): n 1419 pts 2.92 t 1.04
+
+PRE-REGISTERED VERDICT: FAIL (2025 3.09, 2026 -2.88)
