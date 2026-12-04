@@ -6,20 +6,17 @@ RULES (fixed before running):
   Exits   : (a) DK's rule: sell at +15% (filled when a day's high reaches it), otherwise after 12 months; also +10% and +25%;  (b) plain holds of 3, 6 and 12 months.
   Compare : the Nasdaq-100 tracker (QQQ) and S&P 500 tracker (SPY) bought and sold on the same dates. Cost 0.2% per round trip on the copied share.
   Also    : the same purchases entered on HER trade date, to see what the filing delay costs.
-Prices: Yahoo daily, adjusted for splits and dividends. Signals whose exit date is after the data end are marked to the last close and flagged."""
+Prices: local daily files (see yahoo()); shares adjusted for splits and dividends. Signals whose exit date is after the data end are marked to the last close and flagged."""
 import json, time, urllib.request, urllib.parse, os, numpy as np, pandas as pd
 def yahoo(t):
-    f = f"data_congress/px_{t}.csv"
-    if os.path.exists(f): return pd.read_csv(f, index_col=0, parse_dates=True)
-    for host in ("query2", "query1"):
-        try:
-            u = f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(t)}?period1=1546300800&period2=1796342400&interval=1d&events=div%2Csplit"
-            r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"}), timeout=30))["chart"]["result"][0]
-            q = r["indicators"]["quote"][0]; adj = r["indicators"]["adjclose"][0]["adjclose"]
-            d = pd.DataFrame({"close": q["close"], "high": q["high"], "adj": adj}, index=pd.to_datetime(r["timestamp"], unit="s").normalize()).dropna()
-            d["hadj"] = d.high * d.adj / d.close; d.to_csv(f); time.sleep(0.7); return d
-        except Exception as e: err = e; time.sleep(2)
-    print("no prices for", t, err); return None
+    """Local daily prices first (Yahoo rate-limited this machine on 4 Dec): data_stocks/<T>.csv.gz (split- and dividend-adjusted closes, to 9 Nov 2026) for shares,
+    data_alpaca/<T>_1day.csv.gz for QQQ and SPY (to 27 Nov 2026; not dividend-adjusted, which understates the benchmark by about 0.6% / 1.3% a year)."""
+    f1, f2 = f"data_stocks/{t}.csv.gz", f"data_alpaca/{t}_1day.csv.gz"
+    if os.path.exists(f1):
+        d = pd.read_csv(f1, index_col=0, parse_dates=True); d = pd.DataFrame({"close": d.Close, "high": d.High, "adj": d.Close}).dropna(); d.index = pd.to_datetime(d.index).normalize(); d["hadj"] = d.high; return d
+    if os.path.exists(f2):
+        d = pd.read_csv(f2); d.index = pd.to_datetime(d.ts, utc=True).dt.tz_localize(None).dt.normalize(); d = pd.DataFrame({"close": d.close.values, "high": d.high.values, "adj": d.close.values}, index=d.index).dropna(); d["hadj"] = d.high; return d
+    print("no local prices for", t); return None
 T = pd.DataFrame(json.load(open("data_congress/pelosi_P000197_2026-12-04.json"))["trades"]); T = T[(T.transaction_type == "BUY") & T.symbol.notna()].copy()
 T["filed"] = pd.to_datetime(T.filed_date); T["traded"] = pd.to_datetime(T.transaction_date); T["amt"] = (T.amount_min.astype(float) + T.amount_max.astype(float)) / 2
 S = T.groupby(["symbol", "filed"]).agg(traded=("traded", "min"), amt=("amt", "sum"), opt=("asset_type_code", lambda x: any(str(v).upper().startswith("O") for v in x))).reset_index().sort_values("filed")
