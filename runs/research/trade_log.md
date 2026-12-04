@@ -42,3 +42,10 @@ Today's lesson: noise's 30-minute band/TWAP exit sold the opening flush at its w
 - Note: trade_excursions.py still matched 0 trades (does not read noise_trades.csv or the daily books); figures above are from the saved bars by hand.
 
 Today's lesson: noise's second live trade is the opposite of Monday's — this time it had +100 pts open and the band/TWAP stop only fires at the 30-minute checks, so the whole gain went back; log whether a breakeven move after ~+1× the band width would have helped across more trades before changing it.
+
+## 2026-12-04 (Fri)
+- LIVE noise NQ short | 15:30 US (10:30 NY check) | −141.4 pts / −£1.41 (band/TWAP stop at 16:30) | MFE +28.4 (first bar only), kept 0% | MAE −152.1 at 16:25 | went more or less straight against (not a winner turned loser) | after exit (2h): rebound +97 to 16:55, then −192 by 18:05, −97 at 18:30 → stopped out at the top of the bounce; the short was right by 18:00 (−259 by the close).
+- No demo trades closed today. Daily books: first live IBS position opened 20:37 (US 500 0.01/pt at 7,286.1, stop 6,561.1). Account £384.78, all books −£114.59; ledgers −£121.06, gap £6.47 within tolerance. ignition, wvb, TPS still paused (no new pause).
+- Note: runs/ig_demo/last_error.txt (committed today) shows an IG "exceeded-account-historical-data-allowance" error from a demo run; the 21:00 demo run completed normally afterwards.
+
+Today's lesson: noise has now been stopped out at the worst point of a swing on 2 of its 3 live trades (1 Dec long sold near the low, 4 Dec short bought back at the bounce high) — the 30-minute band/TWAP stop is acting as a sell-the-low/buy-the-high exit; test a wider or time-only exit on its backtest before the next change.
