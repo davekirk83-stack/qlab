@@ -18,14 +18,14 @@ import glob, numpy as np, pandas as pd
 def load(pref):
     fs = sorted(set(glob.glob(f"data_dukas/{pref}_*1m.csv.gz")) | set(glob.glob(f"data_dukas/{pref}_1m.csv.gz")))
     d = pd.concat([pd.read_csv(f, usecols=["ts", "open", "high", "low", "close"], parse_dates=["ts"]) for f in fs]).drop_duplicates("ts").set_index("ts").sort_index(); d.index = pd.to_datetime(d.index, utc=True); return d
-def run(pref):
+def run(pref, M=940, only=None):   # M = decision minute of the New York day (940 = 15:40)
     d = load(pref); ny = d.index.tz_convert("America/New_York"); ld = d.index.tz_convert("Europe/London"); d["date"] = ny.date; mm = ny.hour * 60 + ny.minute
     cash = d[(mm >= 570) & (mm < 960)]; D = cash.groupby("date").agg(high=("high", "max"), low=("low", "min"), close=("close", "last"), n=("close", "size")); D = D[D.n > 300]
     pc = D.close.shift(); D["atr"] = pd.concat([D.high - D.low, (D.high - pc).abs(), (D.low - pc).abs()], axis=1).max(axis=1).rolling(20).mean().shift(1)
     dates = list(D.index); t1540 = {}; rng = {}
-    hi_c = d.high.where((mm >= 570) & (mm <= 940)); lo_c = d.low.where((mm >= 570) & (mm <= 940))
+    hi_c = d.high.where((mm >= 570) & (mm <= M)); lo_c = d.low.where((mm >= 570) & (mm <= M))
     key_l = pd.Series(ld.date, index=d.index); key_g = pd.Series((ny + pd.Timedelta(hours=6)).date, index=d.index)      # London day; "Globex day" starting 18:00 NY
-    at = d[mm == 940]
+    at = d[mm == M]
     for ts, row in at.iterrows():
         dt_ = row["date"]
         if dt_ not in D.index: continue
@@ -37,6 +37,7 @@ def run(pref):
     for W in ("cash", "london", "globex"):
         for stop_k in (None, 5, 2):
             for F in (False, True):
+                if only and (W, stop_k, F) not in only: continue
                 T = []; i = 21
                 while i < len(dates) - 1:
                     dt_ = dates[i]

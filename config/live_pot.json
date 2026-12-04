@@ -29,9 +29,13 @@
     "RSI4L",
     "TPS",
     "TOM",
-    "SANTA"
+    "SANTA",
+    "IBS"
    ],
-   "approved": "DK 10 Nov 07:27 / 07:37; TPS at minimum stake with its own stop DK 08:22; RSI4L (loose RSI4 < 35 alongside RSI4) DK 15 Nov 08:19 \"Yes progress as you suggest\""
+   "approved": "DK 10 Nov 07:27 / 07:37; TPS at minimum stake with its own stop DK 08:22; RSI4L (loose RSI4 < 35 alongside RSI4) DK 15 Nov 08:19 \"Yes progress as you suggest\"",
+   "_approved": {
+    "IBS": "DK 4 Dec 15:55 'If you are confident about the numbers, bring IBS to live.' (doc 346): live from 4 Dec with its tested 5 ATR stop and ONLY where the minimum stake fits the 2% risk limit (US 500 today; US Tech 100 is skipped by the risk check at this pot). Confidence test: src/research/ibs_live_form.py."
+   }
   }
  },
  "risk_tiers": {

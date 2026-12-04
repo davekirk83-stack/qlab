@@ -384,10 +384,15 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
                 ledger({"closed": day.date(), "book": "IBS", "market": name, "entered": p["entered"], "entry": p["entry_ig"], "exit": round(float(lvl), 2),
                         "size": half, "pnl_gbp": round(pnl, 2), "days": p["days"], "why": "half out at the first up close"})
                 log(f"HALF OUT IBS {name} first up close: {half}/pt {p['entry_ig']} -> {float(lvl):.1f} = £{pnl:+.2f}; {p['size']}/pt left (book £{s['eq']:.2f})")
-            else: close_pos(ig, s, p, mid, "first up close (stake too small to halve)", day.date())
+            # 4 Dec (doc 346): a stake too small to halve is HELD for the usual exit. Selling it all at the first up close (the earlier code) is a different,
+            # weaker rule: US 500 2020-26 +0.15% a trade against +0.25% (src/research/ibs_live_form.py).
     log(f"IBS {name}: IBS {ibs:.2f} -> {'ENTRY' if ibs < 0.2 else 'no entry'}")
     if ibs >= 0.2 or any(q["book"] == "IBS" and q["market"] == name for q in s["pos"]): return
-    atr_ig = b.atr / k; f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
+    atr_ig = b.atr / k
+    if LIVE and ig.min_size(epic) * round(5 * atr_ig, 1) > float(L.C.get("max_risk_at_min_stake", RISK)) * size_eq(s):
+        # doc 346: live IBS trades only with its tested 5 ATR stop inside the risk limit. No 2 ATR fallback (tested: about half the profit, 4 of 7 years up).
+        log(f"SKIP IBS {name}: IG minimum {ig.min_size(epic)}/pt with the 5 ATR stop ({5 * atr_ig:.0f} pts) risks £{ig.min_size(epic) * 5 * atr_ig:.2f} > {float(L.C.get('max_risk_at_min_stake', RISK)):.0%} of £{size_eq(s):.0f}"); return
+    f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
     if f_: sz, w, stp = f_; open_pos(ig, s, "IBS", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp)
 
 def con_sleeves(d):
