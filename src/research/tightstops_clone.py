@@ -20,6 +20,7 @@ d = d[d.index >= "2019-12-20"]; g = d.reindex(pd.date_range(d.index[0], d.index[
 c = g.close.ffill(limit=30); ref = g.close.ffill(); lo24 = g.low.rolling(1440, min_periods=600).min().shift(1)
 ny = g.index.tz_convert("America/New_York"); mm = ny.hour * 60 + ny.minute
 sig = real & (ny.dayofweek < 5) & (mm >= 570) & (mm <= 930) & (c <= lo24 * 1.0010).values & (c <= ref.shift(60) * 0.9960).values & (c <= ref.shift(1440) * 0.9900).values
+wk = (ny.dayofweek < 5); dnum = np.cumsum(np.r_[0, (days[1:] != days[:-1]) & wk[1:]])            # trading-day counter (weekday date changes)
 O, H, L, C = g.open.values, g.high.values, g.low.values, g.close.values; idx = g.index; N = len(g); days = np.array(ny.date); print("signal minutes", int(sig.sum()), flush=True)
 open_clips = []; T = []                                                # open_clips: (entry_i, entry_px, exit_i)
 for i in np.where(sig)[0]:
@@ -28,15 +29,12 @@ for i in np.where(sig)[0]:
     if len(open_clips) >= 3: continue
     e = O[i + 1]
     if open_clips and not (e <= open_clips[-1][1] * 0.9950 and (i + 1 - open_clips[-1][0]) >= 30): continue
-    tp = e * 1.0025; st = e * 0.94; d0 = days[i + 1]; nd = 0; res = None; last = i + 1
-    for j in range(i + 1, min(i + 1 + 1440 * 9, N)):
+    tp = e * 1.0025; st = e * 0.94; res = None
+    for j in range(i + 1, min(i + 1 + 1440 * 10, N)):
         if not real[j]: continue
-        if days[j] != days[last] and ny.dayofweek[j] < 5 and (mm[j] >= 570): nd += (days[j] != d0) and (days[j] != days[last]); 
-        last = j
         if L[j] <= st: res = (min(st, O[j]), j, "stop"); break
-        if H[j] >= tp and j > i + 1: res = (tp, j, "tp"); break
-        if H[j] >= tp and j == i + 1 and C[j] >= tp: res = (tp, j, "tp"); break
-        if nd >= 5 and mm[j] >= 955: res = (C[j], j, "time"); break
+        if H[j] >= tp and (j > i + 1 or C[j] >= tp): res = (tp, j, "tp"); break
+        if dnum[j] - dnum[i + 1] >= 5 and mm[j] >= 955 and wk[j]: res = (C[j], j, "time"); break     # close of the 5th trading day after entry
     if res is None: continue
     nights = (idx[res[1]].normalize() - idx[i + 1].normalize()).days
     T.append((idx[i + 1], idx[res[1]], (res[0] / e - 1) * 1e4 - 1.5 - 1.9 * nights, (res[1] - i - 1) / 60, res[2])); open_clips.append((i + 1, e, res[1]))
