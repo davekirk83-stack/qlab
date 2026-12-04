@@ -1,10 +1,14 @@
-20:42:17 job us_close; daily sub-book £502.62, open positions 6
-20:42:19 switch_account: error.switch.accountId-must-be-different
-20:42:19 CLOSED by IG (IG limit (IG P&L £7.33)): TOM WALLST £+0.19
-20:42:20 CLOSED by IG (IG limit (IG P&L £120.89)): TOM GOLD £+1.04
-20:42:20 S3 US500: RSI2 89.0 IBS 0.85 no context sigma 0.0193 -> no entry
-20:42:20 IBS US500: IBS 0.85 -> no entry
-20:42:21 S3 NQ: RSI2 82.2 IBS 0.82 no context sigma 0.0288 -> no entry
-20:42:21 IBS NQ: IBS 0.82 -> no entry
-20:42:21 S3 WALLST: RSI2 71.9 IBS 0.82 no context sigma 0.0141 -> no entry
-20:42:21 done; book £503.85, open [('TPSS', 'WALLST', 0.04), ('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'WALLST', 0.08)]
+20:37:51 job us_close; daily sub-book £503.85, open positions 5
+20:37:52 switch_account: error.switch.accountId-must-be-different
+20:37:53 S3 US500: RSI2 12.8 IBS 0.12 no context sigma 0.0193 -> no entry
+20:37:53 IBS US500: IBS 0.12 -> ENTRY
+20:37:53 SKIP IBS US500: already holding WALLST (one US index at a time)
+20:37:53 CON US500: sleeves on: none
+20:37:53 TT US500: no entry
+20:37:54 S3 NQ: RSI2 22.5 IBS 0.10 no context sigma 0.0290 -> no entry
+20:37:54 IBS NQ: IBS 0.10 -> ENTRY
+20:37:54 SKIP IBS NQ: already holding WALLST (one US index at a time)
+20:37:54 CON NQ: sleeves on: none
+20:37:54 TT NQ: no entry
+20:37:54 S3 WALLST: RSI2 20.9 IBS 0.13 no context sigma 0.0141 -> no entry
+20:37:54 done; book £503.85, open [('TPSS', 'WALLST', 0.04), ('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'WALLST', 0.08), ('TPSS', 'WALLST', 0.12)]
