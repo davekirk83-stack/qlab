@@ -60,7 +60,7 @@ BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"], "TPS": IDX + ["GOLD"],
          "LBS": IDX,    # LBS = dormant long-bear breakdown short (doc 222, DK 11:33: demo only) — wakes only in an established long bear
          "INS": ["US500"],   # INS = insurance short at each new ALL-TIME closing high of the US 500 (doc 223, DK 11:42: demo, 0.5% risk)
          "ONF": ["NQ"],   # ONF = overnight hold after a fear day (doc 284; QQQ was the strongest): DEMO ONLY
-         "IBS": ["NQ", "US500"],   # IBS < 0.2 (doc 306, published; checker 3 Dec: no look-ahead, NQ t 3.9, hold-out 2016-26 t 4.9): DEMO ONLY
+         "IBS": ["NQ", "US500"],   # IBS < 0.2 (doc 306, published; checker 3 Dec: no look-ahead, NQ t 3.9, hold-out 2016-26 t 4.9): LIVE from 4 Dec (doc 346, config/live_pot.json) and on demo
          "BBD": IDX,   # BBD = equity-index Bollinger dip book (doc 295: 10 indices +3.5%/yr on ~17% exposure, 10/10 markets up, checker passed 30 Nov): DEMO ONLY
          "TT": ["NQ", "US500"],    # TT = Turnaround Tuesday alone (docs 306, 337: the distinct part of the Connors stack; NQ 2016-26 +5.0%/yr, DD -8.7%): DEMO ONLY
          "CON": ["NQ", "US500"],   # CON = Connors stack, one position while any of five published dip sleeves is on (docs 313, 337): DEMO ONLY
