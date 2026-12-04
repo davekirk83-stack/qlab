@@ -1,0 +1,2 @@
+# 312a — AuclairsDad score book demo: daily check log
+**4 Dec (session 09:17 UTC):** runs/ig_demo/last_run.log: 0 'score engine error'. Engine loaded 03:02 with 5,146 own bars. score_signals.csv has 1 row (3 Dec 19:25 bar, short, trigger 66.4, taken). score_trades.csv does not exist yet, so no trade has closed/been logged; no slippage evidence yet. Promotion needs 2 weeks and 20+ trades. Still on the job list.
