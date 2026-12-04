@@ -72,6 +72,7 @@ jobs:
           IG_OVERNIGHT: "1"   # doc 300: overnight Nasdaq (close -> next open, weeknights, above the 200-day), demo
           IG_NOISE: "1"   # docs 287/288 (29 Nov): noise-area intraday momentum on US Tech 100, demo; promotion rule applies
           IG_SCORE: "1"   # docs 307-311 (3 Dec, DK "Yes"): AuclairsDad score book on US Tech 100, demo only; promotion rule applies
+          IG_FLUSH: "1"   # docs 329/331/341 (4 Dec): flush-bid book on US Tech 100, demo only (the engine refuses live); promotion rule applies
           IG_SPIKE: "NQ,US500"         # doc 191 (DK 8 Nov): spike continuation engine on the demo
           IG_SHOCK_PAUSE: "NQ,FTSE"    # doc 190 S1 / 191: no ladder rungs against an abnormal 15-min bar for 2h
           IG_EMAC: "US500,WALLST,DAX,NQ"      # doc 252 (DK 22 Nov "Yes do all of those on your list"): EMA contraction breakout, 1h, stop 1.5 ATR, limit 3 ATR, 48h max

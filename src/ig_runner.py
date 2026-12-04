@@ -157,6 +157,13 @@ class Runner:
                 from ig_score_engine import ScoreEngine
                 self.score = ScoreEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, "NQ")
             except BaseException: log("score engine failed to start:", traceback.format_exc()); self.score = None
+        self.flush = None
+        if os.environ.get("IG_FLUSH", "") == "1" and self.engine:   # docs 329/331/341: flush-bid book on US Tech 100, DEMO ONLY (the engine refuses live)
+            try:
+                from ig_flush_engine import FlushEngine
+                _e = self.engine.mkt["NQ"]["epic"]
+                self.flush = FlushEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(_e, "D", 220, "NQ_daily"), lambda: self.rest_history(_e, "1h", 40, "NQ_hourly"), "NQ")
+            except BaseException: log("flush engine failed to start:", traceback.format_exc()); self.flush = None
         self.news = None
         if os.environ.get("IG_NEWS", "1") == "1":
             try: self.news = NewsFade(self.ig, EPIC, self.expiry, self.ccy, dry, self.state, self.beq, self.min_size, log, notional_fn=self.open_notional)
@@ -265,6 +272,9 @@ class Runner:
         if getattr(self, "score", None):
             try: self.score.on_bar5(epic, c)
             except Exception: log("score engine error:", traceback.format_exc())
+        if getattr(self, "flush", None):
+            try: self.flush.on_bar5(epic, c)
+            except Exception: log("flush engine error:", traceback.format_exc())
         if epic != EPIC: return
         log(f"bar {c['ts']:%H:%M} o {c['open']:.1f} h {c['high']:.1f} l {c['low']:.1f} c {c['close']:.1f} ticks {c['vol']} delta {c['delta']:+.0f}")
         row = pd.DataFrame([dict(open=c["open"], high=c["high"], low=c["low"], close=c["close"], vol=c["vol"], delta=c["delta"], spread=c["spread_sum"]/max(c["vol"], 1))], index=[pd.Timestamp(c["ts"])])
@@ -552,6 +562,9 @@ class Runner:
         if getattr(self, "score", None):
             try: self.score.end_of_job()
             except Exception: log("score engine end:", traceback.format_exc())
+        if getattr(self, "flush", None):
+            try: self.flush.end_of_job()
+            except Exception: log("flush engine end:", traceback.format_exc())
         if getattr(self, "wvb", None):
             try: self.wvb.end_of_job()
             except Exception: log("Williams breakout engine end:", traceback.format_exc())
