@@ -369,6 +369,19 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
         p["days"] = int((d.index > pd.Timestamp(p["entered"])).sum())
         if b.close > d.high.iloc[-2]: close_pos(ig, s, p, mid, "close above the prior day's high", day.date())
         elif p["days"] >= MAXD["IBS"]: close_pos(ig, s, p, mid, f"{p['days']} days", day.date())
+        elif b.close > d.close.iloc[-2] and not p.get("half"):
+            # doc 322 (DK's staggered selling; checker 4 Dec: Sharpe NQ 1.16 -> 1.30, US500 0.81 -> 0.98, drawdown a quarter smaller):
+            # sell HALF at the first up close, the rest at the usual exit. If the stake is too small to halve at IG's minimum, sell it all.
+            mn = ig.min_size(epic) if not ig.dry else 0.01; half = round(p["size"] / 2, 2)
+            if half >= mn and round(p["size"] - half, 2) >= mn:
+                side = p.get("side", 1); r = ig.sell(p["deal_id"], half, direction="SELL" if side == 1 else "BUY"); lvl = r.get("level") or mid
+                pnl = r.get("profit"); pnl = float(pnl) if pnl not in (None, "") else side * (float(lvl) - p["entry_ig"]) * half
+                pnl = pnl * p.get("want", p["size"]) / p["size"]; s["eq"] += pnl
+                p["want"] = p.get("want", p["size"]) * (p["size"] - half) / p["size"]; p["size"] = round(p["size"] - half, 2); p["half"] = True
+                ledger({"closed": day.date(), "book": "IBS", "market": name, "entered": p["entered"], "entry": p["entry_ig"], "exit": round(float(lvl), 2),
+                        "size": half, "pnl_gbp": round(pnl, 2), "days": p["days"], "why": "half out at the first up close"})
+                log(f"HALF OUT IBS {name} first up close: {half}/pt {p['entry_ig']} -> {float(lvl):.1f} = £{pnl:+.2f}; {p['size']}/pt left (book £{s['eq']:.2f})")
+            else: close_pos(ig, s, p, mid, "first up close (stake too small to halve)", day.date())
     log(f"IBS {name}: IBS {ibs:.2f} -> {'ENTRY' if ibs < 0.2 else 'no entry'}")
     if ibs >= 0.2 or any(q["book"] == "IBS" and q["market"] == name for q in s["pos"]): return
     atr_ig = b.atr / k; f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
