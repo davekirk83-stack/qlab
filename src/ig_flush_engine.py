@@ -32,6 +32,17 @@ def near_payrolls(d):
     i = _POS.get(d); return i is not None and any(_BD[j].date() in _NFP for j in range(i, min(i + 3, len(_BD))))
 
 
+def r_from_hourly(h, now):
+    """R as the test defines it: the median, over the last 20 samples, of the 24-hour range (high / low - 1) measured at 21:00 UTC each day.
+    h: hourly bars indexed by CLOSE time. Only samples before `now`, each needing at least 10 hours of bars."""
+    out = []
+    for t in pd.date_range(now.normalize() - pd.Timedelta(days=40), now, freq="D") + pd.Timedelta(hours=21):
+        if t >= now: continue
+        w = h[(h.index > t - pd.Timedelta(hours=24)) & (h.index <= t)]
+        if len(w) >= 10: out.append(float(w.high.max() / w.low.min() - 1))
+    return float(np.median(out[-20:])) if len(out) >= 15 else np.nan
+
+
 class FlushEngine:
     def __init__(self, ig, ccy, dry, range_engine, book, notional_fn, daily_fn, hourly_fn, name="NQ"):
         if LIVE: raise SystemExit("flush engine: DEMO ONLY (docs 329/331/341; the promotion rule applies)")
@@ -40,17 +51,16 @@ class FlushEngine:
         self.ok = name in range_engine.mkt and name not in range_engine.disabled; self.R = np.nan; self.win = pd.DataFrame(columns=["high", "low", "close", "mins"], index=pd.DatetimeIndex([], tz="UTC"), dtype=float)
         if not self.ok: log("idle (no bars)"); return
         try:
-            d = daily_fn(); d = d[d.index.normalize() < pd.Timestamp(utcnow().date(), tz="UTC")] if d.index.tz is not None else d[d.index < pd.Timestamp(utcnow().date())]
-            self.R = float((d.high / d.low - 1).tail(20).median()) if len(d) >= 15 else np.nan
             h = hourly_fn(); h.index = pd.DatetimeIndex(h.index).tz_localize("UTC") if pd.DatetimeIndex(h.index).tz is None else pd.DatetimeIndex(h.index)
-            h.index = h.index + pd.Timedelta(hours=1)                      # the window is indexed by each bar's CLOSE time
+            h = h[~h.index.duplicated(keep="last")].sort_index(); h.index = h.index + pd.Timedelta(hours=1)   # the window is indexed by each bar's CLOSE time
+            self.R = r_from_hourly(h, pd.Timestamp(utcnow()))             # as the test: 24 h ranges sampled at 21:00 UTC (4 Dec review: plain daily bars gave a different R)
             self.win = h[["high", "low", "close"]].astype(float).tail(130).assign(mins=60.0)
         except Exception: log("history failed (no entries this job):", traceback.format_exc()); self.R = np.nan
         log("on" if np.isfinite(self.R) else "idle (no history)", name, f"- R {self.R * 100:.2f}%, {len(self.win)} hourly bars for the 24 h window" + (" | position carried in" if self.st.get("pos") else ""))
 
     # ------------------------------------------------------------------ bars
     def on_bar5(self, epic, c):
-        if not self.ok or self.eng.epic2name.get(epic) != self.name: return
+        if self.eng.epic2name.get(epic) != self.name or not (self.ok or self.st.get("pos")): return   # a carried position is managed even if entries are off
         try:
             ts = pd.Timestamp(c["ts"]); ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts
             now = ts + pd.Timedelta(minutes=5); prev = self.win[self.win.index > now - pd.Timedelta(hours=125)]   # 5 days, so Monday still has Friday's close as its 24 h reference
@@ -119,12 +129,13 @@ class FlushEngine:
         log(f"OPEN {lot}/pt at {px} (signal close {close}, slip {px - close:+.1f}); bids {[b['level'] for b in p['bids']]}; stop {p['stop']:.1f}; first target {p['lots'][0]['tgt']:.1f}"); self.save()
 
     def cancel_bids(self, p, why):
+        n0 = len(p["bids"])
         for b in list(p["bids"]):
             if not self.dry and not str(b["deal_id"]).startswith("dry"):
                 try: self.ig.delete_working_order(b["deal_id"])
-                except Exception as ex: log("cancel bid:", ex)
-        if p["bids"]: log(f"{len(p['bids'])} unfilled bid(s) cancelled ({why})")
-        p["bids"] = []
+                except Exception as ex: log(f"cancel bid {b.get('k')} failed - kept in the state so the next bar resolves it (it may have filled):", ex); continue
+            p["bids"].remove(b)
+        if n0: log(f"{n0 - len(p['bids'])} unfilled bid(s) cancelled ({why})" + (f"; {len(p['bids'])} could not be cancelled" if p["bids"] else ""))
 
     # ------------------------------------------------------------------ management
     def manage(self, ts, c):

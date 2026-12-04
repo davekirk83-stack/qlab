@@ -162,7 +162,7 @@ class Runner:
             try:
                 from ig_flush_engine import FlushEngine
                 _e = self.engine.mkt["NQ"]["epic"]
-                self.flush = FlushEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(_e, "D", 220, "NQ_daily"), lambda: self.rest_history(_e, "1h", 130, "NQ_hourly"), "NQ")
+                self.flush = FlushEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(_e, "D", 220, "NQ_daily"), lambda: self.rest_history(_e, "1h", 540, "NQ_hourly"), "NQ")
             except BaseException: log("flush engine failed to start:", traceback.format_exc()); self.flush = None
         self.news = None
         if os.environ.get("IG_NEWS", "1") == "1":
