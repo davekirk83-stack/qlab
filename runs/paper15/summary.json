@@ -1,6 +1,6 @@
 {
  "start": "2026-11-10",
- "asof": "2026-12-02 21:45:00+00:00",
+ "asof": "2026-12-04 01:14:00+00:00",
  "books": {
   "BTCUSDT": {
    "role": "main",
@@ -23,7 +23,16 @@
     "slope": 6
    },
    "closed": 2,
-   "open": [],
+   "open": [
+    {
+     "signal": "2026-12-04 00:00:00+00:00",
+     "side": -1,
+     "entry": 1627.41,
+     "stop": 1668.5057142857142,
+     "target": 1463.0271428571434,
+     "status": "order working"
+    }
+   ],
    "total_R": 2.94,
    "win_rate": 50.0,
    "pool": 514.69
@@ -35,20 +44,11 @@
     "ema": 30,
     "slope": 6
    },
-   "closed": 6,
-   "open": [
-    {
-     "signal": "2026-12-02 20:00:00+00:00",
-     "side": 1,
-     "entry": 72.45,
-     "stop": 71.61228571428572,
-     "target": 75.80085714285714,
-     "status": "order working"
-    }
-   ],
-   "total_R": -1.15,
-   "win_rate": 16.7,
-   "pool": 494.27
+   "closed": 7,
+   "open": [],
+   "total_R": -2.18,
+   "win_rate": 14.3,
+   "pool": 489.09
   }
  }
 }
