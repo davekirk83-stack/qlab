@@ -389,9 +389,15 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
     log(f"IBS {name}: IBS {ibs:.2f} -> {'ENTRY' if ibs < 0.2 else 'no entry'}")
     if ibs >= 0.2 or any(q["book"] == "IBS" and q["market"] == name for q in s["pos"]): return
     atr_ig = b.atr / k
-    if LIVE and ig.min_size(epic) * round(5 * atr_ig, 1) > float(L.C.get("max_risk_at_min_stake", RISK)) * size_eq(s):
-        # doc 346: live IBS trades only with its tested 5 ATR stop inside the risk limit. No 2 ATR fallback (tested: about half the profit, 4 of 7 years up).
-        log(f"SKIP IBS {name}: IG minimum {ig.min_size(epic)}/pt with the 5 ATR stop ({5 * atr_ig:.0f} pts) risks £{ig.min_size(epic) * 5 * atr_ig:.2f} > {float(L.C.get('max_risk_at_min_stake', RISK)):.0%} of £{size_eq(s):.0f}"); return
+    if LIVE:
+        mn = ig.min_size(epic); stp5 = round(5 * atr_ig, 1); cap = float(L.C.get("max_risk_at_min_stake", RISK)); ex = L.C.get("ibs_exception", {})
+        if mn * stp5 > cap * size_eq(s):
+            # doc 346: live IBS trades only with its tested 5 ATR stop (no 2 ATR fallback: about half the profit in the test). Where one minimum lot
+            # with that stop is over the normal risk limit it is taken only on the markets DK has allowed (config ibs_exception), up to its own cap.
+            if name in ex.get("markets", []) and mn * stp5 <= float(ex.get("max_risk_frac", 0)) * size_eq(s):
+                log(f"IBS {name}: minimum {mn}/pt with the 5 ATR stop ({stp5:.0f} pts) risks £{mn * stp5:.2f} ({mn * stp5 / size_eq(s):.1%}) - allowed by the IBS exception (DK 4 Dec)")
+                open_pos(ig, s, "IBS", name, epic, mn, mid, k, stop_pts=stp5, want=mn, risk=None, extra={"exception": True, "risk_gbp": round(mn * stp5, 2)}); return
+            log(f"SKIP IBS {name}: IG minimum {mn}/pt with the 5 ATR stop ({stp5:.0f} pts) risks £{mn * stp5:.2f} > {cap:.0%} of £{size_eq(s):.0f}" + (f" and over the exception cap {float(ex.get('max_risk_frac', 0)):.0%}" if name in ex.get("markets", []) else "")); return
     f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
     if f_: sz, w, stp = f_; open_pos(ig, s, "IBS", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp)
 
