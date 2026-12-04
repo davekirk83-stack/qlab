@@ -61,6 +61,7 @@ BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"], "TPS": IDX + ["GOLD"],
          "INS": ["US500"],   # INS = insurance short at each new ALL-TIME closing high of the US 500 (doc 223, DK 11:42: demo, 0.5% risk)
          "ONF": ["NQ"],   # ONF = overnight hold after a fear day (doc 284; QQQ was the strongest): DEMO ONLY
          "IBS": ["NQ", "US500"],   # IBS < 0.2 (doc 306, published; checker 3 Dec: no look-ahead, NQ t 3.9, hold-out 2016-26 t 4.9): DEMO ONLY
+         "BBD": IDX,   # BBD = equity-index Bollinger dip book (doc 295: 10 indices +3.5%/yr on ~17% exposure, 10/10 markets up, checker passed 30 Nov): DEMO ONLY
          "TT": ["NQ", "US500"],    # TT = Turnaround Tuesday alone (docs 306, 337: the distinct part of the Connors stack; NQ 2016-26 +5.0%/yr, DD -8.7%): DEMO ONLY
          "CON": ["NQ", "US500"],   # CON = Connors stack, one position while any of five published dip sleeves is on (docs 313, 337): DEMO ONLY
          "S3": IDX}   # S3 = RSI(2) pullback in DK v2's context (docs 279-281, DK 27 Nov "creation mode"): DEMO ONLY until the promotion rule is met
@@ -105,7 +106,7 @@ def entries(d, name):
             "TOM": bme, "SANTA": santa,
             "HALLO": bme & pd.Series(np.isin(nxt, [11, 12, 1, 2, 3, 4]), index=t)}[name]
 STOP_ATR = {"RSI4": 3, "RSI4L": 3, "TOM": 5, "SANTA": 5, "HALLO": 8, "USCL": 2}
-MAXD = {"TT": 1, "CON": 30, "ONF": 1, "IBS": 5, "S3": 10, "RSI4": 10, "RSI4L": 10, "TPS": 30, "TOM": 3, "SANTA": 7, "HALLO": 21, "TPSS": 30, "LBS": 60, "INS": 60}
+MAXD = {"BBD": 60, "TT": 1, "CON": 30, "ONF": 1, "IBS": 5, "S3": 10, "RSI4": 10, "RSI4L": 10, "TPS": 30, "TOM": 3, "SANTA": 7, "HALLO": 21, "TPSS": 30, "LBS": 60, "INS": 60}
 
 # ------------------------------------------------------------------ data
 def yahoo(tk):
@@ -292,8 +293,8 @@ def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=No
         want = size   # live: the stake placed is the stake counted
     # 22 Nov (doc 254): live 17-19 Nov TPS held US 500 AND Wall Street together = the same bet twice; Wall Street at minimum stake lost
     # £16-19 a trade, 15x the US 500 legs. Rules: one US index market at a time across all books; no Wall Street for TPS under a £1,000 pot.
-    if name in US_IDX and book not in ("CON", "TT"):   # CON (demo measurement book) neither blocks nor is blocked by the one-US-index rule
-        other = sorted({q["market"] for q in s["pos"] if q["market"] in US_IDX and q["market"] != name and q["book"] not in ("CON", "TT")})
+    if name in US_IDX and book not in ("CON", "TT", "BBD"):   # CON (demo measurement book) neither blocks nor is blocked by the one-US-index rule
+        other = sorted({q["market"] for q in s["pos"] if q["market"] in US_IDX and q["market"] != name and q["book"] not in ("CON", "TT", "BBD")})
         if other: log(f"SKIP {book} {name}: already holding {', '.join(other)} (one US index at a time)"); return None
     if book == "TPS" and name == "WALLST" and (s.get("pot_now", START_EQ) if LIVE else s["eq"]) < 1000:
         log(f"SKIP TPS WALLST: minimum stake too big for a pot under £1,000"); return None
@@ -509,6 +510,19 @@ def job_open(ig, s, group, hist_fn):
                 if p["book"] == "INS" and p.get("be") and mid >= p["entry_ig"]: why = "back to breakeven"
                 if why is None and p["days"] >= MAXD[p["book"]]: why = f"{p['days']} days"
                 if why: close_pos(ig, s, p, mid, why, day.date())
+            if "BBD" in BOOKS and name in BOOKS["BBD"]:
+                # BBD (doc 295, src/engine/strategies/daily_set.py Bollinger long calm): final close below the lower 20-day 2-sd band -> buy this open;
+                # sell at the open after a close at or above the 20-day mean; no new entry when 20-day volatility is above 1.5x its 250-day median.
+                c_ = d.close; ma20 = c_.rolling(20).mean().iloc[-1]; sd20 = c_.rolling(20).std().iloc[-1]; v_ = c_.pct_change().rolling(20).std()
+                wild = bool(v_.iloc[-1] > 1.5 * v_.rolling(250, min_periods=120).median().iloc[-1])
+                for p in [q for q in s["pos"] if q["book"] == "BBD" and q["market"] == name]:
+                    p["days"] = int((d.index >= pd.Timestamp(p["entered"])).sum())
+                    if b.close >= ma20: close_pos(ig, s, p, mid, "close back at the 20-day mean", day.date())
+                    elif p["days"] >= MAXD["BBD"]: close_pos(ig, s, p, mid, f"{p['days']} days", day.date())
+                sigb = bool(b.close < ma20 - 2 * sd20); log(f"BBD {name}: close {b.close:.1f} lower band {ma20 - 2 * sd20:.1f} mean {ma20:.1f} {'wild' if wild else 'calm'} -> {'ENTRY' if sigb and not wild else 'no entry'}")
+                if sigb and not wild and not any(q["book"] == "BBD" and q["market"] == name for q in s["pos"]):
+                    f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
+                    if f_: sz, w, stp = f_; open_pos(ig, s, "BBD", name, epic, sz, mid, k, stop_pts=stp, want=w)
             tps = [q for q in s["pos"] if q["book"] == "TPS" and q["market"] == name]
             if tps and len(tps) < TPS_RUNGS and b.close < tps[-1].get("sig_close", 1e18):
                 n_ = len(tps) + 1
