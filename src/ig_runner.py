@@ -415,7 +415,19 @@ class Runner:
     def open_notional(self):
         """£ exposure of every open position on the account (all engines, all markets): size x level, £ per point spread bets. Used for the 5x cap (DK 1 Nov)."""
         if self.dry: return 0.0
-        try: return float(sum(float(x['position']['size']) * float(x['position']['level']) for x in self.ig.fetch_open_positions()['positions']))   # every market (doc 175: US 500 and FTSE ladders too)
+        try:
+            P = self.ig.fetch_open_positions()['positions']; tot = float(sum(float(x['position']['size']) * float(x['position']['level']) for x in P))   # every market (doc 175: US 500 and FTSE ladders too)
+            if not LIVE:
+                # DEMO only (4 Dec, doc 350): the daily demo books share this demo account and hold IG's minimum stake while COUNTING a much smaller
+                # intended size ("want"). Their real stakes (GBP 13,700 on 4 Dec) filled the 5x cap and every intraday demo entry was refused all day
+                # (score book: 8 signals, 0 trades). Count those positions at their intended size here. Live is one real account: unchanged.
+                try:
+                    dp = {str(p.get("deal_id")): p for p in json.load(open(os.path.join(os.path.dirname(OUT.rstrip("/")), "ig_daily", "state.json"))).get("pos", [])}
+                    for x in P:
+                        q = dp.get(str(x['position']['dealId']))
+                        if q: tot -= (float(x['position']['size']) - float(q.get("want", q.get("size", 0)))) * float(x['position']['level'])
+                except Exception as e: log('open_notional (demo daily-book adjustment):', e)
+            return max(tot, 0.0)
         except Exception as e: log('open_notional:', e); return 0.0
 
     def check_closed_by_ig(self):
