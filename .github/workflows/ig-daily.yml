@@ -13,7 +13,7 @@ on:
     - cron: "55 13 * * 1-5"
     - cron: "40 14 * * 1-5"   # eu_close (target 16:10 London)
     - cron: "40 15 * * 1-5"
-    - cron: "50 18 * * 1-5"   # us_close (target 15:55 New York; moved from 15:40 on 4 Dec, doc 346: the dip edge is in the last minutes before the close)
+    - cron: "50 18 * * 1-5"   # us_close (target 15:40 New York; a move to 15:55 on 4 Dec was reverted the same evening, doc 348: the checker showed minute-to-minute differences are noise, and the session clock that starts this job is set for 15:40)
     - cron: "50 19 * * 1-5"
     - cron: "35 5 * * 1-5"    # gold_ldn  (target 06:00 UTC, the end of the Asian range)
     - cron: "35 18 * * 1-5"   # gold_flat (target 19:00 UTC)
@@ -48,7 +48,7 @@ jobs:
               "45 6 * * 1-5"|"45 7 * * 1-5")   JOB=eu_open;  TZN=Europe/London;    T="08:05";;
               "55 12 * * 1-5"|"55 13 * * 1-5") JOB=us_open;  TZN=America/New_York; T="09:35";;
               "40 14 * * 1-5"|"40 15 * * 1-5") JOB=eu_close; TZN=Europe/London;    T="16:10";;
-              *)                               JOB=us_close; TZN=America/New_York; T="15:55";;
+              *)                               JOB=us_close; TZN=America/New_York; T="15:40";;
             esac
             WAIT=$(( $(TZ=$TZN date -d "today $T" +%s) - $(date -u +%s) ))
             if [ "$WAIT" -gt 3600 ]; then echo "other DST variant (target $T $TZN is $WAIT s away) — exit"; exit 0; fi

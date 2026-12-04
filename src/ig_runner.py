@@ -162,7 +162,7 @@ class Runner:
             try:
                 from ig_flush_engine import FlushEngine
                 _e = self.engine.mkt["NQ"]["epic"]
-                self.flush = FlushEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(_e, "D", 220, "NQ_daily"), lambda: self.rest_history(_e, "1h", 540, "NQ_hourly"), "NQ")
+                self.flush = FlushEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(_e, "D", 220, "NQ_daily"), lambda: self._hourly_full(_e, 540, "NQ_hourly"), "NQ")
             except BaseException: log("flush engine failed to start:", traceback.format_exc()); self.flush = None
         self.news = None
         if os.environ.get("IG_NEWS", "1") == "1":
@@ -173,6 +173,17 @@ class Runner:
 
     # ---------------------------------------------------------------- data
     def history(self): return self.rest_history(EPIC, "5Min", 300)
+
+    def _hourly_full(self, epic, n, name):
+        """Hourly history for the flush engine. rest_history only tops a cache up, so a cache started short (4 Dec: 46 bars, from an earlier 40-bar request)
+        never reaches the 20 days R needs: if it comes back short, drop the cache once and fetch the full run."""
+        h = self.rest_history(epic, "1h", n, name)
+        if len(h) < 400:
+            f = f"{OUT}/hist_cache/{epic.replace('.', '_')}_1h.csv"
+            try: os.remove(f); log(f"{name}: hourly cache held only {len(h)} bars - dropped, fetching {n}")
+            except OSError: pass
+            h = self.rest_history(epic, "1h", n, name)
+        return h
 
     def rest_history(self, epic, res, n, name=None):
         """IG REST history with a local cache (runs/<book>/hist_cache). IG's demo allowance (~10,000 points a week) ran out on 9 Nov 14:55

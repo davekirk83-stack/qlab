@@ -454,7 +454,8 @@ def tt_close(ig, s, name, epic, d, k, mid, day):
 def job_close(ig, s, group, hist_fn):
     """Calendar books: exits after their fixed number of days, entries on their known dates; USCL exits at the European close."""
     day = pd.Timestamp(utcnow().date())
-    for name, (tk, epic, g) in MKT.items():
+    for name, (tk, epic, g) in sorted(MKT.items(), key=lambda kv: kv[0] != "NQ"):   # US Tech 100 first: under the one-US-index rule the first signal takes
+        # the slot, and IBS is worth most there (4 Dec: US 500 took it and blocked the US Tech 100 entry)
         if g != group: continue
         try:
             snap = ig.snap(epic)
