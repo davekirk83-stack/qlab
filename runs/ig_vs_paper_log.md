@@ -495,3 +495,16 @@ IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-02 New York
 last_error.txt files unchanged since 10 Nov (demo) and 23 Nov (live) — both runners committed runs at 07:49 UTC 3 Dec, so the allowance traceback is stale, not a new failure.
 
 Running tally (from 2026-11-05): ig_demo agree 2/50, mean slippage -0.46 pts over 5 fills; ig_live agree 1/56 by script (2/57 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/106 by script (4/107 adjusted) — below 50% past the 10-signal mark. (Sign convention: positive slippage = against us.)
+
+## 2026-12-03 (NY day) — checked 2026-12-04 ~09:10 UTC — PAPER SIDE PENDING
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-03 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-03 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+```
+
+Paper feed not updated: `data_nq_cache/nq_5m.csv` still ends 2026-12-02 23:55 UTC at 08:54 and again at ~09:07 UTC 4 Dec (waited 10 min, pulled again). No "paper books" commit for 4 Dec yet (3 Dec's landed 08:53 UTC). Comparison cannot be made; re-run `python src/ig_vs_paper.py 2026-12-03 ig_demo|ig_live` once the bars land.
+IG side from signals.csv (NY day 3 Dec): ig_demo 6 signals, none taken (09:15 SELL ad_no_coil, 11:55 SELL ad_no_coil, 22:10 BUY wide_spread, 22:25 BUY wide_spread, 23:40 BUY ad_no_coil, 23:45 BUY ad_no_coil — bar times UTC); ig_live 5 signals, none taken (22:05, 22:10, 22:25, 23:40, 23:45 UTC BUY, all drift_pause). No new fills (trades.csv last rows 27 Nov on both). ig_demo has no bars_2026-12-03.csv; ig_live has one.
+
+Running tally unchanged pending paper data: ig_demo agree 2/50, mean slippage -0.46 pts over 5 fills; ig_live agree 1/56 by script (2/57 adjusted), mean slippage +1.86 pts over 8 fills. If 3 Dec paper gives no signal, it adds 6 demo / 5 live IG-only (demo 2/56, live 1/61). (Sign convention: positive slippage = against us.)
