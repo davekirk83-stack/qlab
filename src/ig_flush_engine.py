@@ -37,14 +37,14 @@ class FlushEngine:
         if LIVE: raise SystemExit("flush engine: DEMO ONLY (docs 329/331/341; the promotion rule applies)")
         self.ig, self.ccy, self.dry, self.eng, self.beq, self.notional_fn, self.name = ig, ccy, dry, range_engine, book, notional_fn, name
         self.st = json.load(open(STATE)) if os.path.exists(STATE) else {}; self.st.setdefault("pos", None)
-        self.ok = name in range_engine.mkt and name not in range_engine.disabled; self.R = np.nan; self.win = pd.DataFrame(columns=["high", "low", "close"], index=pd.DatetimeIndex([], tz="UTC"), dtype=float)
+        self.ok = name in range_engine.mkt and name not in range_engine.disabled; self.R = np.nan; self.win = pd.DataFrame(columns=["high", "low", "close", "mins"], index=pd.DatetimeIndex([], tz="UTC"), dtype=float)
         if not self.ok: log("idle (no bars)"); return
         try:
             d = daily_fn(); d = d[d.index.normalize() < pd.Timestamp(utcnow().date(), tz="UTC")] if d.index.tz is not None else d[d.index < pd.Timestamp(utcnow().date())]
             self.R = float((d.high / d.low - 1).tail(20).median()) if len(d) >= 15 else np.nan
             h = hourly_fn(); h.index = pd.DatetimeIndex(h.index).tz_localize("UTC") if pd.DatetimeIndex(h.index).tz is None else pd.DatetimeIndex(h.index)
             h.index = h.index + pd.Timedelta(hours=1)                      # the window is indexed by each bar's CLOSE time
-            self.win = h[["high", "low", "close"]].astype(float).tail(40)
+            self.win = h[["high", "low", "close"]].astype(float).tail(130).assign(mins=60.0)
         except Exception: log("history failed (no entries this job):", traceback.format_exc()); self.R = np.nan
         log("on" if np.isfinite(self.R) else "idle (no history)", name, f"- R {self.R * 100:.2f}%, {len(self.win)} hourly bars for the 24 h window" + (" | position carried in" if self.st.get("pos") else ""))
 
@@ -53,16 +53,16 @@ class FlushEngine:
         if not self.ok or self.eng.epic2name.get(epic) != self.name: return
         try:
             ts = pd.Timestamp(c["ts"]); ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts
-            now = ts + pd.Timedelta(minutes=5); prev = self.win[self.win.index > now - pd.Timedelta(hours=27)]
+            now = ts + pd.Timedelta(minutes=5); prev = self.win[self.win.index > now - pd.Timedelta(hours=125)]   # 5 days, so Monday still has Friday's close as its 24 h reference
             if self.st.get("pos"): self.manage(ts, c)
             elif np.isfinite(self.R): self.signal(ts, c, prev[prev.index <= ts])
-            self.win = pd.concat([prev, pd.DataFrame([dict(high=float(c["high"]), low=float(c["low"]), close=float(c["close"]))], index=[now])]); self.save()
+            self.win = pd.concat([prev, pd.DataFrame([dict(high=float(c["high"]), low=float(c["low"]), close=float(c["close"]))], index=[now]).assign(mins=5.0)]); self.save()
         except Exception: log("step error:", traceback.format_exc())
 
     def signal(self, ts, c, prev):
         if ts.weekday() >= 5 or ts.hour in (21, 22, 23): return
         now = ts + pd.Timedelta(minutes=5); w = prev[prev.index > now - pd.Timedelta(hours=24)]; old = prev[prev.index <= now - pd.Timedelta(hours=24)]   # bars closed before this one
-        if len(w) < 10 or not len(old): return
+        if w.mins.sum() < 600 or not len(old): return                # as the test: at least 600 minutes of bars in the last 24 hours
         hi, lo, ref, cl = float(w.high.max()), float(w.low.min()), float(old.close.iloc[-1]), float(c["close"])
         if not (cl / ref - 1 <= -self.R and cl <= lo + (hi - lo) / 7): return
         nyd = (ts + pd.Timedelta(minutes=5)).tz_convert(TZ).date()
@@ -83,10 +83,12 @@ class FlushEngine:
         avg, stop, tg = self._levels(p); p["avg"], p["stop"] = avg, stop
         for l, t in zip(p["lots"], tg):
             if abs(l.get("tgt", 0) - t) < 0.3 and abs(l.get("stop", 0) - stop) < 0.3: continue
-            l["tgt"], l["stop"] = t, stop
-            if self.dry or str(l["deal_id"]).startswith("dry"): continue
-            try: self.ig.update_open_position(limit_level=round(t, 1), stop_level=round(stop, 1), deal_id=l["deal_id"])
-            except Exception as ex: log("update levels:", ex)
+            if self.dry or str(l["deal_id"]).startswith("dry"): l["tgt"], l["stop"] = t, stop; continue
+            try:
+                r_ = self.ig.update_open_position(limit_level=round(t, 1), stop_level=round(stop, 1), deal_id=l["deal_id"])
+                if (r_ or {}).get("dealStatus", "ACCEPTED") == "ACCEPTED": l["tgt"], l["stop"] = t, stop
+                else: l.setdefault("tgt", t); l.setdefault("stop", stop); log("update levels rejected (retried next bar):", (r_ or {}).get("reason"))
+            except Exception as ex: l.setdefault("tgt", t); l.setdefault("stop", stop); log("update levels (retried next bar):", ex)
 
     def open(self, ts, close):
         mk = self.eng.mkt[self.name]; lot = mk["min"]; r = self.R
@@ -103,7 +105,7 @@ class FlushEngine:
             px = float(res["level"]); deal = res["dealId"]
         p = dict(t0=utcnow().isoformat(timespec="seconds") if not self.dry else ts.isoformat(), sig_ts=ts.isoformat(), sig_close=close, e0=px, R=r, lot=lot,
                  lots=[dict(deal_id=deal, px=px, sz=lot, k=0)], bids=[], sold=[], day0=str((ts + pd.Timedelta(minutes=5)).tz_convert(TZ).date()))
-        self.fill_log(ts, "entry", close, px, lot)
+        self.st["pos"] = p; self.save(); self.fill_log(ts, "entry", close, px, lot)          # saved before the bids, so a fault below cannot lead to a second entry
         for k, b in enumerate(BIDS[:n - 1], 1):
             lvl = round(px * (1 - b * r), 1)
             if self.dry: p["bids"].append(dict(deal_id=f"dry-b{k}", ref=None, level=lvl, k=k)); continue
@@ -127,7 +129,7 @@ class FlushEngine:
     # ------------------------------------------------------------------ management
     def manage(self, ts, c):
         p = self.st["pos"]; hi, lo = float(c["high"]), float(c["low"]); changed = False
-        if self.dry or str(p["lots"][0]["deal_id"] if p["lots"] else "dry").startswith("dry"):
+        if self.dry:
             if p["lots"] and lo <= p["stop"]:                                              # dry/replay: stop first (worst case), then bids, then targets
                 for l in list(p["lots"]): self._sold(p, l, p["stop"], "stop", ts)
                 self.cancel_bids(p, "stopped")
@@ -140,14 +142,16 @@ class FlushEngine:
                         if hi >= l["tgt"]: self._sold(p, l, l["tgt"], "target", ts); changed = True
                     if changed and p["lots"]: self._set(p)
         else:
-            try:
-                opn = {x["position"]["dealId"]: x["position"] for x in self.ig.fetch_open_positions()["positions"]}
+            try:                                                                             # working orders FIRST: a bid that fills between the two calls is then still seen as a position
                 wo = {x["workingOrderData"]["dealId"] for x in self.ig.fetch_working_orders().get("workingOrders", [])}
+                opn = {x["position"]["dealId"]: x["position"] for x in self.ig.fetch_open_positions()["positions"]}
             except Exception as ex: log("sync:", ex); return
             byref = {v.get("dealReference"): v for v in opn.values()}
             for b in list(p["bids"]):
                 if b["deal_id"] in wo: continue
-                q = byref.get(b.get("ref")); p["bids"].remove(b)
+                q = byref.get(b.get("ref"))
+                if not q and b.get("miss", 0) < 1: b["miss"] = b.get("miss", 0) + 1; continue      # not resting and not yet a position: look again next bar before dropping it
+                p["bids"].remove(b)
                 if q: p["lots"].append(dict(deal_id=q["dealId"], px=float(q["level"]), sz=float(q["size"]), k=b["k"])); self.fill_log(ts, f"bid {b['k']}", b["level"], float(q["level"]), float(q["size"])); log(f"bid {b['k']} FILLED at {q['level']} (wanted {b['level']})"); changed = True
                 else: log(f"bid {b['k']} gone without a position (expired or rejected)")
             gone = [l for l in p["lots"] if l["deal_id"] not in opn]
@@ -158,11 +162,12 @@ class FlushEngine:
                     if not np.isfinite(px): px = l["tgt"] if hi >= l["tgt"] else l["stop"]
                     self._sold(p, l, px, "target" if px > l["px"] and abs(px - l["tgt"]) <= abs(px - l["stop"]) else "stop", ts)
                 changed = True
-            if changed and p["lots"]: self._set(p)
+            if p["lots"]: self._set(p)                                                       # every bar: also retries any level update IG refused
+        if not p["lots"] and p["bids"]: self.cancel_bids(p, "flat")                          # all lots out: the position is over (as the test)
         if p["bids"] and ts >= pd.Timestamp(p["sig_ts"]) + pd.Timedelta(minutes=BID_MIN): self.cancel_bids(p, "2 hours up")
         if p["lots"]:
             ny = (ts + pd.Timedelta(minutes=5)).tz_convert(TZ); d0 = pd.Timestamp(p["day0"]).date(); nd = _POS.get(ny.date(), 0) - _POS.get(d0, 0) if ny.date() in _POS and d0 in _POS else int(np.busday_count(d0, ny.date()))
-            if nd >= 2 and ny.weekday() < 5 and ny.hour * 60 + ny.minute >= 955: self.close_all(p, "time (2nd trading day)", ts, float(c["close"]))
+            if nd > 2 or (nd >= 2 and ny.weekday() < 5 and ny.hour * 60 + ny.minute >= 955): self.close_all(p, "time (2nd trading day)", ts, float(c["close"]))
         if not p["lots"] and not p["bids"]: self.book(p)
         self.save()
 
@@ -203,7 +208,10 @@ class FlushEngine:
         log(f"CLOSED: {n} lot(s), {gbp:+.2f} {self.ccy} ({gbp / full * 1e4:+.1f} bp of the full size)"); self.save()
 
     def end_of_job(self):
-        if self.st.get("pos"): log("job ending - position kept (stops, targets and bids sit on IG; managed again by the next job)")
+        p = self.st.get("pos")
+        if p and p.get("bids"): self.cancel_bids(p, "job ending: bids only rest while a job is running")
+        if p and not p["lots"] and not p["bids"]: self.book(p)
+        if self.st.get("pos"): log("job ending - position kept (stops and targets sit on IG; managed again by the next job)")
         self.save()
 
     def save(self):

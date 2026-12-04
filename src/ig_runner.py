@@ -162,7 +162,7 @@ class Runner:
             try:
                 from ig_flush_engine import FlushEngine
                 _e = self.engine.mkt["NQ"]["epic"]
-                self.flush = FlushEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(_e, "D", 220, "NQ_daily"), lambda: self.rest_history(_e, "1h", 40, "NQ_hourly"), "NQ")
+                self.flush = FlushEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(_e, "D", 220, "NQ_daily"), lambda: self.rest_history(_e, "1h", 130, "NQ_hourly"), "NQ")
             except BaseException: log("flush engine failed to start:", traceback.format_exc()); self.flush = None
         self.news = None
         if os.environ.get("IG_NEWS", "1") == "1":
@@ -493,7 +493,10 @@ class Runner:
             for f, get in ((f"{OUT}/wvb_state.json", lambda st: [m.get("pos") for m in st.values() if isinstance(m, dict)]),     # doc 228: the Williams breakout's positions
                            (f"{OUT}/spike_state.json", lambda st: list((st.get("pos") or {}).values())),                      # the spike engine's positions
                            (f"{OUT}/noise_state.json", lambda st: [st.get("pos")]),                                           # doc 300 fix: noise momentum's position
-                           (f"{OUT}/overnight_state.json", lambda st: [st.get("pos")])):                                      # doc 300: the overnight Nasdaq position
+                           (f"{OUT}/overnight_state.json", lambda st: [st.get("pos")]),
+                           (f"{OUT}/score_state.json", lambda st: [st.get("pos")]),                                           # 4 Dec review: the score book's position
+                           (f"{OUT}/flush_state.json", lambda st: list((st.get("pos") or {}).get("lots", []))),               # 4 Dec review: the flush-bid lots
+                           ):                                      # doc 300: the overnight Nasdaq position
                 try: other |= {p.get("deal_id") for p in get(json.load(open(f))) if p}
                 except FileNotFoundError: pass
                 except Exception as e: log(f"{f} unreadable — not adopting any unknown position:", e); return
