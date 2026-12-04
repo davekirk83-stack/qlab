@@ -391,6 +391,11 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
     atr_ig = b.atr / k
     if LIVE:
         mn = ig.min_size(epic); stp5 = round(5 * atr_ig, 1); cap = float(L.C.get("max_risk_at_min_stake", RISK)); ex = L.C.get("ibs_exception", {})
+        lim = float(ex.get("book_loss_limit_gbp", 0) or 0)
+        if lim > 0:                                                  # DK 4 Dec 17:55 (doc 348): IBS switches itself off once its own live losses reach the limit
+            try: lost = float(pd.read_csv(LEDGER).query("book == 'IBS'").pnl_gbp.sum()) if os.path.exists(LEDGER) else 0.0
+            except Exception: lost = 0.0
+            if lost <= -lim: log(f"IBS LOSS LIMIT: IBS live result £{lost:+.2f} is at or beyond -£{lim:.0f} - no new IBS entries until DK restarts it (doc 348)"); return
         if mn * stp5 > cap * size_eq(s):
             # doc 346: live IBS trades only with its tested 5 ATR stop (no 2 ATR fallback: about half the profit in the test). Where one minimum lot
             # with that stop is over the normal risk limit it is taken only on the markets DK has allowed (config ibs_exception), up to its own cap.

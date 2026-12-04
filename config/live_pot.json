@@ -91,6 +91,8 @@
   "markets": [
    "NQ"
   ],
-  "max_risk_frac": 0.1
+  "max_risk_frac": 0.25,
+  "book_loss_limit_gbp": 40,
+  "_note_2": "DK 4 Dec 17:55 'Yes go on then' (doc 348, after the independent check): IBS on the US Tech 100 trades in ALL conditions - the 10% volatility guard is removed (max_risk_frac 0.25 is only a sanity ceiling: one lot's 5 ATR stop distance would have to be a quarter of the pot) - and IBS as a whole (both markets) stops taking new entries once its own realised live result reaches -£40 (book_loss_limit_gbp); DK restarts it. Reason: the worst trade is about 7-8% of the position in calm and volatile markets alike (about £20-22 a lot), and most of the profit comes from volatile entries; the real risk is a 2022-type stretch of about £63 at one lot."
  }
 }
