@@ -20,7 +20,7 @@ d = d[d.index >= "2019-12-20"]; g = d.reindex(pd.date_range(d.index[0], d.index[
 c = g.close.ffill(limit=30); ref = g.close.ffill(); lo24 = g.low.rolling(1440, min_periods=600).min().shift(1)
 ny = g.index.tz_convert("America/New_York"); mm = ny.hour * 60 + ny.minute
 sig = real & (ny.dayofweek < 5) & (mm >= 570) & (mm <= 930) & (c <= lo24 * 1.0010).values & (c <= ref.shift(60) * 0.9960).values & (c <= ref.shift(1440) * 0.9900).values
-wk = (ny.dayofweek < 5); dnum = np.cumsum(np.r_[0, (days[1:] != days[:-1]) & wk[1:]])            # trading-day counter (weekday date changes)
+days = np.array(ny.date); wk = np.asarray(ny.dayofweek < 5); dnum = np.cumsum(np.r_[0, (days[1:] != days[:-1]) & wk[1:]])            # trading-day counter (weekday date changes)
 O, H, L, C = g.open.values, g.high.values, g.low.values, g.close.values; idx = g.index; N = len(g); days = np.array(ny.date); print("signal minutes", int(sig.sum()), flush=True)
 open_clips = []; T = []                                                # open_clips: (entry_i, entry_px, exit_i)
 for i in np.where(sig)[0]:
