@@ -61,6 +61,7 @@ BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"], "TPS": IDX + ["GOLD"],
          "INS": ["US500"],   # INS = insurance short at each new ALL-TIME closing high of the US 500 (doc 223, DK 11:42: demo, 0.5% risk)
          "ONF": ["NQ"],   # ONF = overnight hold after a fear day (doc 284; QQQ was the strongest): DEMO ONLY
          "IBS": ["NQ", "US500"],   # IBS < 0.2 (doc 306, published; checker 3 Dec: no look-ahead, NQ t 3.9, hold-out 2016-26 t 4.9): DEMO ONLY
+         "CON": ["NQ", "US500"],   # CON = Connors stack, one position while any of five published dip sleeves is on (docs 313, 337): DEMO ONLY
          "S3": IDX}   # S3 = RSI(2) pullback in DK v2's context (docs 279-281, DK 27 Nov "creation mode"): DEMO ONLY until the promotion rule is met
 if LIVE: BOOKS = {k: v for k, v in BOOKS.items() if k in L.engines("daily")}   # live books listed in config/live_pot.json (DK-approved)
 
@@ -290,8 +291,8 @@ def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=No
         want = size   # live: the stake placed is the stake counted
     # 22 Nov (doc 254): live 17-19 Nov TPS held US 500 AND Wall Street together = the same bet twice; Wall Street at minimum stake lost
     # £16-19 a trade, 15x the US 500 legs. Rules: one US index market at a time across all books; no Wall Street for TPS under a £1,000 pot.
-    if name in US_IDX:
-        other = sorted({q["market"] for q in s["pos"] if q["market"] in US_IDX and q["market"] != name})
+    if name in US_IDX and book != "CON":   # CON (demo measurement book) neither blocks nor is blocked by the one-US-index rule
+        other = sorted({q["market"] for q in s["pos"] if q["market"] in US_IDX and q["market"] != name and q["book"] != "CON"})
         if other: log(f"SKIP {book} {name}: already holding {', '.join(other)} (one US index at a time)"); return None
     if book == "TPS" and name == "WALLST" and (s.get("pot_now", START_EQ) if LIVE else s["eq"]) < 1000:
         log(f"SKIP TPS WALLST: minimum stake too big for a pot under £1,000"); return None
@@ -387,6 +388,39 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
     atr_ig = b.atr / k; f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
     if f_: sz, w, stp = f_; open_pos(ig, s, "IBS", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp)
 
+def con_sleeves(d):
+    """Which of the five published sleeves are in a trade AFTER the last bar's close (doc 306 rules, unchanged; same logic as
+    src/research/published_daily_index.py trades(): enter at a signal close, exit at the first later close meeting the sleeve's exit, no entry on an exit day)."""
+    c, h, l = d.close, d.high, d.low; ma200 = c.rolling(200).mean(); ma5 = c.rolling(5).mean(); r2 = rsi(c, 2); up = c > ma200
+    cr = r2 + r2.shift(1); hi7 = c.rolling(7).max()
+    lhll = (h < h.shift(1)) & (h.shift(1) < h.shift(2)) & (h.shift(2) < h.shift(3)) & (l < l.shift(1)) & (l.shift(1) < l.shift(2)) & (l.shift(2) < l.shift(3))
+    r3 = (r2 < r2.shift(1)) & (r2.shift(1) < r2.shift(2)) & (r2.shift(2) < 60) & (r2 < 10)
+    mon = (pd.Series(c.index.dayofweek, index=c.index) == 0) & (c < c.shift(1))
+    S = {"Double 7s": (up & (c == c.rolling(7).min()), c >= hi7), "Cumulative RSI2": (up & (cr < 35), r2 > 65),
+         "3-Day High/Low": (up & (c < ma5) & lhll, c > ma5), "R3": (up & r3, r2 > 70), "Turnaround Tuesday": (mon, pd.Series(True, index=c.index))}
+    on = []
+    for nm, (e, x) in S.items():
+        E = e.fillna(False).values; X = x.fillna(False).values; inn = False
+        for i in range(max(0, len(E) - 400), len(E)):
+            if inn:
+                if X[i]: inn = False
+            elif E[i]: inn = True
+        if inn: on.append(nm)
+    return on
+
+def con_close(ig, s, name, epic, d, k, mid, day):
+    """Connors stack, tradeable form (doc 337): hold ONE position while at least one of the five published dip sleeves is in a trade; flat
+    otherwise. Tested at 1x, close to close, IG costs: US Tech 100 +8.9%/yr 2000-15 (worst DD -23%), +9.1%/yr 2016-26 (-15.6%, 9 of 11 years up);
+    US500 +5.8% / +7.2% (-21.5% / -15.5%). In the market about a third of the time. Disaster stop 5 ATR (not in the test). DEMO ONLY."""
+    on = con_sleeves(d); held = [p for p in s["pos"] if p["market"] == name and p["book"] == "CON"]
+    log(f"CON {name}: sleeves on: {', '.join(on) if on else 'none'}")
+    for p in held:
+        p["days"] = int((d.index > pd.Timestamp(p["entered"])).sum())
+        if not on: close_pos(ig, s, p, mid, "no sleeve in a trade", day.date())
+    if not on or held: return
+    atr_ig = d.atr.iloc[-1] / k; f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
+    if f_: sz, w, stp = f_; open_pos(ig, s, "CON", name, epic, sz, mid, k, stop_pts=stp, want=w, extra={"sleeves": "+".join(on)})
+
 def job_close(ig, s, group, hist_fn):
     """Calendar books: exits after their fixed number of days, entries on their known dates; USCL exits at the European close."""
     day = pd.Timestamp(utcnow().date())
@@ -406,6 +440,7 @@ def job_close(ig, s, group, hist_fn):
                 if f_: sz, w, stop_pts = f_; open_pos(ig, s, bk, name, epic, sz, mid, k, stop_pts=stop_pts, want=w, risk=w * stop_pts)
             if "S3" in BOOKS and name in BOOKS["S3"]: s3_close(ig, s, name, epic, d, k, mid, day)   # same bar, same market (never a stale d)
             if "IBS" in BOOKS and name in BOOKS["IBS"]: ibs_close(ig, s, name, epic, d, k, mid, day)
+            if "CON" in BOOKS and name in BOOKS["CON"]: con_close(ig, s, name, epic, d, k, mid, day)
             if "ONF" in BOOKS and name in BOOKS["ONF"] and not any(q["book"] == "ONF" for q in s["pos"]):
                 # doc 284: daily RSI(2) < 10 on today's (near-final) close -> hold overnight, sell at the next 09:35 NY open. Alpaca 2021-26 net of IG
                 # spread + funding: QQQ +29 bp/night (t 2.7), SPY +19.5 bp (t 2.4), every year positive.
