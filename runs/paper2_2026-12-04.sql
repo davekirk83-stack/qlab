@@ -1,0 +1,17 @@
+INSERT OR REPLACE INTO pb2_equity (d, equity, open_positions, closed_total) VALUES ('2026-12-04', 2401.3906, 20, 1992);
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'AAVEUSD', 'S', '2026-12-03 22:45:00+00:00', '2026-12-04 04:45:00+00:00', 0.031555, 'sold');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'AAVEUSD', 'L', '2026-12-04 02:30:00+00:00', '2026-12-04 05:45:00+00:00', -0.020957, 'regime');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'DOGEUSD', 'L', '2026-12-04 04:15:00+00:00', '2026-12-04 05:45:00+00:00', -0.010649, 'regime');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'DOGEUSD', 'S', '2026-12-04 01:00:00+00:00', '2026-12-04 05:45:00+00:00', 0.021829, 'regime');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'ETHUSD', 'L', '2026-12-04 04:45:00+00:00', '2026-12-04 05:30:00+00:00', -0.007516, 'regime');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'INJUSD', 'L', '2026-12-03 10:00:00+00:00', '2026-12-03 13:00:00+00:00', 0.046350, 'sold');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'INJUSD', 'S', '2026-12-03 13:00:00+00:00', '2026-12-03 14:15:00+00:00', -0.027563, 'regime');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'NEARUSD', 'S', '2026-12-03 21:15:00+00:00', '2026-12-04 05:15:00+00:00', 0.037863, 'sold');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'NEARUSD', 'L', '2026-12-03 19:45:00+00:00', '2026-12-04 06:15:00+00:00', -0.008987, 'regime');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'ONDOUSD', 'L', '2026-12-03 20:00:00+00:00', '2026-12-03 21:15:00+00:00', 0.043146, 'sold');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'ONDOUSD', 'S', '2026-12-03 21:15:00+00:00', '2026-12-04 05:45:00+00:00', 0.035484, 'sold');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'SOLUSD', 'L', '2026-12-04 04:45:00+00:00', '2026-12-04 05:45:00+00:00', -0.011067, 'regime');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'STRKUSD', 'L', '2026-12-04 01:15:00+00:00', '2026-12-04 04:30:00+00:00', -0.032024, 'regime');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'SUIUSD', 'S', '2026-12-04 01:00:00+00:00', '2026-12-04 05:45:00+00:00', 0.030097, 'sold');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'UNIUSD', 'L', '2026-12-04 03:45:00+00:00', '2026-12-04 05:45:00+00:00', -0.016607, 'regime');
+INSERT INTO pb2_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-04', 'XLMUSD', 'L', '2026-12-04 02:30:00+00:00', '2026-12-04 05:45:00+00:00', -0.015059, 'regime');

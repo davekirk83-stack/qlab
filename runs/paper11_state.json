@@ -1,6 +1,6 @@
 {
  "started": "2026-10-28",
- "since": "2026-12-02",
+ "since": "2026-12-03",
  "spec": "Stock pivots: Minervini VCP (MV) + episodic pivot (EP), doc 151",
  "MV": {
   "equity": 2000.0,
@@ -13,7 +13,21 @@
  "EP": {
   "equity": 1985.792885316292,
   "shadow_equity": 1985.431063566396,
-  "pos": [],
+  "pos": [
+   {
+    "sym": "NET",
+    "opened": "2026-12-03",
+    "entry": 378.1011974524541,
+    "stop": 363.18720211207307,
+    "risk": 0.039444454132564415,
+    "w": 1.0,
+    "legs": [],
+    "be": false,
+    "n": 0,
+    "kind": "real",
+    "cloud": true
+   }
+  ],
   "shadow": [
    {
     "sym": "JBIO",
@@ -29,7 +43,19 @@
      ]
     ],
     "be": true,
-    "n": 6,
+    "n": 7,
+    "kind": "shadow"
+   },
+   {
+    "sym": "TMDX",
+    "opened": "2026-12-03",
+    "entry": 95.3926594360904,
+    "stop": 92.2465735811408,
+    "risk": 0.03298037682928178,
+    "w": 1.0,
+    "legs": [],
+    "be": false,
+    "n": 0,
     "kind": "shadow"
    }
   ],
