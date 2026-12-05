@@ -157,6 +157,12 @@ class Runner:
                 from ig_score_engine import ScoreEngine
                 self.score = ScoreEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, "NQ")
             except BaseException: log("score engine failed to start:", traceback.format_exc()); self.score = None
+        self.coil = None
+        if os.environ.get("IG_COIL", "") == "1" and self.engine:   # docs 350-352a (5 Dec): AuclairsDad's CoilIgnition with his own inputs, no order flow, US Tech 100, DEMO ONLY (the engine refuses live)
+            try:
+                from ig_coil_engine import CoilEngine
+                self.coil = CoilEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, "NQ")
+            except BaseException: log("coil engine failed to start:", traceback.format_exc()); self.coil = None
         self.flush = None
         if os.environ.get("IG_FLUSH", "") == "1" and self.engine:   # docs 329/331/341: flush-bid book on US Tech 100, DEMO ONLY (the engine refuses live)
             try:
@@ -249,6 +255,7 @@ class Runner:
             bid, ofr = float(v["BID"]), float(v["OFR"])
         except (KeyError, TypeError, ValueError): return
         t = utcnow(); mid = (bid + ofr)/2; spread = ofr - bid
+        if epic == EPIC and getattr(self, "coil", None) and self.coil.st.get("pos"): self.coil.on_tick(bid, ofr)   # doc 352a: the trail is ratcheted on ticks
         bucket = t.replace(second=0, microsecond=0, minute=(t.minute//BAR)*BAR)
         cur = self.cur.get(epic)
         if cur is None or bucket != cur["ts"]:
@@ -286,6 +293,9 @@ class Runner:
         if getattr(self, "flush", None):
             try: self.flush.on_bar5(epic, c)
             except Exception: log("flush engine error:", traceback.format_exc())
+        if getattr(self, "coil", None):
+            try: self.coil.on_bar5(epic, c)
+            except Exception: log("coil engine error:", traceback.format_exc())
         if epic != EPIC: return
         log(f"bar {c['ts']:%H:%M} o {c['open']:.1f} h {c['high']:.1f} l {c['low']:.1f} c {c['close']:.1f} ticks {c['vol']} delta {c['delta']:+.0f}")
         row = pd.DataFrame([dict(open=c["open"], high=c["high"], low=c["low"], close=c["close"], vol=c["vol"], delta=c["delta"], spread=c["spread_sum"]/max(c["vol"], 1))], index=[pd.Timestamp(c["ts"])])
@@ -519,6 +529,7 @@ class Runner:
                            (f"{OUT}/overnight_state.json", lambda st: [st.get("pos")]),
                            (f"{OUT}/score_state.json", lambda st: [st.get("pos")]),                                           # 4 Dec review: the score book's position
                            (f"{OUT}/flush_state.json", lambda st: list((st.get("pos") or {}).get("lots", []))),               # 4 Dec review: the flush-bid lots
+                           (f"{OUT}/coil_state.json", lambda st: [st.get("pos")]),                                            # doc 352a: the coil book's position
                            ):                                      # doc 300: the overnight Nasdaq position
                 try: other |= {p.get("deal_id") for p in get(json.load(open(f))) if p}
                 except FileNotFoundError: pass
@@ -591,6 +602,9 @@ class Runner:
         if getattr(self, "flush", None):
             try: self.flush.end_of_job()
             except Exception: log("flush engine end:", traceback.format_exc())
+        if getattr(self, "coil", None):
+            try: self.coil.end_of_job()
+            except Exception: log("coil engine end:", traceback.format_exc())
         if getattr(self, "wvb", None):
             try: self.wvb.end_of_job()
             except Exception: log("Williams breakout engine end:", traceback.format_exc())
