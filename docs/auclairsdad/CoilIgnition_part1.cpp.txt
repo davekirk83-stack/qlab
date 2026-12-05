@@ -1,0 +1,255 @@
+#include "sierrachart.h"
+#include <cmath>
+#include <fstream>
+
+SCDLLName("CoilIgnition")
+
+// =====================================================================================
+//  COIL IGNITION  -  contraction/expansion breakout with order-flow confirmation
+// =====================================================================================
+//  CORE SETUP (unchanged, 5 params):
+//     range contracts -> one bar expands through the coil -> close is strong ->
+//     bar delta agrees with the direction.
+//
+//  FILTERS (each independently toggleable, each logged):
+//     1. HTF EMA trend gate          - with-trend discipline
+//     2. Range expansion vs. coil    - local ignition, complements the ATR-based one
+//     3. ABSORPTION / EFFICIENCY     - see the long note above the filter block
+//
+//  THE LOGGER LOGS SETUPS A FILTER REJECTED.
+//  A filter that only ever sees the trades it let through can never be evaluated -
+//  you have no counterfactual. Every core setup is written to CSV with per-filter
+//  pass/fail flags and its forward outcome, so you can measure what each filter
+//  actually cost or saved you before committing to it.
+// =====================================================================================
+
+static double RoundToTick(double Price, double TickSize) {
+    if (TickSize <= 0.0) return Price;
+    return std::round(Price / TickSize) * TickSize;
+}
+
+static float SMAArray(const SCFloatArrayRef& A, int Index, int Length) {
+    if (Length <= 0 || Index < 0) return 0.0f;
+    int start = Index - Length + 1;
+    if (start < 0) start = 0;
+    double sum = 0.0;
+    int count = 0;
+    for (int i = start; i <= Index; ++i) { sum += A[i]; ++count; }
+    return (count > 0) ? (float)(sum / count) : 0.0f;
+}
+
+static float HighestArray(const SCFloatArrayRef& A, int Index, int Length) {
+    if (Index < 0 || Length <= 0) return 0.0f;
+    int start = Index - Length + 1;
+    if (start < 0) start = 0;
+    float m = A[start];
+    for (int i = start + 1; i <= Index; ++i) if (A[i] > m) m = A[i];
+    return m;
+}
+
+static float LowestArray(const SCFloatArrayRef& A, int Index, int Length) {
+    if (Index < 0 || Length <= 0) return 0.0f;
+    int start = Index - Length + 1;
+    if (start < 0) start = 0;
+    float m = A[start];
+    for (int i = start + 1; i <= Index; ++i) if (A[i] < m) m = A[i];
+    return m;
+}
+
+static const int LOG_HORIZON_BARS = 50;
+
+// Filter mask bits
+static const int FILT_HTF        = 1;
+static const int FILT_RANGEEXP   = 2;
+static const int FILT_ABSORPTION = 4;
+
+SCSFExport scsf_CoilIgnition(SCStudyInterfaceRef sc) {
+
+    SCSubgraphRef LongArrow      = sc.Subgraph[0];
+    SCSubgraphRef ShortArrow     = sc.Subgraph[1];
+    SCSubgraphRef ATR            = sc.Subgraph[2];
+    SCSubgraphRef ContractRatio  = sc.Subgraph[3];
+    SCSubgraphRef ExpansionRatio = sc.Subgraph[4];
+    SCSubgraphRef DeltaShare     = sc.Subgraph[5];
+    SCSubgraphRef BarDelta       = sc.Subgraph[6];
+    SCSubgraphRef SignalDir      = sc.Subgraph[7];   // core setup direction, logger source
+    SCSubgraphRef HTF_FastEMA    = sc.Subgraph[8];
+    SCSubgraphRef HTF_SlowEMA    = sc.Subgraph[9];
+    SCSubgraphRef RangeExp       = sc.Subgraph[10];
+    SCSubgraphRef Efficiency     = sc.Subgraph[11];
+
+    // --- core setup ---
+    SCInputRef InATRLength        = sc.Input[0];
+    SCInputRef InContractBars     = sc.Input[1];
+    SCInputRef InMaxContractRatio = sc.Input[2];
+    SCInputRef InMinExpansion     = sc.Input[3];
+    SCInputRef InMinClosePos      = sc.Input[4];
+    SCInputRef InMinDeltaShare    = sc.Input[5];
+
+    // --- exits / risk ---
+    SCInputRef InTradeSize        = sc.Input[6];
+    SCInputRef InTargetATRMult    = sc.Input[7];
+    SCInputRef InTimeStopBars     = sc.Input[8];
+    SCInputRef InHardStopTicks    = sc.Input[9];
+    SCInputRef InTrailActTicks    = sc.Input[10];
+    SCInputRef InTrailOffTicks    = sc.Input[11];
+    SCInputRef InEnableBELock     = sc.Input[12];
+    SCInputRef InBETriggerTicks   = sc.Input[13];
+
+    // --- session / throttle ---
+    SCInputRef InMaxDailyTrades   = sc.Input[14];
+    SCInputRef InCooloffBars      = sc.Input[15];
+    SCInputRef InSignalOnBarClose = sc.Input[16];
+    SCInputRef InDailyCloseTime   = sc.Input[17];
+    SCInputRef InDailyOpenTime    = sc.Input[18];
+    SCInputRef InCloseWindowSecs  = sc.Input[19];
+
+    // --- execution / research ---
+    SCInputRef InEnableAutoTrade  = sc.Input[20];
+    SCInputRef InSendToService    = sc.Input[21];
+    SCInputRef InEnableSignalLog  = sc.Input[22];
+    SCInputRef InShowInfoText     = sc.Input[23];
+
+    // --- FILTER 1: HTF trend gate ---
+    SCInputRef InRequireHTF       = sc.Input[24];
+    SCInputRef InHTFFastLen       = sc.Input[25];
+    SCInputRef InHTFSlowLen       = sc.Input[26];
+
+    // --- FILTER 2: range expansion vs. coil average ---
+    SCInputRef InRequireRangeExp  = sc.Input[27];
+    SCInputRef InMinRangeExp      = sc.Input[28];
+
+    // --- FILTER 3: absorption / displacement efficiency ---
+    SCInputRef InRequireAbsorption= sc.Input[29];
+    SCInputRef InMinEfficiency    = sc.Input[30];
+
+    if (sc.SetDefaults) {
+        sc.GraphName = "Coil Ignition (Contraction -> Expansion + Delta)";
+        sc.StudyDescription = "Contraction/expansion breakout with delta confirmation. Optional HTF "
+                              "EMA gate, coil-relative range expansion filter, and an absorption "
+                              "(displacement-per-unit-aggression) filter. Logs filter-rejected setups "
+                              "so every filter can be evaluated against its own counterfactual.";
+        sc.AutoLoop = 1;
+        sc.MaintainAdditionalChartDataArrays = 1;
+
+        LongArrow.Name = "Long Signal";
+        LongArrow.DrawStyle = DRAWSTYLE_ARROW_UP;
+        LongArrow.PrimaryColor = RGB(0, 220, 120);
+        LongArrow.LineWidth = 3;
+        LongArrow.DrawZeros = false;
+
+        ShortArrow.Name = "Short Signal";
+        ShortArrow.DrawStyle = DRAWSTYLE_ARROW_DOWN;
+        ShortArrow.PrimaryColor = RGB(255, 80, 80);
+        ShortArrow.LineWidth = 3;
+        ShortArrow.DrawZeros = false;
+
+        ATR.Name = "ATR";                          ATR.DrawStyle = DRAWSTYLE_IGNORE;
+        ContractRatio.Name = "Contraction Ratio";  ContractRatio.DrawStyle = DRAWSTYLE_IGNORE;
+        ExpansionRatio.Name = "Expansion Ratio";   ExpansionRatio.DrawStyle = DRAWSTYLE_IGNORE;
+        DeltaShare.Name = "Delta Share";           DeltaShare.DrawStyle = DRAWSTYLE_IGNORE;
+        BarDelta.Name = "Bar Delta";               BarDelta.DrawStyle = DRAWSTYLE_IGNORE;
+        SignalDir.Name = "Core Setup Direction";   SignalDir.DrawStyle = DRAWSTYLE_IGNORE;
+        SignalDir.DrawZeros = false;
+        RangeExp.Name = "Range Expansion";         RangeExp.DrawStyle = DRAWSTYLE_IGNORE;
+        Efficiency.Name = "Displacement Efficiency"; Efficiency.DrawStyle = DRAWSTYLE_IGNORE;
+
+        HTF_FastEMA.Name = "HTF Fast EMA";
+        HTF_FastEMA.DrawStyle = DRAWSTYLE_LINE;
+        HTF_FastEMA.PrimaryColor = RGB(0, 200, 255);
+        HTF_FastEMA.LineWidth = 2;
+        HTF_FastEMA.DrawZeros = false;
+
+        HTF_SlowEMA.Name = "HTF Slow EMA";
+        HTF_SlowEMA.DrawStyle = DRAWSTYLE_LINE;
+        HTF_SlowEMA.PrimaryColor = RGB(255, 165, 0);
+        HTF_SlowEMA.LineWidth = 2;
+        HTF_SlowEMA.DrawZeros = false;
+
+        InATRLength.Name = "ATR Length";
+        InATRLength.SetInt(50);
+        InATRLength.SetIntLimits(5, 500);
+
+        InContractBars.Name = "Contraction Lookback (Bars)";
+        InContractBars.SetInt(20);
+        InContractBars.SetIntLimits(3, 200);
+
+        InMaxContractRatio.Name = "Max Contraction Ratio (coil range / ATR)";
+        InMaxContractRatio.SetDouble(4.0);
+        InMaxContractRatio.SetDoubleLimits(0.5, 50.0);
+
+        InMinExpansion.Name = "Min Expansion Ratio (bar TR / ATR)";
+        InMinExpansion.SetDouble(1.5);
+        InMinExpansion.SetDoubleLimits(1.0, 10.0);
+
+        InMinClosePos.Name = "Min Close Position In Bar (0.5-1.0)";
+        InMinClosePos.SetDouble(0.70);
+        InMinClosePos.SetDoubleLimits(0.50, 1.0);
+
+        InMinDeltaShare.Name = "Min Delta Share (|delta| / volume)";
+        InMinDeltaShare.SetDouble(0.15);
+        InMinDeltaShare.SetDoubleLimits(0.0, 1.0);
+
+        InTradeSize.Name = "Trade Size";
+        InTradeSize.SetInt(1);
+        InTradeSize.SetIntLimits(1, 100);
+
+        InTargetATRMult.Name = "Profit Target ATR Multiplier (both directions)";
+        InTargetATRMult.SetDouble(5.0);
+        InTargetATRMult.SetDoubleLimits(0.5, 40.0);
+
+        InTimeStopBars.Name = "Time Stop (Bars, 0=disabled)";
+        InTimeStopBars.SetInt(40);
+        InTimeStopBars.SetIntLimits(0, 1000);
+
+        InHardStopTicks.Name = "Hard Stop (Ticks)";
+        InHardStopTicks.SetInt(80);
+        InHardStopTicks.SetIntLimits(1, 500);
+
+        InTrailActTicks.Name = "Trail Activation (Ticks)";
+        InTrailActTicks.SetInt(200);
+        InTrailActTicks.SetIntLimits(1, 1000);
+
+        InTrailOffTicks.Name = "Trail Offset (Ticks)";
+        InTrailOffTicks.SetInt(40);
+        InTrailOffTicks.SetIntLimits(1, 1000);
+
+        InEnableBELock.Name = "Enable Breakeven Stop Lock";
+        InEnableBELock.SetYesNo(false);
+
+        InBETriggerTicks.Name = "Breakeven Trigger (Ticks in Favor)";
+        InBETriggerTicks.SetInt(40);
+        InBETriggerTicks.SetIntLimits(1, 1000);
+
+        InMaxDailyTrades.Name = "Max Trades Per Day (0=unlimited)";
+        InMaxDailyTrades.SetInt(5);
+        InMaxDailyTrades.SetIntLimits(0, 100);
+
+        InCooloffBars.Name = "Post-Trade Cooloff Bars";
+        InCooloffBars.SetInt(5);
+        InCooloffBars.SetIntLimits(0, 500);
+
+        InSignalOnBarClose.Name = "Signal Only On Bar Close";
+        InSignalOnBarClose.SetYesNo(true);
+
+        InDailyCloseTime.Name = "Daily Close Time";
+        InDailyCloseTime.SetTime(HMS_TIME(15, 55, 0));
+
+        InDailyOpenTime.Name = "Daily Resume Time";
+        InDailyOpenTime.SetTime(HMS_TIME(18, 5, 0));
+
+        InCloseWindowSecs.Name = "Close Window Seconds";
+        InCloseWindowSecs.SetInt(300);
+        InCloseWindowSecs.SetIntLimits(1, 3600);
+
+        InEnableAutoTrade.Name = "Enable Auto Trading";
+        InEnableAutoTrade.SetYesNo(false);
+
+        InSendToService.Name = "Send Orders to Trade Service";
+        InSendToService.SetYesNo(false);
+
+        InEnableSignalLog.Name = "Log Setups + Forward Returns to CSV";
+        InEnableSignalLog.SetYesNo(true);
+
+        InShowInfoText.Name = "Show Study Info Text (Top-Left)";
+        InShowInfoText.SetYesNo(true);

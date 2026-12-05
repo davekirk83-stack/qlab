@@ -1,0 +1,461 @@
+// --- FILTER 1 ---
+InRequireHTF.Name = "Filter: Require HTF Trend Alignment";
+InRequireHTF.SetYesNo(true);
+
+InHTFFastLen.Name = "HTF Fast EMA Length (bars)";
+InHTFFastLen.SetInt(36);
+InHTFFastLen.SetIntLimits(2, 500);
+
+InHTFSlowLen.Name = "HTF Slow EMA Length (bars)";
+InHTFSlowLen.SetInt(72);
+InHTFSlowLen.SetIntLimits(2, 1000);
+
+// --- FILTER 2 ---
+InRequireRangeExp.Name = "Filter: Require Range Expansion vs Coil";
+InRequireRangeExp.SetYesNo(true);
+
+// Bar range / average true range across the coil. Complements the ATR-based
+// expansion test: ATR(50) is a slow, wide-horizon yardstick, while the coil
+// average is local. A bar can clear one and not the other.
+InMinRangeExp.Name = "Min Range Expansion (bar range / coil avg range)";
+InMinRangeExp.SetDouble(1.3);
+InMinRangeExp.SetDoubleLimits(1.0, 10.0);
+
+// --- FILTER 3 ---
+InRequireAbsorption.Name = "Filter: Require Displacement Efficiency (anti-absorption)";
+InRequireAbsorption.SetYesNo(false);   // OFF by default - calibrate from the log first
+
+InMinEfficiency.Name = "Min Displacement Efficiency";
+InMinEfficiency.SetDouble(0.60);
+InMinEfficiency.SetDoubleLimits(0.0, 10.0);
+
+return;
+}
+
+// ===================== MAIN CALC =====================
+const int i = sc.Index;
+
+const int    atrLen         = InATRLength.GetInt();
+const int    contractBars   = InContractBars.GetInt();
+const double maxContract    = InMaxContractRatio.GetDouble();
+const double minExpansion   = InMinExpansion.GetDouble();
+const double minClosePos    = InMinClosePos.GetDouble();
+const double minDeltaShare  = InMinDeltaShare.GetDouble();
+const int    tradeSize      = InTradeSize.GetInt();
+const double targetMult     = InTargetATRMult.GetDouble();
+const int    timeStopBars   = InTimeStopBars.GetInt();
+const int    hardStopTicks  = InHardStopTicks.GetInt();
+const int    trailActTicks  = InTrailActTicks.GetInt();
+const int    trailOffTicks  = InTrailOffTicks.GetInt();
+const bool   enableBELock   = (InEnableBELock.GetYesNo() != 0);
+const int    beTriggerTicks = InBETriggerTicks.GetInt();
+const int    maxDailyTrades = InMaxDailyTrades.GetInt();
+const int    cooloffBars    = InCooloffBars.GetInt();
+const int    closeTsec      = InDailyCloseTime.GetTime();
+const int    openTsec       = InDailyOpenTime.GetTime();
+const int    closeWin       = InCloseWindowSecs.GetInt();
+
+const bool   requireHTF     = (InRequireHTF.GetYesNo() != 0);
+const int    htfFastLen     = InHTFFastLen.GetInt();
+const int    htfSlowLen     = InHTFSlowLen.GetInt();
+const bool   requireRangeExp= (InRequireRangeExp.GetYesNo() != 0);
+const double minRangeExp    = InMinRangeExp.GetDouble();
+const bool   requireAbsorb  = (InRequireAbsorption.GetYesNo() != 0);
+const double minEfficiency  = InMinEfficiency.GetDouble();
+
+const bool BarClosed = (InSignalOnBarClose.GetYesNo() == 0)
+? true
+: (sc.GetBarHasClosedStatus() == BHCS_BAR_HAS_CLOSED);
+
+int&   PersistTradeCount   = sc.GetPersistentInt(1);
+int&   PersistWarnedDelta  = sc.GetPersistentInt(2);
+int&   PersistTDDateKey    = sc.GetPersistentInt(3);
+int&   PersistLastExitBar  = sc.GetPersistentInt(4);
+int&   PersistPrevPosQty   = sc.GetPersistentInt(5);
+int&   PersistEntryBar     = sc.GetPersistentInt(6);
+int&   PersistEntryDir     = sc.GetPersistentInt(7);
+int&   PersistLastLogged   = sc.GetPersistentInt(8);
+float& PersistEntryPrice   = sc.GetPersistentFloat(0);
+float& PersistDailyPnLTick = sc.GetPersistentFloat(1);
+
+// ===================== SESSION =====================
+const SCDateTime dt = sc.BaseDateTimeIn[i];
+const int dow  = dt.GetDayOfWeek();
+const int tsec = dt.GetTimeInSeconds();
+
+const bool isDailyCloseTime    = (tsec >= closeTsec) && (tsec < closeTsec + closeWin);
+const bool isDailyClosedPeriod = (tsec >= closeTsec) && (tsec < openTsec);
+const bool isFridayNoTrade     = (dow == FRIDAY) && (tsec >= closeTsec);
+const bool isWeekendClosed     = (dow == SATURDAY) || (dow == SUNDAY && tsec < openTsec) || isFridayNoTrade;
+const int tdKeyDate = sc.GetTradingDayStartDateTimeOfBar(dt).GetDate();
+if (i == 0) {
+
+PersistTDDateKey    = tdKeyDate;
+PersistTradeCount   = 0;
+PersistLastExitBar  = -999999;
+PersistPrevPosQty   = 0;
+PersistEntryBar     = -1;
+PersistEntryDir     = 0;
+PersistLastLogged   = -1;
+PersistEntryPrice   = 0.0f;
+PersistDailyPnLTick = 0.0f;
+} else if (tdKeyDate != PersistTDDateKey) {
+PersistTDDateKey    = tdKeyDate;
+PersistTradeCount   = 0;
+PersistDailyPnLTick = 0.0f;
+}
+// ===================== ATR =====================
+SCFloatArrayRef TrueRange = ATR.Arrays[0];
+
+if (i == 0) {
+TrueRange[i] = (float)(sc.High[i] - sc.Low[i]);
+ATR[i] = TrueRange[i];
+} else {
+const double pc = sc.Close[i-1];
+const double tr = std::fmax(sc.High[i] - sc.Low[i],
+std::fmax(std::fabs(sc.High[i] - pc), std::fabs(sc.Low[i] - pc)));
+TrueRange[i] = (float)tr;
+if      (i <  atrLen) ATR[i] = (ATR[i-1] * (float)i + TrueRange[i]) / (float)(i + 1);
+else if (i == atrLen) {
+double s = 0;
+for (int j = i - atrLen + 1; j <= i; ++j) s += TrueRange[j];
+ATR[i] = (float)(s / atrLen);
+}
+else ATR[i] = (ATR[i-1] * (float)(atrLen - 1) + TrueRange[i]) / (float)atrLen;
+}
+// ===================== HTF EMAs =====================
+{
+
+const float kF = 2.0f / (float)(htfFastLen + 1);
+const float kS = 2.0f / (float)(htfSlowLen + 1);
+if (i == 0) {
+HTF_FastEMA[i] = (float)sc.Close[i];
+HTF_SlowEMA[i] = (float)sc.Close[i];
+} else {
+HTF_FastEMA[i] = (float)sc.Close[i] * kF + HTF_FastEMA[i-1] * (1.0f - kF);
+HTF_SlowEMA[i] = (float)sc.Close[i] * kS + HTF_SlowEMA[i-1] * (1.0f - kS);
+}
+}
+const bool htfBullish = (sc.Close[i] > HTF_FastEMA[i]) && (sc.Close[i] > HTF_SlowEMA[i])
+&& (HTF_FastEMA[i] > HTF_SlowEMA[i]);
+const bool htfBearish = (sc.Close[i] < HTF_FastEMA[i]) && (sc.Close[i] < HTF_SlowEMA[i])
+&& (HTF_FastEMA[i] < HTF_SlowEMA[i]);
+// ===================== DELTA =====================
+const float askv = sc.BaseDataIn[SC_ASKVOL][i];
+
+const float bidv = sc.BaseDataIn[SC_BIDVOL][i];
+const float barDeltaVal = askv - bidv;
+BarDelta[i] = barDeltaVal;
+SCFloatArrayRef AbsDelta = BarDelta.Arrays[0];
+AbsDelta[i] = std::fabs(barDeltaVal);
+
+if (PersistWarnedDelta == 0 && i > 50 && sc.Volume[i] > 0 && askv == 0.0f && bidv == 0.0f) {
+sc.AddMessageToLog("CoilIgnition: ASKVOL/BIDVOL are 0 - delta filters cannot work.", 1);
+
+PersistWarnedDelta = 1;
+}
+const float vol = (float)sc.Volume[i];
+DeltaShare[i] = (vol > 0.0f) ? (barDeltaVal / vol) : 0.0f;
+
+// ===================== SETUP + FILTERS =====================
+const int warmup = atrLen + contractBars + 5;
+
+float contractRatio = 0.0f, expansionRatio = 0.0f, rangeExpVal = 0.0f, effVal = 0.0f;
+float coilHigh = 0.0f, coilLow = 0.0f;
+
+bool coreLong = false, coreShort = false;
+int  filterMask = 0;
+if (i >= warmup) {
+// Coil and its yardsticks measured as of bar i-1, so the ignition bar can
+
+// never inflate its own context.
+const float refATR = ATR[i-1];
+coilHigh = HighestArray(sc.High, i - 1, contractBars);
+coilLow  = LowestArray (sc.Low,  i - 1, contractBars);
+contractRatio  = (refATR > 0.0f) ? ((coilHigh - coilLow) / refATR) : 999.0f;
+expansionRatio = (refATR > 0.0f) ? (TrueRange[i] / refATR) : 0.0f;
+
+const float rng = (float)(sc.High[i] - sc.Low[i]);
+const float closePos = (rng > 0.0f) ? (float)((sc.Close[i] - sc.Low[i]) / rng) : 0.5f;
+
+const bool coiled  = (contractRatio  <= (float)maxContract);
+const bool ignited = (expansionRatio >= (float)minExpansion);
+
+const bool breakUp = (sc.Close[i] > coilHigh);
+const bool breakDn = (sc.Close[i] < coilLow);
+const bool closeStrongUp = (closePos >= (float)minClosePos);
+const bool closeStrongDn = (closePos <= (float)(1.0 - minClosePos));
+const bool flowUp = (DeltaShare[i] >=  (float)minDeltaShare);
+const bool flowDn = (DeltaShare[i] <= -(float)minDeltaShare);
+coreLong  = coiled && ignited && breakUp && closeStrongUp && flowUp;
+coreShort = coiled && ignited && breakDn && closeStrongDn && flowDn;
+
+// --- FILTER 2: local range expansion, measured against the coil's own bars ---
+const float coilAvgRange = SMAArray(TrueRange, i - 1, contractBars);
+
+rangeExpVal = (coilAvgRange > 0.0f) ? (rng / coilAvgRange) : 0.0f;
+// --- FILTER 3: DISPLACEMENT EFFICIENCY (anti-absorption) ---------------------
+// Aggression and movement are different things, and the difference is the whole
+
+// ballgame on a breakout bar. Two bars can carry identical delta:
+//
+//   Bar A: heavy buying, price barely moves  -> a resting seller is FILLING them.
+//          That is absorption. The breakout is being paid for and is going
+//          nowhere; you are the last buyer before the offer holds.
+//   Bar B: same buying, price travels far    -> the book was thin, there is
+//          nothing to lean on, and continuation is cheap.
+//
+// The current delta-share filter cannot tell these apart - both look identical
+// to it. Efficiency divides normalized displacement by normalized aggression:
+//
+//     efficiency = (|close - open| / ATR) / (|delta| / avg|delta| over the coil)
+//
+// Both terms are dimensionless and regime-relative, so the number means the same
+// thing in a quiet overnight coil and a 9:31 expansion. Low = absorbed. High =
+// effortless. Shipped OFF: the CSV logs the value on every setup so you pick the
+// threshold from your own distribution instead of from my guess of 0.60.
+const float avgAbsDelta = SMAArray(AbsDelta, i - 1, contractBars);
+const float dispN  = (refATR > 0.0f) ? ((float)std::fabs(sc.Close[i] - sc.Open[i]) / refATR) : 0.0f;
+const float deltaN = (avgAbsDelta > 0.0f) ? (AbsDelta[i] / avgAbsDelta) : 0.0f;
+effVal = (deltaN > 0.01f) ? (dispN / deltaN) : 0.0f;
+// --- evaluate every filter regardless of whether it is enabled, so the log
+//     always carries the full verdict set ---
+const bool passHTF    = coreLong ? htfBullish : (coreShort ? htfBearish : false);
+const bool passRngExp = (rangeExpVal >= (float)minRangeExp);
+const bool passAbsorb = (effVal >= (float)minEfficiency);
+if (passHTF)    filterMask |= FILT_HTF;
+if (passRngExp) filterMask |= FILT_RANGEEXP;
+if (passAbsorb) filterMask |= FILT_ABSORPTION;
+
+}
+ContractRatio[i]  = contractRatio;
+ExpansionRatio[i] = expansionRatio;
+RangeExp[i]       = rangeExpVal;
+Efficiency[i]     = effVal;
+
+const bool filtersOK = (!requireHTF      || (filterMask & FILT_HTF))
+&& (!requireRangeExp || (filterMask & FILT_RANGEEXP))
+&& (!requireAbsorb   || (filterMask & FILT_ABSORPTION));
+const bool longSetup  = coreLong  && filtersOK;
+const bool shortSetup = coreShort && filtersOK;
+// ===================== POSITION / EXIT ACCOUNTING =====================
+s_SCPositionData pos;
+sc.GetTradePosition(pos);
+const int posQty = (int)pos.PositionQuantity;
+if (PersistPrevPosQty == 0 && posQty != 0) {
+PersistEntryPrice = (float)pos.AveragePrice;
+
+PersistEntryDir   = (posQty > 0) ? 1 : -1;
+PersistEntryBar   = i;
+}
+if (PersistPrevPosQty != 0 && posQty == 0) {
+PersistLastExitBar = i;
+if (sc.TickSize > 0 && PersistEntryPrice > 0) {
+
+float pnlTicks = ((float)sc.Close[i] - PersistEntryPrice) / (float)sc.TickSize
+* (float)PersistEntryDir * (float)std::abs(PersistPrevPosQty);
+
+PersistDailyPnLTick += pnlTicks;
+}
+PersistEntryPrice = 0.0f;
+PersistEntryDir   = 0;
+
+PersistEntryBar   = -1;
+}
+PersistPrevPosQty = posQty;
+const bool inCooloff = (cooloffBars > 0) && (i - PersistLastExitBar < cooloffBars);
+// ===================== FORCED EXITS =====================
+
+if (timeStopBars > 0 && posQty != 0 && PersistEntryBar >= 0
+&& (i - PersistEntryBar) >= timeStopBars) {
+sc.FlattenAndCancelAllOrders();
+}
+if (isDailyCloseTime && posQty != 0) sc.FlattenAndCancelAllOrders();
+// ===================== SIGNAL GATING =====================
+const bool canTrade = BarClosed
+&& !isDailyCloseTime
+&& !isDailyClosedPeriod
+&& !isWeekendClosed
+&& !inCooloff
+&& (maxDailyTrades <= 0 || PersistTradeCount < maxDailyTrades);
+
+const bool longSignal  = canTrade && longSetup  && (posQty == 0);
+
+const bool shortSignal = canTrade && shortSetup && (posQty == 0);
+// SignalDir records the CORE setup, filters included or not. That is what makes
+// the log a fair test of the filters.
+SCFloatArrayRef LoggedMask     = SignalDir.Arrays[0];
+SCFloatArrayRef LoggedTradable = SignalDir.Arrays[1];
+LongArrow[i]      = 0;
+
+ShortArrow[i]     = 0;
+SignalDir[i]      = 0;
+LoggedMask[i]     = (float)filterMask;
+LoggedTradable[i] = 0;
+if (coreLong)  SignalDir[i] =  1.0f;
+if (coreShort) SignalDir[i] = -1.0f;
+if (longSignal || shortSignal) LoggedTradable[i] = 1.0f;
+if (longSignal)  LongArrow[i]  = (float)(sc.Low[i]  - 2.0 * sc.TickSize);
+
+if (shortSignal) ShortArrow[i] = (float)(sc.High[i] + 2.0 * sc.TickSize);
+// ===================== SIGNAL LOGGER =====================
+
+if (InEnableSignalLog.GetYesNo() != 0 && sc.TickSize > 0) {
+SCString DataFolder = sc.DataFilesFolder();
+SCString LogPath;
+LogPath.Format("%s\\CoilIgnition_Signals.csv", DataFolder.GetChars());
+
+if (i == 0) {
+std::ofstream f(LogPath.GetChars(), std::ios::trunc);
+if (f.is_open()) {
+f << "DateTime,Dir,Close,ATR,ContractRatio,ExpansionRatio,DeltaShare,BarDelta,"
+"RangeExp,Efficiency,PassHTF,PassRangeExp,PassAbsorption,Tradeable,"
+
+"Fwd10Ticks,Fwd25Ticks,Fwd50Ticks,MFE50Ticks,MAE50Ticks\n";
+}
+PersistLastLogged = -1;
+}
+// -1 so the furthest forward bar referenced (j + 50) is bar i-1, i.e. closed.
+const int j = i - LOG_HORIZON_BARS - 1;
+
+if (j > 0 && j > PersistLastLogged && SignalDir[j] != 0.0f) {
+PersistLastLogged = j;
+const int   dir  = (SignalDir[j] > 0.0f) ? 1 : -1;
+const float tick = (float)sc.TickSize;
+const float c0   = (float)sc.Close[j];
+
+const int   mask = (int)LoggedMask[j];
+const float f10 = ((float)sc.Close[j + 10] - c0) / tick * dir;
+const float f25 = ((float)sc.Close[j + 25] - c0) / tick * dir;
+const float f50 = ((float)sc.Close[j + 50] - c0) / tick * dir;
+const float hh = HighestArray(sc.High, j + LOG_HORIZON_BARS, LOG_HORIZON_BARS);
+const float ll = LowestArray (sc.Low,  j + LOG_HORIZON_BARS, LOG_HORIZON_BARS);
+const float mfe = (dir > 0) ? ((hh - c0) / tick) : ((c0 - ll) / tick);
+const float mae = (dir > 0) ? ((c0 - ll) / tick) : ((hh - c0) / tick);
+SCString Row;
+
+Row.Format("%s,%d,%.2f,%.3f,%.3f,%.3f,%.4f,%.0f,%.3f,%.3f,%d,%d,%d,%d,"
+"%.1f,%.1f,%.1f,%.1f,%.1f\n",
+sc.FormatDateTime(sc.BaseDateTimeIn[j]).GetChars(),
+dir, (double)c0, (double)ATR[j],
+
+(double)ContractRatio[j], (double)ExpansionRatio[j],
+(double)DeltaShare[j], (double)BarDelta[j],
+(double)RangeExp[j], (double)Efficiency[j],
+(mask & FILT_HTF)        ? 1 : 0,
+
+(mask & FILT_RANGEEXP)   ? 1 : 0,
+(mask & FILT_ABSORPTION) ? 1 : 0,
+(LoggedTradable[j] > 0.5f) ? 1 : 0,
+
+(double)f10, (double)f25, (double)f50,
+(double)mfe, (double)mae);
+
+std::ofstream f(LogPath.GetChars(), std::ios::app);
+if (f.is_open()) f << Row.GetChars();
+
+}
+}
+// ===================== INFO TEXT =====================
+if (i == sc.ArraySize - 1) {
+const int InfoTextLineNumber = 81422;
+if (InShowInfoText.GetYesNo() != 0) {
+SCString Status;
+if      (posQty > 0)   Status = "IN TRADE (LONG)";
+else if (posQty < 0)   Status = "IN TRADE (SHORT)";
+else if (inCooloff)    Status = "COOLOFF";
+else if (!canTrade)    Status = "NO TRADING (session/limits)";
+else                   Status = "SCANNING";
+SCString TradeCap;
+if (maxDailyTrades > 0) TradeCap.Format("%d", maxDailyTrades);
+
+else                    TradeCap = "unlimited";
+const char* HTFTrend = htfBullish ? "BULLISH" : (htfBearish ? "BEARISH" : "NEUTRAL");
+SCString InfoText;
+InfoText.Format(
+
+"COIL IGNITION  |  %s\n"
+"ATR: %.2f    Coil: %.2f / %.2f  [%s]    Expansion: %.2f / %.2f  [%s]\n"
+"Delta Share: %+.3f (need %.2f)    Bar Delta: %.0f\n"
+"HTF: %s (%s)    RangeExp: %.2f / %.2f (%s)    Efficiency: %.2f / %.2f (%s)\n"
+"AutoTrade: %s    Log: %s    Trades Today: %d / %s    Session P&L: %.0f ticks",
+Status.GetChars(),
+(double)ATR[i],
+(double)contractRatio, maxContract,
+(i >= warmup && contractRatio <= (float)maxContract) ? "COILED" : "loose",
+(double)expansionRatio, minExpansion,
+
+(expansionRatio >= (float)minExpansion) ? "IGNITED" : "flat",
+(double)DeltaShare[i], minDeltaShare, (double)barDeltaVal,
+HTFTrend,       requireHTF       ? "on" : "off",
+
+(double)rangeExpVal, minRangeExp, requireRangeExp ? "on" : "off",
+
+(double)effVal,      minEfficiency, requireAbsorb ? "on" : "off",
+(InEnableAutoTrade.GetYesNo() != 0) ? "ON" : "OFF",
+(InEnableSignalLog.GetYesNo() != 0) ? "ON" : "off",
+PersistTradeCount, TradeCap.GetChars(),
+(double)PersistDailyPnLTick);
+s_UseTool Tool;
+Tool.Clear();
+Tool.ChartNumber = sc.ChartNumber;
+Tool.DrawingType = DRAWING_TEXT;
+Tool.LineNumber = InfoTextLineNumber;
+Tool.AddMethod = UTAM_ADD_OR_ADJUST;
+Tool.Region = sc.GraphRegion;
+Tool.AddAsUserDrawnDrawing = 0;
+Tool.BeginDateTime = sc.BaseDateTimeIn[sc.IndexOfFirstVisibleBar];
+Tool.UseRelativeVerticalValues = 1;
+Tool.BeginValue = 98.0f;
+Tool.Text = InfoText;
+Tool.FontSize = 9;
+Tool.FontBold = 0;
+Tool.Color = RGB(210, 210, 210);
+Tool.FontBackColor = RGB(20, 20, 20);
+Tool.TransparentLabelBackground = 0;
+
+Tool.TextAlignment = DT_LEFT | DT_TOP;
+sc.UseTool(Tool);
+} else {
+sc.DeleteACSChartDrawing(sc.ChartNumber, TOOL_DELETE_CHARTDRAWING, InfoTextLineNumber);
+}
+}
+// ===================== AUTO TRADING =====================
+if (InEnableAutoTrade.GetYesNo() != 0) {
+sc.SendOrdersToTradeService            = (InSendToService.GetYesNo() != 0);
+sc.AllowOnlyOneTradePerBar             = true;
+sc.AllowMultipleEntriesInSameDirection = false;
+sc.MaximumPositionAllowed              = tradeSize;
+sc.SupportReversals                    = false;
+sc.CancelAllOrdersOnEntriesAndReversals= true;
+sc.AllowEntryWithWorkingOrders         = false;
+sc.CancelAllWorkingOrdersOnExit        = true;
+sc.SupportAttachedOrdersForTrading     = false;
+sc.UseGUIAttachedOrderSetting          = false;
+double atrTarget = RoundToTick((double)ATR[i] * targetMult, sc.TickSize);
+if (atrTarget < sc.TickSize) atrTarget = sc.TickSize;
+if (longSignal || shortSignal) {
+s_SCNewOrder o;
+o.OrderQuantity = tradeSize;
+o.OrderType     = SCT_ORDERTYPE_MARKET;
+
+o.TimeInForce   = SCT_TIF_GOOD_TILL_CANCELED;
+o.Target1Offset            = atrTarget;
+o.AttachedOrderTarget1Type = SCT_ORDERTYPE_LIMIT;
+o.AttachedOrderStop1Type   = SCT_ORDERTYPE_TRIGGERED_TRAILING_STOP_3_OFFSETS;
+o.Stop1Offset              = hardStopTicks * sc.TickSize;
+o.AttachedOrderStop1_TriggeredTrailStopTriggerPriceOffset = trailActTicks * sc.TickSize;
+o.AttachedOrderStop1_TriggeredTrailStopTrailPriceOffset   = trailOffTicks * sc.TickSize;
+if (enableBELock) {
+o.MoveToBreakEven.Type                        = MOVETO_BE_ACTION_TYPE_OFFSET_TRIGGERED;
+o.MoveToBreakEven.TriggerOffsetInTicks        = beTriggerTicks;
+o.MoveToBreakEven.BreakEvenLevelOffsetInTicks = 0;
+}
+
+o.OCOGroup1Quantity = tradeSize;
+const int r = longSignal ? (int)sc.BuyEntry(o) : (int)sc.SellEntry(o);
+
+if (r > 0 && o.InternalOrderID != 0) PersistTradeCount++;
+}
+}
+}
