@@ -272,6 +272,9 @@ class Runner:
         if self.engine:
             try: self.engine.on_bar5(epic, c)
             except Exception: log("range engine error:", traceback.format_exc())
+        if getattr(self, "coil", None):
+            try: self.coil.on_bar5(epic, c)   # straight after the range engine (which stores the bar): least delay to the order
+            except Exception: log("coil engine error:", traceback.format_exc())
         if getattr(self, "spike", None):
             try: self.spike.on_bar5(epic, c)
             except Exception: log("spike engine error:", traceback.format_exc())
@@ -293,9 +296,6 @@ class Runner:
         if getattr(self, "flush", None):
             try: self.flush.on_bar5(epic, c)
             except Exception: log("flush engine error:", traceback.format_exc())
-        if getattr(self, "coil", None):
-            try: self.coil.on_bar5(epic, c)
-            except Exception: log("coil engine error:", traceback.format_exc())
         if epic != EPIC: return
         log(f"bar {c['ts']:%H:%M} o {c['open']:.1f} h {c['high']:.1f} l {c['low']:.1f} c {c['close']:.1f} ticks {c['vol']} delta {c['delta']:+.0f}")
         row = pd.DataFrame([dict(open=c["open"], high=c["high"], low=c["low"], close=c["close"], vol=c["vol"], delta=c["delta"], spread=c["spread_sum"]/max(c["vol"], 1))], index=[pd.Timestamp(c["ts"])])

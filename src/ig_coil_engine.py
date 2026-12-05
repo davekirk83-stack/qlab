@@ -15,10 +15,14 @@ Rule (each completed 5-minute bar i of US Tech 100, all sessions):
   Exit: hard stop 50 pts resting on IG. Once the mid price is 47 pts in favour the stop is moved to 27.5 pts behind the best mid price and ratcheted on
   ticks (IG holds the stop, so it fills in real time on IG's own quote). No target, no time stop. Closed at market at 15:55 New York.
   No entries from bars starting 15:50-18:05 NY, Fri from 15:50, Sat, Sun before 18:05. At most 5 trades a trading day (day starts 18:00 NY); 5-bar cooloff after an exit.
+Safety (independent code review, 5 Dec - doc 353a): an order whose confirmation is unclear is resolved against IG's open positions before anything else is done;
+  a rejected close keeps the position on the book; stop updates run on a worker thread (never in the stream callback) and must be explicitly ACCEPTED;
+  if the trail level cannot be placed and the market trades through it, the position is closed at market; a position found on a new trading day or in the
+  closed window is flattened; bars come from the range engine's checked 5-minute store (IG history + stream), and a signal bar built from a stalled stream is skipped.
 Logs: <OUT>/coil_signals.csv (EVERY core setup with each gate's pass/fail and what was done - his logger method), <OUT>/coil_trades.csv
 (fills, slippage vs the signal close, spread, best excursion, whether the trail armed, exit). State: <OUT>/coil_state.json.
 """
-import os, json, csv, time, datetime as dt, traceback
+import os, json, csv, time, threading, datetime as dt, traceback
 import numpy as np, pandas as pd
 from ig_mode import OUT, LIVE
 
@@ -66,149 +70,269 @@ def trading_day(ts): return str((ts.tz_convert(TZ) + pd.Timedelta(hours=6)).date
 
 class CoilEngine:
     def __init__(self, ig, ccy, dry, range_engine, book, notional_fn, name="NQ", buf=None):
-        if LIVE: raise SystemExit("coil engine: DEMO ONLY (docs 350-352a; the promotion rule applies)")
+        if LIVE: raise SystemExit("coil engine: DEMO ONLY (docs 350-353a; the promotion rule applies)")
         self.ig, self.ccy, self.dry, self.eng, self.beq, self.notional_fn, self.name = ig, ccy, dry, range_engine, book, notional_fn, name
-        self.st = json.load(open(STATE)) if os.path.exists(STATE) else {}; self.st.setdefault("pos", None); self.st.setdefault("days", {}); self.st.setdefault("last_exit", None)
-        self.ok = name in range_engine.mkt and name not in range_engine.disabled; self.last_upd = 0.0
-        if buf is None:
-            from ig_score_engine import load_logged
-            buf = load_logged()
-        self.buf = buf.tail(MAXB)
-        log(("on" if self.ok else "idle (no bars)"), name, f"- {len(self.buf)} own logged bars loaded" + (f" to {self.buf.index[-1]}" if len(self.buf) else ""), f"| stop {STOP:.0f}, trail arms +{ACT:.0f}, trails {OFF}")
+        self.st = json.load(open(STATE)) if os.path.exists(STATE) else {}
+        for k, v in (("pos", None), ("days", {}), ("last_exit", None), ("pending", None)): self.st.setdefault(k, v)
+        self.ok = name in range_engine.mkt and name not in range_engine.disabled
+        self.own = buf.tail(MAXB) if buf is not None else None       # tests only: a supplied bar history
+        self.vols = []; self.lock = threading.RLock(); self.job = utcnow().isoformat(timespec="seconds"); self.last_sync = 0.0; self.stop_evt = threading.Event()
+        self.last_bar = None; self.last_spread = np.nan
+        if not dry: threading.Thread(target=self.worker, daemon=True, name="coil-worker").start()
+        p = self.st.get("pos")
+        log(("on" if self.ok else "idle (no bars)"), name, f"| stop {STOP:.0f}, trail arms +{ACT:.0f}, trails {OFF}", f"| carried position {p.get('deal_id')}" if p else "")
+
+    def bars(self):
+        if self.own is not None: return self.own
+        b = getattr(self.eng, "bars5", {}).get(self.name)
+        if b is None or not len(b): return pd.DataFrame(columns=["open", "high", "low", "close"])
+        b = b[["open", "high", "low", "close"]].tail(MAXB)
+        if b.index.tz is None: b = b.tz_localize("UTC")
+        return b
+
+    def real(self, p): return bool(p) and p.get("deal_id") not in (None, "dry")
 
     # ------------------------------------------------------------------ bars
     def on_bar5(self, epic, c):
         if not self.ok or self.eng.epic2name.get(epic) != self.name: return
         try:
             ts = pd.Timestamp(c["ts"]); ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts
-            row = pd.DataFrame([dict(open=c["open"], high=c["high"], low=c["low"], close=c["close"], vol=float(c["vol"]), delta=float(c["delta"]),
-                                     spread=c["spread_sum"] / max(c["vol"], 1))], index=[ts])
-            self.buf = pd.concat([self.buf, row]); self.buf = self.buf[~self.buf.index.duplicated(keep="last")].sort_index().tail(MAXB)
-            self.step(ts)
+            if self.own is not None:
+                row = pd.DataFrame([dict(open=c["open"], high=c["high"], low=c["low"], close=c["close"])], index=[ts])
+                self.own = pd.concat([self.own[["open", "high", "low", "close"]], row]); self.own = self.own[~self.own.index.duplicated(keep="last")].sort_index().tail(MAXB)
+            self.last_spread = c["spread_sum"] / max(c["vol"], 1)
+            with self.lock: self.step(ts, float(c["vol"]))
         except Exception: log("step error:", traceback.format_exc())
 
-    def step(self, ts):
-        nxt = ts + pd.Timedelta(minutes=5); ny = nxt.tz_convert(TZ); m = ny.hour * 60 + ny.minute
-        if self.st.get("pos"):
-            self.sync()
-            p = self.st.get("pos")
-            if p and (self.dry or p["deal_id"] == "dry"): self.dry_bar(p)
-            if self.st.get("pos") and 955 <= m < 1085: self.close("day end 15:55 NY")
-        if self.st.get("pos") or len(self.buf) < MINBARS: return
-        tail = self.buf.index[-(COIL + 2):]
-        if (tail[-1] - tail[0]) > pd.Timedelta(minutes=5 * (COIL + 1) + 1): return          # the coil bars must be consecutive (a job gap sits inside them otherwise)
-        r = setup(self.buf)
+    def step(self, ts, ticks):
+        nxt = ts + pd.Timedelta(minutes=5); self.last_bar = ts
+        if self.st.get("pending"): self.settle_pending()
+        p = self.st.get("pos")
+        if p and p.get("unconfirmed"): self.resolve_unconfirmed(); p = self.st.get("pos")
+        if p:
+            if self.dry and self.real(p): return                                  # a dry job never touches a real position (review 10)
+            self.sync(); p = self.st.get("pos")
+            if p and not self.real(p): self.dry_bar(p); p = self.st.get("pos")
+            if p and not p.get("unconfirmed") and (self.in_flat_window(nxt) or p.get("day") != trading_day(nxt)):
+                self.close("day end 15:55 NY" if self.in_flat_window(nxt) else "flattened: carried into a new session")
+        b = self.bars(); self.vols = (self.vols + [ticks])[-60:]
+        if len(b) < MINBARS or b.index[-1] != ts: return
+        tail = b.index[-(COIL + 2):]
+        if (tail[-1] - tail[0]) > pd.Timedelta(minutes=5 * (COIL + 1) + 1): return          # the coil bars must be consecutive
+        r = setup(b)
         if r["side"] == 0: return
         day = trading_day(nxt); why = "taken"
-        if closed_for_entry(ts): why = "skipped: closed window"
+        if self.st.get("pos"): why = "skipped: in position"
+        elif self.st.get("pending"): why = "skipped: last exit not settled"
+        elif closed_for_entry(ts): why = "skipped: closed window"
+        elif ticks < 20 or (len(self.vols) >= 3 and min(self.vols[-3:-1]) < 20): why = "skipped: stalled-stream bar"   # a near-empty bar, or one straight after a hole (its ticks are a replayed backlog). NOT a volume cap: ignition bars are busy by nature
         elif not r["htf"]: why = "rejected: trend gate"
         elif not r["rexp_ok"]: why = "rejected: range expansion"
         elif self.st["days"].get(day, 0) >= MAXD: why = "skipped: 5 trades today"
         elif self.st.get("last_exit") and (ts - pd.Timestamp(self.st["last_exit"])) < pd.Timedelta(minutes=5 * COOL): why = "skipped: cooloff"
         elif self.beq and not self.beq.day_ok(): why = "skipped: book day stop"
-        if why == "taken": why = self.open(r, ts, day)
-        self.sig_log(ts, r, why)
+        if why == "taken": why = self.open(r, ts, day, float(b.close.iloc[-1]))
+        self.sig_log(ts, r, why, float(b.close.iloc[-1]))
 
-    def sig_log(self, ts, r, why):
+    @staticmethod
+    def in_flat_window(nxt):
+        ny = nxt.tz_convert(TZ); m = ny.hour * 60 + ny.minute; d = ny.weekday()
+        return (955 <= m < 1085) or d == 5 or (d == 6 and m < 1085) or (d == 4 and m >= 955)
+
+    def sig_log(self, ts, r, why, close):
         new = not os.path.exists(SIGS)
         with open(SIGS, "a") as f:
             if new: f.write("bar,side,close,atr,contract,expa,cpos,trend_ok,rexp,rexp_ok,spread,what,logged\n")
-            f.write(f"{ts.isoformat()},{r['side']},{float(self.buf.close.iloc[-1]):.1f},{r['atr']:.2f},{r['contract']:.2f},{r['expa']:.2f},{r['cpos']:.2f},{int(r['htf'])},{r['rexp']:.2f},{int(r['rexp_ok'])},"
-                    f"{self.buf.spread.iloc[-1]:.2f},{why},{utcnow().isoformat(timespec='seconds')}\n")
+            f.write(f"{ts.isoformat()},{r['side']},{close:.1f},{r['atr']:.2f},{r['contract']:.2f},{r['expa']:.2f},{r['cpos']:.2f},{int(r['htf'])},{r['rexp']:.2f},{int(r['rexp_ok'])},"
+                    f"{self.last_spread:.2f},{why},{utcnow().isoformat(timespec='seconds')}\n")
 
     # ------------------------------------------------------------------ orders
-    def open(self, r, ts, day):
-        mk = self.eng.mkt[self.name]; side = r["side"]; close = float(self.buf.close.iloc[-1]); spr = float(self.buf.spread.iloc[-1]); size = mk["min"]
+    def open_ids(self):
+        return {x["position"]["dealId"]: x for x in self.ig.fetch_open_positions()["positions"]}
+
+    def find_new(self, before, side, size):
+        """A position on our market, our direction and size, that was not open before the order. Returns (deal_id, level) or None; raises if IG cannot be read."""
+        mk = self.eng.mkt[self.name]
+        for did, x in self.open_ids().items():
+            pp = x["position"]
+            if did in before or x["market"]["epic"] != mk["epic"]: continue
+            if (1 if pp["direction"] == "BUY" else -1) == side and abs(float(pp.get("size", pp.get("dealSize", 0))) - size) < 1e-9: return did, float(pp["level"])
+        return None
+
+    def open(self, r, ts, day, close):
+        mk = self.eng.mkt[self.name]; side = r["side"]; spr = float(self.last_spread); size = mk["min"]
         if self.beq: size = self.beq.cap(size, close, self.notional_fn() if self.notional_fn else 0.0, mk["min"])
         if size <= 0: log("refused, 5x exposure cap"); return "refused: 5x exposure cap"
+        base = dict(side=side, sz=size, sig_ts=ts.isoformat(), sig_close=close, atr=r["atr"], spread=spr, armed=False, day=day, job=self.job, fails=0, miss=0, t=utcnow().isoformat(timespec="seconds"))
         if self.dry: px = close; deal = "dry"
         else:
+            try: before = sorted(self.open_ids())
+            except Exception as ex: log("cannot read open positions before the order - no trade:", ex); return "refused: IG positions unreadable"
+            res = None
             try:
                 res = self.ig.create_open_position(currency_code=self.ccy, direction="BUY" if side == 1 else "SELL", epic=mk["epic"], expiry=mk["expiry"], force_open=True,
                                                    guaranteed_stop=False, level=None, limit_distance=None, limit_level=None, order_type="MARKET", quote_id=None, size=size,
                                                    stop_distance=None, stop_level=round(close - side * STOP, 1), trailing_stop=False, trailing_stop_increment=None)
-            except Exception as ex: log("order error:", ex); return "refused: order error"
-            if res.get("dealStatus") != "ACCEPTED": log("order rejected:", res.get("reason")); return f"refused: {res.get('reason')}"
-            px = float(res["level"]); deal = res["dealId"]
-        stop = px - side * STOP
-        self.st["pos"] = dict(deal_id=deal, side=side, px=px, sz=size, sig_ts=ts.isoformat(), sig_close=close, atr=r["atr"], spread=spr, best=px, armed=False, stop=stop,
-                              ig_stop=round(close - side * STOP, 1), t=utcnow().isoformat(timespec="seconds"))
-        self.st["days"][day] = self.st["days"].get(day, 0) + 1; self.st["days"] = dict(sorted(self.st["days"].items())[-10:])
-        if not (self.dry or deal == "dry") and abs(stop - self.st["pos"]["ig_stop"]) >= 0.5: self.move_stop(stop, force=True)      # stop measured from the fill, as his is
-        log(f"OPEN {'BUY' if side == 1 else 'SELL'} {size}/pt at {px} (signal close {close}, slip {side * (px - close):+.1f}) stop {stop:.1f}; trail arms at {px + side * ACT:.1f}"); self.save()
+            except Exception as ex: log("order call raised - resolving against IG:", ex)
+            status = (res or {}).get("dealStatus") if isinstance(res, dict) else None
+            if status == "REJECTED": log("order rejected:", res.get("reason")); return f"refused: {res.get('reason')}"
+            deal = px = None
+            if status == "ACCEPTED":
+                try: deal = res["dealId"]; px = float(res["level"])
+                except Exception: deal = px = None
+            if deal is None:                                                          # review 1: unclear confirmation - never assume "no position"
+                found = None
+                for k in range(3):
+                    try:
+                        found = self.find_new(set(before), side, size)
+                        if found: break
+                    except Exception as ex: log("resolve:", ex); found = "unreadable"
+                    time.sleep(1.5)
+                if found == "unreadable" or (found is None and status is None and res is None):
+                    self.st["pos"] = dict(base, unconfirmed=True, before=before, deal_id=None, px=close, best=close, want=close - side * STOP, ig_stop=round(close - side * STOP, 1))
+                    self.st["days"][day] = self.st["days"].get(day, 0) + 1; self.save(); log("order state UNCONFIRMED - entries blocked until IG can be read"); return "unconfirmed"
+                if found is None: log("order not confirmed and no new position at IG - treated as not filled"); return "refused: no confirmation, no position"
+                deal, px = found; log("order confirmation was unclear; position found at IG and adopted:", deal)
+        self.st["pos"] = dict(base, deal_id=deal, px=px, best=px, want=px - side * STOP, ig_stop=round(close - side * STOP, 1) if deal != "dry" else px - side * STOP)
+        self.st["days"][day] = self.st["days"].get(day, 0) + 1; self.st["days"] = dict(sorted(self.st["days"].items())[-10:]); self.save()
+        log(f"OPEN {'BUY' if side == 1 else 'SELL'} {size}/pt at {px} (signal close {close}, slip {side * (px - close):+.1f}) stop {px - side * STOP:.1f}; trail arms at {px + side * ACT:.1f}")
         return "taken"
 
-    def move_stop(self, new, force=False):
+    def resolve_unconfirmed(self):
         p = self.st["pos"]
-        if self.dry or p["deal_id"] == "dry": p["stop"] = new; p["ig_stop"] = new; return True
-        if not force and time.time() - self.last_upd < 2.0: return False
-        self.last_upd = time.time()
+        try: found = self.find_new(set(p["before"]), p["side"], p["sz"])
+        except Exception as ex: log("unconfirmed order still unresolved:", ex); return
+        if found:
+            p.pop("unconfirmed", None); p["deal_id"], p["px"] = found; p["best"] = p["px"]; p["want"] = p["px"] - p["side"] * STOP; log("unconfirmed order resolved: position", p["deal_id"], "at", p["px"])
+        else: self.st["pos"] = None; log("unconfirmed order resolved: no position at IG")
+        self.save()
+
+    def push_stop(self, deal_id, level):
+        """REST call, made WITHOUT the lock. True only on an explicit ACCEPTED."""
         try:
-            r = self.ig.update_open_position(limit_level=None, stop_level=round(new, 1), deal_id=p["deal_id"])
-            if r.get("dealStatus", "ACCEPTED") == "ACCEPTED": p["stop"] = new; p["ig_stop"] = round(new, 1); return True
-            log("stop update rejected:", r.get("reason"))
-        except Exception as ex: log("update stop:", ex)
+            r = self.ig.update_open_position(limit_level=None, stop_level=round(level, 1), deal_id=deal_id)
+            if isinstance(r, dict) and r.get("dealStatus") == "ACCEPTED": return True
+            log("stop update not accepted:", (r or {}).get("reason") if isinstance(r, dict) else r)
+        except Exception as ex: log("update stop:", str(ex)[:160])
         return False
 
+    def worker(self):
+        """Every 0.3 s: keep IG's stop at the wanted level; close at market if the trail could not be placed and price is through it; check for closure after a touch."""
+        while not self.stop_evt.wait(0.3):
+            try:
+                with self.lock:
+                    p = self.st.get("pos")
+                    if not self.real(p) or p.get("unconfirmed"): continue
+                    s = p["side"]; deal = p["deal_id"]; want = p["want"]; cur = p["ig_stop"]; act = None
+                    if p.get("force_close"): act = "close"
+                    elif p.get("hit") and time.time() - self.last_sync > 3.0: act = "sync"
+                    elif (want - cur) * s >= 1.0 or (not p["armed"] and abs(want - cur) >= 0.5): act = "move"
+                if act == "move":
+                    ok = self.push_stop(deal, want)
+                    with self.lock:
+                        q = self.st.get("pos")
+                        if q and q.get("deal_id") == deal:
+                            if ok: q["ig_stop"] = round(want, 1); self.save(); log(f"IG stop -> {want:.1f} (best {q['best']:.1f})")
+                            else: q["fails"] = q.get("fails", 0) + 1
+                    if not ok: time.sleep(1.0)
+                elif act == "sync":
+                    with self.lock: self.last_sync = time.time(); self.sync()
+                elif act == "close":
+                    with self.lock: self.close("trail at market (stop update failed)")
+            except Exception: log("worker error:", traceback.format_exc()); time.sleep(1.0)
+
     def on_tick(self, bid, ofr):
-        """Called on every US Tech 100 quote. Arms the trail at +47 on the mid price and ratchets IG's stop 27.5 behind the best mid."""
-        p = self.st.get("pos")
-        if not p: return
+        """Every US Tech 100 quote. No network here: it only records the best price, arms the trail and sets the wanted stop; the worker thread talks to IG."""
+        if not self.lock.acquire(False): return
         try:
-            mid = (bid + ofr) / 2; s = p["side"]
+            p = self.st.get("pos")
+            if not p or p.get("unconfirmed") or (self.dry and self.real(p)): return
+            mid = (bid + ofr) / 2; s = p["side"]; out = bid if s == 1 else ofr
+            if p.get("hit"): return                                                    # stop touched: wait for the worker to confirm the closure (review 7)
+            if (s == 1 and out <= p["ig_stop"]) or (s == -1 and out >= p["ig_stop"]):
+                if self.real(p): p["hit"] = True; return
+                self.book(p["ig_stop"], "trail (dry)" if p["armed"] else "stop (dry)"); return
             if (mid - p["best"]) * s > 0: p["best"] = mid
             if not p["armed"] and s * (p["best"] - p["px"]) >= ACT: p["armed"] = True; log(f"trail ARMED at {p['best']:.1f} (+{s * (p['best'] - p['px']):.1f})")
             if p["armed"]:
                 new = p["best"] - s * OFF
-                if (new - p["stop"]) * s >= 1.0:
-                    if self.move_stop(new): log(f"stop -> {new:.1f} (best {p['best']:.1f})"); self.save()
-            if self.dry or p["deal_id"] == "dry":
-                px = bid if s == 1 else ofr
-                if (s == 1 and px <= p["stop"]) or (s == -1 and px >= p["stop"]): self.book(p["stop"], "trail (dry)" if p["armed"] else "stop (dry)")
+                if (new - p["want"]) * s > 0: p["want"] = new
+                if not self.real(p): p["ig_stop"] = p["want"]
+                elif (p["want"] - p["ig_stop"]) * s >= 1.0 and ((s == 1 and out <= p["want"]) or (s == -1 and out >= p["want"])): p["force_close"] = True   # review 3
         except Exception: log("tick error:", traceback.format_exc())
+        finally: self.lock.release()
 
     def dry_bar(self, p):
         """Dry/replay without ticks: the bar's adverse extreme first, then the favourable one."""
-        bar = self.buf.iloc[-1]; s = p["side"]; adv = float(bar.low) if s == 1 else float(bar.high); fav = float(bar.high) if s == 1 else float(bar.low)
-        if (s == 1 and adv <= p["stop"]) or (s == -1 and adv >= p["stop"]): self.book(p["stop"], "trail (dry)" if p["armed"] else "stop (dry)"); return
+        bar = self.bars().iloc[-1]; s = p["side"]; adv = float(bar.low) if s == 1 else float(bar.high); fav = float(bar.high) if s == 1 else float(bar.low)
+        if (s == 1 and adv <= p["ig_stop"]) or (s == -1 and adv >= p["ig_stop"]): self.book(p["ig_stop"], "trail (dry)" if p["armed"] else "stop (dry)"); return
         if (fav - p["best"]) * s > 0: p["best"] = fav
-        if s * (p["best"] - p["px"]) >= ACT: p["armed"] = True; p["stop"] = max(p["stop"], p["best"] - OFF) if s == 1 else min(p["stop"], p["best"] + OFF)
+        if s * (p["best"] - p["px"]) >= ACT:
+            p["armed"] = True; p["want"] = max(p["want"], p["best"] - OFF) if s == 1 else min(p["want"], p["best"] + OFF); p["ig_stop"] = p["want"]
 
     def sync(self):
-        p = self.st["pos"]
-        if self.dry or p["deal_id"] == "dry": return
-        try: ids = {x["position"]["dealId"] for x in self.ig.fetch_open_positions()["positions"]}
+        p = self.st.get("pos")
+        if not self.real(p) or self.dry: return
+        try: ids = set(self.open_ids())
         except Exception as ex: log("sync:", ex); return
-        if p["deal_id"] in ids: return
-        lv = self.eng.exit_levels(self.name, [dict(deal_id=p["deal_id"], px=p["px"], sz=p["sz"])])
-        self.book(lv.get(p["deal_id"], np.nan), "IG trail stop" if p["armed"] else "IG stop")
+        if p["deal_id"] in ids: p["miss"] = 0; p.pop("hit", None); return                # still open (a touch on our quote that IG did not fill): carry on
+        p["miss"] = p.get("miss", 0) + 1
+        if p["miss"] < 2 and not p.get("hit"): return                                 # one empty read is not proof (review 12)
+        px = self.exit_level(p)
+        if np.isfinite(px): self.book(px, "IG trail stop" if p["armed"] else "IG stop")
+        else:
+            self.st["pending"] = dict(p, tries=0, how="IG trail stop" if p["armed"] else "IG stop"); self.st["pos"] = None
+            self.st["last_exit"] = (self.last_bar or pd.Timestamp(utcnow())).isoformat(); self.save(); log("position closed at IG; exit price not posted yet - will retry")
+
+    def exit_level(self, p):
+        """IG's closing transaction for OUR position: same open level (to 0.5) and size; if several, the close nearest the stop IG was holding (review 5)."""
+        try:
+            now = utcnow(); tx = self.ig.fetch_transaction_history(trans_type="ALL", from_date=(now - dt.timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M:%S"), to_date=now.strftime("%Y-%m-%dT%H:%M:%S"), page_size=100)
+            rows = [t for t in (tx.get("transactions", tx) if isinstance(tx, dict) else tx) if str(t.get("transactionType", "")).upper() == "DEAL"]; c = []
+            for t in rows:
+                try: ol, cl, sz = float(t.get("openLevel")), float(t.get("closeLevel")), abs(float(str(t.get("size")).replace("+", "")))
+                except Exception: continue
+                if abs(ol - p["px"]) <= 0.5 and abs(sz - p["sz"]) < 1e-9: c.append(cl)
+            if c: return min(c, key=lambda x: abs(x - p["ig_stop"]))
+        except Exception as ex: log("exit level:", ex)
+        return np.nan
+
+    def settle_pending(self):
+        q = self.st["pending"]; px = self.exit_level(q); q["tries"] = q.get("tries", 0) + 1
+        if np.isfinite(px) or q["tries"] >= 6:
+            self.st["pending"] = None; self.st["pos"] = q; how = q.pop("how", "IG stop"); q.pop("tries", None); self.book(px, how + ("" if np.isfinite(px) else " (exit price never posted)"))
+        else: self.save()
 
     def close(self, how):
         p = self.st.get("pos")
-        if not p: return
-        px = np.nan
-        if self.dry or p["deal_id"] == "dry": px = float(self.buf.close.iloc[-1])
-        else:
-            try:
-                r = self.ig.close_open_position(deal_id=p["deal_id"], direction="SELL" if p["side"] == 1 else "BUY", epic=None, expiry=None, level=None, order_type="MARKET", quote_id=None, size=p["sz"])
-                px = float(r.get("level") or np.nan)
-            except Exception as ex: log("close:", ex); self.sync(); return
-        self.book(px, how)
+        if not p or p.get("unconfirmed"): return
+        if not self.real(p): self.book(float(self.bars().close.iloc[-1]), how); return
+        if self.dry: return
+        try:
+            r = self.ig.close_open_position(deal_id=p["deal_id"], direction="SELL" if p["side"] == 1 else "BUY", epic=None, expiry=None, level=None, order_type="MARKET", quote_id=None, size=p["sz"])
+        except Exception as ex: log("close raised:", str(ex)[:160]); p.pop("force_close", None); p["hit"] = True; return
+        if not (isinstance(r, dict) and r.get("dealStatus") == "ACCEPTED" and r.get("level") is not None):
+            log("close NOT accepted - position kept on the book:", (r or {}).get("reason") if isinstance(r, dict) else r); p.pop("force_close", None); p["hit"] = True; return   # review 2
+        self.book(float(r["level"]), how)
 
     def book(self, px, how):
-        p = self.st["pos"]; self.st["pos"] = None; self.st["last_exit"] = (self.buf.index[-1] if len(self.buf) else pd.Timestamp(utcnow())).isoformat()
+        p = self.st["pos"]; self.st["pos"] = None; self.st["last_exit"] = (self.last_bar or pd.Timestamp(utcnow())).isoformat()
         pts = p["side"] * (px - p["px"]) if np.isfinite(px) else np.nan; gbp = pts * p["sz"] if np.isfinite(pts) else np.nan
         hdr = not os.path.exists(TRADES)
         with open(TRADES, "a", newline="") as f:
             w = csv.writer(f)
-            if hdr: w.writerow(["opened", "closed", "side", "signal_bar", "signal_close", "entry", "entry_slip", "spread", "atr", "best_excursion", "armed", "last_stop", "exit", "exit_vs_stop", "size", "pts", "gbp", "how"])
+            if hdr: w.writerow(["opened", "closed_seen", "side", "signal_bar", "signal_close", "entry", "entry_slip", "spread", "atr", "best_excursion", "armed", "wanted_stop", "ig_stop", "exit", "exit_vs_ig_stop",
+                                "stop_update_fails", "spanned_job", "size", "pts", "gbp", "how"])
             w.writerow([p["t"], utcnow().isoformat(timespec="seconds"), p["side"], p["sig_ts"], f"{p['sig_close']:.1f}", p["px"], f"{p['side'] * (p['px'] - p['sig_close']):+.1f}", f"{p['spread']:.2f}", f"{p['atr']:.1f}",
-                        f"{p['side'] * (p['best'] - p['px']):+.1f}", int(p["armed"]), f"{p['stop']:.1f}", px, f"{p['side'] * (px - p['stop']):+.1f}" if np.isfinite(px) else "", p["sz"], f"{pts:.1f}", f"{gbp:.2f}", how])
+                        f"{p['side'] * (p['best'] - p['px']):+.1f}", int(p["armed"]), f"{p['want']:.1f}", f"{p['ig_stop']:.1f}", px, f"{p['side'] * (px - p['ig_stop']):+.1f}" if np.isfinite(px) else "",
+                        p.get("fails", 0), int(p.get("job") != self.job), p["sz"], f"{pts:.1f}", f"{gbp:.2f}", how])
         if self.beq and np.isfinite(gbp): self.beq.add(gbp, "coil")
         log(f"CLOSED ({how}) {pts:+.1f} pts, {gbp:+.2f} {self.ccy}; best {p['side'] * (p['best'] - p['px']):+.1f}, armed {p['armed']}"); self.save()
 
     def end_of_job(self):
-        if self.st.get("pos"): log("job ending - position kept (the stop sits on IG; the trail is ratcheted again by the next job)")
-        self.save()
+        self.stop_evt.set()
+        with self.lock:
+            if self.st.get("pos"): log("job ending - position kept (the stop sits on IG; the next job carries on)")
+            self.save()
 
     def save(self): json.dump(self.st, open(STATE, "w"), indent=1)
