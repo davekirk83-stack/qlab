@@ -1,4 +1,4 @@
-"""Doc 353 — MONTH-END FX HEDGE REBALANCING INTO THE LONDON 4PM FIX (new idea, 5 Dec 2026). RULES AND PASS MARKS FIXED BEFORE THE RUN.
+"""Doc 354 — MONTH-END FX HEDGE REBALANCING INTO THE LONDON 4PM FIX (new idea, 5 Dec 2026). RULES AND PASS MARKS FIXED BEFORE THE RUN.
 
 WHO IS FORCED TO TRADE: global equity investors hold foreign shares and hedge the currency (Melvin & Prins 2015, "Equity hedging and exchange rates at the
 London 4 p.m. fix"). After a month in which US shares beat the local market, their US holding is bigger than the hedge: they must SELL USD forward at month
@@ -53,16 +53,16 @@ def run():
     spx = load_idx("SPX"); rows = []
     for p, (ix, sgn, cost) in PAIRS.items():
         fx = load_fx(p); loc = load_idx(ix)
-        g = fx.groupby("ldate"); days = set(g.groups.keys())
+        byday = {k: v for k, v in fx.groupby("ldate")}
         wd = pd.bdate_range("2020-01-01", "2026-11-30"); ser = pd.Series(wd, index=wd); last = ser.groupby([wd.year, wd.month]).max()
         for D in last.values:
-            D = pd.Timestamp(D); pos = list(wd).index(D)
+            D = pd.Timestamp(D); pos = wd.get_loc(D)
             for off in range(0, 11):                       # off 0 = month-end day; 1..10 = placebo days before it
                 d = wd[pos - off]
                 if d.month != D.month: continue
                 a, b = mtd(spx, d), mtd(loc, d)
                 if a is None or b is None: continue
-                S = a - b; day = x = fx[fx.ldate == d.date()] if d.date() in days else None
+                S = a - b; day = byday.get(d.date())
                 if day is None: continue
                 for w, e0 in (("W1", 15 * 60), ("W2", 12 * 60)):
                     if e0 not in day.lmin.values or 16 * 60 not in day.lmin.values: continue
