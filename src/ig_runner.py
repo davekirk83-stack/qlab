@@ -83,6 +83,7 @@ class Runner:
         u, p, k = (os.environ[x].strip() for x in ("IG_USERNAME", "IG_PASSWORD", "IG_API_KEY"))
         # ONE session. Step 1: on the CFD demo account, open the price stream and confirm the subscription.
         self.ig = IGService(u, p, k, acc_type=ACC_TYPE, return_dataframe=False)
+        from ig_net import guard; guard(self.ig.session, log=log)   # doc 356: no REST call may hang the price stream (it did, 15 min at a time)
         sess = self.ig.create_session(); self.ls_endpoint = sess.get("lightstreamerEndpoint"); cur = sess.get("currentAccountId")
         accs = self.ig.fetch_accounts()["accounts"]
         sb = [a for a in accs if a["accountType"] == "SPREADBET"]; cfd = [a for a in accs if a["accountType"] == "CFD"]
@@ -647,7 +648,7 @@ if __name__ == "__main__":
     try:
         if "--tx" in sys.argv:
             u, p_, k = (os.environ[x].strip() for x in ("IG_USERNAME", "IG_PASSWORD", "IG_API_KEY"))
-            ig = IGService(u, p_, k, acc_type=ACC_TYPE, return_dataframe=False); sess = ig.create_session()
+            ig = IGService(u, p_, k, acc_type=ACC_TYPE, return_dataframe=False); __import__("ig_net").guard(ig.session); sess = ig.create_session()
             sb = [a for a in ig.fetch_accounts()["accounts"] if a["accountType"] == "SPREADBET"]
             if sb and sess.get("currentAccountId") != sb[0]["accountId"]: ig.switch_account(sb[0]["accountId"], True)
             now = utcnow(); tx = ig.fetch_transaction_history(trans_type="ALL", from_date=(now - dt.timedelta(hours=48)).strftime("%Y-%m-%dT%H:%M:%S"), to_date=now.strftime("%Y-%m-%dT%H:%M:%S"), page_size=100)
@@ -659,7 +660,7 @@ if __name__ == "__main__":
             sys.exit(0)
         if "--markets" in sys.argv:
             u, p_, k = (os.environ[x].strip() for x in ("IG_USERNAME", "IG_PASSWORD", "IG_API_KEY"))
-            ig = IGService(u, p_, k, acc_type=ACC_TYPE, return_dataframe=False); sess = ig.create_session()
+            ig = IGService(u, p_, k, acc_type=ACC_TYPE, return_dataframe=False); __import__("ig_net").guard(ig.session); sess = ig.create_session()
             sb = [a for a in ig.fetch_accounts()["accounts"] if a["accountType"] == "SPREADBET"]
             if sb and sess.get("currentAccountId") != sb[0]["accountId"]: ig.switch_account(sb[0]["accountId"], True)
             for a in ig.fetch_accounts()["accounts"]: log("account", a["accountType"], "balance", a.get("balance") if not LIVE else "(hidden on live)")

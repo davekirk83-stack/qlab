@@ -154,7 +154,7 @@ class IG:
     def __init__(self, dry):
         from trading_ig import IGService
         u, p, key = (os.environ[x].strip() for x in ("IG_USERNAME", "IG_PASSWORD", "IG_API_KEY"))
-        self.ig = IGService(u, p, key, acc_type="live" if LIVE else "demo", return_dataframe=False); self.ig.create_session(); self.dry = dry
+        self.ig = IGService(u, p, key, acc_type="live" if LIVE else "demo", return_dataframe=False); __import__("ig_net").guard(self.ig.session); self.ig.create_session(); self.dry = dry   # doc 356: time limit on every IG call
         sb = [a for a in self.ig.fetch_accounts()["accounts"] if a["accountType"] == "SPREADBET"]
         if not sb: raise RuntimeError("no SPREADBET account")
         try: self.ig.switch_account(sb[0]["accountId"], True)
