@@ -41,6 +41,10 @@ for v in ("ig_live", "ig_demo"):
     if os.path.exists(f):
         for _, r in pd.read_csv(f).iterrows():
             add(v, "Spike", r.market, r.side, r.opened_bar, r.closed, r.entry, r.exit, r.gbp, r.how, r["size"])
+    f = f"{R}/{v}/noise_trades.csv"   # weekly review 5 Dec: the noise momentum ledger was missing, so its live trades were measured by hand
+    if os.path.exists(f):
+        for _, r in pd.read_csv(f).iterrows():
+            add(v, "Noise momentum", "NQ", r.side, r.opened, r.closed, r.entry, r.exit, r.gbp, r.how, r["size"])
     for _, r in pd.read_csv(f"{R}/{v}/range_trades.csv").iterrows():
         legs = json.loads(r.detail); px = [l["px"] for l in legs if l.get("px")]; ex = [l["exit"] for l in legs if l.get("exit") not in (None, "NaN") and pd.notna(l.get("exit"))]
         if not px or not ex: continue
