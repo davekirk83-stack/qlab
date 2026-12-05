@@ -508,3 +508,40 @@ Paper feed not updated: `data_nq_cache/nq_5m.csv` still ends 2026-12-02 23:55 UT
 IG side from signals.csv (NY day 3 Dec): ig_demo 6 signals, none taken (09:15 SELL ad_no_coil, 11:55 SELL ad_no_coil, 22:10 BUY wide_spread, 22:25 BUY wide_spread, 23:40 BUY ad_no_coil, 23:45 BUY ad_no_coil — bar times UTC); ig_live 5 signals, none taken (22:05, 22:10, 22:25, 23:40, 23:45 UTC BUY, all drift_pause). No new fills (trades.csv last rows 27 Nov on both). ig_demo has no bars_2026-12-03.csv; ig_live has one.
 
 Running tally unchanged pending paper data: ig_demo agree 2/50, mean slippage -0.46 pts over 5 fills; ig_live agree 1/56 by script (2/57 adjusted), mean slippage +1.86 pts over 8 fills. If 3 Dec paper gives no signal, it adds 6 demo / 5 live IG-only (demo 2/56, live 1/61). (Sign convention: positive slippage = against us.)
+
+## 2026-12-03 (NY day, completed) and 2026-12-04 (NY day) — checked 2026-12-05 ~09:05 UTC
+3 Dec paper bars landed with the 5 Dec 08:43 UTC "paper books" commit; 3 Dec comparison now complete:
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-03 New York
+  04:15 NY SELL IG only    paper close       nan  IG close   27344.9  ad_no_coil
+  06:55 NY SELL IG only    paper close       nan  IG close   27113.5  ad_no_coil
+  11:00 NY BUY  paper only paper close   27680.4  IG close       nan  IG runner was live, its feed gave no signal
+  17:10 NY BUY  IG only    paper close       nan  IG close   27640.0  wide_spread
+  17:25 NY BUY  IG only    paper close       nan  IG close   27645.1  wide_spread
+  18:40 NY BUY  IG only    paper close       nan  IG close   27578.0  ad_no_coil
+  18:45 NY BUY  IG only    paper close       nan  IG close   27584.6  ad_no_coil
+  agreement: 0/7 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+  paper trade 11:00 NY side +1: +0.5 pts (be)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-03 New York
+  11:00 NY BUY  paper only paper close   27680.4  IG close       nan  IG runner not running then (coverage, not a feed difference)
+  17:05 NY BUY  IG only    paper close       nan  IG close   27627.0  drift_pause
+  17:10 NY BUY  IG only    paper close       nan  IG close   27643.8  drift_pause
+  17:25 NY BUY  IG only    paper close       nan  IG close   27647.9  drift_pause
+  18:40 NY BUY  IG only    paper close       nan  IG close   27580.0  drift_pause
+  18:45 NY BUY  IG only    paper close       nan  IG close   27587.7  drift_pause
+  agreement: 0/5 signals on both feeds while the IG runner was live (1 paper signals fell outside its sessions)
+  paper trade 11:00 NY side +1: +0.5 pts (be)
+```
+3 Dec: ig_demo both 0 / paper-only-while-live 1 (11:00 NY BUY, paper +0.5 be) / IG-only 6 (all skipped: 4 ad_no_coil, 2 wide_spread); ig_live both 0 / paper-only 0 while live (11:00 BUY fell outside its session) / IG-only 5 BUYs (all drift_pause). No fills.
+
+4 Dec — PAPER SIDE PENDING:
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-04 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-04 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+```
+`data_nq_cache/nq_5m.csv` ends 2026-12-03 23:55 UTC at 08:54 and again at ~09:04 UTC 5 Dec (waited 10 min, pulled again); the paper feed is running a day behind. Re-run `python src/ig_vs_paper.py 2026-12-04 ig_demo|ig_live` once the bars land.
+IG side from signals.csv (4 Dec): ig_demo 1 signal, 14:00 UTC BUY at 27135.4, not taken (ad_no_coil); ig_live 1 signal, 14:00 UTC BUY at 27134.3, not taken (drift_pause). No new fills (trades.csv last rows 27 Nov on both). Both runners committed 4 Dec evening (demo 21:42, live 21:00 UTC); last_error.txt unchanged since 10 Nov (demo) / 23 Nov (live) — stale.
+
+Running tally (from 2026-11-05, through 3 Dec): ig_demo agree 2/57, mean slippage -0.46 pts over 5 fills; ig_live agree 1/61 by script (2/62 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/118 by script (4/119 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). (Sign convention: positive slippage = against us.)
