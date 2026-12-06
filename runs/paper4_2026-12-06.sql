@@ -1,0 +1,2 @@
+INSERT OR REPLACE INTO pb4_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow) VALUES ('2026-12-06', 2627.6152, 2594.2099, 2, 28, 29);
+INSERT INTO pb4_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-06', 'XLMUSD', '2026-12-04 20:00:00+00:00', '2026-12-05 20:00:00+00:00', -0.098092, 'trail', 1);
