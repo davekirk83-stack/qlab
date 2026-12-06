@@ -34,7 +34,7 @@ if __name__ == "__main__":
         s = np.zeros(len(F), int); s[F.index.get_indexer(K.index[keep])] = K.core[keep].values; T = CE.simulate(F, s, m1); T = T[T.t >= "2024-01-01"].copy()
         T["sig"] = (T.t.dt.floor("5min") - pd.Timedelta(minutes=5)); pos = F.index.get_indexer(T.sig, method="pad"); T["sig"] = F.index[pos]
         T["day"] = (T.t.dt.tz_convert(TZ) + pd.Timedelta(hours=6)).dt.date; T["nth"] = T.groupby("day").cumcount() + 1; T["nth"] = np.where(T.nth >= 4, "4-5", T.nth.astype(str)); T["ig"] = T.pts - np.where(T.cash, 1.2, 2.2)
-        return T.join(G, on="sig")
+        return T.rename(columns={"side": "sd"}).join(G, on="sig")   # code fix only: column name clash; no rule changed
     T = book(); VARS = ["session", "side", "trend", "rexp", "atr", "expa", "contract", "nth", "day24h", "weekday"]
     Y = {"2024": T[T.t < "2025-01-01"], "2025": T[(T.t >= "2025-01-01") & (T.t < "2025-12-01")]}; C = T[T.t >= "2025-12-01"]
     bad = []
