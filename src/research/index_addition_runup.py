@@ -14,12 +14,13 @@ M1 MONEY: mean net abnormal... NO: mean NET RAW return per trade (after cost) > 
 M2 SPECIFIC: TEST mean abnormal return beats >= 90% of random draws, and TRAIN mean abnormal > 0.
 M3 PROOF (reported): per-trade t >= 2 (~200+ trades on test, so this one can be met).
 Verdict: M1+M2 -> paper tracking/demo. M1 only -> in testing. M1 fails -> closed. Event check (months, weekdays) only if M1 passes."""
-import os, gzip, numpy as np, pandas as pd
+import os, gzip, functools, numpy as np, pandas as pd
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 COST = 0.0015; FUND = 0.065 / 365; LEAD = 6
 def spx():
     x = pd.read_csv("data_daily/SPX.csv", index_col=0); x.index = pd.to_datetime(x.index, utc=True).tz_localize(None).normalize()
     return x.close[~x.index.duplicated(keep="last")]
+@functools.lru_cache(maxsize=None)
 def stock(t):
     p = f"data_stocks/{t}.csv.gz"
     if not os.path.exists(p): return None
