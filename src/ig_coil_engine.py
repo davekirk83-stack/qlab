@@ -1,8 +1,8 @@
 """
 AUCLAIRSDAD "COIL IGNITION" BOOK on IG US Tech 100 - DEMO ONLY (docs 350-352a; DK 5 Dec 08:38 "Crack on", 09:14 "Keep going").
 His own Sierra Chart study (docs/auclairsdad/CoilIgnition_part1/2.cpp.txt) with the inputs HE ran it with (his post of 29 Jul 2026), minus the
-order-flow condition, which IG cannot supply. Backtest (doc 352, checker 352a; IG cost 1.2 cash hours / 2.2 outside): Apr-Nov 2026 +854 to +1,019 pts,
-2024 +3,090 to +3,646, 2025 -420 to -795; about 4 trades a weekday, 54-56% won, winner ~+47, loser ~-50. NOT PROVEN: the pre-registered pass mark was
+order-flow condition, which IG cannot supply. Backtest on complete price bars (doc 361; IG cost 1.2 cash hours / 2.2 outside): 2024 +2,195 pts, Jan-Nov 2025 -540, Dec 2025-Nov 2026 +783;
+about 4 trades a weekday, 52% won, winner ~+48, loser ~-47. (Docs 352-358 quoted higher figures from bars with missing overnight sessions.) NOT PROVEN: the pre-registered pass mark was
 narrowly missed (2025 lost), and the checker showed the result turns negative if the high is assumed to come before the low inside every fast minute -
 the 27.5-point trail is inside one-minute noise and one-minute data cannot settle it. THIS ENGINE EXISTS TO SETTLE THAT WITH REAL FILLS.
 Promotion rule: 2 weeks and 20+ trades; DK decides; nothing goes live on backtests.
@@ -11,9 +11,8 @@ Rule (each completed 5-minute bar i of US Tech 100, all sessions):
   ATR = Wilder ATR(20). Coil = highest high / lowest low of bars i-5..i-1; coiled if (coil high - coil low) / ATR[i-1] <= 4.0.
   Ignited if true range[i] / ATR[i-1] >= 1.25. LONG if close[i] > coil high and close in the upper half of the bar; SHORT mirror.
   Trend gate (close beyond EMA36 and EMA72, EMA36 beyond EMA72) and range-expansion gate ((high - low) >= 1.3 x mean true range of the 5 coil bars):
-  both OFF from 6 Dec (doc 358) - with both off the copy takes exactly his 85 trades in his own January sheet, and it made more after IG cost over
-  2024-Nov 2026 (+4,757 against +4,065) though 2025 was worse (-2,704 against -648) and the worst stretch deeper. Both are still worked out and logged
-  for every setup, so the demo record can be split by them. IG_COIL_GATES=1 turns them back on.
+  both ON (doc 361 corrected doc 358: on complete price bars gates-on made +2,438 pts after IG cost over 2024-Nov 2026, gates-off +2,020 with twice the
+  worst stretch). Both are worked out and logged for every setup, so the demo record can be split by them. IG_COIL_GATES=0 turns them off.
   Entry: market, as soon as the bar completes; one position; IG minimum size.
   Exit: hard stop 50 pts resting on IG. Once the mid price is 47 pts in favour the stop is moved to 27.5 pts behind the best mid price and ratcheted on
   ticks (IG holds the stop, so it fills in real time on IG's own quote). No target, no time stop. Closed at market at 15:55 New York.
@@ -32,7 +31,7 @@ from ig_mode import OUT, LIVE
 STATE = f"{OUT}/coil_state.json"; TRADES = f"{OUT}/coil_trades.csv"; SIGS = f"{OUT}/coil_signals.csv"
 TZ = "America/New_York"; ATRN = 20; COIL = 5; MAXC = 4.0; MINEXP = 1.25; CPOS = 0.5; F1 = 36; F2 = 72; REXP = 1.3
 STOP = 50.0; ACT = 47.0; OFF = 27.5; MAXD = 5; COOL = 5; MAXB = 1500; MINBARS = 120
-GATES = os.environ.get("IG_COIL_GATES", "0") == "1"   # doc 358 (6 Dec): his likely setting is BOTH gates off (it reproduces his January trade count exactly: 85). Both gates are still computed and logged on every setup.
+GATES = os.environ.get("IG_COIL_GATES", "1") == "1"   # doc 361 (6 Dec, evening): gates ON again. Doc 358 turned them off on figures from price bars that had whole overnight sessions missing; on the complete bars gates-on made more after IG cost (+2,438 against +2,020 over 2024-Nov 2026) with half the worst stretch, so doc 358's own rule keeps gates on. Gates-off is still his likely setting (87 trades against his 85 in January). Both gates are computed and logged on every setup, so demo measures both.
 COLS = ["open", "high", "low", "close", "vol", "delta", "spread"]
 
 
