@@ -10,7 +10,10 @@ Promotion rule: 2 weeks and 20+ trades; DK decides; nothing goes live on backtes
 Rule (each completed 5-minute bar i of US Tech 100, all sessions):
   ATR = Wilder ATR(20). Coil = highest high / lowest low of bars i-5..i-1; coiled if (coil high - coil low) / ATR[i-1] <= 4.0.
   Ignited if true range[i] / ATR[i-1] >= 1.25. LONG if close[i] > coil high and close in the upper half of the bar; SHORT mirror.
-  Trend gate: close beyond EMA36 and EMA72 with EMA36 beyond EMA72 on the trade's side. Range-expansion gate: (high - low) >= 1.3 x mean true range of the 5 coil bars.
+  Trend gate (close beyond EMA36 and EMA72, EMA36 beyond EMA72) and range-expansion gate ((high - low) >= 1.3 x mean true range of the 5 coil bars):
+  both OFF from 6 Dec (doc 358) - with both off the copy takes exactly his 85 trades in his own January sheet, and it made more after IG cost over
+  2024-Nov 2026 (+4,757 against +4,065) though 2025 was worse (-2,704 against -648) and the worst stretch deeper. Both are still worked out and logged
+  for every setup, so the demo record can be split by them. IG_COIL_GATES=1 turns them back on.
   Entry: market, as soon as the bar completes; one position; IG minimum size.
   Exit: hard stop 50 pts resting on IG. Once the mid price is 47 pts in favour the stop is moved to 27.5 pts behind the best mid price and ratcheted on
   ticks (IG holds the stop, so it fills in real time on IG's own quote). No target, no time stop. Closed at market at 15:55 New York.
@@ -29,6 +32,7 @@ from ig_mode import OUT, LIVE
 STATE = f"{OUT}/coil_state.json"; TRADES = f"{OUT}/coil_trades.csv"; SIGS = f"{OUT}/coil_signals.csv"
 TZ = "America/New_York"; ATRN = 20; COIL = 5; MAXC = 4.0; MINEXP = 1.25; CPOS = 0.5; F1 = 36; F2 = 72; REXP = 1.3
 STOP = 50.0; ACT = 47.0; OFF = 27.5; MAXD = 5; COOL = 5; MAXB = 1500; MINBARS = 120
+GATES = os.environ.get("IG_COIL_GATES", "0") == "1"   # doc 358 (6 Dec): his likely setting is BOTH gates off (it reproduces his January trade count exactly: 85). Both gates are still computed and logged on every setup.
 COLS = ["open", "high", "low", "close", "vol", "delta", "spread"]
 
 
@@ -126,8 +130,8 @@ class CoilEngine:
         elif self.st.get("pending"): why = "skipped: last exit not settled"
         elif closed_for_entry(ts): why = "skipped: closed window"
         elif ticks < 20 or (len(self.vols) >= 3 and min(self.vols[-3:-1]) < 20): why = "skipped: stalled-stream bar"   # a near-empty bar, or one straight after a hole (its ticks are a replayed backlog). NOT a volume cap: ignition bars are busy by nature
-        elif not r["htf"]: why = "rejected: trend gate"
-        elif not r["rexp_ok"]: why = "rejected: range expansion"
+        elif GATES and not r["htf"]: why = "rejected: trend gate"
+        elif GATES and not r["rexp_ok"]: why = "rejected: range expansion"
         elif self.st["days"].get(day, 0) >= MAXD: why = "skipped: 5 trades today"
         elif self.st.get("last_exit") and (ts - pd.Timestamp(self.st["last_exit"])) < pd.Timedelta(minutes=5 * COOL): why = "skipped: cooloff"
         elif self.beq and not self.beq.day_ok(): why = "skipped: book day stop"
