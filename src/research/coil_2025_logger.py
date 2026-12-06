@@ -25,9 +25,8 @@ def tag(F, c):
 if __name__ == "__main__":
     fs = sorted(set(glob.glob("data_dukas/USATECHIDXUSD_*1m.csv.gz")) | set(glob.glob("data_dukas/USATECHIDXUSD_1m.csv.gz")))
     m1 = pd.concat([pd.read_csv(f, usecols=["ts", "open", "high", "low", "close"], parse_dates=["ts"]) for f in fs]).drop_duplicates("ts").set_index("ts").sort_index(); m1.index = pd.to_datetime(m1.index, utc=True)
-    hist = pd.concat([pd.read_csv(f, index_col=0, parse_dates=True) for f in sorted(glob.glob("data_nq_cache/nq_5m_20*.csv.gz"))]); hist.index = pd.to_datetime(hist.index, utc=True); hist = hist[~hist.index.duplicated()].sort_index()
-    near = pd.read_csv("data_nq_cache/nq_5m.csv", index_col=0, parse_dates=True); near.index = pd.to_datetime(near.index, utc=True)
-    full = pd.concat([hist[(hist.index >= "2023-12-15") & (hist.index < near.index[0])], near[near.index <= "2026-11-20 22:00"]]); full = full[~full.index.duplicated()].sort_index()
+    import nq_complete   # doc 361: the old 5-minute files lack ~12% of bars (evening/overnight); complete bars from the 1-minute series. Rules unchanged.
+    full = nq_complete.bars5(m1, "2023-12-15", "2026-11-20 22:00")
     F = CE.features(full, -1.0); G = tag(F, full.close.astype(float))
     def book(mask_extra=None):
         K = F[F.core != 0]; keep = np.ones(len(K), bool) if mask_extra is None else mask_extra.reindex(K.index).values
