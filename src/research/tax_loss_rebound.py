@@ -32,7 +32,8 @@ def load_all():
         try:
             x = pd.read_csv(f, index_col=0); x.index = pd.to_datetime(x.index).tz_localize(None).normalize(); c = x["Close"]; P[t] = c[~c.index.duplicated(keep="last")]
         except Exception: pass
-    return mem, pd.DataFrame(P).sort_index()
+    df = pd.DataFrame(P).sort_index(); us = df.notna().sum(axis=1) > 0.5 * df.notna().sum(axis=1).max()  # US trading days only (FTSE files add UK-only days, e.g. US holidays)
+    return mem, df[us]
 def last_on_or_before(idx, d):
     j = idx.searchsorted(d, side="right") - 1; return idx[j] if j >= 0 else None
 def year_run(px, mem, Y, entry_off=0, k=0):
