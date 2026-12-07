@@ -1,0 +1,1 @@
+INSERT OR REPLACE INTO pb7_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow, equity_us, shadow_us, closed_us, equity_v11, shadow_v11, closed_v11) VALUES ('2026-12-07', 4139.06, 1683.65, 0, 93, 465, 3174.04, 2026.39, 26, 2929.86, 1939.99, 14);
