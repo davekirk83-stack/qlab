@@ -49,3 +49,18 @@ Today's lesson: noise's second live trade is the opposite of Monday's — this t
 - Note: runs/ig_demo/last_error.txt (committed today) shows an IG "exceeded-account-historical-data-allowance" error from a demo run; the 21:00 demo run completed normally afterwards.
 
 Today's lesson: noise has now been stopped out at the worst point of a swing on 2 of its 3 live trades (1 Dec long sold near the low, 4 Dec short bought back at the bounce high) — the 30-minute band/TWAP stop is acting as a sell-the-low/buy-the-high exit; test a wider or time-only exit on its backtest before the next change.
+
+## 2026-12-07 (Mon)
+- No LIVE trades closed today (IBS US 500 long from 4 Dec still open, 0.01/pt at 7,286.1).
+- DEMO range GBPUSD short | 08:00 London open | −6.6 pts / −£0.79 (break) | MFE +6.5, kept 0% | up almost exactly its final loss before losing (borderline winner turned loser) | 2h after exit: +17.3 against the short → exit was right.
+- DEMO range NQ long | 14:15 US open | −134.7 pts / −£1.35 (sold/stop) | MFE +59.2 in first bar, kept 0% | up ~44% of final loss, not a full winner-turned-loser | 2h after: −32.7 → exit was right.
+- DEMO range US 500 long | 14:30 US open | −31.5 pts / −£5.97 (regime exit after 100 min) | MFE +23.9, MAE −23.9 | up ~76% of final loss before losing | 2h after: +7.2 → small give-back after exit.
+- DEMO coil NQ short | 04:15 Asia | −50 / −£0.50 (IG stop) | best +40.7 (81% of the loss) then stopped | post-exit not measured (no excursion row).
+- DEMO coil NQ long | 09:25 London | −50 / −£0.50 (IG stop) | best +0.8 → straight to its stop.
+- DEMO coil NQ short | 12:45 pre-US | +31.2 / +£0.31 (trail stop) | best +58.7, kept 53%.
+- DEMO score NQ shorts ×3 | 14:35, 14:40 US open; 17:00 | −38.9 / −60.0 / +1.2 pts, −£0.98 total (all IG stops within 5–10 min) | the two US-open shorts went straight to their stops.
+- Account (eu_close, newest committed): £384.20, all books −£115.13; ledgers −£121.06, gap £5.93 within tolerance. ignition, wvb, TPS still paused (no new pause).
+- PROBLEM: the live hand-over run started 19:19 UTC has sat "queued" on GitHub with no runner ever assigned, so no live session since 19:19 — the live US-close daily-book job (15:40 NY) did not run and the IBS position was not checked at the close; the watchdog sees the queued run and does not replace it. The demo chain recovered at 20:18.
+- Note: trade_excursions.py still covers only the range ladder (3 of 9 demo trades); coil/score figures above are from their own trade files.
+
+Today's lesson: range ladder 0 for 3 with each trade showing 44–100% of its eventual loss as open profit first — same "gave it back" pattern as noise; add range to the breakeven-after-+1×band test already queued for noise.
