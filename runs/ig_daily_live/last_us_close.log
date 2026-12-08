@@ -1,10 +1,7 @@
-20:37:40 job us_close; daily sub-book £459.86, open positions 0
-20:37:42 switch_account: error.switch.accountId-must-be-different
-20:37:43 TPS book £+0.00 (realised -37.05, open +0.00); stop at -£19
-20:37:43 pot £384.78 (start £500, all books -114.59); entries on
-20:37:44 IBS US500: IBS 0.12 -> ENTRY
-20:37:44 OPEN IBS US500 0.01/pt (counted at 0.0100/pt) at 7286.1 stop 6561.1
-20:37:45 IBS NQ: IBS 0.10 -> ENTRY
-20:37:45 IBS NQ: minimum 0.01/pt with the 5 ATR stop (4157 pts) risks £41.57 (10.8%) - allowed by the IBS exception (DK 4 Dec)
-20:37:45 SKIP IBS NQ: already holding US500 (one US index at a time)
-20:37:46 done; book £459.86, open [('IBS', 'US500', 0.01)]
+20:40:00 job us_close; daily sub-book £459.86, open positions 1
+20:40:02 switch_account: error.switch.accountId-must-be-different
+20:40:03 TPS book £+0.00 (realised -37.05, open +0.00); stop at -£19
+20:40:03 pot £384.48 (start £500, all books -114.84); entries on
+20:40:04 IBS NQ: IBS 0.82 -> no entry
+20:40:04 IBS US500: IBS 0.85 -> no entry
+20:40:05 done; book £459.86, open [('IBS', 'US500', 0.01)]
