@@ -1,0 +1,30 @@
+price files 600 dates 2005-01-03 2026-11-09 members/day mean 327
+
+=== IDEA A: earnings-announcement premium ===
+SANITY: inferred events per stock-year: mean 3.02 (expect ~4), stocks with events 489
+    JPM ['2024-01-12', '2024-04-12', '2024-05-20', '2024-09-10', '2024-10-11']
+    AAPL ['2024-05-03', '2024-06-12', '2024-09-20']
+    WMT ['2024-02-23', '2024-05-16', '2024-08-15', '2024-11-19']
+SANITY: share of predicted windows that contain an actual inferred event: 22%  (windows 16788)
+TRAIN 2007-15          n   6096 | raw net    +3.0bp | abn gross   +12.1bp net   -27.9bp | hit(raw net>0)  51% | monthly t(abn) +nan (109 months)
+TEST 2016-26           n  10692 | raw net   +12.6bp | abn gross   +18.4bp net   -21.6bp | hit(raw net>0)  51% | monthly t(abn) +nan (130 months)
+TEST A 2016-20         n   4551 | raw net    +9.6bp | abn gross   +15.4bp net   -24.6bp | hit(raw net>0)  52% | monthly t(abn) +nan (60 months)
+TEST B 2021-26         n   6141 | raw net   +14.7bp | abn gross   +20.6bp net   -19.4bp | hit(raw net>0)  50% | monthly t(abn) +nan (70 months)
+per year (TEST): {2016: (np.float64(15.0), np.float64(19.5)), 2017: (np.float64(6.5), np.float64(20.9)), 2018: (np.float64(-12.0), np.float64(-71.3)), 2019: (np.float64(55.0), np.float64(69.7)), 2020: (np.float64(16.2), np.float64(19.5)), 2021: (np.float64(12.8), np.float64(35.0)), 2022: (np.float64(-1.1), np.float64(-17.7)), 2023: (np.float64(21.8), np.float64(-7.4)), 2024: (np.float64(32.9), np.float64(15.0)), 2025: (np.float64(10.9), np.float64(24.5)), 2026: (np.float64(40.8), np.float64(31.9))}
+PLACEBO shifts (TEST abn bp): {-35: np.float64(3.8), -30: np.float64(7.9), -25: np.float64(10.5), -20: np.float64(16.5), -15: np.float64(10.2), 15: np.float64(7.0), 20: np.float64(8.1), 25: np.float64(4.2), 30: np.float64(10.6), 35: np.float64(18.4)}
+real +18.4bp beats 90% of placebos
+
+=== IDEA B: quarter-end window dressing ===
+Traceback (most recent call last):
+  File "/home/claude/qlab/src/research/calendar_attention_stocks.py", line 199, in <module>
+    if "B" in which: print("\n=== IDEA B: quarter-end window dressing ==="); idea_B(C, M)
+                                                                             ~~~~~~^^^^^^
+  File "/home/claude/qlab/src/research/calendar_attention_stocks.py", line 163, in idea_B
+    r = run_B(C, M)
+  File "/home/claude/qlab/src/research/calendar_attention_stocks.py", line 144, in run_B
+    idx = C.index; qe = qends(idx); out = []
+                        ~~~~~^^^^^
+  File "/home/claude/qlab/src/research/calendar_attention_stocks.py", line 142, in qends
+    return [d for d in g.values if d.month in (3, 6, 9, 12)]
+                                   ^^^^^^^
+AttributeError: 'numpy.datetime64' object has no attribute 'month'

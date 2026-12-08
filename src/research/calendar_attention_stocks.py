@@ -16,7 +16,10 @@ IDEA A — EARNINGS-ANNOUNCEMENT PREMIUM, ex-ante dates.  (published: Frazzini &
  than 20 trading days are merged by keeping the first.
  TRADE: buy at the close 5 trading days before the predicted date, sell at the close 1 trading day after it (7 closes, 6 daily returns), equal weight, one trade per
  stock-window. Window must lie wholly inside data (end 9 Nov 2026).
- Years: windows from 2007 on. TRAIN 2007-2015 (shown), TEST 2016-2026 (verdict), TEST halves 2016-20 / 2021-26.
+ Years: windows from 2007 on (v2: 2008). TRAIN 2007-2015 (v2: 2008-2015) (shown), TEST 2016-2026 (verdict), TEST halves 2016-20 / 2021-26.
+ V2 AMENDMENT (8 Dec, after run 1 showed only 22% of predicted windows contained an inferred event: volume spikes also catch product launches, index days, news):
+ an event of last year counts as a prediction only if the year before had an event within +-7 calendar days of (that date - 364), i.e. the date repeats on the calendar like a
+ real reporting schedule (set CONFIRM=1; windows then start 2008). Nothing else changes: same window, cost, placebo, split and pass marks. Run 1 (v1) numbers stay in doc 365 and the register.
  SANITY (printed, not a pass mark): events per stock-year (expect ~4), share of predicted windows that contain an actual inferred event within it (hit rate).
  PLACEBO: identical windows shifted by k trading days, k in {-35,-30,-25,-20,-15,15,20,25,30,35} (63 avoided so no other quarter's report is hit). Real abnormal must beat >= 90%
  of the shifted-window abnormals on TEST (each shift scored the same way).
@@ -38,6 +41,7 @@ PASS MARKS (both ideas, on TEST; 'trade' = stock-window for A, 'quarter' = the d
 import os, glob, sys, numpy as np, pandas as pd
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 COST = 0.0040
+CONFIRM = os.environ.get('CONFIRM', '0') == '1'   # v2 rule for IDEA A, see docstring
 def load():
     mem = pd.read_csv("data_stocks_sp500_membership.csv"); mem["s"] = pd.to_datetime(mem.start_date); mem["e"] = pd.to_datetime(mem.end_date)
     C, V = {}, {}
@@ -63,7 +67,7 @@ def stats(abn, raw, label, tcol=None):
     abn = np.asarray(abn); raw = np.asarray(raw)
     return f"{label:22s} n {len(abn):6d} | raw net {np.mean(raw-COST)*1e4:+7.1f}bp | abn gross {np.mean(abn)*1e4:+7.1f}bp net {np.mean(abn-COST)*1e4:+7.1f}bp | hit(raw net>0) {np.mean(raw-COST>0)*100:3.0f}%"
 def monthly_t(dates, abn):
-    s = pd.Series(abn, index=pd.DatetimeIndex(dates)).groupby(pd.Index(pd.DatetimeIndex(dates).to_period("M"))).mean()
+    dd = pd.DatetimeIndex(dates); s = pd.Series(np.asarray(abn), index=dd); s = s.groupby(dd.to_period("M")).mean()
     return s.mean() / (s.std(ddof=1) / np.sqrt(len(s))) if len(s) > 2 else float("nan"), len(s)
 # ----------------------------------------------------------------------------------------------------------- IDEA A
 def find_events(C, V, M):
@@ -86,8 +90,11 @@ def run_A(C, V, M):
     for t, evs in events.items():
         if not evs: continue
         evs = pd.DatetimeIndex(evs)
-        for y in range(2007, 2027):
+        for y in range(2008 if CONFIRM else 2007, 2027):
             prev = evs[(evs >= pd.Timestamp(y - 1, 1, 1)) & (evs <= pd.Timestamp(y - 1, 12, 31))]
+            if CONFIRM:  # v2: keep a last-year event only if an event of the year before sits within +-7 calendar days of (last year's date - 364)
+                prev2 = evs[(evs >= pd.Timestamp(y - 2, 1, 1)) & (evs <= pd.Timestamp(y - 2, 12, 31))]
+                prev = pd.DatetimeIndex([d for d in prev if (abs((prev2 - (d - pd.Timedelta(days=364))).days) <= 7).any()]) if len(prev2) else pd.DatetimeIndex([])
             pdates = [d + pd.Timedelta(days=364) for d in prev]
             kept = [];
             for p in sorted(pdates):
@@ -139,7 +146,7 @@ def idea_A(C, V, M):
 # ----------------------------------------------------------------------------------------------------------- IDEA B
 def qends(idx):
     s = pd.Series(idx, index=idx); g = s.groupby([idx.year, idx.quarter]).max()
-    return [d for d in g.values if d.month in (3, 6, 9, 12)]
+    return [pd.Timestamp(d) for d in g.values if pd.Timestamp(d).month in (3, 6, 9, 12)]
 def run_B(C, M, shift=0):
     idx = C.index; qe = qends(idx); out = []
     ci = {t: i for i, t in enumerate(C.columns)}; Cv = C.values; Mm = M.values
