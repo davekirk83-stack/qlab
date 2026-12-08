@@ -143,7 +143,9 @@ jobs:
             NEXT=$(( C + 1 )); [ "$NEXT" -le 7 ] || { echo "6 short sessions in a row - chain stops (a real fault)"; exit 1; }
             echo "short chained session ($RAN min) - retry $((NEXT-1)) of 6 in 5 min"; sleep 300
           fi
-          N=$(gh run list -R ${{ github.repository }} --workflow ig-demo.yml --json databaseId,status -q '[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status != "completed")] | length' 2>/dev/null || echo 1)
+          # 8 Dec (health check): a dispatched run sat 'queued' for 5h with no job (GitHub ghost) and every hand-over saw it and stood down - the chain died.
+          # A run still 'queued' after 30 min is treated as a ghost and ignored; 'pending' (waiting on the concurrency group) and running ones still count.
+          N=$(gh run list -R ${{ github.repository }} --workflow ig-demo.yml --json databaseId,status,createdAt -q '[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status != "completed") | select(.status != "queued" or (now - (.createdAt|fromdateiso8601)) < 1800)] | length' 2>/dev/null || echo 1)
           [ "$N" -eq 0 ] || { echo "another demo session is running or queued - no hand-over needed"; exit 0; }
           DOW=$(date -u +%u); H=$(date -u +%H)
           if [ "$DOW" = 6 ] || { [ "$DOW" = 5 ] && [ "$H" -ge 21 ]; } || { [ "$DOW" = 7 ] && [ "$H" -lt 21 ]; }; then echo "weekend - chain stops"; exit 0; fi
