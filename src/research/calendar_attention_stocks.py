@@ -83,7 +83,7 @@ def find_events(C, V, M):
     return out, rvn
 def run_A(C, V, M):
     events, rvn = find_events(C, V, M)
-    idx = C.index; lr = np.log(C).diff(); mkt = lr.where(M.shift(1, fill_value=False)).mean(axis=1)  # EW universe log return, membership known the day before
+    idx = C.index; lr = np.log(C).diff(); mkt = (C.pct_change()).where(M.shift(1, fill_value=False)).mean(axis=1)  # EW universe log return, membership known the day before
     n_ev_years = []
     rows = []
     last = idx[-1]
@@ -117,7 +117,7 @@ def score_windows(R, C, M, lr, mkt, idx, shift=0, pre=5, post=1):
         if not Mm[a, j]: continue  # must be a tradable member with price >=5 on entry day
         seg = L[a + 1:b + 1, j]
         if np.isnan(seg).any(): continue
-        raw = np.exp(seg.sum()) - 1; abn = np.exp(seg.sum()) - np.exp(np.nansum(Mk[a + 1:b + 1]))
+        raw = np.exp(seg.sum()) - 1; abn = raw - (np.prod(1 + np.nan_to_num(Mk[a + 1:b + 1])) - 1)
         out.append((idx[a], idx[b], t, raw, abn))
     return pd.DataFrame(out, columns=["t0", "t1", "tk", "raw", "abn"])
 def idea_A(C, V, M):

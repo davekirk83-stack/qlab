@@ -1,0 +1,22 @@
+price files 600 dates 2005-01-03 2026-11-09 members/day mean 327
+
+=== IDEA B: quarter-end window dressing ===
+TRAIN 05-15      LEG1 long WINNERS      q  43 | raw net   -44.0bp | abn gross    -3.8bp net   -43.8bp | hit  35% | worst -6.4% | t -0.31
+TEST 16-26       LEG1 long WINNERS      q  43 | raw net   -22.5bp | abn gross   -42.9bp net   -82.9bp | hit  40% | worst -6.3% | t -2.42
+TEST A 16-20     LEG1 long WINNERS      q  20 | raw net   -12.5bp | abn gross   -47.1bp net   -87.1bp | hit  40% | worst -2.6% | t -1.77
+TEST B 21-26     LEG1 long WINNERS      q  23 | raw net   -31.3bp | abn gross   -39.3bp net   -79.3bp | hit  39% | worst -6.3% | t -1.62
+TRAIN 05-15         (LOSERS, info)      q  43 | raw net   -63.8bp | abn gross   -23.5bp net   -63.5bp | hit  40% | worst -7.6% | t -1.33
+TEST 16-26          (LOSERS, info)      q  43 | raw net   +22.7bp | abn gross    +2.3bp net   -37.7bp | hit  58% | worst -5.9% | t +0.13
+TEST A 16-20        (LOSERS, info)      q  20 | raw net   +48.2bp | abn gross   +13.5bp net   -26.5bp | hit  65% | worst -3.4% | t +0.51
+TEST B 21-26        (LOSERS, info)      q  23 | raw net    +0.5bp | abn gross    -7.4bp net   -47.4bp | hit  52% | worst -5.9% | t -0.29
+TRAIN 05-15         W minus L spread    q  43 | raw net   -20.2bp | abn gross   +19.8bp net   -20.2bp | hit  40% | worst -3.8% | t +0.86
+TEST 16-26          W minus L spread    q  43 | raw net   -85.2bp | abn gross   -45.2bp net   -85.2bp | hit  30% | worst -5.7% | t -1.48
+TEST A 16-20        W minus L spread    q  20 | raw net  -100.6bp | abn gross   -60.6bp net  -100.6bp | hit  25% | worst -5.4% | t -1.42
+TEST B 21-26        W minus L spread    q  23 | raw net   -71.8bp | abn gross   -31.8bp net   -71.8bp | hit  35% | worst -5.7% | t -0.72
+TRAIN 05-15      LEG2 long LOSERS +5d   q  43 | raw net    +3.7bp | abn gross   +32.3bp net    -7.7bp | hit  58% | worst -20.1% | t +0.94
+TEST 16-26       LEG2 long LOSERS +5d   q  43 | raw net   +32.5bp | abn gross   +23.7bp net   -16.3bp | hit  56% | worst -11.0% | t +1.17
+TEST A 16-20     LEG2 long LOSERS +5d   q  20 | raw net   +56.3bp | abn gross   +14.1bp net   -25.9bp | hit  50% | worst -3.3% | t +0.49
+TEST B 21-26     LEG2 long LOSERS +5d   q  23 | raw net   +11.9bp | abn gross   +32.1bp net    -7.9bp | hit  61% | worst -11.0% | t +1.10
+PLACEBO leg1 WINNERS abn (bp): {-30: np.float64(43.2), -25: np.float64(4.1), -20: np.float64(17.6), -15: np.float64(25.3), -10: np.float64(-0.3), 10: np.float64(-7.4), 15: np.float64(-12.1), 20: np.float64(-52.1), 25: np.float64(78.7), 30: np.float64(23.8)}
+real WINNERS abn -42.9bp beats 10% ; real spread -45.2bp beats 10%
+LEG2 real LOSERS +5d abn +23.7bp beats 75% of placebo shifts ([np.float64(-4.6), np.float64(45.8), np.float64(-77.0), np.float64(-18.7), np.float64(46.0), np.float64(-105.7), np.float64(-166.4), np.float64(-179.0)])

@@ -1,0 +1,15 @@
+price files 600 dates 2005-01-03 2026-11-09 members/day mean 327
+
+=== IDEA A: earnings-announcement premium ===
+SANITY: inferred events per stock-year: mean 3.02 (expect ~4), stocks with events 489
+    JPM ['2024-01-12', '2024-04-12', '2024-05-20', '2024-09-10', '2024-10-11']
+    AAPL ['2024-05-03', '2024-06-12', '2024-09-20']
+    WMT ['2024-02-23', '2024-05-16', '2024-08-15', '2024-11-19']
+SANITY: share of predicted windows that contain an actual inferred event: 36%  (windows 5191)
+TRAIN 2007-15          n   1636 | raw net   +11.2bp | abn gross    +5.7bp net   -34.3bp | hit(raw net>0)  53% | monthly t(abn) +1.05 (97 months)
+TEST 2016-26           n   3555 | raw net   +21.0bp | abn gross   +13.9bp net   -26.1bp | hit(raw net>0)  51% | monthly t(abn) +0.85 (130 months)
+TEST A 2016-20         n   1584 | raw net   +31.7bp | abn gross   +28.8bp net   -11.2bp | hit(raw net>0)  51% | monthly t(abn) +1.30 (60 months)
+TEST B 2021-26         n   1971 | raw net   +12.5bp | abn gross    +1.9bp net   -38.1bp | hit(raw net>0)  50% | monthly t(abn) +0.24 (70 months)
+per year (TEST): {2016: (np.float64(24.4), np.float64(33.4)), 2017: (np.float64(10.5), np.float64(28.7)), 2018: (np.float64(-6.9), np.float64(-67.1)), 2019: (np.float64(64.3), np.float64(65.7)), 2020: (np.float64(46.0), np.float64(89.4)), 2021: (np.float64(15.3), np.float64(44.4)), 2022: (np.float64(-50.2), np.float64(-39.7)), 2023: (np.float64(-18.3), np.float64(-42.2)), 2024: (np.float64(-3.0), np.float64(-4.0)), 2025: (np.float64(-2.9), np.float64(22.6)), 2026: (np.float64(44.0), np.float64(57.9))}
+PLACEBO shifts (TEST abn bp): {-35: np.float64(-6.1), -30: np.float64(1.1), -25: np.float64(0.6), -20: np.float64(6.5), -15: np.float64(8.0), 15: np.float64(4.9), 20: np.float64(3.8), 25: np.float64(-8.1), 30: np.float64(11.0), 35: np.float64(13.5)}
+real +13.9bp beats 100% of placebos
