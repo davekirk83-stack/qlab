@@ -1,18 +1,14 @@
-20:37:34 job us_close; daily sub-book £504.05, open positions 2
-20:37:35 switch_account: error.switch.accountId-must-be-different
-20:37:37 S3 NQ: RSI2 11.5 IBS 0.07 no context sigma 0.0296 -> no entry
-20:37:37 IBS NQ: IBS 0.07 -> ENTRY
-20:37:37 OPEN IBS NQ 0.01/pt (counted at 0.0012/pt) at 26390.9 stop 22247.4
-20:37:37 CON NQ: sleeves on: Turnaround Tuesday
-20:37:38 OPEN CON NQ 0.01/pt (counted at 0.0012/pt) at 26391.4 stop 22247.9
-20:37:38 TT NQ: down Monday -> ENTRY
-20:37:38 OPEN TT NQ 0.01/pt (counted at 0.0022/pt) at 26391.4 stop 24082.8
-20:37:39 S3 US500: RSI2 5.9 IBS 0.06 no context sigma 0.0197 -> no entry
-20:37:39 IBS US500: IBS 0.06 -> ENTRY
-20:37:39 SKIP IBS US500: already holding NQ (one US index at a time)
-20:37:39 CON US500: sleeves on: Turnaround Tuesday
-20:37:39 OPEN CON US500 0.04/pt (counted at 0.0069/pt) at 7208.2 stop 6477.5
-20:37:39 TT US500: down Monday -> ENTRY
-20:37:40 OPEN TT US500 0.04/pt (counted at 0.0121/pt) at 7208.2 stop 6791.7
-20:37:40 S3 WALLST: RSI2 9.8 IBS 0.09 no context sigma 0.0142 -> no entry
-20:37:41 done; book £504.05, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('IBS', 'NQ', 0.01), ('CON', 'NQ', 0.01), ('TT', 'NQ', 0.01), ('CON', 'US500', 0.04), ('TT', 'US500', 0.04)]
+20:37:31 job us_close; daily sub-book £505.10, open positions 4
+20:37:32 switch_account: error.switch.accountId-must-be-different
+20:37:33 S3 NQ: RSI2 42.4 IBS 0.79 no context sigma 0.0291 -> no entry
+20:37:33 IBS NQ: IBS 0.79 -> no entry
+20:37:33 CON NQ: sleeves on: none
+20:37:33 TT NQ: no entry
+20:37:34 S3 US500: RSI2 38.2 IBS 0.82 no context sigma 0.0192 -> no entry
+20:37:34 IBS US500: IBS 0.82 -> no entry
+20:37:34 CON US500: sleeves on: none
+20:37:34 CLOSE CON US500 no sleeve in a trade: 0.04/pt 7208.23 -> 7258.3 = £+0.34 (book £505.45)
+20:37:35 CLOSE TT US500 next close: 0.04/pt 7208.23 -> 7258.2 = £+0.61 (book £506.05)
+20:37:35 TT US500: no entry
+20:37:35 S3 WALLST: RSI2 53.5 IBS 0.90 no context sigma 0.0139 -> no entry
+20:37:36 done; book £506.05, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04)]
