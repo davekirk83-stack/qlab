@@ -545,3 +545,37 @@ IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-04 New York
 IG side from signals.csv (4 Dec): ig_demo 1 signal, 14:00 UTC BUY at 27135.4, not taken (ad_no_coil); ig_live 1 signal, 14:00 UTC BUY at 27134.3, not taken (drift_pause). No new fills (trades.csv last rows 27 Nov on both). Both runners committed 4 Dec evening (demo 21:42, live 21:00 UTC); last_error.txt unchanged since 10 Nov (demo) / 23 Nov (live) — stale.
 
 Running tally (from 2026-11-05, through 3 Dec): ig_demo agree 2/57, mean slippage -0.46 pts over 5 fills; ig_live agree 1/61 by script (2/62 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/118 by script (4/119 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). (Sign convention: positive slippage = against us.)
+
+## 2026-12-04 (NY day, completed) and 2026-12-07 (NY day) — checked 2026-12-08 ~09:05 UTC
+4 Dec paper bars landed with the 7 Dec 08:53 UTC "paper books" commit; 7 Dec bars (to 21:10 UTC) landed by 09:03 UTC 8 Dec (waited ~10 min, pulled again). No log section was written on 7 Dec, so 4 Dec is completed here.
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-04 New York
+  09:00 NY BUY  IG only    paper close       nan  IG close   27135.4  ad_no_coil
+  agreement: 0/1 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-04 New York
+  09:00 NY BUY  IG only    paper close       nan  IG close   27134.3  drift_pause
+  agreement: 0/1 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-07 New York
+  15:15 NY SELL IG only    paper close       nan  IG close   26416.0  taken
+  17:05 NY BUY  IG only    paper close       nan  IG close   26467.9  wide_spread
+  17:10 NY BUY  IG only    paper close       nan  IG close   26469.7  wide_spread
+  17:20 NY BUY  IG only    paper close       nan  IG close   26489.9  wide_spread
+  17:30 NY BUY  IG only    paper close       nan  IG close   26523.5  wide_spread
+  17:40 NY BUY  IG only    paper close       nan  IG close   26526.1  wide_spread
+  agreement: 0/6 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+  IG fill 15:37 NY side +1: filled 26391.4 vs IG signal close nan -> +nan pts against us; result +146.9 pts (ig_limit)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-07 New York
+  00:00 NY SELL IG only    paper close       nan  IG close   26732.5  drift_pause
+  02:20 NY SELL IG only    paper close       nan  IG close   26749.6  drift_pause
+  04:20 NY BUY  IG only    paper close       nan  IG close   26916.0  drift_pause
+  agreement: 0/3 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+```
+4 Dec: paper no signal. ig_demo both 0 / paper-only 0 / IG-only 1 (skipped, ad_no_coil); ig_live both 0 / paper-only 0 / IG-only 1 (drift_pause). No fills.
+7 Dec: paper no signal. ig_demo both 0 / paper-only 0 / IG-only 6 (15:15 NY SELL, 5 BUYs skipped wide_spread); ig_live both 0 / paper-only 0 / IG-only 3 (all drift_pause). Sunday-evening signals (demo 03:05 UTC SELL "taken", live 02:10 UTC SELL drift_pause) fall in NY day 6 Dec, which has no paper session, and are not counted.
+
+Notes on ig_demo 7 Dec (demo only, no live money involved):
+- The 15:15 NY (20:15 UTC) SELL is labelled `taken` in signals.csv, but the 7 Dec 19:25 job log says "SIGNAL SELL skipped — book exposure already at the 5x cap". No Ignition position opened from it; the label is wrong.
+- trades.csv gained a row `2026-12-07T20:37:38 → 2026-12-08T02:12:33, side +1, paper_entry nan, IG 26391.4 → 26538.3, +146.9 pts, ig_limit`. It has no Ignition signal behind it (no BUY signal near 20:37 UTC; the only signal then was the skipped SELL). The 8 Dec 01:59 job "recovered open position" ×3 and then booked this close to the Ignition day P&L (state.json dpl +146.9, ntr 0) — it looks like another engine's position (range/overnight) closed by its IG limit and booked to the Ignition book, the same kind of cross-booking the 11 Nov fix was meant to stop. Excluded from slippage (no signal close).
+- IG history allowance is exhausted on the demo account (`exceeded-account-historical-data-allowance` on every market at the 7 Dec 08:02 and 13:45 job starts); runner fell back to cache + own bars. last_error.txt on both runners is still the stale 10 Nov / 23 Nov traceback.
+
+Running tally (from 2026-11-05, through 7 Dec): ig_demo agree 2/64, mean slippage -0.46 pts over 5 fills; ig_live agree 1/65 by script (2/66 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/129 by script (4/130 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
