@@ -64,3 +64,14 @@ Today's lesson: noise has now been stopped out at the worst point of a swing on 
 - Note: trade_excursions.py still covers only the range ladder (3 of 9 demo trades); coil/score figures above are from their own trade files.
 
 Today's lesson: range ladder 0 for 3 with each trade showing 44–100% of its eventual loss as open profit first — same "gave it back" pattern as noise; add range to the breakeven-after-+1×band test already queued for noise.
+
+## 2026-12-08 (Tue)
+- No LIVE trades closed today (IBS US 500 long from 4 Dec still open, 0.01/pt at 7,286.1; US-close IBS check: NQ 0.82, US500 0.85, no new entry).
+- DEMO ignition NQ long, 3 tranches opened 7 Dec 20:37 (US evening) | +146.9 / +245.8 / +176.1 pts, +£5.69 total (IG limits at 02:12, 08:01, 13:37) | best open +199 / +298 / +318, kept 74% / 82% / 55% | never more than −16 against | 2h after exits: +31, −57, −32 → first tranche sold a little early, the other two well timed.
+- DEMO coil NQ long | 02:30 Asia | −50 / −£0.50 (IG stop) | best +40.2 (80% of the final loss) then stopped | 2h after: +88.5 (high +122) → stopped near the low before the move came (borderline winner turned loser).
+- DEMO coil NQ long | 05:05 Asia/pre-London | +36.5 / +£0.36 (trail stop 09:19) | best +64.0, kept 57% | 2h after: −83 → good exit.
+- DEMO coil NQ long | 12:00 pre-US | −50.4 / −£0.50 (IG stop) | best +25.9 (51% of loss) | 2h after: −73 → exit was right.
+- DEMO range NQ long | 14:15 US open | +63.1 / +£0.63 (limit/stop 14:30) | kept about all of its best | 2h after: −115 → exit was right.
+- Account (us_close, newest committed): £384.48, all books −£114.84; ledgers −£121.06, gap £6.22 within tolerance. ignition, wvb, TPS still paused (no new pause). Live runner chain running (17:10 session in progress, next hand-over queued behind it).
+
+Today's lesson: demo had a good day (+£6.04 on 7 trades, 4 winners); the ignition overnight hold carried the day and kept 55–82% of its best — the coil 50-point fixed stop again took out a long that was 80% of the way to a winner-sized move just before an 88-point rise, worth checking an ATR-scaled stop in the coil backtest.
