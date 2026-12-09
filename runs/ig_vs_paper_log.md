@@ -579,3 +579,17 @@ Notes on ig_demo 7 Dec (demo only, no live money involved):
 - IG history allowance is exhausted on the demo account (`exceeded-account-historical-data-allowance` on every market at the 7 Dec 08:02 and 13:45 job starts); runner fell back to cache + own bars. last_error.txt on both runners is still the stale 10 Nov / 23 Nov traceback.
 
 Running tally (from 2026-11-05, through 7 Dec): ig_demo agree 2/64, mean slippage -0.46 pts over 5 fills; ig_live agree 1/65 by script (2/66 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/129 by script (4/130 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
+
+## 2026-12-08 (NY day) — checked 2026-12-09 ~09:05 UTC
+`data_nq_cache/nq_5m.csv` still ends 2026-12-07 21:10 UTC at ~08:45 UTC, again at ~08:55 UTC (waited 10 min, pulled again) and at 09:05 UTC. No "paper books" commit yet today (last: 8 Dec 09:01 UTC; recent ones landed 08:53–09:22 UTC, so not yet overdue). 8 Dec cannot be compared; re-run `python src/ig_vs_paper.py 2026-12-08 ig_demo|ig_live` once the bars land.
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-08 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-08 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+```
+IG side from signals.csv (8 Dec NY day): ig_demo 5 signals: 12:00 UTC SELL 26616.3 (ad_tue_wed), 22:20/22:25/22:30/22:45 UTC BUYs 26663.0–26671.2 (all wide_spread); none taken. ig_live 5 signals at the same bars: 12:00 UTC SELL 26613.3, 22:20–22:45 UTC BUYs 26662.3–26671.1, all drift_pause; none taken. No new live fills (ig_live trades.csv last row 27 Nov). last_error.txt on both runners unchanged in git since 10 Nov (demo) / 23 Nov (live) — stale.
+
+Note on ig_demo (demo only, no live money): trades.csv now books the same 7 Dec 20:37 UTC BUY position (no Ignition signal, paper_entry nan, IG entry ~26391) three times — closed 8 Dec 02:12 (+146.9, ig_limit), 08:01 (+245.8, ig_limit) and 13:37 UTC (+176.1, ig_limit). Same cross-booking issue as noted for 7 Dec, now repeated. Excluded from slippage (no signal close).
+
+Running tally (from 2026-11-05, through 7 Dec — unchanged, 8 Dec not yet comparable): ig_demo agree 2/64, mean slippage -0.46 pts over 5 fills; ig_live agree 1/65 by script (2/66 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/129 by script (4/130 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
