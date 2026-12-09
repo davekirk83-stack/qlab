@@ -1,0 +1,41 @@
+cal2 1723
+
+#### USATECH incl 2020
+== USATECH MAIN days=1707
+ k=0.0% TRAIN n= 985 gross=  2.72 net=  1.22 t= 0.80 hit=48.9% | TEST n= 722 gross= -2.41 net= -3.91 t=-3.89 hit=43.1%
+ k=0.5% TRAIN n= 664 gross=  3.14 net=  1.64 t= 0.77 hit=50.3% | TEST n= 442 gross= -3.70 net= -5.20 t=-3.73 hit=39.8%
+ k=1.0% TRAIN n= 446 gross=  3.01 net=  1.51 t= 0.51 hit=47.8% | TEST n= 267 gross= -3.95 net= -5.45 t=-3.09 hit=39.7%
+    TEST by year net(n): {2024: (np.float64(-4.3), 84), 2025: (np.float64(-5.55), 82), 2026: (np.float64(-6.32), 101)}
+ k=1.5% TRAIN n= 280 gross=  3.56 net=  2.06 t= 0.48 hit=47.1% | TEST n= 155 gross= -3.21 net= -4.71 t=-1.81 hit=41.3%
+== USATECH PLACEBO 11:00 days=1705
+ k=1.0% TRAIN n= 316 gross= -1.02 net= -2.52 t=-1.10 hit=46.8% | TEST n= 212 gross= -3.81 net= -5.31 t=-2.57 hit=50.0%
+    TEST by year net(n): {2024: (np.float64(-5.78), 58), 2025: (np.float64(-6.9), 68), 2026: (np.float64(-3.73), 86)}
+== USATECH PLACEBO 14:30 days=1706
+ k=1.0% TRAIN n= 396 gross=  0.76 net= -0.74 t=-0.42 hit=52.0% | TEST n= 252 gross=  1.50 net=  0.00 t= 0.00 hit=48.4%
+    TEST by year net(n): {2024: (np.float64(0.28), 79), 2025: (np.float64(-1.58), 78), 2026: (np.float64(1.07), 95)}
+ ALL n= 713 gross=  0.41 net= -1.09 t=-0.56 hit=44.7%  2020-only n= 124 gross=  9.60 net=  8.10 t= 0.87 hit=52.4%
+ TEST fade (reverse) net bp: 2.45
+ TEST 3x cost net -8.45
+
+#### USA500 incl 2020
+== USA500 MAIN days=1698
+ k=0.0% TRAIN n= 991 gross=  2.57 net=  1.07 t= 0.80 hit=50.1% | TEST n= 706 gross= -2.26 net= -3.76 t=-4.59 hit=41.1%
+ k=0.5% TRAIN n= 560 gross=  2.70 net=  1.20 t= 0.56 hit=49.8% | TEST n= 348 gross= -3.25 net= -4.75 t=-3.72 hit=39.9%
+ k=1.0% TRAIN n= 312 gross=  0.11 net= -1.39 t=-0.39 hit=45.2% | TEST n= 149 gross= -2.93 net= -4.43 t=-1.98 hit=37.6%
+    TEST by year net(n): {2024: (np.float64(-2.77), 46), 2025: (np.float64(-6.97), 56), 2026: (np.float64(-3.04), 47)}
+ k=1.5% TRAIN n= 177 gross=  2.06 net=  0.56 t= 0.10 hit=45.8% | TEST n=  65 gross= -0.89 net= -2.39 t=-0.56 hit=40.0%
+== USA500 PLACEBO 11:00 days=1694
+ k=1.0% TRAIN n= 227 gross=  1.62 net=  0.12 t= 0.04 hit=51.5% | TEST n= 103 gross= -5.91 net= -7.41 t=-3.02 hit=40.8%
+    TEST by year net(n): {2024: (np.float64(-8.81), 29), 2025: (np.float64(-9.91), 45), 2026: (np.float64(-2.12), 29)}
+== USA500 PLACEBO 14:30 days=1695
+ k=1.0% TRAIN n= 289 gross=  1.93 net=  0.43 t= 0.21 hit=50.5% | TEST n= 133 gross=  2.63 net=  1.13 t= 0.58 hit=52.6%
+    TEST by year net(n): {2024: (np.float64(0.11), 42), 2025: (np.float64(0.79), 50), 2026: (np.float64(2.6), 41)}
+ ALL n= 461 gross= -0.87 net= -2.37 t=-0.95 hit=42.7%  2020-only n= 101 gross=  3.15 net=  1.65 t= 0.17 hit=42.6%
+ TEST fade (reverse) net bp: 1.43
+ TEST 3x cost net -7.43
+== QQQ PLACEBO 14:30->15:00 days=1471
+ k=1.0% TRAIN n= 287 gross=  0.86 net= -0.64 t=-0.35 hit=51.6% | TEST n= 253 gross=  1.61 net=  0.11 t= 0.08 hit=49.4%
+    TEST by year net(n): {2024: (np.float64(0.31), 80), 2025: (np.float64(-1.47), 79), 2026: (np.float64(1.28), 94)}
+== SPY PLACEBO 14:30->15:00 days=1471
+ k=1.0% TRAIN n= 191 gross=  1.93 net=  0.43 t= 0.23 hit=50.8% | TEST n= 137 gross=  2.70 net=  1.20 t= 0.63 hit=51.1%
+    TEST by year net(n): {2024: (np.float64(0.26), 42), 2025: (np.float64(0.73), 51), 2026: (np.float64(2.63), 44)}

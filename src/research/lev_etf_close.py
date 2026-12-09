@@ -76,7 +76,7 @@ for nm, R in RES.items():
             Tp = trades(R, p, k); print(f"  placebo {p} k={k}: " + summ(Tp[Tp.index >= SPLIT], "TEST") + " | " + summ(Tp[Tp.index < SPLIT], "TRAIN"))
     T["mkt"] = nm; allT.append(trades(R, "real", PRIM).assign(mkt=nm))
 A = pd.concat(allT); A = A.reset_index().rename(columns={"index": "day"})
-A["t0"] = pd.to_datetime(A.iloc[:, 0]).dt.tz_localize(NY) + pd.Timedelta(hours=15, minutes=30); A["t1"] = A.t0 + pd.Timedelta(minutes=30); A["bp"] = A.net
+A["t0"] = pd.to_datetime(A.iloc[:, 0]).dt.tz_convert(NY) + pd.Timedelta(hours=15, minutes=30); A["t1"] = A.t0 + pd.Timedelta(minutes=30); A["bp"] = A.net
 import os; os.makedirs("runs/research/lev366", exist_ok=True); A.to_csv("runs/research/lev366/trades_primary.csv", index=False)
 for nm in RES:
     A[A.mkt == nm][["t0", "t1", "bp"]].to_csv(f"runs/research/lev366/trades_{nm}.csv", index=False)

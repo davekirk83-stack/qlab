@@ -1,0 +1,53 @@
+odd/early days excluded: 12 [datetime.date(2020, 12, 31), datetime.date(2021, 11, 26), datetime.date(2022, 11, 25)] ...
+
+### QQQ rows 279700 dup ts 0
+ calendar days 1472 missing bars {'15:25/15:29 bar': 0, '15:55/15:59 bar': 0, '10:55/59': 0, '11:25/29': 0, '16:00 bar': 0}
+ zero-vol 15:25 bars 0
+ 16:00-bar open vs 15:55 close: mean 0.01bp abs-mean 0.31bp n=1472; 16:00 bar vol/15:55 bar vol median 0.5301620323687906
+ days in trade table 1471  |r|>10%: 1  |mv|>5%: 0 max|r| 0.1103
+ gaps>4 cal days: 7
+ ALL years k=1%: n= 597 gross= -1.02 net= -2.52 t=-1.89 hit=44.7%
+ unconditional 15:30->16:00 drift bp TRAIN -0.85 TEST 0.53
+   TEST k=1% r sign +1: n=150 mean mv  -3.68bp (momentum gross  -3.68)
+   TEST k=1% r sign -1: n=118 mean mv   3.53bp (momentum gross  -3.53)
+   month-clustered: 34 months, mean of monthly net -4.78, t -2.92, share of months negative 0.71
+   TEST k=1% net excluding 5 worst & 5 best trades: -5.1
+
+### SPY rows 278217 dup ts 0
+ calendar days 1472 missing bars {'15:25/15:29 bar': 0, '15:55/15:59 bar': 0, '10:55/59': 0, '11:25/29': 0, '16:00 bar': 0}
+ zero-vol 15:25 bars 0
+ 16:00-bar open vs 15:55 close: mean -0.02bp abs-mean 0.17bp n=1472; 16:00 bar vol/15:55 bar vol median 0.6090985979494974
+ days in trade table 1471  |r|>10%: 0  |mv|>5%: 0 max|r| 0.0881
+ gaps>4 cal days: 7
+ ALL years k=1%: n= 369 gross= -1.46 net= -2.96 t=-1.87 hit=43.6%
+ unconditional 15:30->16:00 drift bp TRAIN -1.49 TEST 0.09
+   TEST k=1% r sign +1: n=83 mean mv  -4.21bp (momentum gross  -4.21)
+   TEST k=1% r sign -1: n=72 mean mv   0.46bp (momentum gross  -0.46)
+   month-clustered: 33 months, mean of monthly net -2.99, t -1.52, share of months negative 0.64
+   TEST k=1% net excluding 5 worst & 5 best trades: -3.98
+
+### USATECH rows 2345987 dup ts 0
+ calendar days 1472 missing bars {'15:25/15:29 bar': 7, '15:55/15:59 bar': 7, '10:55/59': 8, '11:25/29': 8, '16:00 bar': 7}
+ flat(1-tick) 15:29 bars 0
+ days in trade table 1458  |r|>10%: 1  |mv|>5%: 0 max|r| 0.1112
+ gaps>4 cal days: 11
+ ALL years k=1%: n= 588 gross= -1.47 net= -2.97 t=-2.20 hit=43.2%
+ unconditional 15:30->16:00 drift bp TRAIN -0.69 TEST 0.55
+   TEST k=1% r sign +1: n=150 mean mv  -4.07bp (momentum gross  -4.07)
+   TEST k=1% r sign -1: n=117 mean mv   3.79bp (momentum gross  -3.79)
+   month-clustered: 34 months, mean of monthly net -5.24, t -3.18, share of months negative 0.74
+   TEST k=1% net excluding 5 worst & 5 best trades: -5.42
+
+### USA500 rows 2308859 dup ts 0
+ calendar days 1472 missing bars {'15:25/15:29 bar': 13, '15:55/15:59 bar': 12, '10:55/59': 14, '11:25/29': 15, '16:00 bar': 12}
+ flat(1-tick) 15:29 bars 1
+ days in trade table 1447  |r|>10%: 0  |mv|>5%: 0 max|r| 0.0885
+ gaps>4 cal days: 14
+ ALL years k=1%: n= 359 gross= -1.90 net= -3.40 t=-2.10 hit=42.9%
+ unconditional 15:30->16:00 drift bp TRAIN -1.20 TEST 0.15
+   TEST k=1% r sign +1: n=81 mean mv  -4.82bp (momentum gross  -4.82)
+   TEST k=1% r sign -1: n=68 mean mv   0.68bp (momentum gross  -0.68)
+   month-clustered: 33 months, mean of monthly net -3.29, t -1.67, share of months negative 0.64
+   TEST k=1% net excluding 5 worst & 5 best trades: -4.44
+
+QQQ vs USATECH: corr of r 1.0  corr of 15:30-16:00 move 0.999 n 1458

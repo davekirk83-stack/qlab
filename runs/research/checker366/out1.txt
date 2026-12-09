@@ -1,0 +1,61 @@
+cal days 1472 odd 12
+
+###### QQQ
+== QQQ MAIN 15:30->16:00 start-conv close days=1471
+ k=0.0% TRAIN n= 747 gross=  2.30 net=  0.80 t= 0.68 hit=49.7% | TEST n= 722 gross= -2.38 net= -3.88 t=-3.84 hit=42.9%
+ k=0.5% TRAIN n= 496 gross=  1.28 net= -0.22 t=-0.14 hit=49.8% | TEST n= 441 gross= -3.46 net= -4.96 t=-3.52 hit=40.1%
+ k=1.0% TRAIN n= 329 gross=  1.09 net= -0.41 t=-0.21 hit=48.3% | TEST n= 268 gross= -3.61 net= -5.11 t=-2.90 hit=40.3%
+    TEST by year net(n): {2024: (np.float64(-3.62), 85), 2025: (np.float64(-5.44), 83), 2026: (np.float64(-6.1), 100)}
+ k=1.5% TRAIN n= 203 gross=  2.59 net=  1.09 t= 0.42 hit=49.3% | TEST n= 153 gross= -1.92 net= -3.42 t=-1.30 hit=44.4%
+== QQQ PLACEBO 11:00->11:30 days=1471
+ k=1.0% TRAIN n= 233 gross= -2.89 net= -4.39 t=-1.94 hit=42.1% | TEST n= 212 gross= -3.44 net= -4.94 t=-2.41 hit=50.0%
+    TEST by year net(n): {2024: (np.float64(-5.56), 58), 2025: (np.float64(-5.75), 68), 2026: (np.float64(-3.89), 86)}
+-- robustness k=1% TEST
+  stamp=END conv: TRAIN n= 327 gross= -2.03 net= -3.53 t=-1.72 hit=46.2% | TEST n= 263 gross= -2.26 net= -3.76 t=-1.74 hit=40.3%
+  open-of-bar prices (open of 15:30 bar -> open of 16:00 bar): TRAIN n= 328 gross=  0.94 net= -0.56 t=-0.29 hit=47.3% | TEST n= 269 gross= -3.58 net= -5.08 t=-2.90 hit=40.1%
+  exit 15:55 (close of 15:50 bar), prev-close still 16:00: n= 268 gross= -2.95 net= -4.45 t=-2.99 hit=41.4%
+
+###### SPY
+== SPY MAIN 15:30->16:00 start-conv close days=1471
+ k=0.0% TRAIN n= 747 gross=  1.31 net= -0.19 t=-0.18 hit=49.1% | TEST n= 723 gross= -2.29 net= -3.79 t=-4.67 hit=40.4%
+ k=0.5% TRAIN n= 415 gross=  1.59 net=  0.09 t= 0.06 hit=49.9% | TEST n= 358 gross= -3.09 net= -4.59 t=-3.65 hit=39.9%
+ k=1.0% TRAIN n= 214 gross= -0.73 net= -2.23 t=-1.00 hit=46.7% | TEST n= 155 gross= -2.46 net= -3.96 t=-1.81 hit=39.4%
+    TEST by year net(n): {2024: (np.float64(-2.97), 47), 2025: (np.float64(-6.36), 57), 2026: (np.float64(-2.21), 51)}
+ k=1.5% TRAIN n= 106 gross=  1.27 net= -0.23 t=-0.08 hit=48.1% | TEST n=  67 gross= -0.89 net= -2.39 t=-0.57 hit=40.3%
+== SPY PLACEBO 11:00->11:30 days=1471
+ k=1.0% TRAIN n= 147 gross= -2.12 net= -3.62 t=-1.76 hit=44.2% | TEST n= 106 gross= -6.47 net= -7.97 t=-3.30 hit=39.6%
+    TEST by year net(n): {2024: (np.float64(-9.14), 30), 2025: (np.float64(-8.79), 44), 2026: (np.float64(-5.74), 32)}
+-- robustness k=1% TEST
+  stamp=END conv: TRAIN n= 222 gross= -2.81 net= -4.31 t=-2.16 hit=41.9% | TEST n= 154 gross= -2.17 net= -3.67 t=-1.46 hit=42.9%
+  open-of-bar prices (open of 15:30 bar -> open of 16:00 bar): TRAIN n= 214 gross= -0.80 net= -2.30 t=-1.03 hit=46.7% | TEST n= 154 gross= -2.40 net= -3.90 t=-1.77 hit=39.6%
+  exit 15:55 (close of 15:50 bar), prev-close still 16:00: n= 155 gross= -1.01 net= -2.51 t=-1.38 hit=45.2%
+
+###### USATECH
+== USATECH MAIN 15:30->16:00 start-conv close days=1458
+ k=0.0% TRAIN n= 736 gross=  1.67 net=  0.17 t= 0.14 hit=48.2% | TEST n= 722 gross= -2.41 net= -3.91 t=-3.89 hit=43.1%
+ k=0.5% TRAIN n= 491 gross=  1.11 net= -0.39 t=-0.24 hit=48.7% | TEST n= 442 gross= -3.70 net= -5.20 t=-3.73 hit=39.8%
+ k=1.0% TRAIN n= 321 gross=  0.58 net= -0.92 t=-0.46 hit=46.1% | TEST n= 267 gross= -3.95 net= -5.45 t=-3.09 hit=39.7%
+    TEST by year net(n): {2024: (np.float64(-4.3), 84), 2025: (np.float64(-5.55), 82), 2026: (np.float64(-6.32), 101)}
+ k=1.5% TRAIN n= 199 gross=  1.80 net=  0.30 t= 0.11 hit=47.2% | TEST n= 155 gross= -3.21 net= -4.71 t=-1.81 hit=41.3%
+== USATECH PLACEBO 11:00->11:30 days=1456
+ k=1.0% TRAIN n= 227 gross= -2.73 net= -4.23 t=-1.85 hit=42.3% | TEST n= 212 gross= -3.81 net= -5.31 t=-2.57 hit=50.0%
+    TEST by year net(n): {2024: (np.float64(-5.78), 58), 2025: (np.float64(-6.9), 68), 2026: (np.float64(-3.73), 86)}
+-- robustness k=1% TEST
+  stamp=END conv: TRAIN n= 323 gross= -1.20 net= -2.70 t=-1.40 hit=44.3% | TEST n= 262 gross= -2.78 net= -4.28 t=-2.40 hit=40.8%
+  open-of-bar prices (open of 15:30 bar -> open of 16:00 bar): TRAIN n= 322 gross=  0.52 net= -0.98 t=-0.49 hit=46.6% | TEST n= 268 gross= -3.90 net= -5.40 t=-3.08 hit=39.9%
+  exit 15:59 (close of 15:58 bar): n= 267 gross= -3.71 net= -5.21 t=-2.95 hit=42.3%
+
+###### USA500
+== USA500 MAIN 15:30->16:00 start-conv close days=1447
+ k=0.0% TRAIN n= 741 gross=  1.42 net= -0.08 t=-0.07 hit=48.9% | TEST n= 706 gross= -2.26 net= -3.76 t=-4.59 hit=41.1%
+ k=0.5% TRAIN n= 404 gross=  1.34 net= -0.16 t=-0.11 hit=49.8% | TEST n= 348 gross= -3.25 net= -4.75 t=-3.72 hit=39.9%
+ k=1.0% TRAIN n= 210 gross= -1.17 net= -2.67 t=-1.17 hit=46.7% | TEST n= 149 gross= -2.93 net= -4.43 t=-1.98 hit=37.6%
+    TEST by year net(n): {2024: (np.float64(-2.77), 46), 2025: (np.float64(-6.97), 56), 2026: (np.float64(-3.04), 47)}
+ k=1.5% TRAIN n= 105 gross=  0.63 net= -0.87 t=-0.28 hit=48.6% | TEST n=  65 gross= -0.89 net= -2.39 t=-0.56 hit=40.0%
+== USA500 PLACEBO 11:00->11:30 days=1443
+ k=1.0% TRAIN n= 144 gross= -2.28 net= -3.78 t=-1.85 hit=44.4% | TEST n= 103 gross= -5.91 net= -7.41 t=-3.02 hit=40.8%
+    TEST by year net(n): {2024: (np.float64(-8.81), 29), 2025: (np.float64(-9.91), 45), 2026: (np.float64(-2.12), 29)}
+-- robustness k=1% TEST
+  stamp=END conv: TRAIN n= 210 gross= -4.77 net= -6.27 t=-2.79 hit=41.0% | TEST n= 148 gross= -2.48 net= -3.98 t=-1.76 hit=39.2%
+  open-of-bar prices (open of 15:30 bar -> open of 16:00 bar): TRAIN n= 208 gross= -1.70 net= -3.20 t=-1.40 hit=46.2% | TEST n= 151 gross= -2.99 net= -4.49 t=-2.03 hit=38.4%
+  exit 15:59 (close of 15:58 bar): n= 149 gross= -3.00 net= -4.50 t=-1.99 hit=38.9%
