@@ -75,3 +75,18 @@ Today's lesson: range ladder 0 for 3 with each trade showing 44–100% of its ev
 - Account (us_close, newest committed): £384.48, all books −£114.84; ledgers −£121.06, gap £6.22 within tolerance. ignition, wvb, TPS still paused (no new pause). Live runner chain running (17:10 session in progress, next hand-over queued behind it).
 
 Today's lesson: demo had a good day (+£6.04 on 7 trades, 4 winners); the ignition overnight hold carried the day and kept 55–82% of its best — the coil 50-point fixed stop again took out a long that was 80% of the way to a winner-sized move just before an 88-point rise, worth checking an ATR-scaled stop in the coil backtest.
+
+## 2026-12-09 (Wed)
+- LIVE noise NQ long | 15:00 US open | −63.8 pts / −£0.64 (band/TWAP stop 15:25) | best +88.7 within 5 min, then −100 against → WINNER TURNED LOSER (small, under £5) | 2h after: −50 → exit itself was right, the problem is giving back +89.
+- DEMO noise NQ long | 15:00 US open | −68.4 / −£0.68 | best +77.5 then stopped → winner turned loser (same signal as live) | 2h after: −57.
+- DEMO coil NQ short (opened 8 Dec 23:40) | late US/Asia | −50 / −£0.50 (IG stop 00:21) | best +40.1 (80% of the final loss) → borderline winner turned loser.
+- DEMO coil NQ short | 01:10 Asia | +27.3 / +£0.27 (trail) | best +54.9, kept 50% | 2h after: +128.5 further in our direction → trail took it out far too early.
+- DEMO coil NQ short | 02:20 Asia | +83.0 / +£0.83 (trail) | best +111.2, kept 75% | 2h after: +42 more → slightly early.
+- DEMO coil NQ short | 03:25 Asia | +21.4 / +£0.21 (trail) | best +49.5, kept 43% | 2h after: −73 → good exit.
+- DEMO coil NQ long | 13:10 pre-US | −50 / −£0.50 (IG stop) | best +12.1, near straight to stop | 2h after: +200 → stopped at the low before the move (third time in two days).
+- DEMO score NQ long | 14:35 US open | +84.8 / +£0.85 (stop) | best +154.3, kept 55% | 2h after: −85 → good exit.
+- DEMO score NQ long | 15:40 | +1.2 / +£0.01 (stop) | best +66.9, kept 2% → gave back almost all | 2h after: −102 → exiting was right, just late.
+- DEMO range GBPUSD short | 07:45 London | +0.5 / +£0.03 | best +3.2 | 2h after: −27 → flat trade.
+- Account (us_close 20:40): £379.05, all books −£120.26; ledgers −£121.70, gap £1.44 within tolerance. Today's £5.43 fall in the pot is mostly the open IBS US 500 long (0.01/pt from 7,286.1). ignition, wvb, TPS still paused (no new pause). Demo +£0.02 on 9 trades.
+
+Today's lesson: the coil 50-point fixed stop took out a long just before a 200-point rally — third such case in two days — while its trail stop cut a short that ran another 128 points; both point to sizing coil's stop and trail by ATR (queued for the coil backtest). Noise again gave back a +89 open profit live; the breakeven-after-+1×band test already queued for noise covers it.
