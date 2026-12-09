@@ -1,0 +1,16 @@
+INSERT OR REPLACE INTO pb3_equity (d, equity, open_positions, closed_total) VALUES ('2026-12-09', 1799.4551, 24, 520);
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'UNG', 'L', '2026-12-07 16:30:00+00:00', '2026-12-08 14:45:00+00:00', 0.021723, 'break');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'UNG', 'S', '2026-12-08 14:45:00+00:00', '2026-12-08 15:00:00+00:00', -0.017064, 'break');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'DBA', 'L', '2026-12-07 14:45:00+00:00', '2026-12-08 14:45:00+00:00', -0.002724, 'break');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'DBA', 'S', '2026-12-07 17:00:00+00:00', '2026-12-08 14:45:00+00:00', 0.002547, 'break');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'XLF', 'S', '2026-12-07 14:45:00+00:00', '2026-12-08 15:30:00+00:00', 0.009260, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'XLF', 'L', '2026-12-07 19:30:00+00:00', '2026-12-08 20:00:00+00:00', 0.005325, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'XLP', 'S', '2026-12-07 14:45:00+00:00', '2026-12-08 14:45:00+00:00', 0.006641, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'EFA', 'L', '2026-12-03 14:45:00+00:00', '2026-12-08 20:30:00+00:00', 0.001630, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'FXI', 'L', '2026-12-08 15:30:00+00:00', '2026-12-08 19:15:00+00:00', 0.003822, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'EWJ', 'L', '2026-12-08 14:45:00+00:00', '2026-12-08 20:45:00+00:00', 0.003268, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'EWZ', 'L', '2026-12-07 19:00:00+00:00', '2026-12-08 15:00:00+00:00', -0.023584, 'regime');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'UUP', 'L', '2026-12-04 14:45:00+00:00', '2026-12-08 15:00:00+00:00', -0.000180, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'FXE', 'S', '2026-12-07 20:45:00+00:00', '2026-12-08 15:00:00+00:00', 0.000748, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'FXE', 'L', '2026-12-08 14:45:00+00:00', '2026-12-08 15:45:00+00:00', 0.000852, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-09', 'SLX', 'S', '2026-12-07 15:00:00+00:00', '2026-12-08 16:00:00+00:00', 0.008109, 'sold');
