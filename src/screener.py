@@ -64,6 +64,8 @@ def s3_ok(r, commodity=False):
 
 def ledger_update(P, data):
     """close open paper trades by the S3 exit (close > 5-day mean, 10-day limit) or the S2 exit (next 23:00 UTC -> approximated by next daily close)."""
+    for c in ("status", "exit_date"):   # 9 Dec: with no closed trade yet these columns load as all-NaN floats and writing a date string into them crashed the run (3 failed runs, 3-9 Dec)
+        if c in P.columns: P[c] = P[c].astype(object)
     for i, p in P[P.status == "open"].iterrows():
         D = data.get(p.sym)
         if D is None: continue

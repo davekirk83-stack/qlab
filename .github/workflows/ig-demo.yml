@@ -152,4 +152,12 @@ jobs:
           END=$(date -u -d "$( [ "$DOW" = 5 ] && echo today || echo "next friday" ) 21:00" +%s)
           MIN=$(( (END - $(date -u +%s)) / 60 )); [ "$MIN" -gt 340 ] && MIN=340
           [ "$MIN" -ge 10 ] || { echo "under 10 min to the weekend close - chain stops"; exit 0; }
-          gh workflow run ig-demo.yml -R ${{ github.repository }} -f minutes=$MIN -f dry=false -f chain=$NEXT && echo "next demo session started: $MIN min (chain $NEXT)"
+          # 9 Dec: GitHub answered the hand-over with HTTP 500 on 8 Dec 19:12 and the step failed (a "run failure" email, and no next session).
+          # Now: up to 5 tries, 20 s apart; before each retry check that the earlier try did not start a session after all, so two are never started.
+          for TRY in 1 2 3 4 5; do
+            gh workflow run ig-demo.yml -R ${{ github.repository }} -f minutes=$MIN -f dry=false -f chain=$NEXT && { echo "next demo session started: $MIN min (chain $NEXT)"; exit 0; }
+            echo "hand-over try $TRY failed"; sleep 20
+            M=$(gh run list -R ${{ github.repository }} --workflow ig-demo.yml --json databaseId,status -q '[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status != "completed")] | length' || echo 0)
+            [ "${M:-0}" -eq 0 ] || { echo "a session is there after all - hand-over done"; exit 0; }
+          done
+          echo "::warning::hand-over failed 5 times"; exit 1
