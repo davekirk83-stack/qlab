@@ -1,6 +1,6 @@
 {
  "start": "2026-11-10",
- "asof": "2026-12-09 01:57:00+00:00",
+ "asof": "2026-12-09 18:03:00+00:00",
  "books": {
   "BTCUSDT": {
    "role": "main",
@@ -9,21 +9,11 @@
     "ema": 50,
     "slope": 6
    },
-   "closed": 2,
-   "open": [
-    {
-     "signal": "2026-12-07 11:00:00+00:00",
-     "filled": "2026-12-07 15:00:00+00:00",
-     "side": -1,
-     "entry": 47843.57,
-     "stop": 48833.7574,
-     "target": 44873.0077,
-     "status": "open"
-    }
-   ],
-   "total_R": 5.92,
-   "win_rate": 100.0,
-   "pool": 529.6
+   "closed": 3,
+   "open": [],
+   "total_R": 4.9,
+   "win_rate": 66.7,
+   "pool": 524.51
   },
   "ETHUSDT": {
    "role": "shadow",
@@ -32,21 +22,36 @@
     "ema": 30,
     "slope": 6
    },
-   "closed": 2,
+   "closed": 3,
    "open": [
     {
-     "signal": "2026-12-08 15:00:00+00:00",
-     "filled": "2026-12-08 17:00:00+00:00",
+     "signal": "2026-12-09 17:00:00+00:00",
      "side": -1,
-     "entry": 1425.8,
-     "stop": 1468.6523,
-     "target": 1254.3909,
-     "status": "open"
+     "entry": 1515.0,
+     "stop": 1543.4230714285713,
+     "target": 1401.3077142857146,
+     "status": "order working"
+    },
+    {
+     "signal": "2026-12-09 17:00:00+00:00",
+     "side": -1,
+     "entry": 1515.0,
+     "stop": 1529.7912857142856,
+     "target": 1455.8348571428578,
+     "status": "order working"
+    },
+    {
+     "signal": "2026-12-09 17:00:00+00:00",
+     "side": -1,
+     "entry": 1515.0,
+     "stop": 1543.7471428571428,
+     "target": 1400.011428571429,
+     "status": "order working"
     }
    ],
-   "total_R": 2.94,
-   "win_rate": 50.0,
-   "pool": 514.69
+   "total_R": 1.92,
+   "win_rate": 33.3,
+   "pool": 509.62
   },
   "SOLUSDT": {
    "role": "shadow",
@@ -56,7 +61,32 @@
     "slope": 6
    },
    "closed": 8,
-   "open": [],
+   "open": [
+    {
+     "signal": "2026-12-09 17:00:00+00:00",
+     "side": -1,
+     "entry": 62.26,
+     "stop": 63.335928571428575,
+     "target": 57.95628571428569,
+     "status": "order working"
+    },
+    {
+     "signal": "2026-12-09 17:00:00+00:00",
+     "side": -1,
+     "entry": 62.26,
+     "stop": 63.19407142857143,
+     "target": 58.523714285714284,
+     "status": "order working"
+    },
+    {
+     "signal": "2026-12-09 17:00:00+00:00",
+     "side": -1,
+     "entry": 62.26,
+     "stop": 63.34742857142857,
+     "target": 57.9102857142857,
+     "status": "order working"
+    }
+   ],
    "total_R": -3.2,
    "win_rate": 12.5,
    "pool": 484.01
