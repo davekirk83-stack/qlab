@@ -90,3 +90,17 @@ Today's lesson: demo had a good day (+£6.04 on 7 trades, 4 winners); the igniti
 - Account (us_close 20:40): £379.05, all books −£120.26; ledgers −£121.70, gap £1.44 within tolerance. Today's £5.43 fall in the pot is mostly the open IBS US 500 long (0.01/pt from 7,286.1). ignition, wvb, TPS still paused (no new pause). Demo +£0.02 on 9 trades.
 
 Today's lesson: the coil 50-point fixed stop took out a long just before a 200-point rally — third such case in two days — while its trail stop cut a short that ran another 128 points; both point to sizing coil's stop and trail by ATR (queued for the coil backtest). Noise again gave back a +89 open profit live; the breakeven-after-+1×band test already queued for noise covers it.
+
+## 2026-12-10 (Thu)
+- LIVE spike US 500 short (booked late, from 9 Dec) | 19:15 US afternoon | −15.9 pts / −£4.14 (IG stop) | best +5.8, nearly straight to stop | 2h after: −63.6 further against → exit was right.
+- LIVE spike US 500 long (booked late, from 9 Dec) | 20:45 US close | +2.3 / +£0.35 (cash close) | best +17.2, kept 13% | 2h after: +17.3 → forced close gave most of it back.
+- LIVE spike US 500 short | 15:15 US open | +48.3 / +£5.80 (IG limit) | best +51.8, kept 93% | 2h after: +18.8 more → good exit.
+- LIVE spike NQ short | 15:15 US open | +223.0 / +£4.46 (time exit at 130 min) | best +231.8, kept 96% | 2h after: +110.8 more → the time exit left a further move on the table.
+- DEMO ignition NQ short | 02:00 Asia | −108.3 / −£1.08 (time cap 390 min) | best +20.1 | 2h after: −92.5 further against → cap exit was right.
+- DEMO range GBPUSD long | 12:00 pre-US | +8.4 / +£0.25 | best +11.5, kept 73% | 2h after: −59 → good exit.
+- DEMO range US 500 short | 14:30 US open | +34.9 / +£1.40 | at/above its best | 2h after: +94.8 more → sold well early.
+- DEMO emac | 14:35 US open | −£2.54 | no excursion data from the script.
+- DEMO wvb NQ short (booked late, from 9 Dec) | 20:20 US afternoon | −266 / −£2.66 (IG stop) | best +28.1, nearly straight to stop | 2h after: −312 further against.
+- Account (us_close 20:40): £390.30, all books −£109.00; ledgers −£115.23, gap £6.23 within tolerance (open IBS US 500 long). ignition, wvb, TPS still paused (no new pause). Live +£10.26 today from spike; demo −£1.97 on 4 trades.
+
+Today's lesson: spike's two US-open shorts kept 93–96% of their best and made the live book's best day (+£10.26); its NQ time exit at 130 min left another 110 points, worth a backtest of a trail instead of the fixed time exit — no winner turned loser today.
