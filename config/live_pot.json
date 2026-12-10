@@ -30,18 +30,21 @@
     "TPS",
     "TOM",
     "SANTA",
-    "IBS"
+    "IBS",
+    "CON",
+    "TT"
    ],
    "approved": "DK 10 Nov 07:27 / 07:37; TPS at minimum stake with its own stop DK 08:22; RSI4L (loose RSI4 < 35 alongside RSI4) DK 15 Nov 08:19 \"Yes progress as you suggest\"",
    "_approved": {
-    "IBS": "DK 4 Dec 15:55 'If you are confident about the numbers, bring IBS to live.' (doc 346): live from 4 Dec with its tested 5 ATR stop and ONLY where the minimum stake fits the 2% risk limit (US 500 today; US Tech 100 is skipped by the risk check at this pot). Confidence test: src/research/ibs_live_form.py."
+    "IBS": "DK 4 Dec 15:55 'If you are confident about the numbers, bring IBS to live.' (doc 346): live from 4 Dec with its tested 5 ATR stop and ONLY where the minimum stake fits the 2% risk limit (US 500 today; US Tech 100 is skipped by the risk check at this pot). Confidence test: src/research/ibs_live_form.py.",
+    "CON_TT": "DK 10 Dec 13:57 'Yes then. You need to own this.' to 'put both live now, on US 500 only, at IG's smallest stake' (doc 369). Armed 10 Dec after the independent check (doc 371): US 500 only (book_markets), never more than IG's minimum stake (book_min_stake_only), counted in the equity-index risk cap, each with its own loss limit (book_loss_limits_gbp)."
    }
   }
  },
  "risk_tiers": {
   "_note": "DK 10 Nov 08:23: aggressive early, less risk as the stack builds. Each row applies from that pot size up. tps_min_stake: TPS may use IG's minimum stake even above 2% risk. DK 10:43 (doc 216, second review): TPS stop = 5% of the pot (closed + open TPS P&L), TPS losses count in the account day stop and floor, auto-restart once the US 500 is back above its 200-day. DK 11 Nov 09:16 'Yes': intraday books (Ignition, AuclairsDad stack, Williams breakout) risk 3% per trade while the pot is under £1,000 (2% from £1,000), and the account floor is -20% under £1,000 (-15% from £1,000). Daily books keep risk_per_trade. DK 22 Nov 10:13 ('don't turn off the books ... MAKE IT WORK'; chose 'Widen to -30% of £500'): floor under £1,000 widened from -20% to -30% (books stop at ~£350); the -20% floor had tripped 20 Nov 16:10 at £396 (doc 253). 22 Nov 13:20 (doc 257; DK 13:18 delegated risk/size decisions to Claude): TPS minimum-stake exception OFF under £1,000 - a TPS leg whose IG minimum stake risks more than the 2% budget is skipped (Wall Street lost £16-19 a leg at minimum stake). DK 30 Nov 16:41 ('Lower the floor then if we need it to make progress'; doc 294): floor under £1,000 widened from -30% to -40% of £500 (books stop at ~£300) so the stacked US Tech 100 book's historical worst drawdown (-19% at minimum stakes from £384) fits.",
   "_note_10dec": "DK 10 Dec 14:04 on the spike book ('You choose'; doc 370): intraday risk per trade under a £1,000 pot cut from 3% to 2%. The spike book STAYS live. Its edge is unproven (doc 269), so it should not carry the largest stake on the account; same trades, so it is judged just as fast.",
-    "rows": [
+  "rows": [
    {
     "from_pot": 0,
     "risk_per_trade": 0.02,
@@ -95,5 +98,22 @@
   "max_risk_frac": 0.25,
   "book_loss_limit_gbp": 40,
   "_note_2": "DK 4 Dec 17:55 'Yes go on then' (doc 348, after the independent check): IBS on the US Tech 100 trades in ALL conditions - the 10% volatility guard is removed (max_risk_frac 0.25 is only a sanity ceiling: one lot's 5 ATR stop distance would have to be a quarter of the pot) - and IBS as a whole (both markets) stops taking new entries once its own realised live result reaches -£40 (book_loss_limit_gbp); DK restarts it. Reason: the worst trade is about 7-8% of the position in calm and volatile markets alike (about £20-22 a lot), and most of the profit comes from volatile entries; the real risk is a 2022-type stretch of about £63 at one lot."
+ },
+ "book_markets": {
+  "CON": [
+   "US500"
+  ],
+  "TT": [
+   "US500"
+  ]
+ },
+ "book_min_stake_only": [
+  "CON",
+  "TT"
+ ],
+ "book_loss_limits_gbp": {
+  "_note": "doc 371: a book takes no new entries once its own closed live result reaches minus this; DK restarts it. CON £20 = beyond its worst 10-year stretch at minimum stake (about £12); TT £8 (worst stretch about £3.40).",
+  "CON": 20,
+  "TT": 8
  }
 }

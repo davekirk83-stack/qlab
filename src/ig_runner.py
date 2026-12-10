@@ -539,6 +539,10 @@ class Runner:
                 other |= {q["deal_id"] for q in json.load(open("runs/ig_daily_live/state.json")).get("pos", [])}
             except FileNotFoundError: pass
             except Exception as e: log("daily-book state unreadable — not adopting any unknown position:", e); return
+            try:   # checker 369 defect 9: the DEMO daily books' positions too (8 Dec: this runner adopted and closed their US Tech 100 positions)
+                other |= {q["deal_id"] for q in json.load(open("runs/ig_daily/state.json")).get("pos", [])}
+            except FileNotFoundError: pass
+            except Exception as e: log("daily-book state unreadable — not adopting any unknown position:", e); return
             for x in self.ig.fetch_open_positions()["positions"]:
                 if x["market"]["epic"] == EPIC and x["position"]["dealId"] not in other:
                     p = x["position"]; s = 1 if p["direction"] == "BUY" else -1

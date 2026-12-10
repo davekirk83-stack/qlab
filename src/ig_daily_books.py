@@ -62,8 +62,8 @@ BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"], "TPS": IDX + ["GOLD"],
          "ONF": ["NQ"],   # ONF = overnight hold after a fear day (doc 284; QQQ was the strongest): DEMO ONLY
          "IBS": ["NQ", "US500"],   # IBS < 0.2 (doc 306, published; checker 3 Dec: no look-ahead, NQ t 3.9, hold-out 2016-26 t 4.9): LIVE from 4 Dec (doc 346, config/live_pot.json) and on demo
          "BBD": IDX,   # BBD = equity-index Bollinger dip book (doc 295: 10 indices +3.5%/yr on ~17% exposure, 10/10 markets up, checker passed 30 Nov): DEMO ONLY
-         "TT": ["NQ", "US500"],    # TT = Turnaround Tuesday alone (docs 306, 337: the distinct part of the Connors stack; NQ 2016-26 +5.0%/yr, DD -8.7%): DEMO ONLY
-         "CON": ["NQ", "US500"],   # CON = Connors stack, one position while any of five published dip sleeves is on (docs 313, 337): DEMO ONLY
+         "TT": ["NQ", "US500"],    # TT = Turnaround Tuesday alone (docs 306, 337: the distinct part of the Connors stack; NQ 2016-26 +5.0%/yr, DD -8.7%): on demo; LIVE on US 500 only at minimum stake from 10 Dec (doc 369/371, config book_markets)
+         "CON": ["NQ", "US500"],   # CON = Connors stack, one position while any of five published dip sleeves is on (docs 313, 337): on demo; LIVE on US 500 only at minimum stake from 10 Dec (doc 369/371)
          "S3": IDX}   # S3 = RSI(2) pullback in DK v2's context (docs 279-281, DK 27 Nov "creation mode"): DEMO ONLY until the promotion rule is met
 if LIVE: BOOKS = {k: v for k, v in BOOKS.items() if k in L.engines("daily")}   # live books listed in config/live_pot.json (DK-approved)
 
@@ -228,6 +228,11 @@ def fit(s, stop_pts, atr_ig, mn, name=None):
     cap = float(exc.get(name, L.C.get("max_risk_at_min_stake", RISK)) if on else L.C.get("max_risk_at_min_stake", RISK)); st2 = round(min(stop_pts, 2.0 * atr_ig), 1)
     if mn * st2 <= cap * size_eq(s): log(f"fit: minimum {mn}/pt with a 2 ATR stop ({st2} pts) risks £{mn * st2:.2f} ({mn * st2 / size_eq(s):.1%})"); return mn, mn, st2
     log(f"fit: minimum {mn}/pt risks £{mn * st2:.2f} even at 2 ATR (> {cap:.0%}) — skip"); return None
+def min_only(book, f_, mn):
+    """doc 371 (checker 369 defect 1): live books listed in config book_min_stake_only never place more than IG's minimum stake,
+    however calm the market (fit() alone would size CON up to 0.03/pt and TT to 0.10/pt at a £373 pot)."""
+    if f_ and LIVE and book in L.C.get("book_min_stake_only", []): return mn, mn, f_[2]
+    return f_
 def size_for(eq, risk_frac, stop_pts, mn):
     """(stake actually placed, stake the rules intend). IG's minimum is often bigger than 1% of £500 allows, so the demo places the
     minimum and the sub-book counts the result at the INTENDED size (pnl x intended/placed) - the demo measures fills, not luck of size."""
@@ -241,6 +246,7 @@ def close_pos(ig, s, p, mid, why, day):
     ledger({"closed": day, "book": p["book"], "market": p["market"], "entered": p["entered"], "entry": p["entry_ig"], "exit": round(float(lvl), 2),
             "size": p["size"], "pnl_gbp": round(pnl, 2), "days": p.get("days", 0), "why": why})
     log(f"CLOSE {p['book']} {p['market']} {why}: {p['size']}/pt {p['entry_ig']} -> {float(lvl):.1f} = £{pnl:+.2f} (book £{s['eq']:.2f})")
+    save_state(s)   # doc 371 (checker 369 defect 7): state on disk after every order, not only at the end of the job
 
 def reconcile(ig, s, day):
     """Positions IG closed at their stop since the last run."""
@@ -319,7 +325,7 @@ def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=No
          "stop_ig": stop_level if stop_level else lvl - side * stop_pts, "k": k, "want": want, "risk": risk or 0.0, "side": side}
     if limit_pts: p["limit_ig"] = lvl + side * limit_pts   # take-profit: above a long's entry, BELOW a short's
     if extra: p.update(extra)
-    s["pos"].append(p); log(f"OPEN {'SHORT ' if side == -1 else ''}{book} {name} {size}/pt (counted at {want:.4f}/pt) at {lvl:.1f} stop {p['stop_ig']:.1f}"); return p
+    s["pos"].append(p); log(f"OPEN {'SHORT ' if side == -1 else ''}{book} {name} {size}/pt (counted at {want:.4f}/pt) at {lvl:.1f} stop {p['stop_ig']:.1f}"); save_state(s); return p
 
 def tps_check(ig, s, hist_fn=None):
     """Live (doc 214, DK 10 Nov 08:22): TPS book stop. Realised + open TPS P&L <= -tps_stop (£100 while the pot is under £1,000) ->
@@ -444,7 +450,9 @@ def con_close(ig, s, name, epic, d, k, mid, day):
         if not on: close_pos(ig, s, p, mid, "no sleeve in a trade", day.date())
     if not on or held: return
     atr_ig = d.atr.iloc[-1] / k; f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
-    if f_: sz, w, stp = f_; open_pos(ig, s, "CON", name, epic, sz, mid, k, stop_pts=stp, want=w, extra={"sleeves": "+".join(on)})
+    f_ = min_only("CON", f_, ig.min_size(epic))
+    # After IG stops CON out, the next close re-opens it while any sleeve is still on, with a fresh stop: this is the tested rule (checker 369 s.3).
+    if f_: sz, w, stp = f_; open_pos(ig, s, "CON", name, epic, sz, mid, k, stop_pts=stp, want=w, extra={"sleeves": "+".join(on)}, risk=w * stp if LIVE else None)
 
 def tt_close(ig, s, name, epic, d, k, mid, day):
     """Turnaround Tuesday (QuantifiedStrategies; doc 306: US Tech 100 +5.3%/yr, t 3.2, US500 +4.3%, 2000-26 at IG costs): Monday closes below
@@ -456,7 +464,8 @@ def tt_close(ig, s, name, epic, d, k, mid, day):
     if not sig or any(q["book"] == "TT" and q["market"] == name for q in s["pos"]): return
     sd = float(d.close.pct_change().rolling(14).std().iloc[-1]); atr_ig = d.atr.iloc[-1] / k
     f_ = fit(s, round(3 * sd * mid, 1), atr_ig, ig.min_size(epic), name)
-    if f_: sz, w, stp = f_; open_pos(ig, s, "TT", name, epic, sz, mid, k, stop_pts=stp, want=w)
+    f_ = min_only("TT", f_, ig.min_size(epic))
+    if f_: sz, w, stp = f_; open_pos(ig, s, "TT", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp if LIVE else None)
 
 def job_close(ig, s, group, hist_fn):
     """Calendar books: exits after their fixed number of days, entries on their known dates; USCL exits at the European close."""
@@ -467,6 +476,9 @@ def job_close(ig, s, group, hist_fn):
         try:
             snap = ig.snap(epic)
             if snap.get("marketStatus") != "TRADEABLE": log(f"{name}: market {snap.get('marketStatus')} — skipped"); continue
+            for p in [p for p in s["pos"] if p["market"] == name and p["book"] == "TT" and str(p["entered"]) < str(day.date())]:
+                # doc 371 (checker 369 defect 6): the one-night exit comes first and needs no price history, so a data failure cannot leave it on
+                p["days"] = max(int(p.get("days", 0)), 1); close_pos(ig, s, p, (float(snap["bid"]) + float(snap["offer"])) / 2, "next close", day.date())
             d, k, mid = today_bar(hist_fn(name), snap, day); b = d.iloc[-1]; atr_ig = b.atr / k
             for p in [p for p in s["pos"] if p["market"] == name and p["book"] in CLOSE_BOOKS]:
                 p["days"] = int((d.index > pd.Timestamp(p["entered"])).sum())
@@ -476,10 +488,18 @@ def job_close(ig, s, group, hist_fn):
                 if not bool(entries(d, bk).iloc[-1]): continue
                 f_ = fit(s, round(STOP_ATR[bk] * atr_ig, 1), atr_ig, ig.min_size(epic), name)
                 if f_: sz, w, stop_pts = f_; open_pos(ig, s, bk, name, epic, sz, mid, k, stop_pts=stop_pts, want=w, risk=w * stop_pts)
-            if "S3" in BOOKS and name in BOOKS["S3"]: s3_close(ig, s, name, epic, d, k, mid, day)   # same bar, same market (never a stale d)
-            if "IBS" in BOOKS and name in BOOKS["IBS"]: ibs_close(ig, s, name, epic, d, k, mid, day)
-            if "CON" in BOOKS and name in BOOKS["CON"]: con_close(ig, s, name, epic, d, k, mid, day)
-            if "TT" in BOOKS and name in BOOKS["TT"]: tt_close(ig, s, name, epic, d, k, mid, day)
+            if "S3" in BOOKS and name in BOOKS["S3"]:   # same bar, same market (never a stale d)
+                try: s3_close(ig, s, name, epic, d, k, mid, day)
+                except Exception: log(f"S3 {name} failed:", traceback.format_exc())   # one book failing must not skip the others (checker 369)
+            if "IBS" in BOOKS and name in BOOKS["IBS"]:
+                try: ibs_close(ig, s, name, epic, d, k, mid, day)
+                except Exception: log(f"IBS {name} failed:", traceback.format_exc())   # one book failing must not skip the others (checker 369)
+            if "CON" in BOOKS and name in BOOKS["CON"]:
+                try: con_close(ig, s, name, epic, d, k, mid, day)
+                except Exception: log(f"CON {name} failed:", traceback.format_exc())   # one book failing must not skip the others (checker 369)
+            if "TT" in BOOKS and name in BOOKS["TT"]:
+                try: tt_close(ig, s, name, epic, d, k, mid, day)
+                except Exception: log(f"TT {name} failed:", traceback.format_exc())   # one book failing must not skip the others (checker 369)
             if "ONF" in BOOKS and name in BOOKS["ONF"] and not any(q["book"] == "ONF" for q in s["pos"]):
                 # doc 284: daily RSI(2) < 10 on today's (near-final) close -> hold overnight, sell at the next 09:35 NY open. Alpaca 2021-26 net of IG
                 # spread + funding: QQQ +29 bp/night (t 2.7), SPY +19.5 bp (t 2.4), every year positive.
