@@ -593,3 +593,52 @@ IG side from signals.csv (8 Dec NY day): ig_demo 5 signals: 12:00 UTC SELL 26616
 Note on ig_demo (demo only, no live money): trades.csv now books the same 7 Dec 20:37 UTC BUY position (no Ignition signal, paper_entry nan, IG entry ~26391) three times — closed 8 Dec 02:12 (+146.9, ig_limit), 08:01 (+245.8, ig_limit) and 13:37 UTC (+176.1, ig_limit). Same cross-booking issue as noted for 7 Dec, now repeated. Excluded from slippage (no signal close).
 
 Running tally (from 2026-11-05, through 7 Dec — unchanged, 8 Dec not yet comparable): ig_demo agree 2/64, mean slippage -0.46 pts over 5 fills; ig_live agree 1/65 by script (2/66 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/129 by script (4/130 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
+
+## 2026-12-08 and 2026-12-09 (NY days) — checked 2026-12-10
+Paper bars landed (`data_nq_cache/nq_5m.csv` ends 2026-12-09 21:10 UTC; "paper books 2026-12-10" commit present). 8 Dec re-run now that its bars exist.
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-08 New York
+  07:00 NY SELL IG only    paper close       nan  IG close   26616.3  ad_tue_wed
+  10:55 NY SELL paper only paper close   26485.4  IG close       nan  IG runner was live, its feed gave no signal
+  17:20 NY BUY  IG only    paper close       nan  IG close   26663.0  wide_spread
+  17:25 NY BUY  IG only    paper close       nan  IG close   26668.7  wide_spread
+  17:30 NY BUY  IG only    paper close       nan  IG close   26671.2  wide_spread
+  17:45 NY BUY  IG only    paper close       nan  IG close   26667.3  wide_spread
+  agreement: 0/6 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+  paper trade 10:55 NY side -1: -74.0 pts (stop)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-08 New York
+  07:00 NY SELL IG only    paper close       nan  IG close   26613.3  drift_pause
+  10:55 NY SELL paper only paper close   26485.4  IG close       nan  IG runner was live, its feed gave no signal
+  17:20 NY BUY  IG only    paper close       nan  IG close   26662.3  drift_pause
+  17:25 NY BUY  IG only    paper close       nan  IG close   26667.2  drift_pause
+  17:30 NY BUY  IG only    paper close       nan  IG close   26671.1  drift_pause
+  17:45 NY BUY  IG only    paper close       nan  IG close   26666.7  drift_pause
+  agreement: 0/6 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+  paper trade 10:55 NY side -1: -74.0 pts (stop)
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-09 New York
+  00:15 NY SELL IG only    paper close       nan  IG close   26376.0  ad_tue_wed
+  17:00 NY BUY  IG only    paper close       nan  IG close   26930.8  wide_spread
+  17:20 NY BUY  IG only    paper close       nan  IG close   26911.5  wide_spread
+  17:25 NY BUY  IG only    paper close       nan  IG close   26911.8  wide_spread
+  17:30 NY BUY  IG only    paper close       nan  IG close   26956.9  wide_spread
+  17:35 NY BUY  IG only    paper close       nan  IG close   26971.5  wide_spread
+  17:40 NY BUY  IG only    paper close       nan  IG close   26985.3  wide_spread
+  17:45 NY BUY  IG only    paper close       nan  IG close   27022.3  wide_spread
+  18:30 NY BUY  IG only    paper close       nan  IG close   26960.0  ad_tue_wed
+  agreement: 0/9 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+  IG fill 15:37 NY side +1: filled 26437.6 vs IG signal close nan -> +nan pts against us; result +518.2 pts (ig_limit)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-09 New York
+  17:00 NY BUY  IG only    paper close       nan  IG close   26930.1  drift_pause
+  17:25 NY BUY  IG only    paper close       nan  IG close   26908.4  drift_pause
+  17:30 NY BUY  IG only    paper close       nan  IG close   26954.8  drift_pause
+  17:35 NY BUY  IG only    paper close       nan  IG close   26969.5  drift_pause
+  17:40 NY BUY  IG only    paper close       nan  IG close   26979.4  drift_pause
+  17:45 NY BUY  IG only    paper close       nan  IG close   27014.7  drift_pause
+  agreement: 0/6 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+```
+8 Dec: ig_demo both 0 / paper-only 1 (10:55 NY SELL, runner live, paper -74.0 stop) / IG-only 5 (none taken); ig_live both 0 / paper-only 1 (same SELL) / IG-only 5 (all drift_pause). Live took nothing, so no live-vs-paper disagreement on a taken live trade.
+9 Dec: paper no signal. ig_demo both 0 / paper-only 0 / IG-only 9 (none taken); ig_live both 0 / paper-only 0 / IG-only 6 (all drift_pause). No live fills.
+
+Note on ig_demo 9 Dec (demo only, no live money): trades.csv adds `2026-12-09T20:37:34 → 2026-12-10T00:01:43, side +1, paper_entry nan, IG 26437.6 → 26955.8, +518.2 pts, ig_limit` with no Ignition signal behind it (no 20:37 UTC BUY in signals.csv) — same cross-booking pattern as 7–8 Dec. Excluded from slippage (no signal close).
+
+Running tally (from 2026-11-05, through 9 Dec): ig_demo agree 2/79, mean slippage -0.46 pts over 5 fills; ig_live agree 1/77 by script (2/78 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/156 by script (4/157 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
