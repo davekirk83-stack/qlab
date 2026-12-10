@@ -287,6 +287,13 @@ def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=No
         if not s.get("entries_ok", True): log(f"SKIP {book} {name}: {s.get('stop_why')}"); return None
         pz, why_p = L.paused(book)   # doc 257: drift pause on this book's own live record
         if pz: log(f"SKIP {book} {name}: {why_p}"); return None
+        bm = L.C.get("book_markets", {}).get(book)                      # doc 369 (10 Dec): a live book may be limited to named markets (CON and TT: US 500 only at this pot)
+        if bm is not None and name not in bm: log(f"SKIP {book} {name}: live {book} trades only {', '.join(bm)}"); return None
+        lim = float(L.C.get("book_loss_limits_gbp", {}).get(book, 0) or 0)   # doc 369: a book switches itself off once its own closed live losses reach its limit (checked before every entry)
+        if lim > 0:
+            try: lost = float(pd.read_csv(LEDGER).query("book == @book").pnl_gbp.sum()) if os.path.exists(LEDGER) else 0.0
+            except Exception: lost = 0.0
+            if lost <= -lim: log(f"{book} LOSS LIMIT: live result £{lost:+.2f} is at or beyond -£{lim:.0f} - no new {book} entries until DK restarts it"); return None
         if book == "TPS" and s.get("tps", {}).get("stopped"): log(f"SKIP TPS {name}: TPS stopped at its £ limit (DK restarts it)"); return None
         tps_min = book == "TPS" and L.tier(s.get("pot_now", START_EQ)).get("tps_min_stake", False)
         if size > want * 1.0001 and not tps_min: log(f"SKIP {book} {name}: IG minimum {size}/pt is more than {RISK:.0%} risk ({want:.4f}/pt)"); return None
