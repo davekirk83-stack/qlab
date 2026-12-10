@@ -17,7 +17,9 @@ from pandas.tseries.holiday import USFederalHolidayCalendar
 NY = "America/New_York"; COST = 1.5; SPLIT = "2024-01-01"
 
 def load(name):
-    d = pd.concat([pd.read_csv(f"data_dukas/{name}{s}_1m.csv.gz", usecols=["ts", "close"]) for s in ("", "_fill")])
+    import glob                                                       # some markets are stored one file per year (USA30IDXUSD_2020_1m...): glob them all
+    fs = sorted(set(glob.glob(f"data_dukas/{name}_1m.csv.gz") + glob.glob(f"data_dukas/{name}_fill_1m.csv.gz") + glob.glob(f"data_dukas/{name}_20??_1m.csv.gz")))
+    d = pd.concat([pd.read_csv(f, usecols=["ts", "close"]) for f in fs])
     d["ts"] = pd.to_datetime(d.ts, utc=True).dt.tz_convert(NY); return d.drop_duplicates("ts").set_index("ts").sort_index().close
 
 def vix_expiries(y0=2020, y1=2026):
