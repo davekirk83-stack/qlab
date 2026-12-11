@@ -642,3 +642,17 @@ IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-09 New York
 Note on ig_demo 9 Dec (demo only, no live money): trades.csv adds `2026-12-09T20:37:34 → 2026-12-10T00:01:43, side +1, paper_entry nan, IG 26437.6 → 26955.8, +518.2 pts, ig_limit` with no Ignition signal behind it (no 20:37 UTC BUY in signals.csv) — same cross-booking pattern as 7–8 Dec. Excluded from slippage (no signal close).
 
 Running tally (from 2026-11-05, through 9 Dec): ig_demo agree 2/79, mean slippage -0.46 pts over 5 fills; ig_live agree 1/77 by script (2/78 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/156 by script (4/157 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
+
+## 2026-12-10 (NY day) — checked 2026-12-11 ~09:05 UTC
+`data_nq_cache/nq_5m.csv` still ends 2026-12-09 21:10 UTC at ~08:50 UTC, again after waiting 10 min and pulling, and at 09:04 UTC. No "paper books" commit yet today (last: 10 Dec 08:45 UTC). 10 Dec cannot be compared; re-run `python src/ig_vs_paper.py 2026-12-10 ig_demo|ig_live` once the bars land.
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-10 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-10 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+```
+IG side from signals.csv (10 Dec NY day): ig_demo 4 signals: 22:05/22:30/22:35/22:50 UTC SELLs 25898.5–25953.7, all wide_spread; none taken. ig_live 4 signals: 22:05/22:30/22:35/22:40 UTC SELLs 25896.0–25951.8, all drift_pause; none taken. No new live fills (ig_live trades.csv has no 10–11 Dec rows). ig_live last_error.txt unchanged since 23 Nov (stale).
+
+Note on ig_demo (demo only, no live money): last_error.txt was rewritten 11 Dec 07:25 UTC — `TypeError: 'NoneType' object is not subscriptable` at ig_runner.py:447 `check_closed_by_ig` (`self.pos["deal_id"]` with pos None). trades.csv adds rows with no Ignition signal behind them and paper_entry nan, all closed by `cap`: 10 Dec 02:00 UTC SELL -108.3, 10 Dec 18:04 UTC BUY 26134.6 → 25906.4 -228.2, 11 Dec 01:46 UTC SELL -40.1 — same cross-booking pattern as 7–9 Dec. Excluded from slippage (no signal close).
+
+Running tally (from 2026-11-05, through 9 Dec — unchanged, 10 Dec not yet comparable): ig_demo agree 2/79, mean slippage -0.46 pts over 5 fills; ig_live agree 1/77 by script (2/78 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/156 by script (4/157 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
