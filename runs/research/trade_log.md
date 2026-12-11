@@ -104,3 +104,14 @@ Today's lesson: the coil 50-point fixed stop took out a long just before a 200-p
 - Account (us_close 20:40): £390.30, all books −£109.00; ledgers −£115.23, gap £6.23 within tolerance (open IBS US 500 long). ignition, wvb, TPS still paused (no new pause). Live +£10.26 today from spike; demo −£1.97 on 4 trades.
 
 Today's lesson: spike's two US-open shorts kept 93–96% of their best and made the live book's best day (+£10.26); its NQ time exit at 130 min left another 110 points, worth a backtest of a trail instead of the fixed time exit — no winner turned loser today.
+
+## 2026-12-11 (Fri)
+- LIVE IBS US 500 long (first live IBS trade, opened 4 Dec US close 20:40) | −205.8 pts / −£2.06 (5-day time exit) | best +25.5 on 7 Dec, worst −298 → not a winner turned loser; it was under water nearly all week | 2h after: about −17 in the 15 min of bars left → exit fine.
+- DEMO ignition NQ long (opened 10 Dec 18:02 US afternoon) | −97.5 / −£0.97 (time cap 10:25) | best +48.7 within 5 min (half the final loss), worst −522 | 2h after: +40 → cap exit near the low but held through a much deeper drop.
+- DEMO coil NQ long | 15:25 US open | +68.9 / +£0.69 (trail stop 15:32) | best +96.4, kept 71% | 2h after: +155 more → trail took it out far too early (again, as on 9 Dec).
+- DEMO score NQ long | 15:55 US | +1.2 / +£0.01 (IG stop 16:05) | best +41.1, kept 3% | 2h after: +144 → stopped out flat just before a big rise.
+- DEMO coil NQ long | 16:25 US | +63.2 / +£0.63 (trail stop 16:34) | best +90.7, kept 70% | 2h after: −27.5 → good exit.
+- DEMO wvb NQ long | 16:25 US | −152.1 / −£1.52 (cash close 21:00) | best +53.2 (35% of final loss), worst −204 → not a winner turned loser | post-exit not measurable yet.
+- Account (us_close 20:40): £391.65, all books −£107.64; ledgers −£114.09, gap £6.45 within tolerance (no positions open now). ignition, wvb, TPS still paused (no new pause). CON and TT checked at the close, no entry. Demo −£1.16 on 5 trades.
+
+Today's lesson: the coil trail again cut a long at +69 that ran another 155 points, and score was stopped flat before a 144-point rise — two more cases for the ATR-scaled stop/trail test queued for coil; no winner turned loser today.
