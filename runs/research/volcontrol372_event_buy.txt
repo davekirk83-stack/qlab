@@ -1,0 +1,26 @@
+runs/research/volcontrol372/spx_buy_trades.csv: trades 1334 mean -2.47 sum -3290 monthly t -1.02 | halves split at 2014-06-20
+  CPI     : event n   50 mean   +17.75 | rest n  1284 mean   -3.25 | halves: +nan vs -6.7, +17.7 vs +0.4 | worse in both halves: no | sitting out: sum -4178, monthly t -1.30
+  FOMC    : event n   27 mean    -7.80 | rest n  1307 mean   -2.36 | halves: +nan vs -6.7, -7.8 vs +2.1 | worse in both halves: no | sitting out: sum -3080, monthly t -0.97
+  Payrolls: event n   50 mean    +2.04 | rest n  1284 mean   -2.64 | halves: +nan vs -6.7, +2.0 vs +1.7 | worse in both halves: no | sitting out: sum -3392, monthly t -1.08
+  Any     : event n  126 mean    +5.13 | rest n  1208 mean   -3.26 | halves: +nan vs -6.7, +5.1 vs +0.9 | worse in both halves: no | sitting out: sum -3937, monthly t -1.30
+
+EX-ANTE (event on the entry day or within the next 2 trading days; decided when the trade is opened):
+  CPI     : n   74 mean   +15.83 | rest n  1260 mean   -3.54 | halves: +nan vs -6.7, +15.8 vs -0.0 | worse in both: no | sitting out: sum -4462, monthly t -1.39
+  FOMC    : n   44 mean    -4.74 | rest n  1290 mean   -2.39 | halves: +nan vs -6.7, -4.7 vs +2.2 | worse in both: no | sitting out: sum -3082, monthly t -0.98
+  Payrolls: n   78 mean    +6.84 | rest n  1256 mean   -3.04 | halves: +nan vs -6.7, +6.8 vs +1.0 | worse in both: no | sitting out: sum -3824, monthly t -1.22
+  Any     : n  188 mean    +6.75 | rest n  1146 mean   -3.98 | halves: +nan vs -6.7, +6.7 vs -0.2 | worse in both: no | sitting out: sum -4559, monthly t -1.52
+
+CALENDAR MONTHS (n, mean; first half / second half means):
+   1: n   92 mean  -17.40 sum  -1601 |   -12.1 /   -24.0   <- negative in both halves
+   2: n   90 mean  -13.31 sum  -1198 |   -25.1 /    +1.4
+   3: n   99 mean  -12.27 sum  -1214 |   -10.8 /   -14.4   <- negative in both halves
+   4: n  122 mean   -3.13 sum   -382 |    -3.0 /    -3.3   <- negative in both halves
+   5: n  108 mean   +0.80 sum    +87 |    -5.0 /    +7.3
+   6: n  124 mean   +6.55 sum   +813 |    +0.4 /   +11.4
+   7: n  117 mean   +7.58 sum   +886 |    -7.8 /   +19.4
+   8: n  120 mean  -11.15 sum  -1338 |   -19.5 /    -2.3   <- negative in both halves
+   9: n  116 mean   -9.01 sum  -1045 |   -11.1 /    -7.4   <- negative in both halves
+  10: n  102 mean   +6.47 sum   +660 |    -0.4 /   +12.8
+  11: n  114 mean  +11.79 sum  +1344 |   +14.2 /    +9.9
+  12: n  130 mean   -2.32 sum   -301 |    -0.6 /    -4.4   <- negative in both halves
+ENTRY WEEKDAY (n, mean): {'Mon': (269, np.float64(-9.8)), 'Tue': (242, np.float64(1.0)), 'Wed': (295, np.float64(7.1)), 'Thu': (267, np.float64(-1.6)), 'Fri': (261, np.float64(-9.9))}

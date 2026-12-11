@@ -1,0 +1,71 @@
+== PRIMARY SPX ==
+--- SPX TRAIN 2000-12
+unconditional long                 n  2747 net   -3.23bp t -1.25 hit  51% worst   -950.4
+BUY leg (long)                     n   599 net   -7.34bp t -1.76 hit  48% worst   -551.8 | vs unconditional long  -3.23:  -4.12
+SELL leg (short)                   n   584 net   -8.46bp t -1.93 hit  40% worst   -529.1
+SELL fade (long) [post-hoc]        n   584 net   +2.79bp t +0.64 hit  56% worst   -455.0 | vs unconditional long  -3.23:  +6.02
+--- SPX TEST 2013-26
+unconditional long                 n  3501 net   +0.35bp t +0.19 hit  52% worst  -1283.8
+BUY leg (long)                     n   735 net   +1.51bp t +0.54 hit  53% worst   -362.7 | vs unconditional long  +0.35:  +1.16
+SELL leg (short)                   n   744 net   -2.56bp t -0.57 hit  46% worst   -889.6
+SELL fade (long) [post-hoc]        n   744 net   -3.13bp t -0.69 hit  50% worst  -1283.8 | vs unconditional long  +0.35:  -3.48
+--- SPX TEST A 2013-19
+unconditional long                 n  1762 net   +0.26bp t +0.14 hit  51% worst   -425.7
+BUY leg (long)                     n   400 net   -0.82bp t -0.26 hit  49% worst   -309.6 | vs unconditional long  +0.26:  -1.08
+SELL leg (short)                   n   396 net   -2.64bp t -0.57 hit  47% worst   -485.5
+SELL fade (long) [post-hoc]        n   396 net   -3.01bp t -0.65 hit  49% worst   -425.7 | vs unconditional long  +0.26:  -3.28
+--- SPX TEST B 2020-26
+unconditional long                 n  1739 net   +0.44bp t +0.14 hit  52% worst  -1283.8
+BUY leg (long)                     n   335 net   +4.29bp t +0.88 hit  58% worst   -362.7 | vs unconditional long  +0.44:  +3.85
+SELL leg (short)                   n   348 net   -2.47bp t -0.30 hit  46% worst   -889.6
+SELL fade (long) [post-hoc]        n   348 net   -3.27bp t -0.40 hit  50% worst  -1283.8 | vs unconditional long  +0.44:  -3.71
+TEST SPX gross next-night mean by F quintile (bp, 0 = biggest sells): 0:+0.3 1:+3.6 2:+2.6 3:+11.4 4:+5.3
+TEST SPX by year, BUY leg net bp (n): {2013: (np.float64(-1.1), 47), 2014: (np.float64(2.3), 53), 2015: (np.float64(3.7), 57), 2016: (np.float64(-7.5), 69), 2017: (np.float64(-1.3), 55), 2018: (np.float64(-7.2), 53), 2019: (np.float64(5.5), 66), 2020: (np.float64(14.8), 46), 2021: (np.float64(5.4), 58), 2022: (np.float64(-14.7), 29), 2023: (np.float64(6.1), 59), 2024: (np.float64(-5.7), 49), 2025: (np.float64(19.1), 53), 2026: (np.float64(-5.4), 41)}
+TEST SPX by year, SELL leg net bp (n): {2013: (np.float64(-4.0), 60), 2014: (np.float64(-5.0), 69), 2015: (np.float64(14.1), 56), 2016: (np.float64(0.5), 46), 2017: (np.float64(-18.3), 53), 2018: (np.float64(-14.1), 57), 2019: (np.float64(9.2), 55), 2020: (np.float64(25.5), 33), 2021: (np.float64(-31.1), 59), 2022: (np.float64(19.7), 38), 2023: (np.float64(5.3), 52), 2024: (np.float64(-8.9), 64), 2025: (np.float64(19.3), 49), 2026: (np.float64(-23.8), 53)}
+
+== CONFIRMATION (whole period 2000-2026, frozen parameters) ==
+--- NDX whole period
+unconditional long                 n  6248 net   +0.40bp t +0.22 hit  53% worst  -1307.6
+BUY leg (long)                     n  1474 net   -0.72bp t -0.22 hit  53% worst   -637.8 | vs unconditional long  +0.40:  -1.12
+SELL leg (short)                   n  1452 net   -7.38bp t -1.98 hit  44% worst   -961.2
+SELL fade (long) [post-hoc]        n  1452 net   +1.65bp t +0.44 hit  53% worst  -1307.6 | vs unconditional long  +0.40:  +1.25
+--- DJI whole period
+unconditional long                 n  6248 net   -1.62bp t -1.13 hit  51% worst  -1391.4
+BUY leg (long)                     n  1317 net   -2.36bp t -1.00 hit  49% worst   -428.1 | vs unconditional long  -1.62:  -0.74
+SELL leg (short)                   n  1317 net   -4.90bp t -1.63 hit  44% worst   -896.5
+SELL fade (long) [post-hoc]        n  1317 net   -0.81bp t -0.27 hit  53% worst  -1391.4 | vs unconditional long  -1.62:  +0.81
+--- RUT whole period
+unconditional long                 n  6248 net   -1.44bp t -0.75 hit  52% worst  -1547.2
+BUY leg (long)                     n  1271 net   -0.33bp t -0.09 hit  51% worst   -738.3 | vs unconditional long  -1.44:  +1.11
+SELL leg (short)                   n  1283 net   -3.68bp t -0.90 hit  46% worst   -749.4
+SELL fade (long) [post-hoc]        n  1283 net   -1.99bp t -0.49 hit  52% worst  -1547.2 | vs unconditional long  -1.44:  -0.55
+--- DAX whole period
+unconditional long                 n  6315 net   -1.71bp t -0.98 hit  52% worst  -1308.9
+BUY leg (long)                     n  1362 net   -1.49bp t -0.47 hit  52% worst   -750.6 | vs unconditional long  -1.71:  +0.22
+SELL leg (short)                   n  1352 net   -2.28bp t -0.67 hit  47% worst  -1081.2
+SELL fade (long) [post-hoc]        n  1352 net   -3.39bp t -0.99 hit  51% worst   -835.0 | vs unconditional long  -1.71:  -1.68
+--- FTSE whole period
+unconditional long                 n  6279 net   -3.09bp t -2.20 hit  51% worst  -1154.6
+BUY leg (long)                     n  1328 net   -2.90bp t -1.18 hit  50% worst   -571.0 | vs unconditional long  -3.09:  +0.19
+SELL leg (short)                   n  1344 net   -1.12bp t -0.39 hit  46% worst   -795.2
+SELL fade (long) [post-hoc]        n  1344 net   -4.58bp t -1.57 hit  51% worst   -807.1 | vs unconditional long  -3.09:  -1.49
+--- CAC whole period
+unconditional long                 n  6359 net   -3.27bp t -1.94 hit  50% worst  -1313.3
+BUY leg (long)                     n  1392 net   -0.76bp t -0.27 hit  51% worst   -490.1 | vs unconditional long  -3.27:  +2.51
+SELL leg (short)                   n  1370 net   +0.81bp t +0.24 hit  49% worst   -923.6
+SELL fade (long) [post-hoc]        n  1370 net   -6.52bp t -1.94 hit  48% worst   -883.6 | vs unconditional long  -3.27:  -3.26
+--- N225 whole period
+unconditional long                 n  6069 net   -1.37bp t -0.73 hit  51% worst  -1330.7
+BUY leg (long)                     n  1247 net   -6.33bp t -1.85 hit  49% worst   -763.2 | vs unconditional long  -1.37:  -4.95
+SELL leg (short)                   n  1284 net   -6.39bp t -1.49 hit  45% worst  -1325.0
+SELL fade (long) [post-hoc]        n  1284 net   +0.55bp t +0.13 hit  53% worst  -1330.7 | vs unconditional long  -1.37:  +1.93
+BUY leg beats unconditional on 4 of 7 confirmation markets
+
+== SENSITIVITY (SPX TEST): vol window 63d, hold 3d ==
+win63 unconditional                n  3501 net   +0.35bp t +0.19 hit  52% worst  -1283.8
+win63 BUY                          n   744 net   -2.65bp t -0.94 hit  51% worst   -445.4 | vs unconditional long  +0.35:  -3.00
+win63 SELL short                   n   770 net   -2.45bp t -0.51 hit  46% worst   -889.6
+hold3 unconditional                n  3499 net   +4.05bp t +1.38 hit  56% worst  -1399.0
+hold3 BUY                          n   735 net   +3.18bp t +0.65 hit  55% worst   -942.8 | vs unconditional long  +4.05:  -0.87
+hold3 SELL short                   n   744 net   -6.29bp t -0.88 hit  40% worst   -728.9
+trade lists written to runs/research/volcontrol372
