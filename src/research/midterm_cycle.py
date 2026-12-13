@@ -53,7 +53,9 @@ def run(f, label):
     ex = m.w12 - unc; t = ex.mean() / (ex.std(ddof=1) / np.sqrt(len(ex)))
     print(f"  midterm minus unconditional: {ex.mean()*100:+.1f}pp  t {t:+.2f} | minus other-3-phases mean: {(m.w12.mean()-D[D.phase!=2].w12.mean())*100:+.1f}pp")
     for lo, hi, nm in ((1930, 1974, "A"), (1978, 2022, "B")):
-        Dh = D[(D.index >= lo) & (D.index <= hi)]; rk = Dh.groupby("phase").w12.mean().rank(ascending=False)
+        Dh = D[(D.index >= lo) & (D.index <= hi)]
+        if (Dh.phase == 2).sum() == 0: print(f"  half {nm}: no midterm events in this series"); continue
+        rk = Dh.groupby("phase").w12.mean().rank(ascending=False)
         print(f"  half {nm}: phase means {dict((names[p][:8], round(v*100,1)) for p, v in Dh.groupby('phase').w12.mean().items())} midterm rank {int(rk[2])}/4")
     print("  MIDTERM events (year: W12 / W6):", "  ".join(f"{y}:{r.w12*100:+.0f}/{r.w6*100:+.0f}" for y, r in m.iterrows()))
     e = elec(2026); i0 = c.index.searchsorted(e); print(f"  2026 window so far: entry {c.index[i0].date()} {c.iloc[i0]:.0f} -> last {c.index[-1].date()} {c.iloc[-1]:.0f} = {(c.iloc[-1]/c.iloc[i0]-1)*100:+.1f}% (incomplete)")

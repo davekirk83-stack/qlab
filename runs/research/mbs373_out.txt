@@ -1,0 +1,39 @@
+=== PRIMARY (proxy from DGS10 yields), H=5, thr=1.5 ===
+PRE-MBS 1962-89                n  332 (L 148/S 184) | net    +8.1bp hit  51% t +1.19 worst  -703.3 | excess    +9.4bp | L net   +24.6 S net    -5.2
+TRAIN 1990-2009                n  282 (L 149/S 133) | net    -9.6bp hit  50% t -1.45 worst  -495.3 | excess    -8.3bp | L net   -10.2 S net    -8.9
+TEST 2010-26                   n  216 (L 101/S 115) | net   -10.6bp hit  45% t -1.50 worst  -380.3 | excess    -9.1bp | L net   -14.8 S net    -6.9
+TEST A 2010-17                 n   92 (L 39/S 53) | net    -9.2bp hit  40% t -0.88 worst  -241.7 | excess    -7.2bp | L net    -9.9 S net    -8.7
+TEST B 2018-26                 n  124 (L 62/S 62) | net   -11.6bp hit  49% t -1.22 worst  -380.3 | excess   -10.1bp | L net   -17.8 S net    -5.4
+
+=== TEST by year (net bp per trade, n) ===
+2010:-8(13) 2011:+2(11) 2012:-67(7) 2013:-11(16) 2014:-37(11) 2015:+18(14) 2016:+13(12) 2017:-16(8) 2018:-28(14) 2019:-2(15) 2020:-5(7) 2021:-25(15) 2022:+5(24) 2023:-11(11) 2024:-2(14) 2025:-47(8) 2026:-13(16)
+
+=== DOSE (TEST, |z| bins) ===
+|z| in [1.5,2.0)               n  152 (L 69/S 83) | net   -11.7bp hit  45% t -1.52 worst  -242.7 | excess   -10.2bp | L net   -24.9 S net    -0.7
+|z| in [2.0,2.5)               n   41 (L 22/S 19) | net    -8.7bp hit  44% t -0.48 worst  -190.7 | excess    -7.1bp | L net   +23.3 S net   -45.7
+|z| in [2.5,99)                n   23 (L 10/S 13) | net    -6.8bp hit  48% t -0.23 worst  -380.3 | excess    -5.4bp | L net   -28.2 S net    +9.6
+
+=== SENSITIVITY (TEST) ===
+H=1 thr=1.0                    n  827 (L 399/S 428) | net    -2.6bp hit  44% t -1.48 worst  -212.9 | excess    -1.1bp | L net    -2.1 S net    -3.1
+H=1 thr=1.5                    n  371 (L 168/S 203) | net    -3.2bp hit  42% t -1.14 worst  -208.7 | excess    -1.7bp | L net    -3.8 S net    -2.7
+H=1 thr=2.0                    n  161 (L 74/S 87) | net    -0.0bp hit  50% t -0.01 worst  -208.7 | excess    +1.4bp | L net    +1.9 S net    -1.7
+H=3 thr=1.0                    n  531 (L 261/S 270) | net    -5.8bp hit  47% t -1.60 worst  -279.8 | excess    -4.3bp | L net    -5.1 S net    -6.4
+H=3 thr=1.5                    n  267 (L 124/S 143) | net    -5.3bp hit  48% t -1.00 worst  -402.5 | excess    -3.8bp | L net   -10.1 S net    -1.2
+H=3 thr=2.0                    n  119 (L 54/S 65) | net   -15.5bp hit  44% t -1.74 worst  -402.5 | excess   -14.0bp | L net    -2.9 S net   -25.9
+H=5 thr=1.0                    n  414 (L 204/S 210) | net    -6.4bp hit  47% t -1.35 worst  -339.3 | excess    -5.0bp | L net    -4.4 S net    -8.4
+H=5 thr=1.5                    n  216 (L 101/S 115) | net   -10.6bp hit  45% t -1.50 worst  -380.3 | excess    -9.1bp | L net   -14.8 S net    -6.9
+H=5 thr=2.0                    n  103 (L 47/S 56) | net    -5.9bp hit  44% t -0.48 worst  -380.3 | excess    -4.4bp | L net   +10.3 S net   -19.5
+H=10 thr=1.0                   n  274 (L 137/S 137) | net    +4.7bp hit  53% t +0.55 worst  -485.8 | excess    +6.2bp | L net    -1.7 S net   +11.1
+H=10 thr=1.5                   n  174 (L 83/S 91) | net    -4.3bp hit  48% t -0.40 worst  -331.9 | excess    -2.9bp | L net    +0.2 S net    -8.3
+H=10 thr=2.0                   n   89 (L 38/S 51) | net    +5.9bp hit  51% t +0.39 worst  -331.9 | excess    +7.2bp | L net   +41.6 S net   -20.6
+
+=== CONFIRMATION: TNOTE actual futures prices (roll windows dropped), same signal days/sides ===
+TNOTE 2000-2026 all            n  256 (L 128/S 128) | net    -9.6bp hit  46% t -1.70 worst  -504.7 | excess    -8.1bp | L net    -7.5 S net   -11.7
+TNOTE TRAIN 2000-09            n  101 (L 51/S 50) | net    -7.5bp hit  53% t -0.69 worst  -504.7 | excess    -6.0bp | L net    +3.0 S net   -18.1
+TNOTE TEST 2010-26             n  155 (L 77/S 78) | net   -11.0bp hit  42% t -1.81 worst  -297.5 | excess    -9.5bp | L net   -14.4 S net    -7.5
+TNOTE TEST A 2010-17           n   64 (L 30/S 34) | net    -9.6bp hit  39% t -1.06 worst  -210.4 | excess    -8.0bp | L net    -7.1 S net   -11.9
+TNOTE TEST B 2018-26           n   91 (L 47/S 44) | net   -11.9bp hit  44% t -1.47 worst  -297.5 | excess   -10.3bp | L net   -19.1 S net    -4.2
+IEF 2016-26 (judge EXCESS)     n  143 (L 66/S 77) | net   -11.0bp hit  45% t -1.44 worst  -321.6 | excess    -9.3bp | L net   -12.5 S net    -9.7
+
+(proxy trade list for TEST 2010-26 written to runs/research/mbs373/trades_proxy.csv)
+(checker373a: own code runs/research/checker373a/chk.py; confirms every sign; TEST rule net -11.1bp n217; fade +8.1bp t1.15 but only +2.7bp if a signal on the exit day is ignored.)
