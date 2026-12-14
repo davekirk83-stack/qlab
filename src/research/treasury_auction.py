@@ -87,11 +87,17 @@ def main():
         T = leg_trades(cr, d10, leg); T = T[[not roll_touch(a, b) for a, b in zip(T.t0, T.t1)]]
         for k in ("TEST 2010-26", "TEST A 2010-17", "TEST B 2018-26"): lo, hi = PER[k]; res[(leg, "TN" + k)] = summ(inper(T, lo, hi), bmean(cr, 3, lo, hi), f"{leg} TNOTE {k}")
         Ti = leg_trades(er, d10, leg); res[(leg, "IEF")] = summ(inper(Ti, "2016-01-01", "2026-12-10"), bmean(er, 3, "2016-01-01", "2026-12-10"), f"{leg} IEF 2016-26 (excess)")
+    print("\n=== POST-HOC EXTRAS (added after the first run, labelled; not part of the registered marks) ===")
+    a = pd.read_csv("data_macro/treasury_auctions.csv", parse_dates=["auctionDate"])
+    for nm, pre in (("2Y", "2-Year"), ("5Y", "5-Year"), ("7Y", "7-Year"), ("3Y", "3-Year")):
+        ds = sorted(set(a[a.term.str.startswith(pre)].auctionDate)); T = leg_trades(r10, ds, "PRE"); summ(inper(T, "2010-01-01", "2026-12-10"), bmean(r10, 3, "2010-01-01", "2026-12-10"), f"PRE leg on {nm} auction dates (10y proxy)")
+    pos = {d: i for i, d in enumerate(r10.index)}; ev = [d for d in d10 if d >= pd.Timestamp("2010-01-01") and d in pos]
+    prof = pd.DataFrame({k: pd.Series([r10.iloc[pos[d] + k] * 1e4 if 0 <= pos[d] + k < len(r10) else np.nan for d in ev]) for k in range(-8, 9)}); print("mean daily proxy return (bp of price) by day relative to A, TEST 10Y family:"); print(" ".join(f"{k:+d}:{prof[k].mean():+.1f}" for k in prof.columns)); print(" t:", " ".join(f"{k:+d}:{prof[k].mean()/prof[k].std()*np.sqrt(len(prof[k])):+.1f}" for k in prof.columns))
     print("\n=== MARKS (TEST unless stated) ===")
     for leg in ("PRE", "POST"):
         g = lambda k, j: res[(leg, k)][j] if res.get((leg, k)) else np.nan
         M1 = g("TEST 2010-26", 0) > 0 and g("TEST A 2010-17", 0) > 0 and g("TEST B 2018-26", 0) > 0
-        M2 = all(g(k, 1) > 0 for k in ("TRAIN 1990-2009", "TEST 2010-26", "TEST A 2010-17", "TEST B 2018-26")) and g("TEST 2010-26", 1) > max(g("plac+10", 1), g("plac-10", 1))
+        M2 = all(g(k, 1) > 0 for k in ("TRAIN 1990-2009", "TEST 2010-26", "TEST A 2010-17", "TEST B 2018-26")) and g("TEST 2010-26", 1) > max(g("plac10", 1), g("plac-10", 1))
         M3 = g("TNTEST 2010-26", 0) > 0 and g("IEF", 1) > 0 and g("30Y", 0) > 0
         print(f"{leg}: M1 money {M1} | M2 specific {M2} | M3 confirm {M3}")
 if __name__ == "__main__": main()

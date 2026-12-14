@@ -1,0 +1,63 @@
+10Y family auctions 358 (1980-05-07..2026-12-08), 30Y family 295; observed in DGS10: 358
+
+=== PRE LEG, 10Y family, DGS10 proxy ===
+PRE-1990                           n   39 | net    +5.0bp hit  59% t +0.21 worst  -480.9 | gross    +6.5 | excess    +5.5bp
+TRAIN 1990-2009                    n  114 | net   +11.0bp hit  52% t +1.41 worst  -183.3 | gross   +12.5 | excess   +14.5bp
+TEST 2010-26                       n  205 | net   +16.1bp hit  60% t +2.89 worst  -242.9 | gross   +17.6 | excess   +17.2bp
+TEST A 2010-17                     n   96 | net    +7.1bp hit  58% t +0.85 worst  -242.9 | gross    +8.6 | excess   +10.6bp
+TEST B 2018-26                     n  109 | net   +24.1bp hit  62% t +3.26 worst  -157.7 | gross   +25.6 | excess   +22.9bp
+ by TEST year (net bp, n): 2010:+7(12) 2011:-24(12) 2012:+15(12) 2013:+32(12) 2014:-12(12) 2015:+8(12) 2016:+17(12) 2017:+15(12) 2018:+26(12) 2019:+24(13) 2020:+18(12) 2021:+24(12) 2022:+52(12) 2023:+2(12) 2024:+25(13) 2025:+37(11) 2026:+8(12)
+ PLACEBO shift +10: TEST placebo +10                   n  204 | net   -10.6bp hit  46% t -2.32 worst  -269.3 | gross    -9.1 | excess    -9.6bp
+ PLACEBO shift -10: TEST placebo -10                   n  204 | net   -14.1bp hit  39% t -2.64 worst  -402.5 | gross   -12.6 | excess   -13.0bp
+ -- refunding vs reopening (TEST):
+refunding (Feb/May/Aug/Nov new)    n   68 | net   +20.4bp hit  63% t +1.78 worst  -242.9 | gross   +21.9 | excess   +21.4bp
+reopenings                         n  137 | net   +14.0bp hit  59% t +2.28 worst  -216.2 | gross   +15.5 | excess   +15.1bp
+ 30Y family (PRE), DGS30 proxy:
+30Y TEST 2010-26                   n  204 | net   +32.5bp hit  53% t +2.73 worst  -511.4 | gross   +34.0 | excess   +34.2bp
+30Y TRAIN 1990-2009                n   54 | net   +28.0bp hit  61% t +1.54 worst  -462.7 | gross   +29.5 | excess   +32.8bp
+
+=== POST LEG, 10Y family, DGS10 proxy ===
+PRE-1990                           n   39 | net    -1.0bp hit  38% t -0.04 worst  -211.4 | gross    +0.5 | excess    +1.6bp
+TRAIN 1990-2009                    n  114 | net   +21.1bp hit  64% t +2.95 worst  -200.0 | gross   +22.6 | excess   +20.6bp
+TEST 2010-26                       n  204 | net    +0.7bp hit  54% t +0.12 worst  -339.1 | gross    +2.2 | excess    +2.6bp
+TEST A 2010-17                     n   96 | net    +6.8bp hit  60% t +0.95 worst  -196.3 | gross    +8.3 | excess    +6.3bp
+TEST B 2018-26                     n  108 | net    -4.7bp hit  49% t -0.53 worst  -339.1 | gross    -3.2 | excess    -0.6bp
+ by TEST year (net bp, n): 2010:+8(12) 2011:+9(12) 2012:+7(12) 2013:+22(12) 2014:+41(12) 2015:-4(12) 2016:-36(12) 2017:+7(12) 2018:+14(12) 2019:-11(13) 2020:+46(12) 2021:+5(12) 2022:-42(12) 2023:-5(12) 2024:-12(12) 2025:-21(12) 2026:-18(11)
+ PLACEBO shift +10: TEST placebo +10                   n  204 | net    +6.1bp hit  49% t +1.20 worst  -165.1 | gross    +7.6 | excess    +8.0bp
+ PLACEBO shift -10: TEST placebo -10                   n  204 | net   +10.3bp hit  56% t +2.12 worst  -147.9 | gross   +11.8 | excess   +12.3bp
+ -- refunding vs reopening (TEST):
+refunding (Feb/May/Aug/Nov new)    n   68 | net    -7.0bp hit  49% t -0.72 worst  -173.8 | gross    -5.5 | excess    -5.0bp
+reopenings                         n  136 | net    +4.5bp hit  57% t +0.63 worst  -339.1 | gross    +6.0 | excess    +6.5bp
+ 30Y family (POST), DGS30 proxy:
+30Y TEST 2010-26                   n  203 | net    +8.7bp hit  53% t +0.80 worst  -506.1 | gross   +10.2 | excess   +10.0bp
+30Y TRAIN 1990-2009                n   54 | net   +21.7bp hit  63% t +1.13 worst  -359.0 | gross   +23.2 | excess   +19.8bp
+
+=== SENSITIVITY (TEST, 10Y proxy) ===
+PRE A-6->A-1                       n  205 | net   +18.3bp hit  60% t +2.53 worst  -410.2 | gross   +19.8 | excess   +19.0bp
+PRE A-2->A-1                       n  205 | net    +5.9bp hit  55% t +1.87 worst  -180.1 | gross    +7.4 | excess    +7.3bp
+POST A+0->A+1                      n  205 | net    +1.5bp hit  49% t +0.43 worst  -152.3 | gross    +3.0 | excess    +3.2bp
+POST A+0->A+2                      n  205 | net    +2.0bp hit  51% t +0.43 worst  -178.6 | gross    +3.5 | excess    +3.8bp
+POST A+0->A+5                      n  204 | net    -5.1bp hit  51% t -0.71 worst  -339.3 | gross    -3.6 | excess    -2.9bp
+
+=== CONFIRMATION: TNOTE actual futures (roll windows dropped) and IEF (excess) ===
+PRE TNOTE TEST 2010-26             n  202 | net    +6.2bp hit  56% t +1.50 worst  -176.8 | gross    +7.7 | excess    +7.3bp
+PRE TNOTE TEST A 2010-17           n   96 | net    -4.6bp hit  50% t -0.76 worst  -176.8 | gross    -3.1 | excess    -1.9bp
+PRE TNOTE TEST B 2018-26           n  106 | net   +16.0bp hit  61% t +2.92 worst  -112.6 | gross   +17.5 | excess   +15.7bp
+PRE IEF 2016-26 (excess)           n  132 | net   +16.0bp hit  60% t +2.90 worst  -134.4 | gross   +17.5 | excess   +18.9bp
+POST TNOTE TEST 2010-26            n  161 | net    +0.7bp hit  54% t +0.14 worst  -240.2 | gross    +2.2 | excess    +2.6bp
+POST TNOTE TEST A 2010-17          n   75 | net    +5.8bp hit  60% t +1.04 worst  -141.9 | gross    +7.3 | excess    +6.1bp
+POST TNOTE TEST B 2018-26          n   86 | net    -3.8bp hit  49% t -0.48 worst  -240.2 | gross    -2.3 | excess    -0.5bp
+POST IEF 2016-26 (excess)          n  132 | net    -4.2bp hit  52% t -0.61 worst  -286.2 | gross    -2.7 | excess    -4.1bp
+
+=== POST-HOC EXTRAS (added after the first run, labelled; not part of the registered marks) ===
+PRE leg on 2Y auction dates (10y proxy) n  203 | net    -3.6bp hit  45% t -0.74 worst  -402.5 | gross    -2.1 | excess    -2.6bp
+PRE leg on 5Y auction dates (10y proxy) n  203 | net   -12.7bp hit  41% t -2.43 worst  -269.3 | gross   -11.2 | excess   -11.7bp
+PRE leg on 7Y auction dates (10y proxy) n  203 | net    -1.6bp hit  48% t -0.33 worst  -162.2 | gross    -0.1 | excess    -0.5bp
+PRE leg on 3Y auction dates (10y proxy) n  204 | net   +12.0bp hit  58% t +1.90 worst  -464.4 | gross   +13.5 | excess   +13.0bp
+mean daily proxy return (bp of price) by day relative to A, TEST 10Y family:
+-8:+10.4 -7:-0.1 -6:+2.2 -5:-2.0 -4:-0.1 -3:-2.0 -2:-8.1 -1:-7.4 +0:-2.1 +1:+3.0 +2:+0.5 +3:-1.1 +4:-3.9 +5:-1.9 +6:-0.5 +7:+6.6 +8:+1.9
+ t: -8:+3.5 -7:-0.0 -6:+0.7 -5:-0.6 -4:-0.0 -3:-0.5 -2:-2.5 -1:-2.3 +0:-0.7 +1:+0.9 +2:+0.2 +3:-0.3 +4:-1.2 +5:-0.6 +6:-0.2 +7:+2.2 +8:+0.7
+
+=== MARKS (TEST unless stated) ===
+PRE: M1 money True | M2 specific True | M3 confirm True
+POST: M1 money False | M2 specific False | M3 confirm False
