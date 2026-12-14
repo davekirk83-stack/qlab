@@ -1,9 +1,54 @@
 {
  "eq": 457.79979999999995,
  "start": "2026-11-10",
- "pos": [],
+ "pos": [
+  {
+   "book": "IBS",
+   "market": "NQ",
+   "deal_id": "DIAAAASN955NUAP",
+   "size": 0.01,
+   "entry_ig": 26107.5,
+   "entered": "2026-12-14",
+   "days": 0,
+   "stop_ig": 22163.2,
+   "k": 1.000427715780599,
+   "want": 0.01,
+   "risk": 0.0,
+   "side": 1,
+   "exception": true,
+   "risk_gbp": 39.44
+  },
+  {
+   "book": "CON",
+   "market": "US500",
+   "deal_id": "DIAAAASN94YSTBC",
+   "size": 0.01,
+   "entry_ig": 7012.42,
+   "entered": "2026-12-14",
+   "days": 0,
+   "stop_ig": 6283.72,
+   "k": 1.0004332258558908,
+   "want": 0.01,
+   "risk": 7.287000000000001,
+   "side": 1,
+   "sleeves": "Turnaround Tuesday"
+  },
+  {
+   "book": "TT",
+   "market": "US500",
+   "deal_id": "DIAAAASN95XAMB7",
+   "size": 0.01,
+   "entry_ig": 7012.42,
+   "entered": "2026-12-14",
+   "days": 0,
+   "stop_ig": 6780.42,
+   "k": 1.0004332258558908,
+   "want": 0.01,
+   "risk": 2.32,
+   "side": 1
+  }
+ ],
  "done": [
-  "us_close:2026-12-02",
   "eu_open:2026-12-03",
   "us_open:2026-12-03",
   "eu_close:2026-12-03",
@@ -32,7 +77,8 @@
   "eu_close:2026-12-11",
   "us_close:2026-12-11",
   "us_open:2026-12-14",
-  "eu_close:2026-12-14"
+  "eu_close:2026-12-14",
+  "us_close:2026-12-14"
  ],
  "day": "2026-12-14",
  "day_eq": 457.79979999999995,
@@ -44,10 +90,10 @@
   "day": "2026-12-14",
   "acc_day": 385.33,
   "cash_day": -0.71,
-  "acc": 384.61,
+  "acc": 384.12,
   "cash": -0.71
  },
- "pot_now": 390.93,
+ "pot_now": 390.44,
  "tps": {
   "open": 0,
   "day": "2026-12-14",

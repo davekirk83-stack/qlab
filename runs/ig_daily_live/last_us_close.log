@@ -1,12 +1,18 @@
-20:40:00 job us_close; daily sub-book £459.86, open positions 1
-20:40:01 switch_account: error.switch.accountId-must-be-different
-20:40:02 TPS book £+0.00 (realised -37.05, open +0.00); stop at -£20
-20:40:02 pot £391.65 (start £500, all books -107.64); entries on
-20:40:03 IBS NQ: IBS 0.80 -> no entry
-20:40:03 CON NQ: sleeves on: none
-20:40:03 TT NQ: no entry
-20:40:04 CLOSE IBS US500 5 days: 0.01/pt 7286.06 -> 7080.3 = £-2.06 (book £457.80)
-20:40:04 IBS US500: IBS 0.68 -> no entry
-20:40:04 CON US500: sleeves on: none
-20:40:04 TT US500: no entry
-20:40:05 done; book £457.80, open []
+20:40:00 job us_close; daily sub-book £457.80, open positions 0
+20:40:02 switch_account: error.switch.accountId-must-be-different
+20:40:03 TPS book £+0.00 (realised -37.05, open +0.00); stop at -£20
+20:40:03 pot £390.44 (start £500, all books -108.85); entries on
+20:40:04 IBS NQ: IBS 0.09 -> ENTRY
+20:40:04 IBS NQ: minimum 0.01/pt with the 5 ATR stop (3944 pts) risks £39.44 (10.1%) - allowed by the IBS exception (DK 4 Dec)
+20:40:04 OPEN IBS NQ 0.01/pt (counted at 0.0100/pt) at 26107.5 stop 22163.2
+20:40:04 CON NQ: sleeves on: Turnaround Tuesday
+20:40:04 fit: minimum 0.01/pt risks £15.78 even at 2 ATR (> 2%) — skip
+20:40:04 TT NQ: down Monday -> ENTRY
+20:40:04 fit: minimum 0.01/pt risks £13.69 even at 2 ATR (> 2%) — skip
+20:40:05 IBS US500: IBS 0.08 -> ENTRY
+20:40:05 SKIP IBS US500: already holding NQ (one US index at a time)
+20:40:05 CON US500: sleeves on: Turnaround Tuesday
+20:40:05 OPEN CON US500 0.01/pt (counted at 0.0100/pt) at 7012.4 stop 6283.7
+20:40:05 TT US500: down Monday -> ENTRY
+20:40:06 OPEN TT US500 0.01/pt (counted at 0.0100/pt) at 7012.4 stop 6780.4
+20:40:07 done; book £457.80, open [('IBS', 'NQ', 0.01), ('CON', 'US500', 0.01), ('TT', 'US500', 0.01)]
