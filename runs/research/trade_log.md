@@ -115,3 +115,13 @@ Today's lesson: spike's two US-open shorts kept 93–96% of their best and made 
 - Account (us_close 20:40): £391.65, all books −£107.64; ledgers −£114.09, gap £6.45 within tolerance (no positions open now). ignition, wvb, TPS still paused (no new pause). CON and TT checked at the close, no entry. Demo −£1.16 on 5 trades.
 
 Today's lesson: the coil trail again cut a long at +69 that ran another 155 points, and score was stopped flat before a 144-point rise — two more cases for the ATR-scaled stop/trail test queued for coil; no winner turned loser today.
+
+## 2026-12-14 (Mon)
+- LIVE noise NQ long | 15:00 US open | −72.2 pts / −£0.72 (band/TWAP stop, 55 min) | best +57.4 (80% of final loss, short of a winner turned loser), worst −113 | 2h after: −402 further down → stop saved a big loss.
+- LIVE noise NQ short | 17:30 US afternoon | −48.6 / −£0.49 (band/TWAP stop, 25 min) | never in profit (best −19.6) → straight to stop | 2h after: −39 further against → exit right.
+- DEMO range NQ long | 17:15 US afternoon | −136.5 / −£5.46 (regime exit, 205 min) | best +189.5 at 85 min → WINNER TURNED LOSER (demo) | 2h after: +20 → no recovery missed.
+- DEMO wvb NQ long | 14:35 US open | −444.4 / −£4.44 (IG stop, 160 min) | best +133.9 within 5 min (30% of final loss), worst −459 → not a winner turned loser | 2h after: +55.
+- DEMO coil x5 (01:18 −£0.50, 08:06 +£0.50, 10:30 +£0.37, 13:42 −£0.50, 17:28 +£0.64) | net +£0.51 | no excursion data from the script for coil.
+- Account (us_close 20:40): £390.44, all books −£108.85; ledgers −£115.30, gap £6.45 within tolerance (unchanged from Fri). ignition, wvb, TPS still paused (no new pause). Live −£1.21 today (noise); demo −£9.39 on 7 trades.
+
+Today's lesson: demo range's NQ long was +189 points up and gave it all back plus 136 on the regime exit — range has no profit lock once it is well up; worth testing a breakeven/trail after +1 ATR. Noise's live stops were small and both right (price kept going against).
