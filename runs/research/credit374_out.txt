@@ -1,0 +1,40 @@
+
+=== SHORT-WIDEN: signal days 198, trades 64 ===
+TRAIN 1986-2005                n   40 | net   -81.3bp hit  30% t -2.37 worst  -539.3 | gross   -78.3 | excess   -37.3bp
+TEST 2006-26                   n   24 | net    -6.1bp hit  33% t -0.13 worst  -277.3 | gross    -3.1 | excess   +36.4bp
+TEST A 2006-15                 n   14 | net   +58.7bp hit  50% t +0.93 worst  -277.3 | gross   +61.7 | excess   +84.2bp
+TEST B 2016-26                 n   10 | net   -96.8bp hit  10% t -1.59 worst  -271.6 | gross   -93.8 | excess   -38.6bp
+ TEST by year (net bp, n): 2006:-162(2) 2007:-67(1) 2010:+78(2) 2013:+336(2) 2014:-174(2) 2015:+147(5) 2018:-191(2) 2019:+97(2) 2020:-272(1) 2021:-17(2) 2023:-173(1) 2024:-180(1) 2025:-120(1)
+ -- confirmation, same US credit signals on other indices (TEST 2006+):
+  NDX                          n   24 | net   -63.4bp hit  42% t -0.95 worst  -619.8 | gross   -60.4 | excess    -0.6bp
+  DAX                          n   24 | net   -72.9bp hit  29% t -0.95 worst  -789.7 | gross   -69.9 | excess   -33.1bp
+  FTSE                         n   24 | net   +57.0bp hit  46% t +1.14 worst  -328.6 | gross   +60.0 | excess   +76.8bp
+  N225                         n   24 | net   -46.0bp hit  38% t -0.77 worst  -500.7 | gross   -43.0 | excess    -8.2bp
+ -- sensitivity (TEST):
+  thr 1.0                      n   57 | net    +3.3bp hit  46% t +0.10 worst  -393.6 | gross    +6.3 | excess   +45.8bp
+  thr 2.0                      n   11 | net   +27.5bp hit  36% t +0.37 worst  -215.6 | gross   +30.5 | excess   +70.0bp
+  H 5                          n   24 | net    +8.6bp hit  50% t +0.23 worst  -283.7 | gross   +11.6 | excess   +31.5bp
+  H 20                         n   19 | net   -93.9bp hit  21% t -1.34 worst  -642.2 | gross   -90.9 | excess   -11.6bp
+  no price filter              n   77 | net   -29.3bp hit  43% t -0.59 worst  -820.4 | gross   -26.3 | excess   +13.2bp
+
+=== LONG-TIGHTEN: signal days 72, trades 23 ===
+TRAIN 1986-2005                n   17 | net   +42.9bp hit  71% t +0.49 worst -1096.4 | gross   +45.9 | excess    +4.9bp
+TEST 2006-26                   n    6 | net  -283.3bp hit  50% t -0.99 worst -1224.1 | gross  -280.3 | excess  -319.7bp
+TEST A 2006-15                 n    2 | net  -563.1bp hit   0% t -1.02 worst -1115.2 | gross  -560.1 | excess  -582.6bp
+TEST B 2016-26                 n    4 | net  -143.3bp hit  75% t -0.39 worst -1224.1 | gross  -140.3 | excess  -195.5bp
+ TEST by year (net bp, n): 2009:-1115(1) 2011:-11(1) 2020:+58(1) 2022:-477(2) 2025:+324(1)
+ -- confirmation, same US credit signals on other indices (TEST 2006+):
+  NDX                          n    6 | net  -208.5bp hit  50% t -0.68 worst -1372.2 | gross  -205.5 | excess  -265.3bp
+  DAX                          n    6 | net  -298.8bp hit  50% t -0.89 worst -1568.0 | gross  -295.8 | excess  -332.7bp
+  FTSE                         n    6 | net  -175.3bp hit  67% t -0.79 worst -1063.7 | gross  -172.3 | excess  -189.2bp
+  N225                         n    6 | net   -44.9bp hit  50% t -0.18 worst  -882.0 | gross   -41.9 | excess   -76.8bp
+ -- sensitivity (TEST):
+  thr 1.0                      n   18 | net    -7.2bp hit  50% t -0.06 worst -1224.1 | gross    -4.2 | excess   -43.6bp
+  thr 2.0                      n    3 | net  -147.1bp hit  67% t -0.39 worst  -868.3 | gross  -144.1 | excess  -183.5bp
+  H 5                          n    8 | net  -108.0bp hit  50% t -0.70 worst  -930.9 | gross  -105.0 | excess  -124.9bp
+  H 20                         n    6 | net  -299.2bp hit  50% t -0.86 worst -1730.7 | gross  -296.2 | excess  -375.5bp
+  no price filter              n   62 | net   +17.3bp hit  63% t +0.46 worst -1224.1 | gross   +20.3 | excess   -19.1bp
+
+=== MARKS ===
+SHORT-WIDEN: M1 money False | M2 specific False | M3 confirm False
+LONG-TIGHTEN: M1 money False | M2 specific False | M3 confirm False

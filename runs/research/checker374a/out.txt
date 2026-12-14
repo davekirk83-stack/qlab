@@ -1,0 +1,54 @@
+dups 1 weekend 0 not in DGS10 0
+{2010: 12, 2011: 12, 2012: 12, 2013: 12, 2014: 12, 2015: 12, 2016: 12, 2017: 12, 2018: 12, 2019: 13, 2020: 12, 2021: 12, 2022: 12, 2023: 12, 2024: 12, 2025: 12, 2026: 12}
+[]
+TEST short net                     n= 205 mean=  16.12bp hit=0.60 t= 2.89 worst=  -242.9
+2010-17 short net                  n=  96 mean=   7.12bp hit=0.58 t= 0.85 worst=  -242.9
+2018-26 short net                  n= 109 mean=  24.05bp hit=0.62 t= 3.26 worst=  -157.7
+TRAIN short net                    n= 113 mean=  10.44bp hit=0.51 t= 1.33 worst=  -183.3
+TEST baseline short 3d mean bp 0.46  trade gross 17.62  excess(gross) 17.16  excess net 15.66
+2010-17 baseline short 3d mean bp -1.97  trade gross 8.62  excess(gross) 10.59  excess net 9.09
+2018-26 baseline short 3d mean bp 2.64  trade gross 25.55  excess(gross) 22.92  excess net 21.42
+TRAIN baseline short 3d mean bp -2.05  trade gross 11.94  excess(gross) 13.99  excess net 12.49
+TEST excess gross vs base          n= 205 mean=  17.16bp hit=0.60 t= 3.08 worst=  -241.9
+placebo shift +10                  n= 204 mean= -10.63bp hit=0.46 t=-2.32 worst=  -269.3
+placebo shift -10                  n= 204 mean= -14.07bp hit=0.39 t=-2.64 worst=  -402.5
+placebo shift +5                   n= 204 mean=   2.91bp hit=0.46 t= 0.53 worst=  -242.7
+placebo shift -5                   n= 204 mean= -13.97bp hit=0.44 t=-2.48 worst=  -368.8
+{2010: 7.0, 2011: -24.3, 2012: 14.6, 2013: 31.9, 2014: -11.8, 2015: 8.0, 2016: 16.6, 2017: 14.8, 2018: 26.5, 2019: 24.0, 2020: 17.8, 2021: 24.2, 2022: 52.2, 2023: 2.2, 2024: 25.1, 2025: 37.1, 2026: 8.4}
+years positive 15 of 17
+drop top5 TEST drop top5                     n= 200 mean=117020.29bp hit=0.59 t= 2.19 worst=-2429059.7 | drop top10 drop top10                         n= 195 mean=80325.99bp hit=0.58 t= 1.54 worst=-2429059.7
+median 16.816378532972305 top5 [161.0, 170.0, 178.0, 224.0, 232.0] bottom3 [-243.0, -216.0, -180.0]
+entry 1 day later (A-3..A-1)       n= 205 mean=  14.08bp hit=0.63 t= 3.29 worst=  -339.3
+exit 1 day earlier (A-4..A-2)      n= 205 mean=   8.68bp hit=0.56 t= 1.65 worst=  -369.1
+exit at A close (incl auction day) n= 205 mean=  18.26bp hit=0.59 t= 2.84 worst=  -269.7
+single day A-1   gross-ish (net, cost incl)       n= 205 mean=   5.94bp hit=0.55 t= 1.87 worst=  -180.1
+single day A-2   gross-ish (net, cost incl)       n= 205 mean=   6.64bp hit=0.54 t= 2.05 worst=  -195.9
+single day A-3   gross-ish (net, cost incl)       n= 205 mean=   0.54bp hit=0.51 t= 0.13 worst=  -174.7
+single day A-4   gross-ish (net, cost incl)       n= 205 mean=  -1.38bp hit=0.45 t=-0.39 worst=  -151.3
+single day A-5   gross-ish (net, cost incl)       n= 205 mean=   0.52bp hit=0.48 t= 0.17 worst=  -111.0
+cpi in window 0 nfp 158 either 158
+with CPI: n=0
+no CPI                             n= 205 mean=  16.12bp hit=0.60 t= 2.89 worst=  -242.9
+with NFP                           n= 158 mean=  16.79bp hit=0.59 t= 2.54 worst=  -242.9
+no NFP                             n=  47 mean=  13.87bp hit=0.64 t= 1.39 worst=  -216.2
+no event                           n=  47 mean=  13.87bp hit=0.64 t= 1.39 worst=  -216.2
+event                              n= 158 mean=  16.79bp hit=0.59 t= 2.54 worst=  -242.9
+cpi dates range 2016-02-19 00:00:00 2026-11-10 00:00:00 129
+2000-09-21 00:00:00 2026-11-06 00:00:00
+TNOTE TEST                         n= 202 mean=   6.19bp hit=0.56 t= 1.50 worst=  -176.8
+TNOTE 2010-17                      n=  96 mean=  -4.62bp hit=0.50 t=-0.76 worst=  -176.8
+TNOTE 2018-26                      n= 106 mean=  15.98bp hit=0.61 t= 2.92 worst=  -112.6
+TNOTE TRAIN                        n=  68 mean=  -7.33bp hit=0.37 t=-1.04 worst=  -151.7
+TNOTE baseline 0.3671182111933813 excess TNOTE excess gross                 n= 202 mean=   7.32bp hit=0.58 t= 1.78 worst=  -175.6
+IEF 2016+ net (no div adj)         n= 132 mean=  15.98bp hit=0.60 t= 2.90 worst=  -134.4 baseline -1.41
+IEF excess gross                   n= 132 mean=  18.88bp hit=0.63 t= 3.43 worst=  -131.5
+DGS10 proxy 2016+                  n= 133 mean=  22.55bp hit=0.64 t= 3.55 worst=  -157.7
+30y dates 204 missing 0
+30y TEST                           n= 204 mean=  32.54bp hit=0.53 t= 2.73 worst=  -511.4 excess gross 34.24
+30y 2010-17                        n=  96 mean=  17.95bp hit=0.47 t= 0.98 worst=  -511.4 excess gross 25.49
+30y 2018-26                        n= 108 mean=  45.51bp hit=0.58 t= 2.92 worst=  -369.8 excess gross 41.97
+30y TRAIN                          n=  52 mean=  25.91bp hit=0.60 t= 1.38 worst=  -462.7 excess gross 30.79
+30y placebo +10                    n= 203 mean=  -9.46bp hit=0.41 t=-0.91 worst=  -323.0
+30y placebo -10                    n= 203 mean= -15.37bp hit=0.45 t=-1.41 worst=  -946.9
+NaN rows 2010+ 183 max calendar gap 2010+ 4 days 00:00:00
+['2025-06-11 (Wed)', '2025-07-09 (Wed)', '2025-08-06 (Wed)', '2025-09-10 (Wed)', '2025-10-08 (Wed)', '2025-11-12 (Wed)', '2025-12-09 (Tue)', '2026-01-12 (Mon)', '2026-02-11 (Wed)', '2026-03-11 (Wed)', '2026-04-08 (Wed)', '2026-05-12 (Tue)', '2026-06-10 (Wed)', '2026-07-08 (Wed)', '2026-08-12 (Wed)', '2026-09-09 (Wed)', '2026-10-07 (Wed)', '2026-11-10 (Tue)', '2026-12-08 (Tue)']
