@@ -1,0 +1,1 @@
+INSERT OR REPLACE INTO pb3_equity (d, equity, open_positions, closed_total) VALUES ('2026-12-14', 1787.2984, 10, 599);
