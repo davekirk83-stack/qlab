@@ -61,7 +61,13 @@ def scores(b):
 
 class ScoreEngine:
     def __init__(self, ig, ccy, dry, range_engine, book, notional_fn, name="NQ"):
-        if LIVE: raise SystemExit("score engine: DEMO ONLY (docs 307-311; the promotion rule applies)")
+        self.loss_limit = 0.0
+        if LIVE:   # doc 377 (DK 15 Dec 15:28 "Also put Score into action. 6 out of 8 is a good start and we can monitor from there."): live only while "score" is in config/live_pot.json intraday engines and not paused
+            import live_limits as L
+            if "score" not in [e.lower() for e in L.engines("intraday")]: raise SystemExit("score engine: not in the live intraday engines (config/live_pot.json)")
+            pz, why = L.paused("score")
+            if pz: raise SystemExit(f"score engine paused on live: {why}")
+            self.loss_limit = float(L.C.get("book_loss_limits_gbp", {}).get("score", 0) or 0)
         self.ig, self.ccy, self.dry, self.eng, self.beq, self.notional_fn, self.name = ig, ccy, dry, range_engine, book, notional_fn, name
         self.st = json.load(open(STATE)) if os.path.exists(STATE) else {}; self.st.setdefault("pos", None)
         self.ok = name in range_engine.mkt and name not in range_engine.disabled
@@ -90,8 +96,24 @@ class ScoreEngine:
         if not (bool(r.agree) and r.trigger >= TRG_MIN): return
         why = "taken"
         if self.beq and not self.beq.day_ok(): why = "skipped: book day stop"
+        elif self.live_lost() <= -self.loss_limit < 0: why = "skipped: score live loss limit reached (DK restarts it)"
         self.sig_log(ts, int(r.side), r, why)
         if why == "taken": self.open(int(r.side), r, ts)
+
+    def live_lost(self):
+        """Live only: this book's own closed result in pounds (from the live book log). 0 on demo or when no limit is set."""
+        if not self.loss_limit or not self.beq: return 0.0
+        try: return float(sum(float(x[2]) for x in self.beq.s.get("log", []) if str(x[1]).lower() == "score"))
+        except Exception: return 0.0
+
+    def find_new(self, before, side, size):
+        """A position on our market, our direction and size, that was not open before the order: (deal_id, level) or None. Raises if IG cannot be read."""
+        mk = self.eng.mkt[self.name]
+        for x in self.ig.fetch_open_positions()["positions"]:
+            pp = x["position"]
+            if pp["dealId"] in before or x["market"]["epic"] != mk["epic"]: continue
+            if (1 if pp["direction"] == "BUY" else -1) == side and abs(float(pp.get("size", pp.get("dealSize", 0))) - size) < 1e-9: return pp["dealId"], float(pp["level"])
+        return None
 
     def sig_log(self, ts, side, r, why):
         new = not os.path.exists(SIGS)
@@ -108,11 +130,28 @@ class ScoreEngine:
         if self.dry: px = close; deal = "dry"
         else:
             stop_l = round(close - side * stopd, 1); lim_l = round(close + side * tgtd, 1)
-            res = self.ig.create_open_position(currency_code=self.ccy, direction="BUY" if side == 1 else "SELL", epic=mk["epic"], expiry=mk["expiry"], force_open=True,
-                                               guaranteed_stop=False, level=None, limit_distance=None, limit_level=lim_l, order_type="MARKET", quote_id=None, size=size,
-                                               stop_distance=None, stop_level=stop_l, trailing_stop=False, trailing_stop_increment=None)
-            if res.get("dealStatus") != "ACCEPTED": log("order rejected:", res.get("reason")); return
-            px = float(res["level"]); deal = res["dealId"]
+            # doc 377 (15 Dec, before live): an order call that times out may still have been filled - resolve it against IG instead of losing track of it
+            try: before = {x["position"]["dealId"] for x in self.ig.fetch_open_positions()["positions"]}
+            except Exception as ex: log("cannot read open positions before the order - no trade:", ex); return
+            res = None
+            try:
+                res = self.ig.create_open_position(currency_code=self.ccy, direction="BUY" if side == 1 else "SELL", epic=mk["epic"], expiry=mk["expiry"], force_open=True,
+                                                   guaranteed_stop=False, level=None, limit_distance=None, limit_level=lim_l, order_type="MARKET", quote_id=None, size=size,
+                                                   stop_distance=None, stop_level=stop_l, trailing_stop=False, trailing_stop_increment=None)
+            except Exception as ex: log("order call raised - resolving against IG:", ex)
+            if isinstance(res, dict) and res.get("dealStatus") == "ACCEPTED" and res.get("level"): px = float(res["level"]); deal = res["dealId"]
+            elif isinstance(res, dict) and res.get("dealStatus") == "REJECTED": log("order rejected:", res.get("reason")); return
+            else:
+                import time as _t
+                found = None
+                for _ in range(3):
+                    _t.sleep(2)
+                    try:
+                        found = self.find_new(before, side, size)
+                        if found: break
+                    except Exception as ex: log("resolve:", ex)
+                if not found: log("ORDER UNCONFIRMED and no new position found at IG - no trade recorded (if one appears it carries its IG stop and target)"); return
+                deal, px = found; log(f"order adopted from IG after an unconfirmed call: {deal} at {px}")
         self.st["pos"] = dict(deal_id=deal, side=side, px=px, sz=size, sig_ts=ts.isoformat(), sig_close=close, atr=atr, spread=spr, best=px, be=False,
                               stop=px - side * stopd, tgt=px + side * tgtd, trigger=float(r.trigger), t=utcnow().isoformat(timespec="seconds"))
         log(f"OPEN {'BUY' if side == 1 else 'SELL'} {size}/pt at {px} (signal close {close}, slip {side * (px - close):+.1f}) stop {self.st['pos']['stop']:.1f} target {self.st['pos']['tgt']:.1f} trigger {r.trigger:.0f}"); self.save()
@@ -163,6 +202,7 @@ class ScoreEngine:
         else:
             try:
                 r = self.ig.close_open_position(deal_id=p["deal_id"], direction="SELL" if p["side"] == 1 else "BUY", epic=None, expiry=None, level=None, order_type="MARKET", quote_id=None, size=p["sz"])
+                if r.get("dealStatus", "ACCEPTED") != "ACCEPTED": log("close not accepted - position kept, retried on the next bar:", r.get("reason")); self.sync(); return
                 px = float(r.get("level") or np.nan)
             except Exception as ex: log("close:", ex); self.sync(); return
         self.book(px, how)

@@ -75,6 +75,8 @@ jobs:
           WVB_ON: ${{ vars.IG_WVB_LIVE_ENABLED == 'true' && '1' || '0' }}
           IG_WVB_LIVE: "1"
           IG_NOISE: "1"                     # doc 297: noise momentum on US Tech 100 - only trades once "noise" is in config/live_pot.json intraday engines (minimum stake at this pot size)
+          IG_COIL: "1"                      # doc 377 (DK 15 Dec 15:27 "Put Coil into action. Then we'll see."): coil book on US Tech 100, minimum stake - only trades while "coil" is in config/live_pot.json intraday engines
+          IG_SCORE: "1"                     # doc 377 (DK 15 Dec 15:28 "Also put Score into action."): score book on US Tech 100, minimum stake - only trades while "score" is in config/live_pot.json intraday engines
           IG_SPIKE: "NQ,US500"              # 27 Nov audit (doc 269): US500 restored — the removal used the wrong unit (per spike range, not R); in R both markets are noise at n<35. doc 194: spike continuation engine (doc 191) on live, minimum stakes, 2% risk cap
           IG_SHOCK_PAUSE: "NQ,FTSE"         # doc 190 S1 / 191: no ladder rungs against an abnormal 15-min bar for 2h (as on the demo)
           IG_GOV_SPLIT: "1"                 # doc 189: each engine/market its own 8 trades a day; Ignition cap in points, ladders in £

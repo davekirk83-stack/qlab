@@ -73,7 +73,13 @@ def trading_day(ts): return str((ts.tz_convert(TZ) + pd.Timedelta(hours=6)).date
 
 class CoilEngine:
     def __init__(self, ig, ccy, dry, range_engine, book, notional_fn, name="NQ", buf=None):
-        if LIVE: raise SystemExit("coil engine: DEMO ONLY (docs 350-353a; the promotion rule applies)")
+        self.loss_limit = 0.0
+        if LIVE:   # doc 377 (DK 15 Dec 15:27 "Put Coil into action. Then we'll see."): live only while "coil" is in config/live_pot.json intraday engines and not paused
+            import live_limits as L
+            if "coil" not in [e.lower() for e in L.engines("intraday")]: raise SystemExit("coil engine: not in the live intraday engines (config/live_pot.json)")
+            pz, why = L.paused("coil")
+            if pz: raise SystemExit(f"coil engine paused on live: {why}")
+            self.loss_limit = float(L.C.get("book_loss_limits_gbp", {}).get("coil", 0) or 0)
         self.ig, self.ccy, self.dry, self.eng, self.beq, self.notional_fn, self.name = ig, ccy, dry, range_engine, book, notional_fn, name
         self.st = json.load(open(STATE)) if os.path.exists(STATE) else {}
         for k, v in (("pos", None), ("days", {}), ("last_exit", None), ("pending", None)): self.st.setdefault(k, v)
@@ -134,8 +140,15 @@ class CoilEngine:
         elif self.st["days"].get(day, 0) >= MAXD: why = "skipped: 5 trades today"
         elif self.st.get("last_exit") and (ts - pd.Timestamp(self.st["last_exit"])) < pd.Timedelta(minutes=5 * COOL): why = "skipped: cooloff"
         elif self.beq and not self.beq.day_ok(): why = "skipped: book day stop"
+        elif self.live_lost() <= -self.loss_limit < 0: why = "skipped: coil live loss limit reached (DK restarts it)"
         if why == "taken": why = self.open(r, ts, day, float(b.close.iloc[-1]))
         self.sig_log(ts, r, why, float(b.close.iloc[-1]))
+
+    def live_lost(self):
+        """Live only: this book's own closed result in pounds (from the live book log). 0 on demo or when no limit is set."""
+        if not self.loss_limit or not self.beq: return 0.0
+        try: return float(sum(float(r[2]) for r in self.beq.s.get("log", []) if str(r[1]).lower() == "coil"))
+        except Exception: return 0.0
 
     @staticmethod
     def in_flat_window(nxt):

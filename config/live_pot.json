@@ -15,11 +15,15 @@
    "engines": [
     "Ignition",
     "spike",
-    "noise"
+    "noise",
+    "coil",
+    "score"
    ],
    "approved": "DK 4 Nov / 9 Nov (CAP-021 amendments)",
    "_approved": {
-    "noise": "DK 30 Nov 16:58 'Yes okay then' (doc 297): live from 1 Dec at minimum stake; 30 Nov demo ran clean (12/12 decisions, no errors, no trade, flat)"
+    "noise": "DK 30 Nov 16:58 'Yes okay then' (doc 297): live from 1 Dec at minimum stake; 30 Nov demo ran clean (12/12 decisions, no errors, no trade, flat)",
+    "coil": "DK 15 Dec 15:27 'Put Coil into action. Then we'll see.' (doc 377): AuclairsDad CoilIgnition rebuild, his inputs, price only, gates on, US Tech 100, IG minimum stake (1p a point), 50-pt stop; promotion rule waived by DK at 19 demo trades / 9 days. Own loss limit book_loss_limits_gbp.coil.",
+    "score": "DK 15 Dec 15:28 'Also put Score into action. 6 out of 8 is a good start and we can monitor from there.' (doc 377): AuclairsDad score book, US Tech 100 cash hours, IG minimum stake (1p a point); promotion rule waived by DK at 8 demo trades. Claude advised waiting (slippage 4-11 pts against 1.3 assumed; QQQ transfer failed, doc 309). Own loss limit book_loss_limits_gbp.score."
    }
   },
   "daily": {
@@ -114,6 +118,8 @@
  "book_loss_limits_gbp": {
   "_note": "doc 371: a book takes no new entries once its own closed live result reaches minus this; DK restarts it. CON £20 = beyond its worst 10-year stretch at minimum stake (about £12); TT £8 (worst stretch about £3.40).",
   "CON": 20,
-  "TT": 8
+  "TT": 8,
+  "coil": 25,
+  "score": 15
  }
 }
