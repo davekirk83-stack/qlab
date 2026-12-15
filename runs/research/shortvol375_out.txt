@@ -1,0 +1,89 @@
+=== PART A ===
+ALL->SPX  real       SHORT(high z)  TRAIN  n  30 net  -105.6 hit  30% t -2.51 worst    -622 | gross   -90.7 excess over drift   -59.8
+ALL->SPX  real       SHORT(high z)  TEST   n  52 net    -4.2 hit  44% t -0.12 worst    -417 | gross   +10.5 excess over drift   +31.2
+ALL->SPX  real       SHORT(high z)  TESTa  n  29 net   +26.6 hit  52% t  0.48 worst    -363 | gross   +41.2 excess over drift   +56.7
+ALL->SPX  real       SHORT(high z)  TESTb  n  23 net   -43.1 hit  35% t -1.36 worst    -417 | gross   -28.2 excess over drift    -2.2
+ALL->SPX  real       LONG(low z)    TRAIN  n  34 net   -50.3 hit  59% t -0.78 worst   -1266 | gross   -35.8 excess over drift   -66.7
+ALL->SPX  real       LONG(low z)    TEST   n  49 net   +21.3 hit  55% t  0.67 worst    -547 | gross   +35.9 excess over drift   +15.2
+ALL->SPX  real       LONG(low z)    TESTa  n  22 net   +20.2 hit  64% t  0.43 worst    -547 | gross   +34.8 excess over drift   +19.2
+ALL->SPX  real       LONG(low z)    TESTb  n  27 net   +22.2 hit  48% t  0.51 worst    -431 | gross   +36.8 excess over drift   +10.8
+ALL->SPX  placebo+10 SHORT(high z)  TRAIN  n  30 net   -68.8 hit  27% t -1.80 worst    -409 | gross   -53.9 excess over drift   -23.0
+ALL->SPX  placebo+10 SHORT(high z)  TEST   n  52 net   -71.5 hit  40% t -2.30 worst    -684 | gross   -57.1 excess over drift   -36.4
+ALL->SPX  placebo+10 SHORT(high z)  TESTa  n  29 net   -95.2 hit  34% t -2.06 worst    -684 | gross   -80.6 excess over drift   -65.0
+ALL->SPX  placebo+10 SHORT(high z)  TESTb  n  23 net   -41.7 hit  48% t -1.05 worst    -584 | gross   -27.5 excess over drift    -1.4
+ALL->SPX  placebo+10 LONG(low z)    TRAIN  n  33 net   +42.8 hit  64% t  0.67 worst   -1512 | gross   +57.6 excess over drift   +26.7
+ALL->SPX  placebo+10 LONG(low z)    TEST   n  49 net   +55.7 hit  69% t  1.72 worst    -562 | gross   +70.8 excess over drift   +50.1
+ALL->SPX  placebo+10 LONG(low z)    TESTa  n  22 net   +72.5 hit  73% t  1.51 worst    -562 | gross   +88.0 excess over drift   +72.4
+ALL->SPX  placebo+10 LONG(low z)    TESTb  n  27 net   +42.0 hit  67% t  0.95 worst    -522 | gross   +56.8 excess over drift   +30.7
+SPY->SPX  real       SHORT(high z)  TRAIN  n  34 net    -4.4 hit  29% t -0.06 worst    -482 | gross   +10.5 excess over drift   +41.4
+SPY->SPX  real       SHORT(high z)  TEST   n  40 net   -35.5 hit  50% t -0.98 worst    -733 | gross   -20.8 excess over drift    -0.1
+SPY->SPX  real       SHORT(high z)  TESTa  n  19 net   -17.6 hit  53% t -0.31 worst    -633 | gross    -2.8 excess over drift   +12.8
+SPY->SPX  real       SHORT(high z)  TESTb  n  21 net   -51.8 hit  48% t -1.09 worst    -733 | gross   -37.2 excess over drift   -11.1
+SPY->SPX  real       LONG(low z)    TRAIN  n  31 net   +43.5 hit  68% t  1.33 worst    -425 | gross   +57.9 excess over drift   +27.0
+SPY->SPX  real       LONG(low z)    TEST   n  64 net    +1.7 hit  53% t  0.07 worst    -576 | gross   +16.4 excess over drift    -4.3
+SPY->SPX  real       LONG(low z)    TESTa  n  33 net    +9.0 hit  58% t  0.24 worst    -576 | gross   +24.0 excess over drift    +8.4
+SPY->SPX  real       LONG(low z)    TESTb  n  31 net    -6.1 hit  48% t -0.20 worst    -349 | gross    +8.3 excess over drift   -17.8
+SPY->SPX  placebo+10 SHORT(high z)  TRAIN  n  34 net   -63.9 hit  26% t -1.63 worst    -515 | gross   -49.5 excess over drift   -18.6
+SPY->SPX  placebo+10 SHORT(high z)  TEST   n  40 net   -44.3 hit  32% t -1.22 worst    -693 | gross   -29.7 excess over drift    -9.0
+SPY->SPX  placebo+10 SHORT(high z)  TESTa  n  18 net   -41.5 hit  33% t -0.79 worst    -381 | gross   -27.1 excess over drift   -11.5
+SPY->SPX  placebo+10 SHORT(high z)  TESTb  n  22 net   -46.5 hit  32% t -0.91 worst    -693 | gross   -31.9 excess over drift    -5.8
+SPY->SPX  placebo+10 LONG(low z)    TRAIN  n  31 net   +22.0 hit  58% t  0.46 worst    -811 | gross   +36.7 excess over drift    +5.8
+SPY->SPX  placebo+10 LONG(low z)    TEST   n  62 net   -19.0 hit  47% t -0.78 worst    -507 | gross    -4.4 excess over drift   -25.1
+SPY->SPX  placebo+10 LONG(low z)    TESTa  n  33 net   -52.6 hit  39% t -1.46 worst    -507 | gross   -37.9 excess over drift   -53.4
+SPY->SPX  placebo+10 LONG(low z)    TESTb  n  29 net   +19.2 hit  55% t  0.62 worst    -273 | gross   +33.7 excess over drift    +7.6
+QQQ->NDX  real       SHORT(high z)  TRAIN  n  27 net  -135.4 hit  33% t -3.34 worst    -590 | gross  -120.8 excess over drift   -72.4
+QQQ->NDX  real       SHORT(high z)  TEST   n  39 net  -117.1 hit  31% t -2.73 worst    -634 | gross  -102.4 excess over drift   -75.7
+QQQ->NDX  real       SHORT(high z)  TESTa  n  17 net  -130.1 hit  29% t -1.78 worst    -557 | gross  -115.3 excess over drift   -91.3
+QQQ->NDX  real       SHORT(high z)  TESTb  n  22 net  -107.0 hit  32% t -2.05 worst    -634 | gross   -92.4 excess over drift   -63.1
+QQQ->NDX  real       LONG(low z)    TRAIN  n  32 net   +51.9 hit  66% t  0.73 worst   -1638 | gross   +66.3 excess over drift   +17.9
+QQQ->NDX  real       LONG(low z)    TEST   n  58 net    -6.5 hit  59% t -0.17 worst    -786 | gross    +8.0 excess over drift   -18.6
+QQQ->NDX  real       LONG(low z)    TESTa  n  32 net   +21.2 hit  66% t  0.42 worst    -786 | gross   +35.6 excess over drift   +11.6
+QQQ->NDX  real       LONG(low z)    TESTb  n  26 net   -40.6 hit  50% t -0.75 worst    -525 | gross   -26.0 excess over drift   -55.3
+QQQ->NDX  placebo+10 SHORT(high z)  TRAIN  n  26 net   -98.4 hit  31% t -2.52 worst    -487 | gross   -83.2 excess over drift   -34.8
+QQQ->NDX  placebo+10 SHORT(high z)  TEST   n  40 net   -47.1 hit  35% t -1.14 worst    -695 | gross   -32.4 excess over drift    -5.7
+QQQ->NDX  placebo+10 SHORT(high z)  TESTa  n  17 net   -27.9 hit  41% t -0.40 worst    -458 | gross   -13.4 excess over drift   +10.6
+QQQ->NDX  placebo+10 SHORT(high z)  TESTb  n  23 net   -61.3 hit  30% t -1.21 worst    -695 | gross   -46.4 excess over drift   -17.0
+QQQ->NDX  placebo+10 LONG(low z)    TRAIN  n  32 net   +57.3 hit  59% t  0.93 worst   -1181 | gross   +71.8 excess over drift   +23.4
+QQQ->NDX  placebo+10 LONG(low z)    TEST   n  57 net   +35.2 hit  63% t  0.82 worst    -859 | gross   +49.9 excess over drift   +23.3
+QQQ->NDX  placebo+10 LONG(low z)    TESTa  n  32 net   +39.6 hit  62% t  0.68 worst    -859 | gross   +54.2 excess over drift   +30.2
+QQQ->NDX  placebo+10 LONG(low z)    TESTb  n  25 net   +29.5 hit  64% t  0.45 worst    -786 | gross   +44.4 excess over drift   +15.0
+ALL->NDX  real       SHORT(high z)  TRAIN  n  30 net  -131.9 hit  30% t -2.82 worst    -785 | gross  -117.0 excess over drift   -68.6
+ALL->NDX  real       SHORT(high z)  TEST   n  52 net    -6.6 hit  52% t -0.14 worst    -608 | gross    +8.1 excess over drift   +34.8
+ALL->NDX  real       SHORT(high z)  TESTa  n  29 net   +11.0 hit  52% t  0.15 worst    -502 | gross   +25.6 excess over drift   +49.6
+ALL->NDX  real       SHORT(high z)  TESTb  n  23 net   -28.8 hit  52% t -0.57 worst    -608 | gross   -13.9 excess over drift   +15.4
+ALL->NDX  real       LONG(low z)    TRAIN  n  34 net   -41.1 hit  62% t -0.58 worst   -1052 | gross   -26.6 excess over drift   -75.1
+ALL->NDX  real       LONG(low z)    TEST   n  49 net   +19.7 hit  57% t  0.44 worst    -697 | gross   +34.3 excess over drift    +7.6
+ALL->NDX  real       LONG(low z)    TESTa  n  22 net   +11.1 hit  59% t  0.17 worst    -697 | gross   +25.7 excess over drift    +1.7
+ALL->NDX  real       LONG(low z)    TESTb  n  27 net   +26.6 hit  56% t  0.43 worst    -515 | gross   +41.2 excess over drift   +11.9
+ALL->NDX  placebo+10 SHORT(high z)  TRAIN  n  30 net  -127.0 hit  20% t -2.70 worst    -499 | gross  -112.2 excess over drift   -63.8
+ALL->NDX  placebo+10 SHORT(high z)  TEST   n  52 net   -99.2 hit  42% t -2.33 worst    -895 | gross   -84.8 excess over drift   -58.2
+ALL->NDX  placebo+10 SHORT(high z)  TESTa  n  29 net  -148.8 hit  34% t -2.47 worst    -895 | gross  -134.3 excess over drift  -110.2
+ALL->NDX  placebo+10 SHORT(high z)  TESTb  n  23 net   -36.7 hit  52% t -0.63 worst    -757 | gross   -22.5 excess over drift    +6.9
+ALL->NDX  placebo+10 LONG(low z)    TRAIN  n  33 net   +44.9 hit  58% t  0.74 worst   -1266 | gross   +59.8 excess over drift   +11.4
+ALL->NDX  placebo+10 LONG(low z)    TEST   n  49 net   +73.2 hit  67% t  1.53 worst    -726 | gross   +88.3 excess over drift   +61.6
+ALL->NDX  placebo+10 LONG(low z)    TESTa  n  22 net  +112.7 hit  73% t  1.54 worst    -726 | gross  +128.2 excess over drift  +104.2
+ALL->NDX  placebo+10 LONG(low z)    TESTb  n  27 net   +40.9 hit  63% t  0.64 worst    -625 | gross   +55.7 excess over drift   +26.3
+/home/claude/qlab/src/research/short_volume.py:73: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  d = pd.concat([z, fr], axis=1, keys=["z", "fr"]).dropna()
+corr(z, next 5d from t+1) ALL->SPX TRAIN: spearman +0.072 n 802
+corr(z, next 5d from t+1) ALL->SPX TEST: spearman -0.066 n 1229
+corr(z, next 5d from t+1) ALL->SPX TESTa: spearman -0.089 n 625
+corr(z, next 5d from t+1) ALL->SPX TESTb: spearman -0.041 n 604
+
+=== PART B ===
+TRAIN  periods 161 LOW  +44.8 HIGH  +51.0 ALL  +45.5 | spread gross   -6.2 (t -0.64) net20  -26.2 | LOW-ALL   -0.7
+TEST   periods 242 LOW  +23.1 HIGH  +26.3 ALL  +25.2 | spread gross   -3.2 (t -0.37) net20  -23.2 | LOW-ALL   -2.0
+TESTa  periods 125 LOW  +19.0 HIGH  +10.3 ALL  +16.9 | spread gross   +8.7 (t 0.79) net20  -11.3 | LOW-ALL   +2.1
+TESTb  periods 117 LOW  +27.5 HIGH  +43.5 ALL  +34.0 | spread gross  -15.9 (t -1.16) net20  -35.9 | LOW-ALL   -6.4
+         n  spread  low_minus_all
+y                                
+2018   9.0   -50.2           -9.2
+2019  51.0   -11.7           -2.0
+2020  50.0    -3.1          -13.5
+2021  51.0     4.2           14.8
+2022  50.0    28.6            8.0
+2023  50.0     3.4            1.3
+2024  50.0     9.2            1.5
+2025  50.0     2.9           -1.3
+2026  42.0   -70.9          -23.0
+years LOW beats ALL: 4 of 9

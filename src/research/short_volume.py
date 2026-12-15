@@ -99,13 +99,13 @@ for k in range(W + 1, len(dates) - H - 2, H):
     if len(zz) < 100: continue
     n = max(len(zz) // 10, 5); o = zz.sort_values()
     rows.append((d, fr[o.index[:n]].mean(), fr[o.index[-n:]].mean(), fr.mean(), len(zz)))
-B = pd.DataFrame(rows, columns=["d", "low", "high", "all", "n"]).set_index("d")
+B = pd.DataFrame(rows, columns=["d", "low", "high", "mkt", "n"]).set_index("d")
 B["spread"] = B.low - B.high
 for p, (lo, hi) in periods.items():
     x = B[(B.index >= lo) & (B.index < hi)]
     if len(x) < 3: continue
-    s = x.spread; print(f"{p:6s} periods {len(x):3d} LOW {x.low.mean():+6.1f} HIGH {x.high.mean():+6.1f} ALL {x.all.mean():+6.1f} | spread gross {s.mean():+6.1f} (t {s.mean()/s.std()*np.sqrt(len(s)):.2f}) net20 {s.mean()-20:+6.1f} | LOW-ALL {(x.low-x.all).mean():+6.1f}")
-yy = B.assign(y=B.index.year).groupby("y").apply(lambda g: pd.Series({"n": len(g), "spread": g.spread.mean(), "low_minus_all": (g.low - g.all).mean()}))
+    s = x.spread; print(f"{p:6s} periods {len(x):3d} LOW {x.low.mean():+6.1f} HIGH {x.high.mean():+6.1f} ALL {x.mkt.mean():+6.1f} | spread gross {s.mean():+6.1f} (t {s.mean()/s.std()*np.sqrt(len(s)):.2f}) net20 {s.mean()-20:+6.1f} | LOW-ALL {(x.low-x.mkt).mean():+6.1f}")
+yy = B.assign(y=B.index.year).groupby("y").apply(lambda g: pd.Series({"n": len(g), "spread": g.spread.mean(), "low_minus_all": (g.low - g.mkt).mean()}))
 print(yy.round(1)); print("years LOW beats ALL:", int((yy.low_minus_all > 0).sum()), "of", len(yy))
 B.to_csv("runs/research/shortvol375_partB_periods.csv")
 for k, v in res.items():
