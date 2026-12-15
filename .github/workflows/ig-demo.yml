@@ -88,6 +88,7 @@ jobs:
           IG_IGN_HOURS: "all"     # was "runner"  # doc 227 (DK 22:35): Ignition v1.1 whenever the runner is up (London 08:00 to 17:00 NY, ex lunch): backtest +4.6 pts/trade, ~340/yr, 11 of 14 months +
           IG_GOV_SPLIT: "1"   # doc 189: Ignition daily cap in points, ladders in £ (demo first)
           IG_BOOK_START_EQ: "500"   # doc 171: the demo trades as the £500 combined book (book 13); stakes come from book equity (src/ig_book.py)
+          IG_DEMO_MAX_LEV: "20"     # doc 379 (15 Dec): demo only - the shared 5x cap was refusing test books' entries (25 in 1-15 Dec); live keeps 5x
           IG_SIZE: "0.01"         # doc 137: Ignition at ~2% risk of a £1,000 account (stop 45-90 pts)   # 26 Oct: full £1/pt ladders on 3 indices, both sides as working orders, hit INSUFFICIENT_FUNDS on the demo
         run: |
           mkdir -p runs/ig_demo; GH_TOKEN=${{ github.token }} bash src/session_clock.sh ${{ github.repository }} ig-daily.yml runs/ig_demo/clock.log & CLK=$!; trap 'kill $CLK 2>/dev/null' EXIT   # 2 Dec: kill the clock on every exit, or its open stdout holds the step to the 350-min timeout (log lost, chain stalled)   # 23 Nov: demo daily books had no run since 16 Nov (cron-only)

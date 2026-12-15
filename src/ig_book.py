@@ -11,6 +11,9 @@ F = f"{OUT}/book_eq.json"
 START_EQ = float(os.environ.get("IG_BOOK_START_EQ", "500"))
 R_IGN, RNG_MARGIN, R_NEWS, MARGIN = 0.03, 0.15, 0.01, 0.05   # DK 11 Nov: Ignition 3% per trade while the pot is under £1,000 (was 2%)
 MAX_LEV = 5.0   # DK 1 Nov 16:02: "happy with 2x but if you are confident in using 5x sensibly then that's fine (but no more)"
+if not LIVE:   # doc 379 (15 Dec): DEMO ONLY - about ten test books share one demo account, and the 5x cap on their combined stakes refused 25 entries in
+    # 1-15 Dec (coil 10, score 9, noise 3, Williams 5, EMA 1), so the demo was not measuring them. The demo cap can be raised here; LIVE is untouched (5x from config).
+    MAX_LEV = float(os.environ.get("IG_DEMO_MAX_LEV", MAX_LEV))
 if LIVE:   # doc 212: live rules from config/live_pot.json, shared with every live book on the account
     import live_limits as L
     START_EQ, MAX_LEV, R_IGN = L.POT, L.EXPO, L.RISK
