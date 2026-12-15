@@ -1,17 +1,17 @@
-20:37:44 job us_close; daily sub-book £506.72, open positions 3
-20:37:45 switch_account: error.switch.accountId-must-be-different
-20:37:46 S3 NQ: RSI2 31.5 IBS 0.07 no context sigma 0.0255 -> no entry
-20:37:46 IBS NQ: IBS 0.07 -> ENTRY
-20:37:46 CON NQ: sleeves on: Turnaround Tuesday
-20:37:47 OPEN CON NQ 0.01/pt (counted at 0.0013/pt) at 26100.9 stop 22157.2
-20:37:47 TT NQ: down Monday -> ENTRY
-20:37:47 OPEN TT NQ 0.01/pt (counted at 0.0037/pt) at 26100.4 stop 24731.0
-20:37:47 S3 US500: RSI2 10.1 IBS 0.06 no context sigma 0.0171 -> no entry
-20:37:47 IBS US500: IBS 0.06 -> ENTRY
-20:37:47 SKIP IBS US500: already holding NQ (one US index at a time)
-20:37:48 CON US500: sleeves on: Turnaround Tuesday
-20:37:48 OPEN CON US500 0.04/pt (counted at 0.0070/pt) at 7009.7 stop 6281.1
-20:37:48 TT US500: down Monday -> ENTRY
-20:37:48 OPEN TT US500 0.04/pt (counted at 0.0218/pt) at 7010.1 stop 6778.0
-20:37:49 S3 WALLST: RSI2 2.5 IBS 0.06 no context sigma 0.0133 -> no entry
-20:37:49 done; book £506.72, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('IBS', 'NQ', 0.01), ('CON', 'NQ', 0.01), ('TT', 'NQ', 0.01), ('CON', 'US500', 0.04), ('TT', 'US500', 0.04)]
+20:37:04 job us_close; daily sub-book £506.72, open positions 7
+20:37:06 switch_account: error.switch.accountId-must-be-different
+20:37:07 CLOSE TT NQ next close: 0.01/pt 26100.4 -> 25905.3 = £-0.72 (book £506.00)
+20:37:08 S3 NQ: RSI2 23.1 IBS 0.32 no context sigma 0.0177 -> no entry
+20:37:08 IBS NQ: IBS 0.32 -> no entry
+20:37:08 CON NQ: sleeves on: none
+20:37:08 CLOSE CON NQ no sleeve in a trade: 0.01/pt 26100.9 -> 25905.4 = £-0.25 (book £505.75)
+20:37:08 TT NQ: no entry
+20:37:09 CLOSE TT US500 next close: 0.04/pt 7010.13 -> 6929.5 = £-1.76 (book £503.99)
+20:37:09 S3 US500: RSI2 4.9 IBS 0.13 no context sigma 0.0112 -> no entry
+20:37:09 IBS US500: IBS 0.13 -> ENTRY
+20:37:09 SKIP IBS US500: already holding NQ (one US index at a time)
+20:37:09 CON US500: sleeves on: none
+20:37:10 CLOSE CON US500 no sleeve in a trade: 0.04/pt 7009.68 -> 6929.5 = £-0.56 (book £503.43)
+20:37:10 TT US500: no entry
+20:37:10 S3 WALLST: RSI2 1.0 IBS 0.15 no context sigma 0.0106 -> no entry
+20:37:11 done; book £503.43, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('IBS', 'NQ', 0.01)]
