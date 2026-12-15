@@ -125,3 +125,11 @@ Today's lesson: the coil trail again cut a long at +69 that ran another 155 poin
 - Account (us_close 20:40): £390.44, all books −£108.85; ledgers −£115.30, gap £6.45 within tolerance (unchanged from Fri). ignition, wvb, TPS still paused (no new pause). Live −£1.21 today (noise); demo −£9.39 on 7 trades.
 
 Today's lesson: demo range's NQ long was +189 points up and gave it all back plus 136 on the regime exit — range has no profit lock once it is well up; worth testing a breakeven/trail after +1 ATR. Noise's live stops were small and both right (price kept going against).
+
+## 2026-12-15 (Tue)
+- LIVE TT US 500 long | entered 14 Dec US close (20:40) | −82.0 pts / −£0.82 (next close, 1 day) | best +47.0 at 07:25 (57% of final loss, short of a winner turned loser), worst −92.5 at 18:55 | 2h after: not measurable yet.
+- LIVE CON US 500 long | same entry/exit as TT (7,012.42 → 6,930.34) | −£0.82 (no sleeve in a trade) | same path: best +47, not a winner turned loser.
+- No intraday live trades; no demo trades closed today (excursion script: 0 trades since today).
+- Account (us_close 20:40): £386.85, all books −£112.37; ledgers −£116.94, gap £4.57 within tolerance (open IBS NQ long from 26,107.5, entered 14 Dec). ignition, wvb, TPS still paused (no new pause). IBS US 500 entry signal skipped (one US index at a time; already holding NQ).
+
+Today's lesson: CON and TT took the identical US 500 long on the same bar, so one idea was booked twice — doubled exposure for no added diversification; worth checking whether the two books should share one slot.
