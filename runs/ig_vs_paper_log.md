@@ -656,3 +656,42 @@ IG side from signals.csv (10 Dec NY day): ig_demo 4 signals: 22:05/22:30/22:35/2
 Note on ig_demo (demo only, no live money): last_error.txt was rewritten 11 Dec 07:25 UTC — `TypeError: 'NoneType' object is not subscriptable` at ig_runner.py:447 `check_closed_by_ig` (`self.pos["deal_id"]` with pos None). trades.csv adds rows with no Ignition signal behind them and paper_entry nan, all closed by `cap`: 10 Dec 02:00 UTC SELL -108.3, 10 Dec 18:04 UTC BUY 26134.6 → 25906.4 -228.2, 11 Dec 01:46 UTC SELL -40.1 — same cross-booking pattern as 7–9 Dec. Excluded from slippage (no signal close).
 
 Running tally (from 2026-11-05, through 9 Dec — unchanged, 10 Dec not yet comparable): ig_demo agree 2/79, mean slippage -0.46 pts over 5 fills; ig_live agree 1/77 by script (2/78 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/156 by script (4/157 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
+
+## 2026-12-10 (completed), 2026-12-11 and 2026-12-14 (NY days) — checked 2026-12-15 ~09:05 UTC
+`data_nq_cache/nq_5m.csv` ended 2026-12-13 23:55 UTC at 08:53 UTC; after waiting 10 min and pulling it ends 2026-12-14 23:55 UTC. 10 Dec (pending since 11 Dec) and 11 Dec (not yet logged) re-run now that their bars exist.
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-10 New York
+  17:05 NY SELL IG only    paper close       nan  IG close   25913.5  wide_spread
+  17:30 NY SELL IG only    paper close       nan  IG close   25953.7  wide_spread
+  17:35 NY SELL IG only    paper close       nan  IG close   25916.9  wide_spread
+  17:50 NY SELL IG only    paper close       nan  IG close   25898.5  wide_spread
+  agreement: 0/4 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+  IG fill 13:04 NY side +1: filled 26134.6 vs IG signal close nan -> +nan pts against us; result -228.2 pts (cap)
+  IG fill 13:02 NY side +1: filled 26144.2 vs IG signal close nan -> +nan pts against us; result -97.5 pts (cap)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-10 New York
+  17:05 NY SELL IG only    paper close       nan  IG close   25910.4  drift_pause
+  17:30 NY SELL IG only    paper close       nan  IG close   25951.8  drift_pause
+  17:35 NY SELL IG only    paper close       nan  IG close   25909.8  drift_pause
+  17:40 NY SELL IG only    paper close       nan  IG close   25896.0  drift_pause
+  agreement: 0/4 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-11 New York
+  no Ignition signal on either feed — agree
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-11 New York
+  no Ignition signal on either feed — agree
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-14 New York
+  05:25 NY SELL IG only    paper close       nan  IG close   26242.6  ad_no_regime
+  17:10 NY SELL IG only    paper close       nan  IG close   26049.7  wide_spread
+  17:30 NY SELL IG only    paper close       nan  IG close   26032.6  wide_spread
+  17:45 NY SELL IG only    paper close       nan  IG close   26026.2  wide_spread
+  agreement: 0/4 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-14 New York
+  17:10 NY SELL IG only    paper close       nan  IG close   26049.8  drift_pause
+  17:30 NY SELL IG only    paper close       nan  IG close   26033.9  drift_pause
+  17:45 NY SELL IG only    paper close       nan  IG close   26021.0  drift_pause
+  agreement: 0/3 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+```
+10 Dec: paper no signal. ig_demo both 0 / paper-only 0 / IG-only 4 (none taken; the two 13:0x NY demo fills have no signal behind them — the cross-booking already noted, excluded from slippage); ig_live both 0 / paper-only 0 / IG-only 4 (all drift_pause).
+11 Dec: no signal on any feed — agree.
+14 Dec: paper no signal. ig_demo both 0 / paper-only 0 / IG-only 4 (none taken); ig_live both 0 / paper-only 0 / IG-only 3 (all drift_pause). No new rows in either trades.csv for 11–15 Dec; no live fills. last_error.txt unchanged (ig_live 23 Nov, ig_demo 11 Dec).
+
+Running tally (from 2026-11-05, through 14 Dec): ig_demo agree 2/87, mean slippage -0.46 pts over 5 fills; ig_live agree 1/84 by script (2/85 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/171 by script (4/172 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
