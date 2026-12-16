@@ -133,3 +133,21 @@ Today's lesson: demo range's NQ long was +189 points up and gave it all back plu
 - Account (us_close 20:40): £386.85, all books −£112.37; ledgers −£116.94, gap £4.57 within tolerance (open IBS NQ long from 26,107.5, entered 14 Dec). ignition, wvb, TPS still paused (no new pause). IBS US 500 entry signal skipped (one US index at a time; already holding NQ).
 
 Today's lesson: CON and TT took the identical US 500 long on the same bar, so one idea was booked twice — doubled exposure for no added diversification; worth checking whether the two books should share one slot.
+
+## 2026-12-16 (Wed)
+- LIVE coil NQ short | 23:35 (15 Dec) Asia | +36.6 pts / +£0.37 (IG trail stop 00:04) | best +64.3, kept 57% | 2h after: −17.8 against the short → good exit.
+- LIVE coil NQ long | 03:40 Asia | +40.1 / +£0.40 (IG trail stop 05:04) | best +68.2, kept 59% | 2h after: not measurable (no bars 03:30–06:45). Row lost from runs/ig_live by the stale-start overwrite (doc 381); taken from runs/ig_live_recon.
+- LIVE coil NQ long | 08:45 EU open | −50.0 / −£0.50 (IG stop 10:27) | best +46.7 (93% of final loss) → just short of a winner turned loser; never armed (arms at +47) | 2h after: +64.7 → stopped out before a rise.
+- LIVE coil NQ long | 11:10 EU midday | +25.8 / +£0.26 (IG trail stop 11:47) | best +54.3, kept 48% | 2h after: +62.5 more → trail cut it early.
+- LIVE coil NQ long | 12:15 EU midday | −50.5 / −£0.51 (IG stop 12:18, 3 min) | best +0.7 → straight to stop | 2h after: +124.6 → stopped on noise before a big rise.
+- LIVE coil NQ short | 16:05 US | +39.9 / +£0.40 (IG trail stop 16:15) | best +67.4, kept 59% | 2h after: −205.5 against the short → very good exit.
+- LIVE score NQ short | 15:45 US open | +36.2 / +£0.36 (BE/trail stop 16:20) | best ≈+144 (5-min bars), kept ≈25% | 2h after: −125 against the short → exit right, but most of the peak given back.
+- LIVE IBS NQ long | entered 14 Dec close 26,107.5 → 26,329.6 at 16 Dec close (close above prior day's high, 2 days) | +222.1 / +£2.22 | yesterday open −179 pts at the close; recovered.
+- DEMO coil x4: 23:35 short +£0.30 (best +57, kept 52%); 11:10 long +£0.20 (best +48, kept 41%, then +63 more); 12:15 long −£0.50 (best +1, straight to stop, then +120); 18:40 long +£0.73 (best +100, kept 73%).
+- DEMO score x4: 14:35 long −£0.33 (best ≈+15, straight down); 15:10 long −£0.84 (entry slip 12 pts against, best ≈+19); 15:45 short +£0.40 (best ≈+143, kept 28%); 17:10 short +£0.01 (best ≈+46, kept 3%).
+- DEMO range: USDJPY L 01:15 +£0.33 (best 40.6, kept 20%, then +30 more); GBPUSD L 07:15 −£0.46 (break); USDJPY S 07:15 −£1.10 (best 5.5) ; plus +£0.55 booked 05:15.
+- DEMO wvb: GOLD short 09:20 +42.4 pts / +£42.40 (cash close, kept 95% of best 44.8); USDJPY short 14:25 −24.5 / −£4.66 (best 9.5, worst −26.7). Note the £/pt on demo wvb is far above the 0.01/pt live size — demo £ for wvb not comparable with the others.
+- Account (us_close 20:40): £394.69, all books −£104.48 (incl. IBS before its close at the same bar). Ledgers: book_eq −£72.72 + daily −£41.62 = −£114.34 (gap £9.86); with the three live rows lost to the stale start (score +£0.10, +£1.42; coil +£0.40) the true ledger is ≈−£112.4, gap ≈£7.9 — within tolerance, no positions open. book_eq.json repair still due at the weekend (doc 381). ignition, wvb, TPS still paused (no new pause). CON/TT/IBS: no new entries at the close.
+- Live today +£3.00 (coil +£0.42 on 6, score +£0.36, IBS +£2.22); demo +£36.6 on 14 (wvb +£37.74 of it).
+
+Today's lesson: both live coil losers today were longs stopped at −50 in the EU session that then rose 65 and 125 points within 2h (one never above +1) — on a 26–29-point ATR the fixed 50-point stop is under 2 ATR and gets hit by noise; more evidence for the ATR-scaled stop test already queued for coil. Score again gave back most of a large peak (kept ~25% of ~144).
