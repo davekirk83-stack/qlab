@@ -695,3 +695,21 @@ IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-14 New York
 14 Dec: paper no signal. ig_demo both 0 / paper-only 0 / IG-only 4 (none taken); ig_live both 0 / paper-only 0 / IG-only 3 (all drift_pause). No new rows in either trades.csv for 11–15 Dec; no live fills. last_error.txt unchanged (ig_live 23 Nov, ig_demo 11 Dec).
 
 Running tally (from 2026-11-05, through 14 Dec): ig_demo agree 2/87, mean slippage -0.46 pts over 5 fills; ig_live agree 1/84 by script (2/85 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/171 by script (4/172 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
+
+## 2026-12-15 (NY day) — checked 2026-12-16 ~09:20 UTC
+`data_nq_cache/nq_5m.csv` ended 2026-12-14 23:55 UTC at 08:53 UTC; after waiting 10 min and pulling it ends 2026-12-15 23:55 UTC.
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-15 New York
+  17:20 NY SELL IG only    paper close       nan  IG close   25784.2  wide_spread
+  18:15 NY SELL IG only    paper close       nan  IG close   25761.1  ad_tue_wed
+  19:45 NY SELL IG only    paper close       nan  IG close   25652.6  ad_tue_wed
+  agreement: 0/3 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-15 New York
+  15:55 NY SELL IG only    paper close       nan  IG close   25721.7  drift_pause
+  17:20 NY SELL IG only    paper close       nan  IG close   25786.6  drift_pause
+  18:15 NY SELL IG only    paper close       nan  IG close   25763.1  drift_pause
+  agreement: 0/3 signals on both feeds while the IG runner was live (0 paper signals fell outside its sessions)
+```
+15 Dec: paper no signal. ig_demo both 0 / paper-only 0 / IG-only 3 (none taken); ig_live both 0 / paper-only 0 / IG-only 3 (all drift_pause). No new rows in either trades.csv (last: ig_demo 11 Dec, ig_live 27 Nov); no live fills. last_error.txt unchanged (ig_live 23 Nov, ig_demo 11 Dec).
+
+Running tally (from 2026-11-05, through 15 Dec): ig_demo agree 2/90, mean slippage -0.46 pts over 5 fills; ig_live agree 1/87 by script (2/88 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/177 by script (4/178 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
