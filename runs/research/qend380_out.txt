@@ -1,0 +1,43 @@
+quarter-end dates 91 (2004-03-31..2026-09-30), placebo month-ends 183
+
+=== SQUEEZE (USD basket) ===
+TRAIN 2004-13                    n  40 | net   -18.9bp hit  32% t -1.34 worst  -174.9 | gross   -10.4 | excess    -8.7bp
+TEST 2014-26                     n  51 | net    -0.1bp hit  55% t -0.01 worst  -376.6 | gross    +8.4 | excess    +4.4bp
+TEST A 2014-19                   n  24 | net    +1.8bp hit  54% t +0.10 worst  -173.3 | gross   +10.3 | excess    +4.3bp
+TEST B 2020-26                   n  27 | net    -1.8bp hit  56% t -0.09 worst  -376.6 | gross    +6.7 | excess    +4.5bp
+ by TEST year (net bp): 2014:-20 2015:+42 2016:+11 2017:-40 2018:+33 2019:-16 2020:-98 2021:+34 2022:+18 2023:+15 2024:-10 2025:-36 2026:+87
+December only (TEST, descriptive) n  12 | net   -52.6bp hit   0% t -6.20 worst   -98.3 | gross   -44.1 | excess   -48.0bp
+PLACEBO (i) other months, TEST   n 103 | net    -6.5bp hit  51% t -0.77 worst  -259.7 | gross    +2.0 | excess    -2.0bp
+PLACEBO (ii) shift +10, TEST     n  52 | net   -31.6bp hit  42% t -2.29 worst  -326.9 | gross   -23.0 | excess   -27.0bp
+PLACEBO (ii) shift -10, TEST     n  51 | net    +3.4bp hit  43% t +0.24 worst  -178.8 | gross   +11.9 | excess    +7.9bp
+  pair EURUSD: n 51 net -5.0bp
+  pair GBPUSD: n 51 net +14.5bp
+  pair AUDUSD: n 51 net -6.0bp
+  pair USDJPY: n 51 net +7.6bp
+  pair USDCAD: n 51 net -11.8bp
+
+=== RELEASE (USD basket) ===
+TRAIN 2004-13                    n  40 | net    -8.1bp hit  50% t -0.61 worst  -187.1 | gross    -2.0 | excess    -3.0bp
+TEST 2014-26                     n  51 | net   -11.8bp hit  45% t -1.55 worst  -156.2 | gross    -5.9 | excess    -3.5bp
+TEST A 2014-19                   n  24 | net   -22.0bp hit  38% t -2.18 worst  -156.2 | gross   -16.2 | excess   -12.6bp
+TEST B 2020-26                   n  27 | net    -2.8bp hit  52% t -0.25 worst  -112.0 | gross    +3.2 | excess    +4.6bp
+ by TEST year (net bp): 2014:-39 2015:-23 2016:-43 2017:-20 2018:+4 2019:-12 2020:-5 2021:+19 2022:+4 2023:-21 2024:-47 2025:+25 2026:+9
+December only (TEST, descriptive) n  12 | net   -42.2bp hit  17% t -2.69 worst  -156.2 | gross   -35.9 | excess   -33.5bp
+PLACEBO (i) other months, TEST   n 103 | net    -6.9bp hit  44% t -1.07 worst  -144.4 | gross    -1.0 | excess    +1.4bp
+PLACEBO (ii) shift +10, TEST     n  52 | net    -3.1bp hit  50% t -0.37 worst  -126.7 | gross    +2.7 | excess    +5.1bp
+PLACEBO (ii) shift -10, TEST     n  51 | net   -32.4bp hit  33% t -2.53 worst  -510.3 | gross   -26.6 | excess   -24.3bp
+  pair EURUSD: n 51 net -31.7bp
+  pair GBPUSD: n 51 net -13.5bp
+  pair AUDUSD: n 51 net -18.7bp
+  pair USDJPY: n 51 net -1.2bp
+  pair USDCAD: n 51 net +6.0bp
+
+=== SENSITIVITY (TEST) ===
+SQUEEZE Q-3..Q+0                 n  51 | net    -7.4bp hit  47% t -0.72 worst  -261.9 | gross    -1.9 | excess    -4.3bp
+SQUEEZE Q-8..Q+0                 n  51 | net    +5.6bp hit  53% t +0.38 worst  -313.7 | gross   +18.0 | excess   +11.6bp
+RELEASE Q+0..Q+1                 n  51 | net    +1.7bp hit  49% t +0.39 worst   -67.4 | gross    +5.0 | excess    +5.8bp
+RELEASE Q+0..Q+5                 n  51 | net   -24.6bp hit  37% t -2.35 worst  -210.4 | gross   -16.0 | excess   -12.1bp
+
+=== MARKS ===
+SQUEEZE: M1 money False | M2 specific False | M3 confirm False (2/5 pairs) | M4 t>=2 False (t -0.01)
+RELEASE: M1 money False | M2 specific False | M3 confirm False (1/5 pairs) | M4 t>=2 False (t -1.55)
