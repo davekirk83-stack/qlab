@@ -45,6 +45,7 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # doc 381 (16 Dec): a run that waited in the queue used to check out the commit it was CREATED at, so it started from stale state files and then overwrote newer results. Always start from the branch head.
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q trading-ig pandas numpy exchange_calendars yfinance
