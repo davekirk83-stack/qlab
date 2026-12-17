@@ -1,0 +1,17 @@
+/home/claude/qlab/src/research/coil_ignition_exact.py:47: RuntimeWarning: invalid value encountered in divide
+  rexp = rng / S(tr).rolling(n).mean().shift(1).values; ad = np.abs(dl); dn = ad / S(ad).rolling(n).mean().shift(1).values
+data to 2026-11-26 23:55:00+00:00; signal-bar ATR on taken setups: median 16.1, 10th-90th pct 6.9-36.1
+C0 fixed 50/47/27.5                        n 2993 won 52% med stop  50.0 | TRAIN   +1655 | TEST   +1043 | ALL   +2698 worst stretch   -2307 | by year {2024: 2195, 2025: -908, 2026: 1411} | exits {'trail': 1490, 'stop': 1320, 'day end': 182, 'target': 1}
+A-1.0 stop 1.0xATR, trail 47/27.5          n 3256 won 41% med stop  30.0 | TRAIN    -764 | TEST    -363 | ALL   -1127 worst stretch   -3804 | by year {2024: 1236, 2025: -2576, 2026: 213} | exits {'stop': 1861, 'trail': 1277, 'day end': 117, 'target': 1}
+B-1.0 stop 1.0xATR, trail 0.94/0.55 of stop n 3435 won 52% med stop  30.0 | TRAIN    -167 | TEST   -1632 | ALL   -1799 worst stretch   -4303 | by year {2024: 917, 2025: -1843, 2026: -873} | exits {'trail': 1765, 'stop': 1595, 'day end': 74, 'target': 1}
+A-1.5 stop 1.5xATR, trail 47/27.5          n 3242 won 44% med stop  30.0 | TRAIN    -738 | TEST    +183 | ALL    -555 worst stretch   -3494 | by year {2024: 1359, 2025: -2712, 2026: 799} | exits {'stop': 1765, 'trail': 1352, 'day end': 124, 'target': 1}
+B-1.5 stop 1.5xATR, trail 0.94/0.55 of stop n 3424 won 52% med stop  30.0 | TRAIN    -590 | TEST   -1445 | ALL   -2034 worst stretch   -5335 | by year {2024: 809, 2025: -2128, 2026: -715} | exits {'trail': 1743, 'stop': 1594, 'day end': 86, 'target': 1}
+A-2.0 stop 2.0xATR, trail 47/27.5          n 3206 won 47% med stop  35.9 | TRAIN    +236 | TEST    +493 | ALL    +729 worst stretch   -3198 | by year {2024: 2369, 2025: -2678, 2026: 1038} | exits {'stop': 1605, 'trail': 1449, 'day end': 151, 'target': 1}
+B-2.0 stop 2.0xATR, trail 0.94/0.55 of stop n 3376 won 52% med stop  33.2 | TRAIN    -544 | TEST    -726 | ALL   -1270 worst stretch   -5715 | by year {2024: 1570, 2025: -2854, 2026: 14} | exits {'trail': 1721, 'stop': 1531, 'day end': 123, 'target': 1}
+A-2.5 stop 2.5xATR, trail 47/27.5          n 3164 won 51% med stop  45.1 | TRAIN   +1174 | TEST      +4 | ALL   +1178 worst stretch   -2282 | by year {2024: 2152, 2025: -1436, 2026: 461} | exits {'trail': 1536, 'stop': 1449, 'day end': 178, 'target': 1}
+B-2.5 stop 2.5xATR, trail 0.94/0.55 of stop n 3282 won 53% med stop  42.2 | TRAIN   +1433 | TEST    -953 | ALL    +480 worst stretch   -3374 | by year {2024: 1733, 2025: -928, 2026: -325} | exits {'trail': 1628, 'stop': 1456, 'day end': 197, 'target': 1}
+
+CANDIDATE (most money on TRAIN): B-2.5 stop 2.5xATR, trail 0.94/0.55 of stop
+  TRAIN +1433 vs control +1655 | TEST -953 vs +1043 | worst stretch -3374 vs -2307
+PASS: False
+done
