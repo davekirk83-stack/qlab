@@ -151,3 +151,20 @@ Today's lesson: CON and TT took the identical US 500 long on the same bar, so on
 - Live today +£3.00 (coil +£0.42 on 6, score +£0.36, IBS +£2.22); demo +£36.6 on 14 (wvb +£37.74 of it).
 
 Today's lesson: both live coil losers today were longs stopped at −50 in the EU session that then rose 65 and 125 points within 2h (one never above +1) — on a 26–29-point ATR the fixed 50-point stop is under 2 ATR and gets hit by noise; more evidence for the ATR-scaled stop test already queued for coil. Score again gave back most of a large peak (kept ~25% of ~144).
+
+## 2026-12-17 (Thu)
+- LIVE coil NQ long | 23:10 (16 Dec) Asia | −50.8 / −£0.51 (IG stop 23:31) | best +18.5 → not a winner turned loser | 2h after: +20.7 → stopped before a small recovery.
+- LIVE coil NQ long | 00:35 Asia | −50.2 / −£0.50 (IG stop 00:41, 6 min) | best +2.9 → straight to stop | 2h after: +251 → stopped on noise right before a big rise.
+- LIVE coil NQ long | 01:45 Asia | +88.9 / +£0.89 (IG trail stop 02:13) | best +116.4, kept 76% | 2h after: +3 (peak +78 within 2h) → fair exit.
+- LIVE coil NQ long | 02:40 Asia | −50.6 / −£0.51 (IG stop 03:21) | best +27.4 (54% of loss) → not a winner turned loser | 2h after: +44.6.
+- LIVE coil NQ long | 06:00 Asia/pre-EU | +26.5 / +£0.27 (IG trail stop 06:27) | best +54.2, kept 49% | 2h after: +22.7 more → trail cut early.
+- LIVE score NQ long | 14:40 US pre-open | +76.6 / +£0.77 (IG stop 14:55) | entry slip 11.7 against | best +148.2, kept 52% | 2h after: +292 more → exit far too early.
+- LIVE score NQ long | 15:45 US open | +0.9 / +£0.01 (breakeven stop 16:00) | best +42.9, kept 2% | 55 min after: +178 more → breakeven stop took it out before the run.
+- DEMO coil x4: 02:13 +£0.84, 03:21 −£0.50, 08:01 −£0.50, 09:40 +£0.90 (net +£0.74).
+- DEMO range: USDJPY L 00:45 +£0.48 (kept 100%); GBPUSD L 08:00 +£0.56; USDJPY L 09:15 −25.6 / −£2.05 (best 4.3, not a winner turned loser; 2h after −34.9 → exit right); FTSE S 12:30 +30.3 / +£4.86 (best 20.1 at close-out level; 2h after −36.2 in trade direction → good exit).
+- DEMO wvb: USDJPY S 09:25 +45.5 / +£16.84 (cash close, kept 49% of best 93.6); GOLD L 13:05 −37.6 / −£37.60 (IG stop 15:05, never in profit → straight to stop; 2h after +26.4). Demo wvb £/pt not comparable with live size.
+- DEMO score 17:15 +£0.02.
+- Account (us_close 20:40): pot £397.74, all books −£101.43 (the runner's pot, not the IG balance — doc 383). Ledgers: book_eq −£71.78 + daily −£41.62 = −£113.40 (gap £11.97); with the rebuilt record (runs/ig_live_recon, −£69.49, holds the 3 rows lost to the stale start) −£111.11, gap £9.68. Yesterday's account figure was taken before IBS's +£2.22 settled, so the like-for-like gap is ≈£7.5 — unchanged; within tolerance, no positions open. book_eq repair still due Saturday (doc 381). ignition, wvb, TPS still paused (no new pause). Entries on.
+- Live today +£0.92 (coil +£0.15 on 5 incl. the 23:10 trade, score +£0.78 on 2); demo −£16.55 on 11 (wvb −£20.76).
+
+Today's lesson: score's two live longs kept 52% and 2% of their peaks and then NQ ran another 178–292 points — score's breakeven/tight stop is throwing away the trend days it exists for; the "Score without the breakeven stop" test promised on 15–16 Dec (doc 383) is now the most urgent of the three exit tests. Coil again had a 6-minute straight-to-stop long that preceded a 251-point rise.
