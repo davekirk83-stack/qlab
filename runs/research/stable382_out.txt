@@ -1,0 +1,32 @@
+== MAIN: BTC long on stablecoin supply surge (z>=+1, 28d growth) ==
+  -- BTC LONG stablecoin
+  TRAIN 2019-22   n   8 | net   +124.8bp/trade sum   +10.0% hit  50% avg 11.4d | exposure   6% | excess/day   +9.4bp t(28d blocks) +0.20 | worst DD -22%
+  TEST 2023-26    n  12 | net   +755.9bp/trade sum   +90.7% hit  83% avg 24.3d | exposure  21% | excess/day  +16.2bp t(28d blocks) +1.35 | worst DD -2%
+  TEST A 2023-24  n   9 | net  +1004.4bp/trade sum   +90.4% hit  89% avg 30.7d | exposure  38% | excess/day   +5.8bp t(28d blocks) +0.52 | worst DD -0%
+  TEST B 2025-26  n   3 | net    +10.5bp/trade sum    +0.3% hit  67% avg  5.3d | exposure   2% | excess/day  -13.2bp t(28d blocks) -1.19 | worst DD +0%
+== CONTROL: BTC long on its own 28-day momentum z>=+1 ==
+  -- BTC LONG own momentum
+  TRAIN 2019-22   n  43 | net    -41.1bp/trade sum   -17.7% hit  49% avg  5.6d | exposure  16% | excess/day   -2.4bp t(28d blocks) -0.11 | worst DD -47%
+  TEST 2023-26    n  26 | net   +376.7bp/trade sum   +97.9% hit  65% avg  8.9d | exposure  17% | excess/day  +19.7bp t(28d blocks) +1.21 | worst DD -6%
+  TEST A 2023-24  n  14 | net   +655.3bp/trade sum   +91.7% hit  86% avg 11.7d | exposure  22% | excess/day  +18.1bp t(28d blocks) +0.94 | worst DD -2%
+  TEST B 2025-26  n  12 | net    +51.7bp/trade sum    +6.2% hit  42% avg  5.7d | exposure  10% | excess/day   +6.5bp t(28d blocks) +0.26 | worst DD -6%
+== CONFIRM: ETH on the same stablecoin signal ==
+  -- ETH LONG stablecoin
+  TRAIN 2019-22   n   8 | net   +657.4bp/trade sum   +52.6% hit  62% avg 11.4d | exposure   6% | excess/day  +75.9bp t(28d blocks) +1.55 | worst DD -23%
+  TEST 2023-26    n  12 | net   +610.1bp/trade sum   +73.2% hit  75% avg 24.3d | exposure  21% | excess/day  +16.7bp t(28d blocks) +1.19 | worst DD -6%
+  TEST A 2023-24  n   9 | net   +853.2bp/trade sum   +76.8% hit  78% avg 30.7d | exposure  38% | excess/day   +9.1bp t(28d blocks) +0.64 | worst DD -5%
+  TEST B 2025-26  n   3 | net   -119.0bp/trade sum    -3.6% hit  67% avg  5.3d | exposure   2% | excess/day   -5.6bp t(28d blocks) -1.24 | worst DD +0%
+== SHORT leg (descriptive, 3bp + 3bp/night): BTC short on contraction z<=-1 ==
+  -- BTC SHORT stablecoin
+  TRAIN 2019-22   n  12 | net   +371.8bp/trade sum   +44.6% hit  58% avg 19.4d | exposure  16% | excess/day  +28.2bp t(28d blocks) +0.75 | worst DD -41%
+  TEST 2023-26    n   7 | net   +712.8bp/trade sum   +49.9% hit  43% avg 27.1d | exposure  14% | excess/day  +37.3bp t(28d blocks) +1.82 | worst DD -5%
+  TEST A 2023-24  n   2 | net   -236.8bp/trade sum    -4.7% hit   0% avg 10.5d | exposure   3% | excess/day   -5.4bp t(28d blocks) -0.24 | worst DD -3%
+  TEST B 2025-26  n   5 | net  +1092.7bp/trade sum   +54.6% hit  60% avg 33.8d | exposure  27% | excess/day  +29.8bp t(28d blocks) +1.48 | worst DD -0%
+== PASS MARKS (LONG) ==
+  M1 True | M2 False | M3 True | M4 t +1.35
+== SENSITIVITY (TEST only) ==
+  thr 0.5          n  34 net   +182.5bp/trade sum  +62.0% excess/day   +3.0bp exposure  32%
+  thr 1.5          n  17 net   +264.2bp/trade sum  +44.9% excess/day   +8.1bp exposure  16%
+  win 14d          n  33 net   +210.2bp/trade sum  +69.4% excess/day   +8.4bp exposure  21%
+  win 56d          n   8 net  +1184.0bp/trade sum  +94.7% excess/day  +23.3bp exposure  22%
+  extra delay +1d  n  12 net   +678.8bp/trade sum  +81.5% excess/day  +21.1bp exposure  21%
