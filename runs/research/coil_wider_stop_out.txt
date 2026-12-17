@@ -1,0 +1,9 @@
+stop    50: n 2993 won 52% | TRAIN   +1655 | TEST   +1043 | ALL   +2698 worst stretch   -2307 | months up 17/35 | by year {2024: 2195, 2025: -908, 2026: 1411} | worst trade -103 | exits {'trail': 1490, 'stop': 1320, 'day end': 182, 'target': 1}
+stop    60: n 2899 won 57% | TRAIN   +1932 | TEST   +1859 | ALL   +3791 worst stretch   -2080 | months up 19/35 | by year {2024: 2568, 2025: -1171, 2026: 2394} | worst trade -138 | exits {'trail': 1558, 'stop': 1136, 'day end': 204, 'target': 1}
+stop    75: n 2783 won 61% | TRAIN     -52 | TEST   +1874 | ALL   +1822 worst stretch   -3513 | months up 18/35 | by year {2024: 1373, 2025: -1843, 2026: 2291} | worst trade -193 | exits {'trail': 1603, 'stop': 943, 'day end': 235, 'target': 2}
+stop   100: n 2616 won 66% | TRAIN   +2254 | TEST    +233 | ALL   +2487 worst stretch   -2757 | months up 19/35 | by year {2024: 2267, 2025: 184, 2026: 37} | worst trade -138 | exits {'trail': 1630, 'stop': 700, 'day end': 284, 'target': 2}
+stop   125: n 2490 won 70% | TRAIN   +2823 | TEST    -252 | ALL   +2571 worst stretch   -3103 | months up 20/35 | by year {2024: 1756, 2025: 897, 2026: -82} | worst trade -214 | exits {'trail': 1635, 'stop': 552, 'day end': 301, 'target': 2}
+
+CANDIDATE (most money on TRAIN): stop 125
+  TRAIN +2823 vs control +1655 | TEST -252 vs +1043 | worst stretch -3103 vs -2307
+PASS: False
