@@ -1,0 +1,44 @@
+hash rows 5466 dups 0 nonpos 0 nan 0
+missing days 0 []
+big daily jumps >40%: 28 {Timestamp('2012-03-25 00:00:00'): 0.45965438291758876, Timestamp('2012-04-17 00:00:00'): 0.415598036613799, Timestamp('2012-10-09 00:00:00'): 0.44305650726922363, Timestamp('2014-05-07 00:00:00'): 0.4967446663948907, Timestamp('2016-06-06 00:00:00'): 0.41900124806993233}
+events 41 ['2012-05-07', '2012-06-22', '2013-02-05', '2015-01-01', '2015-05-02', '2015-05-25', '2015-05-28', '2015-05-30', '2016-08-23', '2019-01-11', '2019-12-22', '2020-04-25', '2020-06-24', '2020-12-03', '2021-04-26', '2021-05-18', '2021-08-09', '2022-07-05', '2022-08-20', '2023-01-15', '2023-07-15', '2023-07-22', '2023-08-11', '2024-06-18', '2024-07-24', '2024-10-12', '2025-02-03', '2025-02-08', '2025-03-13', '2025-03-24', '2025-05-22', '2025-05-24', '2025-07-24', '2025-11-29', '2026-01-04', '2026-02-27', '2026-05-11', '2026-05-24', '2026-07-22', '2026-08-27', '2026-11-24']
+../../../data_daily/BTC.csv dups 0 nonpos 0 nan 0 missing days 0
+== BTC
+BTC TRAIN n=5 mean=569bp hit=0.60 worst=-23.4% t=0.48
+BTC TEST n=13 mean=933bp hit=0.46 worst=-39.0% t=0.92
+BTC TEST_A n=5 mean=2341bp hit=0.60 worst=-39.0% t=1.05
+BTC TEST_B n=8 mean=53bp hit=0.38 worst=-30.2% t=0.06
+entries ['2015-01-02', '2015-05-03', '2016-08-24', '2019-01-12', '2019-12-23', '2020-04-26', '2020-12-04', '2021-04-27', '2021-08-10', '2022-07-06', '2023-01-16', '2023-07-16', '2024-06-19', '2024-10-13', '2025-02-04', '2025-05-23', '2025-11-30', '2026-05-12']
+trade detail [('2015-01-02', np.float64(-22.1)), ('2015-05-03', np.float64(15.6)), ('2016-08-24', np.float64(25.7)), ('2019-01-12', np.float64(32.7)), ('2019-12-23', np.float64(-23.4)), ('2020-04-26', np.float64(22.9)), ('2020-12-04', np.float64(95.2)), ('2021-04-27', np.float64(-39.0)), ('2021-08-10', np.float64(39.2)), ('2022-07-06', np.float64(-1.2)), ('2023-01-16', np.float64(35.7)), ('2023-07-16', np.float64(-12.1)), ('2024-06-19', np.float64(-7.6)), ('2024-10-13', np.float64(40.7)), ('2025-02-04', np.float64(-3.4)), ('2025-05-23', np.float64(4.5)), ('2025-11-30', np.float64(-30.2)), ('2026-05-12', np.float64(-23.2))]
+uncond TRAIN n=1857 mean=1629bp hit=0.62
+uncond TEST n=2412 mean=824bp hit=0.58
+uncond TEST_A n=1096 mean=820bp hit=0.54
+uncond TEST_B n=1316 mean=828bp hit=0.61
+BTC placebo-45 TRAIN n=4 mean=-252bp hit=0.25 worst=-10.1% t=-0.59
+BTC placebo-45 TEST n=14 mean=1571bp hit=0.57 worst=-49.7% t=1.37
+BTC placebo-45 TEST_A n=6 mean=2576bp hit=0.67 worst=-49.7% t=1.03
+BTC placebo-45 TEST_B n=8 mean=816bp hit=0.50 worst=-14.8% t=0.97
+BTC placebo+45 TRAIN n=4 mean=2820bp hit=0.75 worst=-8.1% t=1.37
+BTC placebo+45 TEST n=14 mean=1060bp hit=0.71 worst=-26.9% t=1.91
+BTC placebo+45 TEST_A n=6 mean=907bp hit=0.67 worst=-23.9% t=0.96
+BTC placebo+45 TEST_B n=8 mean=1175bp hit=0.75 worst=-26.9% t=1.63
+../../../data_daily/ETH.csv dups 0 nonpos 0 nan 0 missing days 0
+== ETH
+ETH TRAIN n=2 mean=1112bp hit=0.50 worst=-4.4% t=0.72
+ETH TEST n=13 mean=947bp hit=0.54 worst=-42.2% t=0.78
+ETH TEST_A n=5 mean=3614bp hit=0.80 worst=-17.8% t=1.86
+ETH TEST_B n=8 mean=-719bp hit=0.38 worst=-42.2% t=-0.54
+entries ['2019-01-12', '2019-12-23', '2020-04-26', '2020-12-04', '2021-04-27', '2021-08-10', '2022-07-06', '2023-01-16', '2023-07-16', '2024-06-19', '2024-10-13', '2025-02-04', '2025-05-23', '2025-11-30', '2026-05-12']
+trade detail [('2019-01-12', np.float64(26.6)), ('2019-12-23', np.float64(-4.4)), ('2020-04-26', np.float64(43.0)), ('2020-12-04', np.float64(99.4)), ('2021-04-27', np.float64(-17.8)), ('2021-08-10', np.float64(42.4)), ('2022-07-06', np.float64(13.6)), ('2023-01-16', np.float64(29.4)), ('2023-07-16', np.float64(-21.5)), ('2024-06-19', np.float64(-42.1)), ('2024-10-13', np.float64(28.3)), ('2025-02-04', np.float64(-40.9)), ('2025-05-23', np.float64(51.2)), ('2025-11-30', np.float64(-42.2)), ('2026-05-12', np.float64(-19.7))]
+uncond TRAIN n=783 mean=-1565bp hit=0.35
+uncond TEST n=2412 mean=951bp hit=0.59
+uncond TEST_A n=1096 mean=1772bp hit=0.65
+uncond TEST_B n=1316 mean=267bp hit=0.54
+ETH placebo-45 TRAIN n=2 mean=1292bp hit=1.00 worst=11.8% t=11.85
+ETH placebo-45 TEST n=14 mean=1954bp hit=0.57 worst=-53.2% t=1.56
+ETH placebo-45 TEST_A n=6 mean=4430bp hit=0.83 worst=-26.1% t=2.11
+ETH placebo-45 TEST_B n=8 mean=98bp hit=0.38 worst=-53.2% t=0.08
+ETH placebo+45 TRAIN n=1 mean=6791bp hit=1.00 worst=67.9% t=nan
+ETH placebo+45 TEST n=14 mean=1460bp hit=0.64 worst=-38.5% t=1.62
+ETH placebo+45 TEST_A n=6 mean=2142bp hit=0.67 worst=-26.5% t=1.70
+ETH placebo+45 TEST_B n=8 mean=948bp hit=0.62 worst=-38.5% t=0.73

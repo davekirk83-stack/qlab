@@ -1,0 +1,46 @@
+events: ['1998-10', '2000-06', '2001-01', '2001-09', '2002-08', '2007-09', '2008-10', '2011-08', '2018-12', '2020-03', '2022-01', '2023-10']
+latest c3: {'2026-08': 0.027, '2026-09': -0.015, '2026-10': 0.022, '2026-11': -0.064}
+      m         t0         R       net
+2000-06 2000-07-31 -0.040725 -0.041225
+2001-01 2001-02-28 -0.065342 -0.065842
+2001-09 2001-10-31  0.012798  0.012298
+2002-08 2002-09-30  0.051632  0.051132
+2007-09 2007-10-31 -0.091503 -0.092003
+2008-10 2008-11-28  0.052702  0.052202
+2011-08 2011-09-30  0.226507  0.226007
+2018-12 2019-01-31  0.088242  0.087742
+2020-03 2020-04-30  0.116117  0.115617
+2022-01 2022-02-28 -0.081746 -0.082246
+2023-10 2023-11-30  0.145538  0.145038
+  -- SPX main
+  TRAIN 2000-12  n  7 net    +204bp hit  57% worst   -9% t +0.51 | uncond    +29bp hit  60% | excess   +175bp
+  TEST 2013-26   n  4 net    +665bp hit  75% worst   -8% t +1.31 | uncond   +584bp hit  80% | excess    +82bp
+  -- placebo shift -126
+  TRAIN 2000-12  n  7 net   -1780bp hit  29% worst  -44% t -2.75 | uncond    +29bp hit  60% | excess  -1808bp
+  TEST 2013-26   n  4 net     -90bp hit  25% worst   -4% t -0.31 | uncond   +584bp hit  80% | excess   -674bp
+  -- placebo shift +126
+  TRAIN 2000-12  n  7 net    -570bp hit  57% worst  -39% t -0.77 | uncond    +29bp hit  60% | excess   -599bp
+  TEST 2013-26   n  4 net   +1117bp hit  75% worst   -2% t +2.03 | uncond   +584bp hit  80% | excess   +533bp
+  [NDX] n 11 mean +242bp vs uncond +380bp hit 55%
+  [DAX] n 11 mean +142bp vs uncond +229bp hit 55%
+== SENSITIVITY ==
+  -- thr -0.07 (17 events)
+  TRAIN 2000-12  n  9 net    -384bp hit  33% worst  -46% t -0.55 | uncond    +29bp hit  60% | excess   -413bp
+  TEST 2013-26   n  7 net    +701bp hit  57% worst   -8% t +1.80 | uncond   +584bp hit  80% | excess   +118bp
+  -- thr -0.15 (3 events)
+  TRAIN 2000-12  n  2 net    -323bp hit  50% worst  -12% t +nan | uncond    +29bp hit  60% | excess   -352bp
+  TEST 2013-26   n  1 net   +1156bp hit 100% worst  +12% t +nan | uncond   +584bp hit  80% | excess   +573bp
+  -- 2-month -7% (16 events)
+  TRAIN 2000-12  n  9 net    -568bp hit  33% worst  -46% t -0.88 | uncond    +29bp hit  60% | excess   -597bp
+  TEST 2013-26   n  5 net    +625bp hit  60% worst   -8% t +1.11 | uncond   +584bp hit  80% | excess    +42bp
+  -- hold 63
+  TRAIN 2000-12  n  7 net    -217bp hit  57% worst  -25% t -0.46 | uncond     +8bp hit  57% | excess   -225bp
+  TEST 2013-26   n  4 net    +620bp hit  75% worst   -5% t +1.60 | uncond   +290bp hit  77% | excess   +330bp
+  -- hold 252
+  TRAIN 2000-12  n  7 net    -362bp hit  43% worst  -49% t -0.36 | uncond   +103bp hit  67% | excess   -465bp
+  TEST 2013-26   n  4 net   +1787bp hit  75% worst  -10% t +1.77 | uncond  +1148bp hit  84% | excess   +639bp
+  -- LOOK-AHEAD labelled: enter at close of month m
+  TRAIN 2000-12  n  7 net    -426bp hit  29% worst  -12% t -1.13 | uncond    +29bp hit  60% | excess   -454bp
+  TEST 2013-26   n  4 net   +1284bp hit  75% worst  -10% t +1.65 | uncond   +584bp hit  80% | excess   +700bp
+
+MARKS: M1 True | M2 True | M3 NDX False, DAX False
