@@ -168,3 +168,26 @@ Today's lesson: both live coil losers today were longs stopped at −50 in the E
 - Live today +£0.92 (coil +£0.15 on 5 incl. the 23:10 trade, score +£0.78 on 2); demo −£16.55 on 11 (wvb −£20.76).
 
 Today's lesson: score's two live longs kept 52% and 2% of their peaks and then NQ ran another 178–292 points — score's breakeven/tight stop is throwing away the trend days it exists for; the "Score without the breakeven stop" test promised on 15–16 Dec (doc 383) is now the most urgent of the three exit tests. Coil again had a 6-minute straight-to-stop long that preceded a 251-point rise.
+
+## 2026-12-18 (Fri)
+NQ trend day: up ≈600 points from the 08:45 low to the 20:30 high, most of it after 14:00.
+- LIVE coil NQ short | 01:10 Asia | +24.5 / +£0.24 (IG trail stop 01:35) | best +53.1, kept 46% | 2h after: −2.4 (peak +55.7 more within 2h) → fair exit.
+- LIVE coil NQ short | 05:25 Asia/pre-EU | −50.7 / −£0.51 (IG stop 07:15) | best +31.4 (62% of loss) → not a winner turned loser | 2h after: −70 against the short → loss was real.
+- LIVE coil NQ long | 08:50 EU open | −50.2 / −£0.50 (IG stop 09:05, 15 min) | best +4.4 → straight to stop | 2h after: +39 (peak +90) → stopped on noise before a rise.
+- LIVE coil NQ long | 12:00 EU midday | −52.7 / −£0.53 (IG stop 13:01) | entry slip 12.7 against | best +40.6 (77% of loss) → not a winner turned loser | 2h after: +104 (peak +244) → stopped just before the trend leg.
+- LIVE coil NQ long | 14:00 US pre-open | +54.7 / +£0.55 (IG trail stop 14:30) | best +82.2, kept 67% | 2h after: +388 more → trail cut it at the start of the run.
+- LIVE score NQ long | 14:40 US pre-open | +56.2 / +£0.56 (IG stop 14:50) | entry slip 9.1 against | best ≈+116 (5-min bars), kept ≈49% | 2h after: +364 more → exit far too early.
+- LIVE score NQ long | 15:15 US open | +72.5 / +£0.72 (IG stop 15:35) | entry slip 11.4 in favour | best ≈+144, kept ≈50% | 2h after: +307 more.
+- LIVE score NQ long | 15:40 US | +111.0 / +£1.11 (IG stop 16:25) | best ≈+183, kept ≈61% | 2h after: +119 more.
+- LIVE score NQ long | 17:05 US afternoon | −87.3 / −£0.87 (IG stop 17:45) | best ≈+4 → straight to stop | 2h after: +67 → bought the afternoon high.
+- LIVE score NQ long | 18:00 US afternoon | +16.8 / +£0.17 (IG stop 18:40) | entry slip 17.1 against | best ≈+58, kept ≈29% | 2h after: +52.
+- LIVE score NQ long | 20:35 US close | −40.2 / −£0.40 (IG stop 20:55) | best ≈+23 (58% of loss) → not a winner turned loser | 2h after: not measurable (session end).
+- DEMO coil x5: 01:10 S +£0.26 (best +54, kept 49%); 05:25 S −£0.50 (best +34); 08:10 L +£0.21 (best +49, kept 43%); 12:05 L −£0.50 (best +6, straight to stop, then +75); 14:00 L +£0.47 (best +74, kept 63%, then +369). Net −£0.06.
+- DEMO score x5: 15:10 L +£0.03 (best ≈+148, kept 2%, then +442); 15:25 L −£0.93 (best ≈+29, then +356); 15:40 L +£1.07; 17:05 L −£0.87 (straight to stop); 20:35 L −£0.42. Net −£1.12.
+- DEMO range x4, all losers: NQ S ladder 14:15 −£2.89 (two rungs hit their limits, two deeper rungs stopped; ladder best +99 → WINNER TURNED LOSER, demo; then −366 against the short); GBPUSD L 14:30 −£0.98 (regime); FTSE S 14:30 −£1.80 (best +26.4 vs −22.5 → WINNER TURNED LOSER, demo); USDJPY S 15:15 −£0.17 (best +6.6 → winner turned loser, tiny). Net −£5.84. Shorts against a trend day.
+- DEMO wvb: GOLD S 09:00 +£9.16 (cash close, kept 31% of best 29.9); USDJPY L 14:40 −£1.03; NQ L 15:45 +231.3 pts / +£4.63 (cash close, kept 93%). Demo wvb £/pt not comparable with live size.
+- DEMO ignition NQ S 01:20 +£0.53 (IG limit, kept 11% of best 20.3).
+- Account: IG balance £392.83 (book_eq pot.acc, 21:00); runner pot £399.63, all books −£99.54 (us_close 20:40). Ledgers: book_eq −£66.82 + daily −£41.62 = −£108.44, gap £8.90 — within tolerance, no daily position open. ignition, wvb, TPS still paused (no new pause). Entries on.
+- Live today +£0.54 on 11 (coil −£0.75 on 5, score +£1.29 on 6); demo +£6.27 on 18.
+
+Today's lesson: on a 600-point trend day score's three winners kept about half their peaks and then NQ ran another 120–360 points; its stop is the bottleneck, now for the third day running. The "Score without the breakeven stop" test (doc 383) should be run before anything else next week. Score's two afternoon longs (17:05, 20:35) bought late highs and lost — a time-of-day cut-off is worth testing alongside.
