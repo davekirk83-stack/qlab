@@ -1,0 +1,3 @@
+INSERT OR REPLACE INTO pb3_equity (d, equity, open_positions, closed_total) VALUES ('2026-12-19', 1776.2445, 4, 648);
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-19', 'XLP', 'S', '2026-12-17 20:45:00+00:00', '2026-12-18 14:45:00+00:00', -0.008286, 'break');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-19', 'XLB', 'S', '2026-12-17 18:30:00+00:00', '2026-12-18 15:45:00+00:00', -0.007166, 'break');
