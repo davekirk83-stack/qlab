@@ -45,6 +45,15 @@ for v in ("ig_live", "ig_demo"):
     if os.path.exists(f):
         for _, r in pd.read_csv(f).iterrows():
             add(v, "Noise momentum", "NQ", r.side, r.opened, r.closed, r.entry, r.exit, r.gbp, r.how, r["size"])
+    # weekly review 19 Dec: coil and score (live from 15 Dec) were missing from this report
+    f = f"{R}/{v}/coil_trades.csv"
+    if os.path.exists(f):
+        for _, r in pd.read_csv(f).iterrows():
+            add(v, "Coil", "NQ", r.side, r.opened, r.closed_seen, r.entry, r.exit, r.gbp, r.how, r["size"])
+    f = f"{R}/{v}/score_trades.csv"
+    if os.path.exists(f):
+        for _, r in pd.read_csv(f).iterrows():
+            add(v, "Score", "NQ", r.side, r.opened, r.closed, r.entry, r.exit, r.gbp, r.how, r["size"])
     for _, r in pd.read_csv(f"{R}/{v}/range_trades.csv").iterrows():
         legs = json.loads(r.detail); px = [l["px"] for l in legs if l.get("px")]; ex = [l["exit"] for l in legs if l.get("exit") not in (None, "NaN") and pd.notna(l.get("exit"))]
         if not px or not ex: continue
