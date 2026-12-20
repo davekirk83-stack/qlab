@@ -7,3 +7,5 @@
 **7 Dec (scheduled session, Monday 09:17 UTC):** 0 'score engine error' in runs/ig_demo/last_run.log; engine loaded 02:20 UTC (5,350 own bars). score_signals.csv still 10 lines, score_trades.csv absent. The cash-hours session had not run yet at check time, so no first trade. Still on the job list.
 
 **9 Dec (scheduled session):** 0 'score engine error' in runs/ig_demo/last_run.log. score_trades.csv still 3 trades (all 7 Dec); score_signals.csv 22 lines. Still on the job list.
+
+**20 Dec (scheduled session):** 0 'score engine error' in runs/ig_demo/last_run.log. score_trades.csv 25 trades, net +£1.23 (computed from the file); last close 18 Dec 20:55 UTC, nothing new over the weekend. score_signals.csv 80 rows. Still on the job list.
