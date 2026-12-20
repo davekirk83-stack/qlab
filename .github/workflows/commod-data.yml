@@ -1,0 +1,21 @@
+name: Commodity daily data (doc 396 - data only, no trading)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas
+      - run: python src/get_commodities.py
+      - name: Commit data
+        run: |
+          git config user.name "commod-data"; git config user.email "commod-data@users.noreply.github.com"
+          git add -f data_commod; git commit -m "commodity daily data $(date -u +%Y-%m-%dT%H:%M)" || true
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done
