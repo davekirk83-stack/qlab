@@ -1,0 +1,20 @@
+name: FX and interest-rate long history (doc 398 - data only, no trading)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python src/get_fx_macro.py
+      - name: Commit data
+        run: |
+          git config user.name "fx-macro-data"; git config user.email "fx-macro-data@users.noreply.github.com"
+          git add -f data_fxmacro; git commit -m "fx/rates long history $(date -u +%Y-%m-%dT%H:%M)" || true
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done
