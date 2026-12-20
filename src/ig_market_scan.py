@@ -32,18 +32,19 @@ def snapshot(ig, seen):
             try: res = ig.search_markets(t)
             except Exception as e: print("search failed", t, str(e)[:80], flush=True); time.sleep(20); continue
             for m in (res.get("markets", res) if isinstance(res, dict) else res) or []:
-                if "OPT" in str(m.get("instrumentType", "")).upper(): continue
+                if str(m.get("instrumentType", "")).upper() in ("SHARES",) or "OPT" in str(m.get("instrumentType", "")).upper(): continue
                 w.writerow([now.strftime("%Y-%m-%d %H:%M:%S"), t, m.get("epic"), m.get("instrumentName"), m.get("instrumentType"), m.get("expiry"), m.get("marketStatus"), m.get("bid"), m.get("offer")]); n += 1
                 seen.setdefault(m.get("epic"), (m.get("instrumentName"), m.get("expiry")))
             time.sleep(1.2)
     print(now.strftime("%H:%M"), "rows", n, flush=True)
+def first_of_day(v): return v.get("asof", "")[:10] != dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
 def details(ig, seen):
     fn = f"{OUT}/details.json"; d = json.load(open(fn)) if os.path.exists(fn) else {}
-    todo = [e for e, (nm, ex) in seen.items() if e not in d and str(ex) in ("DFB", "-")][:120]
+    todo = [e for e, (nm, ex) in seen.items() if (e not in d or first_of_day(d[e])) and str(ex) in ("DFB", "-")][:150]
     for e in todo:
         try:
             m = ig.fetch_market_by_epic(e); i = m["instrument"]; r = m.get("dealingRules", {})
-            d[e] = {"name": i.get("name"), "expiry": i.get("expiry"), "type": i.get("type"), "valueOfOnePip": i.get("valueOfOnePip"), "onePipMeans": i.get("onePipMeans"), "lotSize": i.get("lotSize"),
+            d[e] = {"asof": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "status": m.get("snapshot", {}).get("marketStatus"), "name": i.get("name"), "expiry": i.get("expiry"), "type": i.get("type"), "valueOfOnePip": i.get("valueOfOnePip"), "onePipMeans": i.get("onePipMeans"), "lotSize": i.get("lotSize"),
                     "marginFactor": i.get("marginFactor"), "marginFactorUnit": i.get("marginFactorUnit"), "minDealSize": r.get("minDealSize"), "minNormalStop": r.get("minNormalStopOrLimitDistance"),
                     "openingHours": i.get("openingHours"), "currencies": [c.get("code") for c in i.get("currencies", [])], "slippageFactor": i.get("slippageFactor"), "rollover": i.get("rolloverDetails")}
         except Exception as ex: print("detail failed", e, str(ex)[:80], flush=True); time.sleep(15)
