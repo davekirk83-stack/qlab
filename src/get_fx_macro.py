@@ -10,13 +10,21 @@ def get(url, t=60):
         return r.stdout if r.returncode == 0 and len(r.stdout) > 200 else None
     except Exception as e: print("err", url, e, flush=True); return None
 KEEP = ("US", "GB", "JP", "DE", "XM", "AU", "CA", "CH", "NZ", "NO", "SE")
+import csv, gzip
 for ds in ("WS_CBPOL", "WS_XRU", "WS_EER"):
     raw = get(f"https://data.bis.org/static/bulk/{ds}_csv_flat.zip", 300)
     if not raw: print(ds, "BIS failed", flush=True); continue
     try:
-        z = zipfile.ZipFile(io.BytesIO(raw)); nm = z.namelist()[0]; txt = z.read(nm).decode("utf-8", "replace").split("\n"); hd = txt[0]
-        rows = [l for l in txt[1:] if any(f",{c}:" in l or f",{c}," in l for c in KEEP)]
-        open(f"{OUT}/BIS_{ds}.csv", "w").write("\n".join([hd] + rows)); print(ds, "rows kept", len(rows), "of", len(txt), "| header:", hd[:300], flush=True)
+        z = zipfile.ZipFile(io.BytesIO(raw)); nm = z.namelist()[0]; rd = csv.reader(io.TextIOWrapper(z.open(nm), encoding="utf-8", errors="replace")); hd = [h.split(":")[0] for h in next(rd)]
+        ix = {h: i for i, h in enumerate(hd)}; cols = [c for c in ("FREQ", "EER_TYPE", "EER_BASKET", "REF_AREA", "CURRENCY", "COLLECTION", "TIME_PERIOD", "OBS_VALUE") if c in ix]; n = 0
+        with gzip.open(f"{OUT}/BIS_{ds}.csv.gz", "wt") as f:
+            w = csv.writer(f); w.writerow(cols)
+            for r in rd:
+                if len(r) < len(hd): continue
+                if r[ix["REF_AREA"]].split(":")[0] not in KEEP or r[ix["FREQ"]].split(":")[0] not in ("D", "M"): continue
+                if ds == "WS_EER" and r[ix["FREQ"]].split(":")[0] != "M": continue
+                w.writerow([r[ix[c]].split(":")[0] for c in cols]); n += 1
+        print(ds, "rows kept", n, cols, os.path.getsize(f"{OUT}/BIS_{ds}.csv.gz"), flush=True)
     except Exception as e: print(ds, "parse failed", e, flush=True)
 C = ["US", "GB", "JP", "DE", "EZ", "AU", "CA", "CH", "NZ", "NO", "SE"]
 IDS = ["DEXUSEU", "DEXGEUS", "DEXUSUK", "DEXJPUS", "DEXUSAL", "DEXCAUS", "DEXSZUS", "DEXUSNZ", "DEXNOUS", "DEXSDUS", "DTWEXBGS", "DTWEXAFEGS", "DTWEXM", "DGS2", "DGS10", "DFF", "VIXCLS"]
@@ -32,5 +40,5 @@ for i in IDS:
 for c in ["USA", "GBR", "JPN", "DEU", "AUS", "CAN", "CHE", "NZL", "NOR", "SWE"]:
     for k in ("IRLT", "IR3TIB"):
         raw = get(f"https://api.db.nomics.world/v22/series/OECD/MEI/{c}.{k}01.ST.M?observations=1&format=json", 40)
-        if raw: open(f"{OUT}/DBN_{k}_{c}.json", "wb").write(raw); print("dbnomics", c, k, len(raw), flush=True)
+        if raw and len(raw) > 2000: open(f"{OUT}/DBN_{k}_{c}.json", "wb").write(raw); print("dbnomics", c, k, len(raw), flush=True)
         else: print("dbnomics", c, k, "failed", flush=True)
