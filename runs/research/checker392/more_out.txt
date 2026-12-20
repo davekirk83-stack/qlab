@@ -1,0 +1,238 @@
+== 1c DATA: weekdays Mon-Thu, bars with start 21:00-22:45 UTC (8 expected/day). missing per year; and median range ratio vs 18:00-20:45 slots
+USTech missing bars/yr: 20:1064/1672 21:1028/1624 22:1048/1648 23:1057/1664 24:1072/1680 25:1070/1672 26:919/1504
+   slot presence: 2100:0.32 2200:0.65 2215:0.65 2230:0.65 2245:0.65
+US500 missing bars/yr: 20:1055/1664 21:1047/1656 22:1048/1648 23:1049/1648 24:1061/1664 25:1057/1656 26:894/1472
+   slot presence: 2100:0.32 2200:0.66 2215:0.66 2230:0.66 2245:0.66
+FTSE missing bars/yr: 20:1194/1664 21:1129/1640 22:1099/1656 23:1080/1608 24:1117/1664 25:1111/1664 26:969/1488
+   slot presence: 2100:0.26 2200:0.58 2215:0.58 2230:0.58 2245:0.58
+GBPUSD missing bars/yr: 20:8/1680 21:0/1640 22:0/1664 23:4/1632 24:12/1680 25:14/1672 26:4/1496
+   slot presence: 2100:1.00 2115:1.00 2130:1.00 2145:1.00 2200:1.00 2215:1.00 2230:1.00 2245:1.00
+USDJPY missing bars/yr: 20:8/1640 21:0/1640 22:0/1664 23:4/1664 24:13/1680 25:13/1640 26:4/1504
+   slot presence: 2100:0.99 2115:1.00 2130:1.00 2145:1.00 2200:1.00 2215:1.00 2230:1.00 2245:1.00
+WallSt missing bars/yr: 20:1071/1680 21:1044/1648 22:1045/1648 23:1041/1648 24:1060/1664 25:1026/1616 26:893/1472
+   slot presence: 2100:0.32 2200:0.66 2215:0.66 2230:0.66 2245:0.66
+DAX missing bars/yr: 20:1147/1656 21:1096/1664 22:1070/1640 23:1065/1616 24:1103/1648 25:1108/1664 26:972/1504
+   slot presence: 2100:0.34 2200:0.59 2215:0.59 2230:0.59 2245:0.59
+Gold missing bars/yr: 20:852/1656 21:840/1648 22:836/1632 23:844/1640 24:856/1656 25:856/1656 26:764/1488
+   slot presence: 2100:0.32 2115:0.32 2130:0.32 2145:0.32 2200:0.65 2215:0.65 2230:0.65 2245:0.65
+EURUSD missing bars/yr: 20:9/1672 21:1/1664 22:0/1656 23:4/1664 24:12/1680 25:9/1648 26:4/1512
+   slot presence: 2100:1.00 2115:0.99 2130:1.00 2145:1.00 2200:1.00 2215:1.00 2230:1.00 2245:1.00
+AUDUSD missing bars/yr: 20:9/1680 21:1/1624 22:0/1616 23:4/1664 24:12/1648 25:12/1664 26:4/1512
+   slot presence: 2100:1.00 2115:0.99 2130:1.00 2145:1.00 2200:1.00 2215:1.00 2230:1.00 2245:1.00
+
+== 1c range & wick asymmetry by slot (all weekdays). rng=median (H-L)/ATR-ish normalised by median range of 12:00-20:00 bars; dn=mean(open-low), up=mean(high-open) same units; n1m=mean # of 1m rows in bar
+USTech
+   2000: rng 0.84 dn 0.58 up 0.57 n1m 15 | 2015: rng 0.87 dn 0.59 up 0.53 n1m 15 | 2030: rng 0.98 dn 0.62 up 0.57 n1m 15 | 2045: rng 1.33 dn 0.77 up 0.84 n1m 15
+   2100: rng 0.80 dn 0.56 up 0.52 n1m 15 | 2115: none | 2130: none | 2145: none
+   2200: rng 0.53 dn 0.40 up 0.44 n1m 14 | 2215: rng 0.41 dn 0.29 up 0.29 n1m 15 | 2230: rng 0.37 dn 0.26 up 0.26 n1m 15 | 2245: rng 0.31 dn 0.22 up 0.24 n1m 15
+   2300: rng 0.46 dn 0.35 up 0.35 n1m 15 | 2315: rng 0.37 dn 0.27 up 0.26 n1m 15 | 2330: rng 0.38 dn 0.27 up 0.26 n1m 15 | 2345: rng 0.36 dn 0.27 up 0.26 n1m 15
+US500
+   2000: rng 0.92 dn 0.61 up 0.59 n1m 15 | 2015: rng 0.96 dn 0.63 up 0.59 n1m 15 | 2030: rng 1.09 dn 0.72 up 0.65 n1m 15 | 2045: rng 1.56 dn 0.90 up 0.99 n1m 15
+   2100: rng 0.82 dn 0.57 up 0.52 n1m 15 | 2115: none | 2130: none | 2145: none
+   2200: rng 0.66 dn 0.50 up 0.48 n1m 15 | 2215: rng 0.42 dn 0.31 up 0.30 n1m 14 | 2230: rng 0.38 dn 0.28 up 0.27 n1m 14 | 2245: rng 0.32 dn 0.23 up 0.25 n1m 14
+   2300: rng 0.49 dn 0.36 up 0.34 n1m 14 | 2315: rng 0.39 dn 0.27 up 0.27 n1m 14 | 2330: rng 0.41 dn 0.28 up 0.26 n1m 14 | 2345: rng 0.41 dn 0.28 up 0.26 n1m 15
+FTSE
+   2000: rng 0.79 dn 0.53 up 0.47 n1m 14 | 2015: rng 0.65 dn 0.41 up 0.41 n1m 15 | 2030: rng 0.72 dn 0.46 up 0.45 n1m 15 | 2045: rng 1.08 dn 0.66 up 0.67 n1m 15
+   2100: rng 0.87 dn 0.60 up 0.45 n1m 13 | 2115: none | 2130: none | 2145: none
+   2200: rng 0.74 dn 0.45 up 0.53 n1m 14 | 2215: rng 0.47 dn 0.34 up 0.33 n1m 14 | 2230: rng 0.42 dn 0.31 up 0.28 n1m 14 | 2245: rng 0.37 dn 0.24 up 0.28 n1m 14
+   2300: rng 0.59 dn 0.40 up 0.40 n1m 14 | 2315: rng 0.47 dn 0.33 up 0.32 n1m 14 | 2330: rng 0.49 dn 0.34 up 0.32 n1m 14 | 2345: rng 0.53 dn 0.37 up 0.33 n1m 14
+GBPUSD
+   2000: rng 0.54 dn 0.34 up 0.33 n1m 15 | 2015: rng 0.44 dn 0.28 up 0.27 n1m 15 | 2030: rng 0.44 dn 0.27 up 0.27 n1m 15 | 2045: rng 0.57 dn 0.38 up 0.34 n1m 15
+   2100: rng 0.63 dn 0.42 up 0.35 n1m 14 | 2115: rng 0.47 dn 0.26 up 0.33 n1m 14 | 2130: rng 0.43 dn 0.22 up 0.30 n1m 15 | 2145: rng 0.50 dn 0.32 up 0.29 n1m 15
+   2200: rng 0.64 dn 0.34 up 0.48 n1m 14 | 2215: rng 0.37 dn 0.24 up 0.27 n1m 14 | 2230: rng 0.36 dn 0.21 up 0.26 n1m 15 | 2245: rng 0.35 dn 0.24 up 0.23 n1m 15
+   2300: rng 0.48 dn 0.28 up 0.34 n1m 15 | 2315: rng 0.36 dn 0.23 up 0.24 n1m 15 | 2330: rng 0.39 dn 0.22 up 0.28 n1m 15 | 2345: rng 0.41 dn 0.27 up 0.25 n1m 15
+USDJPY
+   2000: rng 0.62 dn 0.40 up 0.41 n1m 15 | 2015: rng 0.51 dn 0.33 up 0.33 n1m 15 | 2030: rng 0.48 dn 0.29 up 0.35 n1m 15 | 2045: rng 0.67 dn 0.48 up 0.36 n1m 15
+   2100: rng 0.70 dn 0.51 up 0.36 n1m 14 | 2115: rng 0.48 dn 0.31 up 0.33 n1m 14 | 2130: rng 0.43 dn 0.26 up 0.33 n1m 14 | 2145: rng 0.53 dn 0.38 up 0.31 n1m 15
+   2200: rng 0.88 dn 0.54 up 0.64 n1m 14 | 2215: rng 0.56 dn 0.36 up 0.41 n1m 14 | 2230: rng 0.56 dn 0.36 up 0.38 n1m 15 | 2245: rng 0.51 dn 0.35 up 0.35 n1m 15
+   2300: rng 0.84 dn 0.54 up 0.56 n1m 15 | 2315: rng 0.67 dn 0.46 up 0.44 n1m 15 | 2330: rng 0.74 dn 0.52 up 0.49 n1m 15 | 2345: rng 0.85 dn 0.54 up 0.56 n1m 15
+WallSt
+   2000: rng 0.86 dn 0.55 up 0.56 n1m 15 | 2015: rng 0.94 dn 0.60 up 0.56 n1m 15 | 2030: rng 1.06 dn 0.68 up 0.62 n1m 15 | 2045: rng 1.49 dn 0.85 up 0.90 n1m 15
+   2100: rng 0.82 dn 0.51 up 0.51 n1m 15 | 2115: none | 2130: none | 2145: none
+   2200: rng 0.57 dn 0.46 up 0.41 n1m 15 | 2215: rng 0.38 dn 0.28 up 0.28 n1m 15 | 2230: rng 0.34 dn 0.25 up 0.26 n1m 15 | 2245: rng 0.30 dn 0.21 up 0.24 n1m 15
+   2300: rng 0.44 dn 0.32 up 0.30 n1m 15 | 2315: rng 0.36 dn 0.24 up 0.24 n1m 15 | 2330: rng 0.38 dn 0.26 up 0.25 n1m 15 | 2345: rng 0.40 dn 0.27 up 0.24 n1m 15
+DAX
+   2000: rng 0.78 dn 0.51 up 0.50 n1m 14 | 2015: rng 0.65 dn 0.44 up 0.42 n1m 15 | 2030: rng 0.71 dn 0.45 up 0.48 n1m 15 | 2045: rng 0.91 dn 0.56 up 0.61 n1m 15
+   2100: rng 0.79 dn 0.48 up 0.44 n1m 12 | 2115: none | 2130: none | 2145: none
+   2200: rng 0.60 dn 0.40 up 0.42 n1m 13 | 2215: rng 0.44 dn 0.31 up 0.31 n1m 14 | 2230: rng 0.41 dn 0.29 up 0.27 n1m 14 | 2245: rng 0.34 dn 0.23 up 0.24 n1m 14
+   2300: rng 0.54 dn 0.38 up 0.35 n1m 14 | 2315: rng 0.43 dn 0.30 up 0.29 n1m 14 | 2330: rng 0.45 dn 0.31 up 0.29 n1m 14 | 2345: rng 0.46 dn 0.32 up 0.29 n1m 15
+Gold
+   2000: rng 0.52 dn 0.47 up 0.43 n1m 15 | 2015: rng 0.43 dn 0.40 up 0.38 n1m 15 | 2030: rng 0.45 dn 0.40 up 0.37 n1m 15 | 2045: rng 0.53 dn 0.45 up 0.42 n1m 15
+   2100: rng 0.43 dn 0.38 up 0.42 n1m 15 | 2115: rng 0.30 dn 0.34 up 0.34 n1m 15 | 2130: rng 0.34 dn 0.35 up 0.32 n1m 15 | 2145: rng 0.43 dn 0.34 up 0.41 n1m 15
+   2200: rng 0.78 dn 0.61 up 0.90 n1m 15 | 2215: rng 0.44 dn 0.46 up 0.44 n1m 15 | 2230: rng 0.42 dn 0.42 up 0.41 n1m 15 | 2245: rng 0.36 dn 0.38 up 0.39 n1m 15
+   2300: rng 0.53 dn 0.51 up 0.65 n1m 15 | 2315: rng 0.41 dn 0.40 up 0.44 n1m 15 | 2330: rng 0.44 dn 0.47 up 0.44 n1m 15 | 2345: rng 0.46 dn 0.44 up 0.45 n1m 15
+EURUSD
+   2000: rng 0.55 dn 0.35 up 0.34 n1m 15 | 2015: rng 0.45 dn 0.29 up 0.28 n1m 15 | 2030: rng 0.45 dn 0.27 up 0.27 n1m 15 | 2045: rng 0.54 dn 0.35 up 0.32 n1m 15
+   2100: rng 0.55 dn 0.32 up 0.33 n1m 14 | 2115: rng 0.38 dn 0.21 up 0.25 n1m 14 | 2130: rng 0.35 dn 0.20 up 0.23 n1m 14 | 2145: rng 0.39 dn 0.25 up 0.25 n1m 15
+   2200: rng 0.58 dn 0.29 up 0.44 n1m 14 | 2215: rng 0.37 dn 0.23 up 0.25 n1m 14 | 2230: rng 0.34 dn 0.21 up 0.24 n1m 15 | 2245: rng 0.32 dn 0.20 up 0.21 n1m 15
+   2300: rng 0.46 dn 0.28 up 0.33 n1m 15 | 2315: rng 0.37 dn 0.24 up 0.25 n1m 15 | 2330: rng 0.38 dn 0.23 up 0.26 n1m 15 | 2345: rng 0.41 dn 0.27 up 0.25 n1m 15
+AUDUSD
+   2000: rng 0.58 dn 0.39 up 0.34 n1m 15 | 2015: rng 0.46 dn 0.31 up 0.29 n1m 15 | 2030: rng 0.46 dn 0.30 up 0.28 n1m 15 | 2045: rng 0.59 dn 0.39 up 0.33 n1m 15
+   2100: rng 0.71 dn 0.55 up 0.38 n1m 13 | 2115: rng 0.53 dn 0.31 up 0.36 n1m 14 | 2130: rng 0.49 dn 0.30 up 0.30 n1m 14 | 2145: rng 0.51 dn 0.33 up 0.29 n1m 14
+   2200: rng 0.75 dn 0.39 up 0.54 n1m 14 | 2215: rng 0.46 dn 0.30 up 0.33 n1m 14 | 2230: rng 0.49 dn 0.31 up 0.32 n1m 15 | 2245: rng 0.54 dn 0.36 up 0.32 n1m 15
+   2300: rng 0.66 dn 0.33 up 0.49 n1m 15 | 2315: rng 0.53 dn 0.32 up 0.34 n1m 15 | 2330: rng 0.56 dn 0.33 up 0.38 n1m 15 | 2345: rng 0.66 dn 0.41 up 0.38 n1m 15
+
+== P&L by first-fill slot (UTC), spec spreads: L sum/n/mean ; S sum/n/mean
+FX3
+        sum       count       mean      
+side      L     S     L    S     L     S
+slot                                    
+2100  22.85  2.00   631  183  0.04  0.01
+2115   1.81 -0.03    58   51  0.03 -0.00
+2130   0.83  0.62    42   33  0.02  0.02
+2145   1.93  1.88    69   48  0.03  0.04
+2200   7.87 -0.98   200  160  0.04 -0.01
+2215   0.71  0.14    31   55  0.02  0.00
+2230  -0.37  0.57    30   42 -0.01  0.01
+2245  -0.33 -0.38    33   66 -0.01 -0.01
+2300  -1.69  1.04    56  107 -0.03  0.01
+2315  -0.35 -1.67    58   82 -0.01 -0.02
+2330  -0.89 -0.85    48   96 -0.02 -0.01
+2345  -0.19  0.35    68   98 -0.00  0.00
+USDJPY
+       sum       count      mean      
+side     L     S     L   S     L     S
+slot                                  
+2100  3.35  0.39   209  65  0.02  0.01
+2115  0.59  0.02    24  11  0.02  0.00
+2130 -0.08  0.30    16  17 -0.01  0.02
+2145  0.71  0.10    31  20  0.02  0.00
+2200  0.85 -1.03    90  70  0.01 -0.01
+2215 -0.91 -0.57    27  19 -0.03 -0.03
+2230 -0.50 -0.86    14  21 -0.04 -0.04
+2245 -0.36 -0.44    20  15 -0.02 -0.03
+2300 -0.01 -0.32    43  62 -0.00 -0.01
+2315 -0.06 -0.52    22  26 -0.00 -0.02
+2330 -1.28  0.44    21  35 -0.06  0.01
+2345 -0.46 -0.63    25  50 -0.02 -0.01
+IDX5
+       sum       count       mean      
+side     L     S     L    S     L     S
+slot                                   
+2100  6.47 -0.98   239  253  0.03 -0.00
+2200  6.07 -5.70   469  519  0.01 -0.01
+2215  0.97 -0.74    29   48  0.03 -0.02
+2230  0.39 -0.50    39   27  0.01 -0.02
+2245 -0.38 -0.86    31   28 -0.01 -0.03
+2300  0.95 -3.51   223  221  0.00 -0.02
+2315  0.52 -0.56    46   65  0.01 -0.01
+2330 -0.47  0.82    54   54 -0.01  0.02
+2345 -1.41 -0.14    78   71 -0.02 -0.00
+Gold
+       sum       count      mean      
+side     L     S     L   S     L     S
+slot                                  
+2100  2.16 -0.42    19  32  0.11 -0.01
+2115 -0.99  0.64     8   6 -0.12  0.11
+2130  0.03  0.10     4   4  0.01  0.02
+2145 -0.02  0.10     4   7 -0.00  0.01
+2200  7.07 -2.21    92  96  0.08 -0.02
+2215 -0.94 -0.14    15  15 -0.06 -0.01
+2230 -0.06  0.03     6   5 -0.01  0.01
+2245 -0.66 -0.68     7  15 -0.09 -0.05
+2300  2.08 -1.79    45  60  0.05 -0.03
+2315 -0.10 -0.92    16  26 -0.01 -0.04
+2330 -0.09 -0.34    18  28 -0.01 -0.01
+2345  0.30 -0.71    25  28  0.01 -0.03
+
+== FX3 long by first-fill slot split summer(US DST: rollover 21:00) / winter (22:00), spec spreads
+           sum        count        mean       
+side         L      S     L    S      L      S
+nyslot                                        
+1600     0.509  1.502    90   96  0.006  0.016
+1615     0.374 -0.108    19   27  0.020 -0.004
+1630     0.116  0.658    16   15  0.007  0.044
+1645     1.460  1.755    47   27  0.031  0.065
+1700    31.823  1.233   707  110  0.045  0.011
+1715     1.580  0.033    52   30  0.030  0.001
+1730     0.970 -0.079    39   25  0.025 -0.003
+1745     0.942  0.108    35   32  0.027  0.003
+1800    -2.086 -1.328    55  200 -0.038 -0.007
+1815     0.334 -0.671    34   74  0.010 -0.009
+1830    -1.233  0.693    25   61 -0.049  0.011
+1845    -0.604 -0.740    32   80 -0.019 -0.009
+1900    -1.221  0.648    35   44 -0.035  0.015
+1915    -0.122 -0.815    42   57 -0.003 -0.014
+1930    -0.287 -0.927    40   70 -0.007 -0.013
+1945    -0.388  0.735    56   73 -0.007  0.010
+
+== 3 pips (FX, data are x100 so 1 pip = 0.01 data units). pxmove is net of the spread actually charged
+GBPUSD  spec(≈zero cost)  n/yr 104.9 mean +5.11 pips median +6.60 | L mean +5.84 S mean +4.05 | win% 78 | mean res +0.0162% | avg rungs 2.81 spent 0.66
+GBPUSD  corrected         n/yr 104.9 mean +3.33 pips median +4.82 | L mean +4.06 S mean +2.27 | win% 76 | mean res +0.0078% | avg rungs 2.81 spent 0.66
+EURUSD  spec(≈zero cost)  n/yr 102.4 mean +2.49 pips median +4.01 | L mean +3.16 S mean +1.81 | win% 76 | mean res +0.0054% | avg rungs 2.89 spent 0.68
+EURUSD  corrected         n/yr 102.4 mean +1.01 pips median +2.53 | L mean +1.68 S mean +0.33 | win% 73 | mean res -0.0028% | avg rungs 2.89 spent 0.68
+AUDUSD  spec(≈zero cost)  n/yr 134.9 mean +3.11 pips median +4.69 | L mean +3.93 S mean +1.94 | win% 80 | mean res +0.0210% | avg rungs 3.06 spent 0.73
+AUDUSD  corrected         n/yr 134.9 mean +1.63 pips median +3.20 | L mean +2.44 S mean +0.45 | win% 78 | mean res +0.0067% | avg rungs 3.06 spent 0.73
+USDJPY  spec(≈zero cost)  n/yr 138.9 mean +1.55 pips median +4.53 | L mean +2.49 S mean +0.32 | win% 77 | mean res -0.0014% | avg rungs 3.05 spent 0.72
+USDJPY  corrected         n/yr 138.9 mean +1.55 pips median +4.53 | L mean +2.49 S mean +0.32 | win% 77 | mean res -0.0014% | avg rungs 3.05 spent 0.72
+
+== 6 concentration (spec spreads | corrected)
+spec USTech  total   +6.3 top1%(5)  +7.2 =  +116% of total; bottom1%  -5.1; yrs+ 5/7; reasons break:46.0/-7.3 mid:275.0/+34.8 regime:157.0/-21.2
+spec US500   total   +1.9 top1%(5)  +4.2 =  +214% of total; bottom1%  -4.0; yrs+ 5/7; reasons break:35.0/-4.0 mid:275.0/+22.0 regime:154.0/-16.1
+spec FTSE    total   +4.0 top1%(6)  +5.3 =  +131% of total; bottom1%  -4.3; yrs+ 4/7; reasons break:40.0/-5.5 mid:422.0/+25.5 regime:116.0/-16.0
+spec GBPUSD  total  +11.7 top1%(7)  +3.0 =   +26% of total; bottom1%  -1.6; yrs+ 7/7; reasons break:37.0/-2.9 mid:564.0/+21.4 regime:119.0/-6.9
+spec USDJPY  total   -1.3 top1%(10)  +1.8 =  -141% of total; bottom1%  -4.8; yrs+ 4/7; reasons break:62.0/-8.9 mid:743.0/+20.3 regime:148.0/-12.7
+spec WallSt  total   -0.6 top1%(4)  +4.8 =  -833% of total; bottom1%  -3.8; yrs+ 4/7; reasons break:29.0/-5.2 mid:207.0/+17.7 regime:124.0/-13.0
+spec DAX     total  -10.7 top1%(6)  +5.1 =   -48% of total; bottom1% -10.2; yrs+ 0/7; reasons break:66.0/-11.8 mid:404.0/+25.0 regime:143.0/-18.9 stop:1.0/-5.0
+spec Gold    total   +2.4 top1%(6)  +4.4 =  +180% of total; bottom1%  -6.5; yrs+ 4/7; reasons break:46.0/-9.5 mid:407.0/+27.5 regime:128.0/-15.5
+spec EURUSD  total   +3.8 top1%(7)  +1.3 =   +34% of total; bottom1%  -2.0; yrs+ 6/7; reasons break:47.0/-4.6 mid:528.0/+13.6 regime:126.0/-5.2
+spec AUDUSD  total  +19.4 top1%(9)  +2.5 =   +13% of total; bottom1%  -4.0; yrs+ 6/7; reasons break:56.0/-7.1 mid:740.0/+38.6 regime:128.0/-12.1
+spec pooled FOUND total +22.6 top1% (32) +27.2; top 5% +62.6; ex-AUDUSD total +22.6
+spec pooled UNSEEN total +14.3 top1% (32) +22.3; top 5% +51.9; ex-AUDUSD total -5.0
+spec pooled FX3 total +34.9 top1% (23) +7.0; top 5% +20.1; ex-AUDUSD total +15.5
+corr USTech  total   +6.3 top1%(5)  +7.2 =  +116% of total; bottom1%  -5.1; yrs+ 5/7; reasons break:46.0/-7.3 mid:275.0/+34.8 regime:157.0/-21.2
+corr US500   total   +1.9 top1%(5)  +4.2 =  +214% of total; bottom1%  -4.0; yrs+ 5/7; reasons break:35.0/-4.0 mid:275.0/+22.0 regime:154.0/-16.1
+corr FTSE    total   +4.0 top1%(6)  +5.3 =  +131% of total; bottom1%  -4.3; yrs+ 4/7; reasons break:40.0/-5.5 mid:422.0/+25.5 regime:116.0/-16.0
+corr GBPUSD  total   +5.6 top1%(7)  +2.9 =   +52% of total; bottom1%  -1.7; yrs+ 6/7; reasons break:37.0/-3.3 mid:564.0/+17.3 regime:119.0/-8.3
+corr USDJPY  total   -1.3 top1%(10)  +1.8 =  -141% of total; bottom1%  -4.8; yrs+ 4/7; reasons break:62.0/-8.9 mid:743.0/+20.3 regime:148.0/-12.7
+corr WallSt  total   -0.6 top1%(4)  +4.8 =  -833% of total; bottom1%  -3.8; yrs+ 4/7; reasons break:29.0/-5.2 mid:207.0/+17.7 regime:124.0/-13.0
+corr DAX     total  -10.7 top1%(6)  +5.1 =   -48% of total; bottom1% -10.2; yrs+ 0/7; reasons break:66.0/-11.8 mid:404.0/+25.0 regime:143.0/-18.9 stop:1.0/-5.0
+corr Gold    total   +2.4 top1%(6)  +4.4 =  +180% of total; bottom1%  -6.5; yrs+ 4/7; reasons break:46.0/-9.5 mid:407.0/+27.5 regime:128.0/-15.5
+corr EURUSD  total   -1.9 top1%(7)  +1.2 =   -63% of total; bottom1%  -2.1; yrs+ 4/7; reasons break:47.0/-5.2 mid:528.0/+9.9 regime:126.0/-6.6
+corr AUDUSD  total   +6.2 top1%(9)  +2.3 =   +37% of total; bottom1%  -4.2; yrs+ 5/7; reasons break:56.0/-8.2 mid:740.0/+28.9 regime:128.0/-14.5
+corr pooled FOUND total +16.6 top1% (32) +27.1; top 5% +62.5; ex-AUDUSD total +16.6
+corr pooled UNSEEN total -4.6 top1% (32) +22.3; top 5% +51.3; ex-AUDUSD total -10.8
+corr pooled FX3 total +9.9 top1% (23) +6.7; top 5% +18.1; ex-AUDUSD total +3.7
+
+== AUDUSD by year
+spec
+yr          2020  2021  2022  2023  2024  2025   2026
+      side                                           
+sum   L     -0.2   0.8   2.0   5.6   2.1   5.1    4.2
+      S     -0.8   0.3  -0.1   0.5   0.1   0.1   -0.3
+count L     65.0  61.0  64.0  90.0  71.0  91.0  102.0
+      S     76.0  54.0  53.0  58.0  57.0  48.0   34.0
+corr
+yr          2020  2021  2022  2023  2024  2025   2026
+      side                                           
+sum   L     -1.2  -0.1   1.0   4.1   1.0   3.5    2.3
+      S     -1.7  -0.3  -0.7  -0.1  -0.5  -0.4   -0.7
+count L     65.0  61.0  64.0  90.0  71.0  91.0  102.0
+      S     76.0  54.0  53.0  58.0  57.0  48.0   34.0
+corr true short
+yr          2020  2021  2022  2023  2024  2025   2026
+      side                                           
+sum   L     -1.2  -0.1   1.0   4.1   1.0   3.5    2.3
+      S     -2.3  -0.3  -0.9  -0.2  -0.7  -0.6   -0.9
+count L     65.0  61.0  64.0  90.0  71.0  91.0  102.0
+      S     76.0  54.0  53.0  58.0  57.0  48.0   34.0
+                   open               close side       res  reason  rungs  bars    pxmove
+10  2020-03-16 21:15:00 2020-03-16 22:00:00    L  0.373313     mid      4     3  0.227503
+165 2022-09-04 21:00:00 2022-09-05 00:00:00    L  0.295290     mid      4    12  0.200127
+556 2020-03-06 21:30:00 2020-03-08 21:00:00    S  0.282421     mid      3     2  0.378044
+190 2023-01-01 22:30:00 2023-01-01 22:45:00    L  0.278146     mid      4     1  0.188850
+133 2022-02-27 22:00:00 2022-02-27 22:30:00    L  0.270800  regime      4     2  0.193850
+350 2024-12-30 22:00:00 2024-12-30 22:15:00    L  0.263769     mid      4     1  0.163688
+27  2020-06-14 21:45:00 2020-06-14 23:30:00    L  0.236866     mid      4     7  0.161592
+380 2025-04-24 21:00:00 2025-04-24 21:15:00    L  0.233308     mid      4     1  0.149030
+248 2023-09-03 21:00:00 2023-09-03 21:30:00    L  0.230862     mid      4     2  0.148576
+375 2025-04-14 21:00:00 2025-04-14 21:30:00    L  0.216936     mid      4     2  0.136910
+230 2023-06-26 21:00:00 2023-06-26 22:00:00    L  0.202433     mid      4     4  0.134861
+171 2022-09-29 21:00:00 2022-09-29 21:15:00    L  0.201529     mid      3     1  0.186249
+                   open               close side       res  reason  rungs  bars    pxmove
+11  2020-03-22 22:00:00 2020-03-22 22:30:00    L -0.794612  regime      4     2 -0.457701
+149 2022-06-21 23:00:00 2022-06-22 03:00:00    L -0.564842  regime      4    16 -0.393074
+681 2022-03-06 23:15:00 2022-03-07 01:30:00    S -0.430069  regime      4     9 -0.371167
+21  2020-05-03 21:00:00 2020-05-03 22:30:00    L -0.423110   break      4     6 -0.271257
+564 2020-04-16 21:00:00 2020-04-16 21:30:00    S -0.372451   break      4     2 -0.360800
+337 2024-11-25 23:30:00 2024-11-25 23:30:00    L -0.366483   break      4     0 -0.238020
