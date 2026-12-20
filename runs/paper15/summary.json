@@ -1,6 +1,6 @@
 {
  "start": "2026-11-10",
- "asof": "2026-12-20 14:43:00+00:00",
+ "asof": "2026-12-20 20:12:00+00:00",
  "books": {
   "BTCUSDT": {
    "role": "main",
@@ -9,11 +9,20 @@
     "ema": 50,
     "slope": 6
    },
-   "closed": 4,
-   "open": [],
-   "total_R": 7.87,
-   "win_rate": 75.0,
-   "pool": 539.35
+   "closed": 5,
+   "open": [
+    {
+     "signal": "2026-12-20 17:00:00+00:00",
+     "side": 1,
+     "entry": 46663.86,
+     "stop": 45869.542357142855,
+     "target": 49046.81292857144,
+     "status": "order working"
+    }
+   ],
+   "total_R": 6.82,
+   "win_rate": 60.0,
+   "pool": 534.1
   },
   "ETHUSDT": {
    "role": "shadow",
@@ -22,21 +31,11 @@
     "ema": 30,
     "slope": 6
    },
-   "closed": 5,
-   "open": [
-    {
-     "signal": "2026-12-19 22:00:00+00:00",
-     "filled": "2026-12-20 00:00:00+00:00",
-     "side": 1,
-     "entry": 1553.8,
-     "stop": 1529.9273,
-     "target": 1649.2909,
-     "status": "open"
-    }
-   ],
-   "total_R": 3.31,
-   "win_rate": 40.0,
-   "pool": 516.57
+   "closed": 6,
+   "open": [],
+   "total_R": 2.29,
+   "win_rate": 33.3,
+   "pool": 511.44
   },
   "SOLUSDT": {
    "role": "shadow",
