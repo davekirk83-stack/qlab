@@ -7,9 +7,11 @@ from concurrent.futures import ThreadPoolExecutor
 INSTR, START, END = sys.argv[1], sys.argv[2], sys.argv[3]
 TAG = sys.argv[4] if len(sys.argv) > 4 else ""          # e.g. "_2021" -> data_dukas/{INSTR}_2021_1m.csv.gz (per-year chunks so a slow job loses one year, not all)
 THREADS = int(os.environ.get("DUKAS_THREADS", "8"))
+SIDE = os.environ.get("DUKAS_SIDE", "BID").upper()     # doc 393: "ASK" fetches the buy-side candles -> data_dukas_ask/ (real spreads, honest fills out of hours)
+assert SIDE in ("BID", "ASK"); OUTDIR = "data_dukas" if SIDE == "BID" else "data_dukas_ask"
 BASE = "https://datafeed.dukascopy.com/datafeed"
 def day(d):
-    url = f"{BASE}/{INSTR}/{d.year}/{d.month-1:02d}/{d.day:02d}/BID_candles_min_1.bi5"
+    url = f"{BASE}/{INSTR}/{d.year}/{d.month-1:02d}/{d.day:02d}/{SIDE}_candles_min_1.bi5"
     for a in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r: raw = r.read(); break
@@ -33,5 +35,5 @@ with ThreadPoolExecutor(max_workers=THREADS) as ex:
     for i, p in enumerate(ex.map(day, days)):
         if p is not None and len(p): parts.append(p)
         if i % 30 == 0: print("progress", i, "of", len(days), time.strftime("%H:%M:%S"), flush=True)
-D = pd.concat(parts).sort_index(); D.index.name = "ts"; os.makedirs("data_dukas", exist_ok=True)
-D.to_csv(f"data_dukas/{INSTR}{TAG}_1m.csv.gz", compression="gzip"); print(INSTR, len(D), D.index[0], D.index[-1], "days with data", len(parts), "of", len(days))
+D = pd.concat(parts).sort_index(); D.index.name = "ts"; os.makedirs(OUTDIR, exist_ok=True)
+D.to_csv(f"{OUTDIR}/{INSTR}{TAG}_1m.csv.gz", compression="gzip"); print(INSTR, len(D), D.index[0], D.index[-1], "days with data", len(parts), "of", len(days))

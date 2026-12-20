@@ -1,0 +1,31 @@
+name: dukas-ask
+# doc 393: Dukascopy BUY-side (ask) minute candles, and sell-side for pairs we do not hold yet, so out-of-hours tests use real spreads and honest fills. Data only.
+on:
+  workflow_dispatch:
+    inputs:
+      instr: { description: "JSON list of Dukascopy instruments", default: '["EURUSD","GBPUSD","AUDUSD","USDJPY","USDCHF","EURGBP","AUDNZD","EURCHF"]' }
+      side: { description: "ASK or BID", default: "ASK" }
+      years: { description: "JSON list of years", default: '["2020","2021","2022","2023","2024","2025","2026"]' }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { instr: "${{ fromJSON(github.event.inputs.instr) }}", year: "${{ fromJSON(github.event.inputs.years) }}" } }
+    env: { DUKAS_SIDE: "${{ github.event.inputs.side }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy
+      - run: |
+          END="${{ matrix.year }}-12-31"; [ "${{ matrix.year }}" = "2026" ] && END="2026-12-18"
+          python src/dukas_candles.py ${{ matrix.instr }} ${{ matrix.year }}-01-01 $END _${{ matrix.year }}
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "dukas"; git config user.email "dukas@users.noreply.github.com"
+          D=data_dukas; [ "$DUKAS_SIDE" = "ASK" ] && D=data_dukas_ask
+          git add -f $D/${{ matrix.instr }}_${{ matrix.year }}_1m.csv.gz 2>/dev/null || true; git commit -m "Dukascopy 1m $DUKAS_SIDE ${{ matrix.instr }} ${{ matrix.year }}" || true
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done
