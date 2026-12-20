@@ -115,10 +115,15 @@ def vix_now():
         log("VIX fetch failed:", e); return None
 
 def place(ig, epic, direction, size):
-    d = ig.fetch_market_by_epic(epic); cc = [c["code"] for c in d["instrument"]["currencies"]]
-    return ig.create_open_position(currency_code="GBP" if "GBP" in cc else cc[0], direction=direction, epic=epic, expiry=d["instrument"]["expiry"],
-                                   force_open=True, guaranteed_stop=False, level=None, limit_distance=None, limit_level=None, order_type="MARKET",
-                                   quote_id=None, size=size, stop_distance=None, stop_level=None, trailing_stop=False, trailing_stop_increment=None), d
+    # 20 Dec: IG rejects MARKET orders on options ("market-orders.not-supported-for-epic", the 14 Dec failure) -> LIMIT at the price on the screen.
+    d = ig.fetch_market_by_epic(epic); cc = [c["code"] for c in d["instrument"]["currencies"]]; sn = d["snapshot"]
+    lvl = float(sn["bid"]) if direction == "SELL" else float(sn["offer"])
+    try:
+        return ig.create_open_position(currency_code="GBP" if "GBP" in cc else cc[0], direction=direction, epic=epic, expiry=d["instrument"]["expiry"],
+                                       force_open=True, guaranteed_stop=False, level=lvl, limit_distance=None, limit_level=None, order_type="LIMIT",
+                                       quote_id=None, size=size, stop_distance=None, stop_level=None, trailing_stop=False, trailing_stop_increment=None), d
+    except Exception as e:
+        log("ORDER ERROR", epic, direction, lvl, str(e)[:200]); return {"dealStatus": "ERROR", "reason": str(e)[:200]}, d
 
 def open_week(ig, dry):
     tag = f"{OUT}/opened_{utcnow():%G-W%V}.json"
