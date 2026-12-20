@@ -1,0 +1,3234 @@
+{
+ "CS.D.AUDCAD.TODAY.IP": {
+  "name": "AUD/CAD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 5.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "AUD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.NZDCAD.TODAY.IP": {
+  "name": "NZD/CAD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 8.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.AUDNZD.TODAY.IP": {
+  "name": "AUD/NZD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 6.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "AUD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.NZDAUD.TODAY.IP": {
+  "name": "NZD/AUD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 8.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "AUD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.EURCHF.TODAY.IP": {
+  "name": "EUR/CHF",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 3.33,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 3.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "CHF",
+   "USD",
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.EURGBP.TODAY.IP": {
+  "name": "EUR/GBP",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 3.33,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.GBPEUR.TODAY.IP": {
+  "name": "GBP/EUR",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 3.33,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 8.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "EUR",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "KA.D.EUP3LN.DAILY.IP": {
+  "name": "WisdomTree Long EUR Short GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.GBURLN.DAILY.IP": {
+  "name": "WisdomTree Long EUR Short GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SUP3LN.DAILY.IP": {
+  "name": "WisdomTree Short EUR Long GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.URGBLN.DAILY.IP": {
+  "name": "WisdomTree Short EUR Long GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.EUP5LN.DAILY.IP": {
+  "name": "ETFS 5x Long EUR Short GBP ETC - EUP5",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 100,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.HEAELN.DAILY.IP": {
+  "name": "SPDR MSCI Europe Health Care UCITS ETF - GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.VEUALN.DAILY.IP": {
+  "name": "Vanguard FTSE Developed Europe UCITS ETF - GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SUOGLN.DAILY.IP": {
+  "name": "iShares EUR Corp Bond ESG UCITS ETF - GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.DFEULN.DAILY.IP": {
+  "name": "iShares Europe Defence UCITS ETF - GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.EUXSLN.DAILY.IP": {
+  "name": "iShares MSCI Europe ex-UK GBP Hedged UCITS ETF",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CS.D.EURUSD.TODAY.IP": {
+  "name": "EUR/USD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 3.33,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "EUR",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "KA.D.SUD5LN.DAILY.IP": {
+  "name": "ETFS 5x Long EUR Short USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 100,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SEURLN.DAILY.IP": {
+  "name": "ETFS Short EUR Long USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.LEU3LN.DAILY.IP": {
+  "name": "WisdomTree Long EUR Short USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.LEURLN.DAILY.IP": {
+  "name": "WisdomTree Long EUR Short USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.EURPLN.DAILY.IP": {
+  "name": "WisdomTree Long EUR Short USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 100,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SEU3LN.DAILY.IP": {
+  "name": "WisdomTree Short EUR Long USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.LUD5LN.DAILY.IP": {
+  "name": "WisdomTree Short EUR Long USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 100,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "ED.D.XBJQGY.DAILY.IP": {
+  "name": "WisdomTree Short USD Long EUR",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "EUR",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.ESXYLN.DAILY.IP": {
+  "name": "IncomeShares Eurostoxx 50 Options ETP - USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.HEDJLN.DAILY.IP": {
+  "name": "WisdomTree Europe Equity UCITS ETF - USD Hedged",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.CE9GLN.DAILY.IP": {
+  "name": "Amundi MSCI Eastern Europe Ex Russia UCITS ETF-C USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 100,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.MSEULN.DAILY.IP": {
+  "name": "Lyxor Euro Stoxx 50 (DR) UCITS ETF Daily Hedged to USD Acc",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CS.D.GBPUSD.TODAY.IP": {
+  "name": "GBP/USD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 3.33,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.03
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 4.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "AUD",
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "KA.D.LGBPLN.DAILY.IP": {
+  "name": "ETFS Long GBP Short USD - LGBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.LGB3LN.DAILY.IP": {
+  "name": "WisdomTree Long GBP Short USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.GBUSLN.DAILY.IP": {
+  "name": "WisdomTree Long USD Short GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SGB3LN.DAILY.IP": {
+  "name": "WisdomTree Short GBP Long USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.USD2LN.DAILY.IP": {
+  "name": "WisdomTree Short GBP Long USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SGBPLN.DAILY.IP": {
+  "name": "WisdomTree Short GBP Long USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.USGBLN.DAILY.IP": {
+  "name": "WisdomTree Short USD Long GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.PUS3LN.DAILY.IP": {
+  "name": "WisdomTree Short USD Long GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.ITPSLN.DAILY.IP": {
+  "name": "iShares $ TIPS UCITS ETF USD (Acc) - GBp",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.USP5LN.DAILY.IP": {
+  "name": "ETFS 5x Long USD Short GBP ETC - USP5",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 100,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.USP3LN.DAILY.IP": {
+  "name": "WisdomTree Long USD Short GBP 3x",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDJPY.TODAY.IP": {
+  "name": "USD/JPY",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 3.33,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "JPY",
+   "EUR",
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "KA.D.SJP3LN.DAILY.IP": {
+  "name": "ETFS 3x Short JPY Long USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SJPYLN.DAILY.IP": {
+  "name": "ETFS Short JPY Long USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.JPYPLN.DAILY.IP": {
+  "name": "WisdomTree Long JPY Short USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.LJPYLN.DAILY.IP": {
+  "name": "WisdomTree Long JPY Short USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.LJP3LN.DAILY.IP": {
+  "name": "WisdomTree Long JPY Short USD",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CS.D.AUDUSD.TODAY.IP": {
+  "name": "AUD/USD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "AUD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDCAD.TODAY.IP": {
+  "name": "USD/CAD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 3.33,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 4.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "CAD",
+   "USD",
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDCHF.TODAY.IP": {
+  "name": "USD/CHF",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 3.33,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 4.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "CHF",
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.NZDUSD.TODAY.IP": {
+  "name": "NZD/USD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 4.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDNOK.TODAY.IP": {
+  "name": "USD/NOK",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 65.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "AUD",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDSEK.TODAY.IP": {
+  "name": "USD/SEK",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 200.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDMXN.TODAY.IP": {
+  "name": "USD/MXN",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 7.5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.01
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 150.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDZAR.TODAY.IP": {
+  "name": "USD/ZAR",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 800.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDTRY.TODAY.IP": {
+  "name": "USD/TRY",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 7.5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.2
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 3760.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CS.D.USCGC.TODAY.IP": {
+  "name": "Spot Gold",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "AUD",
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USCSI.TODAY.IP": {
+  "name": "Spot Silver",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 4.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "AUD",
+   "USD",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "AR.D.ETFPLTSJ.DAILY.IP": {
+  "name": "1nvest Platinum ETF",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "ZAR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KN.D.ELRCT.DAILY.IP": {
+  "name": "Eastern Platinum Ltd (CA)",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "CAD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.TPTSLN.DAILY.IP": {
+  "name": "GPF Physical Platinum ETC - GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 50,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "AR.D.IMPSJ.DAILY.IP": {
+  "name": "Impala Platinum Holdings Ltd",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "ZAR",
+   "EUR",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "AR.D.NGPLTSJ.DAILY.IP": {
+  "name": "New Gold Platinum ETF",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "ZAR",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "AR.D.NHMSJ.DAILY.IP": {
+  "name": "Northam Platinum Ltd",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "ZAR",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KC.D.SLV.DAILY.IP": {
+  "name": "Sylvania Platinum Ltd (LSE)",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 5.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "AR.D.AMSSJ.DAILY.IP": {
+  "name": "Valterra Platinum Limited",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "ZAR",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KC.D.VALTLN.DAILY.IP": {
+  "name": "Valterra Platinum Limited (Lon)",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 5.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "SI.D.PLTMUS.DAILY.IP": {
+  "name": "GraniteShares Platinum Trust",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.24
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SPPPLN.DAILY.IP": {
+  "name": "Invesco Physical Platinum ETC",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "SI.D.PLG1US.DAILY.IP": {
+  "name": "Platinum Group Metals Limited",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.24
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "AR.D.ETFPLDSJ.DAILY.IP": {
+  "name": "1nvest Palladium ETF",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "ZAR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "SI.D.PALUS.DAILY.IP": {
+  "name": "North American Palladium Ltd",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.24
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "SI.D.PALLUS.DAILY.IP": {
+  "name": "abrdn Palladium ETF Trust",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.24
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.TPDSLN.DAILY.IP": {
+  "name": "GPF Physical Palladium ETC - GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SPAPLN.DAILY.IP": {
+  "name": "Invesco Physical Palladium ETC",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KN.D.PDLCN.DAILY.IP": {
+  "name": "North American Palladium Limited",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "CAD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "SI.D.SPPPUS.DAILY.IP": {
+  "name": "Sprott Physical Platinum and Palladium Trust",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.24
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.2PALLN.DAILY.IP": {
+  "name": "WisdomTree Palladium 2x Daily Leveraged",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.PHPD.DAILY.IP": {
+  "name": "WisdomTree Physical Palladium",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.IPDMLN.DAILY.IP": {
+  "name": "iShares Physical Palladium ETC - IPDM",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SPDMLN.DAILY.IP": {
+  "name": "iShares Physical Palladium ETC - SPDM",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CS.D.COPPER.TODAY.IP": {
+  "name": "Copper",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 12.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "KN.D.ANDCCN.DAILY.IP": {
+  "name": "Andina Copper Corp",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "CAD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KN.D.FDYCN.DAILY.IP": {
+  "name": "Faraday Copper Corp",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "CAD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KN.D.KRYCN.DAILY.IP": {
+  "name": "Koryx Copper SA",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "CAD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "SE.D.MTALUS.DAILY.IP": {
+  "name": "MAC Copper Limited",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.24
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.ECCOPA.DAILY.IP": {
+  "name": "WisdomTree Copper",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "AC.D.358HK.DAILY.IP": {
+  "name": "Jiangxi Copper Co Ltd",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.01
+  },
+  "openingHours": null,
+  "currencies": [
+   "HKD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KN.D.CSCN.DAILY.IP": {
+  "name": "Capstone Copper Corp",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "CAD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "EH.D.COPPBSS.DAILY.IP": {
+  "name": "Copperstone Resources AB",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.02
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "SEK",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SCOP.DAILY.IP": {
+  "name": "ETFS Daily Short Copper",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KN.D.EROCN.DAILY.IP": {
+  "name": "Ero Copper Corporation",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "CAD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.TCUSLN.DAILY.IP": {
+  "name": "GPF Physical Copper ETC",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 100,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "SI.D.COPXUS.DAILY.IP": {
+  "name": "Global X Copper Miners ETF",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.24
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KC.D.GSCULN.DAILY.IP": {
+  "name": "Great Southern Copper plc",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 5.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CS.D.ALUMINIUM.TODAY.IP": {
+  "name": "Aluminium",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 2.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 10.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "KA.D.LALULN.DAILY.IP": {
+  "name": "WisdomTree Aluminium 2x Daily",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "ER.D.XAKO.DAILY.IP": {
+  "name": "Elvalhalcor Hellenic Copper and Aluminium Industry SA",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 0.1
+  },
+  "openingHours": null,
+  "currencies": [
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "AC.D.2610HK.DAILY.IP": {
+  "name": "Nanshan Aluminium International Holdings Ltd",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 0.01
+  },
+  "openingHours": null,
+  "currencies": [
+   "HKD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CC.D.CL.USS.IP": {
+  "name": "Oil - US Crude",
+  "expiry": "DFB",
+  "type": "COMMODITIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 12.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "IX.D.SUNCL.USS.IP": {
+  "name": "Weekend Oil - US Crude",
+  "expiry": "DFB",
+  "type": "COMMODITIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 2.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CC.D.LCO.USS.IP": {
+  "name": "Oil - Brent Crude",
+  "expiry": "DFB",
+  "type": "COMMODITIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 12.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.BRNTLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.PBRTLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil - G",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.LBRTLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil 2x",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.BRNGLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil - GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.3BLRLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil 3x Daily Leveraged (GBP)",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.3BRLLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil 3x Daily Leveraged (USD)",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.3BRSLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil 3x Daily Short",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.3BSRLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil 3x Daily Short GBp",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 20,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.FBRTLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil Lon",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.BRNBLN.DAILY.IP": {
+  "name": "WisdomTree Brent Crude Oil Pre-roll - GBP",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CC.D.NG.USS.IP": {
+  "name": "Natural Gas",
+  "expiry": "DFB",
+  "type": "COMMODITIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 20.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "KA.D.NGAFLN.DAILY.IP": {
+  "name": "ETFS Longer Dated Natural Gas",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 25,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "USD",
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "KA.D.SG20LN.DAILY.IP": {
+  "name": "SG NATURAL GAS x5 DAILY LONG",
+  "expiry": "DFB",
+  "type": "SHARES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 50,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "PERCENTAGE",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ }
+}
