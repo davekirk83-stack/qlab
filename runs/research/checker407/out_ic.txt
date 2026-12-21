@@ -1,0 +1,132 @@
+
+==================== INDICES: 16 markets ====================
+
+ -- next 5 days | unseen 2003-2026 | 94,848 calls | target = |move| / (20-day vol x sqrt(5)), capped at 5 | mean of all calls (the constant forecast) 0.840
+   MY MODEL, all 20 features          top 1.061  bottom 0.617  gap +0.444  years 24/24  worst-year gap +0.200  t(monthly) +12.5  corr +0.202  rank-corr +0.195
+   MY MODEL, vol ratios only (6)      top 0.980  bottom 0.677  gap +0.304  years 23/24  worst-year gap -0.027  t(monthly) +10.3  corr +0.120  rank-corr +0.126
+   baseline: 250d vol / 20d vol       top 1.017  bottom 0.696  gap +0.322  years 23/24  worst-year gap -0.089  t(monthly) +10.9  corr +0.124  rank-corr +0.112
+   baseline: 60d vol / 20d vol        top 0.955  bottom 0.724  gap +0.231  years 23/24  worst-year gap -0.324  t(monthly)  +9.7  corr +0.109  rank-corr +0.098
+   baseline: 5d vol / 250d vol        top 0.803  bottom 0.864  gap -0.060  years  6/24  worst-year gap -0.274  t(monthly)  -8.4  corr -0.018  rank-corr -0.016
+   baseline: 10d vol / 60d vol        top 0.795  bottom 0.851  gap -0.055  years  6/24  worst-year gap -0.231  t(monthly)  -5.7  corr -0.018  rank-corr -0.006
+   baseline: 5d vol / 60d vol         top 0.853  bottom 0.827  gap +0.026  years 13/24  worst-year gap -0.163  t(monthly)  -4.9  corr +0.019  rank-corr +0.025
+   share of model gap captured by: 250d/20d ratio alone 72% | vol-ratio-only model 68%
+   model's rank-corr with outcome INSIDE each fifth of: vol-only forecast +0.150 | 250d/20d ratio +0.156 | part of full model not explained by vol-only model, rank-corr with outcome +0.149 | rank-corr(full, 250d/20d ratio) +0.505
+   LOOK-AHEAD: enter 1 day later      top 1.074  bottom 0.635  gap +0.440  years 24/24  worst-year gap +0.114  t(monthly) +13.9  corr +0.197  rank-corr +0.190
+   NON-OVERLAPPING (every 5th day)    top 1.048  bottom 0.616  gap +0.432  years 24/24  worst-year gap +0.155  t(monthly)  +4.9  corr +0.199  rank-corr +0.194
+   RAW % move after model's top fifth 1.89% v bottom fifth 1.86% | 20d vol (daily) in top fifth 0.82% v bottom fifth 1.43%
+   RAW-TERMS rank-corr with actual |move|   model x 20d vol +0.367 | vol-only model x 20d vol +0.342 | 20d vol +0.337 | 5d vol +0.308 | 60d vol +0.311 | 250d vol +0.258 | EWMA vol +0.342 | plain blend 20/60/250 +0.323
+      same, within each market (average)    model x 20d vol +0.332 | vol-only model x 20d vol +0.303 | 20d vol +0.300 | 5d vol +0.275 | 60d vol +0.268 | 250d vol +0.208 | EWMA vol +0.303 | plain blend 20/60/250 +0.282
+      same, within each market-year (avg)   model x 20d vol +0.206 | vol-only model x 20d vol +0.147 | 20d vol +0.148 | 5d vol +0.156 | 60d vol +0.077 | 250d vol +0.003 | EWMA vol +0.136 | plain blend 20/60/250 +0.109
+      raw |move| after top fifth v bottom fifth of 'model x 20d vol': 2.87% v 1.27%
+      raw |move| after top fifth v bottom fifth of '20d vol': 2.77% v 1.34%
+      raw |move| after top fifth v bottom fifth of 'EWMA vol': 2.77% v 1.36%
+      raw |move| after top fifth v bottom fifth of 'plain blend 20/60/250': 2.70% v 1.40%
+
+ -- next 20 days | unseen 2003-2026 | 94,608 calls | target = |move| / (20-day vol x sqrt(20)), capped at 5 | mean of all calls (the constant forecast) 0.845
+   MY MODEL, all 20 features          top 1.011  bottom 0.685  gap +0.327  years 23/24  worst-year gap -0.477  t(monthly)  +8.9  corr +0.126  rank-corr +0.144
+   MY MODEL, vol ratios only (6)      top 0.984  bottom 0.688  gap +0.296  years 23/24  worst-year gap -0.344  t(monthly)  +7.9  corr +0.100  rank-corr +0.124
+   baseline: 250d vol / 20d vol       top 1.064  bottom 0.668  gap +0.396  years 22/24  worst-year gap -0.136  t(monthly)  +9.4  corr +0.153  rank-corr +0.147
+   baseline: 60d vol / 20d vol        top 0.982  bottom 0.709  gap +0.273  years 23/24  worst-year gap -0.800  t(monthly)  +9.3  corr +0.122  rank-corr +0.126
+   baseline: 5d vol / 250d vol        top 0.752  bottom 0.911  gap -0.159  years  4/24  worst-year gap -0.580  t(monthly)  -7.6  corr -0.059  rank-corr -0.059
+   baseline: 10d vol / 60d vol        top 0.761  bottom 0.878  gap -0.117  years  6/24  worst-year gap -0.521  t(monthly)  -6.7  corr -0.046  rank-corr -0.043
+   baseline: 5d vol / 60d vol         top 0.808  bottom 0.849  gap -0.041  years  8/24  worst-year gap -0.300  t(monthly)  -5.8  corr -0.013  rank-corr -0.013
+   share of model gap captured by: 250d/20d ratio alone 121% | vol-ratio-only model 91%
+   model's rank-corr with outcome INSIDE each fifth of: vol-only forecast +0.086 | 250d/20d ratio +0.076 | part of full model not explained by vol-only model, rank-corr with outcome +0.085 | rank-corr(full, 250d/20d ratio) +0.577
+   LOOK-AHEAD: enter 1 day later      top 1.027  bottom 0.691  gap +0.336  years 23/24  worst-year gap -0.430  t(monthly)  +9.5  corr +0.131  rank-corr +0.144
+   NON-OVERLAPPING (every 20th day)   top 1.033  bottom 0.690  gap +0.343  years 22/24  worst-year gap -0.325  t(monthly)  +0.8  corr +0.123  rank-corr +0.146
+   RAW % move after model's top fifth 3.63% v bottom fifth 4.22% | 20d vol (daily) in top fifth 0.85% v bottom fifth 1.51%
+   RAW-TERMS rank-corr with actual |move|   model x 20d vol +0.293 | vol-only model x 20d vol +0.287 | 20d vol +0.306 | 5d vol +0.263 | 60d vol +0.284 | 250d vol +0.240 | EWMA vol +0.309 | plain blend 20/60/250 +0.293
+      same, within each market (average)    model x 20d vol +0.251 | vol-only model x 20d vol +0.243 | 20d vol +0.265 | 5d vol +0.229 | 60d vol +0.237 | 250d vol +0.188 | EWMA vol +0.265 | plain blend 20/60/250 +0.247
+      same, within each market-year (avg)   model x 20d vol +0.120 | vol-only model x 20d vol +0.085 | 20d vol +0.121 | 5d vol +0.112 | 60d vol +0.060 | 250d vol +0.008 | EWMA vol +0.101 | plain blend 20/60/250 +0.076
+      raw |move| after top fifth v bottom fifth of 'model x 20d vol': 4.89% v 3.05%
+      raw |move| after top fifth v bottom fifth of '20d vol': 4.88% v 2.82%
+      raw |move| after top fifth v bottom fifth of 'EWMA vol': 4.92% v 2.99%
+      raw |move| after top fifth v bottom fifth of 'plain blend 20/60/250': 4.86% v 3.15%
+
+==================== COMMODITIES: 28 markets ====================
+
+ -- next 5 days | unseen 2003-2026 | 146,485 calls | target = |move| / (20-day vol x sqrt(5)), capped at 5 | mean of all calls (the constant forecast) 0.866
+   MY MODEL, all 20 features          top 1.183  bottom 0.595  gap +0.588  years 24/24  worst-year gap +0.421  t(monthly) +42.2  corr +0.284  rank-corr +0.227
+   MY MODEL, vol ratios only (6)      top 1.148  bottom 0.616  gap +0.532  years 24/24  worst-year gap +0.281  t(monthly) +36.6  corr +0.256  rank-corr +0.201
+   baseline: 250d vol / 20d vol       top 1.138  bottom 0.633  gap +0.505  years 24/24  worst-year gap +0.237  t(monthly) +27.0  corr +0.226  rank-corr +0.180
+   baseline: 60d vol / 20d vol        top 1.092  bottom 0.653  gap +0.440  years 24/24  worst-year gap +0.081  t(monthly) +26.1  corr +0.201  rank-corr +0.165
+   baseline: 5d vol / 250d vol        top 0.740  bottom 0.994  gap -0.254  years  0/24  worst-year gap -0.379  t(monthly) -20.7  corr -0.128  rank-corr -0.063
+   baseline: 10d vol / 60d vol        top 0.720  bottom 0.992  gap -0.272  years  1/24  worst-year gap -0.414  t(monthly) -21.5  corr -0.141  rank-corr -0.083
+   baseline: 5d vol / 60d vol         top 0.774  bottom 0.942  gap -0.168  years  0/24  worst-year gap -0.273  t(monthly) -14.2  corr -0.087  rank-corr -0.026
+   share of model gap captured by: 250d/20d ratio alone 86% | vol-ratio-only model 91%
+   model's rank-corr with outcome INSIDE each fifth of: vol-only forecast +0.126 | 250d/20d ratio +0.139 | part of full model not explained by vol-only model, rank-corr with outcome +0.101 | rank-corr(full, 250d/20d ratio) +0.782
+   LOOK-AHEAD: enter 1 day later      top 1.176  bottom 0.594  gap +0.582  years 24/24  worst-year gap +0.439  t(monthly) +41.3  corr +0.274  rank-corr +0.227
+   NON-OVERLAPPING (every 5th day)    top 1.185  bottom 0.592  gap +0.593  years 24/24  worst-year gap +0.344  t(monthly) +24.8  corr +0.284  rank-corr +0.226
+   RAW % move after model's top fifth 3.28% v bottom fifth 3.37% | 20d vol (daily) in top fifth 1.29% v bottom fifth 2.62%
+   RAW-TERMS rank-corr with actual |move|   model x 20d vol +0.345 | vol-only model x 20d vol +0.329 | 20d vol +0.293 | 5d vol +0.248 | 60d vol +0.303 | 250d vol +0.288 | EWMA vol +0.307 | plain blend 20/60/250 +0.311
+      same, within each market (average)    model x 20d vol +0.214 | vol-only model x 20d vol +0.197 | 20d vol +0.175 | 5d vol +0.134 | 60d vol +0.184 | 250d vol +0.154 | EWMA vol +0.190 | plain blend 20/60/250 +0.188
+      same, within each market-year (avg)   model x 20d vol +0.052 | vol-only model x 20d vol +0.031 | 20d vol +0.033 | 5d vol +0.036 | 60d vol +0.007 | 250d vol -0.037 | EWMA vol +0.027 | plain blend 20/60/250 +0.017
+      raw |move| after top fifth v bottom fifth of 'model x 20d vol': 4.93% v 1.91%
+      raw |move| after top fifth v bottom fifth of '20d vol': 4.74% v 2.15%
+      raw |move| after top fifth v bottom fifth of 'EWMA vol': 4.81% v 2.07%
+      raw |move| after top fifth v bottom fifth of 'plain blend 20/60/250': 4.81% v 2.05%
+
+ -- next 20 days | unseen 2003-2026 | 146,090 calls | target = |move| / (20-day vol x sqrt(20)), capped at 5 | mean of all calls (the constant forecast) 0.905
+   MY MODEL, all 20 features          top 1.253  bottom 0.647  gap +0.606  years 24/24  worst-year gap +0.266  t(monthly) +24.7  corr +0.292  rank-corr +0.217
+   MY MODEL, vol ratios only (6)      top 1.245  bottom 0.648  gap +0.597  years 24/24  worst-year gap +0.387  t(monthly) +23.4  corr +0.282  rank-corr +0.206
+   baseline: 250d vol / 20d vol       top 1.256  bottom 0.631  gap +0.625  years 24/24  worst-year gap +0.321  t(monthly) +22.9  corr +0.288  rank-corr +0.221
+   baseline: 60d vol / 20d vol        top 1.209  bottom 0.655  gap +0.554  years 24/24  worst-year gap +0.307  t(monthly) +21.0  corr +0.264  rank-corr +0.194
+   baseline: 5d vol / 250d vol        top 0.739  bottom 1.101  gap -0.361  years  0/24  worst-year gap -0.558  t(monthly) -16.9  corr -0.170  rank-corr -0.114
+   baseline: 10d vol / 60d vol        top 0.732  bottom 1.082  gap -0.351  years  0/24  worst-year gap -0.578  t(monthly) -15.8  corr -0.168  rank-corr -0.116
+   baseline: 5d vol / 60d vol         top 0.790  bottom 1.033  gap -0.243  years  0/24  worst-year gap -0.402  t(monthly) -13.1  corr -0.122  rank-corr -0.069
+   share of model gap captured by: 250d/20d ratio alone 103% | vol-ratio-only model 99%
+   model's rank-corr with outcome INSIDE each fifth of: vol-only forecast +0.093 | 250d/20d ratio +0.088 | part of full model not explained by vol-only model, rank-corr with outcome +0.072 | rank-corr(full, 250d/20d ratio) +0.781
+   LOOK-AHEAD: enter 1 day later      top 1.259  bottom 0.644  gap +0.615  years 24/24  worst-year gap +0.352  t(monthly) +24.6  corr +0.292  rank-corr +0.218
+   NON-OVERLAPPING (every 20th day)   top 1.237  bottom 0.657  gap +0.580  years 24/24  worst-year gap +0.113  t(monthly)  +7.1  corr +0.295  rank-corr +0.227
+   RAW % move after model's top fifth 6.58% v bottom fifth 7.07% | 20d vol (daily) in top fifth 1.29% v bottom fifth 2.63%
+   RAW-TERMS rank-corr with actual |move|   model x 20d vol +0.291 | vol-only model x 20d vol +0.282 | 20d vol +0.264 | 5d vol +0.202 | 60d vol +0.283 | 250d vol +0.271 | EWMA vol +0.284 | plain blend 20/60/250 +0.291
+      same, within each market (average)    model x 20d vol +0.165 | vol-only model x 20d vol +0.148 | 20d vol +0.153 | 5d vol +0.116 | 60d vol +0.168 | 250d vol +0.123 | EWMA vol +0.170 | plain blend 20/60/250 +0.159
+      same, within each market-year (avg)   model x 20d vol -0.022 | vol-only model x 20d vol -0.024 | 20d vol -0.001 | 5d vol +0.011 | 60d vol -0.022 | 250d vol -0.069 | EWMA vol -0.015 | plain blend 20/60/250 -0.027
+      raw |move| after top fifth v bottom fifth of 'model x 20d vol': 9.30% v 4.40%
+      raw |move| after top fifth v bottom fifth of '20d vol': 9.13% v 4.63%
+      raw |move| after top fifth v bottom fifth of 'EWMA vol': 9.28% v 4.42%
+      raw |move| after top fifth v bottom fifth of 'plain blend 20/60/250': 9.41% v 4.35%
+
+==================== CRYPTO: 10 markets ====================
+
+ -- next 5 days | unseen 2020-2026 | 22,324 calls | target = |move| / (20-day vol x sqrt(5)), capped at 5 | mean of all calls (the constant forecast) 0.846
+   MY MODEL, all 20 features          top 1.177  bottom 0.552  gap +0.625  years   7/7  worst-year gap +0.542  t(monthly)  +6.2  corr +0.238  rank-corr +0.226
+   MY MODEL, vol ratios only (6)      top 1.142  bottom 0.561  gap +0.581  years   7/7  worst-year gap +0.357  t(monthly)  +6.1  corr +0.225  rank-corr +0.212
+   baseline: 250d vol / 20d vol       top 1.183  bottom 0.574  gap +0.609  years   7/7  worst-year gap +0.334  t(monthly)  +4.8  corr +0.248  rank-corr +0.213
+   baseline: 60d vol / 20d vol        top 1.080  bottom 0.579  gap +0.502  years   7/7  worst-year gap +0.286  t(monthly)  +5.4  corr +0.194  rank-corr +0.179
+   baseline: 5d vol / 250d vol        top 0.720  bottom 1.004  gap -0.284  years   0/7  worst-year gap -0.434  t(monthly)  -1.9  corr -0.120  rank-corr -0.101
+   baseline: 10d vol / 60d vol        top 0.700  bottom 0.990  gap -0.290  years   0/7  worst-year gap -0.504  t(monthly)  -3.1  corr -0.123  rank-corr -0.106
+   baseline: 5d vol / 60d vol         top 0.778  bottom 0.914  gap -0.136  years   1/7  worst-year gap -0.307  t(monthly)  -2.4  corr -0.056  rank-corr -0.049
+   share of model gap captured by: 250d/20d ratio alone 98% | vol-ratio-only model 93%
+   model's rank-corr with outcome INSIDE each fifth of: vol-only forecast +0.112 | 250d/20d ratio +0.119 | part of full model not explained by vol-only model, rank-corr with outcome +0.080 | rank-corr(full, 250d/20d ratio) +0.668
+   LOOK-AHEAD: enter 1 day later      top 1.179  bottom 0.553  gap +0.626  years   7/7  worst-year gap +0.500  t(monthly)  +7.3  corr +0.228  rank-corr +0.226
+   NON-OVERLAPPING (every 5th day)    top 1.171  bottom 0.554  gap +0.618  years   7/7  worst-year gap +0.469  t(monthly)  +5.1  corr +0.238  rank-corr +0.219
+   RAW % move after model's top fifth 7.48% v bottom fifth 6.64% | 20d vol (daily) in top fifth 2.97% v bottom fifth 5.89%
+   RAW-TERMS rank-corr with actual |move|   model x 20d vol +0.295 | vol-only model x 20d vol +0.277 | 20d vol +0.239 | 5d vol +0.194 | 60d vol +0.255 | 250d vol +0.253 | EWMA vol +0.265 | plain blend 20/60/250 +0.273
+      same, within each market (average)    model x 20d vol +0.236 | vol-only model x 20d vol +0.222 | 20d vol +0.185 | 5d vol +0.148 | 60d vol +0.197 | 250d vol +0.192 | EWMA vol +0.209 | plain blend 20/60/250 +0.216
+      same, within each market-year (avg)   model x 20d vol +0.083 | vol-only model x 20d vol +0.058 | 20d vol +0.054 | 5d vol +0.054 | 60d vol +0.008 | 250d vol -0.040 | EWMA vol +0.059 | plain blend 20/60/250 +0.024
+      raw |move| after top fifth v bottom fifth of 'model x 20d vol': 9.17% v 5.05%
+      raw |move| after top fifth v bottom fifth of '20d vol': 8.54% v 5.46%
+      raw |move| after top fifth v bottom fifth of 'EWMA vol': 8.83% v 5.36%
+      raw |move| after top fifth v bottom fifth of 'plain blend 20/60/250': 8.80% v 5.42%
+
+ -- next 20 days | unseen 2020-2026 | 22,174 calls | target = |move| / (20-day vol x sqrt(20)), capped at 5 | mean of all calls (the constant forecast) 0.940
+   MY MODEL, all 20 features          top 1.441  bottom 0.582  gap +0.860  years   7/7  worst-year gap +0.458  t(monthly)  +4.6  corr +0.290  rank-corr +0.270
+   MY MODEL, vol ratios only (6)      top 1.439  bottom 0.619  gap +0.819  years   7/7  worst-year gap +0.491  t(monthly)  +6.3  corr +0.271  rank-corr +0.256
+   baseline: 250d vol / 20d vol       top 1.506  bottom 0.598  gap +0.907  years   7/7  worst-year gap +0.587  t(monthly)  +4.8  corr +0.328  rank-corr +0.291
+   baseline: 60d vol / 20d vol        top 1.293  bottom 0.590  gap +0.702  years   7/7  worst-year gap +0.509  t(monthly)  +4.6  corr +0.252  rank-corr +0.236
+   baseline: 5d vol / 250d vol        top 0.710  bottom 1.167  gap -0.457  years   0/7  worst-year gap -0.599  t(monthly)  -1.7  corr -0.186  rank-corr -0.158
+   baseline: 10d vol / 60d vol        top 0.693  bottom 1.108  gap -0.415  years   0/7  worst-year gap -0.536  t(monthly)  -2.9  corr -0.165  rank-corr -0.149
+   baseline: 5d vol / 60d vol         top 0.783  bottom 1.048  gap -0.265  years   0/7  worst-year gap -0.360  t(monthly)  -1.3  corr -0.100  rank-corr -0.088
+   share of model gap captured by: 250d/20d ratio alone 106% | vol-ratio-only model 95%
+   model's rank-corr with outcome INSIDE each fifth of: vol-only forecast +0.130 | 250d/20d ratio +0.101 | part of full model not explained by vol-only model, rank-corr with outcome +0.094 | rank-corr(full, 250d/20d ratio) +0.738
+   LOOK-AHEAD: enter 1 day later      top 1.448  bottom 0.581  gap +0.868  years   7/7  worst-year gap +0.467  t(monthly)  +3.9  corr +0.292  rank-corr +0.272
+   NON-OVERLAPPING (every 20th day)   top 1.438  bottom 0.567  gap +0.871  years   7/7  worst-year gap +0.461  t(monthly)  +0.8  corr +0.311  rank-corr +0.271
+   RAW % move after model's top fifth 17.38% v bottom fifth 14.09% | 20d vol (daily) in top fifth 2.85% v bottom fifth 6.06%
+   RAW-TERMS rank-corr with actual |move|   model x 20d vol +0.239 | vol-only model x 20d vol +0.220 | 20d vol +0.161 | 5d vol +0.126 | 60d vol +0.201 | 250d vol +0.223 | EWMA vol +0.187 | plain blend 20/60/250 +0.220
+      same, within each market (average)    model x 20d vol +0.179 | vol-only model x 20d vol +0.153 | 20d vol +0.093 | 5d vol +0.075 | 60d vol +0.130 | 250d vol +0.142 | EWMA vol +0.114 | plain blend 20/60/250 +0.144
+      same, within each market-year (avg)   model x 20d vol +0.007 | vol-only model x 20d vol -0.041 | 20d vol -0.045 | 5d vol -0.021 | 60d vol -0.073 | 250d vol -0.144 | EWMA vol -0.060 | plain blend 20/60/250 -0.092
+      raw |move| after top fifth v bottom fifth of 'model x 20d vol': 18.85% v 12.50%
+      raw |move| after top fifth v bottom fifth of '20d vol': 16.61% v 13.69%
+      raw |move| after top fifth v bottom fifth of 'EWMA vol': 17.14% v 13.56%
+      raw |move| after top fifth v bottom fifth of 'plain blend 20/60/250': 17.09% v 13.13%

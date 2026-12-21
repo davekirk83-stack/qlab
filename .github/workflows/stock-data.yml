@@ -1,6 +1,8 @@
 name: Stock data download (doc 219 — data only, no trading)
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      refresh: { description: "1 = re-download every share (updates prices)", default: "0" }
 permissions:
   contents: write
 jobs:
@@ -13,6 +15,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q yfinance pandas lxml html5lib
       - run: python src/get_stocks.py
+        env:
+          STOCK_REFRESH: ${{ inputs.refresh }}
       - name: Commit data
         run: |
           git config user.name "stock-data"; git config user.email "stock-data@users.noreply.github.com"

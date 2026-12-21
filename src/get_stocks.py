@@ -14,7 +14,7 @@ ft = table("https://en.wikipedia.org/wiki/FTSE_100_Index", "Ticker")
 uk = [str(s).replace(".", "-") + ".L" if not str(s).endswith(".L") else str(s) for s in ft.Ticker]
 pd.DataFrame({"ticker": us + uk, "index": ["SP500"] * len(us) + ["FTSE100"] * len(uk),
               "sector": list(sp.get("GICS Sector", [""] * len(us))) + list(ft.get("FTSE industry classification benchmark sector[25]", [""] * len(uk)))}).to_csv(f"{OUT}/universe.csv", index=False)
-todo = [t for t in us + uk if not os.path.exists(f"{OUT}/{t}.csv.gz")]
+todo = [t for t in us + uk if os.environ.get("STOCK_REFRESH") == "1" or not os.path.exists(f"{OUT}/{t}.csv.gz")]  # refresh mode added 21 Dec: files were never updated after first download
 print(len(us), "US +", len(uk), "UK;", len(todo), "to fetch", flush=True)
 for i in range(0, len(todo), 50):
     chunk = todo[i:i + 50]
