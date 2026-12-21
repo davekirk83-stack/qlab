@@ -14,3 +14,12 @@ Paper ledger: the combined list is recorded monthly at the scan-day close, equal
 Known limits, stated up front: no history test yet (needs filing-dated accounts from SEC EDGAR, which needs a declared contact e-mail); today's index members only; yfinance figures are unaudited by us (spot checks against company filings before any figure is quoted); banks and insurers are outside formulas 1–2 by design.
 
 Pass mark for the ledger (forward): after 12 months, combined list ahead of the equal-weight universe. Until then it is a list of candidates, not a proven edge.
+
+## What the code does, stated exactly (added 21 Dec after the independent check; no rule changed)
+- EBIT = Yahoo "Operating Income" (before unusual items, so it flatters companies with large one-off charges, e.g. BAT, Altria).
+- Enterprise value = market value + year-end total debt − cash and short-term investments + minority interest, all in one currency (not Yahoo's own figure, which mixes currencies).
+- Capital = working capital excluding cash and short-term debt, floored at zero, + net fixed assets. With plain working capital the list changes a lot (checker: 20 of 30 US names in common), so this choice matters.
+- F-Score: a test with a missing figure counts as failed; figures are taken at the same year-end only; debt ratio "not up" passes when both years are zero; share count tolerance 0.1%.
+- One share class per company (larger market value kept) before ranking. Shares with no sector are not ranked.
+- Flags in `all.csv`: `stale_accounts` (latest full accounts over 14 months old), `roc_floored`.
+- Health insurers classed as Healthcare are ranked (left as is).

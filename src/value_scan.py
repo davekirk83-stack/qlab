@@ -18,15 +18,17 @@ def to_usd(v, ccy):
     if ccy == "GBp": return v / 100.0 / fx["GBP"] if "GBP" in fx else np.nan
     return v / fx[ccy] if ccy in fx else np.nan
 def item(d, names, k=0):
-    """value of first available item name for the k-th latest year"""
+    """value of the first available item name AT the k-th latest year-end of this company (no sliding to older years)"""
+    ends = sorted(d.end.unique(), reverse=True)
+    if len(ends) <= k: return np.nan
     for nm in names:
-        s = d[d.item == nm].sort_values("end", ascending=False)
-        if len(s) > k and pd.notna(s.val.iloc[k]): return float(s.val.iloc[k])
+        s = d[(d.item == nm) & (d.end == ends[k])]
+        if len(s) and pd.notna(s.val.iloc[0]): return float(s.val.iloc[0])
     return np.nan
 rows = []
 for t, d in st.groupby("ticker"):
     if t not in snap.index: continue
-    ta_ = set(d[d.item == "Total Assets"].end) & set(d[d.item == "Net Income"].end)   # only year-ends with a full set of accounts
+    ta_ = set(d[d.item == "Total Assets"].end) & set(d[d.item.isin(["Net Income", "Net Income Common Stockholders"])].end)   # only year-ends with a full set of accounts
     d = d[d.end.isin(ta_)]
     if d.empty: continue
     s = snap.loc[t]; I = d[d.stmt == "is"]; B = d[d.stmt == "bs"]; C = d[d.stmt == "cf"]
@@ -45,7 +47,7 @@ for t, d in st.groupby("ticker"):
     r["ev_ebit"] = ev / (ebit * k) if ebit and ebit > 0 and ev > 0 else np.nan
     # Piotroski
     def y(k_):
-        ta = item(B, ["Total Assets"], k_); ni = item(I, ["Net Income"], k_); ocf = item(C, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], k_)
+        ta = item(B, ["Total Assets"], k_); ni = item(I, ["Net Income", "Net Income Common Stockholders"], k_); ocf = item(C, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], k_)
         return dict(ta=ta, ni=ni, ocf=ocf, roa=ni / ta if ta else np.nan, lev=np.nan_to_num(item(B, ["Long Term Debt"], k_)) / ta if ta else np.nan,
                     cr=item(B, ["Current Assets"], k_) / item(B, ["Current Liabilities"], k_), sh=item(B, ["Ordinary Shares Number", "Share Issued"], k_),
                     gm=item(I, ["Gross Profit"], k_) / item(I, ["Total Revenue"], k_), at=item(I, ["Total Revenue"], k_) / ta if ta else np.nan)
@@ -58,6 +60,7 @@ for t, d in st.groupby("ticker"):
     r["payout_yld"] = (div - iss) * k / mcap_usd if mcap_usd and mcap_usd > 0 else np.nan
     r["pb"] = s.priceToBook; r["pe"] = s.trailingPE; r["above200"] = bool(s.currentPrice > s.twoHundredDayAverage) if pd.notna(s.twoHundredDayAverage) else False
     r["price"] = s.currentPrice; r["acct_year"] = str(d.end.max().date())
+    r["stale_accounts"] = bool((pd.Timestamp(snap["asof"].iloc[0]) - d.end.max()).days > 425); r["roc_floored"] = bool(pd.notna(nwc) and nwc <= 0)
     try:
         p = pd.read_csv(f"data_stocks/{t}.csv.gz", parse_dates=["Date"]).set_index("Date")["Close"]
         r["px_to"] = str(p.index[-1].date()); ret = p.pct_change()
@@ -65,7 +68,8 @@ for t, d in st.groupby("ticker"):
     except Exception: r["vol3y"] = r["mom12_1"] = np.nan
     rows.append(r)
 df = pd.DataFrame(rows).set_index("ticker")
-elig = ~df.sector.isin(EXCL) & df.ebit_ev.notna() & df.roc.notna() & (df.ebit_ev > 0)
+df = df.sort_values("mcap_usd_bn", ascending=False); df = df[~(df.name.duplicated() & df.name.notna())]  # one share class per company, before any ranking
+elig = ~df.sector.isin(EXCL) & df.sector.notna() & df.ebit_ev.notna() & df.roc.notna() & (df.ebit_ev > 0)
 df["mf_rank"] = np.nan; df["mf_pct"] = np.nan; df["am_rank"] = np.nan; df["cons_rank"] = np.nan
 for m, g in df[elig].groupby("mkt"):
     tot = g.ebit_ev.rank(ascending=False) + g.roc.rank(ascending=False)
@@ -78,7 +82,7 @@ df["combined"] = (df.mf_pct <= 0.30) & (df.fscore >= 6) & df.above200
 df = df.sort_values("mcap_usd_bn", ascending=False); dup = df.name.duplicated() & df.name.notna(); df.loc[dup, "combined"] = False  # second share class of the same company
 df.round(4).to_csv(f"{OUT}/all.csv")
 day = snap["asof"].iloc[0]
-cols = ["name", "sector", "mcap_usd_bn", "price", "ev_ebit", "roc", "fscore", "pe", "pb", "mf_rank", "am_rank", "cons_rank", "acct_year"]
+cols = ["name", "sector", "mcap_usd_bn", "price", "ev_ebit", "roc", "fscore", "pe", "pb", "mf_rank", "am_rank", "cons_rank", "acct_year", "stale_accounts", "roc_floored"]
 def tab(x):
     x = x[cols].copy(); x["name"] = x.name.astype(str).str[:28]; x["sector"] = x.sector.astype(str).str[:18]
     return x.round({"mcap_usd_bn": 1, "ev_ebit": 1, "roc": 2, "pe": 1, "pb": 1}).to_markdown()
