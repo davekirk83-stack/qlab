@@ -7,7 +7,8 @@ SIGNALS (known at the close):
  DIP_UP   RSI(2) below 10, close above 200-day DIP_DN   RSI(2) below 10, close below 200-day
  HIGH50   close is the highest of 50 days      LOW50    close is the lowest of 50 days
  RSI14_70 RSI(14) above 70                     RSI14_30 RSI(14) below 30
-SCORE per class and signal, unseen by construction (no fitting): average move over the next 5 days after the signal, entered at the NEXT day's close
+SCORE (two measures; "edge" = within the same date against the other markets of the class, i.e. which market; "timing" = signal days against all days,
+ i.e. when; a signal is WORKING if either passes the same mark) per class and signal, unseen by construction (no fitting): average move over the next 5 days after the signal, entered at the NEXT day's close
 (one-day delay, so no same-day timing advantage), against the average 5-day move on all days; t on the per-date difference (date-clustered);
 years in which the signal beat the all-days average; last 5 years alone.
 A signal is WORKING in a class when: edge over all-days has t above 3, right in at least two-thirds of years, and positive in the last 5 years.
@@ -15,7 +16,7 @@ A signal is WORKING in a class when: edge over all-days has t above 3, right in 
 Costs are not in the scorecard (this is the prediction layer); a book built on a signal is costed separately. Not final until independently rebuilt."""
 import sys, os, numpy as np, pandas as pd
 sys.path.insert(0, "src/research"); import predict_system as P
-U = P.universe(); os.makedirs("runs/predict", exist_ok=True)
+U = P.universe(); U = U[0] if isinstance(U, tuple) else U; os.makedirs("runs/predict", exist_ok=True)
 def sig(d):
     c = d.close; x = c.diff()
     def rsi(n): u = x.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean(); dn = (-x.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean(); return 100 - 100 / (1 + u / dn.replace(0, np.nan))
@@ -26,16 +27,21 @@ def sig(d):
 res = []; today = []; work = {}
 for cls, mk in U.items():
     Z = pd.concat([sig(d).assign(mkt=n) for n, d in mk.items() if len(d) > 300]); Z.index.name = "date"; Z = Z.reset_index()
-    last = Z.groupby("mkt").tail(1); Zf = Z.dropna(subset=["fwd"]); Zf = Zf[Zf.date >= Zf.date.min() + pd.Timedelta(days=300)]
+    last = Z.groupby("mkt").tail(1); last = last[last.date >= last.date.max() - pd.Timedelta(days=5)]; Zf = Z.dropna(subset=["fwd"]); Zf = Zf[Zf.date >= Zf.date.min() + pd.Timedelta(days=300)]
     base_d = Zf.groupby("date").fwd.mean(); allm = Zf.fwd.mean()
     for s in ["DIP", "RUN", "DIP_UP", "DIP_DN", "HIGH50", "LOW50", "RSI14_70", "RSI14_30"]:
         x = Zf[Zf[s]]
         if len(x) < 100: continue
         dd = x.groupby("date").fwd.mean() - base_d.reindex(x.date.unique()).values if False else (x.groupby("date").fwd.mean() - base_d).dropna()
         t = dd.mean() / (dd.std() / len(dd) ** .5); yr = dd.groupby(dd.index.year).mean(); l5 = dd[dd.index.year >= dd.index.year.max() - 4].mean()
+        # TIMING measure (added after the first run showed the within-date measure cannot see signals that fire on every market at once, e.g. index dips):
+        # signal-day average against the all-days average, in monthly blocks (5-day windows overlap, so months are the independent unit)
+        sd = x.groupby("date").fwd.mean() - allm; mb = sd.groupby(sd.index.to_period("M")).mean(); tt = mb.mean() / (mb.std() / len(mb) ** .5)
+        ya = x.groupby(x.date.dt.year).fwd.mean() - Zf.groupby(Zf.date.dt.year).fwd.mean(); ya = ya.dropna(); tl5 = ya[ya.index >= ya.index.max() - 4].mean(); te = x.fwd.mean() - allm
+        tok = bool(abs(tt) > 3 and (np.sign(ya) == np.sign(te)).mean() >= 2 / 3 and np.sign(tl5) == np.sign(te))
         up = (x.fwd > 0).mean(); ok = bool(abs(t) > 3 and max((yr > 0).mean(), (yr < 0).mean()) >= 2 / 3 and np.sign(l5) == np.sign(dd.mean()))
-        res.append(dict(cls=cls, signal=s, n=len(x), after=100 * x.fwd.mean(), alldays=100 * allm, edge=100 * dd.mean(), t=t, yrs=f"{int((np.sign(yr)==np.sign(dd.mean())).sum())}/{len(yr)}", last5=100 * l5, up=100 * up, working=ok))
-        if ok: work[(cls, s)] = 100 * dd.mean()
+        res.append(dict(cls=cls, signal=s, n=len(x), after=100 * x.fwd.mean(), alldays=100 * allm, edge=100 * dd.mean(), t=t, yrs=f"{int((np.sign(yr)==np.sign(dd.mean())).sum())}/{len(yr)}", last5=100 * l5, up=100 * up, working=ok, timing_edge=100 * te, timing_t=tt, timing_yrs=f"{int((np.sign(ya)==np.sign(te)).sum())}/{len(ya)}", timing_last5=100 * tl5, timing_working=tok))
+        if ok or tok: work[(cls, s)] = 100 * (te if tok else dd.mean())
     for (c_, s), e in work.items():
         if c_ == cls:
             for _, r in last[last[s]].iterrows(): today.append(dict(cls=cls, mkt=r.mkt, date=str(r.date.date()), signal=s, edge_5d=round(e, 2), calls="UP" if e > 0 else "DOWN"))
