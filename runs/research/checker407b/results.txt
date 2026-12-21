@@ -1,0 +1,240 @@
+
+======== 1/5. OWN FEATURES ONLY, embargoed, unseen 2003-2026. fifths: yearq = sorted within the test year (as doc 407); exante = boundaries fixed from the training fit
+model memory fifths  bull  bear  all  spread  t_month_cl  t_date_cl  t_nonoverlap  t_no_min  t_orig_stat  both_dates yrs_right  n_bull  n_bear
+ridge      5  yearq  0.12  0.24 0.17   -0.12       -1.06      -1.61         -0.73     -1.96         2.42        2502      7/24   18975   18981
+ridge      5 exante  0.07  0.27 0.17   -0.20       -1.45      -2.68         -1.22     -2.33         1.75        2066      6/24   21208   21207
+ridge     10  yearq  0.20  0.30 0.17   -0.10       -0.89      -1.36         -0.62     -2.19         2.41        2539     10/24   18975   18981
+ridge     10 exante  0.18  0.30 0.17   -0.12       -0.91      -1.71         -0.79     -2.19         2.18        1992      8/24   21241   19036
+ridge     15  yearq  0.22  0.29 0.17   -0.07       -0.75      -1.10         -0.49     -2.10         2.32        2759     10/24   18975   18981
+ridge     15 exante  0.19  0.27 0.17   -0.08       -0.64      -1.18         -0.53     -1.89         2.04        2153      8/24   21184   19072
+ridge     20  yearq  0.17  0.34 0.17   -0.17       -1.62      -2.51         -1.12     -2.79         2.57        2807      9/24   18975   18981
+ridge     20 exante  0.18  0.31 0.17   -0.13       -0.99      -1.94         -0.87     -2.11         2.81        2114      7/24   21905   17473
+ridge    all  yearq  0.15  0.34 0.17   -0.19       -1.83      -2.87         -1.27     -2.84         3.53        2815      8/24   18975   18981
+ridge    all exante  0.15  0.31 0.17   -0.15       -1.10      -2.19         -0.97     -2.08         3.01        2030      7/24   22600   16579
+  gbt      5  yearq  0.29  0.18 0.17    0.12        0.99       1.71          0.76     -0.05         3.53        3438     13/24   18975   18981
+  gbt      5 exante  0.22  0.18 0.17    0.03        0.22       0.45          0.19     -0.10         3.05        2820     14/24   19264   19432
+  gbt     10  yearq  0.24  0.21 0.17    0.02        0.22       0.33          0.13     -0.51         2.43        3707     16/24   18975   18981
+  gbt     10 exante  0.26  0.19 0.17    0.07        0.65       1.04          0.46     -0.44         3.33        3091     17/24   19617   16304
+  gbt     15  yearq  0.24  0.28 0.17   -0.04       -0.41      -0.63         -0.28     -0.77         1.71        3671     13/24   18975   18981
+  gbt     15 exante  0.28  0.25 0.17    0.03        0.30       0.48          0.22     -0.70         2.36        3157     15/24   19871   17016
+  gbt     20  yearq  0.18  0.28 0.17   -0.10       -0.91      -1.44         -0.65     -0.97         1.99        3734     13/24   18975   18981
+  gbt     20 exante  0.23  0.23 0.17   -0.00       -0.03      -0.06         -0.03     -0.74         2.68        3122     14/24   20236   15476
+  gbt    all  yearq  0.18  0.28 0.17   -0.09       -0.92      -1.43         -0.64     -1.03         2.09        3761     13/24   18975   18981
+  gbt    all exante  0.22  0.24 0.17   -0.02       -0.14      -0.24         -0.11     -0.91         2.05        3081     12/24   21040   14529
+
+======== 1b. ridge with light penalty (alpha=1), 20y
+      model  bull  bear  all  spread  t_month_cl  t_date_cl  t_nonoverlap  t_no_min  t_orig_stat  both_dates yrs_right  n_bull  n_bear fifths
+ridge_light  0.17  0.40 0.17   -0.22       -2.26      -3.32         -1.49     -2.58         2.81        3059      8/24   18975   18981  yearq
+ridge_light  0.17  0.35 0.17   -0.18       -1.45      -2.62         -1.17     -2.32         2.07        2562      8/24   21684   17812 exante
+
+-- paired test: signed (bull minus bear) daily book, memory A minus memory B, monthly-mean t
+   ridge 20 v 5: diff -0.92 bp/day, t -0.59; corr of predictions 0.72
+   ridge 20 v 10: diff -1.28 bp/day, t -1.19; corr of predictions 0.92
+   ridge all v 5: diff -1.36 bp/day, t -0.81; corr of predictions 0.71
+   ridge 20 v all: diff +0.43 bp/day, t +1.28; corr of predictions 0.99
+   gbt 20 v 5: diff -3.71 bp/day, t -2.08; corr of predictions 0.61
+   gbt 20 v 10: diff -2.06 bp/day, t -2.30; corr of predictions 0.88
+   gbt all v 5: diff -3.69 bp/day, t -2.10; corr of predictions 0.60
+   gbt 20 v all: diff -0.02 bp/day, t +0.00; corr of predictions 0.99
+
+-- training rows by test year (data start 2000, usable 2001): 20y is identical to all-history until 2021 
+ yr   2003   2004   2005   2006   2007   2008   2009   2010   2011   2012   2013   2014   2015   2016   2017   2018   2019   2020   2021   2022   2023   2024   2025   2026
+5    7395  11164  14944  18714  18766  18764  18957  19186  19433  19692  19952  19995  19975  19954  19957  19963  19963  19961  19968  19953  19975  19980  19997  19962
+10   7395  11164  14944  18738  22515  26281  30243  34270  38279  38584  38838  39083  39299  39532  39790  40044  40088  40065  40057  40051  40072  40073  40088  40067
+15   7395  11164  14944  18738  22515  26281  30243  34270  38303  42333  46355  50369  54383  58378  58682  58930  59176  59389  59635  59884  60153  60198  60192  60156
+20   7395  11164  14944  18738  22515  26281  30243  34270  38303  42333  46355  50369  54383  58402  62431  66447  70462  74473  78481  78776  79039  79286  79516  79734
+all  7395  11164  14944  18738  22515  26281  30243  34270  38303  42333  46355  50369  54383  58402  62431  66447  70462  74473  78505  82525  86556  90572  94600  98604
+
+======== 1c. by sub-period (yearq fifths)
+           period model  memory  bull  bear  all  spread  t_month_cl  t_nonoverlap yrs_right
+          2003-10 ridge       5  0.17  0.29 0.17   -0.12       -0.56         -0.38       2/8
+          2003-10 ridge      20  0.22  0.36 0.17   -0.14       -0.68         -0.45       3/8
+          2003-10   gbt       5  0.41  0.10 0.17    0.31        1.32          1.10       6/8
+          2003-10   gbt      20  0.21  0.19 0.17    0.02        0.09          0.03       5/8
+          2011-18 ridge       5  0.10  0.13 0.11   -0.03       -0.20         -0.16       3/8
+          2011-18 ridge      20  0.11  0.26 0.11   -0.16       -1.07         -0.76       3/8
+          2011-18   gbt       5  0.30  0.08 0.11    0.22        1.55          1.09       5/8
+          2011-18   gbt      20  0.21  0.24 0.11   -0.02       -0.16         -0.17       4/8
+          2019-26 ridge       5  0.09  0.30 0.23   -0.20       -1.00         -0.72       2/8
+          2019-26 ridge      20  0.19  0.41 0.23   -0.21       -1.13         -0.85       3/8
+          2019-26   gbt       5  0.17  0.35 0.23   -0.18       -0.83         -0.62       2/8
+          2019-26   gbt      20  0.13  0.41 0.23   -0.28       -1.40         -1.02       4/8
+          2022-26 ridge       5  0.08  0.33 0.19   -0.24       -1.78         -1.07       1/5
+          2022-26 ridge      20  0.09  0.28 0.19   -0.19       -1.12         -0.76       1/5
+          2022-26   gbt       5  0.29  0.37 0.19   -0.07       -0.47         -0.33       1/5
+          2022-26   gbt      20  0.24  0.36 0.19   -0.11       -0.59         -0.50       3/5
+ex 2008-09 & 2020 ridge       5  0.17  0.26 0.19   -0.09       -0.98         -0.69      6/21
+ex 2008-09 & 2020 ridge      20  0.17  0.32 0.19   -0.16       -1.81         -1.32      7/21
+ex 2008-09 & 2020   gbt       5  0.30  0.23 0.19    0.07        0.78          0.57     11/21
+ex 2008-09 & 2020   gbt      20  0.24  0.32 0.19   -0.08       -0.90         -0.74     12/21
+
+-- ridge 20y: bull minus bear by year (%): 2003:-0.13, 2004:-0.24, 2005:-0.13, 2006:-0.02, 2007:+0.22, 2008:+0.22, 2009:+0.00, 2010:-1.01, 2011:-0.58, 2012:-0.26, 2013:-0.56, 2014:-0.63, 2015:+0.08, 2016:+0.56, 2017:+0.32, 2018:-0.19, 2019:+0.05, 2020:-1.00, 2021:+0.21, 2022:-0.61, 2023:-0.14, 2024:+0.18, 2025:-0.31, 2026:-0.07
+
+======== 2. LOOK-AHEAD: general-market features lagged one row (safe) v same date label (uses the US close for Asia/Europe); embargo on/off
+model  memory                features  bull  bear  spread  t_month_cl  t_nonoverlap yrs_right
+ridge       5                     own  0.12  0.24   -0.12       -1.06         -0.73      7/24
+ridge       5            own+ctx_lag1  0.24  0.04    0.20        1.76          1.24     16/24
+ridge       5 own+ctx_lag0(leak test)  0.35 -0.06    0.41        4.09          2.57     18/24
+ridge      20                     own  0.17  0.34   -0.17       -1.62         -1.12      9/24
+ridge      20            own+ctx_lag1  0.13  0.25   -0.12       -0.97         -0.70     13/24
+ridge      20 own+ctx_lag0(leak test)  0.25  0.04    0.21        2.21          1.31     17/24
+  gbt       5                     own  0.29  0.18    0.12        0.99          0.76     13/24
+  gbt       5            own+ctx_lag1  0.32  0.10    0.22        1.72          1.38     18/24
+  gbt       5 own+ctx_lag0(leak test)  0.38 -0.02    0.40        3.28          2.25     20/24
+  gbt      20                     own  0.18  0.28   -0.10       -0.91         -0.65     13/24
+  gbt      20            own+ctx_lag1  0.25  0.16    0.10        0.83          0.54     12/24
+  gbt      20 own+ctx_lag0(leak test)  0.26 -0.02    0.28        2.36          1.47     14/24
+ridge       5         own, NO embargo  0.11  0.24   -0.13       -1.13         -0.77      8/24
+ridge      20         own, NO embargo  0.15  0.35   -0.19       -1.85         -1.25      8/24
+
+======== 2b. by region, ridge 20y (a same-date leak would show as a jump for Asia/Europe under lag0)
+     region                features  bull  bear  spread  t_month_cl yrs_right
+      US(4)                     own  0.21  0.40   -0.18       -1.33     10/24
+      US(4)            own+ctx_lag1  0.23  0.34   -0.11       -0.74     10/24
+      US(4) own+ctx_lag0(leak test)  0.05  0.39   -0.34       -2.56      7/24
+  Europe(8)                     own  0.14  0.30   -0.16       -1.25     10/24
+  Europe(8)            own+ctx_lag1  0.06  0.26   -0.20       -1.40     10/24
+  Europe(8) own+ctx_lag0(leak test)  0.20  0.03    0.17        1.53     16/24
+Asia-Pac(4)                     own  0.13  0.41   -0.28       -2.30      8/24
+Asia-Pac(4)            own+ctx_lag1  0.13  0.26   -0.13       -0.91     13/24
+Asia-Pac(4) own+ctx_lag0(leak test)  0.58 -0.28    0.86        7.79     22/24
+        TSX                     own  0.13  0.33   -0.20       -1.45     10/24
+        TSX            own+ctx_lag1  0.22  0.30   -0.07       -0.55     15/24
+        TSX own+ctx_lag0(leak test)  0.11  0.25   -0.13       -1.04     10/24
+
+-- bar timestamp hour (UTC) by market: {'AEX': {7: np.int64(3904), 8: np.int64(2731)}, 'ASX': {0: np.int64(3462), 23: np.int64(3093), 6: np.int64(1)}, 'CAC': {7: np.int64(3905), 8: np.int64(2727)}, 'DAX': {7: np.int64(3886), 8: np.int64(2693), 6: np.int64(9)}, 'DJI': {13: np.int64(4176), 14: np.int64(2345)}, 'FTSE': {7: np.int64(3840), 8: np.int64(2698), 9: np.int64(14)}, 'HSI': {1: np.int64(6377), 2: np.int64(7)}, 'IBEX': {7: np.int64(3899), 8: np.int64(2701)}, 'KOSPI': {0: np.int64(6374), 1: np.int64(6)}, 'N225': {0: np.int64(6342)}, 'NDX': {13: np.int64(4176), 14: np.int64(2345)}, 'RUT': {13: np.int64(4176), 14: np.int64(2345)}, 'SMI': {7: np.int64(3835), 8: np.int64(2675)}, 'SPX': {13: np.int64(4176), 14: np.int64(2345)}, 'STOXX50': {7: np.int64(2790), 8: np.int64(1895)}, 'TSX': {13: np.int64(4135), 14: np.int64(2377), 12: np.int64(1)}}
+
+======== 3. WHAT IS IT (ridge 20y, own features)
+-- average reading in each fifth of the model's calls (0 = most bearish, 4 = most bullish)
+   ret5  ret20  rsi2  rsi4  rsi14   ibs  ma20  ma200  vol20_250  ddown
+k                                                                     
+0  0.52   0.15  0.21  0.14   0.05  0.14  0.17   0.14      -0.19  -0.49
+1  0.29   0.21  0.13  0.10   0.05  0.08  0.14   0.24      -0.16  -0.42
+2  0.13   0.20  0.07  0.06   0.04  0.04  0.10   0.30      -0.13  -0.39
+3 -0.09   0.18 -0.01  0.01   0.03 -0.00  0.04   0.35      -0.10  -0.37
+4 -0.49   0.14 -0.16 -0.09   0.00 -0.08 -0.07   0.41      -0.07  -0.36
+-- correlation of the model's call with: ret1 -0.14, ret5 -0.21, ret20 +0.04, ret250 +0.38, rsi2 -0.24, rsi4 -0.20, rsi14 -0.04, ma200 +0.26, ma20 -0.06, vol20_250 +0.22, ddown +0.26, ibs -0.15, rng10 -0.22
+-- same for boosted trees: ret1 -0.14, ret5 -0.19, ret20 -0.01, ret250 +0.22, rsi2 -0.20, rsi4 -0.19, rsi14 -0.06, ma200 +0.15, ma20 -0.11, vol20_250 +0.13, ddown +0.19, ibs -0.11, rng10 -0.19 | ridge v trees calls corr 0.61
+-- share of bullish fifth below its 200-day average 21% (all calls 31%); bearish fifth 45%
+-- below 200d (yes v no): +0.21% v +0.15%, diff +0.06%, t +0.42
+
+======== 3a. one-line baselines scored the same way (top fifth v bottom fifth of the rule, sorted within year)
+                                    rule  bull  bear  all  spread  t_month_cl  t_date_cl  t_nonoverlap  t_no_min  t_orig_stat  both_dates yrs_right  n_bull  n_bear
+                         MODEL ridge 20y  0.17  0.34 0.17   -0.17       -1.62      -2.51         -1.12     -2.79         2.57        2807      9/24   18975   18981
+                         MODEL trees 20y  0.18  0.28 0.17   -0.10       -0.91      -1.44         -0.65     -0.97         1.99        3734     13/24   18975   18981
+                      minus 5-day return  0.43  0.06 0.17    0.37        3.01       4.68          2.12      1.40         5.72        1548     19/24   18975   18981
+                              RSI(2) low  0.41  0.04 0.17    0.37        3.73       5.32          2.38      1.31         5.81        1910     21/24   18975   18981
+                              RSI(4) low  0.46  0.02 0.17    0.43        3.70       5.80          2.60      1.58         5.98        1676     21/24   18975   18981
+                                 IBS low  0.28  0.12 0.17    0.16        2.92       2.63          1.19     -0.55        13.93        3496     15/24   18975   18981
+                       above 200d (dist) -0.10  0.58 0.17   -0.68       -5.03      -9.09         -4.09     -4.83        -2.85        2378      1/24   18975   18981
+                       below 200d (dist)  0.58 -0.10 0.17    0.68        5.04       9.11          4.10      3.52         2.85        2377     23/24   18975   18981
+                     minus 20-day return  0.47  0.10 0.17    0.37        2.75       4.51          2.03      1.15         4.70        1732     19/24   18975   18981
+                     high vol (20d/250d)  0.38 -0.03 0.17    0.41        2.64       4.93          2.22      1.94        -0.10        1567     21/24   18975   18981
+simple dip score (RSI2+5d ret+IBS ranks)  0.39  0.05 0.17    0.34        3.36       4.87          2.19      0.51         8.25        2149     20/24   18975   18981
+
+-- 3b. ADDITIVE? model's bull-minus-bear INSIDE each fifth of a baseline (fifth 0 .. 4 of the baseline), then pooled
+   model inside RSI(2) low          : -0.23% (t -1.8) | -0.44% (t -2.9) | -0.43% (t -3.2) | -0.30% (t -1.9) | -0.48% (t -2.9) || pooled -0.37% t -3.5
+   RSI(2) low           inside model: +0.46% (t +3.4) | +0.57% (t +4.5) | +0.36% (t +2.7) | +0.30% (t +1.8) | +0.53% (t +2.8) || pooled +0.45% t +4.1
+   trees inside RSI(2) low          : +0.02% (t +0.2) | -0.29% (t -2.4) | -0.31% (t -2.5) | -0.12% (t -0.9) | -0.21% (t -0.8) || pooled -0.18% t -1.7
+   model inside minus 5-day return  : -0.43% (t -2.9) | -0.19% (t -1.5) | -0.27% (t -2.1) | -0.38% (t -2.5) | -0.53% (t -2.8) || pooled -0.36% t -3.3
+   minus 5-day return   inside model: +0.42% (t +2.5) | +0.59% (t +4.4) | +0.45% (t +3.0) | +0.25% (t +1.2) | +0.51% (t +2.8) || pooled +0.44% t +3.5
+   trees inside minus 5-day return  : -0.07% (t -0.6) | -0.01% (t -0.1) | -0.12% (t -1.0) | -0.37% (t -2.7) | -0.16% (t -0.7) || pooled -0.14% t -1.6
+   model inside RSI(4) low          : -0.21% (t -1.7) | -0.36% (t -2.6) | -0.48% (t -3.4) | -0.44% (t -2.8) | -0.42% (t -2.3) || pooled -0.38% t -3.6
+   RSI(4) low           inside model: +0.56% (t +3.7) | +0.65% (t +5.0) | +0.41% (t +2.7) | +0.25% (t +1.2) | +0.58% (t +3.0) || pooled +0.49% t +4.0
+   trees inside RSI(4) low          : +0.07% (t +0.6) | -0.22% (t -2.0) | -0.32% (t -2.4) | -0.19% (t -1.2) | -0.25% (t -1.0) || pooled -0.18% t -1.9
+   model inside simple dip score    : -0.34% (t -2.5) | -0.43% (t -3.3) | -0.33% (t -2.6) | -0.32% (t -2.0) | -0.49% (t -3.1) || pooled -0.38% t -3.6
+-- 3c. horse race, next-5-day % per 1 s.d. of each (month-clustered t):
+   pred -0.063 (t -1.3)
+   neg_rsi2 +0.101 (t +2.9)
+   pred -0.094 (t -1.7), neg_rsi2 +0.124 (t +3.2)
+   pred -0.130 (t -2.7), neg_rsi2 +0.093 (t +1.9), neg_ret5 +0.068 (t +1.0), neg_ibs -0.003 (t -0.2), below200 -0.061 (t -1.1), vol20_250 +0.071 (t +1.2)
+   pred_trees -0.052 (t -1.1), neg_rsi2 +0.074 (t +1.5), neg_ret5 +0.060 (t +0.9), neg_ibs -0.006 (t -0.3), below200 -0.026 (t -0.4), vol20_250 +0.037 (t +0.6)
+-- 3d. timing v selection: on returns with the same-day all-index average removed, spread +0.08% (t +3.2); days ranked by the AVERAGE call across indices, equal-weight index basket next 5d: top fifth of days minus bottom -0.39% (t -2.7)
+   share of bullish-fifth calls falling in 2008-09/2020/2022: 17% (those years are 17% of all calls)
+
+======== 4. TRADEABLE? long only the bullish fifth (boundary fixed in advance from the training fit), 5-day hold, round trip 0.03% US / 0.06% others
+-- ridge 20y, per year: trades, net % per trade, plain 5-day hold %, then the book's year v holding all 16
+              2003     2004     2005     2006     2007    2008    2009    2010    2011    2012     2013     2014     2015    2016    2017    2018    2019    2020     2021    2022     2023    2024    2025    2026
+trades      257.00  1652.00  2023.00  1913.00  1396.00  361.00  166.00  533.00  744.00  670.00  1436.00  1116.00  1199.00  508.00  833.00  781.00  623.00  908.00  1019.00  475.00  1095.00  734.00  669.00  794.00
+net_pct       0.35     0.02     0.30     0.18     0.12    0.45    0.51   -0.15   -0.44    0.08     0.09    -0.07     0.02    0.61    0.48   -0.49    0.57    0.12     0.34   -0.44     0.12    0.27    0.25    0.15
+hold5d_pct    0.46     0.16     0.40     0.28     0.14   -0.78    0.54    0.14   -0.15    0.29     0.34     0.09    -0.01    0.26    0.30   -0.24    0.39    0.22     0.27   -0.21     0.24    0.27    0.45    0.18
+book%         1.08     1.74     8.23     5.69     2.52    1.54    1.28   -0.87   -4.09    0.74     1.94    -0.42     0.46    3.66    4.64   -3.97    4.66    0.95     4.95   -3.14     2.21    2.59    1.96    2.06
+hold%        29.86    12.14    18.97    17.95    12.33  -36.89   31.22    5.90  -13.64   21.08    18.32     0.69    -0.02    6.42   16.32  -14.93   25.51   23.99    21.48  -10.50    18.74    9.74   24.09   10.93
+inmkt%        5.66    36.38    45.25    42.81    31.06    7.95    3.62   11.53   16.78   14.43    31.58    24.38    26.46   10.93   18.31   17.42   13.39   20.08    21.96   10.65    24.28   15.92   14.42   19.23
+
+======== 4a. per 5-day trade, % (net_close = in at that close; net_next_open = in at next open; edge_v_hold = net minus the average 5 days of just holding)
+                            rule          period  trades  gross  net_close  net_next_open  hold_5d  edge_v_hold   win  t_edge_cl
+   model ridge 20y bullish fifth         2003-26   21905   0.18       0.13           0.09     0.17        -0.04 55.81      -0.59
+   model ridge 20y bullish fifth         2003-10    8301   0.22       0.17           0.13     0.17         0.01 57.67       0.06
+   model ridge 20y bullish fifth         2011-18    7287   0.07       0.02          -0.01     0.11        -0.09 53.25      -1.02
+   model ridge 20y bullish fifth         2019-26    6317   0.24       0.19           0.15     0.23        -0.04 56.32      -0.22
+   model ridge 20y bullish fifth last 5y 2022-26    3767   0.16       0.11           0.08     0.19        -0.08 53.78      -0.58
+   model trees 20y bullish fifth         2003-26   20236   0.23       0.18           0.14     0.17         0.01 56.74       0.11
+   model trees 20y bullish fifth         2003-10    7384   0.30       0.25           0.22     0.17         0.09 57.34       0.71
+   model trees 20y bullish fifth         2011-18    7211   0.20       0.14           0.10     0.11         0.03 54.93       0.44
+   model trees 20y bullish fifth         2019-26    5641   0.17       0.12           0.08     0.23        -0.11 58.27      -0.53
+   model trees 20y bullish fifth last 5y 2022-26    3395   0.35       0.30           0.26     0.19         0.11 58.67       0.87
+    model ridge 5y bullish fifth         2003-26   21208   0.07       0.01          -0.03     0.17        -0.15 54.81      -1.63
+    model ridge 5y bullish fifth         2003-10    8775   0.10       0.05           0.01     0.17        -0.12 55.90      -0.89
+    model ridge 5y bullish fifth         2011-18    6705   0.05      -0.01          -0.05     0.11        -0.12 53.41      -0.72
+    model ridge 5y bullish fifth         2019-26    5728   0.04      -0.01          -0.05     0.23        -0.24 54.80      -1.14
+    model ridge 5y bullish fifth last 5y 2022-26    3062   0.07       0.02          -0.03     0.19        -0.17 52.19      -1.36
+  RSI(2) lowest fifth (one line)         2003-26   17485   0.38       0.33           0.27     0.17         0.16 57.01       1.63
+  RSI(2) lowest fifth (one line)         2003-10    5464   0.51       0.46           0.39     0.17         0.29 56.64       1.44
+  RSI(2) lowest fifth (one line)         2011-18    6252   0.36       0.30           0.25     0.11         0.19 56.78       1.46
+  RSI(2) lowest fifth (one line)         2019-26    5769   0.28       0.23           0.17     0.23         0.00 57.62       0.00
+  RSI(2) lowest fifth (one line) last 5y 2022-26    3807   0.32       0.27           0.22     0.19         0.08 56.34       0.53
+model bullish AND NOT RSI(2) low         2003-26   13762   0.09       0.04           0.01     0.17        -0.13 55.28      -1.85
+model bullish AND NOT RSI(2) low         2003-10    6265   0.13       0.07           0.03     0.17        -0.09 57.43      -0.92
+model bullish AND NOT RSI(2) low         2011-18    4154  -0.05      -0.10          -0.12     0.11        -0.21 52.05      -2.39
+model bullish AND NOT RSI(2) low         2019-26    3343   0.20       0.14           0.12     0.23        -0.08 55.28      -0.46
+model bullish AND NOT RSI(2) low last 5y 2022-26    1847   0.01      -0.04          -0.06     0.19        -0.23 51.06      -1.34
+RSI(2) low AND NOT model bullish         2003-26    9342   0.43       0.37           0.30     0.17         0.21 57.29       1.54
+RSI(2) low AND NOT model bullish         2003-10    3428   0.50       0.45           0.36     0.17         0.28 55.60       1.02
+RSI(2) low AND NOT model bullish         2011-18    3119   0.49       0.44           0.38     0.11         0.33 58.74       2.05
+RSI(2) low AND NOT model bullish         2019-26    2795   0.27       0.21           0.15     0.23        -0.02 57.75      -0.07
+RSI(2) low AND NOT model bullish last 5y 2022-26    1887   0.33       0.28           0.22     0.19         0.09 56.28       0.52
+                            both         2003-26    8143   0.33       0.27           0.23     0.17         0.11 56.70       1.05
+                            both         2003-10    2036   0.53       0.47           0.46     0.17         0.31 58.40       1.39
+                            both         2011-18    3133   0.22       0.17           0.13     0.11         0.06 54.84       0.43
+                            both         2019-26    2974   0.30       0.24           0.20     0.23         0.02 57.50       0.09
+                            both last 5y 2022-26    1920   0.30       0.25           0.21     0.19         0.06 56.41       0.41
+
+======== 4b. as a book: 16 equal slots, each split into five daily tranches, cash earns nothing; annual % after costs v holding all 16
+                            rule          period  strat_ann  strat_sharpe  strat_maxdd  time_in_mkt  ret_per_unit_expo  hold_ann  hold_sharpe  hold_maxdd
+   model ridge 20y bullish fifth         2003-26       1.55          0.34       -19.10        20.15               7.71      8.83         0.59      -58.44
+   model ridge 20y bullish fifth         2003-10       2.40          0.54        -8.85        22.92              10.49      9.28         0.54      -58.44
+   model ridge 20y bullish fifth         2011-18       0.35          0.10        -7.91        20.05               1.75      3.82         0.30      -26.63
+   model ridge 20y bullish fifth         2019-26       1.92          0.35       -19.10        17.47              10.97     13.42         0.93      -30.46
+   model ridge 20y bullish fifth last 5y 2022-26       1.05          0.32        -5.24        16.86               6.20      9.28         0.74      -23.40
+   model trees 20y bullish fifth         2003-26       1.89          0.36       -26.11        18.62              10.14      8.83         0.59      -58.44
+   model trees 20y bullish fifth         2003-10       2.94          0.50       -14.21        20.38              14.40      9.28         0.54      -58.44
+   model trees 20y bullish fifth         2011-18       1.63          0.46        -7.13        19.83               8.20      3.82         0.30      -26.63
+   model trees 20y bullish fifth         2019-26       1.10          0.18       -24.92        15.63               7.07     13.42         0.93      -30.46
+   model trees 20y bullish fifth last 5y 2022-26       2.47          0.81        -5.37        15.17              16.27      9.28         0.74      -23.40
+    model ridge 5y bullish fifth         2003-26       0.44          0.08       -29.60        19.51               2.26      8.83         0.59      -58.44
+    model ridge 5y bullish fifth         2003-10       0.97          0.18       -19.68        24.22               4.02      9.28         0.54      -58.44
+    model ridge 5y bullish fifth         2011-18       0.17          0.03       -17.98        18.45               0.90      3.82         0.30      -26.63
+    model ridge 5y bullish fifth         2019-26       0.18          0.03       -23.84        15.89               1.15     13.42         0.93      -30.46
+    model ridge 5y bullish fifth last 5y 2022-26       0.31          0.10        -4.70        13.76               2.25      9.28         0.74      -23.40
+  RSI(2) lowest fifth (one line)         2003-26       2.79          0.54       -15.95        16.08              17.38      8.83         0.59      -58.44
+  RSI(2) lowest fifth (one line)         2003-10       3.69          0.60       -14.34        15.08              24.46      9.28         0.54      -58.44
+  RSI(2) lowest fifth (one line)         2011-18       2.68          0.61       -11.38        17.18              15.63      3.82         0.30      -26.63
+  RSI(2) lowest fifth (one line)         2019-26       2.01          0.42       -15.95        15.97              12.58     13.42         0.93      -30.46
+  RSI(2) lowest fifth (one line) last 5y 2022-26       2.44          0.63        -6.21        16.97              14.38      9.28         0.74      -23.40
+model bullish AND NOT RSI(2) low         2003-26       0.40          0.14       -17.03        12.66               3.17      8.83         0.59      -58.44
+model bullish AND NOT RSI(2) low         2003-10       0.91          0.31        -7.52        17.30               5.26      9.28         0.54      -58.44
+model bullish AND NOT RSI(2) low         2011-18      -0.47         -0.24        -6.79        11.43              -4.08      3.82         0.30      -26.63
+model bullish AND NOT RSI(2) low         2019-26       0.77          0.24       -11.20         9.25               8.28     13.42         0.93      -30.46
+model bullish AND NOT RSI(2) low last 5y 2022-26      -0.15         -0.09        -3.45         8.30              -1.85      9.28         0.74      -23.40
+RSI(2) low AND NOT model bullish         2003-26       1.70          0.48       -12.84         8.59              19.78      8.83         0.59      -58.44
+RSI(2) low AND NOT model bullish         2003-10       2.29          0.49       -12.84         9.47              24.24      9.28         0.54      -58.44
+RSI(2) low AND NOT model bullish         2011-18       1.90          0.64        -7.26         8.56              22.24      3.82         0.30      -26.63
+RSI(2) low AND NOT model bullish         2019-26       0.90          0.34        -7.48         7.75              11.60     13.42         0.93      -30.46
+RSI(2) low AND NOT model bullish last 5y 2022-26       1.28          0.50        -3.93         8.41              15.20      9.28         0.74      -23.40
+                            both         2003-26       1.07          0.44        -9.47         7.49              14.26      8.83         0.59      -58.44
+                            both         2003-10       1.38          0.62        -3.40         5.62              24.53      9.28         0.54      -58.44
+                            both         2011-18       0.75          0.36        -5.55         8.62               8.71      3.82         0.30      -26.63
+                            both         2019-26       1.08          0.38        -9.47         8.23              13.11     13.42         0.93      -30.46
+                            both last 5y 2022-26       1.13          0.59        -2.87         8.56              13.19      9.28         0.74      -23.40
+-- overlap: 37% of the model's bullish calls are also RSI(2)-lowest-fifth days; model bullish calls are 23% of days, RSI(2) low 18%

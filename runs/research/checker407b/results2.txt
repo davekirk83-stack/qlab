@@ -1,0 +1,39 @@
+A. THE DOC-407 STATISTIC v THE POOLED ONE (unseen 2003-26)
+model        feats  memory  pooled_bull  pooled_bear  within_date_spread  t_doc_stat dates_used   yrs  bull_on_one_sided_dates  bear_on_one_sided_dates     US_only Europe_only   Asia_only zone_avg_removed
+ridge          own       5         0.12         0.24                0.10        2.42  2502/6791 17/24                    -0.01                     0.20 -0.13 t-0.1 -0.01 t+1.5 +0.01 t+1.1      +0.05 t+1.1
+ridge          own      20         0.17         0.34                0.15        2.57  2807/6791 16/24                     0.09                     0.43 -0.09 t-0.3 -0.13 t-1.2 +0.01 t+0.9      +0.04 t+1.1
+ridge own+ctx_lag1       5         0.24         0.04                0.17        2.14  1230/6791 14/23                     0.26                     0.02 -0.03 t-0.1 -0.10 t-0.3 +0.02 t-0.7      -0.00 t-0.7
+ridge own+ctx_lag1      20         0.13         0.25                0.24        4.48  1698/6791 18/23                     0.10                     0.30 +0.15 t+0.3 -0.22 t-0.8 +0.13 t+1.7      +0.06 t+1.4
+  gbt          own       5         0.29         0.18                0.18        3.53  3438/6791 18/24                     0.31                     0.20 -0.09 t-0.2 +0.06 t+0.5 +0.12 t+2.0      +0.08 t+1.5
+  gbt          own      20         0.18         0.28                0.09        1.99  3734/6791 16/24                     0.08                     0.24 -0.11 t-0.6 -0.04 t-0.9 +0.19 t+1.0      +0.03 t+0.8
+  gbt own+ctx_lag1       5         0.32         0.10                0.44        2.87   533/6791 16/20                     0.35                     0.10 -0.14 t+0.0 +0.26 t+2.4 +0.45 t+1.8      +0.25 t+2.3
+  gbt own+ctx_lag1      20         0.25         0.16                0.22        1.55   385/6791 14/20                     0.25                     0.13 -0.49 t-1.0 +0.18 t+0.6 +0.06 t+0.2      +0.08 t-0.1
+
+B. STALE CLOSES: the same within-date statistic with the entry delayed one day (target = close t+1 to close t+6), so every market has seen every other market's close
+   ridge own 20y: same close +0.152% t +2.6 | one day later +0.010% t +0.8 | pooled one day later: bull +0.15% v bear +0.35%
+   ridge own+ctx_lag1 20y: same close +0.236% t +4.5 | one day later +0.047% t +1.0 | pooled one day later: bull +0.11% v bear +0.27%
+   gbt own 5y: same close +0.179% t +3.5 | one day later +0.050% t +0.6 | pooled one day later: bull +0.28% v bear +0.21%
+   ridge own+ctx_lag1 5y: same close +0.170% t +2.2 | one day later +0.076% t +0.7 | pooled one day later: bull +0.19% v bear +0.04%
+
+C. BASELINES WITH BOUNDARIES FIXED IN ADVANCE (fifths of the rule taken from all earlier years, not from the year being tested)
+                                         rule  bull  bear  all  spread  t_month_cl yrs_right  bull_minus_all  t_bull_v_all  n_bull  n_bear
+MODEL ridge 20y own (training-fit boundaries)  0.18  0.31 0.17   -0.13       -0.99      7/24            0.01          0.15   21905   17473
+                          MODEL trees 20y own  0.23  0.23 0.17   -0.00       -0.03     14/24            0.06          0.78   20236   15476
+                      MODEL ridge 20y +market  0.18  0.20 0.17   -0.03       -0.18     14/24            0.01          0.10   24209   18599
+                       MODEL ridge 5y +market  0.17  0.15 0.17    0.01        0.10     15/23           -0.00         -0.00   23667   25895
+                       MODEL trees 5y +market  0.12  0.16 0.17   -0.04       -0.23     12/24           -0.05         -0.43   20710   23084
+                           MODEL trees 5y own  0.22  0.18 0.17    0.03        0.22     14/24            0.05          0.54   19264   19432
+                           minus 5-day return  0.37  0.11 0.17    0.26        2.12     19/24            0.20          1.72   17614   19946
+                                   RSI(2) low  0.38  0.08 0.17    0.30        2.98     20/24            0.21          2.18   17485   20490
+                                   RSI(4) low  0.40  0.09 0.17    0.31        2.65     21/24            0.23          2.07   17064   21221
+                                      IBS low  0.28  0.14 0.17    0.14        2.49     18/24            0.11          1.35   17358   17716
+                          minus 20-day return  0.39  0.16 0.17    0.23        1.48     19/24            0.22          1.50   16465   21391
+                   far below 200d v far above  0.18  0.16 0.17    0.03        0.11     19/22            0.02          0.07   11927   23472
+                           high vol v low vol  0.21  0.15 0.17    0.06        0.37     22/24            0.05          0.32   19215   20953
+
+D. DOES ANY MODEL ADD TO RSI(4)-LOW? model's bullish-fifth calls split by whether RSI(4) is also in its lowest fifth (all boundaries fixed in advance); net of nothing, % per 5 days
+   ridge own 20y | model bullish & RSI4 low: +0.39% (n 7372, t v all +2.1) | model bullish, RSI4 not low: +0.07% (n 14533, t v all -1.3) | RSI4 low, model not bullish: +0.41% (n 9692, t v all +1.5) | neither: +0.13% (n 63267, t v all -0.6)
+   gbt own 20y | model bullish & RSI4 low: +0.38% (n 7721, t v all +1.5) | model bullish, RSI4 not low: +0.14% (n 12515, t v all -0.5) | RSI4 low, model not bullish: +0.42% (n 9343, t v all +1.7) | neither: +0.11% (n 65285, t v all -0.9)
+   ridge own+ctx_lag1 5y | model bullish & RSI4 low: +0.14% (n 6573, t v all -0.1) | model bullish, RSI4 not low: +0.18% (n 17094, t v all +0.1) | RSI4 low, model not bullish: +0.56% (n 10491, t v all +3.4) | neither: +0.10% (n 60706, t v all -1.1)
+   gbt own+ctx_lag1 5y | model bullish & RSI4 low: +0.36% (n 6582, t v all +1.1) | model bullish, RSI4 not low: +0.01% (n 14128, t v all -1.5) | RSI4 low, model not bullish: +0.42% (n 10482, t v all +2.1) | neither: +0.14% (n 63672, t v all -0.4)
+   gbt own 5y | model bullish & RSI4 low: +0.34% (n 7658, t v all +1.1) | model bullish, RSI4 not low: +0.13% (n 11606, t v all -0.5) | RSI4 low, model not bullish: +0.44% (n 9406, t v all +2.0) | neither: +0.11% (n 66194, t v all -0.9)
