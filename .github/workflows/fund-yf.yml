@@ -1,5 +1,7 @@
 name: Company accounts snapshot (doc 408 - data only, no trading)
 on:
+  schedule:
+    - cron: '23 22 2 * *'   # monthly value scan (doc 408)
   workflow_dispatch:
     inputs:
       tickers: { description: "comma list (blank = all)", default: "" }
@@ -15,13 +17,18 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q yfinance pandas
+      - run: pip install -q yfinance pandas lxml html5lib tabulate numpy
       - run: python src/get_fund_yf.py
         env:
           FUND_TICKERS: ${{ inputs.tickers }}
           FUND_N: ${{ inputs.n }}
+      - name: Refresh prices and run the scan (full runs only)
+        if: ${{ inputs.tickers == '' && (inputs.n == '0' || inputs.n == '') }}
+        run: |
+          STOCK_REFRESH=1 python src/get_stocks.py
+          python src/value_scan.py
       - name: Commit data
         run: |
           git config user.name "fund-data"; git config user.email "fund-data@users.noreply.github.com"
-          git add -f data_fund; git commit -q -m "company accounts snapshot $(date -u +%Y-%m-%dT%H:%M)" || true
+          git add -f data_fund data_stocks runs/valuescan; git commit -q -m "company accounts snapshot $(date -u +%Y-%m-%dT%H:%M)" || true
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done
