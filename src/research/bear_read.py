@@ -19,8 +19,8 @@ A COMBINATION = a set of 1 to 4 flags and a number k: the read is BEARISH when a
 when bullish, hold cash (no return counted) when bearish; 10bp per switch; decided at a month-end, acted on from the next month. Dividends and interest are
 left out on both sides.
 SCORE = annual growth divided by the worst fall (so a combination must both keep the gains and avoid the collapses; pure "always in" scores low).
-HONEST CHOICE (walk-forward): at the start of each decade from 1950 the best-scoring combination on ALL data before that date is chosen (flags need 25 years
-of history to be eligible) and followed for the next ten years. The stitched 1950-2026 record never uses a combination chosen with knowledge of the years
+HONEST CHOICE (walk-forward): at the start of each decade from 1950 the best-scoring combination on ALL data before that date is chosen (flags need 20 years
+of history to be eligible; registered as 25, which left nothing eligible in 1950 - corrected before any result was seen) and followed for the next ten years. The stitched 1950-2026 record never uses a combination chosen with knowledge of the years
 it is judged on. Beside it, for comparison and fixed in advance: always holding; F1 alone (the well-known 10-month rule); MAJORITY of the six price flags;
 "TWO KINDS" = bearish when a price flag (F1) AND at least one non-price flag (F7-F13) are both on.
 REPORTED: growth, worst fall, score, share of time invested, switches per decade; for every market fall of 20% or more (month-end), what the follower
@@ -59,7 +59,7 @@ def follow(m, bear):
 def score(x):
     if len(x) < 24: return (0, 0, 0)
     eq = (1 + x).cumprod(); g = eq.iloc[-1] ** (12 / len(x)) - 1; dd = (eq / eq.cummax() - 1).min(); return g, dd, (g / abs(dd) if dd < 0 else 0)
-def combos(F, ok, upto, minyears=25):
+def combos(F, ok, upto, minyears=20):
     elig = [k for k in F if ok[k].loc[:upto].sum() >= 12 * minyears]; out = []
     for n in range(1, 5):
         for s in itertools.combinations(elig, n):
