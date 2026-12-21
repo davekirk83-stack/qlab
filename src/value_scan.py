@@ -37,7 +37,7 @@ for t, d in st.groupby("ticker"):
     mcap_usd = to_usd(s.marketCap * (100 if lc == "GBp" else 1), lc) if pd.notna(s.marketCap) else np.nan  # yfinance cap for GBp names is in GBP
     k = (1 / fx[fc]) if fc in fx else np.nan      # statement currency -> USD
     r = {"ticker": t, "name": s.shortName, "sector": s.sector, "mkt": "UK" if t.endswith(".L") else "US", "mcap_usd_bn": mcap_usd / 1e9}
-    ebit = item(I, ["Operating Income", "EBIT"]); debt = item(B, ["Total Debt"]); cash = item(B, ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"])
+    ebit = item(I, ["Total Operating Income As Reported", "Operating Income", "EBIT"]); debt = item(B, ["Total Debt"]); cash = item(B, ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"])
     mino = item(B, ["Minority Interest"]); mino = 0 if np.isnan(mino) else mino
     ev = mcap_usd + (np.nan_to_num(debt) - np.nan_to_num(cash) + mino) * k
     nwc = item(B, ["Current Assets"]) - np.nan_to_num(cash) - (item(B, ["Current Liabilities"]) - np.nan_to_num(item(B, ["Current Debt And Capital Lease Obligation", "Current Debt"])))
