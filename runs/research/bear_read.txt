@@ -1,0 +1,58 @@
+months 1188 1928-01-31 2026-12-31 | share of months each flag is on: {'F1': 0.32, 'F2': 0.3, 'F3': 0.32, 'F4': 0.28, 'F5': 0.33, 'F6': 0.19, 'F7': 0.47, 'F8': 0.13, 'F9': 0.21, 'F13': 0.43, 'F10': 0.34, 'F11': 0.45, 'F12': 0.18}
+chosen for 1950s (on data to 1949): bearish when at least 1 of [F2 12m return < 0, F5 6m return < 0, F7 CAPE high] | on its own past: growth +3.9%/yr, worst fall -22%, score 0.18
+chosen for 1960s (on data to 1959): bearish when at least 1 of [F2 12m return < 0, F5 6m return < 0, F7 CAPE high, F13 earnings falling] | on its own past: growth +4.1%/yr, worst fall -12%, score 0.34
+chosen for 1970s (on data to 1969): bearish when at least 1 of [F2 12m return < 0, F5 6m return < 0, F7 CAPE high, F13 earnings falling] | on its own past: growth +3.0%/yr, worst fall -12%, score 0.25
+chosen for 1980s (on data to 1979): bearish when at least 1 of [F2 12m return < 0, F3 50d below 200d, F8 10y yield +1pt, F13 earnings falling] | on its own past: growth +3.0%/yr, worst fall -16%, score 0.18
+chosen for 1990s (on data to 1989): bearish when at least 1 of [F2 12m return < 0, F3 50d below 200d, F8 10y yield +1pt] | on its own past: growth +6.0%/yr, worst fall -26%, score 0.23
+chosen for 2000s (on data to 1999): bearish when at least 1 of [F2 12m return < 0, F3 50d below 200d, F8 10y yield +1pt] | on its own past: growth +6.3%/yr, worst fall -26%, score 0.25
+chosen for 2010s (on data to 2009): bearish when at least 1 of [F2 12m return < 0, F3 50d below 200d, F8 10y yield +1pt] | on its own past: growth +6.0%/yr, worst fall -26%, score 0.23
+chosen for 2020s (on data to 2019): bearish when at least 1 of [F2 12m return < 0, F3 50d below 200d, F8 10y yield +1pt] | on its own past: growth +5.9%/yr, worst fall -26%, score 0.23
+
+=== 1950 - Nov 2026, following each read ===
+WALK-FORWARD chosen combination          growth +4.3%/yr | worst fall -25% | score 0.17 | invested 42% of the time | 9.2 switches a decade | market's next 12 months: after BULLISH +10.4% (up 80%), after BEARISH +8.6% (up 69%)
+ALWAYS HOLD                              growth +8.2%/yr | worst fall -53% | score 0.16 | invested 100%
+F1 alone (10-month rule)                 growth +6.9%/yr | worst fall -27% | score 0.26 | invested 72% of the time | 14.7 switches a decade | market's next 12 months: after BULLISH +9.7% (up 75%), after BEARISH +8.7% (up 69%)
+MAJORITY of six price flags (4+)         growth +7.8%/yr | worst fall -27% | score 0.29 | invested 78% of the time | 9.4 switches a decade | market's next 12 months: after BULLISH +9.2% (up 74%), after BEARISH +10.2% (up 72%)
+TWO KINDS (F1 and any non-price flag)    growth +7.1%/yr | worst fall -24% | score 0.30 | invested 74% of the time | 14.9 switches a decade | market's next 12 months: after BULLISH +9.7% (up 75%), after BEARISH +8.5% (up 70%)
+   1950-1979: WALK-FORWARD chosen co +3.3%/yr, worst -22% | ALWAYS HOLD +6.4%/yr, worst -46% | F1 alone +6.1%/yr, worst -18% | MAJORITY of six price  +6.3%/yr, worst -22% | TWO KINDS +6.4%/yr, worst -20%
+   1980-1999: WALK-FORWARD chosen co +6.7%/yr, worst -16% | ALWAYS HOLD +13.9%/yr, worst -30% | F1 alone +9.0%/yr, worst -27% | MAJORITY of six price  +11.5%/yr, worst -27% | TWO KINDS +9.3%/yr, worst -24%
+   2000-2012: WALK-FORWARD chosen co +2.8%/yr, worst -15% | ALWAYS HOLD -0.2%/yr, worst -53% | F1 alone +4.9%/yr, worst -13% | MAJORITY of six price  +4.5%/yr, worst -13% | TWO KINDS +4.9%/yr, worst -13%
+   2013-2026: WALK-FORWARD chosen co +4.4%/yr, worst -25% | ALWAYS HOLD +12.5%/yr, worst -25% | F1 alone +7.5%/yr, worst -24% | MAJORITY of six price  +9.1%/yr, worst -20% | TWO KINDS +7.5%/yr, worst -24%
+
+=== every fall of 20%+ since 1950 (month-end): market v each read over the same months, and the 12 months after the low ===
+1961-12-31 to 1962-06-30: market -23%, then +27% | WALK-FORWARD c 0%, then +0% | F1 alone -9%, then +11% | MAJORITY of si -9%, then +11% | TWO KINDS -9%, then +19%
+1968-11-30 to 1970-06-30: market -33%, then +36% | WALK-FORWARD c 0%, then +0% | F1 alone -15%, then +17% | MAJORITY of si -10%, then +18% | TWO KINDS -15%, then +17%
+1972-12-31 to 1974-09-30: market -46%, then +32% | WALK-FORWARD c -9%, then +0% | F1 alone -5%, then +9% | MAJORITY of si -9%, then +1% | TWO KINDS -12%, then +9%
+1980-11-30 to 1982-07-31: market -24%, then +52% | WALK-FORWARD c 0%, then +0% | F1 alone -7%, then +36% | MAJORITY of si -13%, then +36% | TWO KINDS -7%, then +36%
+1987-08-31 to 1987-11-30: market -30%, then +19% | WALK-FORWARD c 0%, then -2% | F1 alone -24%, then -0% | MAJORITY of si -24%, then -0% | TWO KINDS -24%, then +5%
+2000-08-31 to 2002-09-30: market -46%, then +22% | WALK-FORWARD c -6%, then +0% | F1 alone -11%, then +9% | MAJORITY of si -12%, then +9% | TWO KINDS -11%, then +9%
+2007-10-31 to 2009-02-28: market -53%, then +50% | WALK-FORWARD c -5%, then +3% | F1 alone -4%, then +20% | MAJORITY of si -11%, then +20% | TWO KINDS -4%, then +20%
+2019-12-31 to 2020-03-31: market -20%, then +54% | WALK-FORWARD c -20%, then +21% | F1 alone -9%, then +30% | MAJORITY of si -20%, then +28% | TWO KINDS -9%, then +30%
+2021-12-31 to 2022-09-30: market -25%, then +20% | WALK-FORWARD c -5%, then +2% | F1 alone -17%, then -1% | MAJORITY of si -13%, then +8% | TWO KINDS -17%, then -1%
+   average: WALK-FORWARD chosen combination          fall -5% v market -33% (avoided 85% of it); recovery year +3% v market +35%
+   average: F1 alone (10-month rule)                 fall -11% v market -33% (avoided 66% of it); recovery year +15% v market +35%
+   average: MAJORITY of six price flags (4+)         fall -13% v market -33% (avoided 60% of it); recovery year +14% v market +35%
+   average: TWO KINDS (F1 and any non-price flag)    fall -12% v market -33% (avoided 64% of it); recovery year +16% v market +35%
+
+PASS: False (score 0.17 v 0.16; avoided 85%; invested 42%)
+
+=== the 2020 choice (1 of ['F2 12m return < 0', 'F3 50d below 200d', 'F8 10y yield +1pt']) carried unchanged to other markets, 2000-2026, price flags only where others do not exist (2 of 3 usable) ===
+   NDX      read:  +8.9%/yr, worst fall -25%, score 0.36 | always held: +12.1%/yr, -50%, 0.24 | invested 73%
+   RUT      read:  +3.1%/yr, worst fall -29%, score 0.11 | always held:  +7.2%/yr, -54%, 0.13 | invested 58%
+   DJI      read:  +4.3%/yr, worst fall -20%, score 0.21 | always held:  +6.7%/yr, -49%, 0.14 | invested 68%
+   DAX      read:  +4.3%/yr, worst fall -38%, score 0.11 | always held:  +6.7%/yr, -55%, 0.12 | invested 62%
+   FTSE     read:  +3.0%/yr, worst fall -24%, score 0.13 | always held:  +3.0%/yr, -43%, 0.07 | invested 59%
+   CAC      read:  +1.0%/yr, worst fall -37%, score 0.03 | always held:  +2.4%/yr, -56%, 0.04 | invested 55%
+   N225     read:  +5.5%/yr, worst fall -24%, score 0.23 | always held:  +7.3%/yr, -58%, 0.13 | invested 53%
+   HSI      read:  +3.5%/yr, worst fall -40%, score 0.09 | always held:  +2.8%/yr, -59%, 0.05 | invested 47%
+   STOXX50  read:  +0.4%/yr, worst fall -29%, score 0.01 | always held:  +6.6%/yr, -30%, 0.22 | invested 57%
+   TSX      read:  +3.5%/yr, worst fall -34%, score 0.10 | always held:  +6.3%/yr, -45%, 0.14 | invested 62%
+   ASX      read:  +2.1%/yr, worst fall -27%, score 0.08 | always held:  +4.0%/yr, -51%, 0.08 | invested 61%
+   KOSPI    read:  +6.3%/yr, worst fall -38%, score 0.16 | always held:  +8.4%/yr, -49%, 0.17 | invested 52%
+   IBEX     read:  +5.1%/yr, worst fall -37%, score 0.14 | always held:  +3.4%/yr, -62%, 0.06 | invested 50%
+   SMI      read:  +3.7%/yr, worst fall -19%, score 0.20 | always held:  +3.5%/yr, -50%, 0.07 | invested 54%
+   AEX      read:  +4.6%/yr, worst fall -17%, score 0.27 | always held:  +3.2%/yr, -60%, 0.05 | invested 59%
+   BTC      read: +44.6%/yr, worst fall -64%, score 0.70 | always held: +61.0%/yr, -76%, 0.81 | invested 54%
+   ETH      read: +15.0%/yr, worst fall -67%, score 0.22 | always held: +42.3%/yr, -77%, 0.55 | invested 44%
+
+flags on at the last month (2026-12-31; Shiller-based flags carried from Sep 2023): F5 6m return < 0, F6 volatility high, F7 CAPE high, F8 10y yield +1pt, F13 earnings falling | walk-forward read: BEARISH
