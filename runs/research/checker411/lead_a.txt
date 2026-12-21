@@ -1,0 +1,56 @@
+===== Bollinger std ddof=0
+RSI4 all16: 2213 trades, avg +25.6bp, win 70%, t(date) +2.5 | 2000-09 +37.2bp (599) | 2010-17 +31.9bp (799) | 2018-26 +11.1bp (815)
+RSI4 SPX+NDX: 307 trades, avg +54.8bp, win 77%, t(date) +3.8 | 2000-09 +71.1bp (76) | 2010-17 +59.3bp (118) | 2018-26 +39.2bp (113)
+A1 all16: 1363 trades, avg +21.8bp, win 69%, t(date) +0.9 | 2000-09 +27.7bp (293) | 2010-17 +37.1bp (515) | 2018-26 +4.5bp (555)
+A1 SPX+NDX: 178 trades, avg +57.9bp, win 72%, t(date) +1.8 | 2000-09 +23.6bp (42) | 2010-17 +79.1bp (71) | 2018-26 +57.0bp (65)
+  [interval] overlap share 79%
+   A1 NOT overlapping: 292 trades, avg +57.5bp, win 71%, t(date) +2.4 | 2000-09 +5.4bp (53) | 2010-17 +88.3bp (109) | 2018-26 +52.9bp (130)
+   A1 overlapping: 1071 trades, avg +12.0bp, win 68%, t(date) +0.4 | 2000-09 +32.6bp (240) | 2010-17 +23.3bp (406) | 2018-26 -10.3bp (425)
+  [entry_in] overlap share 74%
+   A1 NOT overlapping: 356 trades, avg +20.0bp, win 67%, t(date) +0.9 | 2000-09 -1.2bp (62) | 2010-17 +32.5bp (140) | 2018-26 +17.1bp (154)
+   A1 overlapping: 1007 trades, avg +22.4bp, win 70%, t(date) +0.8 | 2000-09 +35.4bp (231) | 2010-17 +38.8bp (375) | 2018-26 -0.4bp (401)
+  [same_entry] overlap share 37%
+   A1 NOT overlapping: 858 trades, avg +20.6bp, win 69%, t(date) +0.6 | 2000-09 +47.3bp (195) | 2010-17 +49.9bp (298) | 2018-26 -17.6bp (365)
+   A1 overlapping: 505 trades, avg +23.8bp, win 68%, t(date) +1.1 | 2000-09 -11.4bp (98) | 2010-17 +19.4bp (217) | 2018-26 +46.9bp (190)
+   non-overlap A1: 240 of 292 entered with close BELOW the 200d average (avg +29.5bp); the rest +186.5bp
+   non-overlap A1 positive years 20 of 26; ex 2008-09,2020 avg +86.2bp; drop best 1% +52.2bp
+   A1 sum of net 297% over 16 mkts; RSI4 567%; non-overlap part 168%
+A2 all16: 937 trades, avg +65.0bp, win 65%, t(date) +2.5 | 2000-09 +67.7bp (220) | 2010-17 +74.5bp (341) | 2018-26 +54.8bp (376)
+A2 SPX+NDX: 123 trades, avg +186.9bp, win 74%, t(date) +3.5 | 2000-09 +133.0bp (33) | 2010-17 +216.6bp (46) | 2018-26 +196.4bp (44)
+  [interval] overlap share 88%
+   A2 NOT overlapping: 115 trades, avg +5.1bp, win 59%, t(date) +0.1 | 2000-09 -192.5bp (27) | 2010-17 +116.9bp (39) | 2018-26 +25.0bp (49)
+   A2 overlapping: 822 trades, avg +73.4bp, win 66%, t(date) +2.7 | 2000-09 +104.0bp (193) | 2010-17 +69.1bp (302) | 2018-26 +59.2bp (327)
+  [entry_in] overlap share 80%
+   A2 NOT overlapping: 188 trades, avg -53.3bp, win 58%, t(date) -1.0 | 2000-09 -204.3bp (36) | 2010-17 +21.1bp (78) | 2018-26 -58.1bp (74)
+   A2 overlapping: 749 trades, avg +94.7bp, win 67%, t(date) +3.5 | 2000-09 +120.9bp (184) | 2010-17 +90.4bp (263) | 2018-26 +82.4bp (302)
+  [same_entry] overlap share 40%
+   A2 NOT overlapping: 566 trades, avg +26.1bp, win 63%, t(date) +0.8 | 2000-09 +78.8bp (138) | 2010-17 +47.9bp (190) | 2018-26 -21.9bp (238)
+   A2 overlapping: 371 trades, avg +124.3bp, win 69%, t(date) +4.1 | 2000-09 +49.0bp (82) | 2010-17 +108.0bp (151) | 2018-26 +187.0bp (138)
+   non-overlap A2: 98 of 115 entered with close BELOW the 200d average (avg -65.8bp); the rest +413.8bp
+   non-overlap A2 positive years 17 of 25; ex 2008-09,2020 avg +43.0bp; drop best 1% -5.8bp
+   A2 sum of net 609% over 16 mkts; RSI4 567%; non-overlap part 6%
+===== Bollinger std ddof=1
+RSI4 all16: 2213 trades, avg +25.6bp, win 70%, t(date) +2.5 | 2000-09 +37.2bp (599) | 2010-17 +31.9bp (799) | 2018-26 +11.1bp (815)
+RSI4 SPX+NDX: 307 trades, avg +54.8bp, win 77%, t(date) +3.8 | 2000-09 +71.1bp (76) | 2010-17 +59.3bp (118) | 2018-26 +39.2bp (113)
+A1 all16: 1325 trades, avg +25.2bp, win 69%, t(date) +1.1 | 2000-09 +29.0bp (281) | 2010-17 +39.5bp (501) | 2018-26 +10.0bp (543)
+A1 SPX+NDX: 177 trades, avg +65.1bp, win 73%, t(date) +2.1 | 2000-09 +28.6bp (42) | 2010-17 +87.2bp (70) | 2018-26 +64.8bp (65)
+  [interval] overlap share 79%
+   A1 NOT overlapping: 284 trades, avg +59.7bp, win 71%, t(date) +2.4 | 2000-09 +19.7bp (52) | 2010-17 +84.5bp (104) | 2018-26 +55.7bp (128)
+   A1 overlapping: 1041 trades, avg +15.8bp, win 68%, t(date) +0.6 | 2000-09 +31.1bp (229) | 2010-17 +27.7bp (397) | 2018-26 -4.2bp (415)
+  [entry_in] overlap share 74%
+   A1 NOT overlapping: 339 trades, avg +20.8bp, win 67%, t(date) +0.9 | 2000-09 +5.8bp (61) | 2010-17 +26.2bp (130) | 2018-26 +22.3bp (148)
+   A1 overlapping: 986 trades, avg +26.7bp, win 70%, t(date) +0.9 | 2000-09 +35.4bp (220) | 2010-17 +44.2bp (371) | 2018-26 +5.3bp (395)
+  [same_entry] overlap share 36%
+   A1 NOT overlapping: 852 trades, avg +18.4bp, win 69%, t(date) +0.6 | 2000-09 +48.9bp (190) | 2010-17 +49.4bp (299) | 2018-26 -23.0bp (363)
+   A1 overlapping: 473 trades, avg +37.3bp, win 69%, t(date) +2.0 | 2000-09 -12.6bp (91) | 2010-17 +25.0bp (202) | 2018-26 +76.4bp (180)
+A2 all16: 904 trades, avg +67.9bp, win 65%, t(date) +2.6 | 2000-09 +59.1bp (208) | 2010-17 +75.9bp (332) | 2018-26 +65.8bp (364)
+A2 SPX+NDX: 120 trades, avg +200.5bp, win 72%, t(date) +3.6 | 2000-09 +114.5bp (31) | 2010-17 +222.6bp (46) | 2018-26 +238.8bp (43)
+  [interval] overlap share 88%
+   A2 NOT overlapping: 108 trades, avg +55.7bp, win 62%, t(date) +0.8 | 2000-09 -95.6bp (24) | 2010-17 +146.3bp (38) | 2018-26 +59.8bp (46)
+   A2 overlapping: 796 trades, avg +69.6bp, win 65%, t(date) +2.5 | 2000-09 +79.3bp (184) | 2010-17 +66.8bp (294) | 2018-26 +66.6bp (318)
+  [entry_in] overlap share 81%
+   A2 NOT overlapping: 174 trades, avg -47.9bp, win 56%, t(date) -0.8 | 2000-09 -207.1bp (32) | 2010-17 +5.7bp (72) | 2018-26 -30.2bp (70)
+   A2 overlapping: 730 trades, avg +95.6bp, win 67%, t(date) +3.4 | 2000-09 +107.5bp (176) | 2010-17 +95.3bp (260) | 2018-26 +88.6bp (294)
+  [same_entry] overlap share 39%
+   A2 NOT overlapping: 555 trades, avg +27.5bp, win 62%, t(date) +0.8 | 2000-09 +58.7bp (134) | 2010-17 +50.1bp (189) | 2018-26 -9.0bp (232)
+   A2 overlapping: 349 trades, avg +132.3bp, win 69%, t(date) +4.1 | 2000-09 +59.9bp (74) | 2010-17 +109.9bp (143) | 2018-26 +197.1bp (132)

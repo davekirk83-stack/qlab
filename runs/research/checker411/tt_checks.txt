@@ -1,0 +1,101 @@
+== holiday effects: trades with nights>1: 124 avg bp -18.0 | B1 subset 50 -17.3
+== ASX only, UTC dates vs local dates (B1)
+  local=False unf: 633 trades, avg +4.5bp, win 53%, t(date) +1.2 | 2000-09 +1.0bp (241) | 2010-17 +9.2bp (191) | 2018-26 +4.2bp (201) 
+             B1: 191 trades, avg +7.9bp, win 51%, t(date) +0.9 | 2000-09 -2.5bp (121) | 2010-17 +29.6bp (36) | 2018-26 +22.2bp (34)
+  local=True unf: 607 trades, avg +8.4bp, win 54%, t(date) +2.0 | 2000-09 +3.0bp (225) | 2010-17 +12.4bp (187) | 2018-26 +11.0bp (195) 
+             B1: 192 trades, avg +5.4bp, win 53%, t(date) +0.5 | 2000-09 -12.6bp (115) | 2010-17 +21.2bp (29) | 2018-26 +38.8bp (48)
+== S&P state lagged one more session (strictly safe everywhere)
+B1 lag2 all16: 2840 trades, avg +24.5bp, win 54%, t(date) +2.6 | 2000-09 +13.7bp (1749) | 2010-17 +20.3bp (463) | 2018-26 +57.6bp (628)
+B1 lag2 SPX+NDX: 358 trades, avg +54.7bp, win 55%, t(date) +3.3 | 2000-09 +51.6bp (232) | 2010-17 +26.9bp (48) | 2018-26 +81.0bp (78)
+== 3a. other weekdays, same rule (down close on day X -> buy close, sell next close), S&P below 200d prev day
+  Mon all16    unf   +8.2bp (9657) | below  +25.1bp (2934) | above   +0.7bp (6444) | below excl 2008-09,2020  +15.8bp
+  Mon SPX+NDX  unf  +19.7bp (1138) | below  +55.0bp (359) | above   +3.0bp (743) | below excl 2008-09,2020  +29.3bp
+  Mon UP  all16    unf   -6.0bp (10711) | below   -8.2bp (2704)
+  Mon UP  SPX+NDX  unf   -9.3bp (1399) | below  -16.4bp (349)
+  Tue all16    unf   +0.6bp (10164) | below   +7.9bp (2794) | above   -0.9bp (7063) | below excl 2008-09,2020  +13.5bp
+  Tue SPX+NDX  unf   +7.7bp (1307) | below  +23.3bp (369) | above   +3.9bp (893) | below excl 2008-09,2020  +32.0bp
+  Wed all16    unf   -2.0bp (10150) | below   -1.5bp (2831) | above   -2.3bp (6996) | below excl 2008-09,2020   +4.9bp
+  Wed SPX+NDX  unf   +7.7bp (1251) | below  +17.7bp (350) | above   -0.1bp (855) | below excl 2008-09,2020  +18.2bp
+  Thu all16    unf   -4.3bp (10136) | below   -5.5bp (2907) | above   -3.6bp (6938) | below excl 2008-09,2020   -8.8bp
+  Thu SPX+NDX  unf   -3.5bp (1245) | below   -5.9bp (337) | above   -0.4bp (875) | below excl 2008-09,2020  -20.8bp
+  Fri all16    unf  -10.4bp (9992) | below  -27.9bp (2889) | above   -2.5bp (6829) | below excl 2008-09,2020  -33.6bp
+  Fri SPX+NDX  unf   -9.3bp (1273) | below  -39.8bp (366) | above   +1.6bp (867) | below excl 2008-09,2020  -45.6bp
+== 3b. B1 excluding crash years
+B1 excl 2008-09 & 2020 all16: 2234 trades, avg +15.8bp, win 55%, t(date) +2.0 | 2000-09 +8.7bp (1167) | 2010-17 +27.8bp (475) | 2018-26 +20.0bp (592)
+B1 excl 2008-09 all16: 2322 trades, avg +23.9bp, win 55%, t(date) +2.5 | 2000-09 +8.7bp (1167) | 2010-17 +27.8bp (475) | 2018-26 +47.1bp (680)
+B1 ONLY 2008-09 & 2020 all16: 700 trades, avg +54.8bp, win 55%, t(date) +1.9 | 2000-09 +29.7bp (612) | 2010-17 +nanbp (0) | 2018-26 +229.3bp (88)
+   unfiltered excl same years +4.4bp (8538); above excl +0.2bp
+   total sum 735.7%; top 10 dates sum 516.7%: 2020-03-23 +120%, 2008-10-27 +70%, 2009-03-09 +59%, 2020-03-16 +53%, 2008-03-17 +41%, 2002-08-05 +39%, 2002-10-14 +37%, 2000-11-13 +35%, 2008-12-15 +31%, 2008-03-10 +30%
+   worst 5 dates: 2009-02-16 -29%, 2001-04-02 -32%, 2015-08-31 -33%, 2008-10-06 -37%, 2001-09-10 -55%
+   avg after dropping best 1% of trades +16.7bp; best & worst 1% +22.9bp; median trade +17.7bp
+B1 excl 2008-09 & 2020 SPX+NDX: 269 trades, avg +29.3bp, win 54%, t(date) +1.9 | 2000-09 +18.3bp (146) | 2010-17 +34.3bp (48) | 2018-26 +47.6bp (75)
+B1 excl 2008-09 SPX+NDX: 277 trades, avg +38.6bp, win 55%, t(date) +2.3 | 2000-09 +18.3bp (146) | 2010-17 +34.3bp (48) | 2018-26 +76.8bp (83)
+B1 ONLY 2008-09 & 2020 SPX+NDX: 90 trades, avg +131.7bp, win 62%, t(date) +2.9 | 2000-09 +110.4bp (82) | 2010-17 +nanbp (0) | 2018-26 +350.1bp (8)
+   unfiltered excl same years +11.4bp (1008); above excl +4.4bp
+   total sum 197.4%; top 10 dates sum 118.4%: 2008-10-27 +22%, 2009-03-09 +13%, 2020-03-16 +12%, 2008-09-29 +12%, 2018-12-24 +11%, 2008-12-15 +10%, 2020-03-09 +10%, 2011-08-08 +10%, 2000-11-13 +9%, 2020-03-23 +9%
+   worst 5 dates: 2020-04-20 -7%, 2010-06-28 -7%, 2002-07-22 -7%, 2001-04-02 -11%, 2008-10-06 -12%
+   avg after dropping best 1% of trades +46.8bp; best & worst 1% +52.6bp; median trade +28.0bp
+== 3c. year by year, B1
+  all16 years with trades 23, positive 18
+   2000:+108bp(61) 2001:+2bp(365) 2002:-9bp(379) 2003:+6bp(94) 2004:+45bp(97) 2005:+18bp(29) 2006:-72bp(42) 2007:+39bp(100) 2008:+33bp(430) 2009:+22bp(182) 2010:-1bp(91) 2011:+50bp(150) 2012:+25bp(22) 2014:+213bp(6) 2015:+35bp(112) 2016:+1bp(94) 2018:-2bp(80) 2019:+61bp(53) 2020:+229bp(88) 2022:-0bp(350) 2023:+64bp(34) 2025:+78bp(55) 2026:+122bp(20)
+   unfiltered: years 27, positive 20
+  SPX+NDX years with trades 22, positive 16
+   2000:+91bp(9) 2001:+30bp(50) 2002:-30bp(44) 2003:+25bp(12) 2004:+65bp(10) 2005:-40bp(2) 2006:-29bp(5) 2007:+67bp(14) 2008:+104bp(59) 2009:+127bp(23) 2010:-41bp(12) 2011:+146bp(15) 2012:-86bp(1) 2015:-38bp(10) 2016:+41bp(10) 2018:+109bp(10) 2019:+114bp(7) 2020:+350bp(8) 2022:+10bp(46) 2023:+97bp(3) 2025:+43bp(7) 2026:+312bp(2)
+   unfiltered: years 27, positive 20
+== 4. fragility
+  S&P 100d: below  +26.8bp (3077) | above   -0.7bp (6420)   all16
+  S&P 100d: below  +48.8bp (359) | above   +5.7bp (761)   SPX+NDX
+  S&P 150d: below  +26.1bp (2977) | above   -0.1bp (6467)   all16
+  S&P 150d: below  +50.3bp (364) | above   +4.1bp (748)   SPX+NDX
+  S&P 200d: below  +25.1bp (2934) | above   +0.7bp (6444)   all16
+  S&P 200d: below  +55.0bp (359) | above   +3.0bp (743)   SPX+NDX
+  S&P 250d: below  +22.4bp (2727) | above   +1.6bp (6590)   all16
+  S&P 250d: below  +54.3bp (339) | above   +3.6bp (754)   SPX+NDX
+  S&P 300d: below  +24.5bp (2489) | above   +1.5bp (6772)   all16
+  S&P 300d: below  +51.8bp (314) | above   +4.8bp (774)   SPX+NDX
+own index below own 200d, prev day all16: 3496 trades, avg +22.4bp, win 54%, t(date) +2.9 | 2000-09 +17.6bp (1605) | 2010-17 +16.2bp (912) | 2018-26 +36.0bp (979)
+   own above, prev day all16: 5860 trades, avg -0.2bp, win 52%, t(date) -0.1 | 2000-09 +3.4bp (1629) | 2010-17 -2.4bp (2140) | 2018-26 -0.7bp (2091)
+own index below own 200d AT Monday close all16: 3804 trades, avg +21.8bp, win 55%, t(date) +2.9 | 2000-09 +17.9bp (1712) | 2010-17 +13.4bp (1012) | 2018-26 +35.8bp (1080)
+   own above at Monday close all16: 5553 trades, avg -1.1bp, win 51%, t(date) -0.4 | 2000-09 +1.9bp (1523) | 2010-17 -1.9bp (2040) | 2018-26 -2.4bp (1990)
+own index below own 200d, prev day SPX+NDX: 353 trades, avg +54.0bp, win 56%, t(date) +3.3 | 2000-09 +49.2bp (224) | 2010-17 +47.3bp (43) | 2018-26 +70.0bp (86)
+   own above, prev day SPX+NDX: 749 trades, avg +3.8bp, win 53%, t(date) +0.8 | 2000-09 +9.5bp (194) | 2010-17 -3.8bp (306) | 2018-26 +8.9bp (249)
+own index below own 200d AT Monday close SPX+NDX: 375 trades, avg +51.5bp, win 56%, t(date) +3.3 | 2000-09 +47.1bp (234) | 2010-17 +31.6bp (48) | 2018-26 +72.9bp (93)
+   own above at Monday close SPX+NDX: 728 trades, avg +3.3bp, win 53%, t(date) +0.7 | 2000-09 +8.6bp (185) | 2010-17 -2.2bp (301) | 2018-26 +6.0bp (242)
+S&P state at Monday close itself, SPX+NDX: 385 trades, avg +51.6bp, win 56%, t(date) +3.3 | 2000-09 +49.5bp (238) | 2010-17 +27.5bp (54) | 2018-26 +71.0bp (93)
+   above, at Monday close, SPX+NDX: 718 trades, avg +2.6bp, win 53%, t(date) +0.5 | 2000-09 +4.6bp (181) | 2010-17 -2.1bp (295) | 2018-26 +6.7bp (242)
+B1 the 12 non-US indices: 2196 trades, avg +16.9bp, win 55%, t(date) +1.9 | 2000-09 +7.1bp (1315) | 2010-17 +24.0bp (368) | 2018-26 +37.0bp (513)
+   above, 12 non-US: 4904 trades, avg +0.3bp, win 52%, t(date) +0.1 | 2000-09 +4.0bp (1078) | 2010-17 -1.6bp (1964) | 2018-26 +0.1bp (1862)
+  per market B1 / above (bp, n):
+   AEX      below  +23.9 (189)  above   -3.5 (429)  unf   +6.0
+   ASX      below   +5.4 (192)  above   +9.6 (397)  unf   +8.4
+   CAC      below  +19.0 (199)  above   -3.3 (452)  unf   +4.1
+   DAX      below  +19.4 (189)  above   -1.8 (430)  unf   +5.2
+   DJI      below  +36.4 (183)  above   -0.7 (393)  unf   +9.6
+   FTSE     below  +25.6 (179)  above   -1.0 (418)  unf   +7.1
+   HSI      below   +9.9 (197)  above   -0.0 (396)  unf   +2.2
+   IBEX     below  +22.0 (202)  above   -4.6 (445)  unf   +3.1
+   KOSPI    below  +17.8 (189)  above  +13.5 (421)  unf  +16.2
+   N225     below  -11.1 (185)  above  +10.9 (374)  unf   +4.1
+   NDX      below  +56.4 (177)  above   +5.2 (361)  unf  +22.5
+   RUT      below  +50.9 (196)  above   +2.6 (404)  unf  +16.2
+   SMI      below  +21.7 (186)  above   -5.2 (403)  unf   +3.2
+   SPX      below  +53.6 (182)  above   +0.9 (382)  unf  +17.0
+   STOXX50  below  +38.9 (119)  above   -2.7 (367)  unf   +7.5
+   TSX      below  +19.0 (170)  above   -7.4 (372)  unf   +0.7
+== 5. live-book question, per market
+  SPX
+   all down Mondays        583 trades, 21.7/yr, avg  +17.0bp, sum  +99.4% = +3.69%/yr (compounded +3.53%/yr), worst fall -13.5% (sum-basis -14.0%)
+   S&P below 200d only     182 trades,  6.8/yr, avg  +53.6bp, sum  +97.6% = +3.63%/yr (compounded +3.52%/yr), worst fall -13.1% (sum-basis -13.6%)
+   skipped (above/warm-up)  401 trades, 14.9/yr, avg   +0.4bp, sum   +1.8% = +0.07%/yr (compounded +0.01%/yr), worst fall -23.2% (sum-basis -25.8%)
+      skipped trades 2000-09: -0.8bp (117), sum -0.9%
+      skipped trades 2010-17: -4.4bp (157), sum -7.0%
+      skipped trades 2018-26: +7.6bp (127), sum +9.7%
+      skipped trades: positive years 14 of 25; gross of costs avg +5.4bp
+  NDX
+   all down Mondays        555 trades, 20.6/yr, avg  +22.5bp, sum +124.9% = +4.64%/yr (compounded +4.39%/yr), worst fall -18.4% (sum-basis -19.6%)
+   S&P below 200d only     177 trades,  6.6/yr, avg  +56.4bp, sum  +99.8% = +3.71%/yr (compounded +3.54%/yr), worst fall -14.9% (sum-basis -15.8%)
+   skipped (above/warm-up)  378 trades, 14.0/yr, avg   +6.6bp, sum  +25.1% = +0.93%/yr (compounded +0.82%/yr), worst fall -24.7% (sum-basis -27.8%)
+      skipped trades 2000-09: +15.7bp (109), sum +17.1%
+      skipped trades 2010-17: -0.6bp (144), sum -0.9%
+      skipped trades 2018-26: +7.1bp (125), sum +8.9%
+      skipped trades: positive years 14 of 25; gross of costs avg +11.6bp

@@ -1,0 +1,7 @@
+TT unf all16: t by date 2.3, by month 2.3, naive 5.7
+B1 all16: t by date 2.7, by month 2.6, naive 6.8
+B1 SPX+NDX: t by date 3.3, by month 3.1, naive 4.4
+B1 all16 ex 2008-09,2020: t by date 2.0, by month 2.1, naive 4.4
+A1 all: t by date 0.9, by month 0.6 | A1 non-overlap (entry not inside an RSI4 trade) n=356: t by date 0.9, by month 0.7; per market/yr 0.83 trades, +0.17%/yr
+  of these, 241 entered below the 200d average: +30.1bp; 115 above it: -1.2bp
+  64 of them later ran into an RSI4 trade: -151.2bp; the 292 that never did: +57.5bp (split uses the future - not a tradable distinction)
