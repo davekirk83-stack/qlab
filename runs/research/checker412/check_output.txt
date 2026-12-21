@@ -1,0 +1,122 @@
+1. ASIA 19:00NY->08:00LDN Tue-Fri mornings
+   n 1390  gross +3.48bp t +2.42 | net of 1.37 +2.11bp t +1.47 | median +2.05 | win% 52.3 | sd 53.7bp
+   by year gross: 2020:+0.64(n200) 2021:+3.84(n202) 2022:+2.58(n200) 2023:+3.66(n201) 2024:+5.52(n202) 2025:+2.77(n202) 2026:+5.52(n183)
+   by year net  : -0.73 +2.47 +1.21 +2.29 +4.15 +1.40 +4.15 | nights/yr 201.0 | %/yr net +4.26
+   by exit weekday gross: M+1.70 T+1.71 W+6.74 T-0.21 F+5.78
+   same with entry at the CLOSE of the 19:00 bar (i.e. 19:01): n 1390 gross +3.71 t +2.59 net +2.34 t +1.63 years net [-0.6 +2.7 +1.4 +2.4 +4.3 +1.8 +4.6]
+   trimmed 1% each tail gross +3.49 | drop best 10 nights +1.73 | drop worst 10 +5.26
+   bootstrap net mean 90% CI [-0.23, +4.47]  P(net<=0) 7.1%
+   EUROPE n 1759 gross -0.16bp t -0.14 years>0 4/7 [+1.4 -5.2 -1.0 +1.0 +2.0 +3.2 -2.9]
+   US     n 1704 gross -0.08bp t -0.04 years>0 4/7 [+0.9 -0.2 +1.6 -1.0 +1.6 +6.9 -11.4]
+   GAP    n 1357 gross +2.62bp t +4.58 years>0 6/7 [+2.9 +0.5 -0.4 +3.7 +2.8 +3.7 +5.6]
+
+2. Entry/exit grid, gross bp per night (t) [n], Tue-Fri mornings; entry NY time prev evening, exit London time
+   entry\exit               02:00LDN              03:00LDN              07:00LDN              08:00LDN
+   18:05NY     +3.17 (+3.7) [1388]   +2.98 (+2.7) [1388]   +2.97 (+2.1) [1388]   +4.44 (+3.0) [1388]
+   18:30NY     +2.40 (+2.9) [1389]   +2.22 (+2.0) [1389]   +2.24 (+1.6) [1389]   +3.74 (+2.6) [1389]
+   19:00NY     +2.17 (+2.9) [1390]   +1.96 (+1.8) [1390]   +2.00 (+1.5) [1390]   +3.48 (+2.4) [1390]
+   20:00NY     +0.89 (+1.4) [1407]   +0.56 (+0.6) [1407]   +0.58 (+0.5) [1407]   +2.03 (+1.5) [1407]
+   21:00NY     +0.10 (+0.4) [1408]   -0.23 (-0.3) [1408]   -0.20 (-0.2) [1408]   +1.26 (+1.0) [1408]
+   legs (same nights where all exist):
+     18:05NY->19:00NY: +0.97bp t +2.32 n 1387
+     19:00NY->20:00NY: +1.36bp t +3.14 n 1387
+     20:00NY->21:00NY: +0.74bp t +1.30 n 1387
+     21:00NY->02:00LD: +0.08bp t +0.31 n 1387
+     02:00LD->03:00LD: -0.19bp t -0.28 n 1387
+     03:00LD->07:00LD: +0.01bp t +0.01 n 1387
+     07:00LD->08:00LD: +1.47bp t +2.77 n 1387
+   break-even entry spread = gross = +3.48bp; net at spreads 1.0/1.37/2.0/2.5/3.0/3.5: +2.48 +2.11 +1.48 +0.98 +0.48 -0.02
+   spread fixed at 0.3pt: avg cost 1.35bp (2020 1.70, 2026 0.68) net +2.13bp t +1.48 years [-1.1 +2.2 +0.9 +2.1 +4.3 +1.9 +4.8]
+   spread fixed at 0.5pt: avg cost 2.26bp (2020 2.84, 2026 1.13) net +1.23bp t +0.85 years [-2.2 +1.1 -0.2 +1.1 +3.4 +1.3 +4.4]
+   spread fixed at 0.6pt: avg cost 2.71bp (2020 3.41, 2026 1.36) net +0.77bp t +0.54 years [-2.8 +0.5 -0.8 +0.6 +3.0 +1.0 +4.2]
+   gold price at entry, last 20 nights mean 3903: 1.37bp = 0.53 pts
+
+3. Drift
+   Tue-Fri 24h blocks with all four sessions, n 1024; sum bp: 24h +5289
+     asia  hours    8 (33% of day) sum   +3269bp =  61.9% of total | mean +3.19 t +1.99 | per hour +0.399
+     eu    hours  5.5 (23% of day) sum    -679bp = -12.9% of total | mean -0.66 t -0.44 | per hour -0.120
+     us    hours    8 (33% of day) sum     +81bp =   1.5% of total | mean +0.08 t +0.03 | per hour +0.010
+     gap   hours  2.5 (10% of day) sum   +2608bp =  49.4% of total | mean +2.55 t +3.69 | per hour +1.019
+   Asia minus 8/24 of same-day 24h return: +1.47bp t +1.05  (H0: Asia earns only its share of hours)
+   Asia per-hour minus rest-of-day per-hour: +0.276bp/h t +1.05
+   Asia per-hour minus Europe+US per-hour (gap excluded): +0.442bp/h t +1.56
+   total gold log return +8540bp over sample; per trading hour +0.206bp -> an 8h window 'deserves' +1.65bp from drift alone (Asia gross +3.48)
+   all days: asia +5396 eu -287 us -137 gap +3561 | unassigned (weekend gaps/missing) +7
+   placebo: 264 fixed-clock windows (London start every 30min, 8-13h, no weekend inside): mean of means +2.49bp, sd 2.30; share with mean >= 3.48: 39.8%; share with t >= 2.42: 33.0%; share 7/7 years: 9.1%
+   top 8 windows by t:
+ startLDN  len    n  mean    t  perh  yrs
+     23.0    9 1395  7.44 4.99  0.83    7
+     23.0   10 1395  7.52 4.73  0.75    7
+     23.0    8 1395  5.96 4.21  0.74    7
+     23.0   11 1395  7.16 4.20  0.65    7
+     23.0   12 1395  6.95 3.97  0.58    7
+     18.5    8 1366  5.56 3.95  0.69    5
+     23.0   13 1395  7.22 3.93  0.56    7
+     17.5    9 1380  5.67 3.86  0.63    6
+   bottom 5 windows by t:
+ startLDN  len    n  mean     t  perh  yrs
+     14.0    8 1582 -1.49 -0.84 -0.19    3
+     13.0    9 1582 -1.29 -0.65 -0.14    4
+     10.0    8 1758 -1.15 -0.60 -0.14    3
+      9.5    9 1741 -1.13 -0.57 -0.13    3
+      9.0   13 1582 -1.25 -0.56 -0.10    4
+   mean bp by start hour (8h windows):
+   00.0:+2.5 00.5:+2.1 01.0:+2.1 01.5:+2.1 02.0:+1.3 02.5:-0.0 03.0:+0.7 03.5:+0.9 04.0:+0.8 04.5:+1.2 05.0:+1.1 05.5:+0.5 06.0:+1.4 06.5:+1.6 07.0:+1.2 07.5:+0.5 08.0:-0.5 08.5:-0.1 09.0:+0.0 09.5:-0.8 10.0:-1.2 10.5:-0.6 11.0:-0.1 11.5:-0.7 12.0:-0.4 12.5:-0.6 13.0:-0.2 13.5:+0.1 14.0:-1.5 15.5:+3.3 16.0:+4.3 16.5:+4.3 17.0:+3.9 17.5:+4.3 18.0:+5.3 18.5:+5.6 19.0:+4.6 19.5:+5.2 20.0:+4.7 20.5:+4.1 21.0:+3.3 21.5:+4.0 23.0:+6.0 23.5:+2.9
+   random-minute placebo 554 windows: mean +2.56bp; share with mean >= Asia 41.3%; share t >= Asia 35.2%
+   sub-periods (gross / net 1.37, t gross, n, gold change over period):
+     2021-2022 (sideways)                   +3.21 / +1.84  t +1.88 n 402  gold -4.5%
+     Aug 2020 peak -> Mar 2021 low          +0.15 / -1.22  t +0.04 n 119  gold -18.6%
+     Mar 2022 peak -> Nov 2022 low          +0.17 / -1.20  t +0.06 n 131  gold -18.5%
+     2026 Jan-Nov                           +5.52 / +4.15  t +0.72 n 183  gold -17.6%
+     2020-2023                              +2.69 / +1.32  t +1.95 n 803  gold +35.7%
+     2024-2026                              +4.58 / +3.21  t +1.61 n 587  gold +72.8%
+     trailing 60d gold return < 0           +2.16 / +0.79  t +0.90 n 495
+     trailing 60d gold return >= 0          +4.56 / +3.19  t +2.45 n 855
+     months gold fell: mean nightly -0.92bp (37 months, 41% positive) | months gold rose: +7.29bp (45 months, 80% positive)
+
+4. Funding timing
+   19:00 NY expressed in London clock, count of nights: {'00:00': np.int64(1343), '23:00': np.int64(100)}
+   nights where the position is open at a 22:00 London mark: 0 of 1443
+   nights open at a 17:00 New York mark: 0
+   hold length hours: {8.0: np.int64(1343), 9.0: np.int64(100)}
+   if 1.9bp funding were charged every night: net +0.21bp t +0.15, +0.43%/yr
+   if 2.5bp funding were charged every night: net -0.39bp t -0.27, -0.78%/yr
+
+5. Missing nights
+   Tue-Fri mornings in range 1443, used 1390, dropped 53
+   dropped: no entry price 35, no exit price 35; by year {2020: np.int64(10), 2021: np.int64(7), 2022: np.int64(8), 2023: np.int64(7), 2024: np.int64(7), 2025: np.int64(7), 2026: np.int64(7)}
+   dropped dates: 2020-01-01 2020-04-10 2020-05-14 2020-05-15 2020-06-02 2020-06-03 2020-06-23 2020-06-24 2020-06-26 2020-12-25 2021-01-01 2021-04-02 2021-07-23 2021-07-27 2021-07-28 2021-08-10 2021-12-24 2022-04-15 2022-04-22 2022-04-26 2022-04-27 2022-04-28 2022-05-03 2022-06-01 2022-06-02 2023-04-07 2023-06-27 2023-06-28 2023-06-29 2023-06-30 2023-07-04 2023-07-05 2024-03-29 2024-06-04 2024-06-05 2024-07-10 2024-07-11 2024-07-23 2024-12-25 2025-01-01 2025-04-18 2025-10-03 2025-10-28 2025-10-29 2025-10-30 2025-12-25 2026-01-01 2026-04-03 2026-07-16 2026-07-17 2026-07-23 2026-07-24 2026-11-27
+   with a 3h tolerance 18 of the dropped nights get a return: mean -7.00bp, sum -126bp; adding them: gross +3.35bp
+   span return (last price before 19:00NY -> first price after 08:00LDN, any gap) over dropped nights: mean -29.6bp sum -1570bp median -5.1 (overlapping spans double count; an upper bound on what was skipped)
+   worst case: if every dropped night had lost 50bp: gross +1.52bp; if each had the span return: +2.27bp
+   used nights immediately after a dropped one: n 17 mean +22.16bp
+
+6. Gap 16:30-19:00 NY (bid quotes), Mon-Fri
+   1630->1900: +2.59bp t +4.52 n 1357 median +1.26 win% 56 yrs>0 6/7
+   1630->1655: -0.17bp t -0.72 n 1368 median -0.02 win% 50 yrs>0 3/7
+   1655->1659: -0.83bp t -8.44 n 1368 median -0.76 win% 37 yrs>0 0/7
+   1659->1800: -0.41bp t -2.60 n 1357 median -0.65 win% 41 yrs>0 3/7
+   1800->1805: +3.12bp t +11.96 n 1407 median +2.62 win% 72 yrs>0 7/7
+   1805->1815: -0.04bp t -0.19 n 1407 median +0.25 win% 53 yrs>0 4/7
+   1815->1830: +0.82bp t +4.10 n 1408 median +0.40 win% 55 yrs>0 7/7
+   1830->1900: +0.19bp t +0.62 n 1407 median -0.21 win% 48 yrs>0 4/7
+   1900->2000: +1.32bp t +3.06 n 1389 median +0.76 win% 54 yrs>0 6/7
+   1630->1659: -1.00bp t -3.98 n 1368 median -0.72 win% 43 yrs>0 1/7
+   1659->1900: +3.68bp t +6.80 n 1357 median +2.24 win% 62 yrs>0 6/7
+   1805->1900: +0.96bp t +2.32 n 1406 median +0.41 win% 53 yrs>0 5/7
+   first bar after the break: minutes after 18:00 NY, distribution:
+    {'count': 1427.0, 'mean': 1.6, 'std': 13.5, 'min': 0.0, '25%': 0.0, '50%': 0.0, '75%': 0.0, 'max': 120.0}
+    last bar before 17:00 NY, minutes before: {'count': 1414.0, 'mean': 6.7, 'std': 32.6, 'min': -60.0, '25%': 1.0, '50%': 1.0, '75%': 1.0, 'max': 242.0}
+   gap as claimed incl Fridays? n 1357 mean +2.62 t +4.58; by weekday of 16:30: M+2.84(n319.0) T+1.91(n351.0) W+4.24(n351.0) T+1.47(n336.0)
+   gap long net of funding 1.9 and spread 1.37: -0.65bp
+   gap long net of funding 2.5 and spread 1.37: -1.25bp
+   gap long net of funding 1.9 and spread 3.0: -2.28bp
+   gap long net of funding 2.5 and spread 3.0: -2.88bp
+
+7. Risk of nightly series net of 1.37bp (unlevered, bp of notional)
+   worst night -474.3bp on 2026-01-30; 5 worst: 2026-01-30 -474, 2026-04-02 -372, 2020-03-18 -233, 2026-03-19 -221, 2026-05-15 -199
+   best night +298.1bp on 2026-02-03; 1st/5th/95th/99th pct -142 -74 +83 +146
+   worst month -449bp (2026-04); best +905bp (2026-02); months positive 58% of 83
+   max drawdown -1321bp (-13.21%) from 2026-04-01 to 2026-07-01; recovered not by end of sample
+   total net +2939bp (+29.4%) over 6.9y; annualised sd 7.6%; Sharpe net +0.56; gross +0.92
+   worst intranight dip below entry: -601bp; 1st pct -206bp; median -25bp

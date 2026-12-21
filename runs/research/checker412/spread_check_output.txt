@@ -1,0 +1,31 @@
+sample days 28 by year {2021: 6, 2022: 3, 2023: 5, 2024: 6, 2025: 5, 2026: 3} bars 38576
+spread at the open of the bar (ask open - bid open), median bp / mean bp / median $ / n bars (2-minute window from the time):
+   16:30 NY    1.83 /  1.84 bp   $0.41   n 56
+   16:55 NY    1.88 /  1.97 bp   $0.44   n 84
+   16:58 NY    2.09 /  2.06 bp   $0.45   n 55
+   18:00 NY    4.13 /  5.29 bp   $1.04   n 54
+   18:02 NY    2.67 /  2.90 bp   $0.57   n 81
+   18:05 NY    2.45 /  2.66 bp   $0.54   n 54
+   18:15 NY    1.98 /  2.23 bp   $0.46   n 54
+   18:30 NY    1.98 /  2.19 bp   $0.45   n 54
+   19:00 NY    2.07 /  2.13 bp   $0.46   n 56
+   20:00 NY    1.82 /  1.86 bp   $0.40   n 56
+   21:00 NY    1.76 /  1.84 bp   $0.40   n 56
+   02:00 LDN   1.76 /  1.84 bp   $0.40   n 56
+   03:00 LDN   1.84 /  1.89 bp   $0.40   n 56
+   07:00 LDN   1.81 /  1.85 bp   $0.41   n 56
+   07:58 LDN   1.66 /  1.71 bp   $0.38   n 56
+   08:00 LDN   1.65 /  1.68 bp   $0.37   n 56
+   12:00 LDN   1.73 /  1.71 bp   $0.37   n 56
+   08:30 NY    2.13 /  2.27 bp   $0.45   n 56
+   15:00 NY    1.63 /  1.65 bp   $0.35   n 56
+per-day spread bp, mean: 16:30NY 1.88 | 18:05NY 2.62 | 19:00NY 2.10 | 20:00NY 1.87 | 21:00NY 1.83 | just before 08:00LDN 1.70
+bid-to-bid return overstates the mid-to-mid return by (entry spread - exit spread)/2:
+   ASIA 19:00NY->08:00LDN     entry 2.10 exit 1.70 -> bias +0.20bp
+   ASIA 18:05NY->08:00LDN     entry 2.62 exit 1.70 -> bias +0.46bp
+   ASIA 20:00NY->08:00LDN     entry 1.87 exit 1.70 -> bias +0.08bp
+   GAP 16:30->19:00NY         entry 1.88 exit 2.10 -> bias -0.11bp
+   19:00->20:00NY             entry 2.10 exit 1.87 -> bias +0.11bp
+   18:05->19:00NY             entry 2.62 exit 2.10 -> bias +0.26bp
+by year, spread at 19:00NY bp / $: {2021: (np.float64(2.07), np.float64(0.37)), 2022: (np.float64(2.36), np.float64(0.43)), 2023: (np.float64(2.1), np.float64(0.41)), 2024: (np.float64(1.83), np.float64(0.47)), 2025: (np.float64(2.29), np.float64(0.74)), 2026: (np.float64(1.63), np.float64(0.68))}
+by year, spread 12:00 LDN bp / $: {2021: (np.float64(1.93), np.float64(0.35)), 2022: (np.float64(1.78), np.float64(0.32)), 2023: (np.float64(1.7), np.float64(0.33)), 2024: (np.float64(1.63), np.float64(0.37)), 2025: (np.float64(1.67), np.float64(0.56)), 2026: (np.float64(1.37), np.float64(0.57))}
