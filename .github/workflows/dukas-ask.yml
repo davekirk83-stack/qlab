@@ -3,6 +3,7 @@ name: dukas-ask
 on:
   workflow_dispatch:
     inputs:
+      fill: { description: "1 = keep held data and fetch only missing weekdays", default: "0" }
       instr: { description: "JSON list of Dukascopy instruments", default: '["EURUSD","GBPUSD","AUDUSD","USDJPY","USDCHF","EURGBP","AUDNZD","EURCHF"]' }
       side: { description: "ASK or BID", default: "ASK" }
       years: { description: "JSON list of years", default: '["2020","2021","2022","2023","2024","2025","2026"]' }
@@ -11,8 +12,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    strategy: { fail-fast: false, max-parallel: 20, matrix: { instr: "${{ fromJSON(github.event.inputs.instr) }}", year: "${{ fromJSON(github.event.inputs.years) }}" } }
-    env: { DUKAS_SIDE: "${{ github.event.inputs.side }}" }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { instr: "${{ fromJSON(github.event.inputs.instr) }}", year: "${{ fromJSON(github.event.inputs.years) }}" } }
+    env: { DUKAS_SIDE: "${{ github.event.inputs.side }}", DUKAS_FILL: "${{ github.event.inputs.fill }}", DUKAS_THREADS: "4" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
