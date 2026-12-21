@@ -5,7 +5,8 @@ Data only. Doc 408.  Env: FUND_TICKERS=AAPL,MSFT (sample)  FUND_N=5
 """
 import os, sys, json, time, gzip, glob, csv, io
 import urllib.request
-UA = "qlab-research davekirk83-stack@users.noreply.github.com"
+UA = os.environ.get("SEC_UA", "")  # SEC requires a declared name + contact email; set by DK, never invented
+if not UA: sys.exit("SEC_UA not set - EDGAR needs a declared contact; not run")
 OUT = "data_fund"; os.makedirs(OUT + "/px", exist_ok=True)
 TAGS = """Revenues RevenueFromContractWithCustomerExcludingAssessedTax RevenueFromContractWithCustomerIncludingAssessedTax
 SalesRevenueNet SalesRevenueGoodsNet CostOfRevenue CostOfGoodsAndServicesSold CostOfGoodsSold GrossProfit OperatingIncomeLoss

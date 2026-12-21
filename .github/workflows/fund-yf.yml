@@ -1,0 +1,27 @@
+name: Company accounts snapshot (doc 408 - data only, no trading)
+on:
+  workflow_dispatch:
+    inputs:
+      tickers: { description: "comma list (blank = all)", default: "" }
+      n: { description: "first N only (0 = all)", default: "0" }
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas
+      - run: python src/get_fund_yf.py
+        env:
+          FUND_TICKERS: ${{ inputs.tickers }}
+          FUND_N: ${{ inputs.n }}
+      - name: Commit data
+        run: |
+          git config user.name "fund-data"; git config user.email "fund-data@users.noreply.github.com"
+          git add -f data_fund; git commit -q -m "company accounts snapshot $(date -u +%Y-%m-%dT%H:%M)" || true
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done
