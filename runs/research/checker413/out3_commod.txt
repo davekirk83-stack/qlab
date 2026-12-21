@@ -1,0 +1,146 @@
+# data forensics per market: bars, zero-return share, biggest |daily move| %, 99th pct |move| %, mean 5d move %
+ ALUMINIUM     n= 3132 from 2014-05-06 zero=15.3% max|r|=   18.2 p99=  4.0 mean5d= 0.092
+ BRENT         n= 4789 from 2007-07-30 zero= 0.5% max|r|=   24.4 p99=  8.6 mean5d= 0.160
+ COFFEE        n= 6731 from 2000-01-03 zero= 1.1% max|r|=   18.1 p99=  6.6 mean5d= 0.179
+ COPPER        n= 6584 from 2000-08-30 zero= 1.0% max|r|=   22.3 p99=  5.6 mean5d= 0.201
+ CORN          n= 6580 from 2000-07-17 zero= 2.8% max|r|=   23.6 p99=  5.8 mean5d= 0.146
+ COTTON        n= 6734 from 2000-01-03 zero= 0.7% max|r|=   23.9 p99=  5.6 mean5d= 0.133
+ FEEDERCATTLE  n= 6410 from 2001-04-03 zero= 1.9% max|r|=   11.9 p99=  3.5 mean5d= 0.130
+ GASOLINE      n= 6545 from 2000-11-01 zero= 0.2% max|r|=   32.0 p99=  9.0 mean5d= 0.258
+ GOLD          n= 6576 from 2000-08-30 zero= 0.7% max|r|=   10.8 p99=  3.6 mean5d= 0.228
+ HEATOIL       n= 6582 from 2000-09-01 zero= 0.2% max|r|=   21.9 p99=  7.8 mean5d= 0.227
+ KCWHEAT       n= 6586 from 2000-09-21 zero= 1.9% max|r|=    8.6 p99=  5.9 mean5d= 0.141
+ LEANHOGS      n= 6515 from 2000-12-15 zero= 1.7% max|r|=   26.7 p99= 10.0 mean5d= 0.166
+ LIVECATTLE    n= 6449 from 2001-03-01 zero= 3.3% max|r|=   14.5 p99=  4.0 mean5d= 0.114
+ LUMBER        n= 1096 from 2022-08-05 zero= 5.5% max|r|=   33.1 p99=  7.4 mean5d= 0.035
+ MILK          n= 5018 from 2006-04-25 zero=19.0% max|r|=   63.1 p99=  9.0 mean5d= 0.137
+ NATGAS        n= 6586 from 2000-08-30 zero= 0.4% max|r|=   47.5 p99= 12.1 mean5d= 0.315
+ OATS          n= 6548 from 2000-01-03 zero= 6.2% max|r|=   64.2 p99=  7.5 mean5d= 0.282
+ ORANGEJUICE   n= 6313 from 2001-09-17 zero= 1.1% max|r|=   21.9 p99=  7.5 mean5d= 0.187
+ PALLADIUM     n= 6277 from 2000-01-04 zero= 0.6% max|r|=   25.4 p99=  7.5 mean5d= 0.219
+ PLATINUM      n= 6043 from 2000-01-04 zero= 0.4% max|r|=   43.5 p99=  5.5 mean5d= 0.186
+ ROUGHRICE     n= 6748 from 2000-01-03 zero= 2.8% max|r|=   25.9 p99=  5.4 mean5d= 0.161
+ SILVER        n= 6578 from 2000-08-30 zero= 0.3% max|r|=   31.3 p99=  7.3 mean5d= 0.270
+ SOYBEANS      n= 6589 from 2000-09-15 zero= 1.3% max|r|=   22.5 p99=  5.0 mean5d= 0.132
+ SOYMEAL       n= 6554 from 2000-05-15 zero= 1.5% max|r|=   18.6 p99=  5.9 mean5d= 0.134
+ SOYOIL        n= 6588 from 2000-03-15 zero= 1.4% max|r|=    9.1 p99=  4.8 mean5d= 0.155
+ SUGAR         n= 6697 from 2000-03-01 zero= 1.6% max|r|=   26.6 p99=  6.5 mean5d= 0.198
+ WHEAT         n= 6593 from 2000-07-17 zero= 1.9% max|r|=   21.8 p99=  6.5 mean5d= 0.162
+ WTI           n= 6586 from 2000-08-23 zero= 0.4% max|r|=   37.7 p99=  8.8 mean5d= 0.232
+
+## A. futures, all 28, as claimed
+ DIP       n= 22928 after= 0.301 all= 0.185 | TIMING pooled= 0.116 perdate= 0.170 t_naive= 3.61 t_NW= 2.13 t_month= 2.03 yrs+=17/27 | EDGE= 0.172 t_naive= 3.81 t_NW= 2.52 t_month= 2.49 yrs+=17/27
+ DIP_DN    n= 14024 after= 0.387 all= 0.185 | TIMING pooled= 0.202 perdate= 0.243 t_naive= 4.20 t_NW= 2.54 t_month= 2.47 yrs+=17/27 | EDGE= 0.285 t_naive= 5.11 t_NW= 3.32 t_month= 3.36 yrs+=21/27
+ LOW50     n= 11881 after= 0.399 all= 0.185 | TIMING pooled= 0.214 perdate= 0.245 t_naive= 3.67 t_NW= 2.27 t_month= 2.17 yrs+=18/27 | EDGE= 0.262 t_naive= 4.08 t_NW= 2.64 t_month= 2.56 yrs+=17/27
+ RSI14_30  n=  8809 after= 0.317 all= 0.185 | TIMING pooled= 0.133 perdate= 0.226 t_naive= 2.98 t_NW= 1.56 t_month= 1.52 yrs+=17/27 | EDGE= 0.289 t_naive= 3.76 t_NW= 2.02 t_month= 1.96 yrs+=18/27
+ HIGH50    n= 15944 after= 0.047 all= 0.185 | TIMING pooled=-0.138 perdate=-0.135 t_naive=-2.69 t_NW=-1.66 t_month=-1.67 yrs+=13/27 | EDGE=-0.200 t_naive=-4.09 t_NW=-2.59 t_month=-2.63 yrs+=10/27
+ RUN       n= 26144 after= 0.040 all= 0.185 | TIMING pooled=-0.145 perdate=-0.109 t_naive=-2.58 t_NW=-1.66 t_month=-1.64 yrs+=12/27 | EDGE=-0.139 t_naive=-3.42 t_NW=-2.45 t_month=-2.42 yrs+=11/27
+
+## B. futures with the largest 1% |daily moves| per market removed from signals AND outcomes
+ DIP       n= 23150 after= 0.130 all= 0.175 | TIMING pooled=-0.044 perdate=-0.046 t_naive=-1.20 t_NW=-0.75 t_month=-0.70 yrs+=13/27 | EDGE=-0.051 t_naive=-1.41 t_NW=-0.99 t_month=-0.97 yrs+=9/27
+ DIP_DN    n= 13858 after= 0.115 all= 0.175 | TIMING pooled=-0.060 perdate=-0.068 t_naive=-1.43 t_NW=-0.90 t_month=-0.90 yrs+=12/27 | EDGE=-0.048 t_naive=-1.06 t_NW=-0.71 t_month=-0.73 yrs+=12/27
+ LOW50     n= 12247 after= 0.118 all= 0.175 | TIMING pooled=-0.056 perdate=-0.042 t_naive=-0.81 t_NW=-0.47 t_month=-0.47 yrs+=12/27 | EDGE=-0.045 t_naive=-0.91 t_NW=-0.56 t_month=-0.56 yrs+=10/27
+ RSI14_30  n=  8412 after=-0.055 all= 0.175 | TIMING pooled=-0.230 perdate=-0.241 t_naive=-4.22 t_NW=-2.25 t_month=-2.26 yrs+=12/27 | EDGE=-0.210 t_naive=-3.76 t_NW=-2.04 t_month=-2.01 yrs+=11/27
+ HIGH50    n= 16610 after= 0.267 all= 0.175 | TIMING pooled= 0.092 perdate= 0.118 t_naive= 2.82 t_NW= 1.72 t_month= 1.67 yrs+=20/27 | EDGE= 0.095 t_naive= 2.33 t_NW= 1.52 t_month= 1.52 yrs+=16/27
+ RUN       n= 26550 after= 0.196 all= 0.175 | TIMING pooled= 0.022 perdate= 0.083 t_naive= 2.35 t_NW= 1.49 t_month= 1.47 yrs+=16/27 | EDGE= 0.086 t_naive= 2.54 t_NW= 1.77 t_month= 1.73 yrs+=15/27
+
+## B2. same, largest 2.5% removed
+ DIP       n= 23404 after= 0.073 all= 0.151 | TIMING pooled=-0.079 perdate=-0.103 t_naive=-2.97 t_NW=-1.83 t_month=-1.76 yrs+=10/27 | EDGE=-0.115 t_naive=-3.48 t_NW=-2.37 t_month=-2.38 yrs+=9/27
+ DIP_DN    n= 14146 after= 0.019 all= 0.151 | TIMING pooled=-0.133 perdate=-0.132 t_naive=-3.04 t_NW=-1.88 t_month=-1.89 yrs+=9/27 | EDGE=-0.137 t_naive=-3.25 t_NW=-2.11 t_month=-2.19 yrs+=7/27
+ LOW50     n= 12783 after= 0.004 all= 0.151 | TIMING pooled=-0.147 perdate=-0.145 t_naive=-3.12 t_NW=-1.83 t_month=-1.81 yrs+=11/27 | EDGE=-0.159 t_naive=-3.56 t_NW=-2.18 t_month=-2.11 yrs+=9/27
+ RSI14_30  n=  8352 after=-0.164 all= 0.151 | TIMING pooled=-0.315 perdate=-0.319 t_naive=-5.96 t_NW=-3.16 t_month=-3.16 yrs+=8/27 | EDGE=-0.299 t_naive=-5.67 t_NW=-3.11 t_month=-3.05 yrs+=9/27
+ HIGH50    n= 16995 after= 0.286 all= 0.151 | TIMING pooled= 0.134 perdate= 0.131 t_naive= 3.57 t_NW= 2.15 t_month= 2.09 yrs+=16/27 | EDGE= 0.130 t_naive= 3.60 t_NW= 2.37 t_month= 2.35 yrs+=19/27
+ RUN       n= 26778 after= 0.195 all= 0.151 | TIMING pooled= 0.044 perdate= 0.098 t_naive= 3.11 t_NW= 1.97 t_month= 1.93 yrs+=15/27 | EDGE= 0.109 t_naive= 3.58 t_NW= 2.52 t_month= 2.43 yrs+=18/27
+
+## B3. outcomes winsorised at 1%/99% (signals unchanged)
+ DIP       n= 22928 after= 0.241 all= 0.171 | TIMING pooled= 0.070 perdate= 0.103 t_naive= 2.54 t_NW= 1.53 t_month= 1.45 yrs+=17/27 | EDGE= 0.101 t_naive= 2.62 t_NW= 1.82 t_month= 1.81 yrs+=18/27
+ DIP_DN    n= 14024 after= 0.309 all= 0.171 | TIMING pooled= 0.138 perdate= 0.169 t_naive= 3.42 t_NW= 2.13 t_month= 2.07 yrs+=18/27 | EDGE= 0.203 t_naive= 4.32 t_NW= 2.91 t_month= 2.99 yrs+=21/27
+ LOW50     n= 11881 after= 0.309 all= 0.171 | TIMING pooled= 0.138 perdate= 0.139 t_naive= 2.51 t_NW= 1.59 t_month= 1.53 yrs+=18/27 | EDGE= 0.150 t_naive= 2.85 t_NW= 1.92 t_month= 1.88 yrs+=16/27
+ RSI14_30  n=  8809 after= 0.179 all= 0.171 | TIMING pooled= 0.008 perdate= 0.072 t_naive= 1.22 t_NW= 0.66 t_month= 0.65 yrs+=15/27 | EDGE= 0.121 t_naive= 2.01 t_NW= 1.11 t_month= 1.07 yrs+=18/27
+ HIGH50    n= 15944 after= 0.079 all= 0.171 | TIMING pooled=-0.092 perdate=-0.079 t_naive=-1.76 t_NW=-1.11 t_month=-1.12 yrs+=14/27 | EDGE=-0.134 t_naive=-3.11 t_NW=-2.04 t_month=-2.11 yrs+=11/27
+ RUN       n= 26144 after= 0.060 all= 0.171 | TIMING pooled=-0.111 perdate=-0.078 t_naive=-2.04 t_NW=-1.29 t_month=-1.29 yrs+=13/27 | EDGE=-0.099 t_naive=-2.70 t_NW=-1.91 t_month=-1.90 yrs+=12/27
+
+## C. ETF proxies only (11 funds, no roll jumps: roll cost is inside the price)
+ DIP       n=  6638 after=-0.008 all=-0.008 | TIMING pooled= 0.000 perdate=-0.015 t_naive=-0.20 t_NW=-0.14 t_month=-0.13 yrs+=8/21 | EDGE=-0.038 t_naive=-0.56 t_NW=-0.43 t_month=-0.43 yrs+=10/21
+ DIP_DN    n=  4621 after= 0.039 all=-0.008 | TIMING pooled= 0.047 perdate= 0.019 t_naive= 0.23 t_NW= 0.16 t_month= 0.14 yrs+=10/20 | EDGE= 0.028 t_naive= 0.36 t_NW= 0.27 t_month= 0.26 yrs+=10/20
+ LOW50     n=  3885 after=-0.019 all=-0.008 | TIMING pooled=-0.011 perdate=-0.078 t_naive=-0.77 t_NW=-0.51 t_month=-0.52 yrs+=10/21 | EDGE=-0.053 t_naive=-0.54 t_NW=-0.37 t_month=-0.36 yrs+=8/21
+ RSI14_30  n=  2370 after=-0.064 all=-0.008 | TIMING pooled=-0.055 perdate= 0.019 t_naive= 0.14 t_NW= 0.08 t_month= 0.08 yrs+=11/21 | EDGE= 0.122 t_naive= 1.02 t_NW= 0.59 t_month= 0.54 yrs+=11/21
+ HIGH50    n=  3866 after= 0.045 all=-0.008 | TIMING pooled= 0.053 perdate= 0.048 t_naive= 0.61 t_NW= 0.41 t_month= 0.40 yrs+=11/21 | EDGE= 0.046 t_naive= 0.60 t_NW= 0.41 t_month= 0.43 yrs+=12/21
+ RUN       n=  6700 after=-0.043 all=-0.008 | TIMING pooled=-0.035 perdate=-0.126 t_naive=-1.90 t_NW=-1.30 t_month=-1.29 yrs+=7/21 | EDGE=-0.108 t_naive=-1.67 t_NW=-1.23 t_month=-1.19 yrs+=9/21
+
+## C2. ETF proxies, single-commodity funds only (no DBA/DBC/WOOD)
+ DIP       n=  4685 after= 0.002 all=-0.035 | TIMING pooled= 0.037 perdate=-0.007 t_naive=-0.08 t_NW=-0.06 t_month=-0.06 yrs+=10/21 | EDGE=-0.066 t_naive=-0.76 t_NW=-0.55 t_month=-0.56 yrs+=12/20
+ DIP_DN    n=  3387 after= 0.078 all=-0.035 | TIMING pooled= 0.113 perdate= 0.095 t_naive= 0.97 t_NW= 0.71 t_month= 0.65 yrs+=12/20 | EDGE= 0.049 t_naive= 0.50 t_NW= 0.38 t_month= 0.36 yrs+=10/20
+ LOW50     n=  2818 after= 0.017 all=-0.035 | TIMING pooled= 0.052 perdate=-0.060 t_naive=-0.52 t_NW=-0.34 t_month=-0.36 yrs+=10/21 | EDGE=-0.087 t_naive=-0.73 t_NW=-0.49 t_month=-0.49 yrs+=10/20
+ RSI14_30  n=  1647 after= 0.036 all=-0.035 | TIMING pooled= 0.072 perdate= 0.016 t_naive= 0.10 t_NW= 0.06 t_month= 0.06 yrs+=11/21 | EDGE= 0.083 t_naive= 0.54 t_NW= 0.30 t_month= 0.28 yrs+=11/20
+ HIGH50    n=  2436 after=-0.013 all=-0.035 | TIMING pooled= 0.022 perdate= 0.030 t_naive= 0.29 t_NW= 0.21 t_month= 0.20 yrs+=11/21 | EDGE= 0.140 t_naive= 1.32 t_NW= 0.90 t_month= 0.90 yrs+=12/20
+ RUN       n=  4500 after=-0.102 all=-0.035 | TIMING pooled=-0.067 perdate=-0.111 t_naive=-1.36 t_NW=-0.95 t_month=-0.95 yrs+=6/21 | EDGE=-0.053 t_naive=-0.64 t_NW=-0.46 t_month=-0.45 yrs+=8/20
+
+## D. the 8 futures that have a fund twin, 2011-12 on: SAME futures signal, outcome measured on the future v on the fund you can actually hold
+ DIP       FUTURE  n=  3855 after= 0.293 all= 0.126 | TIMING pooled= 0.167 perdate= 0.107 t_naive= 1.11 t_NW= 0.74 t_month= 0.80 yrs+=10/16 | EDGE= 0.046 t_naive= 0.48 t_NW= 0.35 t_month= 0.38 yrs+=7/16
+           FUND    n=  3855 after=-0.037 all=-0.015 | TIMING pooled=-0.022 perdate=-0.073 t_naive=-0.82 t_NW=-0.53 t_month=-0.56 yrs+=6/16 | EDGE=-0.105 t_naive=-1.21 t_NW=-0.88 t_month=-0.92 yrs+=7/16
+ DIP_DN    FUTURE  n=  2703 after= 0.482 all= 0.126 | TIMING pooled= 0.356 perdate= 0.258 t_naive= 2.42 t_NW= 1.60 t_month= 1.64 yrs+=10/16 | EDGE= 0.223 t_naive= 2.08 t_NW= 1.46 t_month= 1.49 yrs+=10/16
+           FUND    n=  2703 after= 0.029 all=-0.015 | TIMING pooled= 0.044 perdate=-0.045 t_naive=-0.45 t_NW=-0.30 t_month=-0.29 yrs+=7/16 | EDGE=-0.047 t_naive=-0.48 t_NW=-0.34 t_month=-0.33 yrs+=7/16
+ LOW50     FUTURE  n=  2136 after= 0.438 all= 0.126 | TIMING pooled= 0.313 perdate= 0.358 t_naive= 2.32 t_NW= 1.47 t_month= 1.52 yrs+=13/16 | EDGE= 0.321 t_naive= 2.09 t_NW= 1.44 t_month= 1.43 yrs+=11/16
+           FUND    n=  2136 after= 0.009 all=-0.015 | TIMING pooled= 0.024 perdate=-0.000 t_naive=-0.00 t_NW=-0.00 t_month=-0.00 yrs+=10/16 | EDGE=-0.017 t_naive=-0.14 t_NW=-0.09 t_month=-0.09 yrs+=9/16
+ RSI14_30  FUTURE  n=  1204 after= 0.612 all= 0.126 | TIMING pooled= 0.486 perdate= 0.466 t_naive= 2.37 t_NW= 1.27 t_month= 1.36 yrs+=13/16 | EDGE= 0.539 t_naive= 2.91 t_NW= 1.58 t_month= 1.56 yrs+=11/16
+           FUND    n=  1204 after= 0.207 all=-0.015 | TIMING pooled= 0.221 perdate= 0.124 t_naive= 0.72 t_NW= 0.41 t_month= 0.44 yrs+=12/16 | EDGE= 0.222 t_naive= 1.36 t_NW= 0.73 t_month= 0.73 yrs+=10/16
+ HIGH50    FUTURE  n=  2399 after= 0.006 all= 0.126 | TIMING pooled=-0.120 perdate=-0.123 t_naive=-1.06 t_NW=-0.80 t_month=-0.75 yrs+=6/16 | EDGE=-0.091 t_naive=-0.77 t_NW=-0.61 t_month=-0.57 yrs+=7/16
+           FUND    n=  2399 after= 0.011 all=-0.015 | TIMING pooled= 0.026 perdate=-0.003 t_naive=-0.03 t_NW=-0.02 t_month=-0.02 yrs+=8/16 | EDGE=-0.009 t_naive=-0.09 t_NW=-0.06 t_month=-0.06 yrs+=7/16
+ RUN       FUTURE  n=  4101 after=-0.102 all= 0.126 | TIMING pooled=-0.227 perdate=-0.146 t_naive=-1.43 t_NW=-1.05 t_month=-1.04 yrs+=6/16 | EDGE=-0.104 t_naive=-0.99 t_NW=-0.73 t_month=-0.70 yrs+=7/16
+           FUND    n=  4101 after=-0.025 all=-0.015 | TIMING pooled=-0.010 perdate= 0.055 t_naive= 0.63 t_NW= 0.41 t_month= 0.42 yrs+=9/16 | EDGE= 0.097 t_naive= 1.08 t_NW= 0.73 t_month= 0.72 yrs+=9/16
+ mean 5d move, all days:  WTI: fut 0.14 fund 0.04  NATGAS: fut 0.36 fund -0.27  CORN: fut 0.03 fund -0.07  COPPER: fut 0.10 fund 0.09  SOYBEANS: fut 0.06 fund 0.06  WHEAT: fut 0.08 fund -0.16  PALLADIUM: fut 0.18 fund 0.16  PLATINUM: fut 0.06 fund 0.04
+
+## E. DIP_DN by market (futures): n, after, that market's own all-days mean, difference
+ OATS          n= 622 after=  1.71 own_all=  0.28 diff=  1.42
+ LUMBER        n=  97 after=  0.91 own_all=  0.03 diff=  0.88
+ NATGAS        n= 527 after=  0.98 own_all=  0.32 diff=  0.66
+ CORN          n= 631 after=  0.69 own_all=  0.15 diff=  0.54
+ WHEAT         n= 587 after=  0.57 own_all=  0.16 diff=  0.41
+ LIVECATTLE    n= 452 after=  0.44 own_all=  0.11 diff=  0.32
+ COFFEE        n= 594 after=  0.48 own_all=  0.18 diff=  0.30
+ WTI           n= 455 after=  0.52 own_all=  0.23 diff=  0.29
+ ROUGHRICE     n= 605 after=  0.43 own_all=  0.16 diff=  0.27
+ LEANHOGS      n= 671 after=  0.44 own_all=  0.17 diff=  0.27
+ ORANGEJUICE   n= 561 after=  0.44 own_all=  0.19 diff=  0.25
+ SOYBEANS      n= 531 after=  0.33 own_all=  0.13 diff=  0.20
+ HEATOIL       n= 478 after=  0.41 own_all=  0.23 diff=  0.18
+ PLATINUM      n= 457 after=  0.35 own_all=  0.19 diff=  0.17
+ FEEDERCATTLE  n= 462 after=  0.29 own_all=  0.13 diff=  0.16
+ PALLADIUM     n= 552 after=  0.35 own_all=  0.22 diff=  0.13
+ COTTON        n= 560 after=  0.22 own_all=  0.13 diff=  0.09
+ KCWHEAT       n= 605 after=  0.21 own_all=  0.14 diff=  0.07
+ SOYMEAL       n= 565 after=  0.19 own_all=  0.13 diff=  0.06
+ MILK          n= 522 after=  0.19 own_all=  0.14 diff=  0.06
+ BRENT         n= 399 after=  0.19 own_all=  0.16 diff=  0.03
+ SILVER        n= 444 after=  0.29 own_all=  0.27 diff=  0.02
+ SUGAR         n= 606 after=  0.10 own_all=  0.20 diff= -0.09
+ GOLD          n= 335 after=  0.13 own_all=  0.23 diff= -0.10
+ COPPER        n= 440 after=  0.02 own_all=  0.20 diff= -0.18
+ ALUMINIUM     n= 309 after= -0.09 own_all=  0.09 diff= -0.18
+ SOYOIL        n= 549 after= -0.14 own_all=  0.15 diff= -0.30
+ GASOLINE      n= 439 after= -0.12 own_all=  0.26 diff= -0.38
+ markets with positive difference: 22/28; median diff 0.162
+
+## F. futures without ['NATGAS']
+ DIP_DN    n= 13497 after= 0.364 all= 0.179 | TIMING pooled= 0.184 perdate= 0.218 t_naive= 3.83 t_NW= 2.28 t_month= 2.22 yrs+=18/27 | EDGE= 0.271 t_naive= 4.97 t_NW= 3.19 t_month= 3.21 yrs+=20/27
+ LOW50     n= 11316 after= 0.394 all= 0.179 | TIMING pooled= 0.215 perdate= 0.258 t_naive= 3.96 t_NW= 2.35 t_month= 2.22 yrs+=18/27 | EDGE= 0.280 t_naive= 4.44 t_NW= 2.79 t_month= 2.65 yrs+=20/27
+ HIGH50    n= 15420 after= 0.076 all= 0.179 | TIMING pooled=-0.103 perdate=-0.105 t_naive=-2.16 t_NW=-1.30 t_month=-1.29 yrs+=13/27 | EDGE=-0.166 t_naive=-3.48 t_NW=-2.17 t_month=-2.19 yrs+=12/27
+
+## F. futures without ['NATGAS', 'WTI', 'BRENT', 'GASOLINE', 'HEATOIL']
+ DIP_DN    n= 11737 after= 0.380 all= 0.172 | TIMING pooled= 0.208 perdate= 0.205 t_naive= 3.59 t_NW= 2.19 t_month= 2.08 yrs+=18/27 | EDGE= 0.241 t_naive= 4.37 t_NW= 2.84 t_month= 2.79 yrs+=19/27
+ LOW50     n=  9591 after= 0.465 all= 0.172 | TIMING pooled= 0.293 perdate= 0.300 t_naive= 4.39 t_NW= 2.58 t_month= 2.39 yrs+=20/27 | EDGE= 0.305 t_naive= 4.58 t_NW= 2.79 t_month= 2.64 yrs+=20/27
+ HIGH50    n= 12953 after= 0.061 all= 0.172 | TIMING pooled=-0.111 perdate=-0.101 t_naive=-2.04 t_NW=-1.22 t_month=-1.22 yrs+=13/27 | EDGE=-0.154 t_naive=-3.18 t_NW=-1.95 t_month=-1.96 yrs+=13/27
+
+## F. futures without ['LUMBER', 'MILK', 'ORANGEJUICE', 'OATS', 'ROUGHRICE']
+ DIP_DN    n= 11621 after= 0.315 all= 0.184 | TIMING pooled= 0.131 perdate= 0.127 t_naive= 2.17 t_NW= 1.34 t_month= 1.33 yrs+=15/27 | EDGE= 0.158 t_naive= 2.85 t_NW= 1.95 t_month= 2.02 yrs+=17/27
+ LOW50     n= 10004 after= 0.265 all= 0.184 | TIMING pooled= 0.081 perdate= 0.103 t_naive= 1.45 t_NW= 0.93 t_month= 0.93 yrs+=17/27 | EDGE= 0.103 t_naive= 1.52 t_NW= 1.06 t_month= 1.05 yrs+=15/27
+ HIGH50    n= 13700 after= 0.113 all= 0.184 | TIMING pooled=-0.071 perdate=-0.019 t_naive=-0.37 t_NW=-0.24 t_month=-0.24 yrs+=12/27 | EDGE=-0.063 t_naive=-1.25 t_NW=-0.85 t_month=-0.88 yrs+=11/27
+
+## G. outcomes with each market's own average 5d move removed (so persistent roll drift cannot count)
+ DIP       n= 22928 after= 0.118 all=-0.000 | TIMING pooled= 0.118 perdate= 0.173 t_naive= 3.69 t_NW= 2.18 t_month= 2.07 yrs+=18/27 | EDGE= 0.176 t_naive= 3.90 t_NW= 2.59 t_month= 2.56 yrs+=18/27
+ DIP_DN    n= 14024 after= 0.205 all=-0.000 | TIMING pooled= 0.205 perdate= 0.247 t_naive= 4.26 t_NW= 2.58 t_month= 2.51 yrs+=17/27 | EDGE= 0.289 t_naive= 5.18 t_NW= 3.37 t_month= 3.42 yrs+=21/27
+ LOW50     n= 11881 after= 0.214 all=-0.000 | TIMING pooled= 0.214 perdate= 0.245 t_naive= 3.68 t_NW= 2.28 t_month= 2.19 yrs+=18/27 | EDGE= 0.263 t_naive= 4.10 t_NW= 2.65 t_month= 2.57 yrs+=17/27
+ RSI14_30  n=  8809 after= 0.142 all=-0.000 | TIMING pooled= 0.142 perdate= 0.242 t_naive= 3.18 t_NW= 1.67 t_month= 1.63 yrs+=18/27 | EDGE= 0.305 t_naive= 3.97 t_NW= 2.13 t_month= 2.07 yrs+=18/27
+ HIGH50    n= 15944 after=-0.135 all=-0.000 | TIMING pooled=-0.135 perdate=-0.129 t_naive=-2.58 t_NW=-1.59 t_month=-1.60 yrs+=13/27 | EDGE=-0.195 t_naive=-3.97 t_NW=-2.51 t_month=-2.55 yrs+=10/27
+ RUN       n= 26144 after=-0.143 all=-0.000 | TIMING pooled=-0.143 perdate=-0.105 t_naive=-2.50 t_NW=-1.61 t_month=-1.59 yrs+=13/27 | EDGE=-0.135 t_naive=-3.32 t_NW=-2.38 t_month=-2.34 yrs+=11/27

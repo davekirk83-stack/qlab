@@ -2,203 +2,169 @@
 
 Edge = average 5-day move after the signal minus the average 5-day move on all days, history. Not costed. No orders.
 
-| cls         | mkt          | date       | signal   |   edge_5d | calls   |
-|:------------|:-------------|:-----------|:---------|----------:|:--------|
-| commodities | LUMBER       | 2026-12-18 | DIP_DN   |      0.2  | UP      |
-| commodities | ALUMINIUM    | 2026-12-18 | LOW50    |      0.2  | UP      |
-| commodities | FEEDERCATTLE | 2026-12-18 | LOW50    |      0.2  | UP      |
-| commodities | ROUGHRICE    | 2026-12-18 | HIGH50   |     -0.19 | DOWN    |
-| indices     | AEX          | 2026-12-03 | RUN      |     -0.06 | DOWN    |
-| indices     | ASX          | 2026-12-04 | RUN      |     -0.06 | DOWN    |
-| indices     | CAC          | 2026-12-03 | RUN      |     -0.06 | DOWN    |
-| indices     | DAX          | 2026-12-03 | RUN      |     -0.06 | DOWN    |
-| indices     | FTSE         | 2026-12-03 | RUN      |     -0.06 | DOWN    |
-| indices     | N225         | 2026-12-03 | RUN      |     -0.06 | DOWN    |
-| indices     | STOXX50      | 2026-12-03 | RUN      |     -0.06 | DOWN    |
-| indices     | TSX          | 2026-12-03 | RUN      |     -0.06 | DOWN    |
-| indices     | ASX          | 2026-12-04 | HIGH50   |     -0.07 | DOWN    |
-| indices     | FTSE         | 2026-12-03 | HIGH50   |     -0.07 | DOWN    |
-| shares      | AWK          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | CLX          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | DHI          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | HAS          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | LEN          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | LLY          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | MKC          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | PHM          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | PKG          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | STZ          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | WY           | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | ZBH          | 2026-12-21 | DIP      |      0.1  | UP      |
-| shares      | A            | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | AAPL         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ADI          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | AIG          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | AKAM         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ALB          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | AME          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | AMT          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | AMZN         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ANET         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | APH          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | APO          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | APP          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | APTV         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ARES         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | AVGO         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | AXON         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | BA           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | BAC          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | BKR          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | BLK          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | BRK-B        | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | BX           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | C            | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CAH          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CAT          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CCI          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CEG          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CF           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CI           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CNC          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | COP          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CRL          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CRWD         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CSCO         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CSGP         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CVNA         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | CVX          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | DASH         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | DDOG         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | DELL         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | DHR          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | DOC          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | DVN          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ECHO         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ELV          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | EME          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | EMR          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | EQIX         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ETN          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | F            | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | FCX          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | FDX          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | FFIV         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | FIS          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | FIX          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | FOX          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | FOXA         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | FSLR         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | FTNT         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | GD           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | GEN          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | GEV          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | GM           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | GOOG         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | GOOGL        | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | GRMN         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HAL          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HBAN         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HCA          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HII          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HOOD         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HPE          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HPQ          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HSIC         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HUBB         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HUM          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | HWM          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | IBKR         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | IBM          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | IDXX         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | IEX          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ILMN         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | INTC         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | IQV          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | IR           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | IRM          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ISRG         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | JPM          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | KKR          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | KMI          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | LHX          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | MCHP         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | MCO          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | META         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | MOS          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | MPC          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | MS           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | MSFT         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | MSI          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | NFLX         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | NRG          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | NTAP         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | NVDA         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | NWS          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | NWSA         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | OKE          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | OKTA         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | ORCL         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | OXY          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | P            | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | PANW         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | PLTR         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | PSX          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | PWR          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | RDDT         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | RVTY         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | SBAC         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | SCHW         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | SLB          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | SMCI         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | SN           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | SPGI         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | TDY          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | TEL          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | TMO          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | TMUS         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | TPR          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | TRGP         | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | UHS          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | UPS          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | URI          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | V            | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | VLO          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | VRT          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | VST          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | VZ           | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | WAT          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | WMB          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | XOM          | 2026-12-21 | RUN      |     -0.12 | DOWN    |
-| shares      | A            | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | AKAM         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | AMT          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | ANET         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | APP          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | AVGO         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | AXON         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | CPRT         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | CSCO         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | CVNA         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | DHR          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | FOX          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | FOXA         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | FTNT         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | GE           | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | HII          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | HWM          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | NRG          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | PANW         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | RKT          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | TMO          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | VZ           | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | WAT          | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | WELL         | 2026-12-21 | HIGH50   |     -0.15 | DOWN    |
-| shares      | AKAM         | 2026-12-21 | RSI14_70 |     -0.21 | DOWN    |
-| shares      | APP          | 2026-12-21 | RSI14_70 |     -0.21 | DOWN    |
-| shares      | AXON         | 2026-12-21 | RSI14_70 |     -0.21 | DOWN    |
-| shares      | CSCO         | 2026-12-21 | RSI14_70 |     -0.21 | DOWN    |
-| shares      | FFIV         | 2026-12-21 | RSI14_70 |     -0.21 | DOWN    |
-| shares      | FTNT         | 2026-12-21 | RSI14_70 |     -0.21 | DOWN    |
-| shares      | JBL          | 2026-12-21 | RSI14_70 |     -0.21 | DOWN    |
-| shares      | PANW         | 2026-12-21 | RSI14_70 |     -0.21 | DOWN    |
+| cls    | mkt   | date       | signal   |   edge_5d | calls                                                             |
+|:-------|:------|:-----------|:---------|----------:|:------------------------------------------------------------------|
+| shares | A     | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AAPL  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ADI   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AIG   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AKAM  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ALB   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AME   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AMT   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AMZN  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ANET  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | APH   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | APO   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | APP   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | APTV  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ARES  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AVGO  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AXON  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | BA    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | BAC   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | BKR   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | BLK   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | BRK-B | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | BX    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | C     | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CAH   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CAT   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CCI   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CEG   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CF    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CI    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CNC   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | COP   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CRL   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CRWD  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CSCO  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CSGP  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CVNA  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CVX   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | DASH  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | DDOG  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | DELL  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | DHR   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | DOC   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | DVN   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ECHO  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ELV   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | EME   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | EMR   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | EQIX  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ETN   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | F     | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FCX   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FDX   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FFIV  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FIS   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FIX   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FOX   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FOXA  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FSLR  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FTNT  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | GD    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | GEN   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | GEV   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | GM    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | GOOG  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | GOOGL | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | GRMN  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HAL   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HBAN  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HCA   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HII   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HOOD  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HPE   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HPQ   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HSIC  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HUBB  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HUM   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HWM   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | IBKR  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | IBM   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | IDXX  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | IEX   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ILMN  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | INTC  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | IQV   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | IR    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | IRM   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ISRG  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | JPM   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | KKR   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | KMI   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | LHX   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | MCHP  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | MCO   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | META  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | MOS   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | MPC   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | MS    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | MSFT  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | MSI   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | NFLX  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | NRG   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | NTAP  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | NVDA  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | NWS   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | NWSA  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | OKE   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | OKTA  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ORCL  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | OXY   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | P     | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | PANW  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | PLTR  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | PSX   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | PWR   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | RDDT  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | RVTY  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | SBAC  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | SCHW  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | SLB   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | SMCI  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | SN    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | SPGI  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | TDY   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | TEL   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | TMO   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | TMUS  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | TPR   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | TRGP  | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | UHS   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | UPS   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | URI   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | V     | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | VLO   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | VRT   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | VST   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | VZ    | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | WAT   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | WMB   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | XOM   | 2026-12-21 | RUN      |     -0.12 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | A     | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AKAM  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AMT   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | ANET  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | APP   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AVGO  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | AXON  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CPRT  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CSCO  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | CVNA  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | DHR   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FOX   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FOXA  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | FTNT  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | GE    | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HII   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | HWM   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | NRG   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | PANW  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | RKT   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | TMO   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | VZ    | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | WAT   | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |
+| shares | WELL  | 2026-12-21 | HIGH50   |     -0.15 | overbought - do not chase (lags other shares; too small to trade) |

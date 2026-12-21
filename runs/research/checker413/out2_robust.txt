@@ -1,0 +1,318 @@
+
+===== indices =====  (t_naive = dates treated as independent; t_NW = Newey-West; t_month = clustered by calendar month)
+
+-- DIP
+ delay1 h 1  n= 11967 after= 0.065 all= 0.025 | TIMING pooled= 0.039 perdate= 0.037 t_naive= 1.48 t_NW= 1.35 t_month= 1.40 yrs+=18/27 | EDGE= 0.019 t_naive= 0.90 t_NW= 0.91 t_month= 0.90 yrs+=16/27
+ delay1 h 3  n= 11967 after= 0.203 all= 0.074 | TIMING pooled= 0.129 perdate= 0.116 t_naive= 2.73 t_NW= 1.86 t_month= 2.02 yrs+=19/27 | EDGE= 0.043 t_naive= 1.54 t_NW= 1.30 t_month= 1.31 yrs+=17/27
+ delay1 h 5  n= 11967 after= 0.347 all= 0.122 | TIMING pooled= 0.225 perdate= 0.161 t_naive= 2.92 t_NW= 1.75 t_month= 1.84 yrs+=18/27 | EDGE= 0.069 t_naive= 2.07 t_NW= 1.81 t_month= 1.75 yrs+=19/27
+ delay1 h10  n= 11932 after= 0.450 all= 0.235 | TIMING pooled= 0.215 perdate= 0.170 t_naive= 2.32 t_NW= 1.13 t_month= 1.16 yrs+=20/27 | EDGE= 0.101 t_naive= 2.25 t_NW= 1.87 t_month= 1.81 yrs+=15/27
+ delay2 h 1  n= 11967 after= 0.090 all= 0.025 | TIMING pooled= 0.064 perdate= 0.064 t_naive= 2.66 t_NW= 2.45 t_month= 2.88 yrs+=19/27 | EDGE= 0.025 t_naive= 1.21 t_NW= 1.30 t_month= 1.31 yrs+=16/27
+ delay2 h 3  n= 11967 after= 0.225 all= 0.074 | TIMING pooled= 0.151 perdate= 0.116 t_naive= 2.75 t_NW= 1.89 t_month= 2.08 yrs+=19/27 | EDGE= 0.046 t_naive= 1.68 t_NW= 1.53 t_month= 1.55 yrs+=13/27
+ delay2 h 5  n= 11966 after= 0.306 all= 0.122 | TIMING pooled= 0.184 perdate= 0.120 t_naive= 2.20 t_NW= 1.34 t_month= 1.35 yrs+=18/27 | EDGE= 0.029 t_naive= 0.88 t_NW= 0.79 t_month= 0.74 yrs+=15/27
+ delay2 h10  n= 11919 after= 0.377 all= 0.234 | TIMING pooled= 0.143 perdate= 0.121 t_naive= 1.67 t_NW= 0.82 t_month= 0.83 yrs+=19/27 | EDGE= 0.070 t_naive= 1.56 t_NW= 1.27 t_month= 1.24 yrs+=16/27
+ 2000-09  h5 d1 n=  4489 after= 0.281 all= 0.041 | TIMING pooled= 0.240 perdate= 0.262 t_naive= 2.55 t_NW= 1.46 t_month= 1.46 yrs+=8/10 | EDGE= 0.179 t_naive= 2.89 t_NW= 2.76 t_month= 2.48 yrs+=8/10
+ 2010-17  h5 d1 n=  3638 after= 0.572 all= 0.158 | TIMING pooled= 0.414 perdate= 0.195 t_naive= 2.21 t_NW= 1.46 t_month= 1.51 yrs+=7/8 | EDGE= 0.036 t_naive= 0.73 t_NW= 0.62 t_month= 0.59 yrs+=6/8
+ 2018-26  h5 d1 n=  3840 after= 0.211 all= 0.175 | TIMING pooled= 0.036 perdate= 0.022 t_naive= 0.24 t_NW= 0.15 t_month= 0.17 yrs+=4/9 | EDGE=-0.023 t_naive=-0.38 t_NW=-0.32 t_month=-0.33 yrs+=5/9
+ last5    h5 d1 n=  2229 after= 0.380 all= 0.190 | TIMING pooled= 0.190 perdate= 0.091 t_naive= 0.79 t_NW= 0.56 t_month= 0.53 yrs+=4/6 | EDGE=-0.082 t_naive=-0.95 t_NW=-0.78 t_month=-0.80 yrs+=2/6
+
+-- DIP_DN
+ delay1 h 1  n=  6139 after= 0.058 all= 0.025 | TIMING pooled= 0.033 perdate= 0.027 t_naive= 0.71 t_NW= 0.67 t_month= 0.71 yrs+=17/27 | EDGE=-0.010 t_naive=-0.32 t_NW=-0.36 t_month=-0.35 yrs+=15/27
+ delay1 h 3  n=  6139 after= 0.272 all= 0.074 | TIMING pooled= 0.198 perdate= 0.166 t_naive= 2.54 t_NW= 1.76 t_month= 1.98 yrs+=19/27 | EDGE= 0.068 t_naive= 1.62 t_NW= 1.43 t_month= 1.50 yrs+=18/27
+ delay1 h 5  n=  6139 after= 0.432 all= 0.122 | TIMING pooled= 0.310 perdate= 0.217 t_naive= 2.60 t_NW= 1.55 t_month= 1.68 yrs+=20/27 | EDGE= 0.091 t_naive= 1.88 t_NW= 1.48 t_month= 1.57 yrs+=17/27
+ delay1 h10  n=  6110 after= 0.457 all= 0.235 | TIMING pooled= 0.222 perdate= 0.250 t_naive= 2.26 t_NW= 1.09 t_month= 1.17 yrs+=21/27 | EDGE= 0.206 t_naive= 3.17 t_NW= 2.17 t_month= 2.29 yrs+=18/27
+ delay2 h 1  n=  6139 after= 0.122 all= 0.025 | TIMING pooled= 0.097 perdate= 0.085 t_naive= 2.33 t_NW= 2.15 t_month= 2.73 yrs+=21/27 | EDGE= 0.041 t_naive= 1.36 t_NW= 1.51 t_month= 1.61 yrs+=19/27
+ delay2 h 3  n=  6139 after= 0.320 all= 0.074 | TIMING pooled= 0.246 perdate= 0.179 t_naive= 2.76 t_NW= 1.91 t_month= 2.16 yrs+=20/27 | EDGE= 0.095 t_naive= 2.34 t_NW= 2.10 t_month= 2.18 yrs+=18/27
+ delay2 h 5  n=  6138 after= 0.379 all= 0.122 | TIMING pooled= 0.258 perdate= 0.198 t_naive= 2.41 t_NW= 1.45 t_month= 1.49 yrs+=21/27 | EDGE= 0.088 t_naive= 1.80 t_NW= 1.46 t_month= 1.46 yrs+=19/27
+ delay2 h10  n=  6101 after= 0.376 all= 0.234 | TIMING pooled= 0.142 perdate= 0.211 t_naive= 1.96 t_NW= 0.94 t_month= 1.01 yrs+=21/27 | EDGE= 0.208 t_naive= 3.29 t_NW= 2.27 t_month= 2.39 yrs+=19/27
+ 2000-09  h5 d1 n=  2547 after= 0.120 all= 0.041 | TIMING pooled= 0.078 perdate= 0.047 t_naive= 0.30 t_NW= 0.17 t_month= 0.18 yrs+=6/10 | EDGE= 0.209 t_naive= 2.48 t_NW= 2.38 t_month= 2.26 yrs+=7/10
+ 2010-17  h5 d1 n=  1695 after= 1.017 all= 0.158 | TIMING pooled= 0.860 perdate= 0.522 t_naive= 3.52 t_NW= 2.19 t_month= 2.46 yrs+=7/8 | EDGE= 0.150 t_naive= 1.82 t_NW= 1.24 t_month= 1.37 yrs+=6/8
+ 2018-26  h5 d1 n=  1897 after= 0.328 all= 0.175 | TIMING pooled= 0.152 perdate= 0.136 t_naive= 1.06 t_NW= 0.68 t_month= 0.81 yrs+=7/9 | EDGE=-0.082 t_naive=-0.99 t_NW=-0.76 t_month=-0.85 yrs+=4/9
+ last5    h5 d1 n=  1079 after= 0.544 all= 0.190 | TIMING pooled= 0.354 perdate= 0.159 t_naive= 1.01 t_NW= 0.78 t_month= 0.71 yrs+=6/6 | EDGE=-0.151 t_naive=-1.25 t_NW=-0.93 t_month=-1.03 yrs+=2/6
+
+-- LOW50
+ delay1 h 1  n=  5494 after= 0.115 all= 0.025 | TIMING pooled= 0.090 perdate= 0.062 t_naive= 1.40 t_NW= 1.35 t_month= 1.56 yrs+=16/27 | EDGE= 0.086 t_naive= 2.33 t_NW= 2.55 t_month= 2.69 yrs+=21/27
+ delay1 h 3  n=  5494 after= 0.346 all= 0.074 | TIMING pooled= 0.272 perdate= 0.185 t_naive= 2.45 t_NW= 1.62 t_month= 1.80 yrs+=20/27 | EDGE= 0.204 t_naive= 4.10 t_NW= 3.82 t_month= 3.69 yrs+=24/27
+ delay1 h 5  n=  5494 after= 0.544 all= 0.122 | TIMING pooled= 0.422 perdate= 0.255 t_naive= 2.61 t_NW= 1.53 t_month= 1.70 yrs+=21/27 | EDGE= 0.250 t_naive= 4.35 t_NW= 4.09 t_month= 4.21 yrs+=25/27
+ delay1 h10  n=  5462 after= 0.718 all= 0.235 | TIMING pooled= 0.483 perdate= 0.451 t_naive= 3.51 t_NW= 1.70 t_month= 1.79 yrs+=22/27 | EDGE= 0.502 t_naive= 6.75 t_NW= 4.92 t_month= 5.44 yrs+=24/27
+ delay2 h 1  n=  5494 after= 0.142 all= 0.025 | TIMING pooled= 0.117 perdate= 0.089 t_naive= 2.04 t_NW= 1.86 t_month= 2.11 yrs+=21/27 | EDGE= 0.086 t_naive= 2.33 t_NW= 2.52 t_month= 2.55 yrs+=18/27
+ delay2 h 3  n=  5494 after= 0.336 all= 0.074 | TIMING pooled= 0.262 perdate= 0.179 t_naive= 2.34 t_NW= 1.54 t_month= 1.72 yrs+=22/27 | EDGE= 0.143 t_naive= 3.00 t_NW= 2.87 t_month= 3.18 yrs+=20/27
+ delay2 h 5  n=  5489 after= 0.458 all= 0.122 | TIMING pooled= 0.336 perdate= 0.209 t_naive= 2.16 t_NW= 1.28 t_month= 1.39 yrs+=20/27 | EDGE= 0.181 t_naive= 3.13 t_NW= 3.02 t_month= 2.88 yrs+=19/27
+ delay2 h10  n=  5458 after= 0.618 all= 0.234 | TIMING pooled= 0.384 perdate= 0.384 t_naive= 3.03 t_NW= 1.47 t_month= 1.59 yrs+=21/27 | EDGE= 0.404 t_naive= 5.50 t_NW= 4.16 t_month= 4.51 yrs+=22/27
+ 2000-09  h5 d1 n=  2468 after= 0.316 all= 0.041 | TIMING pooled= 0.275 perdate=-0.015 t_naive=-0.08 t_NW=-0.05 t_month=-0.05 yrs+=6/10 | EDGE= 0.307 t_naive= 3.03 t_NW= 3.35 t_month= 3.58 yrs+=10/10
+ 2010-17  h5 d1 n=  1396 after= 0.995 all= 0.158 | TIMING pooled= 0.837 perdate= 0.627 t_naive= 4.36 t_NW= 2.95 t_month= 2.64 yrs+=7/8 | EDGE= 0.322 t_naive= 3.77 t_NW= 2.88 t_month= 3.26 yrs+=8/8
+ 2018-26  h5 d1 n=  1630 after= 0.502 all= 0.175 | TIMING pooled= 0.327 perdate= 0.273 t_naive= 1.69 t_NW= 0.96 t_month= 1.16 yrs+=8/9 | EDGE= 0.122 t_naive= 1.18 t_NW= 1.07 t_month= 0.98 yrs+=7/9
+ last5    h5 d1 n=   919 after= 0.948 all= 0.190 | TIMING pooled= 0.758 perdate= 0.386 t_naive= 2.05 t_NW= 1.79 t_month= 1.50 yrs+=6/6 | EDGE=-0.005 t_naive=-0.03 t_NW=-0.03 t_month=-0.02 yrs+=3/6
+
+-- RSI14_30
+ delay1 h 1  n=  2989 after= 0.194 all= 0.025 | TIMING pooled= 0.169 perdate= 0.213 t_naive= 3.14 t_NW= 2.91 t_month= 3.23 yrs+=23/27 | EDGE= 0.137 t_naive= 2.60 t_NW= 2.95 t_month= 2.95 yrs+=20/27
+ delay1 h 3  n=  2989 after= 0.435 all= 0.074 | TIMING pooled= 0.361 perdate= 0.467 t_naive= 4.26 t_NW= 2.74 t_month= 3.17 yrs+=23/27 | EDGE= 0.283 t_naive= 4.00 t_NW= 3.23 t_month= 3.25 yrs+=20/27
+ delay1 h 5  n=  2989 after= 0.626 all= 0.122 | TIMING pooled= 0.505 perdate= 0.517 t_naive= 3.66 t_NW= 2.13 t_month= 2.32 yrs+=22/27 | EDGE= 0.304 t_naive= 3.57 t_NW= 2.68 t_month= 2.40 yrs+=20/27
+ delay1 h10  n=  2982 after= 0.793 all= 0.235 | TIMING pooled= 0.558 perdate= 0.783 t_naive= 4.33 t_NW= 2.17 t_month= 2.42 yrs+=24/27 | EDGE= 0.503 t_naive= 4.58 t_NW= 2.58 t_month= 2.68 yrs+=21/27
+ delay2 h 1  n=  2989 after= 0.175 all= 0.025 | TIMING pooled= 0.150 perdate= 0.139 t_naive= 2.20 t_NW= 2.12 t_month= 2.74 yrs+=22/27 | EDGE= 0.083 t_naive= 1.67 t_NW= 2.00 t_month= 2.31 yrs+=17/27
+ delay2 h 3  n=  2989 after= 0.344 all= 0.074 | TIMING pooled= 0.270 perdate= 0.262 t_naive= 2.44 t_NW= 1.57 t_month= 1.72 yrs+=21/27 | EDGE= 0.160 t_naive= 2.39 t_NW= 1.85 t_month= 1.85 yrs+=19/27
+ delay2 h 5  n=  2988 after= 0.483 all= 0.122 | TIMING pooled= 0.362 perdate= 0.390 t_naive= 2.85 t_NW= 1.64 t_month= 1.80 yrs+=22/27 | EDGE= 0.230 t_naive= 2.93 t_NW= 2.07 t_month= 1.96 yrs+=18/27
+ delay2 h10  n=  2982 after= 0.701 all= 0.234 | TIMING pooled= 0.467 perdate= 0.550 t_naive= 3.14 t_NW= 1.61 t_month= 1.76 yrs+=20/27 | EDGE= 0.340 t_naive= 3.26 t_NW= 1.79 t_month= 1.88 yrs+=18/27
+ 2000-09  h5 d1 n=  1372 after= 0.570 all= 0.041 | TIMING pooled= 0.528 perdate= 0.404 t_naive= 1.69 t_NW= 1.10 t_month= 1.10 yrs+=8/10 | EDGE= 0.376 t_naive= 2.57 t_NW= 1.78 t_month= 1.53 yrs+=9/10
+ 2010-17  h5 d1 n=   674 after= 1.003 all= 0.158 | TIMING pooled= 0.845 perdate= 0.651 t_naive= 2.97 t_NW= 2.09 t_month= 2.06 yrs+=7/8 | EDGE= 0.136 t_naive= 1.07 t_NW= 0.78 t_month= 0.76 yrs+=4/8
+ 2018-26  h5 d1 n=   943 after= 0.439 all= 0.175 | TIMING pooled= 0.264 perdate= 0.578 t_naive= 2.29 t_NW= 1.09 t_month= 1.35 yrs+=7/9 | EDGE= 0.343 t_naive= 2.28 t_NW= 2.08 t_month= 1.95 yrs+=7/9
+ last5    h5 d1 n=   397 after= 1.840 all= 0.190 | TIMING pooled= 1.650 perdate= 1.138 t_naive= 3.77 t_NW= 3.27 t_month= 2.75 yrs+=4/6 | EDGE= 0.466 t_naive= 1.95 t_NW= 1.95 t_month= 1.58 yrs+=4/6
+
+-- RUN
+ delay1 h 1  n= 17087 after=-0.010 all= 0.025 | TIMING pooled=-0.035 perdate=-0.013 t_naive=-0.88 t_NW=-0.87 t_month=-0.85 yrs+=13/27 | EDGE=-0.006 t_naive=-0.46 t_NW=-0.49 t_month=-0.50 yrs+=14/27
+ delay1 h 3  n= 17069 after= 0.016 all= 0.074 | TIMING pooled=-0.058 perdate=-0.024 t_naive=-0.98 t_NW=-0.66 t_month=-0.63 yrs+=12/27 | EDGE= 0.020 t_naive= 1.10 t_NW= 0.86 t_month= 0.90 yrs+=13/27
+ delay1 h 5  n= 17065 after= 0.046 all= 0.122 | TIMING pooled=-0.075 perdate=-0.049 t_naive=-1.49 t_NW=-0.85 t_month=-0.80 yrs+=14/27 | EDGE= 0.042 t_naive= 1.78 t_NW= 1.24 t_month= 1.27 yrs+=18/27
+ delay1 h10  n= 17065 after= 0.145 all= 0.235 | TIMING pooled=-0.090 perdate=-0.048 t_naive=-1.01 t_NW=-0.43 t_month=-0.44 yrs+=14/27 | EDGE= 0.107 t_naive= 3.40 t_NW= 2.30 t_month= 2.27 yrs+=19/27
+ delay2 h 1  n= 17075 after= 0.013 all= 0.025 | TIMING pooled=-0.013 perdate=-0.003 t_naive=-0.23 t_NW=-0.21 t_month=-0.21 yrs+=13/27 | EDGE= 0.017 t_naive= 1.32 t_NW= 1.30 t_month= 1.32 yrs+=14/27
+ delay2 h 3  n= 17065 after= 0.041 all= 0.074 | TIMING pooled=-0.033 perdate=-0.017 t_naive=-0.68 t_NW=-0.45 t_month=-0.42 yrs+=14/27 | EDGE= 0.052 t_naive= 2.76 t_NW= 2.19 t_month= 2.23 yrs+=18/27
+ delay2 h 5  n= 17065 after= 0.077 all= 0.122 | TIMING pooled=-0.044 perdate=-0.041 t_naive=-1.23 t_NW=-0.68 t_month=-0.65 yrs+=15/27 | EDGE= 0.052 t_naive= 2.16 t_NW= 1.54 t_month= 1.50 yrs+=17/27
+ delay2 h10  n= 17065 after= 0.176 all= 0.234 | TIMING pooled=-0.058 perdate=-0.034 t_naive=-0.71 t_NW=-0.30 t_month=-0.31 yrs+=15/27 | EDGE= 0.121 t_naive= 3.95 t_NW= 2.66 t_month= 2.63 yrs+=19/27
+ 2000-09  h5 d1 n=  5644 after=-0.030 all= 0.041 | TIMING pooled=-0.072 perdate=-0.083 t_naive=-1.35 t_NW=-0.80 t_month=-0.74 yrs+=4/10 | EDGE=-0.051 t_naive=-1.23 t_NW=-0.95 t_month=-0.95 yrs+=5/10
+ 2010-17  h5 d1 n=  5443 after= 0.019 all= 0.158 | TIMING pooled=-0.139 perdate=-0.074 t_naive=-1.46 t_NW=-0.83 t_month=-0.80 yrs+=4/8 | EDGE= 0.125 t_naive= 3.33 t_NW= 2.67 t_month= 2.81 yrs+=7/8
+ 2018-26  h5 d1 n=  5978 after= 0.144 all= 0.175 | TIMING pooled=-0.032 perdate= 0.000 t_naive= 0.00 t_NW= 0.00 t_month= 0.00 yrs+=6/9 | EDGE= 0.063 t_naive= 1.47 t_NW= 0.91 t_month= 0.93 yrs+=6/9
+ last5    h5 d1 n=  3228 after= 0.194 all= 0.190 | TIMING pooled= 0.004 perdate= 0.071 t_naive= 0.90 t_NW= 0.49 t_month= 0.45 yrs+=4/6 | EDGE= 0.100 t_naive= 1.54 t_NW= 0.91 t_month= 0.93 yrs+=5/6
+
+-- HIGH50
+ delay1 h 1  n= 12963 after=-0.010 all= 0.025 | TIMING pooled=-0.035 perdate=-0.014 t_naive=-1.09 t_NW=-1.01 t_month=-1.06 yrs+=9/27 | EDGE= 0.004 t_naive= 0.32 t_NW= 0.32 t_month= 0.33 yrs+=14/27
+ delay1 h 3  n= 12963 after= 0.024 all= 0.074 | TIMING pooled=-0.051 perdate=-0.013 t_naive=-0.54 t_NW=-0.37 t_month=-0.37 yrs+=12/27 | EDGE= 0.022 t_naive= 1.18 t_NW= 0.94 t_month= 0.94 yrs+=16/27
+ delay1 h 5  n= 12963 after= 0.036 all= 0.122 | TIMING pooled=-0.085 perdate=-0.013 t_naive=-0.41 t_NW=-0.24 t_month=-0.23 yrs+=13/27 | EDGE= 0.041 t_naive= 1.78 t_NW= 1.27 t_month= 1.20 yrs+=14/27
+ delay1 h10  n= 12963 after= 0.162 all= 0.235 | TIMING pooled=-0.073 perdate= 0.059 t_naive= 1.33 t_NW= 0.61 t_month= 0.58 yrs+=13/27 | EDGE= 0.126 t_naive= 4.03 t_NW= 2.28 t_month= 2.23 yrs+=18/27
+ delay2 h 1  n= 12963 after= 0.021 all= 0.025 | TIMING pooled=-0.005 perdate=-0.001 t_naive=-0.11 t_NW=-0.10 t_month=-0.10 yrs+=14/27 | EDGE= 0.013 t_naive= 1.04 t_NW= 1.03 t_month= 1.00 yrs+=13/27
+ delay2 h 3  n= 12963 after= 0.046 all= 0.074 | TIMING pooled=-0.028 perdate= 0.003 t_naive= 0.12 t_NW= 0.08 t_month= 0.07 yrs+=13/27 | EDGE= 0.034 t_naive= 1.81 t_NW= 1.45 t_month= 1.38 yrs+=15/27
+ delay2 h 5  n= 12963 after= 0.060 all= 0.122 | TIMING pooled=-0.062 perdate= 0.009 t_naive= 0.28 t_NW= 0.17 t_month= 0.15 yrs+=13/27 | EDGE= 0.053 t_naive= 2.20 t_NW= 1.54 t_month= 1.46 yrs+=15/27
+ delay2 h10  n= 12963 after= 0.180 all= 0.234 | TIMING pooled=-0.055 perdate= 0.071 t_naive= 1.55 t_NW= 0.71 t_month= 0.67 yrs+=11/27 | EDGE= 0.131 t_naive= 4.03 t_NW= 2.22 t_month= 2.23 yrs+=14/27
+ 2000-09  h5 d1 n=  4337 after=-0.007 all= 0.041 | TIMING pooled=-0.049 perdate=-0.008 t_naive=-0.13 t_NW=-0.08 t_month=-0.07 yrs+=5/10 | EDGE=-0.087 t_naive=-2.06 t_NW=-1.61 t_month=-1.49 yrs+=2/10
+ 2010-17  h5 d1 n=  4121 after= 0.045 all= 0.158 | TIMING pooled=-0.112 perdate=-0.038 t_naive=-0.83 t_NW=-0.47 t_month=-0.44 yrs+=4/8 | EDGE= 0.110 t_naive= 3.49 t_NW= 2.68 t_month= 2.46 yrs+=7/8
+ 2018-26  h5 d1 n=  4505 after= 0.070 all= 0.175 | TIMING pooled=-0.105 perdate=-0.006 t_naive=-0.11 t_NW=-0.07 t_month=-0.06 yrs+=3/9 | EDGE= 0.097 t_naive= 2.23 t_NW= 1.49 t_month= 1.44 yrs+=5/9
+ last5    h5 d1 n=  2315 after= 0.092 all= 0.190 | TIMING pooled=-0.098 perdate= 0.072 t_naive= 0.92 t_NW= 0.53 t_month= 0.53 yrs+=2/6 | EDGE= 0.134 t_naive= 2.05 t_NW= 1.25 t_month= 1.20 yrs+=4/6
+
+===== shares =====  (t_naive = dates treated as independent; t_NW = Newey-West; t_month = clustered by calendar month)
+
+-- DIP
+ delay1 h 1  n=284809 after= 0.108 all= 0.069 | TIMING pooled= 0.038 perdate= 0.052 t_naive= 2.54 t_NW= 2.39 t_month= 2.85 yrs+=19/22 | EDGE= 0.055 t_naive= 4.22 t_NW= 4.13 t_month= 4.73 yrs+=21/22
+ delay1 h 3  n=284626 after= 0.381 all= 0.205 | TIMING pooled= 0.175 perdate= 0.091 t_naive= 2.61 t_NW= 1.60 t_month= 1.83 yrs+=16/22 | EDGE= 0.104 t_naive= 4.84 t_NW= 3.23 t_month= 3.39 yrs+=19/22
+ delay1 h 5  n=284203 after= 0.567 all= 0.338 | TIMING pooled= 0.229 perdate= 0.103 t_naive= 2.32 t_NW= 1.23 t_month= 1.37 yrs+=16/22 | EDGE= 0.119 t_naive= 4.44 t_NW= 2.85 t_month= 3.16 yrs+=18/22
+ delay1 h10  n=283587 after= 0.803 all= 0.667 | TIMING pooled= 0.136 perdate= 0.109 t_naive= 1.87 t_NW= 0.72 t_month= 0.76 yrs+=12/22 | EDGE= 0.126 t_naive= 3.67 t_NW= 2.42 t_month= 2.42 yrs+=16/22
+ delay2 h 1  n=284774 after= 0.144 all= 0.070 | TIMING pooled= 0.074 perdate= 0.036 t_naive= 1.84 t_NW= 1.78 t_month= 2.06 yrs+=17/22 | EDGE= 0.043 t_naive= 3.80 t_NW= 3.49 t_month= 3.61 yrs+=19/22
+ delay2 h 3  n=284380 after= 0.378 all= 0.205 | TIMING pooled= 0.173 perdate= 0.040 t_naive= 1.16 t_NW= 0.75 t_month= 0.84 yrs+=14/22 | EDGE= 0.050 t_naive= 2.44 t_NW= 1.65 t_month= 1.76 yrs+=14/22
+ delay2 h 5  n=284003 after= 0.499 all= 0.338 | TIMING pooled= 0.161 perdate= 0.048 t_naive= 1.09 t_NW= 0.60 t_month= 0.65 yrs+=14/22 | EDGE= 0.059 t_naive= 2.24 t_NW= 1.57 t_month= 1.71 yrs+=15/22
+ delay2 h10  n=283550 after= 0.761 all= 0.667 | TIMING pooled= 0.094 perdate= 0.060 t_naive= 1.04 t_NW= 0.41 t_month= 0.42 yrs+=11/22 | EDGE= 0.077 t_naive= 2.29 t_NW= 1.53 t_month= 1.43 yrs+=15/22
+ 2000-09  h5 d1 n= 59102 after= 0.606 all= 0.270 | TIMING pooled= 0.336 perdate= 0.109 t_naive= 1.00 t_NW= 0.54 t_month= 0.47 yrs+=3/5 | EDGE= 0.138 t_naive= 2.45 t_NW= 2.10 t_month= 2.45 yrs+=5/5
+ 2010-17  h5 d1 n= 97362 after= 0.665 all= 0.384 | TIMING pooled= 0.281 perdate= 0.102 t_naive= 1.93 t_NW= 1.07 t_month= 1.10 yrs+=6/8 | EDGE= 0.106 t_naive= 3.40 t_NW= 2.37 t_month= 2.12 yrs+=7/8
+ 2018-26  h5 d1 n=127739 after= 0.475 all= 0.332 | TIMING pooled= 0.143 perdate= 0.103 t_naive= 1.34 t_NW= 0.70 t_month= 1.00 yrs+=6/9 | EDGE= 0.119 t_naive= 2.36 t_NW= 1.37 t_month= 1.59 yrs+=6/9
+ last5    h5 d1 n= 76321 after= 0.479 all= 0.262 | TIMING pooled= 0.217 perdate= 0.027 t_naive= 0.34 t_NW= 0.20 t_month= 0.22 yrs+=4/6 | EDGE= 0.023 t_naive= 0.48 t_NW= 0.34 t_month= 0.35 yrs+=3/6
+
+-- RUN
+ delay1 h 1  n=388491 after= 0.004 all= 0.069 | TIMING pooled=-0.065 perdate=-0.030 t_naive=-1.77 t_NW=-1.99 t_month=-2.04 yrs+=8/22 | EDGE=-0.040 t_naive=-3.46 t_NW=-3.60 t_month=-4.28 yrs+=5/22
+ delay1 h 3  n=388386 after= 0.057 all= 0.205 | TIMING pooled=-0.148 perdate=-0.069 t_naive=-2.46 t_NW=-1.82 t_month=-1.76 yrs+=11/22 | EDGE=-0.090 t_naive=-4.00 t_NW=-2.99 t_month=-3.91 yrs+=4/22
+ delay1 h 5  n=388375 after= 0.152 all= 0.338 | TIMING pooled=-0.186 perdate=-0.115 t_naive=-3.33 t_NW=-1.83 t_month=-1.77 yrs+=11/22 | EDGE=-0.139 t_naive=-5.18 t_NW=-3.56 t_month=-4.29 yrs+=7/22
+ delay1 h10  n=388256 after= 0.461 all= 0.667 | TIMING pooled=-0.206 perdate=-0.121 t_naive=-2.51 t_NW=-1.01 t_month=-1.01 yrs+=11/22 | EDGE=-0.159 t_naive=-4.52 t_NW=-2.83 t_month=-3.09 yrs+=7/22
+ delay2 h 1  n=388414 after= 0.024 all= 0.070 | TIMING pooled=-0.045 perdate=-0.022 t_naive=-1.35 t_NW=-1.49 t_month=-1.45 yrs+=9/22 | EDGE=-0.029 t_naive=-2.45 t_NW=-2.44 t_month=-3.01 yrs+=4/22
+ delay2 h 3  n=388379 after= 0.100 all= 0.205 | TIMING pooled=-0.106 perdate=-0.067 t_naive=-2.47 t_NW=-1.70 t_month=-1.63 yrs+=11/22 | EDGE=-0.077 t_naive=-3.58 t_NW=-2.69 t_month=-3.25 yrs+=7/22
+ delay2 h 5  n=388367 after= 0.220 all= 0.338 | TIMING pooled=-0.118 perdate=-0.099 t_naive=-2.90 t_NW=-1.53 t_month=-1.50 yrs+=11/22 | EDGE=-0.112 t_naive=-4.34 t_NW=-2.85 t_month=-3.30 yrs+=7/22
+ delay2 h10  n=388181 after= 0.513 all= 0.667 | TIMING pooled=-0.154 perdate=-0.095 t_naive=-1.98 t_NW=-0.78 t_month=-0.79 yrs+=11/22 | EDGE=-0.124 t_naive=-3.70 t_NW=-2.25 t_month=-2.43 yrs+=9/22
+ 2000-09  h5 d1 n= 70344 after= 0.038 all= 0.270 | TIMING pooled=-0.232 perdate=-0.149 t_naive=-1.69 t_NW=-0.85 t_month=-0.75 yrs+=2/5 | EDGE=-0.227 t_naive=-4.00 t_NW=-2.97 t_month=-3.11 yrs+=1/5
+ 2010-17  h5 d1 n=146719 after= 0.202 all= 0.384 | TIMING pooled=-0.182 perdate=-0.136 t_naive=-3.10 t_NW=-1.65 t_month=-1.61 yrs+=4/8 | EDGE=-0.130 t_naive=-4.27 t_NW=-2.76 t_month=-2.74 yrs+=2/8
+ 2018-26  h5 d1 n=171312 after= 0.155 all= 0.332 | TIMING pooled=-0.176 perdate=-0.074 t_naive=-1.31 t_NW=-0.80 t_month=-0.84 yrs+=5/9 | EDGE=-0.098 t_naive=-1.93 t_NW=-1.31 t_month=-1.84 yrs+=4/9
+ last5    h5 d1 n= 93339 after= 0.134 all= 0.262 | TIMING pooled=-0.128 perdate=-0.066 t_naive=-0.96 t_NW=-0.52 t_month=-0.59 yrs+=2/6 | EDGE=-0.055 t_naive=-1.12 t_NW=-0.77 t_month=-0.73 yrs+=3/6
+
+-- HIGH50
+ delay1 h 1  n=274689 after= 0.001 all= 0.069 | TIMING pooled=-0.068 perdate=-0.049 t_naive=-3.10 t_NW=-3.39 t_month=-3.31 yrs+=8/22 | EDGE=-0.047 t_naive=-3.89 t_NW=-3.85 t_month=-3.95 yrs+=6/22
+ delay1 h 3  n=274678 after= 0.056 all= 0.205 | TIMING pooled=-0.149 perdate=-0.111 t_naive=-4.10 t_NW=-2.77 t_month=-2.81 yrs+=10/22 | EDGE=-0.113 t_naive=-5.28 t_NW=-3.89 t_month=-4.07 yrs+=2/22
+ delay1 h 5  n=274666 after= 0.113 all= 0.338 | TIMING pooled=-0.225 perdate=-0.142 t_naive=-4.17 t_NW=-2.29 t_month=-2.33 yrs+=11/22 | EDGE=-0.158 t_naive=-5.95 t_NW=-4.16 t_month=-4.05 yrs+=5/22
+ delay1 h10  n=274574 after= 0.365 all= 0.667 | TIMING pooled=-0.302 perdate=-0.211 t_naive=-4.50 t_NW=-1.80 t_month=-1.84 yrs+=11/22 | EDGE=-0.230 t_naive=-6.53 t_NW=-3.33 t_month=-3.21 yrs+=5/22
+ delay2 h 1  n=274681 after= 0.023 all= 0.070 | TIMING pooled=-0.047 perdate=-0.031 t_naive=-1.90 t_NW=-2.00 t_month=-2.15 yrs+=11/22 | EDGE=-0.041 t_naive=-3.28 t_NW=-3.14 t_month=-3.61 yrs+=5/22
+ delay2 h 3  n=274674 after= 0.091 all= 0.205 | TIMING pooled=-0.114 perdate=-0.082 t_naive=-3.00 t_NW=-2.00 t_month=-2.10 yrs+=10/22 | EDGE=-0.092 t_naive=-4.41 t_NW=-3.32 t_month=-3.32 yrs+=4/22
+ delay2 h 5  n=274658 after= 0.164 all= 0.338 | TIMING pooled=-0.174 perdate=-0.113 t_naive=-3.31 t_NW=-1.80 t_month=-1.84 yrs+=11/22 | EDGE=-0.134 t_naive=-5.01 t_NW=-3.38 t_month=-3.15 yrs+=5/22
+ delay2 h10  n=274520 after= 0.398 all= 0.667 | TIMING pooled=-0.269 perdate=-0.179 t_naive=-3.72 t_NW=-1.51 t_month=-1.55 yrs+=11/22 | EDGE=-0.192 t_naive=-5.14 t_NW=-2.61 t_month=-2.58 yrs+=5/22
+ 2000-09  h5 d1 n= 46513 after= 0.012 all= 0.270 | TIMING pooled=-0.258 perdate=-0.218 t_naive=-2.40 t_NW=-1.26 t_month=-1.24 yrs+=2/5 | EDGE=-0.256 t_naive=-4.22 t_NW=-2.80 t_month=-2.43 yrs+=1/5
+ 2010-17  h5 d1 n=110829 after= 0.171 all= 0.384 | TIMING pooled=-0.212 perdate=-0.170 t_naive=-3.86 t_NW=-2.11 t_month=-2.22 yrs+=2/8 | EDGE=-0.163 t_naive=-5.18 t_NW=-3.56 t_month=-3.43 yrs+=2/8
+ 2018-26  h5 d1 n=117324 after= 0.098 all= 0.332 | TIMING pooled=-0.234 perdate=-0.075 t_naive=-1.39 t_NW=-0.79 t_month=-0.81 yrs+=5/9 | EDGE=-0.102 t_naive=-2.10 t_NW=-1.53 t_month=-1.60 yrs+=2/9
+ last5    h5 d1 n= 59971 after= 0.092 all= 0.262 | TIMING pooled=-0.170 perdate=-0.087 t_naive=-1.26 t_NW=-0.70 t_month=-0.74 yrs+=2/6 | EDGE=-0.083 t_naive=-1.45 t_NW=-0.97 t_month=-0.90 yrs+=1/6
+
+-- RSI14_70
+ delay1 h 1  n=185175 after= 0.003 all= 0.069 | TIMING pooled=-0.067 perdate=-0.037 t_naive=-2.22 t_NW=-2.24 t_month=-2.25 yrs+=8/22 | EDGE=-0.035 t_naive=-2.35 t_NW=-2.42 t_month=-2.66 yrs+=5/22
+ delay1 h 3  n=185169 after= 0.054 all= 0.205 | TIMING pooled=-0.152 perdate=-0.108 t_naive=-3.85 t_NW=-2.53 t_month=-2.41 yrs+=7/22 | EDGE=-0.097 t_naive=-4.03 t_NW=-2.73 t_month=-2.88 yrs+=5/22
+ delay1 h 5  n=185165 after= 0.135 all= 0.338 | TIMING pooled=-0.203 perdate=-0.154 t_naive=-4.16 t_NW=-2.15 t_month=-2.10 yrs+=8/22 | EDGE=-0.139 t_naive=-4.37 t_NW=-2.52 t_month=-2.60 yrs+=7/22
+ delay1 h10  n=185128 after= 0.415 all= 0.667 | TIMING pooled=-0.252 perdate=-0.187 t_naive=-3.75 t_NW=-1.41 t_month=-1.48 yrs+=8/22 | EDGE=-0.152 t_naive=-3.46 t_NW=-1.65 t_month=-1.69 yrs+=8/22
+ delay2 h 1  n=185171 after= 0.020 all= 0.070 | TIMING pooled=-0.050 perdate=-0.034 t_naive=-2.04 t_NW=-2.10 t_month=-2.05 yrs+=6/22 | EDGE=-0.027 t_naive=-1.93 t_NW=-1.92 t_month=-2.09 yrs+=7/22
+ delay2 h 3  n=185167 after= 0.093 all= 0.205 | TIMING pooled=-0.113 perdate=-0.104 t_naive=-3.69 t_NW=-2.38 t_month=-2.29 yrs+=8/22 | EDGE=-0.092 t_naive=-3.86 t_NW=-2.60 t_month=-2.69 yrs+=8/22
+ delay2 h 5  n=185163 after= 0.194 all= 0.338 | TIMING pooled=-0.144 perdate=-0.113 t_naive=-3.02 t_NW=-1.59 t_month=-1.56 yrs+=8/22 | EDGE=-0.099 t_naive=-2.99 t_NW=-1.75 t_month=-1.81 yrs+=9/22
+ delay2 h10  n=185117 after= 0.457 all= 0.667 | TIMING pooled=-0.210 perdate=-0.157 t_naive=-3.17 t_NW=-1.20 t_month=-1.25 yrs+=9/22 | EDGE=-0.112 t_naive=-2.62 t_NW=-1.23 t_month=-1.25 yrs+=7/22
+ 2000-09  h5 d1 n= 28593 after= 0.048 all= 0.270 | TIMING pooled=-0.222 perdate=-0.142 t_naive=-1.57 t_NW=-0.75 t_month=-0.73 yrs+=1/5 | EDGE=-0.187 t_naive=-2.66 t_NW=-1.41 t_month=-1.35 yrs+=2/5
+ 2010-17  h5 d1 n= 75905 after= 0.206 all= 0.384 | TIMING pooled=-0.178 perdate=-0.240 t_naive=-5.58 t_NW=-2.75 t_month=-2.90 yrs+=2/8 | EDGE=-0.232 t_naive=-6.72 t_NW=-4.04 t_month=-4.45 yrs+=1/8
+ 2018-26  h5 d1 n= 80667 after= 0.100 all= 0.332 | TIMING pooled=-0.232 perdate=-0.081 t_naive=-1.25 t_NW=-0.69 t_month=-0.65 yrs+=4/9 | EDGE=-0.032 t_naive=-0.52 t_NW=-0.31 t_month=-0.33 yrs+=4/9
+ last5    h5 d1 n= 42806 after= 0.201 all= 0.262 | TIMING pooled=-0.061 perdate=-0.088 t_naive=-1.05 t_NW=-0.56 t_month=-0.56 yrs+=3/6 | EDGE=-0.039 t_naive=-0.51 t_NW=-0.29 t_month=-0.28 yrs+=3/6
+
+-- LOW50
+ delay1 h 1  n=129313 after= 0.094 all= 0.069 | TIMING pooled= 0.025 perdate= 0.065 t_naive= 2.67 t_NW= 2.59 t_month= 3.00 yrs+=16/22 | EDGE= 0.065 t_naive= 3.66 t_NW= 3.69 t_month= 4.36 yrs+=20/22
+ delay1 h 3  n=129267 after= 0.439 all= 0.205 | TIMING pooled= 0.234 perdate= 0.140 t_naive= 3.23 t_NW= 2.05 t_month= 2.39 yrs+=16/22 | EDGE= 0.148 t_naive= 4.62 t_NW= 3.34 t_month= 3.71 yrs+=19/22
+ delay1 h 5  n=129096 after= 0.704 all= 0.338 | TIMING pooled= 0.366 perdate= 0.171 t_naive= 3.08 t_NW= 1.68 t_month= 1.91 yrs+=14/22 | EDGE= 0.191 t_naive= 4.68 t_NW= 3.14 t_month= 3.42 yrs+=19/22
+ delay1 h10  n=128930 after= 0.976 all= 0.667 | TIMING pooled= 0.309 perdate= 0.155 t_naive= 2.12 t_NW= 0.87 t_month= 0.93 yrs+=12/22 | EDGE= 0.189 t_naive= 3.63 t_NW= 2.09 t_month= 2.06 yrs+=14/22
+ delay2 h 1  n=129308 after= 0.180 all= 0.070 | TIMING pooled= 0.110 perdate= 0.050 t_naive= 2.13 t_NW= 2.02 t_month= 2.18 yrs+=16/22 | EDGE= 0.052 t_naive= 3.14 t_NW= 3.07 t_month= 2.99 yrs+=16/22
+ delay2 h 3  n=129165 after= 0.486 all= 0.205 | TIMING pooled= 0.280 perdate= 0.084 t_naive= 1.97 t_NW= 1.30 t_month= 1.54 yrs+=15/22 | EDGE= 0.096 t_naive= 3.11 t_NW= 2.33 t_month= 2.60 yrs+=17/22
+ delay2 h 5  n=129038 after= 0.646 all= 0.338 | TIMING pooled= 0.308 perdate= 0.124 t_naive= 2.19 t_NW= 1.25 t_month= 1.37 yrs+=13/22 | EDGE= 0.149 t_naive= 3.58 t_NW= 2.60 t_month= 2.66 yrs+=16/22
+ delay2 h10  n=128920 after= 1.002 all= 0.667 | TIMING pooled= 0.335 perdate= 0.107 t_naive= 1.46 t_NW= 0.61 t_month= 0.64 yrs+=11/22 | EDGE= 0.144 t_naive= 2.76 t_NW= 1.64 t_month= 1.57 yrs+=14/22
+ 2000-09  h5 d1 n= 29274 after= 0.787 all= 0.270 | TIMING pooled= 0.517 perdate= 0.379 t_naive= 2.87 t_NW= 1.46 t_month= 1.32 yrs+=4/5 | EDGE= 0.402 t_naive= 4.79 t_NW= 3.35 t_month= 2.99 yrs+=5/5
+ 2010-17  h5 d1 n= 39899 after= 0.906 all= 0.384 | TIMING pooled= 0.522 perdate= 0.115 t_naive= 1.68 t_NW= 0.95 t_month= 1.09 yrs+=5/8 | EDGE= 0.122 t_naive= 2.31 t_NW= 1.45 t_month= 1.56 yrs+=7/8
+ 2018-26  h5 d1 n= 59923 after= 0.529 all= 0.332 | TIMING pooled= 0.198 perdate= 0.111 t_naive= 1.13 t_NW= 0.63 t_month= 0.90 yrs+=5/9 | EDGE= 0.138 t_naive= 1.84 t_NW= 1.26 t_month= 1.53 yrs+=7/9
+ last5    h5 d1 n= 37523 after= 0.679 all= 0.262 | TIMING pooled= 0.416 perdate=-0.015 t_naive=-0.15 t_NW=-0.09 t_month=-0.10 yrs+=2/6 | EDGE=-0.026 t_naive=-0.37 t_NW=-0.26 t_month=-0.28 yrs+=3/6
+
+-- DIP_DN
+ delay1 h 1  n=134411 after= 0.100 all= 0.069 | TIMING pooled= 0.030 perdate= 0.061 t_naive= 2.56 t_NW= 2.39 t_month= 2.78 yrs+=18/22 | EDGE= 0.058 t_naive= 3.62 t_NW= 3.46 t_month= 3.84 yrs+=18/22
+ delay1 h 3  n=134318 after= 0.444 all= 0.205 | TIMING pooled= 0.239 perdate= 0.111 t_naive= 2.64 t_NW= 1.68 t_month= 1.89 yrs+=16/22 | EDGE= 0.115 t_naive= 3.98 t_NW= 2.81 t_month= 2.89 yrs+=18/22
+ delay1 h 5  n=134092 after= 0.653 all= 0.338 | TIMING pooled= 0.315 perdate= 0.153 t_naive= 2.84 t_NW= 1.57 t_month= 1.72 yrs+=16/22 | EDGE= 0.154 t_naive= 4.13 t_NW= 2.79 t_month= 2.98 yrs+=17/22
+ delay1 h10  n=133740 after= 0.879 all= 0.667 | TIMING pooled= 0.212 perdate= 0.124 t_naive= 1.77 t_NW= 0.72 t_month= 0.77 yrs+=13/22 | EDGE= 0.128 t_naive= 2.74 t_NW= 1.70 t_month= 1.75 yrs+=14/22
+ delay2 h 1  n=134404 after= 0.182 all= 0.070 | TIMING pooled= 0.112 perdate= 0.040 t_naive= 1.75 t_NW= 1.67 t_month= 1.84 yrs+=15/22 | EDGE= 0.044 t_naive= 3.03 t_NW= 2.81 t_month= 2.76 yrs+=16/22
+ delay2 h 3  n=134181 after= 0.466 all= 0.205 | TIMING pooled= 0.260 perdate= 0.064 t_naive= 1.49 t_NW= 0.99 t_month= 1.10 yrs+=15/22 | EDGE= 0.070 t_naive= 2.37 t_NW= 1.68 t_month= 1.76 yrs+=15/22
+ delay2 h 5  n=133980 after= 0.587 all= 0.338 | TIMING pooled= 0.248 perdate= 0.099 t_naive= 1.86 t_NW= 1.04 t_month= 1.13 yrs+=14/22 | EDGE= 0.105 t_naive= 2.90 t_NW= 2.03 t_month= 2.17 yrs+=16/22
+ delay2 h10  n=133709 after= 0.857 all= 0.667 | TIMING pooled= 0.190 perdate= 0.065 t_naive= 0.94 t_NW= 0.39 t_month= 0.41 yrs+=11/22 | EDGE= 0.073 t_naive= 1.60 t_NW= 0.98 t_month= 0.98 yrs+=12/22
+ 2000-09  h5 d1 n= 27898 after= 0.520 all= 0.270 | TIMING pooled= 0.250 perdate= 0.214 t_naive= 1.53 t_NW= 0.83 t_month= 0.73 yrs+=3/5 | EDGE= 0.203 t_naive= 2.47 t_NW= 1.91 t_month= 1.94 yrs+=4/5
+ 2010-17  h5 d1 n= 39624 after= 0.898 all= 0.384 | TIMING pooled= 0.515 perdate= 0.138 t_naive= 2.11 t_NW= 1.20 t_month= 1.27 yrs+=7/8 | EDGE= 0.133 t_naive= 2.87 t_NW= 1.98 t_month= 1.93 yrs+=7/8
+ 2018-26  h5 d1 n= 66570 after= 0.562 all= 0.332 | TIMING pooled= 0.230 perdate= 0.136 t_naive= 1.47 t_NW= 0.80 t_month= 1.07 yrs+=6/9 | EDGE= 0.148 t_naive= 2.21 t_NW= 1.41 t_month= 1.59 yrs+=6/9
+ last5    h5 d1 n= 42779 after= 0.565 all= 0.262 | TIMING pooled= 0.303 perdate=-0.011 t_naive=-0.12 t_NW=-0.07 t_month=-0.08 yrs+=3/6 | EDGE=-0.017 t_naive=-0.28 t_NW=-0.21 t_month=-0.22 yrs+=2/6
+
+===== commodities =====  (t_naive = dates treated as independent; t_NW = Newey-West; t_month = clustered by calendar month)
+
+-- DIP_DN
+ delay1 h 1  n= 14053 after= 0.057 all= 0.037 | TIMING pooled= 0.020 perdate= 0.025 t_naive= 0.98 t_NW= 0.97 t_month= 0.92 yrs+=14/27 | EDGE= 0.029 t_naive= 1.15 t_NW= 1.15 t_month= 1.11 yrs+=15/27
+ delay1 h 3  n= 14045 after= 0.238 all= 0.111 | TIMING pooled= 0.127 perdate= 0.158 t_naive= 3.50 t_NW= 2.42 t_month= 2.34 yrs+=17/27 | EDGE= 0.182 t_naive= 4.15 t_NW= 3.01 t_month= 3.03 yrs+=19/27
+ delay1 h 5  n= 14024 after= 0.387 all= 0.185 | TIMING pooled= 0.202 perdate= 0.243 t_naive= 4.20 t_NW= 2.54 t_month= 2.47 yrs+=17/27 | EDGE= 0.285 t_naive= 5.11 t_NW= 3.32 t_month= 3.36 yrs+=21/27
+ delay1 h10  n= 14013 after= 0.740 all= 0.363 | TIMING pooled= 0.377 perdate= 0.481 t_naive= 5.76 t_NW= 2.82 t_month= 2.79 yrs+=19/27 | EDGE= 0.584 t_naive= 7.28 t_NW= 4.22 t_month= 3.98 yrs+=23/27
+ delay2 h 1  n= 14051 after= 0.094 all= 0.037 | TIMING pooled= 0.057 perdate= 0.062 t_naive= 2.42 t_NW= 2.38 t_month= 2.39 yrs+=17/27 | EDGE= 0.071 t_naive= 2.80 t_NW= 2.86 t_month= 2.98 yrs+=16/27
+ delay2 h 3  n= 14032 after= 0.264 all= 0.111 | TIMING pooled= 0.152 perdate= 0.186 t_naive= 4.05 t_NW= 2.93 t_month= 2.93 yrs+=17/27 | EDGE= 0.217 t_naive= 4.87 t_NW= 3.74 t_month= 3.90 yrs+=21/27
+ delay2 h 5  n= 14023 after= 0.394 all= 0.184 | TIMING pooled= 0.210 perdate= 0.242 t_naive= 4.13 t_NW= 2.59 t_month= 2.54 yrs+=16/27 | EDGE= 0.289 t_naive= 5.13 t_NW= 3.46 t_month= 3.53 yrs+=22/27
+ delay2 h10  n= 14013 after= 0.744 all= 0.363 | TIMING pooled= 0.381 perdate= 0.510 t_naive= 6.05 t_NW= 3.01 t_month= 3.01 yrs+=19/27 | EDGE= 0.611 t_naive= 7.57 t_NW= 4.55 t_month= 4.28 yrs+=24/27
+ 2000-09  h5 d1 n=  3859 after= 0.551 all= 0.284 | TIMING pooled= 0.267 perdate= 0.342 t_naive= 2.85 t_NW= 1.71 t_month= 1.60 yrs+=5/10 | EDGE= 0.334 t_naive= 2.84 t_NW= 1.77 t_month= 1.74 yrs+=8/10
+ 2010-17  h5 d1 n=  5030 after= 0.072 all= 0.063 | TIMING pooled= 0.008 perdate= 0.001 t_naive= 0.02 t_NW= 0.01 t_month= 0.01 yrs+=4/8 | EDGE= 0.072 t_naive= 0.93 t_NW= 0.62 t_month= 0.65 yrs+=5/8
+ 2018-26  h5 d1 n=  5135 after= 0.572 all= 0.198 | TIMING pooled= 0.374 perdate= 0.363 t_naive= 3.89 t_NW= 2.42 t_month= 2.49 yrs+=7/9 | EDGE= 0.424 t_naive= 4.77 t_NW= 3.28 t_month= 3.50 yrs+=8/9
+ last5    h5 d1 n=  3056 after= 0.686 all= 0.136 | TIMING pooled= 0.549 perdate= 0.427 t_naive= 3.45 t_NW= 2.30 t_month= 2.39 yrs+=6/6 | EDGE= 0.475 t_naive= 3.93 t_NW= 2.69 t_month= 3.01 yrs+=6/6
+
+-- LOW50
+ delay1 h 1  n= 11905 after= 0.064 all= 0.037 | TIMING pooled= 0.026 perdate= 0.028 t_naive= 0.97 t_NW= 0.99 t_month= 0.96 yrs+=16/27 | EDGE= 0.031 t_naive= 1.11 t_NW= 1.16 t_month= 1.16 yrs+=16/27
+ delay1 h 3  n= 11897 after= 0.225 all= 0.111 | TIMING pooled= 0.114 perdate= 0.109 t_naive= 2.23 t_NW= 1.63 t_month= 1.53 yrs+=17/27 | EDGE= 0.114 t_naive= 2.40 t_NW= 1.83 t_month= 1.76 yrs+=15/27
+ delay1 h 5  n= 11881 after= 0.399 all= 0.185 | TIMING pooled= 0.214 perdate= 0.245 t_naive= 3.67 t_NW= 2.27 t_month= 2.17 yrs+=18/27 | EDGE= 0.262 t_naive= 4.08 t_NW= 2.64 t_month= 2.56 yrs+=17/27
+ delay1 h10  n= 11872 after= 0.738 all= 0.363 | TIMING pooled= 0.374 perdate= 0.549 t_naive= 5.60 t_NW= 2.70 t_month= 2.70 yrs+=18/27 | EDGE= 0.600 t_naive= 6.34 t_NW= 3.44 t_month= 3.34 yrs+=17/27
+ delay2 h 1  n= 11903 after= 0.098 all= 0.037 | TIMING pooled= 0.061 perdate= 0.049 t_naive= 1.79 t_NW= 1.84 t_month= 1.80 yrs+=15/27 | EDGE= 0.050 t_naive= 1.83 t_NW= 1.90 t_month= 1.88 yrs+=14/27
+ delay2 h 3  n= 11890 after= 0.256 all= 0.111 | TIMING pooled= 0.145 perdate= 0.141 t_naive= 2.79 t_NW= 2.04 t_month= 1.97 yrs+=16/27 | EDGE= 0.149 t_naive= 3.04 t_NW= 2.30 t_month= 2.24 yrs+=16/27
+ delay2 h 5  n= 11879 after= 0.412 all= 0.184 | TIMING pooled= 0.228 perdate= 0.280 t_naive= 4.06 t_NW= 2.56 t_month= 2.48 yrs+=17/27 | EDGE= 0.313 t_naive= 4.70 t_NW= 3.10 t_month= 3.06 yrs+=18/27
+ delay2 h10  n= 11871 after= 0.713 all= 0.363 | TIMING pooled= 0.350 perdate= 0.584 t_naive= 5.86 t_NW= 2.80 t_month= 2.84 yrs+=19/27 | EDGE= 0.631 t_naive= 6.55 t_NW= 3.51 t_month= 3.45 yrs+=18/27
+ 2000-09  h5 d1 n=  3770 after= 0.475 all= 0.284 | TIMING pooled= 0.192 perdate= 0.268 t_naive= 2.08 t_NW= 1.24 t_month= 1.18 yrs+=6/10 | EDGE= 0.250 t_naive= 1.99 t_NW= 1.23 t_month= 1.18 yrs+=6/10
+ 2010-17  h5 d1 n=  4139 after= 0.129 all= 0.063 | TIMING pooled= 0.066 perdate= 0.113 t_naive= 1.23 t_NW= 0.81 t_month= 0.79 yrs+=5/8 | EDGE= 0.137 t_naive= 1.53 t_NW= 1.10 t_month= 1.10 yrs+=5/8
+ 2018-26  h5 d1 n=  3972 after= 0.607 all= 0.198 | TIMING pooled= 0.409 perdate= 0.331 t_naive= 2.86 t_NW= 1.82 t_month= 1.74 yrs+=7/9 | EDGE= 0.390 t_naive= 3.55 t_NW= 2.33 t_month= 2.25 yrs+=6/9
+ last5    h5 d1 n=  2339 after= 0.703 all= 0.136 | TIMING pooled= 0.567 perdate= 0.255 t_naive= 1.57 t_NW= 1.04 t_month= 0.94 yrs+=5/6 | EDGE= 0.282 t_naive= 1.80 t_NW= 1.16 t_month= 1.07 yrs+=4/6
+
+-- RSI14_30
+ delay1 h 1  n=  8819 after= 0.061 all= 0.037 | TIMING pooled= 0.024 perdate= 0.044 t_naive= 1.26 t_NW= 1.25 t_month= 1.22 yrs+=16/27 | EDGE= 0.059 t_naive= 1.72 t_NW= 1.68 t_month= 1.69 yrs+=17/27
+ delay1 h 3  n=  8814 after= 0.188 all= 0.111 | TIMING pooled= 0.077 perdate= 0.150 t_naive= 2.57 t_NW= 1.62 t_month= 1.59 yrs+=17/27 | EDGE= 0.192 t_naive= 3.28 t_NW= 2.08 t_month= 2.06 yrs+=18/27
+ delay1 h 5  n=  8809 after= 0.317 all= 0.185 | TIMING pooled= 0.133 perdate= 0.226 t_naive= 2.98 t_NW= 1.56 t_month= 1.52 yrs+=17/27 | EDGE= 0.289 t_naive= 3.76 t_NW= 2.02 t_month= 1.96 yrs+=18/27
+ delay1 h10  n=  8799 after= 0.557 all= 0.363 | TIMING pooled= 0.193 perdate= 0.414 t_naive= 3.83 t_NW= 1.53 t_month= 1.55 yrs+=17/27 | EDGE= 0.555 t_naive= 5.06 t_NW= 2.12 t_month= 2.08 yrs+=17/27
+ delay2 h 1  n=  8818 after= 0.077 all= 0.037 | TIMING pooled= 0.040 perdate= 0.062 t_naive= 1.83 t_NW= 1.81 t_month= 1.81 yrs+=19/27 | EDGE= 0.078 t_naive= 2.32 t_NW= 2.25 t_month= 2.28 yrs+=17/27
+ delay2 h 3  n=  8811 after= 0.203 all= 0.111 | TIMING pooled= 0.091 perdate= 0.140 t_naive= 2.42 t_NW= 1.56 t_month= 1.53 yrs+=17/27 | EDGE= 0.177 t_naive= 3.05 t_NW= 1.98 t_month= 1.94 yrs+=17/27
+ delay2 h 5  n=  8807 after= 0.304 all= 0.184 | TIMING pooled= 0.120 perdate= 0.224 t_naive= 2.98 t_NW= 1.58 t_month= 1.56 yrs+=17/27 | EDGE= 0.284 t_naive= 3.74 t_NW= 2.05 t_month= 1.98 yrs+=16/27
+ delay2 h10  n=  8798 after= 0.517 all= 0.363 | TIMING pooled= 0.154 perdate= 0.380 t_naive= 3.54 t_NW= 1.41 t_month= 1.44 yrs+=16/27 | EDGE= 0.527 t_naive= 4.83 t_NW= 2.02 t_month= 1.99 yrs+=18/27
+ 2000-09  h5 d1 n=  2473 after= 0.361 all= 0.284 | TIMING pooled= 0.077 perdate= 0.147 t_naive= 0.89 t_NW= 0.46 t_month= 0.44 yrs+=5/10 | EDGE= 0.266 t_naive= 1.58 t_NW= 0.83 t_month= 0.79 yrs+=4/10
+ 2010-17  h5 d1 n=  3269 after=-0.005 all= 0.063 | TIMING pooled=-0.069 perdate= 0.029 t_naive= 0.31 t_NW= 0.17 t_month= 0.17 yrs+=5/8 | EDGE=-0.025 t_naive=-0.26 t_NW=-0.14 t_month=-0.14 yrs+=5/8
+ 2018-26  h5 d1 n=  3067 after= 0.626 all= 0.198 | TIMING pooled= 0.429 perdate= 0.500 t_naive= 3.94 t_NW= 2.12 t_month= 2.10 yrs+=7/9 | EDGE= 0.612 t_naive= 4.87 t_NW= 2.72 t_month= 2.69 yrs+=9/9
+ last5    h5 d1 n=  1606 after= 0.722 all= 0.136 | TIMING pooled= 0.586 perdate= 0.453 t_naive= 2.76 t_NW= 1.60 t_month= 1.50 yrs+=5/5 | EDGE= 0.524 t_naive= 3.13 t_NW= 1.88 t_month= 1.85 yrs+=5/5
+
+-- HIGH50
+ delay1 h 1  n= 15947 after= 0.013 all= 0.037 | TIMING pooled=-0.024 perdate=-0.044 t_naive=-1.89 t_NW=-1.94 t_month=-1.93 yrs+=11/27 | EDGE=-0.054 t_naive=-2.29 t_NW=-2.34 t_month=-2.32 yrs+=10/27
+ delay1 h 3  n= 15945 after= 0.035 all= 0.111 | TIMING pooled=-0.076 perdate=-0.092 t_naive=-2.32 t_NW=-1.64 t_month=-1.60 yrs+=12/27 | EDGE=-0.128 t_naive=-3.25 t_NW=-2.34 t_month=-2.30 yrs+=9/27
+ delay1 h 5  n= 15944 after= 0.047 all= 0.185 | TIMING pooled=-0.138 perdate=-0.135 t_naive=-2.69 t_NW=-1.66 t_month=-1.67 yrs+=13/27 | EDGE=-0.200 t_naive=-4.09 t_NW=-2.59 t_month=-2.63 yrs+=10/27
+ delay1 h10  n= 15939 after= 0.212 all= 0.363 | TIMING pooled=-0.152 perdate=-0.269 t_naive=-3.89 t_NW=-1.79 t_month=-1.89 yrs+=11/27 | EDGE=-0.357 t_naive=-5.31 t_NW=-2.75 t_month=-2.88 yrs+=10/27
+ delay2 h 1  n= 15946 after= 0.013 all= 0.037 | TIMING pooled=-0.024 perdate=-0.022 t_naive=-0.96 t_NW=-0.98 t_month=-0.99 yrs+=12/27 | EDGE=-0.035 t_naive=-1.51 t_NW=-1.56 t_month=-1.57 yrs+=10/27
+ delay2 h 3  n= 15945 after= 0.032 all= 0.111 | TIMING pooled=-0.080 perdate=-0.073 t_naive=-1.83 t_NW=-1.36 t_month=-1.36 yrs+=12/27 | EDGE=-0.114 t_naive=-2.93 t_NW=-2.21 t_month=-2.24 yrs+=11/27
+ delay2 h 5  n= 15942 after= 0.047 all= 0.184 | TIMING pooled=-0.137 perdate=-0.119 t_naive=-2.43 t_NW=-1.53 t_month=-1.54 yrs+=12/27 | EDGE=-0.179 t_naive=-3.75 t_NW=-2.45 t_month=-2.51 yrs+=8/27
+ delay2 h10  n= 15937 after= 0.249 all= 0.363 | TIMING pooled=-0.114 perdate=-0.228 t_naive=-3.28 t_NW=-1.55 t_month=-1.63 yrs+=10/27 | EDGE=-0.320 t_naive=-4.72 t_NW=-2.56 t_month=-2.65 yrs+=7/27
+ 2000-09  h5 d1 n=  5632 after= 0.161 all= 0.284 | TIMING pooled=-0.123 perdate=-0.091 t_naive=-0.94 t_NW=-0.55 t_month=-0.55 yrs+=6/10 | EDGE=-0.191 t_naive=-2.02 t_NW=-1.22 t_month=-1.22 yrs+=4/10
+ 2010-17  h5 d1 n=  4410 after=-0.043 all= 0.063 | TIMING pooled=-0.106 perdate=-0.055 t_naive=-0.71 t_NW=-0.47 t_month=-0.48 yrs+=4/8 | EDGE=-0.102 t_naive=-1.35 t_NW=-0.86 t_month=-0.91 yrs+=3/8
+ 2018-26  h5 d1 n=  5902 after= 0.006 all= 0.198 | TIMING pooled=-0.192 perdate=-0.251 t_naive=-3.14 t_NW=-2.00 t_month=-2.01 yrs+=2/9 | EDGE=-0.285 t_naive=-3.62 t_NW=-2.44 t_month=-2.46 yrs+=3/9
+ last5    h5 d1 n=  2796 after=-0.199 all= 0.136 | TIMING pooled=-0.335 perdate=-0.459 t_naive=-3.51 t_NW=-2.26 t_month=-2.29 yrs+=1/6 | EDGE=-0.484 t_naive=-3.89 t_NW=-2.61 t_month=-2.62 yrs+=1/6
+
+-- DIP
+ delay1 h 1  n= 22963 after= 0.062 all= 0.037 | TIMING pooled= 0.025 perdate= 0.032 t_naive= 1.59 t_NW= 1.54 t_month= 1.39 yrs+=15/27 | EDGE= 0.034 t_naive= 1.68 t_NW= 1.65 t_month= 1.53 yrs+=14/27
+ delay1 h 3  n= 22952 after= 0.189 all= 0.111 | TIMING pooled= 0.078 perdate= 0.124 t_naive= 3.36 t_NW= 2.34 t_month= 2.20 yrs+=19/27 | EDGE= 0.123 t_naive= 3.43 t_NW= 2.58 t_month= 2.56 yrs+=17/27
+ delay1 h 5  n= 22928 after= 0.301 all= 0.185 | TIMING pooled= 0.116 perdate= 0.170 t_naive= 3.61 t_NW= 2.13 t_month= 2.03 yrs+=17/27 | EDGE= 0.172 t_naive= 3.81 t_NW= 2.52 t_month= 2.49 yrs+=17/27
+ delay1 h10  n= 22912 after= 0.578 all= 0.363 | TIMING pooled= 0.215 perdate= 0.300 t_naive= 4.40 t_NW= 2.16 t_month= 2.15 yrs+=18/27 | EDGE= 0.325 t_naive= 5.01 t_NW= 3.06 t_month= 2.96 yrs+=17/27
+ delay2 h 1  n= 22960 after= 0.062 all= 0.037 | TIMING pooled= 0.025 perdate= 0.041 t_naive= 1.88 t_NW= 1.85 t_month= 1.88 yrs+=16/27 | EDGE= 0.037 t_naive= 1.70 t_NW= 1.74 t_month= 1.85 yrs+=16/27
+ delay2 h 3  n= 22937 after= 0.197 all= 0.111 | TIMING pooled= 0.085 perdate= 0.132 t_naive= 3.46 t_NW= 2.48 t_month= 2.42 yrs+=19/27 | EDGE= 0.133 t_naive= 3.58 t_NW= 2.81 t_month= 2.88 yrs+=18/27
+ delay2 h 5  n= 22925 after= 0.286 all= 0.184 | TIMING pooled= 0.101 perdate= 0.152 t_naive= 3.23 t_NW= 1.96 t_month= 1.89 yrs+=18/27 | EDGE= 0.161 t_naive= 3.53 t_NW= 2.41 t_month= 2.42 yrs+=19/27
+ delay2 h10  n= 22911 after= 0.554 all= 0.363 | TIMING pooled= 0.191 perdate= 0.275 t_naive= 4.04 t_NW= 2.00 t_month= 2.04 yrs+=19/27 | EDGE= 0.297 t_naive= 4.57 t_NW= 2.85 t_month= 2.82 yrs+=17/27
+ 2000-09  h5 d1 n=  7379 after= 0.523 all= 0.284 | TIMING pooled= 0.239 perdate= 0.323 t_naive= 3.64 t_NW= 2.09 t_month= 1.93 yrs+=9/10 | EDGE= 0.315 t_naive= 3.61 t_NW= 2.23 t_month= 2.20 yrs+=8/10
+ 2010-17  h5 d1 n=  7503 after=-0.021 all= 0.063 | TIMING pooled=-0.085 perdate=-0.120 t_naive=-1.64 t_NW=-1.09 t_month=-1.03 yrs+=4/8 | EDGE=-0.095 t_naive=-1.37 t_NW=-1.05 t_month=-1.04 yrs+=2/8
+ 2018-26  h5 d1 n=  8046 after= 0.397 all= 0.198 | TIMING pooled= 0.199 perdate= 0.251 t_naive= 3.24 t_NW= 1.94 t_month= 1.96 yrs+=6/9 | EDGE= 0.256 t_naive= 3.50 t_NW= 2.46 t_month= 2.46 yrs+=7/9
+ last5    h5 d1 n=  4660 after= 0.476 all= 0.136 | TIMING pooled= 0.340 perdate= 0.371 t_naive= 3.57 t_NW= 2.20 t_month= 2.24 yrs+=6/6 | EDGE= 0.353 t_naive= 3.45 t_NW= 2.32 t_month= 2.37 yrs+=6/6
+
+===== crypto =====  (t_naive = dates treated as independent; t_NW = Newey-West; t_month = clustered by calendar month)
+
+-- DIP
+ delay1 h 1  n=  3101 after= 0.291 all= 0.205 | TIMING pooled= 0.086 perdate= 0.035 t_naive= 0.21 t_NW= 0.25 t_month= 0.24 yrs+=8/13 | EDGE= 0.028 t_naive= 0.26 t_NW= 0.32 t_month= 0.35 yrs+=6/10
+ delay1 h 3  n=  3101 after= 0.383 all= 0.606 | TIMING pooled=-0.223 perdate=-0.253 t_naive=-1.01 t_NW=-0.88 t_month=-0.86 yrs+=7/13 | EDGE=-0.032 t_naive=-0.18 t_NW=-0.14 t_month=-0.15 yrs+=5/10
+ delay1 h 5  n=  3101 after= 0.498 all= 1.037 | TIMING pooled=-0.538 perdate=-0.620 t_naive=-2.01 t_NW=-1.41 t_month=-1.39 yrs+=4/13 | EDGE=-0.272 t_naive=-1.17 t_NW=-0.72 t_month=-0.82 yrs+=5/10
+ delay1 h10  n=  3089 after= 1.799 all= 2.186 | TIMING pooled=-0.387 perdate=-0.975 t_naive=-2.23 t_NW=-1.28 t_month=-1.30 yrs+=4/13 | EDGE=-0.437 t_naive=-1.23 t_NW=-0.90 t_month=-0.84 yrs+=6/10
+ delay2 h 1  n=  3101 after= 0.102 all= 0.206 | TIMING pooled=-0.104 perdate=-0.196 t_naive=-1.29 t_NW=-1.60 t_month=-1.68 yrs+=5/13 | EDGE=-0.011 t_naive=-0.11 t_NW=-0.11 t_month=-0.11 yrs+=6/10
+ delay2 h 3  n=  3101 after= 0.230 all= 0.607 | TIMING pooled=-0.377 perdate=-0.349 t_naive=-1.52 t_NW=-1.24 t_month=-1.29 yrs+=5/13 | EDGE=-0.163 t_naive=-0.94 t_NW=-0.62 t_month=-0.72 yrs+=5/10
+ delay2 h 5  n=  3101 after= 0.713 all= 1.038 | TIMING pooled=-0.325 perdate=-0.718 t_naive=-2.40 t_NW=-1.59 t_month=-1.64 yrs+=5/13 | EDGE=-0.156 t_naive=-0.63 t_NW=-0.47 t_month=-0.44 yrs+=5/10
+ delay2 h10  n=  3086 after= 1.666 all= 2.186 | TIMING pooled=-0.520 perdate=-1.071 t_naive=-2.51 t_NW=-1.37 t_month=-1.40 yrs+=4/13 | EDGE=-0.617 t_naive=-1.73 t_NW=-1.16 t_month=-1.11 yrs+=4/10
+/home/claude/qlab/runs/research/checker413/lib2.py:15: RuntimeWarning: Mean of empty slice
+  allm = np.nanmean(Fv.values)
+/home/claude/qlab/runs/research/checker413/lib2.py:17: RuntimeWarning: Mean of empty slice
+  return (a - allm).dropna(), (a - Fv.where((~s) & ok).mean(axis=1)).dropna(), int(s.values.sum()), np.nanmean(Fv.where(s).values), allm
+ 2000-09  h5 d1 n=0 (too few)
+ 2010-17  h5 d1 n=100 (too few)
+ 2018-26  h5 d1 n=  3001 after= 0.409 all= 0.973 | TIMING pooled=-0.564 perdate=-0.867 t_naive=-2.73 t_NW=-1.95 t_month=-1.86 yrs+=2/9 | EDGE=-0.380 t_naive=-1.71 t_NW=-1.04 t_month=-1.17 yrs+=4/9
+ last5    h5 d1 n=  2250 after= 0.493 all= 0.146 | TIMING pooled= 0.347 perdate= 0.167 t_naive= 0.48 t_NW= 0.33 t_month= 0.34 yrs+=3/6 | EDGE= 0.147 t_naive= 0.69 t_NW= 0.46 t_month= 0.47 yrs+=5/6
+
+-- RUN
+ delay1 h 1  n=  3630 after= 0.659 all= 0.205 | TIMING pooled= 0.454 perdate= 0.133 t_naive= 1.00 t_NW= 0.99 t_month= 0.92 yrs+=7/13 | EDGE=-0.006 t_naive=-0.04 t_NW=-0.04 t_month=-0.05 yrs+=4/10
+ delay1 h 3  n=  3626 after= 1.556 all= 0.606 | TIMING pooled= 0.950 perdate= 0.523 t_naive= 2.19 t_NW= 1.31 t_month= 1.29 yrs+=8/13 | EDGE= 0.308 t_naive= 1.30 t_NW= 1.08 t_month= 1.18 yrs+=6/10
+ delay1 h 5  n=  3625 after= 2.438 all= 1.037 | TIMING pooled= 1.401 perdate= 0.948 t_naive= 2.89 t_NW= 1.47 t_month= 1.52 yrs+=8/13 | EDGE= 0.527 t_naive= 1.56 t_NW= 1.32 t_month= 1.50 yrs+=6/10
+ delay1 h10  n=  3625 after= 4.591 all= 2.186 | TIMING pooled= 2.405 perdate= 1.660 t_naive= 3.37 t_NW= 1.29 t_month= 1.41 yrs+=7/13 | EDGE= 0.521 t_naive= 1.11 t_NW= 0.81 t_month= 0.77 yrs+=5/10
+ delay2 h 1  n=  3629 after= 0.540 all= 0.206 | TIMING pooled= 0.334 perdate= 0.231 t_naive= 1.72 t_NW= 1.45 t_month= 1.27 yrs+=8/13 | EDGE= 0.226 t_naive= 1.79 t_NW= 1.68 t_month= 1.71 yrs+=6/10
+ delay2 h 3  n=  3625 after= 1.350 all= 0.607 | TIMING pooled= 0.743 perdate= 0.636 t_naive= 2.56 t_NW= 1.61 t_month= 1.63 yrs+=9/13 | EDGE= 0.514 t_naive= 2.00 t_NW= 1.83 t_month= 2.03 yrs+=6/10
+ delay2 h 5  n=  3625 after= 2.055 all= 1.038 | TIMING pooled= 1.018 perdate= 0.827 t_naive= 2.59 t_NW= 1.30 t_month= 1.34 yrs+=7/13 | EDGE= 0.479 t_naive= 1.50 t_NW= 1.20 t_month= 1.23 yrs+=5/10
+ delay2 h10  n=  3625 after= 4.181 all= 2.186 | TIMING pooled= 1.995 perdate= 1.544 t_naive= 3.16 t_NW= 1.21 t_month= 1.33 yrs+=7/13 | EDGE= 0.407 t_naive= 0.86 t_NW= 0.61 t_month= 0.59 yrs+=6/10
+/home/claude/qlab/runs/research/checker413/lib2.py:15: RuntimeWarning: Mean of empty slice
+  allm = np.nanmean(Fv.values)
+/home/claude/qlab/runs/research/checker413/lib2.py:17: RuntimeWarning: Mean of empty slice
+  return (a - allm).dropna(), (a - Fv.where((~s) & ok).mean(axis=1)).dropna(), int(s.values.sum()), np.nanmean(Fv.where(s).values), allm
+ 2000-09  h5 d1 n=0 (too few)
+ 2010-17  h5 d1 n=255 (too few)
+ 2018-26  h5 d1 n=  3370 after= 2.345 all= 0.973 | TIMING pooled= 1.373 perdate= 0.675 t_naive= 1.81 t_NW= 0.91 t_month= 0.92 yrs+=4/9 | EDGE= 0.434 t_naive= 1.35 t_NW= 1.11 t_month= 1.23 yrs+=5/9
+ last5    h5 d1 n=  2204 after= 0.637 all= 0.146 | TIMING pooled= 0.491 perdate=-0.317 t_naive=-0.92 t_NW=-0.49 t_month=-0.43 yrs+=2/6 | EDGE=-0.326 t_naive=-1.35 t_NW=-1.18 t_month=-1.20 yrs+=1/6
+
+-- HIGH50
+ delay1 h 1  n=  2025 after= 1.073 all= 0.205 | TIMING pooled= 0.868 perdate= 0.529 t_naive= 2.86 t_NW= 2.89 t_month= 2.83 yrs+=10/13 | EDGE= 0.059 t_naive= 0.29 t_NW= 0.32 t_month= 0.35 yrs+=7/10
+ delay1 h 3  n=  2025 after= 2.708 all= 0.606 | TIMING pooled= 2.101 perdate= 1.650 t_naive= 5.04 t_NW= 3.17 t_month= 3.21 yrs+=9/13 | EDGE= 0.702 t_naive= 2.04 t_NW= 1.70 t_month= 1.98 yrs+=8/10
+ delay1 h 5  n=  2025 after= 4.217 all= 1.037 | TIMING pooled= 3.180 perdate= 2.627 t_naive= 6.03 t_NW= 3.11 t_month= 3.27 yrs+=9/13 | EDGE= 0.783 t_naive= 1.63 t_NW= 1.34 t_month= 1.57 yrs+=6/10
+ delay1 h10  n=  2025 after= 7.502 all= 2.186 | TIMING pooled= 5.316 perdate= 4.630 t_naive= 6.80 t_NW= 2.77 t_month= 2.99 yrs+=8/13 | EDGE= 0.862 t_naive= 1.23 t_NW= 0.87 t_month= 0.86 yrs+=4/10
+ delay2 h 1  n=  2025 after= 0.851 all= 0.206 | TIMING pooled= 0.645 perdate= 0.684 t_naive= 3.57 t_NW= 3.34 t_month= 3.11 yrs+=11/13 | EDGE= 0.491 t_naive= 2.53 t_NW= 2.55 t_month= 2.77 yrs+=8/10
+ delay2 h 3  n=  2025 after= 2.332 all= 0.607 | TIMING pooled= 1.725 perdate= 1.556 t_naive= 4.84 t_NW= 3.01 t_month= 3.06 yrs+=10/13 | EDGE= 0.558 t_naive= 1.58 t_NW= 1.41 t_month= 1.61 yrs+=8/10
+ delay2 h 5  n=  2025 after= 3.755 all= 1.038 | TIMING pooled= 2.718 perdate= 2.472 t_naive= 5.73 t_NW= 2.89 t_month= 3.05 yrs+=9/13 | EDGE= 0.880 t_naive= 1.85 t_NW= 1.65 t_month= 1.77 yrs+=6/10
+ delay2 h10  n=  2025 after= 6.588 all= 2.186 | TIMING pooled= 4.402 perdate= 4.165 t_naive= 6.17 t_NW= 2.52 t_month= 2.67 yrs+=8/13 | EDGE= 0.483 t_naive= 0.68 t_NW= 0.51 t_month= 0.47 yrs+=4/10
+/home/claude/qlab/runs/research/checker413/lib2.py:15: RuntimeWarning: Mean of empty slice
+  allm = np.nanmean(Fv.values)
+/home/claude/qlab/runs/research/checker413/lib2.py:17: RuntimeWarning: Mean of empty slice
+  return (a - allm).dropna(), (a - Fv.where((~s) & ok).mean(axis=1)).dropna(), int(s.values.sum()), np.nanmean(Fv.where(s).values), allm
+ 2000-09  h5 d1 n=0 (too few)
+ 2010-17  h5 d1 n=168 (too few)
+ 2018-26  h5 d1 n=  1857 after= 4.144 all= 0.973 | TIMING pooled= 3.171 perdate= 2.394 t_naive= 4.84 t_NW= 2.50 t_month= 2.54 yrs+=6/9 | EDGE= 0.625 t_naive= 1.37 t_NW= 1.14 t_month= 1.26 yrs+=5/9
+ last5    h5 d1 n=  1089 after= 1.446 all= 0.146 | TIMING pooled= 1.300 perdate= 0.830 t_naive= 1.68 t_NW= 1.03 t_month= 0.82 yrs+=3/5 | EDGE=-0.049 t_naive=-0.11 t_NW=-0.09 t_month=-0.10 yrs+=2/5
+
+-- LOW50
+ delay1 h 1  n=  1550 after= 0.221 all= 0.205 | TIMING pooled= 0.016 perdate=-0.060 t_naive=-0.24 t_NW=-0.27 t_month=-0.26 yrs+=9/13 | EDGE=-0.039 t_naive=-0.29 t_NW=-0.30 t_month=-0.32 yrs+=4/9
+ delay1 h 3  n=  1549 after= 0.309 all= 0.606 | TIMING pooled=-0.298 perdate=-0.408 t_naive=-1.03 t_NW=-0.85 t_month=-0.85 yrs+=9/13 | EDGE= 0.186 t_naive= 0.73 t_NW= 0.58 t_month= 0.51 yrs+=5/9
+ delay1 h 5  n=  1549 after= 0.386 all= 1.037 | TIMING pooled=-0.650 perdate=-0.613 t_naive=-1.32 t_NW=-0.87 t_month=-0.89 yrs+=8/13 | EDGE= 0.082 t_naive= 0.26 t_NW= 0.21 t_month= 0.17 yrs+=6/9
+ delay1 h10  n=  1538 after= 1.179 all= 2.186 | TIMING pooled=-1.007 perdate=-0.746 t_naive=-1.17 t_NW=-0.57 t_month=-0.58 yrs+=7/13 | EDGE=-0.197 t_naive=-0.54 t_NW=-0.34 t_month=-0.30 yrs+=3/9
+ delay2 h 1  n=  1549 after= 0.141 all= 0.206 | TIMING pooled=-0.065 perdate=-0.231 t_naive=-0.95 t_NW=-1.12 t_month=-1.29 yrs+=7/13 | EDGE= 0.078 t_naive= 0.54 t_NW= 0.58 t_month= 0.52 yrs+=5/9
+ delay2 h 3  n=  1549 after= 0.203 all= 0.607 | TIMING pooled=-0.404 perdate=-0.259 t_naive=-0.72 t_NW=-0.57 t_month=-0.62 yrs+=6/13 | EDGE= 0.156 t_naive= 0.64 t_NW= 0.54 t_month= 0.47 yrs+=5/9
+ delay2 h 5  n=  1549 after= 0.388 all= 1.038 | TIMING pooled=-0.649 perdate=-0.520 t_naive=-1.17 t_NW=-0.81 t_month=-0.78 yrs+=7/13 | EDGE= 0.069 t_naive= 0.22 t_NW= 0.18 t_month= 0.14 yrs+=6/9
+ delay2 h10  n=  1534 after= 1.131 all= 2.186 | TIMING pooled=-1.055 perdate=-0.626 t_naive=-0.97 t_NW=-0.48 t_month=-0.48 yrs+=6/13 | EDGE=-0.060 t_naive=-0.15 t_NW=-0.10 t_month=-0.09 yrs+=3/9
+/home/claude/qlab/runs/research/checker413/lib2.py:15: RuntimeWarning: Mean of empty slice
+  allm = np.nanmean(Fv.values)
+/home/claude/qlab/runs/research/checker413/lib2.py:17: RuntimeWarning: Mean of empty slice
+  return (a - allm).dropna(), (a - Fv.where((~s) & ok).mean(axis=1)).dropna(), int(s.values.sum()), np.nanmean(Fv.where(s).values), allm
+ 2000-09  h5 d1 n=0 (too few)
+ 2010-17  h5 d1 n=15 (too few)
+ 2018-26  h5 d1 n=  1534 after= 0.326 all= 0.973 | TIMING pooled=-0.646 perdate=-0.716 t_naive=-1.54 t_NW=-0.99 t_month=-1.03 yrs+=5/9 | EDGE= 0.082 t_naive= 0.26 t_NW= 0.21 t_month= 0.17 yrs+=6/9
+ last5    h5 d1 n=  1264 after=-0.025 all= 0.146 | TIMING pooled=-0.171 perdate=-0.201 t_naive=-0.45 t_NW=-0.35 t_month=-0.33 yrs+=2/6 | EDGE= 0.173 t_naive= 0.72 t_NW= 0.65 t_month= 0.65 yrs+=4/6

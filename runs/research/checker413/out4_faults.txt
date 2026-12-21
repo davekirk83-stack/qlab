@@ -1,0 +1,111 @@
+# COMMODITIES: top-1% |daily move| days removed from ...
+ DIP_DN    outcomes only  n= 14024 after= 0.196 all= 0.175 | TIMING pooled= 0.021 perdate= 0.022 t_naive= 0.48 t_NW= 0.30 t_month= 0.30 yrs+=14/27 | EDGE= 0.053 t_naive= 1.20 t_NW= 0.79 t_month= 0.81 yrs+=12/27
+           signals only   n= 13858 after= 0.264 all= 0.185 | TIMING pooled= 0.079 perdate= 0.086 t_naive= 1.52 t_NW= 0.93 t_month= 0.94 yrs+=15/27 | EDGE= 0.116 t_naive= 2.16 t_NW= 1.47 t_month= 1.53 yrs+=16/27
+ LOW50     outcomes only  n= 11881 after= 0.190 all= 0.175 | TIMING pooled= 0.016 perdate=-0.005 t_naive=-0.10 t_NW=-0.06 t_month=-0.06 yrs+=15/27 | EDGE= 0.002 t_naive= 0.04 t_NW= 0.02 t_month= 0.02 yrs+=14/27
+           signals only   n= 12247 after= 0.300 all= 0.185 | TIMING pooled= 0.116 perdate= 0.149 t_naive= 2.34 t_NW= 1.39 t_month= 1.38 yrs+=17/27 | EDGE= 0.162 t_naive= 2.68 t_NW= 1.72 t_month= 1.71 yrs+=16/27
+ HIGH50    outcomes only  n= 15944 after= 0.249 all= 0.175 | TIMING pooled= 0.074 perdate= 0.084 t_naive= 2.03 t_NW= 1.26 t_month= 1.27 yrs+=16/27 | EDGE= 0.043 t_naive= 1.08 t_NW= 0.69 t_month= 0.70 yrs+=12/27
+           signals only   n= 16610 after= 0.072 all= 0.185 | TIMING pooled=-0.113 perdate=-0.098 t_naive=-1.91 t_NW=-1.14 t_month=-1.11 yrs+=10/27 | EDGE=-0.153 t_naive=-3.07 t_NW=-1.95 t_month=-1.95 yrs+=8/27
+ share of DIP_DN signal days that are themselves a top-1% day: 2.5% (all days 1.0%); of LOW50: 3.0%; of HIGH50: 2.0%
+ DIP_DN    avg contribution of top-1% days inside the outcome window: after signal +0.198%  all days +0.005%   | mean big-day move ON the signal day -9.94%
+ LOW50     avg contribution of top-1% days inside the outcome window: after signal +0.223%  all days +0.005%   | mean big-day move ON the signal day -10.09%
+ HIGH50    avg contribution of top-1% days inside the outcome window: after signal -0.198%  all days +0.005%   | mean big-day move ON the signal day +10.19%
+
+## COMMODITIES de-staled (zero-change bars dropped)
+ DIP_DN    n= 13262 after= 0.343 all= 0.188 | TIMING pooled= 0.156 perdate= 0.175 t_naive= 3.13 t_NW= 1.98 t_month= 1.93 yrs+=18/27 | EDGE= 0.214 t_naive= 3.98 t_NW= 2.75 t_month= 2.80 yrs+=19/27
+ LOW50     n= 11362 after= 0.360 all= 0.188 | TIMING pooled= 0.173 perdate= 0.205 t_naive= 3.03 t_NW= 1.97 t_month= 1.91 yrs+=18/27 | EDGE= 0.212 t_naive= 3.27 t_NW= 2.29 t_month= 2.23 yrs+=15/27
+ HIGH50    n= 15187 after= 0.056 all= 0.188 | TIMING pooled=-0.132 perdate=-0.129 t_naive=-2.47 t_NW=-1.64 t_month=-1.64 yrs+=12/27 | EDGE=-0.192 t_naive=-3.78 t_NW=-2.64 t_month=-2.67 yrs+=9/27
+
+# INDICES. ASX file: 6806 rows; 48% stamped 12:00 UTC or later (carry previous date); duplicate dates after normalising (rows silently dropped): 0; weekend-dated rows: 627
+ zero-return share per index: AEX 0.1%  ASX 0.1%  CAC 0.0%  DAX 0.0%  DJI 0.0%  FTSE 0.1%  HSI 0.0%  IBEX 0.1%  KOSPI 0.1%  N225 0.0%  NDX 0.0%  RUT 0.1%  SMI 0.1%  SPX 0.1%  STOXX50 0.1%  TSX 0.1%
+ rows per index: AEX 6885  ASX 6806  CAC 6882  DAX 6838  DJI 6771  FTSE 6802  HSI 6634  IBEX 6850  KOSPI 6630  N225 6592  NDX 6771  RUT 6771  SMI 6760  SPX 6771  STOXX50 4935  TSX 6763
+
+## INDICES as claimed
+ DIP       n= 11967 after= 0.347 all= 0.122 | TIMING pooled= 0.225 perdate= 0.161 t_naive= 2.92 t_NW= 1.75 t_month= 1.84 yrs+=18/27 | EDGE= 0.069 t_naive= 2.07 t_NW= 1.81 t_month= 1.75 yrs+=19/27
+ DIP_DN    n=  6139 after= 0.432 all= 0.122 | TIMING pooled= 0.310 perdate= 0.217 t_naive= 2.60 t_NW= 1.55 t_month= 1.68 yrs+=20/27 | EDGE= 0.091 t_naive= 1.88 t_NW= 1.48 t_month= 1.57 yrs+=17/27
+ LOW50     n=  5494 after= 0.544 all= 0.122 | TIMING pooled= 0.422 perdate= 0.255 t_naive= 2.61 t_NW= 1.53 t_month= 1.70 yrs+=21/27 | EDGE= 0.250 t_naive= 4.35 t_NW= 4.09 t_month= 4.21 yrs+=25/27
+ RSI14_30  n=  2989 after= 0.626 all= 0.122 | TIMING pooled= 0.505 perdate= 0.517 t_naive= 3.66 t_NW= 2.13 t_month= 2.32 yrs+=22/27 | EDGE= 0.304 t_naive= 3.57 t_NW= 2.68 t_month= 2.40 yrs+=20/27
+ HIGH50    n= 12963 after= 0.036 all= 0.122 | TIMING pooled=-0.085 perdate=-0.013 t_naive=-0.41 t_NW=-0.24 t_month=-0.23 yrs+=13/27 | EDGE= 0.041 t_naive= 1.78 t_NW= 1.27 t_month= 1.20 yrs+=14/27
+
+## INDICES with ASX dates corrected (+1 day on late-stamped rows)
+ DIP       n= 11967 after= 0.347 all= 0.122 | TIMING pooled= 0.225 perdate= 0.159 t_naive= 2.86 t_NW= 1.77 t_month= 1.84 yrs+=19/27 | EDGE= 0.061 t_naive= 1.82 t_NW= 1.59 t_month= 1.52 yrs+=18/27
+ DIP_DN    n=  6139 after= 0.432 all= 0.122 | TIMING pooled= 0.310 perdate= 0.221 t_naive= 2.64 t_NW= 1.62 t_month= 1.72 yrs+=20/27 | EDGE= 0.089 t_naive= 1.84 t_NW= 1.44 t_month= 1.51 yrs+=18/27
+ LOW50     n=  5494 after= 0.544 all= 0.122 | TIMING pooled= 0.422 perdate= 0.250 t_naive= 2.54 t_NW= 1.56 t_month= 1.67 yrs+=21/27 | EDGE= 0.245 t_naive= 4.26 t_NW= 4.09 t_month= 4.15 yrs+=25/27
+ RSI14_30  n=  2989 after= 0.626 all= 0.122 | TIMING pooled= 0.505 perdate= 0.517 t_naive= 3.68 t_NW= 2.28 t_month= 2.48 yrs+=22/27 | EDGE= 0.299 t_naive= 3.56 t_NW= 2.60 t_month= 2.38 yrs+=22/27
+ HIGH50    n= 12963 after= 0.036 all= 0.122 | TIMING pooled=-0.085 perdate=-0.016 t_naive=-0.52 t_NW=-0.30 t_month=-0.28 yrs+=14/27 | EDGE= 0.037 t_naive= 1.64 t_NW= 1.16 t_month= 1.10 yrs+=14/27
+
+## INDICES without ASX
+ DIP       n= 11217 after= 0.353 all= 0.123 | TIMING pooled= 0.230 perdate= 0.179 t_naive= 3.09 t_NW= 1.91 t_month= 1.99 yrs+=22/27 | EDGE= 0.074 t_naive= 2.14 t_NW= 1.92 t_month= 1.85 yrs+=19/27
+ DIP_DN    n=  5780 after= 0.436 all= 0.123 | TIMING pooled= 0.313 perdate= 0.222 t_naive= 2.56 t_NW= 1.57 t_month= 1.68 yrs+=20/27 | EDGE= 0.086 t_naive= 1.72 t_NW= 1.39 t_month= 1.46 yrs+=17/27
+ LOW50     n=  5172 after= 0.560 all= 0.123 | TIMING pooled= 0.437 perdate= 0.272 t_naive= 2.64 t_NW= 1.65 t_month= 1.77 yrs+=21/27 | EDGE= 0.227 t_naive= 3.73 t_NW= 3.57 t_month= 3.63 yrs+=24/27
+ RSI14_30  n=  2808 after= 0.651 all= 0.123 | TIMING pooled= 0.528 perdate= 0.536 t_naive= 3.63 t_NW= 2.24 t_month= 2.42 yrs+=22/27 | EDGE= 0.314 t_naive= 3.54 t_NW= 2.57 t_month= 2.34 yrs+=20/27
+ HIGH50    n= 12146 after= 0.039 all= 0.123 | TIMING pooled=-0.084 perdate=-0.009 t_naive=-0.26 t_NW=-0.16 t_month=-0.15 yrs+=14/27 | EDGE= 0.052 t_naive= 2.18 t_NW= 1.57 t_month= 1.51 yrs+=14/27
+
+## INDICES de-staled
+ DIP       n= 11944 after= 0.347 all= 0.122 | TIMING pooled= 0.225 perdate= 0.161 t_naive= 2.91 t_NW= 1.73 t_month= 1.83 yrs+=18/27 | EDGE= 0.069 t_naive= 2.06 t_NW= 1.80 t_month= 1.73 yrs+=19/27
+ DIP_DN    n=  6127 after= 0.430 all= 0.122 | TIMING pooled= 0.308 perdate= 0.217 t_naive= 2.59 t_NW= 1.54 t_month= 1.67 yrs+=21/27 | EDGE= 0.092 t_naive= 1.90 t_NW= 1.49 t_month= 1.57 yrs+=17/27
+ LOW50     n=  5490 after= 0.546 all= 0.122 | TIMING pooled= 0.424 perdate= 0.257 t_naive= 2.63 t_NW= 1.54 t_month= 1.71 yrs+=21/27 | EDGE= 0.253 t_naive= 4.40 t_NW= 4.15 t_month= 4.28 yrs+=25/27
+ RSI14_30  n=  2981 after= 0.631 all= 0.122 | TIMING pooled= 0.510 perdate= 0.520 t_naive= 3.68 t_NW= 2.14 t_month= 2.33 yrs+=22/27 | EDGE= 0.308 t_naive= 3.63 t_NW= 2.70 t_month= 2.44 yrs+=20/27
+ HIGH50    n= 12946 after= 0.036 all= 0.122 | TIMING pooled=-0.086 perdate=-0.013 t_naive=-0.41 t_NW=-0.24 t_month=-0.22 yrs+=13/27 | EDGE= 0.041 t_naive= 1.77 t_NW= 1.26 t_month= 1.20 yrs+=14/27
+
+## INDICES: US only (SPX NDX DJI RUT)
+ DIP       n=  2823 after= 0.417 all= 0.171 | TIMING pooled= 0.246 perdate= 0.224 t_naive= 2.36 t_NW= 1.70 t_month= 1.78 yrs+=20/27 | EDGE= 0.036 t_naive= 0.65 t_NW= 0.57 t_month= 0.54 yrs+=16/27
+ DIP_DN    n=  1241 after= 0.391 all= 0.171 | TIMING pooled= 0.220 perdate= 0.164 t_naive= 0.93 t_NW= 0.71 t_month= 0.73 yrs+=18/25 | EDGE= 0.032 t_naive= 0.35 t_NW= 0.27 t_month= 0.29 yrs+=12/25
+ LOW50     n=  1352 after= 0.601 all= 0.171 | TIMING pooled= 0.430 perdate= 0.262 t_naive= 1.44 t_NW= 1.13 t_month= 1.04 yrs+=18/26 | EDGE= 0.014 t_naive= 0.14 t_NW= 0.14 t_month= 0.13 yrs+=13/26
+ RSI14_30  n=   595 after= 0.726 all= 0.171 | TIMING pooled= 0.555 perdate= 0.326 t_naive= 1.09 t_NW= 0.87 t_month= 0.90 yrs+=18/25 | EDGE= 0.102 t_naive= 0.53 t_NW= 0.25 t_month= 0.24 yrs+=15/25
+ HIGH50    n=  3752 after=-0.009 all= 0.171 | TIMING pooled=-0.180 perdate=-0.137 t_naive=-3.23 t_NW=-2.25 t_month=-2.08 yrs+=7/27 | EDGE=-0.020 t_naive=-0.61 t_NW=-0.46 t_month=-0.45 yrs+=16/27
+
+## INDICES: ex-US 12
+ DIP       n=  9144 after= 0.325 all= 0.105 | TIMING pooled= 0.221 perdate= 0.178 t_naive= 3.06 t_NW= 1.83 t_month= 1.95 yrs+=21/27 | EDGE= 0.085 t_naive= 2.28 t_NW= 2.02 t_month= 1.95 yrs+=16/27
+ DIP_DN    n=  4898 after= 0.442 all= 0.105 | TIMING pooled= 0.338 perdate= 0.237 t_naive= 2.72 t_NW= 1.63 t_month= 1.77 yrs+=21/27 | EDGE= 0.132 t_naive= 2.54 t_NW= 1.96 t_month= 2.08 yrs+=16/27
+ LOW50     n=  4142 after= 0.526 all= 0.105 | TIMING pooled= 0.421 perdate= 0.326 t_naive= 3.14 t_NW= 1.84 t_month= 2.06 yrs+=23/27 | EDGE= 0.292 t_naive= 4.55 t_NW= 4.39 t_month= 4.32 yrs+=23/27
+ RSI14_30  n=  2394 after= 0.602 all= 0.105 | TIMING pooled= 0.497 perdate= 0.515 t_naive= 3.49 t_NW= 2.04 t_month= 2.23 yrs+=23/27 | EDGE= 0.314 t_naive= 3.55 t_NW= 2.67 t_month= 2.57 yrs+=23/27
+ HIGH50    n=  9211 after= 0.055 all= 0.105 | TIMING pooled=-0.050 perdate= 0.020 t_naive= 0.60 t_NW= 0.36 t_month= 0.33 yrs+=14/27 | EDGE= 0.062 t_naive= 2.33 t_NW= 1.71 t_month= 1.60 yrs+=14/27
+
+# SHARES. price files: 500; of them current S&P members: 490; ex-members with prices: 1; not in membership file at all: 9
+ 2005-06-30: members then 496; with a price file 220 (44%); price files trading that day 384, of which members then 210
+ 2008-06-30: members then 497; with a price file 243 (49%); price files trading that day 413, of which members then 238
+ 2012-06-29: members then 498; with a price file 287 (58%); price files trading that day 439, of which members then 283
+ 2016-06-30: members then 505; with a price file 331 (66%); price files trading that day 465, of which members then 327
+ 2020-06-30: members then 505; with a price file 396 (78%); price files trading that day 485, of which members then 396
+ 2024-06-28: members then 503; with a price file 452 (90%); price files trading that day 500, of which members then 452
+ all-days average 5d move by period (annualised): 2005-2009: 0.270% (14.6%/yr)  2010-2017: 0.384% (21.3%/yr)  2018-2026: 0.332% (18.2%/yr)  2022-2026: 0.264% (14.2%/yr)
+ S&P 500 price index over the same span: nan%/yr (plus ~2% dividends)
+
+## SHARES as claimed (today's list, whole history)
+ DIP       n=284203 after= 0.567 all= 0.338 | TIMING pooled= 0.229 perdate= 0.103 t_naive= 2.32 t_NW= 1.23 t_month= 1.37 yrs+=16/22 | EDGE= 0.119 t_naive= 4.44 t_NW= 2.85 t_month= 3.16 yrs+=18/22
+ DIP_DN    n=134092 after= 0.653 all= 0.338 | TIMING pooled= 0.315 perdate= 0.153 t_naive= 2.84 t_NW= 1.57 t_month= 1.72 yrs+=16/22 | EDGE= 0.154 t_naive= 4.13 t_NW= 2.79 t_month= 2.98 yrs+=17/22
+ LOW50     n=129096 after= 0.704 all= 0.338 | TIMING pooled= 0.366 perdate= 0.171 t_naive= 3.08 t_NW= 1.68 t_month= 1.91 yrs+=14/22 | EDGE= 0.191 t_naive= 4.68 t_NW= 3.14 t_month= 3.42 yrs+=19/22
+ RUN       n=388375 after= 0.152 all= 0.338 | TIMING pooled=-0.186 perdate=-0.115 t_naive=-3.33 t_NW=-1.83 t_month=-1.77 yrs+=11/22 | EDGE=-0.139 t_naive=-5.18 t_NW=-3.56 t_month=-4.29 yrs+=7/22
+ HIGH50    n=274666 after= 0.113 all= 0.338 | TIMING pooled=-0.225 perdate=-0.142 t_naive=-4.17 t_NW=-2.29 t_month=-2.33 yrs+=11/22 | EDGE=-0.158 t_naive=-5.95 t_NW=-4.16 t_month=-4.05 yrs+=5/22
+ RSI14_70  n=185165 after= 0.135 all= 0.338 | TIMING pooled=-0.203 perdate=-0.154 t_naive=-4.16 t_NW=-2.15 t_month=-2.10 yrs+=8/22 | EDGE=-0.139 t_naive=-4.37 t_NW=-2.52 t_month=-2.60 yrs+=7/22
+
+## SHARES, only days on which the share was an S&P member at the time (still survivors only)
+ DIP       n=206954 after= 0.485 all= 0.288 | TIMING pooled= 0.197 perdate= 0.050 t_naive= 1.09 t_NW= 0.60 t_month= 0.68 yrs+=12/22 | EDGE= 0.055 t_naive= 1.90 t_NW= 1.27 t_month= 1.47 yrs+=14/22
+ DIP_DN    n=101687 after= 0.576 all= 0.288 | TIMING pooled= 0.287 perdate= 0.075 t_naive= 1.33 t_NW= 0.76 t_month= 0.85 yrs+=15/22 | EDGE= 0.078 t_naive= 1.98 t_NW= 1.39 t_month= 1.56 yrs+=13/22
+ LOW50     n= 96077 after= 0.606 all= 0.288 | TIMING pooled= 0.318 perdate= 0.054 t_naive= 0.94 t_NW= 0.55 t_month= 0.60 yrs+=13/22 | EDGE= 0.075 t_naive= 1.82 t_NW= 1.34 t_month= 1.37 yrs+=15/22
+ RUN       n=279787 after= 0.111 all= 0.288 | TIMING pooled=-0.177 perdate=-0.089 t_naive=-2.71 t_NW=-1.55 t_month=-1.48 yrs+=9/22 | EDGE=-0.111 t_naive=-4.85 t_NW=-3.14 t_month=-3.21 yrs+=7/22
+ HIGH50    n=197190 after= 0.065 all= 0.288 | TIMING pooled=-0.223 perdate=-0.123 t_naive=-3.70 t_NW=-2.12 t_month=-2.21 yrs+=9/22 | EDGE=-0.116 t_naive=-4.48 t_NW=-3.21 t_month=-3.14 yrs+=3/22
+ RSI14_70  n=128798 after= 0.076 all= 0.288 | TIMING pooled=-0.212 perdate=-0.153 t_naive=-4.48 t_NW=-2.43 t_month=-2.53 yrs+=9/22 | EDGE=-0.136 t_naive=-4.58 t_NW=-2.62 t_month=-2.59 yrs+=5/22
+
+## SHARES, only days BEFORE the share was in the index (chosen with hindsight: known to have grown into it)
+ DIP       n= 77249 after= 0.787 all= 0.474 | TIMING pooled= 0.314 perdate= 0.270 t_naive= 4.68 t_NW= 2.65 t_month= 2.81 yrs+=17/22 | EDGE= 0.196 t_naive= 4.58 t_NW= 3.43 t_month= 3.44 yrs+=19/22
+ DIP_DN    n= 32405 after= 0.894 all= 0.474 | TIMING pooled= 0.421 perdate= 0.357 t_naive= 4.81 t_NW= 2.77 t_month= 2.98 yrs+=18/22 | EDGE= 0.265 t_naive= 4.58 t_NW= 3.21 t_month= 3.23 yrs+=18/22
+ LOW50     n= 33019 after= 0.988 all= 0.474 | TIMING pooled= 0.515 perdate= 0.363 t_naive= 4.85 t_NW= 2.80 t_month= 2.99 yrs+=17/22 | EDGE= 0.319 t_naive= 5.30 t_NW= 3.65 t_month= 3.70 yrs+=18/22
+ RUN       n=108588 after= 0.256 all= 0.474 | TIMING pooled=-0.217 perdate=-0.049 t_naive=-1.02 t_NW=-0.58 t_month=-0.56 yrs+=11/22 | EDGE=-0.159 t_naive=-3.79 t_NW=-2.67 t_month=-2.87 yrs+=4/22
+ HIGH50    n= 77476 after= 0.235 all= 0.474 | TIMING pooled=-0.239 perdate=-0.105 t_naive=-2.17 t_NW=-1.25 t_month=-1.20 yrs+=8/22 | EDGE=-0.182 t_naive=-4.51 t_NW=-3.33 t_month=-3.23 yrs+=4/22
+ RSI14_70  n= 56367 after= 0.270 all= 0.474 | TIMING pooled=-0.204 perdate=-0.057 t_naive=-1.07 t_NW=-0.54 t_month=-0.52 yrs+=7/22 | EDGE=-0.113 t_naive=-2.47 t_NW=-1.45 t_month=-1.39 yrs+=5/22
+
+ zero-return share, shares: 0.93%; shares with >5% zero-return days: ['AMCR', 'FERG', 'SW']; |daily move|>50%: 35 bars
+
+## SHARES de-staled
+ DIP       n=277255 after= 0.570 all= 0.341 | TIMING pooled= 0.229 perdate= 0.095 t_naive= 2.09 t_NW= 1.12 t_month= 1.21 yrs+=14/22 | EDGE= 0.104 t_naive= 3.87 t_NW= 2.55 t_month= 2.76 yrs+=14/22
+ RUN       n=379566 after= 0.155 all= 0.341 | TIMING pooled=-0.186 perdate=-0.079 t_naive=-2.27 t_NW=-1.27 t_month=-1.21 yrs+=12/22 | EDGE=-0.091 t_naive=-3.55 t_NW=-2.44 t_month=-2.95 yrs+=7/22
+ HIGH50    n=270145 after= 0.111 all= 0.341 | TIMING pooled=-0.230 perdate=-0.124 t_naive=-3.63 t_NW=-2.00 t_month=-2.04 yrs+=10/22 | EDGE=-0.138 t_naive=-5.23 t_NW=-3.65 t_month=-3.54 yrs+=5/22
+
+## SHARES, outcomes capped at +/-25%
+ DIP       n=284203 after= 0.544 all= 0.328 | TIMING pooled= 0.216 perdate= 0.095 t_naive= 2.35 t_NW= 1.23 t_month= 1.33 yrs+=16/22 | EDGE= 0.109 t_naive= 4.71 t_NW= 3.08 t_month= 3.26 yrs+=19/22
+ DIP_DN    n=134092 after= 0.608 all= 0.328 | TIMING pooled= 0.280 perdate= 0.139 t_naive= 2.88 t_NW= 1.53 t_month= 1.66 yrs+=16/22 | EDGE= 0.137 t_naive= 4.41 t_NW= 2.95 t_month= 3.10 yrs+=17/22
+ LOW50     n=129096 after= 0.659 all= 0.328 | TIMING pooled= 0.330 perdate= 0.160 t_naive= 3.22 t_NW= 1.72 t_month= 1.88 yrs+=13/22 | EDGE= 0.177 t_naive= 5.13 t_NW= 3.40 t_month= 3.52 yrs+=19/22
+ RUN       n=388375 after= 0.144 all= 0.328 | TIMING pooled=-0.185 perdate=-0.116 t_naive=-3.44 t_NW=-1.86 t_month=-1.81 yrs+=11/22 | EDGE=-0.138 t_naive=-5.50 t_NW=-3.72 t_month=-4.36 yrs+=7/22
+ HIGH50    n=274666 after= 0.106 all= 0.328 | TIMING pooled=-0.222 perdate=-0.137 t_naive=-4.09 t_NW=-2.25 t_month=-2.29 yrs+=11/22 | EDGE=-0.154 t_naive=-5.97 t_NW=-4.19 t_month=-4.08 yrs+=5/22
+ RSI14_70  n=185165 after= 0.126 all= 0.328 | TIMING pooled=-0.203 perdate=-0.153 t_naive=-4.26 t_NW=-2.20 t_month=-2.17 yrs+=8/22 | EDGE=-0.141 t_naive=-4.60 t_NW=-2.64 t_month=-2.72 yrs+=8/22

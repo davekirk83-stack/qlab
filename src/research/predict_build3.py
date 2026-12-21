@@ -42,9 +42,13 @@ for cls, mk in U.items():
         up = (x.fwd > 0).mean(); ok = bool(abs(t) > 3 and max((yr > 0).mean(), (yr < 0).mean()) >= 2 / 3 and np.sign(l5) == np.sign(dd.mean()))
         res.append(dict(cls=cls, signal=s, n=len(x), after=100 * x.fwd.mean(), alldays=100 * allm, edge=100 * dd.mean(), t=t, yrs=f"{int((np.sign(yr)==np.sign(dd.mean())).sum())}/{len(yr)}", last5=100 * l5, up=100 * up, working=ok, timing_edge=100 * te, timing_t=tt, timing_yrs=f"{int((np.sign(ya)==np.sign(te)).sum())}/{len(ya)}", timing_last5=100 * tl5, timing_working=tok))
         if ok or tok: work[(cls, s)] = 100 * (te if tok else dd.mean())
+    # Independent check (doc 413, 21 Dec): only these survive its fault tests and are shown; the rest stay on the scorecard, not in the scan.
+    SHOW = {("indices", "RSI14_30"): "oversold - bounce more likely (low confidence)", ("indices", "LOW50"): "oversold - bounce more likely (low confidence)",
+            ("shares", "RUN"): "overbought - do not chase (lags other shares; too small to trade)", ("shares", "HIGH50"): "overbought - do not chase (lags other shares; too small to trade)"}
+    work = {k: v for k, v in work.items() if k in SHOW}
     for (c_, s), e in work.items():
         if c_ == cls:
-            for _, r in last[last[s]].iterrows(): today.append(dict(cls=cls, mkt=r.mkt, date=str(r.date.date()), signal=s, edge_5d=round(e, 2), calls="UP" if e > 0 else "DOWN"))
+            for _, r in last[last[s]].iterrows(): today.append(dict(cls=cls, mkt=r.mkt, date=str(r.date.date()), signal=s, edge_5d=round(e, 2), calls=SHOW[(cls, s)]))
 R = pd.DataFrame(res); pd.set_option("display.width", 250); print(R.round(2).to_string(index=False)); R.round(3).to_csv("runs/predict/build3_scorecard.csv", index=False)
 T = pd.DataFrame(today)
 with open("runs/predict/scan_latest.md", "w") as f:
