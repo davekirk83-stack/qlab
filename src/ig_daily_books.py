@@ -55,7 +55,9 @@ MKT = {   # name: (yahoo ticker, IG spread-bet epic, group)
 LOCAL = {"US500": "SPX", "NQ": "NDX", "WALLST": "DJI", "GOLD": "GOLD", "DAX": "DAX", "FTSE": "FTSE"}   # data_daily/ names (offline check)
 IDX = ["US500", "NQ", "WALLST", "DAX", "FTSE"]
 US_IDX = {"US500", "NQ", "WALLST"}   # move almost in step: one of them at a time (doc 254)
-BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"], "TPS": IDX + ["GOLD"], "TOM": IDX + ["GOLD"], "SANTA": IDX, "HALLO": IDX,
+BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"],
+         "RSI4D": ["NQ", "US500"],   # RSI4D = the RSI4 dip trade when the close is BELOW the 200-day (doc 414, 21 Dec: S&P+Nasdaq 2000-26 +46bp a trade, positive in all three periods; RSI4 skips these): DEMO ONLY - not in config/live_pot.json
+         "TPS": IDX + ["GOLD"], "TOM": IDX + ["GOLD"], "SANTA": IDX, "HALLO": IDX,
          "TPSS": IDX,   # TPSS = TPS SHORT ladder, only while the US 500 is below its 200-day (doc 221, DK 11:21: demo only)
          "LBS": IDX,    # LBS = dormant long-bear breakdown short (doc 222, DK 11:33: demo only) — wakes only in an established long bear
          "INS": ["US500"],   # INS = insurance short at each new ALL-TIME closing high of the US 500 (doc 223, DK 11:42: demo, 0.5% risk)
@@ -101,12 +103,12 @@ def entries(d, name):
     th4 = float(os.environ.get("IG_RSI4_TH", "25"))   # DK 15 Nov 08:19: run BOTH — RSI4 (< 25) and RSI4L (< 35) side by side (10y: £87/yr vs £35)
     tht = float(os.environ.get("IG_TPS_TH", "30" if os.environ.get("IG_DAILY_LOOSE") == "1" else "25"))
     two = os.environ.get("IG_TPS_CLOSES", "1" if os.environ.get("IG_DAILY_LOOSE") == "1" else "2") == "2"
-    return {"RSI4": up & (d.r4 < th4), "RSI4L": up & (d.r4 < float(os.environ.get("IG_RSI4L_TH", "35"))),
+    return {"RSI4": up & (d.r4 < th4), "RSI4D": (d.close < d.ma200) & (d.r4 < 25), "RSI4L": up & (d.r4 < float(os.environ.get("IG_RSI4L_TH", "35"))),
             "TPS": up & (d.r2 < tht) & ((d.r2.shift(1) < tht) if two else True),
             "TOM": bme, "SANTA": santa,
             "HALLO": bme & pd.Series(np.isin(nxt, [11, 12, 1, 2, 3, 4]), index=t)}[name]
-STOP_ATR = {"RSI4": 3, "RSI4L": 3, "TOM": 5, "SANTA": 5, "HALLO": 8, "USCL": 2}
-MAXD = {"BBD": 60, "TT": 1, "CON": 30, "ONF": 1, "IBS": 5, "S3": 10, "RSI4": 10, "RSI4L": 10, "TPS": 30, "TOM": 3, "SANTA": 7, "HALLO": 21, "TPSS": 30, "LBS": 60, "INS": 60}
+STOP_ATR = {"RSI4": 3, "RSI4D": 3, "RSI4L": 3, "TOM": 5, "SANTA": 5, "HALLO": 8, "USCL": 2}
+MAXD = {"BBD": 60, "TT": 1, "CON": 30, "ONF": 1, "IBS": 5, "S3": 10, "RSI4": 10, "RSI4D": 10, "RSI4L": 10, "TPS": 30, "TOM": 3, "SANTA": 7, "HALLO": 21, "TPSS": 30, "LBS": 60, "INS": 60}
 
 # ------------------------------------------------------------------ data
 def yahoo(tk):
@@ -281,7 +283,7 @@ def gex_negative():
         if (_pd.Timestamp.utcnow().tz_localize(None) - _pd.Timestamp(g.date.iloc[-1])).days <= 5: _GEX = float(g.gex.iloc[-1]) < 0
     except Exception as e: log("gex read:", e)
     return _GEX
-DIP_BOOKS = ("RSI4", "RSI4L", "TPS")
+DIP_BOOKS = ("RSI4", "RSI4L", "TPS", "RSI4D")
 
 def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=None, extra=None, want=None, risk=None, side=1, limit_pts=None):
     want = size if want is None else want
@@ -306,8 +308,8 @@ def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=No
         want = size   # live: the stake placed is the stake counted
     # 22 Nov (doc 254): live 17-19 Nov TPS held US 500 AND Wall Street together = the same bet twice; Wall Street at minimum stake lost
     # £16-19 a trade, 15x the US 500 legs. Rules: one US index market at a time across all books; no Wall Street for TPS under a £1,000 pot.
-    if name in US_IDX and book not in ("CON", "TT", "BBD"):   # CON (demo measurement book) neither blocks nor is blocked by the one-US-index rule
-        other = sorted({q["market"] for q in s["pos"] if q["market"] in US_IDX and q["market"] != name and q["book"] not in ("CON", "TT", "BBD")})
+    if name in US_IDX and book not in ("CON", "TT", "BBD", "RSI4D"):   # CON (demo measurement book) neither blocks nor is blocked by the one-US-index rule
+        other = sorted({q["market"] for q in s["pos"] if q["market"] in US_IDX and q["market"] != name and q["book"] not in ("CON", "TT", "BBD", "RSI4D")})
         if other: log(f"SKIP {book} {name}: already holding {', '.join(other)} (one US index at a time)"); return None
     if book == "TPS" and name == "WALLST" and (s.get("pot_now", START_EQ) if LIVE else s["eq"]) < 1000:
         log(f"SKIP TPS WALLST: minimum stake too big for a pot under £1,000"); return None
@@ -348,7 +350,7 @@ def tps_check(ig, s, hist_fn=None):
             except Exception: log("TPS stop close failed:", traceback.format_exc())
 
 # ------------------------------------------------------------------ jobs
-OPEN_BOOKS = ("RSI4", "RSI4L", "TPS")            # price-based signals: decided on the FINAL daily close, traded at the next open (doc 206 review)
+OPEN_BOOKS = ("RSI4", "RSI4L", "TPS", "RSI4D")            # price-based signals: decided on the FINAL daily close, traded at the next open (doc 206 review)
 CLOSE_BOOKS = ("TOM", "SANTA", "HALLO")  # date-based signals (known in advance): traded about 20 min before the close
 TPS_RUNGS = int(L.C.get("tps_rungs", 4)) if LIVE else 4   # doc 216: 3 rungs keeps ~77% of the profit, halves the worst loss
 IDX_RISK_CAP = L.IDX_CAP if LIVE else 0.06   # total risk on the five equity indices at once (they move together: ~2-3 independent bets)
@@ -536,7 +538,7 @@ def job_open(ig, s, group, hist_fn):
                 close_pos(ig, s, p, mid, "next cash open (overnight hold done)", day.date())
             for p in [p for p in s["pos"] if p["market"] == name and p["book"] in OPEN_BOOKS + ("TPSS", "LBS", "INS")]:
                 p["days"] = int((d.index >= pd.Timestamp(p["entered"])).sum()); why = None
-                if p["book"] in ("RSI4", "RSI4L", "RSI2") and b.r4 > 55: why = "RSI(4) > 55"
+                if p["book"] in ("RSI4", "RSI4L", "RSI2", "RSI4D") and b.r4 > 55: why = "RSI(4) > 55"
                 if p["book"] == "TPS":
                     rungs = [q for q in s["pos"] if q["book"] == "TPS" and q["market"] == name]
                     avg = sum(q["entry_ig"] * q["size"] for q in rungs) / sum(q["size"] for q in rungs)
@@ -605,7 +607,7 @@ def job_open(ig, s, group, hist_fn):
                     log(f"INS {name}: new all-time closing high {b.close:.1f} (previous {ref:.1f}) — insurance short, stop {sp_} pts")
                     open_pos(ig, s, "INS", name, epic, sz, mid, k, stop_pts=sp_, want=w, risk=w * sp_, side=-1, limit_pts=round(3.0 * atr_ig, 1), extra={"atr_ig": float(atr_ig)})
             for bk in OPEN_BOOKS:
-                if bear: break
+                if bear and bk != "RSI4D": continue   # the long dip books sit out while the US 500 is below its 200-day; RSI4D (demo) exists to trade exactly then (doc 414)
                 if bk not in BOOKS or name not in BOOKS[bk] or any(q["book"] == bk and q["market"] == name for q in s["pos"]): continue
                 if not bool(entries(d, bk).iloc[-1]): continue
                 mn = ig.min_size(epic)
