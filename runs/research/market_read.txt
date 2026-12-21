@@ -1,0 +1,123 @@
+
+================ STOCKS (S&P 500): train 2000-2012, test 2013-2026; 21 votes ================
+   vote T above 200d       train t +1.54 (kept) | test t (in the frozen direction) -1.32
+   vote T 50 above 200     train t +1.70 (kept) | test t (in the frozen direction) -1.01
+   vote T MACD             train t +0.36 (kept) | test t (in the frozen direction) -0.81
+   vote S RSI14            train t +1.04 (kept, few train days) | test t (in the frozen direction) +1.41
+   vote S Bollinger        train t +1.36 (kept, few train days) | test t (in the frozen direction) +2.34
+   vote T 12m return       train t +1.63 (kept) | test t (in the frozen direction) -1.24
+   vote T 3m return        train t +0.46 (kept) | test t (in the frozen direction) -1.85
+   vote T near 52w high    train t +0.58 (kept) | test t (in the frozen direction) -2.02
+   vote S RSI2             train t +1.24 (kept) | test t (in the frozen direction) +1.89
+   vote S 5d move          train t +1.26 (kept) | test t (in the frozen direction) +0.12
+   vote F VIX level        train t +0.91 (kept) | test t (in the frozen direction) +2.61
+   vote F VIX term         train t -0.82 (kept, few train days) | test t (in the frozen direction) +2.61
+   vote F VIX v 20d        train t +0.02 (kept) | test t (in the frozen direction) -0.82
+   vote B above 200d       train t +0.81 (kept) | test t (in the frozen direction) -2.08
+   vote B washout          train t +0.07 (kept, few train days) | test t (in the frozen direction) +2.31
+   vote B thrust           train t -0.56 (kept, few train days) | test t (in the frozen direction) +0.58
+   vote M credit           train t +0.33 (kept) | test t (in the frozen direction) -0.22
+   vote M curve            train t -0.78 (FLIPPED) | test t (in the frozen direction) +0.67
+   vote M 10y yield        train t -0.67 (FLIPPED) | test t (in the frozen direction) -1.46
+   vote M liquidity        train t -1.11 (FLIPPED) | test t (in the frozen direction) -2.32
+   vote M season           train t +1.32 (kept) | test t (in the frozen direction) -0.65
+
+   ALL (every vote)                   TRAIN: month t +1.87, week t +1.51 | bullish 48% of days -> next month +0.5% (up 64%) | neutral 6% -> +0.8% | bearish 46% -> -0.3% (up 52%) | halves True | held only when bullish +3.2%/yr Sharpe 0.36 worst -17% v always held +2.3% 0.11 -57%
+   ALL (every vote)                   TEST : month t -1.99, week t -1.02 | bullish 78% of days -> next month +0.8% (up 67%) | neutral 5% -> +0.6% | bearish 17% -> +2.3% (up 69%) | halves False | held only when bullish +9.5%/yr Sharpe 0.82 worst -18% v always held +13.1% 0.77 -34%
+
+   KINDS (average per kind, summed)   TRAIN: month t +2.04, week t +1.69 | bullish 52% of days -> next month +0.6% (up 63%) | neutral 1% -> +0.7% | bearish 47% -> -0.4% (up 53%) | halves True | held only when bullish +3.5%/yr Sharpe 0.32 worst -24% v always held +2.3% 0.11 -57%
+   KINDS (average per kind, summed)   TEST : month t -1.55, week t -0.32 | bullish 77% of days -> next month +0.8% (up 67%) | neutral 0% -> +1.6% | bearish 22% -> +1.7% (up 68%) | halves False | held only when bullish +10.1%/yr Sharpe 0.82 worst -19% v always held +13.1% 0.77 -34%
+
+   TOP5 singles: T 50 above 200, T 12 TRAIN: month t +2.19, week t +2.19 | bullish 49% of days -> next month +0.4% (up 63%) | neutral 9% -> +1.8% | bearish 42% -> -0.5% (up 49%) | halves True | held only when bullish +1.7%/yr Sharpe 0.17 worst -28% v always held +2.3% 0.11 -57%
+   TOP5 singles: T 50 above 200, T 12 TEST : month t -1.44, week t -1.20 | bullish 83% of days -> next month +0.8% (up 66%) | neutral 6% -> +1.3% | bearish 11% -> +2.5% (up 70%) | halves False | held only when bullish +8.4%/yr Sharpe 0.60 worst -31% v always held +13.1% 0.77 -34%
+      = TOP5 singles: T 50 above 200, T 12m return, T above 200d, M season, S 5d move
+
+   BEST-1: T 50 above 200             TRAIN: month t +1.70, week t +1.86 | bullish 54% of days -> next month +0.7% (up 65%) | neutral 0% -> +0.0% | bearish 46% -> -0.4% (up 50%) | halves True | held only when bullish +5.3%/yr Sharpe 0.50 worst -21% v always held +2.3% 0.11 -57%
+   BEST-1: T 50 above 200             TEST : month t -1.01, week t -1.44 | bullish 84% of days -> next month +0.9% (up 67%) | neutral 0% -> +0.0% | bearish 16% -> +1.7% (up 67%) | halves False | held only when bullish +9.1%/yr Sharpe 0.63 worst -34% v always held +13.1% 0.77 -34%
+
+   BEST-2: T 12m return, F VIX level  TRAIN: month t +3.08, week t +2.52 | bullish 47% of days -> next month +0.7% (up 64%) | neutral 34% -> +0.5% | bearish 20% -> -1.8% (up 36%) | halves True | held only when bullish +3.0%/yr Sharpe 0.28 worst -25% v always held +2.3% 0.11 -57%
+   BEST-2: T 12m return, F VIX level  TEST : month t +0.37, week t +0.81 | bullish 66% of days -> next month +1.0% (up 67%) | neutral 25% -> +1.2% | bearish 9% -> +0.9% (up 64%) | halves False | held only when bullish +8.7%/yr Sharpe 0.68 worst -22% v always held +13.1% 0.77 -34%
+
+   BEST-3: T above 200d, S RSI2, F VI TRAIN: month t +3.57, week t +3.55 | bullish 39% of days -> next month +0.9% (up 63%) | neutral 37% -> +0.3% | bearish 24% -> -1.3% (up 44%) | halves True | held only when bullish +7.6%/yr Sharpe 0.60 worst -17% v always held +2.3% 0.11 -57%
+   BEST-3: T above 200d, S RSI2, F VI TEST : month t +0.73, week t +1.06 | bullish 56% of days -> next month +1.0% (up 69%) | neutral 30% -> +1.1% | bearish 14% -> +0.6% (up 64%) | halves True | held only when bullish +9.7%/yr Sharpe 0.78 worst -16% v always held +13.1% 0.77 -34%
+      = BEST-3: T above 200d, S RSI2, F VIX level
+
+   BEST-4: T 12m return, S 5d move, M TRAIN: month t +3.94, week t +2.54 | bullish 25% of days -> next month +1.5% (up 63%) | neutral 40% -> +0.4% | bearish 35% -> -1.0% (up 49%) | halves True | held only when bullish +4.5%/yr Sharpe 0.40 worst -20% v always held +2.3% 0.11 -57%
+   BEST-4: T 12m return, S 5d move, M TEST : month t -1.85, week t -0.73 | bullish 44% of days -> next month +0.6% (up 62%) | neutral 35% -> +1.3% | bearish 20% -> +1.3% (up 71%) | halves False | held only when bullish +4.5%/yr Sharpe 0.39 worst -20% v always held +13.1% 0.77 -34%
+      = BEST-4: T 12m return, S 5d move, M liquidity, F VIX level
+
+   BEST-5: T 12m return, S 5d move, S TRAIN: month t +4.25, week t +3.00 | bullish 27% of days -> next month +1.4% (up 63%) | neutral 34% -> +0.2% | bearish 39% -> -0.8% (up 52%) | halves True | held only when bullish +9.3%/yr Sharpe 0.70 worst -19% v always held +2.3% 0.11 -57%
+   BEST-5: T 12m return, S 5d move, S TEST : month t -1.24, week t +0.01 | bullish 44% of days -> next month +0.8% (up 63%) | neutral 31% -> +1.2% | bearish 25% -> +1.2% (up 70%) | halves False | held only when bullish +7.8%/yr Sharpe 0.62 worst -19% v always held +13.1% 0.77 -34%
+      = BEST-5: T 12m return, S 5d move, S RSI2, M liquidity, F VIX level
+
+   MOST EFFECTIVE on TEST by the registered rule: BEST-3: T above 200d, S RSI2, F VIX level (month t +0.73)
+
+================ CRYPTO (Bitcoin): train 2015-2020, test 2021-2026; 19 votes ================
+   vote T above 200d       train t +2.01 (kept) | test t (in the frozen direction) +0.41
+   vote T 50 above 200     train t +2.05 (kept) | test t (in the frozen direction) -0.29
+   vote T MACD             train t +1.36 (kept) | test t (in the frozen direction) +0.55
+   vote S RSI14            train t -1.37 (kept, few train days) | test t (in the frozen direction) -2.78
+   vote S Bollinger        train t -1.56 (kept, few train days) | test t (in the frozen direction) -1.01
+   vote T above 20wk       train t +2.30 (kept) | test t (in the frozen direction) +0.78
+   vote T mom 7d           train t +1.97 (kept) | test t (in the frozen direction) +0.58
+   vote T mom 30d          train t +1.42 (kept) | test t (in the frozen direction) +1.28
+   vote T mom 90d          train t +2.07 (kept) | test t (in the frozen direction) +0.27
+   vote T near 1y high     train t +3.19 (kept) | test t (in the frozen direction) +0.08
+   vote S Mayer            train t -0.19 (kept, few train days) | test t (in the frozen direction) -1.09
+   vote S 7d move          train t -0.99 (kept, few train days) | test t (in the frozen direction) -1.64
+   vote V realised vol     train t -1.12 (kept, few train days) | test t (in the frozen direction) -1.22
+   vote D funding          train t +2.54 (kept, few train days) | test t (in the frozen direction) +0.11
+   vote N hash ribbon      train t +0.96 (kept) | test t (in the frozen direction) +0.18
+   vote N stablecoins      train t +0.94 (kept) | test t (in the frozen direction) +0.22
+   vote X Nasdaq trend     train t +1.06 (kept) | test t (in the frozen direction) +0.60
+   vote X VIX              train t -0.65 (FLIPPED) | test t (in the frozen direction) +1.08
+   vote X dollar           train t +0.42 (kept) | test t (in the frozen direction) +0.24
+
+   ALL (every vote)                   TRAIN: month t +3.17, week t +3.93 | bullish 66% of days -> next month +12.6% (up 66%) | neutral 3% -> +4.2% | bearish 31% -> +2.5% (up 55%) | halves True | held only when bullish +73.9%/yr Sharpe 1.48 worst -62% v always held +71.3% 1.16 -83%
+   ALL (every vote)                   TEST : month t +0.52, week t +0.76 | bullish 57% of days -> next month +2.8% (up 50%) | neutral 5% -> +2.3% | bearish 39% -> +1.7% (up 56%) | halves True | held only when bullish +21.0%/yr Sharpe 0.61 worst -46% v always held +22.3% 0.47 -77%
+
+   KINDS (average per kind, summed)   TRAIN: month t +2.87, week t +3.51 | bullish 67% of days -> next month +12.8% (up 67%) | neutral 0% -> +25.4% | bearish 33% -> +1.9% (up 53%) | halves True | held only when bullish +70.6%/yr Sharpe 1.40 worst -66% v always held +71.3% 1.16 -83%
+   KINDS (average per kind, summed)   TEST : month t +0.26, week t +0.84 | bullish 65% of days -> next month +2.7% (up 51%) | neutral 0% -> +17.0% | bearish 35% -> +1.6% (up 56%) | halves True | held only when bullish +32.4%/yr Sharpe 0.90 worst -41% v always held +22.3% 0.47 -77%
+
+   TOP5 singles: T near 1y high, T ab TRAIN: month t +2.47, week t +2.70 | bullish 61% of days -> next month +12.7% (up 65%) | neutral 3% -> +6.0% | bearish 35% -> +3.5% (up 56%) | halves True | held only when bullish +66.2%/yr Sharpe 1.36 worst -66% v always held +71.3% 1.16 -83%
+   TOP5 singles: T near 1y high, T ab TEST : month t +0.28, week t +0.66 | bullish 53% of days -> next month +3.4% (up 50%) | neutral 6% -> -2.3% | bearish 42% -> +1.7% (up 57%) | halves True | held only when bullish +20.5%/yr Sharpe 0.62 worst -47% v always held +22.3% 0.47 -77%
+      = TOP5 singles: T near 1y high, T above 20wk, T mom 90d, T 50 above 200, T above 200d
+
+   BEST-1: T near 1y high             TRAIN: month t +3.19, week t +2.81 | bullish 27% of days -> next month +19.7% (up 68%) | neutral 53% -> +7.0% | bearish 19% -> +0.4% (up 49%) | halves False | held only when bullish +37.5%/yr Sharpe 1.18 worst -47% v always held +71.3% 1.16 -83%
+   BEST-1: T near 1y high             TEST : month t +0.08, week t +0.10 | bullish 31% of days -> next month +2.1% (up 45%) | neutral 54% -> +2.8% | bearish 15% -> +1.3% (up 54%) | halves False | held only when bullish +13.5%/yr Sharpe 0.57 worst -35% v always held +22.3% 0.47 -77%
+
+   BEST-2: T near 1y high, S Mayer    TRAIN: month t +3.78, week t +2.85 | bullish 25% of days -> next month +19.1% (up 72%) | neutral 64% -> +8.4% | bearish 11% -> -8.3% (up 31%) | halves True | held only when bullish +29.5%/yr Sharpe 1.17 worst -32% v always held +71.3% 1.16 -83%
+   BEST-2: T near 1y high, S Mayer    TEST : month t -0.68, week t -0.33 | bullish 35% of days -> next month +2.8% (up 49%) | neutral 59% -> +0.9% | bearish 6% -> +14.1% (up 76%) | halves False | held only when bullish +14.2%/yr Sharpe 0.56 worst -35% v always held +22.3% 0.47 -77%
+
+   BEST-3: T near 1y high, S Bollinge TRAIN: month t +3.42, week t +1.73 | bullish 24% of days -> next month +17.2% (up 70%) | neutral 61% -> +8.9% | bearish 15% -> -2.1% (up 45%) | halves True | held only when bullish +27.0%/yr Sharpe 0.90 worst -28% v always held +71.3% 1.16 -83%
+   BEST-3: T near 1y high, S Bollinge TEST : month t -0.97, week t -0.65 | bullish 35% of days -> next month +2.2% (up 48%) | neutral 56% -> +1.4% | bearish 9% -> +9.2% (up 68%) | halves False | held only when bullish +11.1%/yr Sharpe 0.41 worst -46% v always held +22.3% 0.47 -77%
+      = BEST-3: T near 1y high, S Bollinger, S Mayer
+
+   BEST-4: T near 1y high, T mom 90d, TRAIN: month t +3.87, week t +4.53 | bullish 43% of days -> next month +14.7% (up 68%) | neutral 35% -> +9.2% | bearish 21% -> -1.9% (up 49%) | halves True | held only when bullish +61.5%/yr Sharpe 1.63 worst -40% v always held +71.3% 1.16 -83%
+   BEST-4: T near 1y high, T mom 90d, TEST : month t +0.17, week t +0.05 | bullish 40% of days -> next month +2.8% (up 52%) | neutral 36% -> +1.0% | bearish 24% -> +3.8% (up 56%) | halves False | held only when bullish +17.3%/yr Sharpe 0.61 worst -33% v always held +22.3% 0.47 -77%
+      = BEST-4: T near 1y high, T mom 90d, T MACD, S Mayer
+
+   BEST-5: T near 1y high, T mom 90d, TRAIN: month t +4.04, week t +4.68 | bullish 39% of days -> next month +14.7% (up 68%) | neutral 15% -> +10.7% | bearish 47% -> +4.2% (up 56%) | halves True | held only when bullish +54.2%/yr Sharpe 1.39 worst -65% v always held +71.3% 1.16 -83%
+   BEST-5: T near 1y high, T mom 90d, TEST : month t +0.69, week t +0.56 | bullish 28% of days -> next month +4.4% (up 59%) | neutral 26% -> +0.2% | bearish 46% -> +2.4% (up 53%) | halves False | held only when bullish +8.0%/yr Sharpe 0.32 worst -46% v always held +22.3% 0.47 -77%
+      = BEST-5: T near 1y high, T mom 90d, T MACD, X VIX, S Mayer
+
+   MOST EFFECTIVE on TEST by the registered rule: ALL (every vote) (month t +0.52)
+
+--- carry-over of the stock winner's price-only votes (no fitting) ---
+   NDX (2 price votes)                TEST : month t -0.21, week t +0.43 | bullish 67% of days -> next month +1.4% (up 67%) | neutral 20% -> +1.5% | bearish 13% -> +1.7% (up 59%) | halves False | held only when bullish +11.0%/yr Sharpe 0.73 worst -22% v always held +18.9% 0.89 -36%
+   RUT (2 price votes)                TEST : month t -1.03, week t +0.22 | bullish 58% of days -> next month +0.6% (up 59%) | neutral 17% -> +0.4% | bearish 25% -> +1.6% (up 63%) | halves False | held only when bullish +4.5%/yr Sharpe 0.34 worst -25% v always held +10.7% 0.49 -43%
+   DAX (2 price votes)                TEST : month t -1.05, week t -1.30 | bullish 60% of days -> next month +0.6% (up 59%) | neutral 19% -> +0.6% | bearish 21% -> +1.5% (up 60%) | halves False | held only when bullish +3.4%/yr Sharpe 0.28 worst -24% v always held +10.3% 0.56 -39%
+   FTSE (2 price votes)               TEST : month t -2.76, week t -2.36 | bullish 57% of days -> next month +0.0% (up 52%) | neutral 19% -> +0.3% | bearish 24% -> +1.4% (up 66%) | halves False | held only when bullish +0.2%/yr Sharpe 0.03 worst -30% v always held +5.4% 0.36 -37%
+   N225 (2 price votes)               TEST : month t -0.10, week t -0.45 | bullish 57% of days -> next month +1.1% (up 60%) | neutral 20% -> +1.0% | bearish 23% -> +1.4% (up 63%) | halves False | held only when bullish +6.4%/yr Sharpe 0.42 worst -41% v always held +15.5% 0.70 -32%
+   CAC (2 price votes)                TEST : month t -1.82, week t -1.11 | bullish 55% of days -> next month +0.2% (up 56%) | neutral 18% -> +0.3% | bearish 27% -> +1.4% (up 61%) | halves False | held only when bullish +3.1%/yr Sharpe 0.28 worst -25% v always held +7.3% 0.41 -39%
+   HSI (2 price votes)                TEST : month t -0.42, week t -0.34 | bullish 44% of days -> next month -0.1% (up 49%) | neutral 20% -> +0.3% | bearish 36% -> +0.3% (up 52%) | halves False | held only when bullish -0.3%/yr Sharpe -0.03 worst -38% v always held +1.9% 0.09 -56%
+   STOXX50 (2 price votes)            TEST : month t -1.04, week t -1.18 | bullish 57% of days -> next month +0.4% (up 57%) | neutral 18% -> +0.6% | bearish 25% -> +1.1% (up 59%) | halves False | held only when bullish +4.2%/yr Sharpe 0.36 worst -20% v always held +7.8% 0.42 -38%
+   TSX (2 price votes)                TEST : month t -1.66, week t -0.96 | bullish 59% of days -> next month +0.4% (up 63%) | neutral 20% -> +0.7% | bearish 21% -> +1.4% (up 64%) | halves False | held only when bullish +4.0%/yr Sharpe 0.47 worst -22% v always held +8.5% 0.59 -37%
+   ASX (2 price votes)                TEST : month t -2.86, week t -1.60 | bullish 58% of days -> next month +0.1% (up 56%) | neutral 18% -> +0.1% | bearish 23% -> +1.6% (up 67%) | halves False | held only when bullish +0.7%/yr Sharpe 0.09 worst -24% v always held +5.8% 0.40 -37%
+
+--- carry-over of the Bitcoin winner's price-only votes to Ether (no fitting) ---
+   ETH (13 price votes)               TEST : month t +0.40, week t +1.09 | bullish 49% of days -> next month +4.2% (up 49%) | neutral 3% -> +1.0% | bearish 48% -> +2.2% (up 52%) | halves False | held only when bullish +35.7%/yr Sharpe 0.79 worst -53% v always held +33.3% 0.52 -79%
+
+S&P 500 today (2026-12-03): winner sum +1.00; ALL +4 of 21; votes: T above 200d +1, T 50 above 200 +1, T MACD +1, S RSI14 +0, S Bollinger +0, T 12m return +1, T 3m return -1, T near 52w high +0, S RSI2 +0, S 5d move -1, F VIX level +0, F VIX term +0, F VIX v 20d +1, B above 200d +0, B washout +0, B thrust +0, M credit -1, M curve -1, M 10y yield +1, M liquidity +1, M season +1
+
+Bitcoin today (2026-11-06): winner sum -1.00; ALL -1 of 19; votes: T above 200d +1, T 50 above 200 +1, T MACD -1, S RSI14 +0, S Bollinger +0, T above 20wk +1, T mom 7d -1, T mom 30d -1, T mom 90d +1, T near 1y high +0, S Mayer +0, S 7d move +0, V realised vol +0, D funding +0, N hash ribbon +1, N stablecoins -1, X Nasdaq trend -1, X VIX +0, X dollar -1
