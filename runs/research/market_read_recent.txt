@@ -1,0 +1,212 @@
+
+================ STOCKS, last 20 years: window 2006-01-01 to 2026-12-31 ================
+ FITTED on the whole window (21 votes usable; directions set on the window):
+  best 1: S RSI2
+   FITTED: month t +2.06, week t +2.84 | BULLISH 10% of days -> +1.6% (up 67%) | neutral 72% of days -> +0.7% (up 65%) | BEARISH 18% of days -> +0.7% (up 67%) | followed: +3.7%/yr, worst fall -22%, in 10% of the time, 27 switches/yr v always held +8.9%/yr, -57%
+  best 2: F VIX level, M curve (reversed)
+   FITTED: month t +2.38, week t +2.20 | BULLISH 11% of days -> +1.4% (up 69%) | neutral 20% of days -> +1.7% (up 71%) | BEARISH 69% of days -> +0.4% (up 63%) | followed: +1.5%/yr, worst fall -17%, in 11% of the time, 4 switches/yr v always held +8.9%/yr, -57%
+  best 3: S RSI2, F VIX level, M curve (reversed)
+   FITTED: month t +2.68, week t +2.95 | BULLISH 13% of days -> +1.8% (up 69%) | neutral 21% of days -> +1.3% (up 68%) | BEARISH 67% of days -> +0.4% (up 64%) | followed: +4.6%/yr, worst fall -15%, in 13% of the time, 15 switches/yr v always held +8.9%/yr, -57%
+  best 4: S RSI2, F VIX level, B thrust, M curve (reversed)
+   FITTED: month t +2.91, week t +3.24 | BULLISH 12% of days -> +1.8% (up 69%) | neutral 21% of days -> +1.3% (up 68%) | BEARISH 66% of days -> +0.4% (up 64%) | followed: +2.1%/yr, worst fall -15%, in 12% of the time, 16 switches/yr v always held +8.9%/yr, -57%
+  best 5: S RSI2, F VIX level, F VIX v 20d, B washout, M curve (reversed)
+   FITTED: month t +3.10, week t +2.62 | BULLISH 16% of days -> +1.8% (up 70%) | neutral 30% of days -> +0.8% (up 64%) | BEARISH 54% of days -> +0.5% (up 65%) | followed: +5.3%/yr, worst fall -18%, in 16% of the time, 23 switches/yr v always held +8.9%/yr, -57%
+ HONEST CHECK: chosen on 2006-01-01 to 2015-12-31, scored on what follows:
+  best 1 of the first half: M curve (reversed)
+   first half (fitted): month t +1.85, week t +1.09 | BULLISH 10% of days -> +1.3% (up 83%) | neutral never | BEARISH 90% of days -> +0.3% (up 60%) | followed: +1.4%/yr, worst fall -6%, in 10% of the time, 2 switches/yr v always held +5.1%/yr, -57%
+   SECOND HALF (unseen): month t +0.54, week t +0.59 | BULLISH 20% of days -> +1.4% (up 68%) | neutral never | BEARISH 80% of days -> +1.0% (up 68%) | followed: +3.3%/yr, worst fall -17%, in 20% of the time, 1 switches/yr v always held +12.5%/yr, -34%
+  best 2 of the first half: S Bollinger, M curve (reversed)
+   first half (fitted): month t +2.84, week t +2.08 | BULLISH 9% of days -> +1.3% (up 84%) | neutral 6% of days -> +1.2% (up 68%) | BEARISH 85% of days -> +0.3% (up 60%) | followed: +1.4%/yr, worst fall -6%, in 9% of the time, 4 switches/yr v always held +5.1%/yr, -57%
+   SECOND HALF (unseen): month t +0.87, week t +1.22 | BULLISH 19% of days -> +1.4% (up 67%) | neutral 6% of days -> +1.8% (up 68%) | BEARISH 76% of days -> +1.0% (up 68%) | followed: +2.9%/yr, worst fall -17%, in 19% of the time, 6 switches/yr v always held +12.5%/yr, -34%
+  best 3 of the first half: S Bollinger, T 12m return, T near 52w high (reversed)
+   first half (fitted): month t +3.32, week t +2.52 | BULLISH 18% of days -> +1.5% (up 70%) | neutral 71% of days -> +0.3% (up 62%) | BEARISH 10% of days -> -0.5% (up 51%) | followed: +2.7%/yr, worst fall -19%, in 18% of the time, 19 switches/yr v always held +5.1%/yr, -57%
+   SECOND HALF (unseen): month t +0.52, week t +1.51 | BULLISH 17% of days -> +1.5% (up 64%) | neutral 69% of days -> +1.1% (up 69%) | BEARISH 14% of days -> +0.9% (up 66%) | followed: +4.1%/yr, worst fall -20%, in 17% of the time, 18 switches/yr v always held +12.5%/yr, -34%
+  best 4 of the first half: T 12m return, T near 52w high (reversed), S RSI2, M season
+   first half (fitted): month t +2.61, week t +2.71 | BULLISH 40% of days -> +1.2% (up 70%) | neutral 21% of days -> +0.7% (up 61%) | BEARISH 39% of days -> -0.5% (up 55%) | followed: +5.5%/yr, worst fall -22%, in 40% of the time, 29 switches/yr v always held +5.1%/yr, -57%
+   SECOND HALF (unseen): month t -0.12, week t +0.64 | BULLISH 37% of days -> +0.9% (up 63%) | neutral 19% of days -> +1.8% (up 74%) | BEARISH 45% of days -> +1.0% (up 70%) | followed: +3.0%/yr, worst fall -34%, in 37% of the time, 24 switches/yr v always held +12.5%/yr, -34%
+  best 5 of the first half: T above 200d, S Bollinger, T 12m return, T near 52w high (reversed), F VIX level
+   first half (fitted): month t +2.90, week t +2.28 | BULLISH 61% of days -> +0.9% (up 66%) | neutral 29% of days -> +0.1% (up 60%) | BEARISH 10% of days -> -1.3% (up 45%) | followed: +3.5%/yr, worst fall -21%, in 61% of the time, 32 switches/yr v always held +5.1%/yr, -57%
+   SECOND HALF (unseen): month t +0.24, week t +1.05 | BULLISH 60% of days -> +1.0% (up 68%) | neutral 28% of days -> +1.2% (up 68%) | BEARISH 11% of days -> +1.1% (up 67%) | followed: +5.0%/yr, worst fall -23%, in 60% of the time, 28 switches/yr v always held +12.5%/yr, -34%
+ every usable vote summed (directions from the window):
+   FITTED: month t +1.41, week t +1.77 | BULLISH 21% of days -> +1.3% (up 64%) | neutral 5% of days -> +1.4% (up 68%) | BEARISH 75% of days -> +0.6% (up 66%) | followed: +2.5%/yr, worst fall -48%, in 21% of the time, 19 switches/yr v always held +8.9%/yr, -57%
+
+================ STOCKS, last 5 years: window 2022-01-01 to 2026-12-31 ================
+ FITTED on the whole window (18 votes usable; directions set on the window):
+  best 1: M liquidity
+   FITTED: month t +2.73, week t +2.15 | BULLISH 42% of days -> +1.9% (up 71%) | neutral never | BEARISH 58% of days -> +0.1% (up 55%) | followed: +4.5%/yr, worst fall -20%, in 42% of the time, 24 switches/yr v always held +9.4%/yr, -25%
+  best 2: F VIX level, M liquidity
+   FITTED: month t +3.04, week t +2.63 | BULLISH 40% of days -> +1.9% (up 70%) | neutral 13% of days -> +2.0% (up 69%) | BEARISH 47% of days -> -0.2% (up 54%) | followed: +3.6%/yr, worst fall -20%, in 40% of the time, 27 switches/yr v always held +9.4%/yr, -25%
+  best 3: S 5d move (reversed), F VIX term, M liquidity
+   FITTED: month t +3.41, week t +2.62 | BULLISH 32% of days -> +2.2% (up 71%) | neutral 16% of days -> +1.3% (up 69%) | BEARISH 53% of days -> -0.0% (up 54%) | followed: +4.0%/yr, worst fall -18%, in 32% of the time, 32 switches/yr v always held +9.4%/yr, -25%
+  best 4: T 12m return, B above 200d (reversed), M curve (reversed), M liquidity
+   FITTED: month t +4.44, week t +2.97 | BULLISH 32% of days -> +2.4% (up 74%) | neutral 31% of days -> +1.1% (up 62%) | BEARISH 38% of days -> -0.5% (up 52%) | followed: +3.4%/yr, worst fall -21%, in 32% of the time, 20 switches/yr v always held +9.4%/yr, -25%
+  best 5: T 12m return, S 5d move (reversed), B above 200d (reversed), M curve (reversed), M liquidity
+   FITTED: month t +4.76, week t +2.49 | BULLISH 34% of days -> +2.6% (up 76%) | neutral 28% of days -> +0.5% (up 57%) | BEARISH 38% of days -> -0.3% (up 54%) | followed: +3.5%/yr, worst fall -18%, in 34% of the time, 25 switches/yr v always held +9.4%/yr, -25%
+ HONEST CHECK: chosen on 2022-01-01 to 2024-06-30, scored on what follows:
+  best 1 of the first half: M liquidity
+   first half (fitted): month t +2.58, week t +2.04 | BULLISH 37% of days -> +2.2% (up 79%) | neutral never | BEARISH 63% of days -> -0.1% (up 49%) | followed: +6.1%/yr, worst fall -13%, in 37% of the time, 23 switches/yr v always held +5.6%/yr, -25%
+   SECOND HALF (unseen): month t +1.48, week t +1.09 | BULLISH 47% of days -> +1.7% (up 65%) | neutral never | BEARISH 53% of days -> +0.4% (up 64%) | followed: +2.9%/yr, worst fall -20%, in 47% of the time, 25 switches/yr v always held +13.4%/yr, -19%
+  best 2 of the first half: M credit (reversed), M curve (reversed)
+   first half (fitted): month t +3.45, week t +4.02 | BULLISH 26% of days -> +2.9% (up 79%) | neutral 69% of days -> +0.4% (up 56%) | BEARISH 5% of days -> -6.7% (up 7%) | followed: +16.0%/yr, worst fall -6%, in 26% of the time, 9 switches/yr v always held +5.6%/yr, -25%
+   SECOND HALF (unseen): month t +0.23, week t -0.12 | BULLISH 7% of days -> +0.8% (up 73%) | neutral 42% of days -> +1.3% (up 62%) | BEARISH 50% of days -> +0.9% (up 65%) | followed: -0.5%/yr, worst fall -8%, in 8% of the time, 2 switches/yr v always held +13.4%/yr, -19%
+  best 3 of the first half: T 50 above 200, B above 200d (reversed), M curve (reversed)
+   first half (fitted): month t +4.34, week t +2.58 | BULLISH 69% of days -> +1.9% (up 72%) | neutral 13% of days -> -0.8% (up 44%) | BEARISH 18% of days -> -2.7% (up 26%) | followed: +16.6%/yr, worst fall -10%, in 69% of the time, 7 switches/yr v always held +5.6%/yr, -25%
+   SECOND HALF (unseen): month t -0.23, week t -0.89 | BULLISH 9% of days -> +1.7% (up 75%) | neutral 26% of days -> +1.0% (up 53%) | BEARISH 65% of days -> +0.9% (up 68%) | followed: +0.3%/yr, worst fall -10%, in 9% of the time, 4 switches/yr v always held +13.4%/yr, -19%
+  best 4 of the first half: T 12m return, B above 200d (reversed), M curve (reversed), M liquidity
+   first half (fitted): month t +4.94, week t +2.99 | BULLISH 36% of days -> +2.1% (up 78%) | neutral 35% of days -> +1.5% (up 62%) | BEARISH 29% of days -> -2.0% (up 34%) | followed: +8.0%/yr, worst fall -9%, in 36% of the time, 19 switches/yr v always held +5.6%/yr, -25%
+   SECOND HALF (unseen): month t +1.87, week t +0.90 | BULLISH 27% of days -> +2.8% (up 70%) | neutral 26% of days -> +0.5% (up 61%) | BEARISH 47% of days -> +0.4% (up 63%) | followed: -1.2%/yr, worst fall -21%, in 27% of the time, 21 switches/yr v always held +13.4%/yr, -19%
+  best 5 of the first half: T 12m return, B above 200d (reversed), M credit (reversed), M curve (reversed), M liquidity
+   first half (fitted): month t +5.67, week t +4.12 | BULLISH 43% of days -> +3.0% (up 84%) | neutral 16% of days -> -0.8% (up 40%) | BEARISH 41% of days -> -1.0% (up 43%) | followed: +21.1%/yr, worst fall -6%, in 43% of the time, 17 switches/yr v always held +5.6%/yr, -25%
+   SECOND HALF (unseen): month t +1.38, week t +0.65 | BULLISH 31% of days -> +1.8% (up 64%) | neutral 13% of days -> +2.2% (up 70%) | BEARISH 56% of days -> +0.4% (up 64%) | followed: +1.4%/yr, worst fall -21%, in 32% of the time, 17 switches/yr v always held +13.4%/yr, -19%
+ every usable vote summed (directions from the window):
+   FITTED: month t +2.96, week t +2.83 | BULLISH 30% of days -> +2.3% (up 69%) | neutral 6% of days -> +0.8% (up 62%) | BEARISH 64% of days -> +0.3% (up 59%) | followed: +4.4%/yr, worst fall -16%, in 30% of the time, 27 switches/yr v always held +9.4%/yr, -25%
+
+================ BITCOIN, 2017 on: window 2017-01-01 to 2026-12-31 ================
+ FITTED on the whole window (19 votes usable; directions set on the window):
+  best 1: S RSI14 (reversed)
+   FITTED: month t +2.77, week t +1.88 | BULLISH 12% of days -> +13.8% (up 73%) | neutral 84% of days -> +4.6% (up 52%) | BEARISH 4% of days -> +5.5% (up 66%) | followed: +32.5%/yr, worst fall -24%, in 12% of the time, 18 switches/yr v always held +55.7%/yr, -83%
+  best 2: T above 20wk, X VIX (reversed)
+   FITTED: month t +3.12, week t +3.13 | BULLISH 14% of days -> +14.5% (up 73%) | neutral 48% of days -> +7.6% (up 53%) | BEARISH 38% of days -> +0.4% (up 51%) | followed: +27.0%/yr, worst fall -25%, in 14% of the time, 10 switches/yr v always held +55.7%/yr, -83%
+  best 3: T above 20wk, D funding, X VIX (reversed)
+   FITTED: month t +3.76, week t +3.72 | BULLISH 13% of days -> +13.9% (up 72%) | neutral 48% of days -> +8.9% (up 57%) | BEARISH 39% of days -> -0.6% (up 48%) | followed: +26.7%/yr, worst fall -26%, in 13% of the time, 12 switches/yr v always held +55.7%/yr, -83%
+  best 4: S RSI14 (reversed), D funding, X Nasdaq trend, X VIX (reversed)
+   FITTED: month t +4.31, week t +3.80 | BULLISH 25% of days -> +12.5% (up 68%) | neutral 58% of days -> +5.5% (up 54%) | BEARISH 17% of days -> -3.3% (up 43%) | followed: +57.7%/yr, worst fall -38%, in 25% of the time, 31 switches/yr v always held +55.7%/yr, -83%
+  best 5: S RSI14 (reversed), V realised vol (reversed), D funding, X Nasdaq trend, X VIX (reversed)
+   FITTED: month t +4.26, week t +3.80 | BULLISH 36% of days -> +11.6% (up 66%) | neutral 34% of days -> +6.3% (up 57%) | BEARISH 30% of days -> -1.9% (up 41%) | followed: +68.0%/yr, worst fall -58%, in 36% of the time, 28 switches/yr v always held +55.7%/yr, -83%
+ HONEST CHECK: chosen on 2017-01-01 to 2021-12-31, scored on what follows:
+  best 1 of the first half: T near 1y high
+   first half (fitted): month t +2.75, week t +2.40 | BULLISH 27% of days -> +19.7% (up 64%) | neutral 49% of days -> +7.7% (up 58%) | BEARISH 23% of days -> +0.9% (up 49%) | followed: +73.3%/yr, worst fall -48%, in 27% of the time, 17 switches/yr v always held +116.8%/yr, -83%
+   SECOND HALF (unseen): month t +0.48, week t +0.42 | BULLISH 31% of days -> +3.0% (up 45%) | neutral 52% of days -> +2.0% (up 58%) | BEARISH 18% of days -> +0.7% (up 54%) | followed: +11.3%/yr, worst fall -36%, in 31% of the time, 11 switches/yr v always held +10.7%/yr, -67%
+  best 2 of the first half: T near 1y high, D funding
+   first half (fitted): month t +3.75, week t +3.28 | BULLISH 24% of days -> +24.7% (up 71%) | neutral 50% of days -> +7.0% (up 57%) | BEARISH 26% of days -> -0.2% (up 46%) | followed: +75.7%/yr, worst fall -44%, in 24% of the time, 20 switches/yr v always held +116.8%/yr, -83%
+   SECOND HALF (unseen): month t +0.32, week t +0.46 | BULLISH 36% of days -> +2.4% (up 48%) | neutral 47% of days -> +2.3% (up 57%) | BEARISH 16% of days -> +0.8% (up 53%) | followed: +19.0%/yr, worst fall -27%, in 36% of the time, 17 switches/yr v always held +10.7%/yr, -67%
+  best 3 of the first half: T near 1y high, D funding, X VIX (reversed)
+   first half (fitted): month t +4.10, week t +3.33 | BULLISH 12% of days -> +20.0% (up 75%) | neutral 30% of days -> +17.6% (up 66%) | BEARISH 59% of days -> +3.1% (up 50%) | followed: +12.6%/yr, worst fall -51%, in 12% of the time, 9 switches/yr v always held +116.8%/yr, -83%
+   SECOND HALF (unseen): month t +0.62, week t +0.89 | BULLISH 9% of days -> +7.8% (up 76%) | neutral 44% of days -> +1.0% (up 45%) | BEARISH 47% of days -> +2.0% (up 57%) | followed: +6.6%/yr, worst fall -26%, in 9% of the time, 13 switches/yr v always held +10.7%/yr, -67%
+  best 4 of the first half: S RSI14 (reversed), T near 1y high, D funding, X VIX (reversed)
+   first half (fitted): month t +4.16, week t +3.24 | BULLISH 21% of days -> +17.4% (up 70%) | neutral 22% of days -> +19.7% (up 70%) | BEARISH 57% of days -> +2.4% (up 48%) | followed: +45.4%/yr, worst fall -57%, in 21% of the time, 22 switches/yr v always held +116.8%/yr, -83%
+   SECOND HALF (unseen): month t +1.13, week t +1.21 | BULLISH 13% of days -> +9.6% (up 75%) | neutral 40% of days -> -0.3% (up 42%) | BEARISH 46% of days -> +1.9% (up 56%) | followed: +12.9%/yr, worst fall -29%, in 13% of the time, 18 switches/yr v always held +10.7%/yr, -67%
+  best 5 of the first half: S RSI14 (reversed), T near 1y high, V realised vol (reversed), D funding, X VIX (reversed)
+   first half (fitted): month t +4.30, week t +3.20 | BULLISH 25% of days -> +19.7% (up 73%) | neutral 29% of days -> +12.3% (up 59%) | BEARISH 46% of days -> +1.8% (up 48%) | followed: +54.4%/yr, worst fall -73%, in 25% of the time, 24 switches/yr v always held +116.8%/yr, -83%
+   SECOND HALF (unseen): month t +1.11, week t +1.38 | BULLISH 18% of days -> +6.8% (up 69%) | neutral 30% of days -> +1.5% (up 52%) | BEARISH 52% of days -> +0.8% (up 49%) | followed: +7.3%/yr, worst fall -29%, in 18% of the time, 21 switches/yr v always held +10.7%/yr, -67%
+ every usable vote summed (directions from the window):
+   FITTED: month t +3.09, week t +3.31 | BULLISH 59% of days -> +8.6% (up 57%) | neutral 3% of days -> +3.1% (up 52%) | BEARISH 37% of days -> +1.5% (up 53%) | followed: +70.5%/yr, worst fall -61%, in 59% of the time, 21 switches/yr v always held +55.7%/yr, -83%
+
+================ BITCOIN, last 5 years: window 2022-01-01 to 2026-12-31 ================
+ FITTED on the whole window (18 votes usable; directions set on the window):
+  best 1: S RSI14 (reversed)
+   FITTED: month t +2.22, week t +1.25 | BULLISH 9% of days -> +9.3% (up 75%) | neutral 87% of days -> +1.3% (up 50%) | BEARISH 4% of days -> +3.4% (up 71%) | followed: +16.6%/yr, worst fall -12%, in 9% of the time, 13 switches/yr v always held +10.7%/yr, -67%
+  best 2: S RSI14 (reversed), S Mayer (reversed)
+   FITTED: month t +2.00, week t +0.92 | BULLISH 9% of days -> +9.3% (up 75%) | neutral 71% of days -> +2.1% (up 50%) | BEARISH 20% of days -> -1.0% (up 58%) | followed: +16.6%/yr, worst fall -12%, in 9% of the time, 13 switches/yr v always held +10.7%/yr, -67%
+  best 3: S RSI14 (reversed), S Mayer (reversed), X VIX (reversed)
+   FITTED: month t +2.15, week t +1.32 | BULLISH 3% of days -> +11.2% (up 88%) | neutral 24% of days -> +5.3% (up 58%) | BEARISH 73% of days -> +0.6% (up 50%) | followed: +1.5%/yr, worst fall -22%, in 3% of the time, 8 switches/yr v always held +10.7%/yr, -67%
+  best 4: S RSI14 (reversed), S Mayer (reversed), D funding (reversed), X VIX (reversed)
+   FITTED: month t +2.29, week t +1.14 | BULLISH 4% of days -> +10.7% (up 85%) | neutral 23% of days -> +5.4% (up 57%) | BEARISH 74% of days -> +0.6% (up 51%) | followed: +3.4%/yr, worst fall -22%, in 4% of the time, 8 switches/yr v always held +10.7%/yr, -67%
+  best 5: S RSI14 (reversed), S Bollinger (reversed), S Mayer (reversed), D funding (reversed), X VIX (reversed)
+   FITTED: month t +2.37, week t +1.30 | BULLISH 7% of days -> +9.4% (up 75%) | neutral 21% of days -> +4.0% (up 53%) | BEARISH 71% of days -> +0.7% (up 51%) | followed: +12.2%/yr, worst fall -22%, in 7% of the time, 16 switches/yr v always held +10.7%/yr, -67%
+ HONEST CHECK: chosen on 2022-01-01 to 2023-12-31, scored on what follows:
+  best 1 of the first half: S Mayer (reversed)
+   first half (fitted): month t +1.59, week t +0.50 | BULLISH never | neutral 68% of days -> +3.6% (up 55%) | BEARISH 32% of days -> -3.6% (up 48%) | followed: +0.0%/yr, worst fall 0%, in 0% of the time, 0 switches/yr v always held -4.5%/yr, -67%
+   SECOND HALF (unseen): month t -0.74, week t -0.48 | BULLISH never | neutral 92% of days -> +2.5% (up 52%) | BEARISH 8% of days -> +4.5% (up 79%) | followed: +0.0%/yr, worst fall 0%, in 0% of the time, 0 switches/yr v always held +22.7%/yr, -53%
+  best 2 of the first half: N hash ribbon (reversed), X Nasdaq trend
+   first half (fitted): month t +2.01, week t +1.29 | BULLISH 4% of days -> -8.6% (up 0%) | neutral 61% of days -> +6.6% (up 63%) | BEARISH 35% of days -> -6.7% (up 40%) | followed: -4.6%/yr, worst fall -15%, in 4% of the time, 6 switches/yr v always held -4.5%/yr, -67%
+   SECOND HALF (unseen): month t -1.99, week t -0.34 | BULLISH 30% of days -> -1.1% (up 50%) | neutral 60% of days -> +3.6% (up 53%) | BEARISH 10% of days -> +8.3% (up 72%) | followed: +9.0%/yr, worst fall -35%, in 30% of the time, 13 switches/yr v always held +22.7%/yr, -53%
+  best 3 of the first half: S Mayer (reversed), N hash ribbon (reversed), X Nasdaq trend
+   first half (fitted): month t +2.27, week t +1.26 | BULLISH 4% of days -> -8.6% (up 0%) | neutral 52% of days -> +7.5% (up 63%) | BEARISH 44% of days -> -5.1% (up 44%) | followed: -4.6%/yr, worst fall -15%, in 4% of the time, 6 switches/yr v always held -4.5%/yr, -67%
+   SECOND HALF (unseen): month t -2.07, week t -0.42 | BULLISH 30% of days -> -1.1% (up 50%) | neutral 57% of days -> +3.5% (up 51%) | BEARISH 14% of days -> +7.3% (up 73%) | followed: +9.0%/yr, worst fall -35%, in 30% of the time, 13 switches/yr v always held +22.7%/yr, -53%
+  best 4 of the first half: S Mayer (reversed), V realised vol (reversed), N hash ribbon (reversed), X Nasdaq trend
+   first half (fitted): month t +2.64, week t +1.51 | BULLISH 4% of days -> -3.1% (up 19%) | neutral 37% of days -> +5.3% (up 63%) | BEARISH 59% of days -> -1.0% (up 48%) | followed: +4.4%/yr, worst fall -4%, in 4% of the time, 8 switches/yr v always held -4.5%/yr, -67%
+   SECOND HALF (unseen): month t -1.92, week t -0.44 | BULLISH 44% of days -> +1.0% (up 55%) | neutral 28% of days -> +2.2% (up 48%) | BEARISH 28% of days -> +5.8% (up 59%) | followed: +6.3%/yr, worst fall -35%, in 44% of the time, 22 switches/yr v always held +22.7%/yr, -53%
+  best 5 of the first half: T mom 7d, S Mayer (reversed), V realised vol (reversed), N hash ribbon (reversed), X Nasdaq trend
+   first half (fitted): month t +2.62, week t +1.28 | BULLISH 21% of days -> +3.7% (up 58%) | neutral 14% of days -> +8.7% (up 64%) | BEARISH 65% of days -> -1.1% (up 48%) | followed: -2.1%/yr, worst fall -18%, in 21% of the time, 43 switches/yr v always held -4.5%/yr, -67%
+   SECOND HALF (unseen): month t -1.65, week t -0.69 | BULLISH 46% of days -> +1.2% (up 50%) | neutral 22% of days -> +4.1% (up 61%) | BEARISH 33% of days -> +3.7% (up 55%) | followed: +11.4%/yr, worst fall -32%, in 46% of the time, 53 switches/yr v always held +22.7%/yr, -53%
+ every usable vote summed (directions from the window):
+   FITTED: month t +1.08, week t +1.10 | BULLISH 49% of days -> +3.7% (up 53%) | neutral 6% of days -> +3.6% (up 54%) | BEARISH 45% of days -> +0.2% (up 54%) | followed: +7.0%/yr, worst fall -37%, in 49% of the time, 26 switches/yr v always held +10.7%/yr, -67%
+
+--- carry-over of S20 best 3 (S RSI2, F VIX level, M curve) price-only votes, same window, no fitting ---
+   NDX (1 of 3 votes): month t +1.10, week t +2.02 | BULLISH 10% of days -> +1.7% (up 66%) | neutral 71% of days -> +1.2% (up 64%) | BEARISH 19% of days -> +1.1% (up 66%) | followed: +3.9%/yr, worst fall -21%, in 10% of the time, 26 switches/yr v always held +14.5%/yr, -54%
+   RUT (1 of 3 votes): month t +1.75, week t +2.95 | BULLISH 10% of days -> +1.4% (up 62%) | neutral 74% of days -> +0.7% (up 59%) | BEARISH 15% of days -> +0.4% (up 56%) | followed: +1.7%/yr, worst fall -22%, in 10% of the time, 28 switches/yr v always held +7.0%/yr, -60%
+   DJI (1 of 3 votes): month t +2.15, week t +2.20 | BULLISH 10% of days -> +1.2% (up 66%) | neutral 72% of days -> +0.7% (up 64%) | BEARISH 18% of days -> +0.4% (up 63%) | followed: +1.7%/yr, worst fall -24%, in 10% of the time, 29 switches/yr v always held +7.8%/yr, -54%
+   DAX (1 of 3 votes): month t +1.49, week t +0.39 | BULLISH 10% of days -> +1.2% (up 62%) | neutral 72% of days -> +0.7% (up 60%) | BEARISH 17% of days -> +0.5% (up 60%) | followed: -1.3%/yr, worst fall -41%, in 10% of the time, 28 switches/yr v always held +7.7%/yr, -55%
+   FTSE (1 of 3 votes): month t +2.45, week t +1.89 | BULLISH 11% of days -> +0.9% (up 60%) | neutral 74% of days -> +0.3% (up 57%) | BEARISH 15% of days -> -0.0% (up 54%) | followed: -1.8%/yr, worst fall -47%, in 11% of the time, 28 switches/yr v always held +3.2%/yr, -48%
+   CAC (1 of 3 votes): month t +2.28, week t +1.75 | BULLISH 11% of days -> +0.8% (up 58%) | neutral 74% of days -> +0.4% (up 57%) | BEARISH 16% of days -> -0.2% (up 52%) | followed: +0.4%/yr, worst fall -40%, in 11% of the time, 30 switches/yr v always held +2.7%/yr, -59%
+   N225 (1 of 3 votes): month t +2.57, week t +2.60 | BULLISH 11% of days -> +1.5% (up 61%) | neutral 72% of days -> +0.7% (up 58%) | BEARISH 16% of days -> +0.1% (up 53%) | followed: +0.5%/yr, worst fall -32%, in 11% of the time, 30 switches/yr v always held +6.8%/yr, -61%
+   HSI (1 of 3 votes): month t +0.64, week t +0.36 | BULLISH 13% of days -> +0.7% (up 51%) | neutral 71% of days -> +0.3% (up 53%) | BEARISH 16% of days -> +0.3% (up 52%) | followed: -1.6%/yr, worst fall -50%, in 13% of the time, 35 switches/yr v always held +2.1%/yr, -65%
+   STOXX50 (1 of 3 votes): month t +1.66, week t +1.60 | BULLISH 11% of days -> +0.8% (up 57%) | neutral 74% of days -> +0.3% (up 56%) | BEARISH 15% of days -> -0.0% (up 53%) | followed: +0.1%/yr, worst fall -44%, in 11% of the time, 29 switches/yr v always held +2.0%/yr, -60%
+   TSX (1 of 3 votes): month t +1.70, week t +2.28 | BULLISH 10% of days -> +0.9% (up 63%) | neutral 72% of days -> +0.5% (up 61%) | BEARISH 18% of days -> +0.3% (up 63%) | followed: -1.5%/yr, worst fall -37%, in 10% of the time, 28 switches/yr v always held +5.7%/yr, -50%
+   ASX (1 of 3 votes): month t +1.04, week t +0.98 | BULLISH 11% of days -> +0.5% (up 57%) | neutral 73% of days -> +0.4% (up 59%) | BEARISH 15% of days -> +0.1% (up 54%) | followed: -1.3%/yr, worst fall -33%, in 11% of the time, 29 switches/yr v always held +3.2%/yr, -54%
+   KOSPI (1 of 3 votes): month t -1.06, week t +0.32 | BULLISH 12% of days -> +0.8% (up 56%) | neutral 71% of days -> +0.6% (up 55%) | BEARISH 17% of days -> +1.3% (up 59%) | followed: -2.7%/yr, worst fall -67%, in 12% of the time, 31 switches/yr v always held +6.7%/yr, -55%
+   IBEX (1 of 3 votes): month t +0.31, week t +1.00 | BULLISH 12% of days -> +0.5% (up 56%) | neutral 72% of days -> +0.4% (up 55%) | BEARISH 16% of days -> +0.3% (up 54%) | followed: -2.1%/yr, worst fall -52%, in 12% of the time, 31 switches/yr v always held +2.9%/yr, -63%
+   SMI (1 of 3 votes): month t +2.02, week t +1.47 | BULLISH 11% of days -> +1.0% (up 63%) | neutral 72% of days -> +0.3% (up 58%) | BEARISH 16% of days -> +0.2% (up 58%) | followed: -2.2%/yr, worst fall -46%, in 11% of the time, 30 switches/yr v always held +3.4%/yr, -55%
+   AEX (1 of 3 votes): month t +0.80, week t +0.64 | BULLISH 11% of days -> +0.7% (up 60%) | neutral 72% of days -> +0.5% (up 60%) | BEARISH 17% of days -> +0.4% (up 61%) | followed: -1.0%/yr, worst fall -41%, in 11% of the time, 30 switches/yr v always held +4.5%/yr, -65%
+
+--- carry-over of S20 best 5 (S RSI2, F VIX level, F VIX v 20d, B washout, M curve) price-only votes, same window, no fitting ---
+   NDX (1 of 5 votes): month t +1.10, week t +2.02 | BULLISH 10% of days -> +1.7% (up 66%) | neutral 71% of days -> +1.2% (up 64%) | BEARISH 19% of days -> +1.1% (up 66%) | followed: +3.9%/yr, worst fall -21%, in 10% of the time, 26 switches/yr v always held +14.5%/yr, -54%
+   RUT (1 of 5 votes): month t +1.75, week t +2.95 | BULLISH 10% of days -> +1.4% (up 62%) | neutral 74% of days -> +0.7% (up 59%) | BEARISH 15% of days -> +0.4% (up 56%) | followed: +1.7%/yr, worst fall -22%, in 10% of the time, 28 switches/yr v always held +7.0%/yr, -60%
+   DJI (1 of 5 votes): month t +2.15, week t +2.20 | BULLISH 10% of days -> +1.2% (up 66%) | neutral 72% of days -> +0.7% (up 64%) | BEARISH 18% of days -> +0.4% (up 63%) | followed: +1.7%/yr, worst fall -24%, in 10% of the time, 29 switches/yr v always held +7.8%/yr, -54%
+   DAX (1 of 5 votes): month t +1.49, week t +0.39 | BULLISH 10% of days -> +1.2% (up 62%) | neutral 72% of days -> +0.7% (up 60%) | BEARISH 17% of days -> +0.5% (up 60%) | followed: -1.3%/yr, worst fall -41%, in 10% of the time, 28 switches/yr v always held +7.7%/yr, -55%
+   FTSE (1 of 5 votes): month t +2.45, week t +1.89 | BULLISH 11% of days -> +0.9% (up 60%) | neutral 74% of days -> +0.3% (up 57%) | BEARISH 15% of days -> -0.0% (up 54%) | followed: -1.8%/yr, worst fall -47%, in 11% of the time, 28 switches/yr v always held +3.2%/yr, -48%
+   CAC (1 of 5 votes): month t +2.28, week t +1.75 | BULLISH 11% of days -> +0.8% (up 58%) | neutral 74% of days -> +0.4% (up 57%) | BEARISH 16% of days -> -0.2% (up 52%) | followed: +0.4%/yr, worst fall -40%, in 11% of the time, 30 switches/yr v always held +2.7%/yr, -59%
+   N225 (1 of 5 votes): month t +2.57, week t +2.60 | BULLISH 11% of days -> +1.5% (up 61%) | neutral 72% of days -> +0.7% (up 58%) | BEARISH 16% of days -> +0.1% (up 53%) | followed: +0.5%/yr, worst fall -32%, in 11% of the time, 30 switches/yr v always held +6.8%/yr, -61%
+   HSI (1 of 5 votes): month t +0.64, week t +0.36 | BULLISH 13% of days -> +0.7% (up 51%) | neutral 71% of days -> +0.3% (up 53%) | BEARISH 16% of days -> +0.3% (up 52%) | followed: -1.6%/yr, worst fall -50%, in 13% of the time, 35 switches/yr v always held +2.1%/yr, -65%
+   STOXX50 (1 of 5 votes): month t +1.66, week t +1.60 | BULLISH 11% of days -> +0.8% (up 57%) | neutral 74% of days -> +0.3% (up 56%) | BEARISH 15% of days -> -0.0% (up 53%) | followed: +0.1%/yr, worst fall -44%, in 11% of the time, 29 switches/yr v always held +2.0%/yr, -60%
+   TSX (1 of 5 votes): month t +1.70, week t +2.28 | BULLISH 10% of days -> +0.9% (up 63%) | neutral 72% of days -> +0.5% (up 61%) | BEARISH 18% of days -> +0.3% (up 63%) | followed: -1.5%/yr, worst fall -37%, in 10% of the time, 28 switches/yr v always held +5.7%/yr, -50%
+   ASX (1 of 5 votes): month t +1.04, week t +0.98 | BULLISH 11% of days -> +0.5% (up 57%) | neutral 73% of days -> +0.4% (up 59%) | BEARISH 15% of days -> +0.1% (up 54%) | followed: -1.3%/yr, worst fall -33%, in 11% of the time, 29 switches/yr v always held +3.2%/yr, -54%
+   KOSPI (1 of 5 votes): month t -1.06, week t +0.32 | BULLISH 12% of days -> +0.8% (up 56%) | neutral 71% of days -> +0.6% (up 55%) | BEARISH 17% of days -> +1.3% (up 59%) | followed: -2.7%/yr, worst fall -67%, in 12% of the time, 31 switches/yr v always held +6.7%/yr, -55%
+   IBEX (1 of 5 votes): month t +0.31, week t +1.00 | BULLISH 12% of days -> +0.5% (up 56%) | neutral 72% of days -> +0.4% (up 55%) | BEARISH 16% of days -> +0.3% (up 54%) | followed: -2.1%/yr, worst fall -52%, in 12% of the time, 31 switches/yr v always held +2.9%/yr, -63%
+   SMI (1 of 5 votes): month t +2.02, week t +1.47 | BULLISH 11% of days -> +1.0% (up 63%) | neutral 72% of days -> +0.3% (up 58%) | BEARISH 16% of days -> +0.2% (up 58%) | followed: -2.2%/yr, worst fall -46%, in 11% of the time, 30 switches/yr v always held +3.4%/yr, -55%
+   AEX (1 of 5 votes): month t +0.80, week t +0.64 | BULLISH 11% of days -> +0.7% (up 60%) | neutral 72% of days -> +0.5% (up 60%) | BEARISH 17% of days -> +0.4% (up 61%) | followed: -1.0%/yr, worst fall -41%, in 11% of the time, 30 switches/yr v always held +4.5%/yr, -65%
+
+--- carry-over of S5 best 3 (S 5d move, F VIX term, M liquidity) price-only votes, same window, no fitting ---
+   NDX (1 of 3 votes): month t +0.16, week t -1.24 | BULLISH 17% of days -> +1.2% (up 58%) | neutral 68% of days -> +1.1% (up 63%) | BEARISH 14% of days -> +1.0% (up 53%) | followed: -3.1%/yr, worst fall -24%, in 17% of the time, 29 switches/yr v always held +11.3%/yr, -35%
+   RUT (1 of 3 votes): month t +0.01, week t -0.54 | BULLISH 15% of days -> +0.9% (up 58%) | neutral 73% of days -> +0.5% (up 53%) | BEARISH 12% of days -> +1.0% (up 54%) | followed: -5.0%/yr, worst fall -30%, in 15% of the time, 30 switches/yr v always held +4.4%/yr, -28%
+   DJI (1 of 3 votes): month t -0.05, week t -0.92 | BULLISH 7% of days -> +1.4% (up 64%) | neutral 88% of days -> +0.5% (up 61%) | BEARISH 5% of days -> +1.8% (up 58%) | followed: -0.1%/yr, worst fall -9%, in 7% of the time, 16 switches/yr v always held +7.2%/yr, -22%
+   DAX (1 of 3 votes): month t -0.36, week t +0.66 | BULLISH 9% of days -> +2.4% (up 68%) | neutral 84% of days -> +0.5% (up 56%) | BEARISH 7% of days -> +3.5% (up 64%) | followed: -0.0%/yr, worst fall -9%, in 9% of the time, 20 switches/yr v always held +10.2%/yr, -26%
+   FTSE (1 of 3 votes): month t -2.59, week t -1.93 | BULLISH 3% of days -> +0.9% (up 60%) | neutral 92% of days -> +0.5% (up 57%) | BEARISH 5% of days -> +3.3% (up 77%) | followed: +0.3%/yr, worst fall -6%, in 3% of the time, 8 switches/yr v always held +8.3%/yr, -13%
+   CAC (1 of 3 votes): month t -1.52, week t -0.64 | BULLISH 7% of days -> +1.2% (up 57%) | neutral 86% of days -> +0.0% (up 50%) | BEARISH 7% of days -> +3.0% (up 73%) | followed: -1.4%/yr, worst fall -14%, in 7% of the time, 18 switches/yr v always held +3.2%/yr, -23%
+   N225 (1 of 3 votes): month t -1.88, week t -1.24 | BULLISH 17% of days -> +0.5% (up 58%) | neutral 72% of days -> +1.5% (up 59%) | BEARISH 11% of days -> +2.5% (up 66%) | followed: +1.9%/yr, worst fall -14%, in 17% of the time, 30 switches/yr v always held +17.3%/yr, -26%
+   HSI (1 of 3 votes): month t -0.21, week t +0.07 | BULLISH 17% of days -> +1.0% (up 55%) | neutral 65% of days -> -0.3% (up 42%) | BEARISH 18% of days -> +1.3% (up 47%) | followed: -3.7%/yr, worst fall -26%, in 17% of the time, 34 switches/yr v always held -0.8%/yr, -41%
+   STOXX50 (1 of 3 votes): month t -0.73, week t -0.07 | BULLISH 9% of days -> +1.9% (up 65%) | neutral 84% of days -> +0.4% (up 53%) | BEARISH 7% of days -> +3.3% (up 64%) | followed: +0.4%/yr, worst fall -9%, in 9% of the time, 19 switches/yr v always held +7.8%/yr, -25%
+   TSX (1 of 3 votes): month t -1.79, week t -2.04 | BULLISH 5% of days -> +0.8% (up 58%) | neutral 90% of days -> +0.8% (up 64%) | BEARISH 6% of days -> +2.6% (up 65%) | followed: -1.9%/yr, worst fall -12%, in 5% of the time, 14 switches/yr v always held +11.0%/yr, -18%
+   ASX (1 of 3 votes): month t -1.61, week t -1.56 | BULLISH 4% of days -> +0.8% (up 47%) | neutral 91% of days -> +0.3% (up 56%) | BEARISH 4% of days -> +2.2% (up 75%) | followed: -0.7%/yr, worst fall -7%, in 4% of the time, 9 switches/yr v always held +4.3%/yr, -15%
+   KOSPI (1 of 3 votes): month t +1.41, week t +0.02 | BULLISH 18% of days -> +3.9% (up 63%) | neutral 67% of days -> +0.8% (up 53%) | BEARISH 15% of days -> +0.7% (up 54%) | followed: +0.2%/yr, worst fall -39%, in 18% of the time, 30 switches/yr v always held +12.6%/yr, -48%
+   IBEX (1 of 3 votes): month t -0.87, week t -0.52 | BULLISH 9% of days -> +2.1% (up 69%) | neutral 85% of days -> +1.2% (up 58%) | BEARISH 6% of days -> +3.6% (up 70%) | followed: +2.1%/yr, worst fall -8%, in 9% of the time, 21 switches/yr v always held +17.6%/yr, -19%
+   SMI (1 of 3 votes): month t -1.10, week t +0.40 | BULLISH 5% of days -> +1.9% (up 75%) | neutral 89% of days -> +0.1% (up 52%) | BEARISH 6% of days -> +2.5% (up 73%) | followed: +0.5%/yr, worst fall -10%, in 5% of the time, 13 switches/yr v always held +3.3%/yr, -22%
+   AEX (1 of 3 votes): month t -0.46, week t -1.54 | BULLISH 6% of days -> +2.4% (up 78%) | neutral 88% of days -> +0.4% (up 55%) | BEARISH 6% of days -> +3.1% (up 67%) | followed: -1.2%/yr, worst fall -9%, in 6% of the time, 13 switches/yr v always held +7.0%/yr, -22%
+
+--- carry-over of S5 best 5 (T 12m return, S 5d move, B above 200d, M curve, M liquidity) price-only votes, same window, no fitting ---
+   NDX (2 of 5 votes): month t +0.20, week t -0.44 | BULLISH 70% of days -> +1.2% (up 63%) | neutral 13% of days -> +1.0% (up 53%) | BEARISH 17% of days -> +1.1% (up 58%) | followed: +3.0%/yr, worst fall -24%, in 70% of the time, 22 switches/yr v always held +11.3%/yr, -35%
+   RUT (2 of 5 votes): month t -0.24, week t -0.31 | BULLISH 58% of days -> +0.4% (up 54%) | neutral 11% of days -> +1.3% (up 57%) | BEARISH 30% of days -> +0.7% (up 53%) | followed: +0.9%/yr, worst fall -21%, in 58% of the time, 19 switches/yr v always held +4.4%/yr, -28%
+   DJI (2 of 5 votes): month t +0.20, week t -0.31 | BULLISH 76% of days -> +0.7% (up 64%) | neutral 5% of days -> +2.1% (up 61%) | BEARISH 19% of days -> +0.3% (up 49%) | followed: +3.6%/yr, worst fall -19%, in 76% of the time, 8 switches/yr v always held +7.2%/yr, -22%
+   DAX (2 of 5 votes): month t -0.33, week t -0.11 | BULLISH 77% of days -> +0.7% (up 57%) | neutral 7% of days -> +3.0% (up 68%) | BEARISH 16% of days -> +0.9% (up 54%) | followed: +4.6%/yr, worst fall -25%, in 77% of the time, 11 switches/yr v always held +10.2%/yr, -26%
+   FTSE (2 of 5 votes): month t -4.76, week t -3.50 | BULLISH 87% of days -> +0.3% (up 55%) | neutral 3% of days -> +2.8% (up 77%) | BEARISH 9% of days -> +3.2% (up 85%) | followed: -0.3%/yr, worst fall -32%, in 87% of the time, 15 switches/yr v always held +8.3%/yr, -13%
+   CAC (2 of 5 votes): month t -2.09, week t -1.61 | BULLISH 70% of days -> -0.3% (up 46%) | neutral 6% of days -> +2.5% (up 75%) | BEARISH 24% of days -> +1.6% (up 63%) | followed: -7.7%/yr, worst fall -39%, in 70% of the time, 19 switches/yr v always held +3.2%/yr, -23%
+   N225 (2 of 5 votes): month t -0.44, week t -0.64 | BULLISH 66% of days -> +1.5% (up 58%) | neutral 11% of days -> +1.5% (up 64%) | BEARISH 23% of days -> +1.4% (up 62%) | followed: +7.2%/yr, worst fall -29%, in 66% of the time, 24 switches/yr v always held +17.3%/yr, -26%
+   HSI (2 of 5 votes): month t +0.34, week t +0.73 | BULLISH 36% of days -> +0.3% (up 51%) | neutral 15% of days -> +1.3% (up 54%) | BEARISH 49% of days -> -0.3% (up 37%) | followed: +5.3%/yr, worst fall -20%, in 36% of the time, 14 switches/yr v always held -0.8%/yr, -41%
+   STOXX50 (2 of 5 votes): month t -0.84, week t -0.92 | BULLISH 78% of days -> +0.4% (up 54%) | neutral 7% of days -> +2.5% (up 69%) | BEARISH 15% of days -> +1.4% (up 53%) | followed: +1.6%/yr, worst fall -27%, in 78% of the time, 11 switches/yr v always held +7.8%/yr, -25%
+   TSX (2 of 5 votes): month t -0.23, week t -0.99 | BULLISH 75% of days -> +0.8% (up 66%) | neutral 5% of days -> +2.1% (up 63%) | BEARISH 20% of days -> +0.8% (up 55%) | followed: +6.5%/yr, worst fall -21%, in 75% of the time, 12 switches/yr v always held +11.0%/yr, -18%
+   ASX (2 of 5 votes): month t -2.65, week t -1.88 | BULLISH 76% of days -> -0.1% (up 53%) | neutral 4% of days -> +1.4% (up 72%) | BEARISH 20% of days -> +1.9% (up 68%) | followed: +0.6%/yr, worst fall -20%, in 76% of the time, 11 switches/yr v always held +4.3%/yr, -15%
+   KOSPI (2 of 5 votes): month t +1.06, week t +0.51 | BULLISH 52% of days -> +2.1% (up 57%) | neutral 13% of days -> +0.6% (up 54%) | BEARISH 36% of days -> +0.6% (up 53%) | followed: -0.4%/yr, worst fall -52%, in 52% of the time, 23 switches/yr v always held +12.6%/yr, -48%
+   IBEX (2 of 5 votes): month t +0.05, week t -0.09 | BULLISH 79% of days -> +1.3% (up 60%) | neutral 6% of days -> +3.3% (up 74%) | BEARISH 15% of days -> +1.0% (up 54%) | followed: +10.8%/yr, worst fall -21%, in 79% of the time, 13 switches/yr v always held +17.6%/yr, -19%
+   SMI (2 of 5 votes): month t -1.78, week t -1.33 | BULLISH 64% of days -> -0.1% (up 50%) | neutral 4% of days -> +1.3% (up 63%) | BEARISH 32% of days -> +1.1% (up 61%) | followed: -1.8%/yr, worst fall -31%, in 64% of the time, 15 switches/yr v always held +3.3%/yr, -22%
+   AEX (2 of 5 votes): month t -1.10, week t -1.99 | BULLISH 76% of days -> +0.3% (up 56%) | neutral 6% of days -> +2.7% (up 71%) | BEARISH 19% of days -> +1.4% (up 58%) | followed: -1.4%/yr, worst fall -31%, in 76% of the time, 12 switches/yr v always held +7.0%/yr, -22%
+
+--- carry-over of B10 best 3 (T above 20wk, D funding, X VIX) price-only votes, same window, no fitting ---
+   ETH (1 of 3 votes): month t +1.82, week t +2.10 | BULLISH 50% of days -> +7.3% (up 54%) | neutral never | BEARISH 50% of days -> +0.4% (up 47%) | followed: +42.5%/yr, worst fall -68%, in 50% of the time, 6 switches/yr v always held +13.0%/yr, -94%
+
+--- carry-over of B10 best 5 (S RSI14, V realised vol, D funding, X Nasdaq trend, X VIX) price-only votes, same window, no fitting ---
+   ETH (2 of 5 votes): month t -0.02, week t +0.63 | BULLISH 26% of days -> +4.2% (up 51%) | neutral 70% of days -> +3.5% (up 50%) | BEARISH 4% of days -> +7.3% (up 51%) | followed: +13.1%/yr, worst fall -67%, in 26% of the time, 18 switches/yr v always held +13.0%/yr, -94%
+
+--- carry-over of B5 best 3 (S RSI14, S Mayer, X VIX) price-only votes, same window, no fitting ---
+   ETH (2 of 3 votes): month t -0.34, week t -0.72 | BULLISH 8% of days -> +6.9% (up 66%) | neutral 65% of days -> -0.5% (up 40%) | BEARISH 26% of days -> +4.5% (up 61%) | followed: +11.6%/yr, worst fall -19%, in 8% of the time, 12 switches/yr v always held -9.8%/yr, -74%
+
+--- carry-over of B5 best 5 (S RSI14, S Bollinger, S Mayer, D funding, X VIX) price-only votes, same window, no fitting ---
+   ETH (3 of 5 votes): month t +0.10, week t -0.28 | BULLISH 11% of days -> +4.8% (up 59%) | neutral 60% of days -> -0.1% (up 42%) | BEARISH 29% of days -> +3.5% (up 57%) | followed: +16.5%/yr, worst fall -25%, in 11% of the time, 19 switches/yr v always held -9.8%/yr, -74%
+
+S20 at the data's end (2026-12-03): best 3: sum -1 (S RSI2 +0, F VIX level +0, M curve -1) | best 5: sum +0 (S RSI2 +0, F VIX level +0, F VIX v 20d +1, B washout +0, M curve -1)
+
+S5 at the data's end (2026-12-03): best 3: sum +0 (S 5d move +1, F VIX term +0, M liquidity -1) | best 5: sum +0 (T 12m return +1, S 5d move +1, B above 200d +0, M curve -1, M liquidity -1)
+
+B10 at the data's end (2026-11-06): best 3: sum +1 (T above 20wk +1, D funding +0, X VIX +0) | best 5: sum -1 (S RSI14 +0, V realised vol +0, D funding +0, X Nasdaq trend -1, X VIX +0)
+
+B5 at the data's end (2026-11-06): best 3: sum +0 (S RSI14 +0, S Mayer +0, X VIX +0) | best 5: sum +0 (S RSI14 +0, S Bollinger +0, S Mayer +0, D funding +0, X VIX +0)
