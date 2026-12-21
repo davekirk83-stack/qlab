@@ -56,7 +56,7 @@ LOCAL = {"US500": "SPX", "NQ": "NDX", "WALLST": "DJI", "GOLD": "GOLD", "DAX": "D
 IDX = ["US500", "NQ", "WALLST", "DAX", "FTSE"]
 US_IDX = {"US500", "NQ", "WALLST"}   # move almost in step: one of them at a time (doc 254)
 BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"],
-         "RSI4D": ["NQ", "US500"],   # RSI4D = the RSI4 dip trade when the close is BELOW the 200-day (doc 414, 21 Dec: S&P+Nasdaq 2000-26 +46bp a trade, positive in all three periods; RSI4 skips these): DEMO ONLY - not in config/live_pot.json
+         "RSI4D": ["NQ", "US500"],   # RSI4D = the RSI4 dip trade when the close is BELOW the 200-day (doc 414, 21 Dec: S&P+Nasdaq 2000-26 +34bp a trade with this runner's next-open fills and stop, +8/+152/+1bp by period, loses in crashes; thin - demo measurement only): DEMO ONLY - not in config/live_pot.json
          "TPS": IDX + ["GOLD"], "TOM": IDX + ["GOLD"], "SANTA": IDX, "HALLO": IDX,
          "TPSS": IDX,   # TPSS = TPS SHORT ladder, only while the US 500 is below its 200-day (doc 221, DK 11:21: demo only)
          "LBS": IDX,    # LBS = dormant long-bear breakdown short (doc 222, DK 11:33: demo only) — wakes only in an established long bear
@@ -289,7 +289,7 @@ def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=No
     want = size if want is None else want
     if book in DIP_BOOKS and name in IDX and gex_negative():   # doc 260: dealers short gamma -> dip books at half risk
         want = want * 0.5; risk = risk * 0.5 if risk is not None else None
-        if not LIVE: size = want
+        if not LIVE: size = max(ig.min_size(epic), math.floor(want * 100) / 100)   # checker 414: half size must not fall below IG's minimum (IG rejects the order)
         log(f"{book} {name}: S&P dealer gamma negative - half size ({want:.4f}/pt)")
     if LIVE:
         if not s.get("entries_ok", True): log(f"SKIP {book} {name}: {s.get('stop_why')}"); return None
@@ -617,7 +617,7 @@ def job_open(ig, s, group, hist_fn):
                              want=unitw, risk=0.15 * unitw * mid)
                 else:
                     f_ = fit(s, round(STOP_ATR[bk] * atr_ig, 1), atr_ig, mn, name)
-                    if f_: sz, w, stop_pts = f_; open_pos(ig, s, bk, name, epic, sz, mid, k, stop_pts=stop_pts, want=w, risk=w * stop_pts)
+                    if f_: sz, w, stop_pts = f_; open_pos(ig, s, bk, name, epic, sz, mid, k, stop_pts=stop_pts, want=w, risk=(w * stop_pts if (LIVE or bk != "RSI4D") else None))   # checker 414: RSI4D (demo measurement book) must not use up the index risk cap of the other demo books
         except Exception: log(f"{name} failed:", traceback.format_exc())
 
 def job_eu_open(ig, s, hist_fn):

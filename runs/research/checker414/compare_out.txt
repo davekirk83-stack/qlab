@@ -1,0 +1,116 @@
+live files byte-identical: True | orders 286 closes 280 log lines 8796 | REGIME days 472 | SANTA opens 4 | ledger books {'IBS': 72, 'RSI4L': 34, 'TT': 39, 'CON': 51, 'RSI4': 15, 'TOM': 65, 'SANTA': 4}
+livebig files byte-identical: True | orders 369 closes 390 log lines 8601 | REGIME days 472 | SANTA opens 4 | ledger books {'IBS': 95, 'TPS': 83, 'RSI4L': 33, 'TT': 39, 'CON': 46, 'RSI4': 15, 'TOM': 75, 'SANTA': 4}
+demo: log lines only AFTER: 800  only BEFORE: 754
+RSI4D lines: 58
+Counter({('OPEN', ''): 23, ('CLOSE', 'RSI4D'): 23, ('SKIP', 'RSI4D'): 12})
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0069/pt) at 14728.7 stop 13835.4
+   SKIP RSI4D US500: equity-index risk would be £40.72 > 6% of the book
+   SKIP RSI4D US500: equity-index risk would be £40.72 > 6% of the book
+   SKIP RSI4D US500: equity-index risk would be £40.72 > 6% of the book
+   SKIP RSI4D US500: equity-index risk would be £40.72 > 6% of the book
+   SKIP RSI4D US500: equity-index risk would be £40.76 > 6% of the book
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 14728.66015625 -> 14966.6 = £+1.65 (book £599.78)
+   OPEN RSI4D US500 0.04/pt (counted at 0.0220/pt) at 4324.9 stop 4049.1
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0049/pt) at 14016.9 stop 12785.4
+   CLOSE RSI4D US500 RSI(4) > 55: 0.04/pt 4324.93017578125 -> 4354.2 = £+0.64 (book £604.47)
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 14016.9404296875 -> 14058.6 = £+0.21 (book £604.67)
+   OPEN RSI4D US500 0.04/pt (counted at 0.0218/pt) at 4202.7 stop 3930.3
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0050/pt) at 13275.2 stop 12087.5
+   CLOSE RSI4D US500 RSI(4) > 55: 0.04/pt 4202.66015625 -> 4288.1 = £+1.86 (book £606.29)
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 13275.23046875 -> 13879.0 = £+3.02 (book £610.85)
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0067/pt) at 14149.6 stop 13218.4
+   SKIP RSI4D US500: equity-index risk would be £43.43 > 6% of the book
+   SKIP RSI4D US500: equity-index risk would be £37.16 > 6% of the book
+   OPEN RSI4D US500 0.04/pt (counted at 0.0307/pt) at 4255.3 stop 4052.2
+   CLOSE RSI4D NQ 10 days: 0.01/pt 14149.599609375 -> 13447.7 = £-4.68 (book £618.31)
+   SKIP RSI4D NQ: equity-index risk would be £37.21 > 6% of the book
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0059/pt) at 13255.0 stop 12216.2
+   CLOSE RSI4D US500 RSI(4) > 55: 0.04/pt 4255.33984375 -> 4270.4 = £+0.46 (book £607.04)
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 13254.9599609375 -> 13344.8 = £+0.53 (book £607.57)
+   OPEN RSI4D US500 0.04/pt (counted at 0.0195/pt) at 4035.2 stop 3724.2
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0046/pt) at 12496.8 stop 11166.1
+   CLOSE RSI4D US500 RSI(4) > 55: 0.04/pt 4035.179931640625 -> 4052.0 = £+0.33 (book £614.28)
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 12496.83984375 -> 12352.9 = £-0.66 (book £613.62)
+   OPEN RSI4D US500 0.04/pt (counted at 0.0223/pt) at 3838.1 stop 3566.6
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0055/pt) at 11472.2 stop 10380.6
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 11472.1904296875 -> 11827.0 = £+1.96 (book £604.87)
+   CLOSE RSI4D US500 RSI(4) > 55: 0.04/pt 3838.14990234375 -> 3920.8 = £+1.84 (book £606.72)
+   OPEN RSI4D US500 0.04/pt (counted at 0.0328/pt) at 4133.1 stop 3949.2
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0072/pt) at 12885.3 stop 12043.5
+   CLOSE RSI4D US500 RSI(4) > 55: 0.04/pt 4133.08984375 -> 4198.7 = £+2.15 (book £604.84)
+   OPEN RSI4D US500 0.04/pt (counted at 0.0345/pt) at 4034.6 stop 3859.1
+   CLOSE RSI4D NQ 10 days: 0.01/pt 12885.2802734375 -> 12038.2 = £-6.06 (book £581.28)
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0072/pt) at 12038.2 stop 11235.0
+   CLOSE RSI4D US500 RSI(4) > 55: 0.04/pt 4034.580078125 -> 4022.9 = £-0.40 (book £580.88)
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 12038.1796875 -> 12649.2 = £+4.42 (book £579.96)
+   OPEN RSI4D US500 0.04/pt (counted at 0.0252/pt) at 3782.4 stop 3549.1
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0068/pt) at 11574.3 stop 10707.8
+   CLOSE RSI4D US500 RSI(4) > 55: 0.04/pt 3782.360107421875 -> 3753.2 = £-0.73 (book £588.51)
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 11574.3203125 -> 11429.5 = £-0.98 (book £587.53)
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0062/pt) at 10865.3 stop 9913.7
+   SKIP RSI4D US500: equity-index risk would be £35.37 > 6% of the book
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 10865.3203125 -> 11368.8 = £+3.13 (book £582.29)
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0057/pt) at 10912.0 stop 9907.7
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 10911.98046875 -> 11604.4 = £+3.94 (book £579.53)
+   SKIP RSI4D US500: equity-index risk would be £34.57 > 6% of the book
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0079/pt) at 11243.0 stop 10517.9
+   SKIP RSI4D US500: equity-index risk would be £34.57 > 6% of the book
+   SKIP RSI4D US500: equity-index risk would be £34.57 > 6% of the book
+   CLOSE RSI4D NQ 10 days: 0.01/pt 11243.0 -> 10949.3 = £-2.33 (book £585.53)
+   OPEN RSI4D US500 0.04/pt (counted at 0.0378/pt) at 3912.8 stop 3746.1
+   OPEN RSI4D NQ 0.01/pt (counted at 0.0095/pt) at 11752.1 stop 11093.9
+   CLOSE RSI4D NQ RSI(4) > 55: 0.01/pt 11752.099609375 -> 12083.2 = £+3.16 (book £640.30)
+   CLOSE RSI4D US500 RSI(4) > 55: 0.04/pt 3912.77001953125 -> 3958.7 = £+1.73 (book £642.03)
+ledger RSI4D:
+   2022-02-01,RSI4D,NQ,2022-01-21,14728.66015625,14966.6,0.01,1.65,7,RSI(4) > 55
+   2022-02-28,RSI4D,US500,2022-02-23,4324.93017578125,4354.17,0.04,0.64,3,RSI(4) > 55
+   2022-02-28,RSI4D,NQ,2022-02-23,14016.9404296875,14058.61,0.01,0.21,3,RSI(4) > 55
+   2022-03-16,RSI4D,US500,2022-03-08,4202.66015625,4288.14,0.04,1.86,6,RSI(4) > 55
+   2022-03-17,RSI4D,NQ,2022-03-08,13275.23046875,13878.99,0.01,3.02,7,RSI(4) > 55
+   2022-04-26,RSI4D,NQ,2022-04-11,14149.599609375,13447.66,0.01,-4.68,10,10 days
+   2022-05-05,RSI4D,US500,2022-04-25,4255.33984375,4270.43,0.04,0.46,8,RSI(4) > 55
+   2022-05-05,RSI4D,NQ,2022-04-28,13254.9599609375,13344.79,0.01,0.53,5,RSI(4) > 55
+   2022-05-18,RSI4D,US500,2022-05-10,4035.179931640625,4051.98,0.04,0.33,6,RSI(4) > 55
+   2022-05-18,RSI4D,NQ,2022-05-10,12496.83984375,12352.92,0.01,-0.66,6,RSI(4) > 55
+   2022-06-24,RSI4D,NQ,2022-06-13,11472.1904296875,11826.95,0.01,1.96,8,RSI(4) > 55
+   2022-06-27,RSI4D,US500,2022-06-13,3838.14990234375,3920.76,0.04,1.84,9,RSI(4) > 55
+   2022-08-26,RSI4D,US500,2022-08-23,4133.08984375,4198.74,0.04,2.15,3,RSI(4) > 55
+   2022-09-07,RSI4D,NQ,2022-08-23,12885.2802734375,12038.18,0.01,-6.06,10,10 days
+   2022-09-09,RSI4D,US500,2022-08-29,4034.580078125,4022.94,0.04,-0.4,8,RSI(4) > 55
+   2022-09-12,RSI4D,NQ,2022-09-07,12038.1796875,12649.23,0.01,4.42,3,RSI(4) > 55
+   2022-10-05,RSI4D,US500,2022-09-22,3782.360107421875,3753.25,0.04,-0.73,9,RSI(4) > 55
+   2022-10-05,RSI4D,NQ,2022-09-22,11574.3203125,11429.47,0.01,-0.98,9,RSI(4) > 55
+   2022-10-18,RSI4D,NQ,2022-10-11,10865.3203125,11368.76,0.01,3.13,5,RSI(4) > 55
+   2022-11-11,RSI4D,NQ,2022-11-04,10911.98046875,11604.36,0.01,3.94,5,RSI(4) > 55
+   2023-01-04,RSI4D,NQ,2022-12-19,11243.0,10949.34,0.01,-2.33,10,10 days
+   2023-03-15,RSI4D,NQ,2023-03-13,11752.099609375,12083.24,0.01,3.16,2,RSI(4) > 55
+   2023-03-17,RSI4D,US500,2023-03-10,3912.77001953125,3958.69,0.04,1.73,5,RSI(4) > 55
+opens per book before -> after
+  BBD      48 ->   48
+  CON     101 ->  101
+  HALLO    14 ->   12
+  IBS      70 ->   69
+  INS       3 ->    3
+  LBS       9 ->    9
+  ONF      31 ->   26
+  RSI4     20 ->   20
+  RSI4D     0 ->   23
+  RSI4L    47 ->   47
+  S3       16 ->   15
+  SANTA     6 ->    6
+  TOM      75 ->   70
+  TPS      76 ->   74
+  TPSS     68 ->   68
+  TT       89 ->   89
+skips (book, reason) before -> after
+  ('HALLO', 'index-risk')        20 ->   22
+  ('IBS', 'index-risk')          15 ->   17
+  ('IBS', 'one-US')             115 ->  114
+  ('LBS', 'index-risk')           0 ->    2
+  ('ONF', 'index-risk')          10 ->   15
+  ('RSI4D', 'index-risk')         0 ->   12
+  ('RSI4L', 'index-risk')        29 ->   26
+  ('S3', 'index-risk')            2 ->    3
+  ('TOM', 'index-risk')          28 ->   35
+  ('TOM', 'one-US')              46 ->   44
+  ('TPS', 'index-risk')          35 ->   40
