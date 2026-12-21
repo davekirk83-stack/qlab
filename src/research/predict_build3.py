@@ -1,0 +1,47 @@
+"""Doc 413 - prediction system build 3, base layer (DK 21 Dec: "I want to create a system for predicting moves on any commodity or stock or crypto";
+18:30 "I think you're doing the arbitrary killing exercise again" / "And not working hard enough").
+Build 3 starts from what the independent rebuild (doc 407a) showed DOES work - simple fixed signals - and asks, class by class, which of them predict the
+next 5 trading days. NO fitting: every threshold below is a textbook value fixed in advance, so there is nothing to overfit and no sorting with hindsight.
+SIGNALS (known at the close):
+ DIP      RSI(2) below 10                      RUN      RSI(2) above 90
+ DIP_UP   RSI(2) below 10, close above 200-day DIP_DN   RSI(2) below 10, close below 200-day
+ HIGH50   close is the highest of 50 days      LOW50    close is the lowest of 50 days
+ RSI14_70 RSI(14) above 70                     RSI14_30 RSI(14) below 30
+SCORE per class and signal, unseen by construction (no fitting): average move over the next 5 days after the signal, entered at the NEXT day's close
+(one-day delay, so no same-day timing advantage), against the average 5-day move on all days; t on the per-date difference (date-clustered);
+years in which the signal beat the all-days average; last 5 years alone.
+A signal is WORKING in a class when: edge over all-days has t above 3, right in at least two-thirds of years, and positive in the last 5 years.
+(8 signals x 4 classes = 32 cells; t above 3 is the allowance for that.) Working signals feed the daily scan (runs/predict/scan_latest.md).
+Costs are not in the scorecard (this is the prediction layer); a book built on a signal is costed separately. Not final until independently rebuilt."""
+import sys, os, numpy as np, pandas as pd
+sys.path.insert(0, "src/research"); import predict_system as P
+U = P.universe(); os.makedirs("runs/predict", exist_ok=True)
+def sig(d):
+    c = d.close; x = c.diff()
+    def rsi(n): u = x.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean(); dn = (-x.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean(); return 100 - 100 / (1 + u / dn.replace(0, np.nan))
+    r2, r14 = rsi(2), rsi(14); ma = c.rolling(200).mean()
+    S = pd.DataFrame({"DIP": r2 < 10, "RUN": r2 > 90, "DIP_UP": (r2 < 10) & (c > ma), "DIP_DN": (r2 < 10) & (c < ma), "HIGH50": c >= c.rolling(50).max(), "LOW50": c <= c.rolling(50).min(),
+                      "RSI14_70": r14 > 70, "RSI14_30": r14 < 30}, index=d.index)
+    S[ma.isna()] = False; S["fwd"] = c.shift(-6) / c.shift(-1) - 1; return S
+res = []; today = []; work = {}
+for cls, mk in U.items():
+    Z = pd.concat([sig(d).assign(mkt=n) for n, d in mk.items() if len(d) > 300]); Z.index.name = "date"; Z = Z.reset_index()
+    last = Z.groupby("mkt").tail(1); Zf = Z.dropna(subset=["fwd"]); Zf = Zf[Zf.date >= Zf.date.min() + pd.Timedelta(days=300)]
+    base_d = Zf.groupby("date").fwd.mean(); allm = Zf.fwd.mean()
+    for s in ["DIP", "RUN", "DIP_UP", "DIP_DN", "HIGH50", "LOW50", "RSI14_70", "RSI14_30"]:
+        x = Zf[Zf[s]]
+        if len(x) < 100: continue
+        dd = x.groupby("date").fwd.mean() - base_d.reindex(x.date.unique()).values if False else (x.groupby("date").fwd.mean() - base_d).dropna()
+        t = dd.mean() / (dd.std() / len(dd) ** .5); yr = dd.groupby(dd.index.year).mean(); l5 = dd[dd.index.year >= dd.index.year.max() - 4].mean()
+        up = (x.fwd > 0).mean(); ok = bool(abs(t) > 3 and max((yr > 0).mean(), (yr < 0).mean()) >= 2 / 3 and np.sign(l5) == np.sign(dd.mean()))
+        res.append(dict(cls=cls, signal=s, n=len(x), after=100 * x.fwd.mean(), alldays=100 * allm, edge=100 * dd.mean(), t=t, yrs=f"{int((np.sign(yr)==np.sign(dd.mean())).sum())}/{len(yr)}", last5=100 * l5, up=100 * up, working=ok))
+        if ok: work[(cls, s)] = 100 * dd.mean()
+    for (c_, s), e in work.items():
+        if c_ == cls:
+            for _, r in last[last[s]].iterrows(): today.append(dict(cls=cls, mkt=r.mkt, date=str(r.date.date()), signal=s, edge_5d=round(e, 2), calls="UP" if e > 0 else "DOWN"))
+R = pd.DataFrame(res); pd.set_option("display.width", 250); print(R.round(2).to_string(index=False)); R.round(3).to_csv("runs/predict/build3_scorecard.csv", index=False)
+T = pd.DataFrame(today)
+with open("runs/predict/scan_latest.md", "w") as f:
+    f.write("# Prediction scan (build 3 base layer; signals that pass their class's scorecard) - calls for the next 5 trading days\n\nEdge = average 5-day move after the signal minus the average 5-day move on all days, history. Not costed. No orders.\n\n")
+    f.write(T.sort_values(["cls", "edge_5d"], ascending=[True, False]).to_markdown(index=False) if len(T) else "No working signal is on today.\n")
+print(len(T), "calls today"); print(T.groupby(["cls", "signal", "date"]).size() if len(T) else "")
