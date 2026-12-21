@@ -1,11 +1,14 @@
-14:32:16 job us_open; daily sub-book £503.71, open positions 2
-14:32:17 switch_account: error.switch.accountId-must-be-different
-14:32:18 REGIME: US 500 7196.6 below its 200-day 7377.1 — no new dip-book entries today
-14:32:19 US500: final close 2026-12-17 7196.6 RSI2 86.8 RSI4 66.1 5d 7023.0 200d 7377.1 ATR 151.1 | IG open 7192.6
-14:32:19 BBD US500: close 7196.6 lower band 6867.4 mean 7187.9 wild -> no entry
-14:32:19 NQ: final close 2026-12-17 27406.3 RSI2 91.6 RSI4 74.4 5d 26330.4 200d 28225.8 ATR 816.7 | IG open 27284.8
-14:32:19 BBD NQ: close 27406.3 lower band 25252.6 mean 26568.6 wild -> no entry
-14:32:20 WALLST: final close 2026-12-17 48973.8 RSI2 78.4 RSI4 52.8 5d 48419.4 200d 50820.6 ATR 867.7 | IG open 49127.7
-14:32:20 BBD WALLST: close 48973.8 lower band 47494.6 mean 49794.5 wild -> no entry
-14:32:20 GOLD: final close 2026-12-17 3734.6 RSI2 65.0 RSI4 54.3 5d 3709.0 200d 4318.5 ATR 122.6 | IG open 3636.1
-14:32:20 done; book £503.71, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04)]
+14:32:59 job us_open; daily sub-book £503.71, open positions 2
+14:33:01 switch_account: error.switch.accountId-must-be-different
+14:33:02 REGIME: US 500 7301.3 below its 200-day 7379.4 — no new dip-book entries today
+14:33:02 US500: final close 2026-12-18 7301.3 RSI2 92.2 RSI4 74.0 5d 7070.0 200d 7379.4 ATR 145.8 | IG open 7355.1
+14:33:02 BBD US500: close 7301.3 lower band 6869.8 mean 7194.1 wild -> no entry
+14:33:03 OPEN SHORT TPSS US500 0.04/pt (counted at 0.0009/pt) at 7353.9 stop 8826.2
+14:33:03 NQ: final close 2026-12-18 27826.8 RSI2 94.6 RSI4 79.3 5d 26633.2 200d 28239.9 ATR 782.9 | IG open 27950.5
+14:33:03 BBD NQ: close 27826.8 lower band 25203.6 mean 26634.1 wild -> no entry
+14:33:03 SKIP TPSS NQ: already holding US500 (one US index at a time)
+14:33:04 WALLST: final close 2026-12-18 49574.6 RSI2 88.1 RSI4 64.4 5d 48535.6 200d 50828.7 ATR 843.3 | IG open 49812.7
+14:33:04 BBD WALLST: close 49574.6 lower band 47539.1 mean 49818.4 wild -> no entry
+14:33:04 SKIP TPSS WALLST: already holding US500 (one US index at a time)
+14:33:04 GOLD: final close 2026-12-18 3677.9 RSI2 38.7 RSI4 41.8 5d 3695.8 200d 4311.5 ATR 120.2 | IG open 3621.3
+14:33:04 done; book £503.71, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04)]
