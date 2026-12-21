@@ -22,7 +22,7 @@ def run(a,b,lab,start=None):
             while True:
                 j+=1
                 if j>=n:break
-                p=pair.loc[idx[j]];pnl+=pos*p if abs(p)<0.15 else 0
+                p=pair.loc[idx[j]];pnl+=pos*p
                 if np.sign(z.iloc[j])!=np.sign(zz) or j-ent>=60:break
             tr.append((idx[ent],idx[min(j,n-1)],pos,pnl-0.006));i=j;pos=0
         i+=1
