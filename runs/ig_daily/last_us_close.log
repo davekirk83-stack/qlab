@@ -1,12 +1,14 @@
-20:37:01 job us_close; daily sub-book £503.71, open positions 2
-20:37:02 switch_account: error.switch.accountId-must-be-different
-20:37:03 S3 NQ: RSI2 94.3 IBS 0.95 no context sigma 0.0204 -> no entry
-20:37:03 IBS NQ: IBS 0.95 -> no entry
-20:37:04 CON NQ: sleeves on: none
-20:37:04 TT NQ: no entry
-20:37:04 S3 US500: RSI2 92.1 IBS 0.89 no context sigma 0.0146 -> no entry
-20:37:04 IBS US500: IBS 0.89 -> no entry
-20:37:04 CON US500: sleeves on: none
-20:37:04 TT US500: no entry
-20:37:04 S3 WALLST: RSI2 88.7 IBS 0.80 no context sigma 0.0123 -> no entry
-20:37:05 done; book £503.71, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04)]
+20:37:32 job us_close; daily sub-book £503.71, open positions 3
+20:37:33 switch_account: error.switch.accountId-must-be-different
+20:37:34 S3 NQ: RSI2 91.5 IBS 0.37 no context sigma 0.0205 -> no entry
+20:37:34 IBS NQ: IBS 0.37 -> no entry
+20:37:34 CON NQ: sleeves on: Turnaround Tuesday
+20:37:34 OPEN CON NQ 0.01/pt (counted at 0.0014/pt) at 27818.1 stop 24209.4
+20:37:34 TT NQ: down Monday -> ENTRY
+20:37:35 OPEN TT NQ 0.01/pt (counted at 0.0030/pt) at 27818.5 stop 26146.1
+20:37:35 S3 US500: RSI2 94.0 IBS 0.70 no context sigma 0.0150 -> no entry
+20:37:35 IBS US500: IBS 0.70 -> no entry
+20:37:35 CON US500: sleeves on: none
+20:37:35 TT US500: no entry
+20:37:36 S3 WALLST: RSI2 90.8 IBS 0.73 no context sigma 0.0129 -> no entry
+20:37:36 done; book £503.71, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('CON', 'NQ', 0.01), ('TT', 'NQ', 0.01)]
