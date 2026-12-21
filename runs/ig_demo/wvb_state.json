@@ -1,10 +1,10 @@
 {
  "NQ": {
-  "day": "2026-12-18",
+  "day": "2026-12-21",
   "orders": {},
   "pos": null,
-  "done": true,
-  "open": 27306.8,
+  "done": false,
+  "open": null,
   "up": 27589.52,
   "dn": 27024.079999999998,
   "dist": 565.4399999999995,
@@ -13,33 +13,63 @@
  },
  "USDJPY": {
   "day": "2026-12-21",
-  "orders": {},
+  "orders": {
+   "BUY": {
+    "deal_id": "DIAAAAY5WFBF3BR",
+    "ref": "LQU86PJUBJ4TYRZ",
+    "level": 16206.05,
+    "dist": 64.10000000000036,
+    "size": 0.22
+   },
+   "SELL": {
+    "deal_id": "DIAAAAY5WFAM9BM",
+    "ref": "J64E38ERLPQTYRZ",
+    "level": 16141.95,
+    "dist": 64.10000000000036,
+    "size": 0.22
+   }
+  },
   "pos": null,
   "done": false,
-  "open": null,
-  "up": 16171.45,
-  "dn": 16057.75,
-  "dist": 113.70000000000073,
-  "size": 0.12,
-  "R": 113.70000000000073
+  "open": 16174.0,
+  "up": 16206.05,
+  "dn": 16141.95,
+  "dist": 64.10000000000036,
+  "size": 0.22,
+  "R": 64.10000000000036
  },
  "US500": {
-  "day": "2026-12-18",
-  "orders": {},
-  "pos": null,
-  "done": true,
-  "open": 7200.88
- },
- "GOLD": {
   "day": "2026-12-21",
   "orders": {},
   "pos": null,
   "done": false,
-  "open": null,
-  "up": 3680.645,
-  "dn": 3657.695,
-  "dist": 22.95,
+  "open": null
+ },
+ "GOLD": {
+  "day": "2026-12-21",
+  "orders": {
+   "BUY": {
+    "deal_id": "DIAAAAY5WFWPNBL",
+    "ref": "6Q8QXNZC6MCTYRZ",
+    "level": 3665.3565,
+    "dist": 28.8329999999999,
+    "size": 1.0
+   },
+   "SELL": {
+    "deal_id": "DIAAAAY5WE4SHBZ",
+    "ref": "8TWQUJZ9KSGTYRZ",
+    "level": 3636.5235000000002,
+    "dist": 28.8329999999999,
+    "size": 1.0
+   }
+  },
+  "pos": null,
+  "done": false,
+  "open": 3650.94,
+  "up": 3665.3565,
+  "dn": 3636.5235000000002,
+  "dist": 28.8329999999999,
   "size": 1.0,
-  "R": 38.25
+  "R": 48.054999999999836
  }
 }
