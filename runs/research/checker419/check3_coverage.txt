@@ -1,0 +1,79 @@
+HIS PANEL: 59647 share-months; non-financial 43784; with a Magic rank 37351 (85.3% of non-financial); excluded sectors carrying a rank: 0
+non-financial share-months without Magic rank: 6433 = no operating figure 429, operating figure but no return-on-capital 4277, both present but unranked 1727
+by sector (share missing, count, of):
+                         mean   sum  size
+sector                                   
+Basic Materials         0.136   317  2339
+Communication Services  0.164   365  2231
+Consumer Cyclical       0.203  1384  6825
+Consumer Defensive      0.123   546  4428
+Energy                  0.269   683  2542
+Healthcare              0.090   654  7272
+Industrials             0.185  1715  9264
+Technology              0.087   769  8883
+by year:
+       mean  sum  size
+y                     
+2011  0.090  102  1132
+2012  0.077  152  1985
+2013  0.089  180  2025
+2014  0.080  167  2091
+2015  0.079  174  2194
+2016  0.082  193  2367
+2017  0.098  251  2550
+2018  0.064  170  2675
+2019  0.052  148  2831
+2020  0.093  289  3104
+2021  0.209  679  3244
+2022  0.194  639  3292
+2023  0.214  734  3436
+2024  0.222  810  3643
+2025  0.224  863  3847
+2026  0.262  882  3368
+of his unranked non-financial share-months, raw item missing in the first-filed 10-K (my reading): {'ebit': 1871, 'ca': 1278, 'cl': 1278, 'ppe': 3582, 'cash': 872}; no debt tag at all 1417; total 6433
+his ranked rows where OperatingIncomeLoss tag is absent (operating figure is a substitute): 5199 of 37351; tickers 65
+   substitute / (pre-tax income + interest): median 1.000, 25% 1.000, 75% 1.000
+non-financial companies with NO OperatingIncomeLoss in any 10-K: 34 of 356: ['ADM', 'ADP', 'AVY', 'BG', 'BMY', 'CASY', 'CLX', 'COP', 'CVX', 'DD', 'DHI', 'DOW', 'EMR', 'FOX', 'FOXA', 'HCA', 'IBM', 'LLY', 'MRK', 'MTD', 'NEM', 'NKE', 'NUE', 'NVR', 'NWS', 'NWSA', 'OXY', 'PCAR', 'PFE', 'PHM', 'PSX', 'Q', 'TXT', 'ZTS']
+non-financial companies with NO AssetsCurrent in any 10-K: 7 of 356: ['DE', 'DHI', 'LEN', 'NVR', 'PCAR', 'PHM', 'TXT']
+non-financial companies with NO LiabilitiesCurrent in any 10-K: 7 of 356: ['DE', 'DHI', 'LEN', 'NVR', 'PCAR', 'PHM', 'TXT']
+non-financial companies with NO PropertyPlantAndEquipmentNet in any 10-K: 7 of 356: ['APA', 'APP', 'DASH', 'GEV', 'NVR', 'Q', 'SW']
+non-financial companies with NO CashAndCashEquivalentsAtCarryingValue in any 10-K: 4 of 356: ['FOX', 'FOXA', 'GEV', 'TGT']
+non-financial companies with NO NetIncomeLoss in any 10-K: 8 of 356: ['BSX', 'DOW', 'FCX', 'FOX', 'FOXA', 'ITW', 'MNST', 'Q']
+non-financial companies with NO WeightedAverageNumberOfDilutedSharesOutstanding in any 10-K: 0 of 356: []
+non-financial companies by share of months with OperatingIncomeLoss: never 36, <50% 13, 50-99% 26, always 283
+largest names lacking the tag (avg market value $bn): {'JNJ': 399.0, 'LLY': 264.0, 'CVX': 239.0, 'PFE': 207.0, 'MRK': 202.0, 'GE': 190.0, 'IBM': 171.0, 'DE': 162.0, 'NKE': 120.0, 'HON': 104.0, 'KHC': 104.0, 'BMY': 103.0, 'ETN': 102.0, 'SLB': 96.0, 'COP': 94.0, 'TJX': 90.0, 'ADP': 68.0, 'HCA': 63.0, 'KLAC': 62.0, 'BKR': 60.0, 'LOW': 55.0, 'ZTS': 55.0, 'OXY': 54.0, 'F': 51.0, 'COHR': 49.0}
+non-financial eligible minus ineligible names, equal weight: +0.5%/yr (t +0.4)
+share-months with usable accounts+price+membership in my build: 67791; absent from his panel: 8399 (12.4%), 123 tickers; of the absent, first-filed 10-K has no NetIncomeLoss tag: 79.5%; history joined across a ticker rename (my addition): 1840
+absent by sector: {'Basic Materials': 0.163, 'Communication Services': 0.047, 'Consumer Cyclical': 0.104, 'Consumer Defensive': 0.118, 'Energy': 0.083, 'Financial Services': 0.097, 'Healthcare': 0.155, 'Industrials': 0.099, 'Real Estate': 0.199, 'Technology': 0.099, 'Utilities': 0.241}
+absent by year: {2011: 0.131, 2012: 0.141, 2013: 0.167, 2014: 0.173, 2015: 0.167, 2016: 0.155, 2017: 0.146, 2018: 0.143, 2019: 0.135, 2020: 0.118, 2021: 0.116, 2022: 0.116, 2023: 0.111, 2024: 0.088, 2025: 0.077, 2026: 0.067}
+absent minus present names, equal weight: -1.0%/yr (t -0.8)
+MY BUILD, non-financial share-months: share lacking each first-filed item, by year
+       ebit     ca    ppe   cash  nodebt     n
+date                                          
+2011  0.237  0.038  0.025  0.000   0.167  1303
+2012  0.179  0.041  0.010  0.000   0.148  2351
+2013  0.178  0.039  0.004  0.004   0.148  2455
+2014  0.186  0.038  0.004  0.009   0.137  2523
+2015  0.175  0.036  0.005  0.009   0.126  2638
+2016  0.161  0.034  0.004  0.013   0.113  2797
+2017  0.159  0.029  0.008  0.016   0.103  2947
+2018  0.152  0.027  0.005  0.016   0.097  3071
+2019  0.147  0.027  0.005  0.024   0.098  3218
+2020  0.149  0.028  0.051  0.069   0.099  3431
+2021  0.150  0.024  0.096  0.087   0.098  3590
+2022  0.148  0.023  0.138  0.096   0.092  3656
+2023  0.146  0.022  0.147  0.114   0.083  3766
+2024  0.145  0.022  0.180  0.121   0.087  3892
+2025  0.145  0.021  0.199  0.127   0.100  4043
+2026  0.149  0.020  0.218  0.113   0.097  3525
+names lacking PropertyPlantAndEquipmentNet since 2021: 87 ['AMCR', 'DE', 'DAL', 'CVX', 'META', 'MDLZ', 'HRL', 'MU', 'NVR', 'PSX', 'PWR', 'REGN', 'SNA', 'URI', 'VRTX', 'LDOS', 'T', 'NEM', 'KHC', 'RSG', 'BALL', 'WM', 'VLO', 'OXY', 'KR', 'MRNA', 'DRI', 'TPR', 'AMZN', 'PM', 'GE', 'LHX', 'MPC', 'GPN', 'HSY', 'OMC', 'DD', 'APA', 'CRM', 'TGT']
+                         ebit     ca    ppe   cash
+sector                                            
+Basic Materials         0.240  0.000  0.073  0.050
+Communication Services  0.186  0.000  0.124  0.084
+Consumer Cyclical       0.224  0.092  0.088  0.051
+Consumer Defensive      0.114  0.000  0.095  0.094
+Energy                  0.343  0.000  0.166  0.096
+Healthcare              0.173  0.000  0.051  0.053
+Industrials             0.141  0.065  0.106  0.083
+Technology              0.053  0.000  0.039  0.022

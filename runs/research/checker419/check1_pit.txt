@@ -1,0 +1,38 @@
+rows 59647 no match on fy_end 0
+avail == earliest annual filed: 0.9985  avail earlier than earliest filed: 0  avail later: 88
+avail > formation date: 0  earliest filed > formation date: 0
+later cases (distinct ticker-years):       ticker     fy_end      avail first_filed
+8319     CAH 2017-06-30 2018-08-22  2017-08-10
+10218     CL 2010-12-31 2011-02-24  2010-02-25
+23826    GPN 2016-12-31 2018-02-23  2017-02-28
+32570    LHX 2017-06-30 2018-08-27  2017-08-29
+32578    LHX 2019-06-28 2020-03-03  2019-08-22
+45710    PPL 2017-12-31 2019-02-14  2018-02-22
+51713      T 2016-12-31 2018-02-20  2017-02-17
+57585     WM 2014-12-31 2017-02-16  2015-02-17
+rows using an older year although a newer annual report was already filed: 587 of 59647 [('GPN', 23), ('LHX', 20), ('CAH', 18), ('PPL', 18), ('T', 18), ('WM', 18), ('ETN', 13), ('LYB', 13), ('OXY', 13), ('ADM', 12), ('APD', 12), ('AVGO', 12)]
+            date ticker     fy_end      avail first_filed    ok
+6266  2018-03-31    BAC 2017-12-31 2018-02-22  2018-02-22  True
+25637 2026-07-31    HII 2025-12-31 2026-02-05  2026-02-05  True
+54507 2025-04-30    UAL 2024-12-31 2025-02-27  2025-02-27  True
+20912 2025-12-31   FFIV 2025-09-30 2025-11-25  2025-11-25  True
+2556  2019-04-30    ALB 2018-12-31 2019-02-27  2019-02-27  True
+7316  2026-09-30    BLK 2025-12-31 2026-02-25  2026-02-25  True
+9298  2025-12-31   CDNS 2024-12-31 2025-02-21  2025-02-21  True
+38449 2011-12-31     MU 2011-09-01 2011-10-25  2011-10-25  True
+10893 2021-06-30    CME 2020-12-31 2021-02-26  2021-02-26  True
+28190 2017-06-30   INTU 2016-07-31 2016-09-01  2016-09-01  True
+2639  2026-03-31    ALB 2025-12-31 2026-02-11  2026-02-11  True
+23766 2023-08-31    GPC 2022-12-31 2023-02-23  2023-02-23  True
+14360 2021-11-30     DD 2020-12-31 2021-02-12  2021-02-12  True
+18871 2025-11-30    ETN 2024-12-31 2025-02-27  2025-02-27  True
+46009 2017-11-30    PSA 2016-12-31 2017-03-01  2017-03-01  True
+32000 2019-09-30      L 2018-12-31 2019-02-13  2019-02-13  True
+8943  2014-06-30    CCI 2013-12-31 2014-02-24  2014-02-24  True
+57679 2024-12-31     WM 2023-12-31 2024-02-13  2024-02-13  True
+36258 2021-03-31    MLM 2020-12-31 2021-02-19  2021-02-19  True
+34700 2021-05-31    MCD 2020-12-31 2021-02-23  2021-02-23  True
+rows with op income tag 45652 ; of which later restated 8710 ; his value = first-filed in 8710 = restated in 0 neither 0
+all rows where his value != first-filed: 0 Empty DataFrame
+Columns: [ticker, fy_end, avail, opx, first_val, last_val]
+Index: []

@@ -1,0 +1,21 @@
+import pandas as pd, numpy as np
+SCR='/tmp/claude-0/-home-claude/6103913e-5d93-5930-ba67-b97312457994/scratchpad'
+P=pd.read_pickle(f'{SCR}/my_panel.pkl'); U=pd.read_csv('/home/claude/qlab/runs/research/value_history_panel.csv.gz',parse_dates=['date','avail','fy_end'])
+print('mine by date', P.groupby('date').size().iloc[[0,50,100,150,-2]].tolist(), 'his', U.groupby('date').size().iloc[[0,50,100,150,-1]].tolist())
+print('tickers his not mine', sorted(set(U.ticker)-set(P.ticker)), 'mine not his', sorted(set(P.ticker)-set(U.ticker)))
+M=P.merge(U,on=['date','ticker'],how='outer',suffixes=('','_u'),indicator=True)
+print(M._merge.value_counts())
+o=M[M._merge=='left_only']; print('mine only: by year', o.groupby(o.date.dt.year).size().to_dict()); print(o.groupby('ticker').size().sort_values().tail(25).to_dict())
+o=M[M._merge=='right_only']; print('his only', o.groupby('ticker').size().sort_values().tail(15).to_dict())
+B=M[M._merge=='both']
+print('avail equal', (B.avail==B.avail_u).mean(), 'fy_end equal', (B.fy_end==B.fy_end_u).mean())
+x=B[B.avail!=B.avail_u]; print(x[['date','ticker','avail','avail_u','fy_end','fy_end_u']].drop_duplicates(['ticker','avail']).head(25).to_string())
+print('his avail > date:', (U.avail>U.date).sum(), ' his fy_end older than 18m:', ((U.date-U.fy_end).dt.days>550).sum())
+r=np.log(B.mcap_u/B.mcap); print('mcap log ratio quantiles', r.describe().round(3).to_dict(), 'share >20% off', (r.abs()>0.18).mean())
+bad=B[r.abs()>0.18]; print(bad.groupby('ticker').size().sort_values().tail(40).to_dict())
+print('ret corr', B.ret1.corr(B.ret1_u), 'max abs diff', (B.ret1-B.ret1_u).abs().quantile([.5,.99,.999]).tolist())
+r=(B.ebit-B.opx); print('ebit equal', (r.abs()<1e3).mean(), 'mine nan his not', (B.ebit.isna()&B.opx.notna()).mean(), 'his nan mine not',(B.ebit.notna()&B.opx.isna()).mean())
+x=B[B.ebit.isna()&B.opx.notna()]; print(x.groupby('ticker').size().sort_values().tail(20).to_dict())
+x=B[B.ebit.notna()&B.opx.notna()&((B.ebit-B.opx).abs()>1e3)]; print(len(x), x.groupby('ticker').size().sort_values().tail(20).to_dict())
+r=np.log(B.ev_u/B.ev); print('ev log ratio', r.describe().round(3).to_dict())
+print('f equal', (B.f==B.f_u).mean(), 'mean abs diff', (B.f-B.f_u).abs().mean(), 'corr', B.f.corr(B.f_u))
