@@ -4,10 +4,10 @@
    daily Brent and WTI spot (DCOILBRENTEU, DCOILWTICO)."""
 import os, io, sys, time, requests, pandas as pd
 os.makedirs("data_risk", exist_ok=True); H = {"User-Agent": "Mozilla/5.0 (research; qlab)"}; ok = 0
-def get(url, tries=3):
+def get(url, tries=2):
     for i in range(tries):
         try:
-            r = requests.get(url, headers=H, timeout=60)
+            r = requests.get(url, headers=H, timeout=25)
             if r.status_code == 200 and len(r.content) > 500: return r.content
             print(url, r.status_code)
         except Exception as e: print(url, e)
@@ -20,4 +20,4 @@ for nm, url in (("gpr_daily", "https://www.matteoiacoviello.com/gpr_files/data_g
 for s in ("WTISPLC", "FEDFUNDS", "CPIAUCSL", "GS10", "DTWEXBGS", "DCOILBRENTEU", "DCOILWTICO"):
     b = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}")
     if b: open(f"data_risk/{s}.csv", "wb").write(b); print(s, len(b)); ok += 1
-sys.exit(0 if ok >= 5 else 1)
+sys.exit(0 if ok >= 2 else 1)   # FRED times out from GitHub's runners; the risk index alone is enough to commit
