@@ -20,6 +20,7 @@ TEST 3 (trade, only if Test 1 or 2 shows the mechanism): fade the touch (limit a
   IG spreads used (price units, stated typical IG quotes, NOT measured per market): EURUSD 0.6 pip, GBPUSD 0.9, USDJPY 0.7, AUDUSD 0.6,
   gold 0.30, US500 0.4, US Tech 100 1.0, Wall Street 2.0, Germany 40 1.2.
 
+CONFIRMATION (added before it was run): the verdict is on the 11 markets in CONFIRM (FX crosses 2012-26, FTSE, Nikkei, Russell, Brent, WTI), none looked at in Tests 1-2. Direction found on the 9 SEEN markets was OPPOSITE to the hypothesis (round levels are broken more often than placebo, not rejected), so Test 3 is ONLY ride-the-touch: enter in the direction of the touch at L (stop order), target +b, stop -b, spread paid once. Same pass marks, applied to the CONFIRM set, M1 read as: break rate round - placebo > 0, t >= 3.
 PASS MARKS (fixed now):
   M1 mechanism: pooled (all markets) round-minus-placebo REJECT rate > 0 with t >= 3.0 (day-clustered), same sign in >= 2/3 of the markets and in BOTH halves
      of 2020-26 (2020-22 / 2023-26). For a stop-run effect the same on RUN.
@@ -32,7 +33,13 @@ import sys, glob, gzip, numpy as np, pandas as pd
 MK = {  # name: (file stem, spacing, spread, scale-divisor applied to the file price for display only)
     "EURUSD": ("EURUSD", 1.0, 0.006), "GBPUSD": ("GBPUSD", 1.0, 0.009), "USDJPY": ("USDJPY", 1.0, 0.007), "AUDUSD": ("AUDUSD", 1.0, 0.006),
     "XAUUSD": ("XAUUSD", 50.0, 0.30), "US500": ("USA500IDXUSD", 100.0, 0.4), "USTECH": ("USATECHIDXUSD", 500.0, 1.0),
-    "WALLST": ("USA30IDXUSD", 1000.0, 2.0), "DAX": ("DEUIDXEUR", 500.0, 1.2)}
+    "WALLST": ("USA30IDXUSD", 1000.0, 2.0), "DAX": ("DEUIDXEUR", 500.0, 1.2),
+    # CONFIRMATION SET (added 22 Dec after Tests 1-2 on the 9 markets above, BEFORE it was run): markets never looked at, FX crosses back to 2012
+    "AUDCAD": ("AUDCAD", 1.0, 0.015), "NZDCAD": ("NZDCAD", 1.0, 0.035), "AUDNZD": ("AUDNZD", 1.0, 0.025), "EURGBP": ("EURGBP", 1.0, 0.009),
+    "EURCHF": ("EURCHF", 1.0, 0.02), "USDCHF": ("USDCHF", 1.0, 0.014), "FTSE": ("GBRIDXGBP", 500.0, 1.0), "NIKKEI": ("JPNIDXJPY", 1000.0, 7.0),
+    "RUSSELL": ("USSC2000IDXUSD", 100.0, 1.0), "BRENT": ("BRENTCMDUSD", 5.0, 0.03), "WTI": ("LIGHTCMDUSD", 5.0, 0.03)}
+SEEN = ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "XAUUSD", "US500", "USTECH", "WALLST", "DAX"]
+CONFIRM = ["AUDCAD", "NZDCAD", "AUDNZD", "EURGBP", "EURCHF", "USDCHF", "FTSE", "NIKKEI", "RUSSELL", "BRENT", "WTI"]
 PLACEBO = (0.20, 0.35, 0.65, 0.80)
 KS = (0.5, 1.0, 2.0)
 
@@ -53,10 +60,10 @@ def races(ts, h, l, c, gap, rng, L, K, from_below, mode):
     """returns list of (bar index, outcome 1/0, day) for levels in array L (one level each time)."""
     out = []; n = len(h)
     for lev in L:
-        if from_below:
-            hit = np.flatnonzero(h >= lev)
+        if from_below:     # prefilter only (the rule below still applies): first bar at/above L after a bar below it
+            hit = np.flatnonzero((h[1:] >= lev) & (h[:-1] < lev)) + 1
         else:
-            hit = np.flatnonzero(l <= lev)
+            hit = np.flatnonzero((l[1:] <= lev) & (l[:-1] > lev)) + 1
         last = -10**9
         for j in hit:
             if j < 61 or ts[j] - last < 1440: continue
@@ -78,7 +85,7 @@ def races(ts, h, l, c, gap, rng, L, K, from_below, mode):
                 up = (hh >= lev + b) if from_below else (ll <= lev - b); dn = (ll <= lev - b) if from_below else (hh >= lev + b)
                 iu = np.argmax(up) if up.any() else 10**9; idn = np.argmax(dn) if dn.any() else 10**9
                 if iu == idn: continue                      # neither, or both in the same bar
-                out.append((j, 1 if idn < iu else 0, ts[j] // 1440)); last = ts[j]
+                out.append((j, 1 if idn < iu else 0, ts[j] // 1440, b)); last = ts[j]
             else:                    # stop run: wait for a CLOSE beyond L by 0.25b, then +b (RUN) before L (FAIL)
                 cc = c[j + 1:j + 1 + len(hh)]
                 beyond = (cc >= lev + 0.25 * b) if from_below else (cc <= lev - 0.25 * b)
@@ -88,7 +95,7 @@ def races(ts, h, l, c, gap, rng, L, K, from_below, mode):
                 run = (h2 >= p0 + b) if from_below else (l2 <= p0 - b); fail = (l2 <= lev) if from_below else (h2 >= lev)
                 ir = np.argmax(run) if run.any() else 10**9; ifl = np.argmax(fail) if fail.any() else 10**9
                 if ir == ifl: continue
-                out.append((j, 1 if ir < ifl else 0, ts[j] // 1440)); last = ts[j]
+                out.append((j, 1 if ir < ifl else 0, ts[j] // 1440, b)); last = ts[j]
     return out
 
 def levels(lo, hi, sp, off): 
@@ -106,10 +113,28 @@ def run(names, mode):
                 L = levels(l.min(), h.max(), sp, off); L = L[(L > l.min()) & (L < h.max())]
                 for K in KS:
                     for fb in (True, False):
-                        for j, o, day in races(ts, h, l, c, gap, rng, L, K, fb, mode):
-                            rows.append((nm, off_name, off, K, fb, int(yr[j]), int(day), o))
+                        for j, o, day, b in races(ts, h, l, c, gap, rng, L, K, fb, mode):
+                            rows.append((nm, off_name, off, K, fb, int(yr[j]), int(day), o, b))
         print(nm, mode, len(rows), flush=True)
-    return pd.DataFrame(rows, columns=["mkt", "kind", "off", "K", "below", "year", "day", "o"])
+    return pd.DataFrame(rows, columns=["mkt", "kind", "off", "K", "below", "year", "day", "o", "b"])
+
+def trade_summ(R):
+    """TEST 3 (pre-registered): RIDE the touch -- enter in the direction of the touch AT the level (stop order), target +b, stop -b, spread paid once.
+    gross per trade = +b on BREAK (o==0), -b on REJECT (o==1); net = gross - spread (price units); also in bp of the level price."""
+    out = ["TEST 3 ride-the-touch, net of IG spread"]
+    sp = {k: v[2] for k, v in MK.items()}
+    R = R.copy(); R["net"] = np.where(R.o == 0, R.b, -R.b) - R.mkt.map(sp); R["netb"] = R.net / R.b
+    for K in KS:
+        for kind in ("round", "placebo"):
+            x = R[(R.K == K) & (R.kind == kind)]
+            g = x.groupby(["mkt", "day"]).net.agg(["sum", "count"]); m = x.net.mean(); res = g["sum"] - m * g["count"]; se = np.sqrt((res ** 2).sum()) / g["count"].sum()
+            yrs = x.groupby("year").net.sum(); h1 = x[x.year <= 2022].net.mean(); h2 = x[x.year >= 2023].net.mean(); h0 = x[x.year <= 2019].net.mean()
+            out.append(f"K {K} {kind:7s} n {len(x)}  gross/b {x.assign(g=np.where(x.o==0,1,-1)).g.mean():+.3f}  net/b {x.netb.mean():+.3f}  t {m/se:+.2f}  net/trade by-period: <=2019 {h0:+.4f} 2020-22 {h1:+.4f} 2023-26 {h2:+.4f}  years+ {(yrs>0).sum()}/{len(yrs)}")
+    for K in KS:
+        for nm in sorted(R.mkt.unique()):
+            x = R[(R.K == K) & (R.mkt == nm) & (R.kind == "round")]; y = R[(R.K == K) & (R.mkt == nm) & (R.kind == "placebo")]
+            out.append(f"K {K} {nm:7s} round n {len(x)} net/b {x.netb.mean():+.3f} | placebo n {len(y)} net/b {y.netb.mean():+.3f}")
+    return "\n".join(out)
 
 def summ(R):
     out = []
@@ -129,6 +154,7 @@ def summ(R):
     return "\n".join(out)
 
 if __name__ == "__main__":
-    mode = sys.argv[1]; names = sys.argv[2].split(",") if len(sys.argv) > 2 else list(MK)
-    R = run(names, mode); R.to_csv(f"runs/research/round_levels_{mode}.csv.gz", index=False)
-    s = summ(R); print(s); open(f"runs/research/round_levels_{mode}.txt", "w").write(s)
+    mode = sys.argv[1]; names = (SEEN if sys.argv[2] == "seen" else CONFIRM if sys.argv[2] == "confirm" else sys.argv[2].split(",")) if len(sys.argv) > 2 else list(MK)
+    tag = sys.argv[2] if len(sys.argv) > 2 else "all"
+    R = run(names, mode); R.to_csv(f"runs/research/round_levels_{mode}_{tag}.csv.gz", index=False)
+    s = summ(R); print(s); s += "\n" + trade_summ(R) if mode == "touch" else ""; print(s) if mode == "touch" else None; open(f"runs/research/round_levels_{mode}_{tag}.txt", "w").write(s)
