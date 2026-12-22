@@ -96,8 +96,29 @@ def step(ig, S, pair, epic):
         if not pos.get("dry") and live is None:
             how = "target" if (pos["side"] == 1 and bid >= pos["tgt"] - 2) or (pos["side"] == -1 and off <= pos["tgt"] + 2) else "stop"
             log(pair, "position closed at IG (", how, "est.) bid", bid, "offer", off, "entry", pos["entry"], "stop", pos["stop"], "target", pos["tgt"]); wtrade([now().strftime("%Y-%m-%d %H:%M:%S"), pair, "closed_at_ig", pos["side"], pos["size"], "", bid, off, pos["stop"], pos["tgt"], how + " (estimated; reconcile with IG history)"]); st["pos"] = None; return
+        # Doc 399 follow-up (22 Dec): IG's spread on these pairs goes from 1.5-3.5 to 12-18 points from 16:50 to 18:00 New York (measured 21 Dec). The resting
+        # stop is taken off at 16:35 New York and put back at 18:00, so the widened spread cannot trigger it (back-test: AUD/CAD +24.6% -> +28.9%).
+        # If price is through the stop when the window ends, the position is closed at market.
+        import zoneinfo; _ny = now().astimezone(zoneinfo.ZoneInfo("America/New_York")); _m = _ny.hour * 60 + _ny.minute; in_roll = 16 * 60 + 35 <= _m < 18 * 60
+        if not pos.get("dry") and live is not None:
+            if in_roll and not pos.get("stop_off"):
+                try: r = ig.update_open_position(limit_level=pos["tgt"], stop_level=None, deal_id=pos["deal_id"]); log(pair, "rollover: stop taken off", r.get("dealStatus"), "bid", bid, "offer", off)
+                except Exception as e: r = {}; log(pair, "rollover: stop removal failed", str(e)[:150])
+                if r.get("dealStatus") == "ACCEPTED":
+                    pos["stop_off"] = True
+                    try: time.sleep(1); lp = our_position(ig, epic, pos["deal_id"]); log(pair, "rollover: IG now shows stop", (lp or {}).get("position", {}).get("stopLevel"), "limit", (lp or {}).get("position", {}).get("limitLevel"))
+                    except Exception as e: log(pair, "rollover: check failed", str(e)[:100])
+            elif not in_roll and pos.get("stop_off"):
+                through = (pos["side"] == 1 and bid <= pos["stop"]) or (pos["side"] == -1 and off >= pos["stop"])
+                if through:
+                    r = ig.close_open_position(deal_id=pos["deal_id"], direction="SELL" if pos["side"] == 1 else "BUY", epic=None, expiry=None, level=None, order_type="MARKET", quote_id=None, size=pos["size"]); log(pair, "rollover over: price through the stop - closed at market", r.get("dealStatus"), r.get("level"))
+                    if r.get("dealStatus") == "ACCEPTED": wtrade([now().strftime("%Y-%m-%d %H:%M:%S"), pair, "stop_exit_after_rollover", pos["side"], pos["size"], r.get("level"), bid, off, pos["stop"], pos["tgt"], "stop was off 16:35-18:00 NY"]); st["pos"] = None
+                    return
+                try: r = ig.update_open_position(limit_level=pos["tgt"], stop_level=pos["stop"], deal_id=pos["deal_id"]); log(pair, "rollover over: stop back at", pos["stop"], r.get("dealStatus"), "bid", bid, "offer", off)
+                except Exception as e: r = {}; log(pair, "rollover: stop restore failed", str(e)[:150])
+                if r.get("dealStatus") == "ACCEPTED": pos["stop_off"] = False
         if pos.get("dry"):
-            hit_s = (pos["side"] == 1 and bid <= pos["stop"]) or (pos["side"] == -1 and off >= pos["stop"]); hit_t = (pos["side"] == 1 and bid >= pos["tgt"]) or (pos["side"] == -1 and off <= pos["tgt"])
+            hit_s = (not in_roll) and ((pos["side"] == 1 and bid <= pos["stop"]) or (pos["side"] == -1 and off >= pos["stop"])); hit_t = (pos["side"] == 1 and bid >= pos["tgt"]) or (pos["side"] == -1 and off <= pos["tgt"])
             if hit_s or hit_t: log(pair, "DRY exit", "stop" if hit_s else "target", "bid", bid, "offer", off); wtrade([now().strftime("%Y-%m-%d %H:%M:%S"), pair, "dry_exit", pos["side"], pos["size"], bid if pos["side"] == 1 else off, bid, off, pos["stop"], pos["tgt"], "stop" if hit_s else "target"]); st["pos"] = None; return
         if pos.get("bar") != bt:                       # a new bar completed: move the target, count the bar, time exit
             pos["bar"] = bt; pos["held"] = pos.get("held", 0) + 1; pos["tgt"] = round(float(ma[i]), 1)
@@ -113,7 +134,7 @@ def step(ig, S, pair, epic):
                     r = ig.close_open_position(deal_id=pos["deal_id"], direction="SELL" if pos["side"] == 1 else "BUY", epic=None, expiry=None, level=None, order_type="MARKET", quote_id=None, size=pos["size"]); log(pair, "target already through - closed at market", r.get("dealStatus"), r.get("level"))
                     if r.get("dealStatus") == "ACCEPTED": wtrade([now().strftime("%Y-%m-%d %H:%M:%S"), pair, "target_exit", pos["side"], pos["size"], r.get("level"), bid, off, pos["stop"], pos["tgt"], "at market"]); st["pos"] = None
                     return
-                try: r = ig.update_open_position(limit_level=pos["tgt"], stop_level=pos["stop"], deal_id=pos["deal_id"]); log(pair, "target moved to", pos["tgt"], r.get("dealStatus"), "held", pos["held"])
+                try: r = ig.update_open_position(limit_level=pos["tgt"], stop_level=(None if pos.get("stop_off") else pos["stop"]), deal_id=pos["deal_id"]); log(pair, "target moved to", pos["tgt"], r.get("dealStatus"), "held", pos["held"])
                 except Exception as e: log(pair, "target update failed", str(e)[:150])
         return
     # no position: look for a signal on the last completed bar, once per bar
