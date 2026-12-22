@@ -1,0 +1,116 @@
+## 1 rebuild
+cells mine 345 ref 345 merged 345 | max abs edge diff 0.0005 | max abs t diff 0.000 | dates mismatches 0 | label mismatches 0
+ref labelled: {'no edge': 324, 'LEAN': 17, 'RELIABLE': 4} mine: {np.str_('no edge'): 324, np.str_('LEAN'): 17, np.str_('RELIABLE'): 4}
+              cls horizon                                      state  dates  dates_ref   edge  edge_ref      t  t_ref    label label_ref
+           Crypto      f1   up / overbought / flat week / normal day    221        221 -0.145    -0.145 -2.113 -2.113     LEAN      LEAN
+           Crypto      f1 up / overbought / strong week / normal day    346        346  0.109     0.109  2.072  2.072     LEAN      LEAN
+Metals and energy      f1    down / neutral / flat week / normal day   4023       4023  0.066     0.066  2.030  2.030     LEAN      LEAN
+Metals and energy      f1        up / neutral / flat week / hard day   1118       1118 -0.156    -0.156 -3.339 -3.339 RELIABLE  RELIABLE
+Metals and energy     f20  down / neutral / strong week / normal day    889        889  1.747     1.747  3.058  3.058 RELIABLE  RELIABLE
+Metals and energy     f20      down / oversold / bad week / hard day    188        188  2.237     2.237  2.195  2.195     LEAN      LEAN
+Metals and energy     f20        up / neutral / flat week / hard day   1116       1116 -0.806    -0.806 -2.141 -2.141     LEAN      LEAN
+Metals and energy     f20      up / neutral / flat week / normal day   4890       4890 -0.536    -0.536 -2.704 -2.704     LEAN      LEAN
+Metals and energy      f5      down / neutral / flat week / hard day    963        963  0.308     0.308  2.209  2.209     LEAN      LEAN
+Metals and energy      f5    down / neutral / flat week / normal day   4019       4019  0.207     0.207  2.031  2.031     LEAN      LEAN
+Metals and energy      f5      down / oversold / bad week / hard day    190        190  1.426     1.426  3.320  3.320 RELIABLE  RELIABLE
+Metals and energy      f5        up / neutral / flat week / hard day   1117       1117 -0.469    -0.469 -2.865 -2.865     LEAN      LEAN
+    Stock indices      f1    down / neutral / flat week / normal day   3875       3875 -0.023    -0.023 -2.319 -2.319     LEAN      LEAN
+    Stock indices      f1       up / oversold / flat week / hard day     47         47  0.338     0.338  2.585  2.585     LEAN      LEAN
+    Stock indices     f20       down / neutral / bad week / hard day    536        536  0.512     0.512  3.004  3.004     LEAN      LEAN
+    Stock indices     f20      down / oversold / bad week / hard day    351        351  0.535     0.535  2.018  2.018     LEAN      LEAN
+    Stock indices     f20       up / oversold / flat week / hard day     47         47  1.230     1.230  2.286  2.286     LEAN      LEAN
+    Stock indices      f5       down / neutral / bad week / hard day    540        540  0.236     0.236  2.392  2.392     LEAN      LEAN
+    Stock indices      f5    down / oversold / bad week / normal day    348        348  0.352     0.352  2.912  2.912     LEAN      LEAN
+    Stock indices      f5         up / neutral / bad week / hard day    431        431  0.252     0.252  3.023  3.023 RELIABLE  RELIABLE
+    Stock indices      f5   up / overbought / flat week / normal day   1943       1943  0.122     0.122  2.504  2.504     LEAN      LEAN
+
+## 2 baseline / muting
+Stock indices dates 7084 | dates with 1 market only 8.6% | dates all markets same state (excess=0) 11.0% | share of market-day obs on such dates 2.9%
+Crypto dates 3742 | dates with 1 market only 30.7% | dates all markets same state (excess=0) 72.7% | share of market-day obs on such dates 67.8%
+Metals and energy dates 6114 | dates with 1 market only 0.1% | dates all markets same state (excess=0) 2.6% | share of market-day obs on such dates 2.5%
+Currencies dates 6490 | dates with 1 market only 14.9% | dates all markets same state (excess=0) 16.0% | share of market-day obs on such dates 4.7%
+baseline same | per class [elig,|t|>2,|t|>3,RELIABLE]: {'Crypto': [41, 2, 0, 0], 'Currencies': [54, 0, 0, 0], 'Metals and energy': [54, 10, 3, 3], 'Stock indices': [66, 9, 2, 1]}
+baseline const | per class [elig,|t|>2,|t|>3,RELIABLE]: {'Crypto': [41, 6, 1, 1], 'Currencies': [54, 1, 0, 0], 'Metals and energy': [54, 6, 1, 1], 'Stock indices': [66, 14, 5, 5]}
+baseline mkt | per class [elig,|t|>2,|t|>3,RELIABLE]: {'Crypto': [41, 6, 1, 1], 'Currencies': [54, 1, 0, 0], 'Metals and energy': [54, 6, 1, 1], 'Stock indices': [66, 14, 5, 5]}
+baseline prior | per class [elig,|t|>2,|t|>3,RELIABLE]: {'Crypto': [41, 7, 2, 2], 'Currencies': [54, 1, 0, 0], 'Metals and energy': [54, 13, 1, 1], 'Stock indices': [66, 20, 9, 9]}
+Stock indices f5 up / neutral / bad week / hard day -> same +0.25% t+3.0 | const +0.35% t+1.5 | mkt +0.33% t+1.4 | prior +0.28% t+1.1
+Metals and energy f1 up / neutral / flat week / hard day -> same -0.16% t-3.3 | const -0.12% t-2.0 | mkt -0.11% t-1.9 | prior -0.13% t-2.2
+Metals and energy f5 down / oversold / bad week / hard day -> same +1.43% t+3.3 | const +2.24% t+4.2 | mkt +2.24% t+4.2 | prior +2.27% t+4.5
+Metals and energy f20 down / neutral / strong week / normal day -> same +1.75% t+3.1 | const +1.97% t+1.9 | mkt +1.97% t+1.9 | prior +2.40% t+2.2
+
+## 3 multiple testing
+cells total 345 | >=40 dates 215 | |t|>2: 21 | |t|>3: 5 | >=60 & |t|>3: 5
+expected by chance (t dist, df=years-1): |t|>2 13.4, |t|>3 1.9 | years per cell median 24
+shuffle block 20d x200: |t|>2 count mean 11.4 (5-95%: 6-18) obs 21 p=0.01 | |t|>3 mean 0.9 (5-95%: 0-3, max 6) obs 5 p=0.01 | RELIABLE mean 0.9 (max 6) obs 4 p=0.03
+shuffle block 252d x200: |t|>2 count mean 11.0 (5-95%: 6-18) obs 21 p=0.01 | |t|>3 mean 0.9 (5-95%: 0-3, max 5) obs 5 p=0.01 | RELIABLE mean 0.9 (max 5) obs 4 p=0.01
+
+## 4 split-half (label = >=40 dates & |t|>2 in-sample)
+                               cells  same_sign_pct  mean_abs_edge_in  mean_signed_edge_out  median_signed_out  out_t2_same
+cls               dir                                                                                                      
+Crypto            late->early    2.0         50.000             0.368                -0.400             -0.400          0.0
+Currencies        early->late    2.0         50.000             0.190                -0.084             -0.084          0.0
+Metals and energy early->late    9.0         77.778             1.084                 0.080              0.224          0.0
+                  late->early    5.0         60.000             0.970                 0.112              0.033          0.0
+Stock indices     early->late   13.0         76.923             0.389                 0.100              0.059          0.0
+                  late->early    8.0         50.000             0.230                -0.002             -0.022          0.0
+ALL: {'cells': 39.0, 'same_sign_pct': 66.667, 'mean_abs_edge_in': 0.58, 'mean_signed_edge_out': 0.041, 'median_signed_out': 0.023, 'out_t2_same': 0.0}
+f1 {'cells': 9.0, 'same_sign_pct': 77.778, 'mean_abs_edge_in': 0.181, 'mean_signed_edge_out': -0.0, 'median_signed_out': 0.01, 'out_t2_same': 0.0}
+f5 {'cells': 18.0, 'same_sign_pct': 55.556, 'mean_abs_edge_in': 0.5, 'mean_signed_edge_out': 0.02, 'median_signed_out': 0.015, 'out_t2_same': 0.0}
+f20 {'cells': 12.0, 'same_sign_pct': 75.0, 'mean_abs_edge_in': 0.998, 'mean_signed_edge_out': 0.104, 'median_signed_out': 0.209, 'out_t2_same': 0.0}
+full-sample labelled cells by half:
+  Stock i f1 up / oversold / flat week / hard day [LEAN] full +0.34 t+2.6 | <2013: +0.46 t+2.9 n26 | >=2013: +0.22 t+1.0 n21
+  Stock i f1 down / neutral / flat week / normal day [LEAN] full -0.02 t-2.3 | <2013: -0.04 t-2.7 n1657 | >=2013: -0.01 t-0.8 n2218
+  Stock i f5 up / neutral / bad week / hard day [RELIABLE] full +0.25 t+3.0 | <2013: +0.36 t+4.0 n169 | >=2013: +0.17 t+1.3 n262
+  Stock i f5 up / overbought / flat week / normal day [LEAN] full +0.12 t+2.5 | <2013: +0.16 t+1.7 n768 | >=2013: +0.09 t+1.9 n1175
+  Stock i f5 down / oversold / bad week / normal day [LEAN] full +0.35 t+2.9 | <2013: +0.30 t+1.4 n156 | >=2013: +0.40 t+3.0 n192
+  Stock i f5 down / neutral / bad week / hard day [LEAN] full +0.24 t+2.4 | <2013: +0.34 t+2.9 n254 | >=2013: +0.16 t+1.0 n286
+  Stock i f20 up / oversold / flat week / hard day [LEAN] full +1.23 t+2.3 | <2013: +0.96 t+1.0 n26 | >=2013: +1.50 t+2.9 n21
+  Stock i f20 down / oversold / bad week / hard day [LEAN] full +0.54 t+2.0 | <2013: +0.55 t+3.0 n149 | >=2013: +0.53 t+1.1 n202
+  Stock i f20 down / neutral / bad week / hard day [LEAN] full +0.51 t+3.0 | <2013: +0.81 t+4.3 n254 | >=2013: +0.28 t+1.1 n282
+  Crypto f1 up / overbought / flat week / normal day [LEAN] full -0.15 t-2.1 | <2021: -0.02 t-1.0 n132 | >=2021: -0.23 t-2.2 n89
+  Crypto f1 up / overbought / strong week / normal day [LEAN] full +0.11 t+2.1 | <2021: +0.06 t+1.0 n160 | >=2021: +0.15 t+1.8 n186
+  Metals  f1 up / neutral / flat week / hard day [RELIABLE] full -0.16 t-3.3 | <2013: -0.11 t-1.8 n540 | >=2013: -0.19 t-2.8 n578
+  Metals  f1 down / neutral / flat week / normal day [LEAN] full +0.07 t+2.0 | <2013: +0.12 t+2.7 n1351 | >=2013: +0.02 t+0.5 n2672
+  Metals  f5 up / neutral / flat week / hard day [LEAN] full -0.47 t-2.9 | <2013: -0.43 t-3.2 n540 | >=2013: -0.50 t-1.8 n577
+  Metals  f5 down / oversold / bad week / hard day [RELIABLE] full +1.43 t+3.3 | <2013: +1.28 t+1.8 n61 | >=2013: +1.53 t+2.8 n129
+  Metals  f5 down / neutral / flat week / hard day [LEAN] full +0.31 t+2.2 | <2013: +0.56 t+2.5 n293 | >=2013: +0.11 t+0.7 n670
+  Metals  f5 down / neutral / flat week / normal day [LEAN] full +0.21 t+2.0 | <2013: +0.34 t+1.8 n1351 | >=2013: +0.10 t+1.0 n2668
+  Metals  f20 up / neutral / flat week / hard day [LEAN] full -0.81 t-2.1 | <2013: -0.90 t-3.7 n540 | >=2013: -0.73 t-1.1 n576
+  Metals  f20 up / neutral / flat week / normal day [LEAN] full -0.54 t-2.7 | <2013: -0.50 t-3.0 n2215 | >=2013: -0.56 t-1.7 n2675
+  Metals  f20 down / oversold / bad week / hard day [LEAN] full +2.24 t+2.2 | <2013: +3.70 t+1.9 n61 | >=2013: +1.19 t+1.2 n127
+  Metals  f20 down / neutral / strong week / normal day [RELIABLE] full +1.75 t+3.1 | <2013: +3.76 t+4.4 n330 | >=2013: +0.31 t+0.6 n559
+
+## 5 futures / jumps
+OIL n 6610 min close -37.63 | days |ret|>15%: 15 | >10%: 46 | 2001-09-24 -15%, 2008-09-22 +16%, 2008-12-22 +18%, 2020-03-09 -25%, 2020-03-18 -24%, 2020-03-19 +24%, 2020-04-02 +25%, 2020-04-20 -306%, 2020-04-22 -137%, 2020-04-23 +20%, 2020-04-27 -25%, 2020-04-29 +22%, 2020-04-30 +25%, 2020-05-05 +20%, 2026-04-08 -16%
+NATGAS n 6608 min close 1.48 | days |ret|>15%: 35 | >10%: 134 | 2001-02-05 -15%, 2001-09-27 +23%, 2003-02-24 +38%, 2003-02-27 -18%, 2004-09-29 +21%, 2004-11-24 +17%, 2006-09-28 +28%, 2009-09-10 +15%, 2009-09-29 +31%, 2009-10-29 +18%, 2009-11-25 +15%, 2010-10-28 +18%, 2018-11-14 +18%, 2018-11-15 -17%, 2019-01-14 +16%, 2020-08-03 +17%, 2020-09-23 +16%, 2020-09-29 +22%, 2022-01-27 +46%, 2022-01-28 -26%, 2022-02-02 +16%, 2022-06-14 -16%, 2022-06-30 -17%, 2024-01-30 -17%, 2024-02-28 +17%, 2024-04-29 +26%, 2024-10-30 +21%, 2025-09-29 +15%, 2025-10-30 +17%, 2025-12-30 -15%, 2026-01-20 +26%, 2026-01-21 +25%, 2026-01-26 +29%, 2026-01-29 -47%, 2026-02-02 -26%
+GOLD n 6602 min close 255.10 | days |ret|>15%: 0 | >10%: 1 | 
+SILVER n 6604 min close 4.03 | days |ret|>15%: 2 | >10%: 17 | 2011-09-23 -18%, 2026-01-30 -31%
+COPPER n 6607 min close 0.60 | days |ret|>15%: 1 | >10%: 6 | 2025-07-31 -22%
+NATGAS mean daily ret by trading days to month end (roll ~3-4 days before): T-0: -0.15%, T-1: +1.80%, T-2: +0.01%, T-3: +0.08%, T-4: -0.25%, T-5: +0.09% | all days +0.069%
+OIL mean daily ret day-of-month 19-23: -0.307% vs other +0.043%
+f1 up / neutral / flat week / hard day 
+   all5 -0.16% t-3.3 n1118
+   exNATGAS -0.12% t-3.0 n954
+   exOIL -0.11% t-1.8 n895
+   metals only -0.08% t-1.9 n711
+   energy only -0.08% t-1.0 n534
+   ex 5 best dates -0.12% t-2.8 (2025-01-28, 2005-12-22, 2026-11-02, 2024-12-31, 2020-12-23)
+   obs by mkt {'GOLD': 330, 'SILVER': 256, 'COPPER': 324, 'OIL': 338, 'NATGAS': 224}
+f5 down / oversold / bad week / hard day 
+   all5 +1.43% t+3.3 n190
+   exNATGAS +0.72% t+1.9 n163
+   exOIL +1.12% t+2.7 n130
+   metals only +0.43% t+1.6 n103
+   energy only +2.44% t+3.2 n107
+   ex 5 best dates +0.95% t+2.0 (2020-09-21, 2020-03-26, 2023-02-21, 2022-10-21, 2016-01-19)
+   obs by mkt {'GOLD': 38, 'SILVER': 44, 'COPPER': 48, 'OIL': 77, 'NATGAS': 30}
+f20 down / neutral / strong week / normal day 
+   all5 +1.75% t+3.1 n889
+   exNATGAS +1.19% t+2.2 n684
+   exOIL +1.73% t+2.8 n689
+   metals only +1.25% t+2.4 n465
+   energy only +2.77% t+3.2 n518
+   ex 5 best dates +1.57% t+2.8 (2009-09-02, 2020-03-19, 2009-08-31, 2020-05-06, 2009-08-28)
+   non-overlapping (every 20th date, 20 offsets): mean edge +1.42% median t +1.2
+   obs by mkt {'GOLD': 162, 'SILVER': 183, 'COPPER': 247, 'OIL': 291, 'NATGAS': 262}
+indices f5 up / neutral / bad week / hard day: ex 5 best dates +0.19% t+2.7

@@ -11,16 +11,19 @@ Definitions fixed before the first run (textbook values, no fitting):
  LABEL    RELIABLE = at least 60 dates, t across years beyond +-3, and the same sign in 2018-26.  LEAN = t beyond +-2 and at least 40 dates.  else NO EDGE.
 VERSION 2 (22 Dec, fixed before its first run): adds DAY = hard / normal (today fell more than 1 of its own 60-day daily standard deviations; docs 426-428)
  and horizons of 1, 5 and 20 trading days. 36 states per class. Labels as before, per horizon.
+VERSION 3 (22 Dec, after checker 430): baseline = the class's own long-run average for that horizon (the same-date baseline was zero by construction
+ on 73% of crypto dates); non-positive prices dropped (oil, April 2020); natural gas left out (unadjusted contract rolls); and a label now needs the
+ edge to show in BOTH halves of the history: RELIABLE = 60+ dates, t beyond 3, same sign and t beyond 1.5 in each half. LEAN = t beyond 2 and same sign in both halves.
 Uncosted (a read, not a book). Overlapping 5-day windows are handled by the t across years. Writes runs/predict/read_latest.md and read_states.csv.
 Run nightly by daily-scan.yml. Places no trades."""
 import os, numpy as np, pandas as pd
 CL = {"Stock indices": "AEX ASX CAC DAX DJI FTSE HSI IBEX KOSPI N225 NDX RUT SMI SPX STOXX50 TSX".split(), "Crypto": ["BTC", "ETH"],
-      "Metals and energy": ["GOLD", "SILVER", "COPPER", "OIL", "NATGAS"], "Currencies": ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD"]}
+      "Metals and energy": ["GOLD", "SILVER", "COPPER", "OIL"], "Currencies": ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD"]}
 NAME = {"SPX": "US 500", "NDX": "US Tech 100", "DJI": "Wall Street", "DAX": "Germany 40", "FTSE": "FTSE 100", "RUT": "US Russell 2000", "N225": "Japan 225", "BTC": "Bitcoin", "ETH": "Ether", "GOLD": "Gold",
         "SILVER": "Silver", "COPPER": "Copper", "OIL": "US crude", "NATGAS": "Natural gas", "EURUSD": "EUR/USD", "GBPUSD": "GBP/USD", "USDJPY": "USD/JPY", "AUDUSD": "AUD/USD", "USDCAD": "USD/CAD"}
 SHOW = list(NAME)
 def load(n):
-    d = pd.read_csv(f"data_daily/{n}.csv", index_col=0); d.index = pd.to_datetime(d.index, utc=True).tz_localize(None).normalize(); return d[~d.index.duplicated()].dropna(subset=["close"]).astype(float).close
+    d = pd.read_csv(f"data_daily/{n}.csv", index_col=0); d.index = pd.to_datetime(d.index, utc=True).tz_localize(None).normalize(); c = d[~d.index.duplicated()].dropna(subset=["close"]).astype(float).close; return c[c > 0]
 def rsi(c, n):
     x = c.diff(); up = x.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean(); dn = (-x.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean(); return 100 - 100 / (1 + up / dn.replace(0, np.nan))
 def states(c):
@@ -32,13 +35,15 @@ def states(c):
                       "week": np.where(zz < -1, "bad", np.where(zz > 1, "strong", "flat")), "rsi": r, "ma": ma, "wz": zz,
                       "day": np.where(c.pct_change() / c.pct_change().rolling(60).std().shift(1) < -1, "hard day", "normal day"), "f1": c.shift(-2) / c.shift(-1) - 1, "f5": c.shift(-6) / c.shift(-1) - 1, "f20": c.shift(-21) / c.shift(-1) - 1})
     return S[ma.notna() & zz.notna()]
-rows = []; out = ["# Daily read (doc 430, version 2)", "", "State = trend (v 200-day) / stretch (RSI 14) / last week / today. History = what that class did next in the same state, MINUS an ordinary period of the same length (so +0.40% means 0.40% better than usual). Entered a day late, counted by separate dates. Uncosted; a read, not a trade.", ""]
+rows = []; out = ["# Daily read (doc 430, version 3)", "", "State = trend (v 200-day) / stretch (RSI 14) / last week / today. History = what that class did next in the same state, MINUS that class's ordinary period of the same length (so +0.40% means 0.40% better than usual). Entered a day late, counted by separate dates. Uncosted; a read, not a trade.", ""]
 def table(H, col):
-    base = H.groupby(level=0)[col].mean(); tab = {}
-    for st, x in H.dropna(subset=[col]).groupby("state"):
-        byd = x.groupby(level=0)[col].mean(); ex = byd - base.reindex(byd.index); ya = ex.groupby(ex.index.year).mean(); t = ya.mean() / (ya.std() / len(ya) ** .5) if len(ya) > 2 else np.nan
-        rec = ex[ex.index.year >= 2018].mean(); n = len(byd); lab = "RELIABLE" if (n >= 60 and abs(t) > 3 and np.sign(rec) == np.sign(ya.mean())) else "LEAN" if (n >= 40 and abs(t) > 2) else "no edge"
-        tab[st] = dict(dates=n, raw=100 * byd.mean(), edge=100 * ya.mean(), up_pct=100 * (byd > 0).mean(), t=t, edge_2018_26=100 * rec, label=lab)
+    H = H.dropna(subset=[col]); base = H.groupby(level=0)[col].mean().mean(); yrs = sorted(H.index.year.unique()); mid = yrs[len(yrs) // 2]; tab = {}
+    def tt(ex):
+        ya = ex.groupby(ex.index.year).mean(); return (ya.mean(), ya.mean() / (ya.std() / len(ya) ** .5)) if len(ya) > 2 and ya.std() > 0 else (ya.mean() if len(ya) else np.nan, np.nan)
+    for st, x in H.groupby("state"):
+        byd = x.groupby(level=0)[col].mean(); ex = byd - base; m, t = tt(ex); m1, t1 = tt(ex[ex.index.year < mid]); m2, t2 = tt(ex[ex.index.year >= mid]); n = len(byd)
+        both = bool(np.sign(m1) == np.sign(m2) == np.sign(m)); lab = "RELIABLE" if (n >= 60 and abs(t) > 3 and both and min(abs(t1), abs(t2)) > 1.5) else "LEAN" if (n >= 40 and abs(t) > 2 and both) else "no edge"
+        tab[st] = dict(dates=n, raw=100 * byd.mean(), edge=100 * m, up_pct=100 * (byd > 0).mean(), t=t, edge_first_half=100 * m1, t_first_half=t1, edge_second_half=100 * m2, t_second_half=t2, label=lab)
     return tab
 for cls, mk in CL.items():
     A = []
