@@ -1,0 +1,102 @@
+== 2a jumps
+jump rows 255 tickers 210 by band {'SMALL $300m-2bn': 113, 'LARGE $10bn+': 53, 'MID $2-10bn': 49, 'MICRO $50-300m': 39}
+             date ticker             band          mcap        px           mr           r
+53839  2013-03-31  BRK-B   MICRO $50-300m  1.720648e+08  104.2000     0.000001    1.753932
+288158 2019-08-31   PROV   MICRO $50-300m  1.533687e+08   20.1900     0.000959    1.015467
+227948 2014-02-28   MKSI  SMALL $300m-2bn  1.607639e+09   30.0600     0.001002    1.001711
+203504 2015-02-28   LAMR      MID $2-10bn  5.536008e+09   58.1000     0.001043         NaN
+38147  2016-08-31     AX  SMALL $300m-2bn  1.381702e+09   21.5000     0.001343    1.015728
+334311 2025-06-30   STRZ   MICRO $50-300m  2.683690e+08   16.0700     0.054811    0.998696
+105782 2024-03-31   DNTH   MICRO $50-300m  1.546027e+08   30.0000     0.105210    0.175604
+154923 2026-03-31   GOAI   MICRO $50-300m  1.175304e+08    3.7500     0.184286    0.995428
+69426  2015-02-28     CG  SMALL $300m-2bn  1.769721e+09   25.8500     0.241832    0.993541
+233615 2025-03-31   MRDN   MICRO $50-300m  2.236181e+08   23.6400     3.006287    0.859370
+220640 2026-03-31    MBX  SMALL $300m-2bn  1.089707e+09   29.8500     3.145549    0.768384
+215228 2022-03-31   LUNG  SMALL $300m-2bn  8.963706e+08   24.8100     3.351496    0.975971
+225834 2015-03-31   MGNX  SMALL $300m-2bn  8.590671e+08   31.3700     3.628968    0.913793
+288211 2021-03-31   PRPL  SMALL $300m-2bn  1.414945e+09  791.2500     3.843698    2.795913
+143308 2018-04-30    FTI     LARGE $10bn+  1.543516e+10   24.5238     4.189562    1.012546
+17805  2021-03-31   ALTG  SMALL $300m-2bn  3.459688e+08   13.0000     4.466822    0.886553
+81908  2021-03-31   COGT   MICRO $50-300m  2.840146e+08    8.7800     4.725733    0.869701
+35549  2023-03-31   AURA   MICRO $50-300m  2.778175e+08    9.2800     5.389477    0.791988
+161660 2016-02-29   HAPN      MID $2-10bn  3.272634e+09   43.6500     5.867730    0.982809
+314246 2023-03-31   SCLX  SMALL $300m-2bn  1.100653e+09  178.7049     7.558653    0.920614
+40295  2020-07-31   BABA     LARGE $10bn+  5.358273e+12  251.0200     9.470576    0.993207
+367462 2026-02-28   UWMC      MID $2-10bn  7.052383e+09    4.4100    12.896408   15.510327
+242520 2021-04-30    NBP      MID $2-10bn  9.608426e+09   61.1100    26.856567    0.953563
+136042 2013-03-31    FLL     LARGE $10bn+  5.229712e+10    2.8000   851.079606  999.885598
+45480  2023-03-31   BEEM     LARGE $10bn+  1.576522e+11   15.9100  1051.518207    0.968711
+53532  2021-03-31   BRBS     LARGE $10bn+  1.248477e+11   14.6267  1507.542974  458.464864
+== 2b independent share count (cover page) x price; fresh count (<=400d old)
+rows comparable 357071 of 394744
+LARGE $10bn+ median ratio 1.02 | >3x: 1.40%  <1/3: 0.05% | 500-2000x: 737 rows / 52 tickers; 1/2000-1/500: 12 rows | foreign share of >3x: 17%
+MICRO $50-300m median ratio 0.99 | >3x: 0.47%  <1/3: 1.59% | 500-2000x: 7 rows / 3 tickers; 1/2000-1/500: 113 rows | foreign share of >3x: 34%
+MID $2-10bn median ratio 1.01 | >3x: 0.41%  <1/3: 0.17% | 500-2000x: 1 rows / 1 tickers; 1/2000-1/500: 48 rows | foreign share of >3x: 27%
+SMALL $300m-2bn median ratio 1.00 | >3x: 0.49%  <1/3: 0.45% | 500-2000x: 12 rows / 1 tickers; 1/2000-1/500: 68 rows | foreign share of >3x: 36%
+bad rows 4190 after multi-class excuse 4190 = 1.06% of panel; tickers 379 ; domestic only 3299 310
+micro bad rows 1301 of 68306 ; micro rows where indep mcap would be outside 50-300m (band misassignment, fresh counts): 6.3%
+worst tickers: {'COP': {'n': 107, 'r': 0.001, 'foreign': False}, 'WIX': {'n': 83, 'r': 0.156, 'foreign': True}, 'NMR': {'n': 78, 'r': 1046690.905, 'foreign': True}, 'PROV': {'n': 75, 'r': 1060.938, 'foreign': False}, 'CWEN': {'n': 69, 'r': 0.173, 'foreign': False}, 'GENI': {'n': 68, 'r': 11.25, 'foreign': True}, 'ZH': {'n': 56, 'r': 4.652, 'foreign': True}, 'PLOW': {'n': 53, 'r': 999.856, 'foreign': False}, 'SYM': {'n': 48, 'r': 0.139, 'foreign': False}, 'AGQ': {'n': 48, 'r': inf, 'foreign': False}, 'AX': {'n': 47, 'r': 991.264, 'foreign': False}, 'CG': {'n': 47, 'r': 3.673, 'foreign': False}, 'CHWY': {'n': 37, 'r': 4072400.0, 'foreign': False}, 'MGA': {'n': 36, 'r': inf, 'foreign': True}, 'FRHC': {'n': 33, 'r': 982.652, 'foreign': False}, 'CCEC': {'n': 33, 'r': 954.054, 'foreign': True}, 'DIOD': {'n': 33, 'r': 0.001, 'foreign': False}, 'EVGO': {'n': 26, 'r': 259.041, 'foreign': False}, 'MBLY': {'n': 25, 'r': 8090000.0, 'foreign': False}, 'GCT': {'n': 25, 'r': 4.099, 'foreign': True}, 'LARK': {'n': 25, 'r': 996.891, 'foreign': False}, 'CNA': {'n': 24, 'r': 1001315.176, 'foreign': False}, 'XAIR': {'n': 24, 'r': 840.46, 'foreign': False}, 'WTFC': {'n': 24, 'r': 1189.861, 'foreign': False}, 'RRBI': {'n': 24, 'r': 988.362, 'foreign': False}}
+mcap>1e12 rows by ticker: {'AAPL': {'size': 11, 'max': 5210988324000.0}, 'BABA': {'size': 13, 'max': 6503912740000.0}, 'BRK-B': {'size': 9, 'max': 168552864560000.0}, 'BSAC': {'size': 1, 'max': 4256998004276.46}, 'CBT': {'size': 12, 'max': 2992361999999999.5}, 'CNA': {'size': 24, 'max': 1.1571722e+16}, 'ESAB': {'size': 7, 'max': 5210457970580.0}, 'FRHC': {'size': 23, 'max': 9847725083980.0}, 'GOOGL': {'size': 7, 'max': 4706104000000.0}, 'LAMR': {'size': 23, 'max': 5307643750300.0}, 'NMR': {'size': 78, 'max': 3.095931489224e+16}, 'NVDA': {'size': 16, 'max': 5598507320000.0}, 'ONIT': {'size': 4, 'max': 4409361982619.995}, 'YUMC': {'size': 11, 'max': 17124582644819.998}}
+non-USD reporters: tickers 165 rows 2.2% ; micro rows 1.3% ; foreign-form rows by band % {'LARGE $10bn+': 7.8, 'MICRO $50-300m': 7.6, 'MID $2-10bn': 5.2, 'SMALL $300m-2bn': 6.8}
+micro lists share non-USD: F7-9 1.3% MAGIC5 1.7% ACQ5 2.0% ; foreign: F7-9 10.1% MAGIC5 8.4% ACQ5 11.2%
+                   band         r      px   shage        forms unit   mcap_bn      i_bn
+ticker                                                                                 
+AAPL       LARGE $10bn+     1.013  354.00    27.0  10-K|10-K/A  USD  5210.988  5144.392
+MSFT       LARGE $10bn+     1.004  487.20    33.0         10-K  USD  3631.102  3618.042
+XOM                 NaN       NaN     NaN     NaN          NaN  NaN       NaN       NaN
+JPM        LARGE $10bn+     1.047  322.31    27.0         10-K  USD   896.505   855.930
+KO         LARGE $10bn+     1.003   95.94    33.0         10-K  USD   413.789   412.725
+F          LARGE $10bn+     1.068   12.31  5683.0         10-K  USD    48.981    45.883
+ETSY        MID $2-10bn     1.290   78.64   284.0         10-K  USD     9.760     7.569
+CROX        MID $2-10bn     1.079  160.93   291.0  10-K|10-K/A  USD     8.724     8.084
+WMT        LARGE $10bn+     1.013  130.03     0.0         10-K  USD  1043.101  1029.639
+NVDA       LARGE $10bn+     1.017  152.55    96.0         10-K  USD  3739.611  3676.455
+STRA    SMALL $300m-2bn     1.030   50.79   276.0         10-K  USD     1.189     1.154
+UCTT    SMALL $300m-2bn     0.996   38.54   280.0  10-K|10-K/A  USD     1.746     1.753
+SRBK     MICRO $50-300m     0.963   17.45    66.0         10-K  USD     0.133     0.138
+LMAT    SMALL $300m-2bn     1.007   73.93   277.0         10-K  USD     1.695     1.684
+LSAK     MICRO $50-300m     0.928    3.16    82.0  10-K|10-K/A  USD     0.252     0.271
+QS      SMALL $300m-2bn     6.034    3.06  1736.0  10-K|10-K/A  USD     1.762     0.292
+RMNI    SMALL $300m-2bn     1.031    5.34   284.0  10-K|10-K/A  USD     0.505     0.489
+KFRC    SMALL $300m-2bn     0.973   54.07   283.0         10-K  USD     0.961     0.988
+MYPS     MICRO $50-300m     0.999    5.10  1733.0  10-K|10-K/A  USD     0.064     0.064
+SSP     SMALL $300m-2bn       NaN    3.75     NaN         10-K  USD     0.330       NaN
+PCB     SMALL $300m-2bn     1.004   28.26   259.0         10-K  USD     0.404     0.402
+TRON     MICRO $50-300m     0.374    1.56   250.0  10-K|10-K/A  USD     0.160     0.428
+OZ       MICRO $50-300m  3139.080   30.60  1340.0  10-K|10-K/A  USD     0.114     0.000
+XIFR    SMALL $300m-2bn     0.999    6.74   286.0         10-K  USD     0.633     0.633
+TILE    SMALL $300m-2bn     1.021   31.67   278.0         10-K  USD     1.874     1.836
+== 2c micro results after drops
+ micro base: rows 68306 | MAGIC5  +2.7 (t +0.7) n 20 | MAGIC10  +5.4 (t +1.0) n 10 | ACQ5  +5.1 (t +1.3) n 20 | F7-9  +5.8 (t +1.7) n 19
+ micro drop bad share-months + jump rows: rows 66970 | MAGIC5  +2.8 (t +0.7) n 20 | MAGIC10  +5.7 (t +1.0) n 10 | ACQ5  +4.4 (t +1.1) n 20 | F7-9  +5.9 (t +1.7) n 18
+ micro drop every ticker ever flagged: rows 60169 | MAGIC5  +1.6 (t +0.4) n 19 | MAGIC10  +0.2 (t +0.0) n 9 | ACQ5  +1.6 (t +0.4) n 19 | F7-9  +6.1 (t +1.7) n 18
+ micro USD 10-K filers only: rows 63076 | MAGIC5  +3.0 (t +0.8) n 18 | MAGIC10  +3.6 (t +0.7) n 9 | ACQ5  +7.0 (t +1.7) n 18 | F7-9  +6.0 (t +1.6) n 17
+ micro USD, unflagged, indep mcap also 50-300m: rows 50852 | MAGIC5  -1.1 (t -0.3) n 16 | MAGIC10  -0.3 (t -0.1) n 8 | ACQ5  +0.7 (t +0.2) n 16 | F7-9  +4.6 (t +1.2) n 16
+== 3 look-ahead
+{'ok': 304902, 'derived/nomatch': 72969, 'LOOKAHEAD': 2727}
+ok rows: filed<=date all: True ; uses newest available fiscal year: 99.29% ; older than newest: 2145, 'newer' than newest: 20 ; median days filed->date 182.0 max 3198
+LOOKAHEAD rows 2727 tickers 165 median days early 298.0
+{'LHX': 42, 'FSTR': 35, 'SHW': 32, 'THG': 32, 'AIV': 25, 'ESE': 25, 'FIZZ': 25, 'MUFG': 25, 'LOW': 25, 'ROST': 25}
+lookahead share by band %: {'LARGE $10bn+': 0.62, 'MICRO $50-300m': 0.76, 'MID $2-10bn': 0.67, 'SMALL $300m-2bn': 0.8} ; derived/nomatch %: {'LARGE $10bn+': 20.4, 'MICRO $50-300m': 17.4, 'MID $2-10bn': 19.0, 'SMALL $300m-2bn': 21.6}
+       ticker       date          opx     fy_end      filed newest_end_avail  lag status
+92911     CWT 2015-02-28   81847000.0 2014-12-31 2015-02-26       2014-12-31    2     ok
+275734   PRDO 2015-08-31  -72716000.0 2014-12-31 2015-03-03       2014-12-31  181     ok
+15557    ALLE 2017-08-31  425500000.0 2016-12-31 2017-02-17       2016-12-31  195     ok
+171281   IDCC 2016-06-30  208549000.0 2015-12-31 2016-02-18       2015-12-31  133     ok
+261007   PAMT 2016-10-31   36230000.0 2015-12-31 2016-03-15       2015-12-31  230     ok
+169030    HZN 2020-02-29  406042000.0 2019-12-31 2020-02-14       2019-12-31   15     ok
+314813   SOUN 2024-01-31 -105407000.0 2022-12-31 2023-03-28       2022-12-31  309     ok
+67207    CGNX 2019-08-31  221142000.0 2018-12-31 2019-02-14       2018-12-31  198     ok
+295594   RRGB 2017-09-30   11570000.0 2016-12-25 2017-02-21       2016-12-25  221     ok
+298184    RYN 2018-11-30  215491000.0 2017-12-31 2018-02-23       2017-12-31  280     ok
+206209   LSCC 2023-09-30  187367000.0 2022-12-31 2023-02-17       2022-12-31  225     ok
+122241   EXTR 2020-02-29  -14726000.0 2019-06-30 2019-08-29       2019-06-30  184     ok
+347011    UFI 2012-10-31    8632000.0 2012-06-24 2012-08-30       2012-06-24   62     ok
+368145   WING 2023-09-30   91933000.0 2022-12-31 2023-02-22       2022-12-31  220     ok
+37452    AXTA 2026-03-31  735000000.0 2025-12-31 2026-02-13       2025-12-31   46     ok
+241833    NOG 2021-02-28   55509000.0 2019-12-31 2020-03-12       2019-12-31  353     ok
+221516   MMSI 2014-08-31   29641000.0 2012-12-31 2013-03-01       2013-12-31  548     ok
+25218    APOG 2023-05-31  125788000.0 2023-02-25 2023-04-21       2023-02-25   40     ok
+100412   DLNG 2024-07-31   64713000.0 2023-12-31 2024-04-26       2023-12-31   96     ok
+257423    ORN 2015-07-31    9903000.0 2014-12-31 2015-02-27       2014-12-31  154     ok
+ micro drop look-ahead rows: rows 67806 | MAGIC5  +2.8 (t +0.7) n 20 | MAGIC10  +5.5 (t +1.0) n 10 | ACQ5  +5.2 (t +1.3) n 20 | F7-9  +6.2 (t +1.8) n 18
