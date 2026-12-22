@@ -74,6 +74,7 @@ jobs:
           IG_NOISE: "1"   # docs 287/288 (29 Nov): noise-area intraday momentum on US Tech 100, demo; promotion rule applies
           IG_SCORE: "1"   # docs 307-311 (3 Dec, DK "Yes"): AuclairsDad score book on US Tech 100, demo only; promotion rule applies
           IG_FLUSH: "1"   # docs 329/331/341 (4 Dec): flush-bid book on US Tech 100, demo only (the engine refuses live); promotion rule applies
+          IG_COIL_SKIP_UTC: "7-13"   # doc 420 (22 Dec): demo Coil stands aside 07:00-13:00 UTC; live unchanged (compare the two)
           IG_COIL: "1"    # docs 350-352a (5 Dec): AuclairsDad CoilIgnition, his inputs, no order flow, demo only (the engine refuses live); promotion rule applies
           IG_SPIKE: "NQ,US500"         # doc 191 (DK 8 Nov): spike continuation engine on the demo
           IG_SHOCK_PAUSE: "NQ,FTSE"    # doc 190 S1 / 191: no ladder rungs against an abnormal 15-min bar for 2h

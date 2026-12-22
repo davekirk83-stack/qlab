@@ -31,6 +31,8 @@ from ig_mode import OUT, LIVE
 STATE = f"{OUT}/coil_state.json"; TRADES = f"{OUT}/coil_trades.csv"; SIGS = f"{OUT}/coil_signals.csv"
 TZ = "America/New_York"; ATRN = 20; COIL = 5; MAXC = 4.0; MINEXP = 1.25; CPOS = 0.5; F1 = 36; F2 = 72; REXP = 1.3
 STOP = 50.0; ACT = 47.0; OFF = 27.5; MAXD = 5; COOL = 5; MAXB = 1500; MINBARS = 120
+_sk = os.environ.get("IG_COIL_SKIP_UTC", "")   # doc 420 (22 Dec): "7-13" = no entries from 07:00 to 13:00 UTC. Set on the DEMO workflow only; unset (live) = no change
+SKIPH = tuple(int(x) for x in _sk.split("-")) if _sk.count("-") == 1 and all(x.strip().isdigit() for x in _sk.split("-")) else None
 GATES = os.environ.get("IG_COIL_GATES", "1") == "1"   # doc 361 (6 Dec, evening): gates ON again. Doc 358 turned them off on figures from price bars that had whole overnight sessions missing; on the complete bars gates-on made more after IG cost (+2,438 against +2,020 over 2024-Nov 2026) with half the worst stretch, so doc 358's own rule keeps gates on. Gates-off is still his likely setting (87 trades against his 85 in January). Both gates are computed and logged on every setup, so demo measures both.
 COLS = ["open", "high", "low", "close", "vol", "delta", "spread"]
 
@@ -135,6 +137,7 @@ class CoilEngine:
         elif self.st.get("pending"): why = "skipped: last exit not settled"
         elif closed_for_entry(ts): why = "skipped: closed window"
         elif ticks < 20 or (len(self.vols) >= 3 and min(self.vols[-3:-1]) < 20): why = "skipped: stalled-stream bar"   # a near-empty bar, or one straight after a hole (its ticks are a replayed backlog). NOT a volume cap: ignition bars are busy by nature
+        elif SKIPH and SKIPH[0] <= pd.Timestamp(nxt).hour < SKIPH[1]: why = "skipped: European morning (demo test, doc 420)"
         elif GATES and not r["htf"]: why = "rejected: trend gate"
         elif GATES and not r["rexp_ok"]: why = "rejected: range expansion"
         elif self.st["days"].get(day, 0) >= MAXD: why = "skipped: 5 trades today"
