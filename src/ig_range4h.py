@@ -161,6 +161,68 @@ def step(ig, S, pair, epic):
     if r.get("dealStatus") == "ACCEPTED":
         lv = float(r.get("level") or entry); st["pos"] = {"side": sig, "size": size, "entry": lv, "stop": stop, "tgt": tgt, "bar": bt, "held": 0, "deal_id": r.get("dealId")}
         wtrade([now().strftime("%Y-%m-%d %H:%M:%S"), pair, "entry", sig, size, lv, bid, off, stop, tgt, f"slip {sig * (lv - entry):+.1f} pts vs screen"])
+# ---- WAR book (doc 440, DK 22 Dec 2026 18:01 Barbados: "I think we know enough to set that up as a book, rather than miss the boat, no?"). DEMO ONLY, as is this whole file.
+# History (doc 439): after 12 surprise war outbreaks / attacks since 1990 Brent rose a further 3.5% on average over the 5 trading days from that day's close
+# (7 of 12), then usually faded. RULE: when the war watch (a scheduled news check; it holds no keys and places no orders) publishes a signal file in the
+# repo, BUY Brent at market, IG minimum size, resting stop 5% below, RAISED behind the price to 4% under the highest bid seen since entry (DK 18:02
+# "For like a 3-5 day long with raising stop loss behind it"; on the 12 events, daily closes: +3.9% a trade v +3.5% with a fixed stop, worst -4.0%),
+# sell at market at the first pass after 21:00 UTC on the 5th trading day
+# (or on "hold_until" if the watch says barrels are physically off the market). One position. Signal must be under 12 hours old (60 if the market is shut).
+WAR_EPIC = "CC.D.LCO.USS.IP"; WAR_URL = "https://raw.githubusercontent.com/davekirk83-stack/qlab/main/runs/research/gold_oil_brief/war_signal.json"
+def war_signal():
+    import urllib.request
+    try:
+        with urllib.request.urlopen(urllib.request.Request(WAR_URL + f"?t={int(time.time() // 240)}", headers={"Cache-Control": "no-cache"}), timeout=15) as r: return json.loads(r.read().decode())
+    except Exception: return None
+def tdays_after(d0, n):
+    d = d0
+    while n > 0:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5: n -= 1
+    return d
+def war_step(ig, S):
+    st = S.setdefault("WAR", {"pos": None, "done": []}); bid, off, status, m = quote(ig, WAR_EPIC); wquote("BRENT", bid, off, status); t = now(); pos = st["pos"]
+    if pos:
+        live = None if pos.get("dry") else our_position(ig, WAR_EPIC, pos["deal_id"])
+        if not pos.get("dry") and live is None:
+            log("WAR position closed at IG (stop, est.) bid", bid, "entry", pos["entry"], "stop", pos["stop"]); wtrade([t.strftime("%Y-%m-%d %H:%M:%S"), "BRENT", "war_closed_at_ig", 1, pos["size"], pos["stop"], bid, off, pos["stop"], "", pos["id"]]); st["pos"] = None; return
+        if pos.get("dry") and bid <= pos["stop"]: log("WAR DRY stop hit, bid", bid); wtrade([t.strftime("%Y-%m-%d %H:%M:%S"), "BRENT", "war_dry_stop", 1, pos["size"], bid, bid, off, pos["stop"], "", pos["id"]]); st["pos"] = None; return
+        pos["hi"] = max(pos.get("hi", pos["entry"]), bid); ns = round(pos["hi"] * 0.96, 1)
+        if ns >= pos["stop"] + 20:      # raise the stop behind the price (never lower it); 20 points = about 0.2%, so IG is not asked on every tick
+            if pos.get("dry"): pos["stop"] = ns; log("WAR DRY stop raised to", ns, "high", pos["hi"])
+            else:
+                try: r = ig.update_open_position(limit_level=None, stop_level=ns, deal_id=pos["deal_id"])
+                except Exception as e: r = {}; log("WAR stop raise failed", str(e)[:150])
+                if r.get("dealStatus") == "ACCEPTED": pos["stop"] = ns; log("WAR stop raised to", ns, "high", pos["hi"], "bid", bid)
+        sig = war_signal() or {}; due = pos["exit_due"]
+        if sig.get("id") == pos["id"] and sig.get("hold_until"): due = max(due, str(sig["hold_until"])[:10])
+        if t.strftime("%Y-%m-%d") > due or (t.strftime("%Y-%m-%d") == due and t.hour >= 21):
+            if status != "TRADEABLE": return
+            if not pos.get("dry"):
+                r = ig.close_open_position(deal_id=pos["deal_id"], direction="SELL", epic=None, expiry=None, level=None, order_type="MARKET", quote_id=None, size=pos["size"]); log("WAR time exit", r.get("dealStatus"), "level", r.get("level"))
+                if r.get("dealStatus") != "ACCEPTED": return
+                lv = r.get("level")
+            else: lv = bid
+            wtrade([t.strftime("%Y-%m-%d %H:%M:%S"), "BRENT", "war_time_exit", 1, pos["size"], lv, bid, off, pos["stop"], "", f"{pos['id']} | {100 * (float(lv) / pos['entry'] - 1):+.2f}%"]); st["pos"] = None
+        return
+    sig = war_signal()
+    if not sig or not sig.get("id") or sig["id"] in st["done"] or sig.get("direction", "long") != "long": return
+    try: age = (t - dt.datetime.fromisoformat(str(sig["detected_utc"]).replace("Z", "+00:00"))).total_seconds() / 3600
+    except Exception: log("WAR signal has no readable detected_utc - ignored"); st["done"].append(sig["id"]); return
+    if age > 60 or (age > 12 and status == "TRADEABLE" and not st.get("waiting") == sig["id"]): log("WAR signal", sig["id"], "is", round(age, 1), "hours old - too late, skipped"); st["done"].append(sig["id"]); return
+    if status != "TRADEABLE":
+        if st.get("waiting") != sig["id"]: log("WAR signal", sig["id"], "- market", status, "- waiting for it to open"); st["waiting"] = sig["id"]
+        return
+    rules = m.get("dealingRules", {}); size = float((rules.get("minDealSize") or {}).get("value") or 0.04); entry = off; stop = round(entry * 0.95, 1); due = str(tdays_after(t.date(), 5))
+    log("WAR ENTRY" + (" (DRY)" if DRY else ""), "BUY Brent size", size, "bid", bid, "offer", off, "spread", round(off - bid, 1), "stop", stop, "exit due", due, "|", str(sig.get("event"))[:120], "| signal age h", round(age, 1)); st["done"].append(sig["id"]); st["waiting"] = None
+    if DRY: st["pos"] = {"dry": True, "id": sig["id"], "size": size, "entry": entry, "stop": stop, "exit_due": due, "deal_id": None}; wtrade([t.strftime("%Y-%m-%d %H:%M:%S"), "BRENT", "war_dry_entry", 1, size, entry, bid, off, stop, "", sig["id"]]); return
+    if our_position(ig, WAR_EPIC, None) is not None: log("WAR: a Brent position already exists at IG - not opening another"); return
+    cc = [x["code"] for x in m["instrument"]["currencies"]]
+    r = ig.create_open_position(currency_code="GBP" if "GBP" in cc else cc[0], direction="BUY", epic=WAR_EPIC, expiry=m["instrument"]["expiry"], force_open=True, guaranteed_stop=False, level=None, limit_distance=None, limit_level=None,
+                                order_type="MARKET", quote_id=None, size=size, stop_distance=None, stop_level=stop, trailing_stop=False, trailing_stop_increment=None)
+    log("WAR order", r.get("dealStatus"), r.get("reason"), "level", r.get("level"), "deal", r.get("dealId"))
+    if r.get("dealStatus") == "ACCEPTED":
+        lv = float(r.get("level") or entry); st["pos"] = {"id": sig["id"], "size": size, "entry": lv, "stop": stop, "exit_due": due, "deal_id": r.get("dealId")}; wtrade([t.strftime("%Y-%m-%d %H:%M:%S"), "BRENT", "war_entry", 1, size, lv, bid, off, stop, "", f"{sig['id']} | slip {lv - entry:+.1f} pts"])
 if __name__ == "__main__":
     mins = float(sys.argv[1]) if len(sys.argv) > 1 else 330; ig = connect(); S = load_state(); end = time.time() + mins * 60; log("range4h demo session start", "DRY" if DRY else "ORDERS ON (demo)", "minutes", mins)
     while time.time() < end:
@@ -176,5 +238,7 @@ if __name__ == "__main__":
         for nm_, ep_ in (("GOLD", "CS.D.USCGC.TODAY.IP"),):   # quotes only, no orders: IG's gold spread through the evening reopen and Asian hours (doc 412 paper ledger)
             try: b_, o_, s_, _ = quote(ig, ep_); wquote(nm_, b_, o_, s_)
             except Exception as e: log(nm_, "quote error", str(e)[:100])
+        try: war_step(ig, S)
+        except Exception as e: log("WAR step error", type(e).__name__, str(e)[:200])
         save_state(S); h = now(); hm = h.hour * 60 + h.minute; time.sleep(55 if 21 * 60 + 40 <= hm <= 23 * 60 + 20 else 290)
     save_state(S); log("session end")
