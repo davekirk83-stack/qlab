@@ -28,8 +28,10 @@ for t in T:
     try: A = annual(t)
     except Exception: skipped += 1; continue
     if A is None or len(A) < 2: continue
-    M = pd.DataFrame({"date": mends, "px": RAW[t].reindex(mends).values, "dv": DV[t].reindex(mends).values}); am = ADJ[t].reindex(pd.date_range("2012-05-31", "2026-12-31", freq="ME")); M["ret1"] = (am.shift(-1) / am - 1).reindex(mends).values
-    M = pd.merge_asof(M, A.reset_index(drop=True), left_on="date", right_on="avail"); M = M[M.avail.notna() & ((M.date - M.avail).dt.days <= 550) & M.px.notna()]
+    A = A.assign(avail=pd.to_datetime(A.avail, errors="coerce").astype("datetime64[ns]")).dropna(subset=["avail"]).sort_values("avail")
+    if len(A) < 2: continue
+    M = pd.DataFrame({"date": mends.astype("datetime64[ns]"), "px": RAW[t].reindex(mends).values, "dv": DV[t].reindex(mends).values}); am = ADJ[t].reindex(pd.date_range("2012-05-31", "2026-12-31", freq="ME")); M["ret1"] = (am.shift(-1) / am - 1).reindex(mends).values
+    M = pd.merge_asof(M, A.reset_index(drop=True), left_on="date", right_on="avail") if True else None; M = M[M.avail.notna() & ((M.date - M.avail).dt.days <= 550) & M.px.notna()]
     if M.empty: continue
     spl = SP[SP.ticker == t].set_index("date").ratio; fac = M.avail.map(lambda e: float(spl[spl.index > e].prod()) if (spl.index > e).any() else 1.0)
     q = M.shb / M.sh; sc = np.where(q.between(500, 2000), 1e3, np.where(q.between(5e5, 2e6), 1e6, 1.0)); M["mcap"] = M.shs * np.where(M.sh.notna(), sc, 1.0) * fac * M.px; M["ticker"] = t; rows.append(M); nt += 1
