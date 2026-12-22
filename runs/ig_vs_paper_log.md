@@ -789,3 +789,15 @@ IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-17 New York
 17 Dec: paper no signal. ig_demo both 0 / paper-only 0 / IG-only 4 (1 taken on demo, paper had no signal); ig_live both 0 / paper-only 0 / IG-only 2 (both drift_pause).
 
 Running tally (from 2026-11-05, through 18 Dec): ig_demo agree 2/103, mean slippage -0.05 pts over 6 fills; ig_live agree 1/95 by script (2/96 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/198 by script (4/199 adjusted) — below 50% past the 10-signal mark (unchanged condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
+
+## 2026-12-21 (NY day) — checked 2026-12-22 ~09:10 UTC
+`data_nq_cache/nq_5m.csv` ended 2026-12-20 23:55 UTC at 08:53 UTC and still did at ~09:08 UTC after the 10-min wait and second pull (no "paper books 2026-12-22" commit yet).
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-21 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-21 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+```
+21 Dec: comparison pending paper bars (re-run on the next check). No new trades.csv rows (ig_demo last = 18 Dec 01:20 UTC fill; ig_live last 27 Nov), so no new fills and no slippage change. ig_demo/last_error.txt updated in git 2026-12-21 09:54 UTC: trading_ig create_session traceback at runner start (session login failed). The demo runner has pushed normally since (latest commit 2026-12-22 08:53 UTC). ig_live/last_error.txt unchanged (23 Nov).
+
+Running tally (from 2026-11-05, through 18 Dec; 21 Dec pending paper bars): ig_demo agree 2/103, mean slippage -0.05 pts over 6 fills; ig_live agree 1/95 by script (2/96 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/198 by script (4/199 adjusted). Still below 50% past the 10-signal mark (same condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
