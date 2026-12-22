@@ -9,6 +9,8 @@ Definitions fixed before the first run (textbook values, no fitting):
  HISTORY  move over the next 5 trading days, entered at the NEXT day's close (one day late), minus the class's ordinary 5 days; one observation per
           date (average across the class's markets in that state that day); t across years; share of dates up; number of separate dates.
  LABEL    RELIABLE = at least 60 dates, t across years beyond +-3, and the same sign in 2018-26.  LEAN = t beyond +-2 and at least 40 dates.  else NO EDGE.
+VERSION 2 (22 Dec, fixed before its first run): adds DAY = hard / normal (today fell more than 1 of its own 60-day daily standard deviations; docs 426-428)
+ and horizons of 1, 5 and 20 trading days. 36 states per class. Labels as before, per horizon.
 Uncosted (a read, not a book). Overlapping 5-day windows are handled by the t across years. Writes runs/predict/read_latest.md and read_states.csv.
 Run nightly by daily-scan.yml. Places no trades."""
 import os, numpy as np, pandas as pd
@@ -27,25 +29,34 @@ def states(c):
     zz[c.index > done.index[-1]] = done.iloc[-1]                                                    # days after the last finished week use that week
     fri = pd.Series(c.index.dayofweek == 4, index=c.index) & c.index.isin(done.index); zz[fri] = z.reindex(c.index)[fri]  # on a Friday the week is finished at the close
     S = pd.DataFrame({"close": c, "trend": np.where(c > ma, "up", "down"), "stretch": np.where(r < 30, "oversold", np.where(r > 70, "overbought", "neutral")),
-                      "week": np.where(zz < -1, "bad", np.where(zz > 1, "strong", "flat")), "rsi": r, "ma": ma, "wz": zz, "fwd": c.shift(-6) / c.shift(-1) - 1})
+                      "week": np.where(zz < -1, "bad", np.where(zz > 1, "strong", "flat")), "rsi": r, "ma": ma, "wz": zz,
+                      "day": np.where(c.pct_change() / c.pct_change().rolling(60).std().shift(1) < -1, "hard day", "normal day"), "f1": c.shift(-2) / c.shift(-1) - 1, "f5": c.shift(-6) / c.shift(-1) - 1, "f20": c.shift(-21) / c.shift(-1) - 1})
     return S[ma.notna() & zz.notna()]
-rows = []; now = []; out = ["# Daily read (doc 430)", "", "State = trend (v 200-day) / stretch (RSI 14) / last week. History = what that class did over the next 5 trading days in the same state, against an ordinary 5 days. Uncosted; a read, not a trade.", ""]
+rows = []; out = ["# Daily read (doc 430, version 2)", "", "State = trend (v 200-day) / stretch (RSI 14) / last week / today. History = what that class did next in the same state, MINUS an ordinary period of the same length (so +0.40% means 0.40% better than usual). Entered a day late, counted by separate dates. Uncosted; a read, not a trade.", ""]
+def table(H, col):
+    base = H.groupby(level=0)[col].mean(); tab = {}
+    for st, x in H.dropna(subset=[col]).groupby("state"):
+        byd = x.groupby(level=0)[col].mean(); ex = byd - base.reindex(byd.index); ya = ex.groupby(ex.index.year).mean(); t = ya.mean() / (ya.std() / len(ya) ** .5) if len(ya) > 2 else np.nan
+        rec = ex[ex.index.year >= 2018].mean(); n = len(byd); lab = "RELIABLE" if (n >= 60 and abs(t) > 3 and np.sign(rec) == np.sign(ya.mean())) else "LEAN" if (n >= 40 and abs(t) > 2) else "no edge"
+        tab[st] = dict(dates=n, raw=100 * byd.mean(), edge=100 * ya.mean(), up_pct=100 * (byd > 0).mean(), t=t, edge_2018_26=100 * rec, label=lab)
+    return tab
 for cls, mk in CL.items():
     A = []
     for m in mk:
-        try: s = states(load(m)); s["mkt"] = m; A.append(s)
+        try: s_ = states(load(m)); s_["mkt"] = m; A.append(s_)
         except Exception as e: print(m, "skipped", e)
-    Z = pd.concat(A); Z["state"] = Z.trend + " / " + Z.stretch + " / " + Z.week; H = Z.dropna(subset=["fwd"]); base = H.groupby(level=0).fwd.mean(); tab = {}
-    for st, x in H.groupby("state"):
-        byd = x.groupby(level=0).fwd.mean(); ex = (byd - base.reindex(byd.index)); ya = ex.groupby(ex.index.year).mean(); t = ya.mean() / (ya.std() / len(ya) ** .5) if len(ya) > 2 else np.nan
-        rec = ex[ex.index.year >= 2018].mean(); n = len(byd); lab = "RELIABLE" if (n >= 60 and abs(t) > 3 and np.sign(rec) == np.sign(ya.mean())) else "LEAN" if (n >= 40 and abs(t) > 2) else "NO EDGE"
-        tab[st] = dict(cls=cls, state=st, dates=n, next5=100 * byd.mean(), ordinary5=100 * base.mean(), edge=100 * ya.mean(), up_pct=100 * (byd > 0).mean(), t=t, edge_2018_26=100 * rec, label=lab); rows.append(tab[st])
-    out += [f"## {cls}", "", "| Market | Date | Close | State | Next 5 days in history | Ordinary 5 days | Up | Dates | Label |", "|---|---|---|---|---|---|---|---|---|"]
+    Z = pd.concat(A); Z["state"] = Z.trend + " / " + Z.stretch + " / " + Z.week + " week / " + Z.day; TB = {h: table(Z, h) for h in ("f1", "f5", "f20")}
+    for h, tab in TB.items():
+        for st, v in tab.items(): rows.append(dict(cls=cls, horizon=h, state=st, **v))
+    cell = lambda k: "never seen" if k is None else (f"{k['edge']:+.2f}%" + (f" **{k['label']}** (t {k['t']:+.1f}, {k['dates']} dates)" if k["label"] != "no edge" else ""))
+    out += [f"## {cls}", "", "| Market | Date | Close | State | Next day v usual | Next 5 days v usual | Next 20 days v usual |", "|---|---|---|---|---|---|---|"]
     for m in mk:
         if m not in SHOW: continue
-        x = Z[Z.mkt == m].iloc[-1]; k = tab.get(x.state)
-        out.append(f"| {NAME[m]} | {Z[Z.mkt == m].index[-1].date()} | {(format(x.close, ',.0f') if x.close >= 1000 else format(x.close, '.4g'))} | {x.state} (RSI {x.rsi:.0f}, {100*(x.close/x.ma-1):+.1f}% v 200-day) | " + (f"{k['next5']:+.2f}% | {k['ordinary5']:+.2f}% | {k['up_pct']:.0f}% | {k['dates']} | {k['label']}{' (t %+.1f)' % k['t'] if k['label'] != 'NO EDGE' else ''} |" if k else "never seen | | | | |"))
-        now.append(dict(market=NAME[m], state=x.state, **({a: k[a] for a in ("next5", "ordinary5", "up_pct", "dates", "t", "label")} if k else {})))
-    good = sorted([v for v in tab.values() if v["label"] != "NO EDGE"], key=lambda v: -abs(v["t"]))
-    out += ["", "States with an edge in this class: " + ("; ".join(f"{v['state']} {v['edge']:+.2f}% ({v['label'].lower()}, t {v['t']:+.1f}, {v['dates']} dates)" for v in good) if good else "none"), ""]
+        x = Z[Z.mkt == m].iloc[-1]; px = format(x.close, ",.0f") if x.close >= 1000 else format(x.close, ".4g")
+        out.append(f"| {NAME[m]} | {Z[Z.mkt == m].index[-1].date()} | {px} | {x.state} (RSI {x.rsi:.0f}, {100*(x.close/x.ma-1):+.1f}% v 200-day) | " + " | ".join(cell(TB[h].get(x.state)) for h in ("f1", "f5", "f20")) + " |")
+    out += [""]
+    for h, nm in (("f1", "Next day"), ("f5", "Next 5 days"), ("f20", "Next 20 days")):
+        good = sorted([dict(state=k, **v) for k, v in TB[h].items() if v["label"] != "no edge"], key=lambda v: -abs(v["t"]))
+        out.append(f"{nm}, states with an edge: " + ("; ".join(f"{v['state']} {v['edge']:+.2f}% ({v['label']}, t {v['t']:+.1f}, {v['dates']} dates)" for v in good) if good else "none") + "  ")
+    out.append("")
 os.makedirs("runs/predict", exist_ok=True); open("runs/predict/read_latest.md", "w").write("\n".join(out) + "\n"); pd.DataFrame(rows).round(3).to_csv("runs/predict/read_states.csv", index=False); print("\n".join(out))
