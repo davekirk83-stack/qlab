@@ -22,7 +22,9 @@ jobs:
           python src/get_commodities.py || true
           STOCK_REFRESH=1 python src/get_stocks.py || true
       - name: Scan
-        run: python src/research/predict_build3.py
+        run: |
+          python src/research/predict_build3.py
+          python src/badweek_state.py || true
       - name: Commit
         run: |
           git config user.name "daily-scan"; git config user.email "daily-scan@users.noreply.github.com"
