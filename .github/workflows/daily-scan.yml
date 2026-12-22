@@ -1,0 +1,30 @@
+name: Daily data refresh and prediction scan (data only, no trading)
+on:
+  schedule:
+    - cron: '47 22 * * 1-5'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: daily-scan, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas numpy scikit-learn tabulate lxml html5lib
+      - name: Refresh index, commodity and share prices
+        run: |
+          python src/refresh_daily.py || true
+          python src/get_commodities.py || true
+          STOCK_REFRESH=1 python src/get_stocks.py || true
+      - name: Scan
+        run: python src/research/predict_build3.py
+      - name: Commit
+        run: |
+          git config user.name "daily-scan"; git config user.email "daily-scan@users.noreply.github.com"
+          git add -f data_daily data_commod data_stocks runs/predict; git commit -q -m "daily data + prediction scan $(date -u +%Y-%m-%dT%H:%M)" || true
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done

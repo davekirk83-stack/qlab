@@ -8,7 +8,7 @@ SY = {"WTI": "CL=F", "BRENT": "BZ=F", "NATGAS": "NG=F", "HEATOIL": "HO=F", "GASO
       "COFFEE": "KC=F", "COCOA": "CC=F", "SUGAR": "SB=F", "COTTON": "CT=F", "ORANGEJUICE": "OJ=F", "LUMBER_OLD": "LBS=F", "LUMBER": "LBR=F",
       "LIVECATTLE": "LE=F", "LEANHOGS": "HE=F", "FEEDERCATTLE": "GF=F", "MILK": "DC=F",
       # exchange-traded proxies (no futures roll in the price): useful as a cross-check and for the share account
-      "ETF_USO": "USO", "ETF_UNG": "UNG", "ETF_DBA": "DBA", "ETF_DBC": "DBC", "ETF_CORN": "CORN", "ETF_WEAT": "WEAT", "ETF_SOYB": "SOYB", "ETF_CPER": "CPER", "ETF_PPLT": "PPLT", "ETF_PALL": "PALL", "ETF_WOOD": "WOOD"}
+      "ETF_USO": "USO", "ETF_UNG": "UNG", "ETF_DBA": "DBA", "ETF_DBC": "DBC", "ETF_CORN": "CORN", "ETF_WEAT": "WEAT", "ETF_SOYB": "SOYB", "ETF_CPER": "CPER", "ETF_PPLT": "PPLT", "ETF_PALL": "PALL", "ETF_GLD": "GLD", "ETF_SLV": "SLV", "ETF_BNO": "BNO", "ETF_UGA": "UGA", "ETF_DBB": "DBB", "ETF_DBE": "DBE", "ETF_DBO": "DBO", "ETF_CANE": "CANE", "ETF_WOOD": "WOOD"}
 for nm, t in SY.items():
     for a in range(3):
         try:

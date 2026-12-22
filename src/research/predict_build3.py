@@ -16,7 +16,24 @@ A signal is WORKING in a class when: edge over all-days has t above 3, right in 
 Costs are not in the scorecard (this is the prediction layer); a book built on a signal is costed separately. Not final until independently rebuilt."""
 import sys, os, numpy as np, pandas as pd
 sys.path.insert(0, "src/research"); import predict_system as P
-U = P.universe(); U = U[0] if isinstance(U, tuple) else U; os.makedirs("runs/predict", exist_ok=True)
+U = P.universe(); U = U[0] if isinstance(U, tuple) else U
+# 22 Dec, after the independent check (doc 413):
+#  - commodities are scored on exchange-traded funds only (no futures roll in the price; the futures result was a roll artefact). WOOD left out (timber shares).
+#  - shares are scored only on days the share was an S&P 500 member (data_stocks_sp500_membership.csv), so today's-winners hindsight is removed.
+#  - every t is across years (one observation a year); the first versions overstated t by treating overlapping weeks and correlated markets as independent.
+import glob as _g
+U["commodities"] = {}
+for f_ in sorted(_g.glob("data_commod/ETF_*.csv")):
+    n_ = f_.split("/")[-1].replace(".csv", "")
+    if n_ == "ETF_WOOD": continue
+    d_ = pd.read_csv(f_, index_col=0, parse_dates=True).rename(columns=str.lower)[["open", "high", "low", "close"]].apply(pd.to_numeric, errors="coerce").dropna()
+    if len(d_) > 600: U["commodities"][n_] = d_[d_.close > 0]
+MEM = pd.read_csv("data_stocks_sp500_membership.csv", parse_dates=["start_date", "end_date"])
+def member_mask(n, index):
+    m = MEM[MEM.ticker == n]; ok = np.zeros(len(index), bool)
+    for _, r in m.iterrows(): ok |= (index >= r.start_date) & ((index <= r.end_date) if pd.notna(r.end_date) else True)
+    return ok
+os.makedirs("runs/predict", exist_ok=True)
 def sig(d):
     c = d.close; x = c.diff()
     def rsi(n): u = x.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean(); dn = (-x.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean(); return 100 - 100 / (1 + u / dn.replace(0, np.nan))
@@ -26,18 +43,19 @@ def sig(d):
     S[ma.isna()] = False; S["fwd"] = c.shift(-6) / c.shift(-1) - 1; return S
 res = []; today = []; work = {}
 for cls, mk in U.items():
-    Z = pd.concat([sig(d).assign(mkt=n) for n, d in mk.items() if len(d) > 300]); Z.index.name = "date"; Z = Z.reset_index()
+    Z = pd.concat([(sig(d).assign(mkt=n)[member_mask(n, d.index)] if cls == "shares" else sig(d).assign(mkt=n)) for n, d in mk.items() if len(d) > 300]); Z.index.name = "date"; Z = Z.reset_index()
     last = Z.groupby("mkt").tail(1); last = last[last.date >= last.date.max() - pd.Timedelta(days=5)]; Zf = Z.dropna(subset=["fwd"]); Zf = Zf[Zf.date >= Zf.date.min() + pd.Timedelta(days=300)]
     base_d = Zf.groupby("date").fwd.mean(); allm = Zf.fwd.mean()
     for s in ["DIP", "RUN", "DIP_UP", "DIP_DN", "HIGH50", "LOW50", "RSI14_70", "RSI14_30"]:
         x = Zf[Zf[s]]
         if len(x) < 100: continue
         dd = x.groupby("date").fwd.mean() - base_d.reindex(x.date.unique()).values if False else (x.groupby("date").fwd.mean() - base_d).dropna()
-        t = dd.mean() / (dd.std() / len(dd) ** .5); yr = dd.groupby(dd.index.year).mean(); l5 = dd[dd.index.year >= dd.index.year.max() - 4].mean()
+        yr = dd.groupby(dd.index.year).mean(); t = yr.mean() / (yr.std() / len(yr) ** .5);   # t across YEARS (each year one observation): the plainest honest unit
+        l5 = dd[dd.index.year >= dd.index.year.max() - 4].mean()
         # TIMING measure (added after the first run showed the within-date measure cannot see signals that fire on every market at once, e.g. index dips):
         # signal-day average against the all-days average, in monthly blocks (5-day windows overlap, so months are the independent unit)
-        sd = x.groupby("date").fwd.mean() - allm; mb = sd.groupby(sd.index.to_period("M")).mean(); tt = mb.mean() / (mb.std() / len(mb) ** .5)
-        ya = x.groupby(x.date.dt.year).fwd.mean() - Zf.groupby(Zf.date.dt.year).fwd.mean(); ya = ya.dropna(); tl5 = ya[ya.index >= ya.index.max() - 4].mean(); te = x.fwd.mean() - allm
+        sd = x.groupby("date").fwd.mean() - allm; mb = sd.groupby(sd.index.to_period("M")).mean(); tt = 0.0
+        ya = x.groupby(x.date.dt.year).fwd.mean() - Zf.groupby(Zf.date.dt.year).fwd.mean(); ya = ya.dropna(); tl5 = ya[ya.index >= ya.index.max() - 4].mean(); te = x.fwd.mean() - allm; tt = ya.mean() / (ya.std() / len(ya) ** .5)   # t across years of the yearly gap (signal days minus all days in that year)
         tok = bool(abs(tt) > 3 and (np.sign(ya) == np.sign(te)).mean() >= 2 / 3 and np.sign(tl5) == np.sign(te))
         up = (x.fwd > 0).mean(); ok = bool(abs(t) > 3 and max((yr > 0).mean(), (yr < 0).mean()) >= 2 / 3 and np.sign(l5) == np.sign(dd.mean()))
         res.append(dict(cls=cls, signal=s, n=len(x), after=100 * x.fwd.mean(), alldays=100 * allm, edge=100 * dd.mean(), t=t, yrs=f"{int((np.sign(yr)==np.sign(dd.mean())).sum())}/{len(yr)}", last5=100 * l5, up=100 * up, working=ok, timing_edge=100 * te, timing_t=tt, timing_yrs=f"{int((np.sign(ya)==np.sign(te)).sum())}/{len(ya)}", timing_last5=100 * tl5, timing_working=tok))
