@@ -8,17 +8,17 @@ PASS (to paper tracking): net mean > 0 and above benchmark in both halves (2020-
 """
 import sys, numpy as np, pandas as pd
 sys.path.insert(0, "src"); import fomc
-F = set(d.date() for d in pd.DatetimeIndex(fomc.FOMC) if d.date() != pd.Timestamp("2020-03-15").date()) | {pd.Timestamp("2026-10-28").date()}
+F = set(d.date() for d in pd.DatetimeIndex(fomc.FOMC) if d.date() != pd.Timestamp("2020-03-15").date()) | {pd.Timestamp("2026-10-28").date(), pd.Timestamp("2020-03-18").date()}  # FIX after checker 418a: fomc.py had 03-15 not 03-18
 out = []
 for nm, f, sp in (("US500", "USA500IDXUSD_1m", 0.4), ("USTECH", "USATECHIDXUSD_1m", 1.0)):
-    d = pd.read_csv(f"data_dukas/{f}.csv.gz", usecols=["ts", "open", "close"], parse_dates=["ts"])
+    d = pd.concat([pd.read_csv(f"data_dukas/{x}.csv.gz", usecols=["ts", "open", "close"], parse_dates=["ts"]) for x in (f, f.replace("_1m", "_fill_1m"))]).drop_duplicates("ts").sort_values("ts")  # fill file added (afternoon holes)
     d["ts"] = d.ts.dt.tz_localize("UTC").dt.tz_convert("America/New_York"); d = d.set_index("ts")
     a = d.open[(d.index.hour == 14) & (d.index.minute == 0)]; b = d.close[(d.index.hour == 13) & (d.index.minute == 59)]
     a.index = a.index.normalize().tz_localize(None); b.index = b.index.normalize().tz_localize(None)
     days = sorted(set(a.index) & set(b.index)); rows = []
     for i in range(len(days) - 1):
         s, e = days[i], days[i + 1]
-        if (e - s).days > 4 or e not in b.index: continue
+        if e != s + pd.offsets.BDay(1) or e not in b.index: continue   # STRICT next business day only (checker 418a: multi-day windows inflated it)
         r = 1e4 * (b[e] / a[s] - 1) - 1e4 * sp / a[s] - 3.0
         rows.append((s, e, r, e.date() in F))
     T = pd.DataFrame(rows, columns=["s", "e", "net", "fomc"]); T["year"] = T.e.dt.year
