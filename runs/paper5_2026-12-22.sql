@@ -1,0 +1,13 @@
+INSERT OR REPLACE INTO pb5_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow) VALUES ('2026-12-22', 2000.0000, 2000.0000, 0, 0, 0);
+CREATE TABLE IF NOT EXISTS pb5_v11_equity (d TEXT PRIMARY KEY, equity REAL, shadow_equity REAL, open_positions INTEGER, closed_total INTEGER, closed_shadow INTEGER);
+INSERT OR REPLACE INTO pb5_v11_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow) VALUES ('2026-12-22', 1807.0985, 1782.6816, 2, 11, 11);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'AAVEUSD@v11', '2026-12-18 16:00:00+00:00', '2026-12-21 16:00:00+00:00', -0.039351, 'hold', 0);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'ADAUSD@v11', '2026-12-19 08:00:00+00:00', '2026-12-21 12:00:00+00:00', -0.069395, 'stop', 0);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'ARBUSD@v11', '2026-12-19 00:00:00+00:00', '2026-12-21 16:00:00+00:00', -0.079167, 'stop', 0);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'FILUSD@v11', '2026-12-18 20:00:00+00:00', '2026-12-21 20:00:00+00:00', -0.041138, 'hold', 0);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'UNIUSD@v11', '2026-12-19 00:00:00+00:00', '2026-12-22 00:00:00+00:00', -0.025735, 'hold', 0);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'AAVEUSD@v11', '2026-12-19 00:00:00+00:00', '2026-12-22 00:00:00+00:00', -0.043727, 'hold', 1);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'AEROUSD@v11', '2026-12-20 04:00:00+00:00', '2026-12-21 20:00:00+00:00', -0.080614, 'stop', 1);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'BTCUSD@v11', '2026-12-18 20:00:00+00:00', '2026-12-22 00:00:00+00:00', 0.001458, 'hold', 1);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'ICPUSD@v11', '2026-12-18 16:00:00+00:00', '2026-12-21 16:00:00+00:00', -0.038943, 'hold', 1);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-22', 'ZECUSD@v11', '2026-12-19 00:00:00+00:00', '2026-12-22 00:00:00+00:00', -0.107828, 'stop', 1);
