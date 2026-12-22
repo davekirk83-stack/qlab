@@ -1,0 +1,392 @@
+2026 Feb-Mar Brent spot moves >3%:
+d
+2026-02-02    -6.27
+2026-02-03     3.38
+2026-03-02     8.30
+2026-03-03     7.82
+2026-03-05     8.62
+2026-03-06     8.07
+2026-03-10    -4.78
+2026-03-12    12.53
+2026-03-17     7.27
+2026-03-18     8.95
+2026-03-19    -5.96
+2026-03-20     6.64
+2026-03-23   -12.35
+2026-03-24     4.46
+2026-03-26     3.89
+2026-03-27     7.13
+2026-03-31     3.95
+dtype: float64
+largest: 2026-03-12 12.53  first >4%: 2026-03-02 8.3
+d
+2026-02-20     72.75
+2026-02-23     71.90
+2026-02-24     71.21
+2026-02-25     70.69
+2026-02-26     71.66
+2026-02-27     71.32
+2026-03-02     77.24
+2026-03-03     83.28
+2026-03-04     81.56
+2026-03-05     88.59
+2026-03-06     95.74
+2026-03-09     94.35
+2026-03-10     89.84
+2026-03-11     90.98
+2026-03-12    102.38
+2026-03-13    103.23
+2026-03-16    101.04
+2026-03-17    108.39
+2026-03-18    118.09
+2026-03-19    111.05
+2026-03-20    118.42
+2026-03-23    103.79
+2026-03-24    108.42
+2026-03-25    109.14
+
+===== A. spot Brent, 12 events (2026 = largest rise)
+            ev        used   real  gapdays    day    f1     f5    f20    f60
+0   1990-08-02  1990-08-02   True        1  11.64  8.45  16.40  23.60  47.87
+1   2006-07-12  2006-07-12   True        1  -0.14  3.00  -1.94   7.15 -23.58
+2   2011-02-21  2011-02-22  False        4   4.52  2.76   6.10   8.25   4.15
+3   2014-06-10  2014-06-10   True        1  -1.24  0.60   4.43  -2.14  -7.30
+4   2019-09-16  2019-09-16   True        3  11.71 -4.14  -5.50 -14.05  -2.89
+5   2020-01-03  2020-01-03   True        1   3.03  1.69  -3.34 -16.37 -67.59
+6   2022-02-24  2022-02-24   True        1   2.01 -2.70  13.89  22.40  14.30
+7   2023-10-09  2023-10-09   True        3   3.99 -0.73  -0.42  -4.44 -17.05
+8   2024-04-15  2024-04-15   True        3  -2.45  0.50  -3.90 -10.83  -4.72
+9   2024-10-01  2024-10-01   True        1   4.08 -0.58   3.84  -5.59  -2.39
+10  2025-06-13  2025-06-13   True        1   7.28 -1.25   3.59  -5.18 -13.89
+11  2026-03-12  2026-03-12   True        1  12.53  0.83   8.47  20.41  -6.50
+[A 12] n=12 | day: avg +4.75 med +4.04 up 9/12 exbest +4.04 | f1: avg +0.70 med +0.55 up 7/12 exbest -0.00 | f5: avg +3.47 med +3.72 up 7/12 exbest +2.29 | f20: avg +1.93 med -3.29 up 5/12 exbest -0.04 | f60: avg -6.63 med -5.61 up 3/12 exbest -11.59
+announced:
+           ev        used  real  gapdays    day    f1    f5    f20   f60
+0  1991-01-17  1991-01-17  True        1 -30.32 -9.48 -0.95  -2.84 -5.55
+1  2003-03-20  2003-03-20  True        1  -1.41 -8.61 -2.54 -12.29  2.25
+
+===== 2. without 2026 / first>4%
+[A 11 no2026] n=11 | day: avg +4.04 med +3.99 up 8/11 exbest +3.27 | f1: avg +0.69 med +0.50 up 6/11 exbest -0.09 | f5: avg +3.02 med +3.59 up 6/11 exbest +1.68 | f20: avg +0.25 med -4.44 up 4/11 exbest -2.08 | f60: avg -6.65 med -4.72 up 3/11 exbest -12.10
+            ev        used  real  gapdays  day    f1     f5    f20    f60
+11  2026-03-02  2026-03-02  True        3  8.3  7.82  22.15  57.79  20.25
+[A 12 first>4%] n=12 | day: avg +4.40 med +4.04 up 9/12 exbest +3.73 | f1: avg +1.28 med +0.55 up 7/12 exbest +0.63 | f5: avg +4.61 med +3.72 up 7/12 exbest +3.02 | f20: avg +5.05 med -3.29 up 5/12 exbest +0.25 | f60: avg -4.41 med -3.81 up 4/12 exbest -9.16
+weekday of events: [('1990-08-02', 'Thu'), ('2006-07-12', 'Wed'), ('2011-02-21', 'Mon'), ('2014-06-10', 'Tue'), ('2019-09-16', 'Mon'), ('2020-01-03', 'Fri'), ('2022-02-24', 'Thu'), ('2023-10-09', 'Mon'), ('2024-04-15', 'Mon'), ('2024-10-01', 'Tue'), ('2025-06-13', 'Fri'), ('2026-03-12', 'Thu')]
+WTI on same dates:
+            ev   real  gapdays    day    f1     f5    f20    f60
+0   1990-08-02   True        1   9.82  0.34   8.35  13.71  39.31
+1   2006-07-12  False        6   2.23 -2.42  -1.86  -3.13 -20.86
+2   2011-02-21  False        4   8.96  3.66   7.53  12.82   3.35
+3   2014-06-10   True        1  -0.07  0.02   1.84  -1.99 -10.01
+4   2019-09-16   True        3  15.23 -6.09  -6.99 -15.10  -6.91
+5   2020-01-03   True        1   2.99  0.43  -6.32 -20.54 -67.44
+6   2022-02-24   True        1   0.68 -1.17  16.08  23.10  21.41
+7   2023-10-09  False        4   3.69 -2.55   0.90  -9.23 -17.27
+8   2024-04-15   True        3  -0.29 -0.07  -2.77  -6.38  -2.66
+9   2024-10-01   True        1   2.41  0.47   5.47  -2.13   1.87
+10  2025-06-13   True        1   7.43 -1.77  -6.07  -8.23 -13.31
+11  2026-03-12   True        1  10.15  3.00   0.52   2.86  -0.64
+[WTI 12] n=12 | day: avg +5.27 med +3.34 up 10/12 exbest +4.37 | f1: avg -0.51 med -0.03 up 6/12 exbest -0.89 | f5: avg +1.39 med +0.71 up 7/12 exbest +0.05 | f20: avg -1.19 med -2.63 up 4/12 exbest -3.40 | f60: avg -6.10 med -4.78 up 4/12 exbest -10.22
+
+===== B. closes, spot
+12 (max)
+  fixed5 N5 fill@stop: avg +3.51 win 7/12 worst -5.0 best +16.4 exbest +2.34
+  fixed5 N5 fill@close: avg +3.42 win 7/12 worst -6.0 best +16.4 exbest +2.24
+  trail4 incl entry N5 fill@stop: avg +3.93 win 8/12 worst -4.0 best +18.0 exbest +2.65
+  trail4 excl entry N5 fill@stop: avg +4.14 win 8/12 worst -5.0 best +18.0 exbest +2.88
+  trail4 incl entry N5 fill@close: avg +3.06 win 7/12 worst -4.1 best +13.9 exbest +2.07
+  trail4 excl entry N5 fill@close: avg +3.21 win 7/12 worst -6.0 best +13.9 exbest +2.24
+  no stop N5: avg +3.47 win 7/12 worst -5.5 best +16.4 exbest +2.29
+11 no2026
+  fixed5 N5 fill@stop: avg +3.06 win 6/11 worst -5.0 best +16.4 exbest +1.73
+  fixed5 N5 fill@close: avg +2.97 win 6/11 worst -6.0 best +16.4 exbest +1.62
+  trail4 incl entry N5 fill@stop: avg +3.31 win 7/11 worst -4.0 best +18.0 exbest +1.84
+  trail4 excl entry N5 fill@stop: avg +3.54 win 7/11 worst -5.0 best +18.0 exbest +2.10
+  trail4 incl entry N5 fill@close: avg +2.56 win 6/11 worst -4.1 best +13.9 exbest +1.43
+  trail4 excl entry N5 fill@close: avg +2.73 win 6/11 worst -6.0 best +13.9 exbest +1.61
+  no stop N5: avg +3.02 win 6/11 worst -5.5 best +16.4 exbest +1.68
+12 first>4%
+  fixed5 N5 fill@stop: avg +4.65 win 7/12 worst -5.0 best +22.2 exbest +3.06
+  fixed5 N5 fill@close: avg +4.56 win 7/12 worst -6.0 best +22.2 exbest +2.97
+  trail4 incl entry N5 fill@stop: avg +4.88 win 8/12 worst -4.0 best +22.2 exbest +3.31
+  trail4 excl entry N5 fill@stop: avg +5.09 win 8/12 worst -5.0 best +22.2 exbest +3.54
+  trail4 incl entry N5 fill@close: avg +4.20 win 7/12 worst -4.1 best +22.2 exbest +2.56
+  trail4 excl entry N5 fill@close: avg +4.35 win 7/12 worst -6.0 best +22.2 exbest +2.73
+  no stop N5: avg +4.61 win 7/12 worst -5.5 best +22.2 exbest +3.02
+per event fixed/trail(incl)/trail(excl)/hold:
+1990-08-02 [np.float64(16.4), np.float64(18.0), np.float64(18.0), np.float64(16.4)]
+2006-07-12 [np.float64(-1.94), np.float64(0.06), np.float64(0.06), np.float64(-1.94)]
+2011-02-21 [np.float64(6.1), np.float64(6.1), np.float64(6.1), np.float64(6.1)]
+2014-06-10 [np.float64(4.43), np.float64(4.43), np.float64(4.43), np.float64(4.43)]
+2019-09-16 [np.float64(-5.0), np.float64(-4.0), np.float64(-5.0), np.float64(-5.5)]
+2020-01-03 [np.float64(-3.34), np.float64(-2.37), np.float64(-2.37), np.float64(-3.34)]
+2022-02-24 [np.float64(13.89), np.float64(13.89), np.float64(13.89), np.float64(13.89)]
+2023-10-09 [np.float64(-0.42), np.float64(-4.0), np.float64(-0.42), np.float64(-0.42)]
+2024-04-15 [np.float64(-3.9), np.float64(-3.52), np.float64(-3.52), np.float64(-3.9)]
+2024-10-01 [np.float64(3.84), np.float64(4.21), np.float64(4.21), np.float64(3.84)]
+2025-06-13 [np.float64(3.59), np.float64(3.59), np.float64(3.59), np.float64(3.59)]
+2026-03-12 [np.float64(8.47), np.float64(10.73), np.float64(10.73), np.float64(8.47)]
+
+===== 3. tradeable
+[12max spot enter@close] n=12 | day: avg +4.75 med +4.04 up 9/12 exbest +4.04 | f1: avg +0.70 med +0.55 up 7/12 exbest -0.00 | f5: avg +3.47 med +3.72 up 7/12 exbest +2.29 | f20: avg +1.93 med -3.29 up 5/12 exbest -0.04 | f60: avg -6.63 med -5.61 up 3/12 exbest -11.59
+[12max spot enter NEXT close] n=12 | f5: avg +3.84 med +2.47 up 7/12 exbest +1.86 | f20: avg -0.30 med -2.75 up 5/12 exbest -2.55 | f60: avg -7.10 med -7.33 up 4/12 exbest -11.37
+[12max FUT enter@close] n=10 | day: avg +4.58 med +3.36 up 8/10 exbest +3.46 | f1: avg -0.05 med +0.15 up 5/10 exbest -0.63 | f5: avg +2.04 med +2.65 up 6/10 exbest +0.99 | f20: avg -3.24 med -4.30 up 2/10 exbest -5.84 | f60: avg -9.44 med -6.48 up 2/10 exbest -12.00
+[12max FUT enter NEXT close] n=10 | f5: avg +2.49 med +3.10 up 6/10 exbest +0.48 | f20: avg -3.18 med -4.92 up 2/10 exbest -6.12 | f60: avg -9.47 med -6.69 up 2/10 exbest -12.28
+[12max BNO enter@close] n=10 | day: avg +4.54 med +3.39 up 10/10 exbest +3.61 | f1: avg -0.14 med -0.30 up 4/10 exbest -0.74 | f5: avg +2.41 med +3.07 up 6/10 exbest +0.93 | f20: avg -1.85 med -2.80 up 2/10 exbest -4.61 | f60: avg -5.37 med -1.84 up 4/10 exbest -8.39
+[12max BNO enter NEXT close] n=10 | f5: avg +3.02 med +3.03 up 6/10 exbest +0.61 | f20: avg -1.57 med -2.92 up 3/10 exbest -4.65 | f60: avg -5.87 med -1.41 up 4/10 exbest -9.11
+[12max USO enter@close] n=11 | day: avg +4.23 med +3.13 up 11/11 exbest +3.44 | f1: avg +0.03 med -0.15 up 4/11 exbest -0.31 | f5: avg +0.41 med -0.87 up 5/11 exbest -0.79 | f20: avg -1.76 med -2.88 up 4/11 exbest -3.96 | f60: avg -7.40 med -3.43 up 4/11 exbest -10.45
+[12max USO enter NEXT close] n=11 | f5: avg +0.84 med +1.28 up 6/11 exbest -1.15 | f20: avg -1.92 med -4.33 up 3/11 exbest -4.38 | f60: avg -7.81 med -1.83 up 4/11 exbest -11.05
+[11no26 spot enter@close] n=11 | day: avg +4.04 med +3.99 up 8/11 exbest +3.27 | f1: avg +0.69 med +0.50 up 6/11 exbest -0.09 | f5: avg +3.02 med +3.59 up 6/11 exbest +1.68 | f20: avg +0.25 med -4.44 up 4/11 exbest -2.08 | f60: avg -6.65 med -4.72 up 3/11 exbest -12.10
+[11no26 spot enter NEXT close] n=11 | f5: avg +2.86 med +2.01 up 6/11 exbest +0.57 | f20: avg -1.69 med -3.31 up 4/11 exbest -4.31 | f60: avg -6.83 med -5.26 up 4/11 exbest -11.50
+[11no26 FUT enter@close] n=9 | day: avg +4.06 med +3.18 up 7/9 exbest +2.75 | f1: avg -0.35 med -0.09 up 4/9 exbest -1.04 | f5: avg +1.36 med +1.70 up 5/9 exbest +0.09 | f20: avg -3.02 med -3.37 up 2/9 exbest -5.92 | f60: avg -9.80 med -6.78 up 2/9 exbest -12.73
+[11no26 FUT enter NEXT close] n=9 | f5: avg +1.79 med +2.57 up 5/9 exbest -0.56 | f20: avg -3.13 med -6.17 up 2/9 exbest -6.42 | f60: avg -9.27 med -5.54 up 2/9 exbest -12.40
+[11no26 BNO enter@close] n=9 | day: avg +3.98 med +3.15 up 9/9 exbest +2.86 | f1: avg -0.34 med -0.36 up 3/9 exbest -1.04 | f5: avg +2.01 med +2.22 up 5/9 exbest +0.30 | f20: avg -1.82 med -3.53 up 2/9 exbest -4.93 | f60: avg -6.81 med -2.17 up 3/9 exbest -10.38
+[11no26 BNO enter NEXT close] n=9 | f5: avg +2.47 med +2.78 up 5/9 exbest -0.31 | f20: avg -1.75 med -3.64 up 2/9 exbest -5.23 | f60: avg -6.84 med -2.66 up 3/9 exbest -10.61
+[11no26 USO enter@close] n=10 | day: avg +3.70 med +3.01 up 10/10 exbest +2.76 | f1: avg -0.10 med -0.27 up 3/10 exbest -0.48 | f5: avg +0.54 med -0.09 up 5/10 exbest -0.78 | f20: avg -2.48 med -3.14 up 3/10 exbest -5.01 | f60: avg -9.56 med -5.15 up 3/10 exbest -13.18
+[11no26 USO enter NEXT close] n=10 | f5: avg +0.80 med +0.16 up 5/10 exbest -1.42 | f20: avg -2.82 med -4.65 up 2/10 exbest -5.66 | f60: avg -9.54 med -4.47 up 3/10 exbest -13.33
+[12first spot enter@close] n=12 | day: avg +4.40 med +4.04 up 9/12 exbest +3.73 | f1: avg +1.28 med +0.55 up 7/12 exbest +0.63 | f5: avg +4.61 med +3.72 up 7/12 exbest +3.02 | f20: avg +5.05 med -3.29 up 5/12 exbest +0.25 | f60: avg -4.41 med -3.81 up 4/12 exbest -9.16
+[12first spot enter NEXT close] n=12 | f5: avg +3.27 med +2.47 up 7/12 exbest +1.24 | f20: avg +2.79 med -2.75 up 5/12 exbest -1.69 | f60: avg -4.76 med -3.36 up 5/12 exbest -8.81
+[12first FUT enter@close] n=10 | day: avg +4.38 med +3.36 up 8/10 exbest +3.25 | f1: avg +0.15 med +0.15 up 5/10 exbest -0.40 | f5: avg +3.95 med +2.65 up 6/10 exbest +1.36 | f20: avg +1.79 med -3.34 up 3/10 exbest -3.02 | f60: avg -6.69 med -6.00 up 3/10 exbest -9.80
+[12first FUT enter NEXT close] n=10 | f5: avg +2.40 med +3.10 up 6/10 exbest +0.38 | f20: avg +1.72 med -4.00 up 3/10 exbest -3.13 | f60: avg -6.83 med -3.41 up 3/10 exbest -9.34
+[12first BNO enter@close] n=10 | day: avg +4.31 med +3.39 up 10/10 exbest +3.35 | f1: avg +0.03 med -0.30 up 4/10 exbest -0.55 | f5: avg +3.25 med +3.07 up 6/10 exbest +1.87 | f20: avg +2.82 med -2.58 up 3/10 exbest -1.82 | f60: avg -2.43 med -1.84 up 4/10 exbest -6.81
+[12first BNO enter NEXT close] n=10 | f5: avg +3.46 med +3.03 up 6/10 exbest +1.10 | f20: avg +1.90 med -2.92 up 3/10 exbest -1.75 | f60: avg -2.87 med -1.41 up 4/10 exbest -6.84
+[12first USO enter@close] n=11 | day: avg +3.94 med +3.13 up 11/11 exbest +3.12 | f1: avg +0.23 med -0.15 up 4/11 exbest -0.10 | f5: avg +2.27 med +1.63 up 6/11 exbest +0.54 | f20: avg +2.19 med -2.88 up 4/11 exbest -2.48 | f60: avg -4.12 med -3.43 up 4/11 exbest -9.56
+[12first USO enter NEXT close] n=11 | f5: avg +2.30 med +1.99 up 6/11 exbest +0.46 | f20: avg +1.17 med -4.33 up 3/11 exbest -2.82 | f60: avg -4.58 med -1.83 up 4/11 exbest -9.54
+spot restricted to the futures-era events (2011+):
+[spot 2011+] n=10 | day: avg +4.55 med +4.04 up 8/10 exbest +3.66 | f1: avg -0.30 med -0.04 up 5/10 exbest -0.64 | f5: avg +2.72 med +3.72 up 6/10 exbest +1.48 | f20: avg -0.75 med -4.81 up 3/10 exbest -3.33 | f60: avg -10.39 med -5.61 up 2/10 exbest -13.13
+FUT per event
+           ev        used   real  gapdays    day    f1     f5    f20    f60
+0  2011-02-21  2011-02-22  False        4   3.18  5.17   9.11   9.38   6.25
+1  2014-06-10  2014-06-10   True        1  -0.43  0.39   3.59  -1.13  -7.02
+2  2019-09-16  2019-09-16   True        3  14.61 -6.48  -6.16 -14.01  -6.78
+3  2020-01-03  2020-01-03   True        1   3.55  0.45  -5.28 -20.63 -66.85
+4  2022-02-24  2022-02-24   True        1   2.31 -1.16  11.49  20.14  13.60
+5  2023-10-09  2023-10-09   True        3   4.22 -0.57   1.70  -3.37 -11.23
+6  2024-04-15  2024-04-15   True        3  -0.39 -0.09  -3.44  -7.48  -5.22
+7  2024-10-01  2024-10-01   True        1   2.49  0.46   4.92  -3.32  -0.41
+8  2025-06-13  2025-06-13   True        1   7.02 -1.35  -3.70  -6.76 -10.56
+9  2026-03-12  2026-03-12   True        1   9.22  2.67   8.15  -5.24  -6.18
+BNO per event
+           ev        used   real  gapdays    day    f1     f5    f20    f60
+0  2011-02-21  2011-02-22  False        4   3.15  5.27   9.36   9.00   5.66
+1  2014-06-10  2014-06-10   True        1   0.02  0.32   3.93  -0.57  -7.33
+2  2019-09-16  2019-09-16   True        3  12.94 -5.73  -5.24 -11.36  -1.52
+3  2020-01-03  2020-01-03   True        1   3.62 -0.23  -5.15 -19.70 -63.69
+4  2022-02-24  2022-02-24   True        1   1.77 -0.87  15.69  23.05  21.77
+5  2023-10-09  2023-10-09   True        3   4.42 -0.68   2.22  -1.63 -10.04
+6  2024-04-15  2024-04-15   True        3   0.03 -0.36  -3.70  -6.47  -2.17
+7  2024-10-01  2024-10-01   True        1   3.11  0.99   4.80  -3.53   0.55
+8  2025-06-13  2025-06-13   True        1   6.77 -1.76  -3.80  -5.21  -4.49
+9  2026-03-12  2026-03-12   True        1   9.56  1.64   5.99  -2.07   7.54
+BNO event day: gap at open, open->close: [('2014-06-10', np.float64(0.3), np.float64(-0.27)), ('2019-09-16', np.float64(10.07), np.float64(2.61)), ('2020-01-03', np.float64(3.72), np.float64(-0.09)), ('2022-02-24', np.float64(7.14), np.float64(-5.02)), ('2023-10-09', np.float64(3.67), np.float64(0.72)), ('2024-04-15', np.float64(-0.66), np.float64(0.7)), ('2024-10-01', np.float64(-0.78), np.float64(3.92)), ('2025-06-13', np.float64(7.07), np.float64(-0.28)), ('2026-03-12', np.float64(7.33), np.float64(2.07))]
+
+===== 4. widened list
+            ev        used   real  gapdays   day    f1     f5    f20    f60
+0   2001-09-12  2001-09-13  False        3  2.21 -9.79 -26.70 -27.98 -28.79
+1   2002-04-08  2002-04-08   True        3  3.82 -3.34  -8.84  -1.02  -1.56
+2   2008-08-08  2008-08-08   True        1 -3.34 -2.20  -3.74 -10.57 -46.63
+3   2011-03-21  2011-03-21   True        3  0.69  0.62   0.90   5.89  -1.03
+4   2013-08-27  2013-08-27   True        1  2.66  0.92   0.38  -4.99  -6.02
+5   2017-06-05  2017-06-05   True        3 -0.43 -0.29  -2.22   1.82   7.50
+6   2018-04-16  2018-04-16   True        3 -1.54 -0.47   3.46   9.56   4.58
+7   2019-06-13  2019-06-13   True        1  2.63 -0.24   3.41   6.89  -0.92
+8   2019-06-20  2019-06-20   True        1  4.12  0.84   2.05  -7.24  -7.15
+9   2021-05-10  2021-05-10   True        3 -0.17  0.32   1.47   4.05   6.75
+10  2022-03-07  2022-03-07   True        3  4.17  3.22 -14.44 -16.18  -2.59
+11  2024-01-12  2024-01-12   True        1 -0.40 -0.16   1.03   4.62  15.32
+12  2024-04-19  2024-04-19   True        1 -0.43 -0.75   2.26  -6.88  -1.55
+[EXTRA 13 spot] n=13 | day: avg +1.07 med +0.69 up 7/13 exbest +0.82 | f1: avg -0.87 med -0.24 up 5/13 exbest -1.21 | f5: avg -3.15 med +0.90 up 8/13 exbest -3.70 | f20: avg -3.23 med -1.02 up 6/13 exbest -4.30 | f60: avg -4.78 med -1.55 up 4/13 exbest -6.45
+[25 (2026 max) spot] n=25 | day: avg +2.84 med +2.63 up 16/25 exbest +2.43 | f1: avg -0.12 med -0.16 up 12/25 exbest -0.47 | f5: avg +0.03 med +1.03 up 15/25 exbest -0.66 | f20: avg -0.75 med -2.14 up 11/25 exbest -1.77 | f60: avg -5.67 med -2.59 up 7/25 exbest -7.90
+[25 (2026 max) FUT] n=21 | day: avg +2.66 med +2.31 up 16/21 exbest +2.06 | f1: avg +0.44 med +0.39 up 13/21 exbest +0.20 | f5: avg +1.14 med +1.70 up 13/21 exbest +0.62 | f20: avg -1.48 med -3.32 up 8/21 exbest -2.56 | f60: avg -5.37 med -2.53 up 8/21 exbest -6.42
+  25 (2026 max) fixed5 closes: avg +1.45 win 15/25 worst -5.0 best +16.4 exbest +0.82
+  25 (2026 max) trail4 closes: avg +1.82 win 16/25 worst -4.0 best +18.0 exbest +1.14
+[24 no2026 spot] n=24 | day: avg +2.43 med +2.42 up 15/24 exbest +2.03 | f1: avg -0.16 med -0.20 up 11/24 exbest -0.53 | f5: avg -0.33 med +0.96 up 14/24 exbest -1.05 | f20: avg -1.64 med -3.29 up 10/24 exbest -2.73 | f60: avg -5.63 med -2.49 up 7/24 exbest -7.96
+[24 no2026 FUT] n=20 | day: avg +2.33 med +2.27 up 15/20 exbest +1.68 | f1: avg +0.33 med +0.36 up 12/20 exbest +0.07 | f5: avg +0.79 med +1.69 up 12/20 exbest +0.22 | f20: avg -1.29 med -3.19 up 8/20 exbest -2.41 | f60: avg -5.33 med -2.03 up 8/20 exbest -6.43
+  24 no2026 fixed5 closes: avg +1.15 win 14/24 worst -5.0 best +16.4 exbest +0.49
+  24 no2026 trail4 closes: avg +1.45 win 15/24 worst -4.0 best +18.0 exbest +0.73
+[25 first>4% spot] n=25 | day: avg +2.67 med +2.63 up 16/25 exbest +2.29 | f1: avg +0.16 med -0.16 up 12/25 exbest -0.18 | f5: avg +0.57 med +1.03 up 15/25 exbest -0.33 | f20: avg +0.74 med -2.14 up 11/25 exbest -1.64 | f60: avg -4.60 med -2.39 up 8/25 exbest -6.78
+[25 first>4% FUT] n=21 | day: avg +2.56 med +2.31 up 16/21 exbest +1.96 | f1: avg +0.54 med +0.39 up 13/21 exbest +0.31 | f5: avg +2.05 med +1.70 up 13/21 exbest +0.79 | f20: avg +0.92 med -3.07 up 9/21 exbest -1.29 | f60: avg -4.07 med -1.52 up 9/21 exbest -5.33
+  25 first>4% fixed5 closes: avg +1.99 win 15/25 worst -5.0 best +22.2 exbest +1.15
+  25 first>4% trail4 closes: avg +2.27 win 16/25 worst -4.0 best +22.2 exbest +1.45
+baseline all days f5: avg +0.26 med +0.29 up 53% | after any day >+4% (n=383): avg +0.50 med +0.66 up 54%
+baseline all days f20: avg +1.12 med +0.97 up 53% | after any day >+4% (n=383): avg +3.06 med +1.44 up 54%
+baseline all days f60: avg +3.61 med +1.83 up 54% | after any day >+4% (n=383): avg +9.80 med +4.87 up 60%
+
+===== 5. intraday stops, front future
+10 fut-era (2026 max)
+  N3 hold no stop: avg +1.08 win 6/10 worst -6.7 best +6.1 exbest +0.53
+  N3 fixed5 intraday: avg +1.21 win 6/10 worst -5.0 best +6.1 exbest +0.67
+  N3 trail4 intraday: avg +0.66 win 5/10 worst -4.0 best +6.1 exbest +0.05
+  N3 fixed5 closes(fut): avg +1.25 win 6/10 worst -5.0 best +6.1 exbest +0.71
+  N3 trail4 closes(fut): avg +1.46 win 6/10 worst -4.0 best +6.1 exbest +0.94
+  N5 hold no stop: avg +2.04 win 6/10 worst -6.2 best +11.5 exbest +0.99
+  N5 fixed5 intraday: avg +2.05 win 6/10 worst -5.0 best +11.5 exbest +1.00
+  N5 trail4 intraday: avg +2.41 win 6/10 worst -4.0 best +11.5 exbest +1.40
+  N5 fixed5 closes(fut): avg +2.18 win 6/10 worst -5.0 best +11.5 exbest +1.15
+  N5 trail4 closes(fut): avg +2.82 win 6/10 worst -4.0 best +11.5 exbest +1.86
+  N10 hold no stop: avg +0.39 win 6/10 worst -11.9 best +10.3 exbest -0.72
+  N10 fixed5 intraday: avg +1.52 win 6/10 worst -5.0 best +10.3 exbest +0.54
+  N10 trail4 intraday: avg +3.46 win 6/10 worst -4.0 best +24.0 exbest +1.17
+  N10 fixed5 closes(fut): avg +1.52 win 6/10 worst -5.0 best +10.3 exbest +0.54
+  N10 trail4 closes(fut): avg +4.03 win 6/10 worst -4.0 best +24.0 exbest +1.81
+9 no2026
+  N3 hold no stop: avg +0.88 win 5/9 worst -6.7 best +6.1 exbest +0.22
+  N3 fixed5 intraday: avg +1.02 win 5/9 worst -5.0 best +6.1 exbest +0.38
+  N3 trail4 intraday: avg +0.40 win 4/9 worst -4.0 best +6.1 exbest -0.31
+  N3 fixed5 closes(fut): avg +1.06 win 5/9 worst -5.0 best +6.1 exbest +0.43
+  N3 trail4 closes(fut): avg +1.29 win 5/9 worst -4.0 best +6.1 exbest +0.69
+  N5 hold no stop: avg +1.36 win 5/9 worst -6.2 best +11.5 exbest +0.09
+  N5 fixed5 intraday: avg +1.37 win 5/9 worst -5.0 best +11.5 exbest +0.11
+  N5 trail4 intraday: avg +1.77 win 5/9 worst -4.0 best +11.5 exbest +0.56
+  N5 fixed5 closes(fut): avg +1.52 win 5/9 worst -5.0 best +11.5 exbest +0.27
+  N5 trail4 closes(fut): avg +2.23 win 5/9 worst -4.0 best +11.5 exbest +1.08
+  N10 hold no stop: avg -0.40 win 5/9 worst -11.9 best +10.3 exbest -1.75
+  N10 fixed5 intraday: avg +0.86 win 5/9 worst -5.0 best +10.3 exbest -0.33
+  N10 trail4 intraday: avg +3.04 win 5/9 worst -4.0 best +24.0 exbest +0.42
+  N10 fixed5 closes(fut): avg +0.86 win 5/9 worst -5.0 best +10.3 exbest -0.33
+  N10 trail4 closes(fut): avg +3.67 win 5/9 worst -4.0 best +24.0 exbest +1.13
+10 first>4%
+  N3 hold no stop: avg +1.77 win 6/10 worst -6.7 best +9.9 exbest +0.88
+  N3 fixed5 intraday: avg +1.90 win 6/10 worst -5.0 best +9.9 exbest +1.02
+  N3 trail4 intraday: avg +1.35 win 5/10 worst -4.0 best +9.9 exbest +0.40
+  N3 fixed5 closes(fut): avg +1.94 win 6/10 worst -5.0 best +9.9 exbest +1.06
+  N3 trail4 closes(fut): avg +2.15 win 6/10 worst -4.0 best +9.9 exbest +1.29
+  N5 hold no stop: avg +3.95 win 6/10 worst -6.2 best +27.3 exbest +1.36
+  N5 fixed5 intraday: avg +3.97 win 6/10 worst -5.0 best +27.3 exbest +1.37
+  N5 trail4 intraday: avg +3.04 win 6/10 worst -4.0 best +14.5 exbest +1.77
+  N5 fixed5 closes(fut): avg +4.10 win 6/10 worst -5.0 best +27.3 exbest +1.52
+  N5 trail4 closes(fut): avg +4.74 win 6/10 worst -4.0 best +27.3 exbest +2.23
+  N10 hold no stop: avg +2.53 win 6/10 worst -11.9 best +28.9 exbest -0.40
+  N10 fixed5 intraday: avg +3.66 win 6/10 worst -5.0 best +28.9 exbest +0.86
+  N10 trail4 intraday: avg +4.18 win 6/10 worst -4.0 best +24.0 exbest +1.98
+  N10 fixed5 closes(fut): avg +3.66 win 6/10 worst -5.0 best +28.9 exbest +0.86
+  N10 trail4 closes(fut): avg +5.53 win 6/10 worst -4.0 best +24.0 exbest +3.47
+widened fut-era
+  N3 hold no stop: avg +0.11 win 13/21 worst -11.3 best +6.1 exbest -0.19
+  N3 fixed5 intraday: avg +0.47 win 13/21 worst -5.0 best +6.1 exbest +0.19
+  N3 trail4 intraday: avg +0.42 win 12/21 worst -4.0 best +6.1 exbest +0.14
+  N3 fixed5 closes(fut): avg +0.49 win 13/21 worst -5.0 best +6.1 exbest +0.21
+  N3 trail4 closes(fut): avg +0.84 win 13/21 worst -4.0 best +6.1 exbest +0.58
+  N5 hold no stop: avg +1.14 win 13/21 worst -13.2 best +11.5 exbest +0.62
+  N5 fixed5 intraday: avg +1.54 win 13/21 worst -5.0 best +11.5 exbest +1.04
+  N5 trail4 intraday: avg +1.71 win 12/21 worst -4.0 best +11.5 exbest +1.22
+  N5 fixed5 closes(fut): avg +1.60 win 13/21 worst -5.0 best +11.5 exbest +1.10
+  N5 trail4 closes(fut): avg +2.11 win 13/21 worst -4.0 best +11.5 exbest +1.64
+  N10 hold no stop: avg +0.52 win 12/21 worst -11.9 best +10.3 exbest +0.02
+  N10 fixed5 intraday: avg +0.87 win 11/21 worst -5.0 best +10.3 exbest +0.40
+  N10 trail4 intraday: avg +2.45 win 11/21 worst -4.0 best +24.0 exbest +1.38
+  N10 fixed5 closes(fut): avg +1.12 win 12/21 worst -5.0 best +10.3 exbest +0.66
+  N10 trail4 closes(fut): avg +2.74 win 11/21 worst -4.0 best +24.0 exbest +1.67
+per event N5 fut: fixed / trail
+2011-02-21 (np.float64(9.113253451403125), 'time d5') (np.float64(9.113253451403125), 'time d5')
+2014-06-10 (np.float64(3.588386071617533), 'time d5') (np.float64(3.588386071617533), 'time d5')
+2019-09-16 (np.float64(-5.000000000000016), 'stop d1 2019-09-17') (np.float64(-4.0000000000000036), 'stop d1 2019-09-17')
+2020-01-03 (np.float64(-5.000000000000016), 'stop d3 2020-01-08') (np.float64(-3.566173488209312), 'stop d3 2020-01-08')
+2022-02-24 (np.float64(11.485665162605141), 'time d5') (np.float64(11.485665162605141), 'time d5')
+2023-10-09 (np.float64(1.7016448939704665), 'time d5') (np.float64(1.7016448939704665), 'time d5')
+2024-04-15 (np.float64(-3.440619896360475), 'time d5') (np.float64(-4.0000000000000036), 'stop d3 2024-04-18')
+2024-10-01 (np.float64(4.921156697563167), 'time d5') (np.float64(5.6182747030178115), 'stop d5 2024-10-08')
+2025-06-13 (np.float64(-5.000000000000004), 'stop d5 2025-06-23') (np.float64(-4.0000000000000036), 'stop d1 2025-06-16')
+2026-03-12 (np.float64(8.152501011392221), 'time d5') (np.float64(8.152501011392221), 'time d5')
+
+===== C. outbreak
+           ev        used  real  gapdays   day    f5    f20    f60
+0  2003-03-12  2003-03-12  True        1  0.43  8.68   7.68  22.83
+1  2009-04-27  2009-04-27  True        3 -1.01  5.80   6.16  11.26
+2  2014-08-08  2014-08-08  True        1  1.15  1.22   3.62   4.46
+3  2016-02-01  2016-02-01  True        3 -0.04 -4.43   2.01   8.03
+4  2022-07-25  2022-07-25  True        3  0.13  3.83   4.31  -6.22
+5  2020-01-23  2020-01-23  True        1  0.11 -1.26   0.37 -15.11
+6  2020-02-24  2020-02-24  True        3 -3.35 -4.21 -30.64  -9.39
+7  2021-11-26  2021-11-26  True        2 -2.27 -1.22   4.28  -8.03
+           ev      B_used  B_real  B_gapdays  B_day   B_f5  B_f20  B_f60
+0  2003-03-12  2003-03-12    True          1   0.29 -16.86 -26.35 -21.08
+1  2009-04-27  2009-04-27    True          3  -3.22   9.43  21.33  34.29
+2  2014-08-08  2014-08-08    True          1  -0.63  -2.16  -3.71 -20.55
+3  2016-02-01  2016-02-01    True          3  -2.08  -2.50  10.11  36.12
+4  2022-07-25  2022-07-25    True          3   1.37  -1.98 -12.17 -15.61
+5  2020-01-23  2020-01-23    True          1  -1.37  -5.78  -2.76 -71.66
+6  2020-02-24  2020-02-24    True          3  -3.23  -7.39 -58.12 -38.67
+7  2021-11-26  2021-11-26    True          1 -11.80  -2.29   3.97  36.42
+short on spot closes (fill@stop | fill@close):
+2003-03-12 (np.float64(22.091334894613567), 'stop d9 2003-03-25') (np.float64(20.140515222482424), 'stop d9 2003-03-25')
+2009-04-27 (np.float64(-3.9358948017259143), 'stop d4 2009-05-01') (np.float64(-6.3283336757756325), 'stop d4 2009-05-01')
+2014-08-08 (np.float64(3.7054953560371473), 'time') (np.float64(3.7054953560371473), 'time')
+2016-02-01 (np.float64(0.7112480739599469), 'stop d2 2016-02-03') (np.float64(0.21571648690292822), 'stop d2 2016-02-03')
+2022-07-25 (np.float64(5.839785641689), 'stop d10 2022-08-08') (np.float64(4.407280790908263), 'stop d10 2022-08-08')
+2020-01-23 (np.float64(9.36075742735879), 'stop d14 2020-02-12') (np.float64(9.337251061051255), 'stop d14 2020-02-12')
+2020-02-24 (np.float64(58.20560747663552), 'stop d18 2020-03-19') (np.float64(57.71468876741315), 'stop d18 2020-03-19')
+2021-11-26 (np.float64(0.08124913638248854), 'stop d6 2021-12-06') (np.float64(-1.3956059140527666), 'stop d6 2021-12-06')
+short on FUT closes:
+2009-04-27 (np.float64(-4.0000000000000036), 'stop d3 2009-05-06') (np.float64(-6.244092993443928), 'stop d3 2009-05-06')
+2014-08-08 (np.float64(4.589601836692148), 'time') (np.float64(4.589601836692148), 'time')
+2016-02-01 (np.float64(1.9060172480625526), 'stop d2 2016-02-03') (np.float64(-1.0089429307410747), 'stop d2 2016-02-03')
+2022-07-25 (np.float64(-3.2582025785248936), 'stop d4 2022-07-29') (np.float64(-4.621969129649006), 'stop d4 2022-07-29')
+2020-01-23 (np.float64(10.701483464664918), 'stop d14 2020-02-12') (np.float64(10.074145563778924), 'stop d14 2020-02-12')
+2020-02-24 (np.float64(36.528594815250415), 'stop d11 2020-03-10') (np.float64(33.88987260198336), 'stop d11 2020-03-10')
+2021-11-26 (np.float64(1.5060483304090155), 'stop d6 2021-12-06') (np.float64(-0.4950503359577363), 'stop d6 2021-12-06')
+short on FUT intraday highs (trail) | fixed only:
+2009-04-27 (np.float64(-4.0000000000000036), 'stop d3 2009-05-06') (np.float64(-5.000000000000004), 'stop d3 2009-05-06')
+2014-08-08 (np.float64(4.589601836692148), 'time d20') (np.float64(4.589601836692148), 'time d20')
+2016-02-01 (np.float64(1.9060172480625526), 'stop d2 2016-02-03') (np.float64(-5.000000000000004), 'stop d18 2016-02-26')
+2022-07-25 (np.float64(-3.2582025785248936), 'stop d3 2022-07-28') (np.float64(-5.000000000000004), 'stop d4 2022-07-29')
+2020-01-23 (np.float64(9.544812669713753), 'stop d9 2020-02-05') (np.float64(5.705997523029294), 'time d20')
+2020-02-24 (np.float64(6.677084923496346), 'stop d5 2020-03-02') (np.float64(51.98934093616738), 'time d20')
+2021-11-26 (np.float64(-4.0000000000000036), 'stop d1 2021-11-29') (np.float64(-5.000000000000004), 'stop d1 2021-11-29')
+BNO short closes:
+2014-08-08 (np.float64(4.86997067552879), 'time')
+2016-02-01 (np.float64(0.0670399316053727), 'stop d2 2016-02-03')
+2022-07-25 (np.float64(-2.9702987860770635), 'stop d4 2022-07-29')
+2020-01-23 (np.float64(9.119021078045863), 'stop d14 2020-02-12')
+2020-02-24 (np.float64(6.255155419685742), 'stop d5 2020-03-02')
+2021-11-26 (np.float64(1.6736975155189238), 'stop d6 2021-12-06')
+            Adj Close  Close   High    Low   Open  Volume
+Date                                                     
+2020-02-21      58.50  58.50  59.27  57.74  59.16   39006
+2020-02-24      56.30  56.30  58.12  55.14  58.02   28258
+2020-02-25      54.95  54.95  56.97  54.61  56.22   27751
+2020-02-26      53.43  53.43  55.44  53.04  55.08   26216
+2020-02-27      52.18  52.18  53.44  51.05  53.44    9616
+2020-02-28      50.52  50.52  51.49  50.12  51.37   53362
+2020-03-02      51.90  51.90  52.78  48.38  49.04   47286
+2020-03-03      51.86  51.86  53.87  51.24  52.98   42862
+2020-03-04      51.13  51.13  53.03  51.04  51.73   39712
+2020-03-05      49.99  49.99  52.01  49.70  51.65   39679
+2020-03-06      45.27  45.27  50.43  45.16  50.12   69464
+2020-03-09      34.36  34.36  39.24  31.25  39.24   76517
+2020-03-10      37.22  37.22  38.21  33.44  33.46   67054
+2020-03-11      35.79  35.79  39.62  35.36  37.80   60513
+2020-03-12      33.22  33.22  36.53  32.48  36.13   67484
+2020-03-13      33.85  33.85  35.99  32.17  32.86   50707
+2020-03-16      30.05  30.05  34.55  29.34  34.46   43527
+2020-03-17      28.73  28.73  31.22  28.46  29.70   32969
+2020-03-18      24.88  24.88  29.19  24.51  28.66   47500
+2020-03-19      28.47  28.47  29.38  24.98  26.44   41724
+2020-03-20      26.98  26.98  30.93  26.79  28.00   51866
+2020-03-23      27.03  27.03  27.52  24.68  26.50   31642
+2020-03-24      27.15  27.15  28.64  26.69  27.64   30946
+2020-03-25      27.39  27.39  28.28  25.73  27.60   27352
+d
+2020-02-21    58.60
+2020-02-24    56.71
+2020-02-25    55.29
+2020-02-26    54.96
+2020-02-27    52.19
+2020-02-28    51.31
+2020-03-02    52.52
+2020-03-03    52.24
+2020-03-04    51.86
+2020-03-05    51.29
+2020-03-06    45.60
+2020-03-09    35.33
+2020-03-10    35.57
+2020-03-11    34.45
+2020-03-12    31.02
+2020-03-13    32.25
+2020-03-16    27.98
+2020-03-17    27.97
+2020-03-18    22.79
+2020-03-19    23.98
+2020-03-20    25.55
+2020-03-23    23.75
+2020-03-24    24.50
+2020-03-25    25.62
