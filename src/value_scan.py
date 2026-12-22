@@ -78,7 +78,8 @@ for m, g in df[elig].groupby("mkt"):
 for m, g in df[df.vol3y.notna() & df.mom12_1.notna() & df.payout_yld.notna()].groupby("mkt"):
     lo = g[g.vol3y <= g.vol3y.median()]
     df.loc[lo.index, "cons_rank"] = (lo.mom12_1.rank(ascending=False) + lo.payout_yld.rank(ascending=False)).rank(method="first")
-df["combined"] = (df.mf_pct <= 0.30) & (df.fscore >= 6) & df.above200
+df["combined"] = (df.mf_pct <= 0.30) & (df.fscore >= 6)   # doc 419 (22 Dec): the price-above-200-day test is dropped - on 2011-26 history it cost the list about 1% a year
+df["mf10"] = df.mf_pct <= 0.10                               # doc 419: Magic Formula best tenth, the strongest list in the history test (+2.8 to +3.3% a year over the universe, not statistically reliable)
 df = df.sort_values("mcap_usd_bn", ascending=False); dup = df.name.duplicated() & df.name.notna(); df.loc[dup, "combined"] = False  # second share class of the same company
 df.round(4).to_csv(f"{OUT}/all.csv")
 day = snap["asof"].iloc[0]
@@ -90,8 +91,9 @@ with open(f"{OUT}/latest.md", "w") as f:
     f.write(f"# Value scan {day} (doc 408) — candidates, not a proven edge; no orders\n\nShares scanned {len(df)}; eligible for Magic Formula {int(elig.sum())}; accounts via yfinance (spot-check before use). Prices for momentum/volatility to {df.px_to.max()}.\n\n")
     for m, n in (("US", 30), ("UK", 10)):
         c = df[(df.mkt == m) & df.combined].sort_values("mf_rank").head(n)
-        f.write(f"## {m}: cheap, good, not falling ({len(c)})\n\n{tab(c)}\n\n")
+        f.write(f"## {m}: cheap and good ({len(c)})\n\n{tab(c)}\n\n")
     for m in ("US", "UK"):
+        f.write(f"## {m}: Magic Formula best tenth ({int((df[df.mkt == m].mf10).sum())} names; on the paper ledger)\n\n{tab(df[(df.mkt == m) & df.mf10].sort_values('mf_rank'))}\n\n")
         f.write(f"## {m}: Magic Formula top 20\n\n{tab(df[df.mkt == m].sort_values('mf_rank').head(20))}\n\n")
         f.write(f"## {m}: Acquirer's Multiple top 20\n\n{tab(df[df.mkt == m].sort_values('am_rank').head(20))}\n\n")
         f.write(f"## {m}: Conservative Formula top 20\n\n{tab(df[df.mkt == m].sort_values('cons_rank').head(20))}\n\n")
@@ -100,6 +102,7 @@ L = f"{OUT}/paper.csv"; led = pd.read_csv(L) if os.path.exists(L) else pd.DataFr
 mth = day[:7]
 if mth not in set(led.month.astype(str)):
     pick = pd.concat([df[(df.mkt == "US") & df.combined].sort_values("mf_rank").head(30), df[(df.mkt == "UK") & df.combined].sort_values("mf_rank").head(10)])
-    add = pick.reset_index()[["ticker", "mkt", "price", "mf_rank", "fscore"]]; add.insert(0, "date", day); add.insert(0, "month", mth)
+    add = pick.reset_index()[["ticker", "mkt", "price", "mf_rank", "fscore"]]; add.insert(0, "date", day); add.insert(0, "month", mth); add["list"] = "combined"
+    m10 = df[df.mf10].reset_index()[["ticker", "mkt", "price", "mf_rank", "fscore"]]; m10.insert(0, "date", day); m10.insert(0, "month", mth); m10["list"] = "magic_tenth"; add = pd.concat([add, m10])
     pd.concat([led, add]).to_csv(L, index=False); print("ledger: added", len(add), "for", mth)
 print(open(f"{OUT}/latest.md").read()[:6000])

@@ -2,55 +2,94 @@
 
 Shares scanned 597; eligible for Magic Formula 404; accounts via yfinance (spot-check before use). Prices for momentum/volatility to 2026-12-21.
 
-## US: cheap, good, not falling (30)
+## US: cheap and good (30)
 
-| ticker   | name                         | sector             |   mcap_usd_bn |   price |   ev_ebit |   roc |   fscore |    pe |     pb |   mf_rank |   am_rank |   cons_rank | acct_year   | stale_accounts   | roc_floored   |
-|:---------|:-----------------------------|:-------------------|--------------:|--------:|----------:|------:|---------:|------:|-------:|----------:|----------:|------------:|:------------|:-----------------|:--------------|
-| GEN      | Gen Digital Inc.             | Technology         |          19.1 |   32.26 |      12.7 | 16.96 |        7 |  15.8 |    7   |         3 |        42 |         nan | 2026-03-31  | False            | True          |
-| ACN      | Accenture plc                | Technology         |         129   |  218.71 |      11.5 |  2.41 |        6 |  15.5 |    4.1 |         8 |        29 |         nan | 2026-08-31  | False            | True          |
-| SOLV     | Solventum Corporation        | Healthcare         |          14.9 |   87.78 |       8.7 |  1.64 |        6 |  98.6 |    3.1 |         9 |        12 |         nan | 2025-12-31  | False            | True          |
-| IT       | Gartner, Inc.                | Technology         |          10.8 |  170.57 |      12.1 |  2.4  |        6 |  11.9 | -313   |        11 |        34 |         nan | 2025-12-31  | False            | True          |
-| MO       | Altria Group, Inc.           | Consumer Defensive |         126.1 |   75.8  |      14.9 |  5.79 |        6 |  15.5 |  -56.7 |        13 |        67 |           4 | 2025-12-31  | False            | True          |
-| INCY     | Incyte Corporation           | Healthcare         |          23.7 |  116.26 |      13.3 |  2    |        7 |  58.4 |    4.2 |        16 |        49 |         nan | 2025-12-31  | False            | True          |
-| CTSH     | Cognizant Technology Solutio | Technology         |          26.9 |   60.24 |       7.7 |  0.86 |        7 |  11   |    1.8 |        17 |         8 |         nan | 2025-12-31  | False            | False         |
-| LDOS     | Leidos Holdings, Inc.        | Technology         |          17   |  139.31 |      10   |  0.88 |        7 |  12.4 |    3.3 |        18 |        20 |         159 | 2025-12-31  | False            | False         |
-| PAYX     | Paychex, Inc.                | Technology         |          38.3 |  107.46 |      16.6 |  1.93 |        7 |  20.9 |   10.3 |        25 |        92 |          90 | 2026-05-31  | False            | False         |
-| BR       | Broadridge Financial Solutio | Technology         |          21.7 |  192.26 |      19.1 |  3.23 |        8 |  21.2 |    8.3 |        29 |       112 |         187 | 2026-06-30  | False            | True          |
-| FOXA     | Fox Corporation              | Communication Serv |          40.8 |   71.76 |      12.7 |  0.81 |        6 |  15.3 |    2.4 |        31 |        39 |         158 | 2026-06-30  | False            | False         |
-| CPAY     | Corpay, Inc.                 | Technology         |          29.3 |  458.63 |      18.7 |  1.85 |        6 |  25.2 |    9   |        33 |       108 |         nan | 2025-12-31  | False            | False         |
-| ADP      | Automatic Data Processing, I | Technology         |         121.5 |  307.76 |      21.2 |  5.61 |        6 |  26.9 |   23.9 |        34 |       144 |          60 | 2026-06-30  | False            | True          |
-| DPZ      | Domino's Pizza Inc           | Consumer Cyclical  |          12   |  365.79 |      17.8 |  1.16 |        8 |  19.8 |   -3   |        41 |       104 |         185 | 2025-12-31  | False            | False         |
-| KDP      | Keurig Dr Pepper Inc.        | Consumer Defensive |          46.6 |   32.62 |      17.3 |  1.11 |        6 |  28.9 |    1.7 |        42 |       101 |          78 | 2025-12-31  | False            | True          |
-| ROP      | Roper Technologies, Inc.     | Technology         |          44.6 |  450.68 |      24   | 14.25 |        6 |  17.4 |    2.3 |        43 |       181 |         226 | 2025-12-31  | False            | True          |
-| GILD     | Gilead Sciences, Inc.        | Healthcare         |         193.1 |  155.66 |      20.8 |  1.79 |        8 | nan   |   14.8 |        44 |       138 |          52 | 2025-12-31  | False            | True          |
-| ALLE     | Allegion plc                 | Industrials        |          15.2 |  180.44 |      19.6 |  1.19 |        6 |  22.7 |    7   |        45 |       116 |         170 | 2025-12-31  | False            | False         |
-| MAS      | Masco Corporation            | Industrials        |          14.9 |   77.24 |      14.2 |  0.6  |        6 |  16.8 |  -33.2 |        47 |        57 |         nan | 2025-12-31  | False            | False         |
-| VRSK     | Verisk Analytics, Inc.       | Industrials        |          26.5 |  206.69 |      21.8 |  1.86 |        7 |  31   |  -23.8 |        48 |       153 |         213 | 2025-12-31  | False            | True          |
-| MCK      | McKesson Corporation         | Healthcare         |         122.3 | 1059.04 |      20.6 |  1.31 |        6 |  27.6 |  -30.8 |        52 |       136 |          25 | 2026-03-31  | False            | True          |
-| NTAP     | NetApp, Inc.                 | Technology         |          38.8 |  198.4  |      22.7 |  2.04 |        8 |  24.4 |   23.5 |        56 |       167 |         nan | 2026-04-30  | False            | True          |
-| RMD      | ResMed Inc.                  | Healthcare         |          33.9 |  241.25 |      17.6 |  0.76 |        7 |  21.6 |    5.7 |        62 |       103 |         nan | 2026-06-30  | False            | False         |
-| J        | Jacobs Solutions Inc.        | Industrials        |          16.9 |  145.59 |      22.5 |  1.44 |        7 |  43.3 |    5.1 |        64 |       161 |          58 | 2025-09-30  | True             | True          |
-| LMT      | Lockheed Martin Corporation  | Industrials        |         140.9 |  609.81 |      20.5 |  0.87 |        6 |  21   |   13.9 |        72 |       131 |          40 | 2025-12-31  | False            | True          |
-| CMCSA    | Comcast Corporation          | Communication Serv |          93.1 |   26.23 |       8.9 |  0.31 |        8 |   8   |    1   |        75 |        13 |          84 | 2025-12-31  | False            | True          |
-| VRSN     | VeriSign, Inc.               | Technology         |          29.8 |  332.69 |      27.7 |  5.02 |        8 |  35.3 |  -13.1 |        79 |       225 |          42 | 2025-12-31  | False            | True          |
-| TEL      | TE Connectivity plc          | Technology         |          62.5 |  217.94 |      16.7 |  0.53 |        9 |  19.7 |    4.6 |        82 |        94 |         nan | 2026-09-30  | False            | False         |
-| UHS      | Universal Health Services, I | Healthcare         |          11   |  190.11 |       8.1 |  0.24 |        8 |   8.2 |    1.4 |        86 |        10 |         nan | 2025-12-31  | False            | False         |
-| CHTR     | Charter Communications, Inc. | Communication Serv |          31.3 |  174.92 |      10.3 |  0.28 |        7 |  16.4 |    1.8 |        87 |        21 |         nan | 2025-12-31  | False            | True          |
+| ticker   | name                         | sector             |   mcap_usd_bn |   price |   ev_ebit |   roc |   fscore |   pe |     pb |   mf_rank |   am_rank |   cons_rank | acct_year   | stale_accounts   | roc_floored   |
+|:---------|:-----------------------------|:-------------------|--------------:|--------:|----------:|------:|---------:|-----:|-------:|----------:|----------:|------------:|:------------|:-----------------|:--------------|
+| SNDK     | Sandisk Corporation          | Technology         |         104.6 |   91.85 |       8.1 |  3.98 |        8 |  6.1 |    5.8 |         1 |         9 |         nan | 2026-06-30  | False            | False         |
+| ADBE     | Adobe Inc.                   | Technology         |          78.9 |  202.61 |       9.1 |  3.98 |        7 | 10.9 |    6.4 |         2 |        16 |         nan | 2025-11-30  | False            | True          |
+| GEN      | Gen Digital Inc.             | Technology         |          19.1 |   32.26 |      12.7 | 16.96 |        7 | 15.8 |    7   |         3 |        42 |         nan | 2026-03-31  | False            | True          |
+| CI       | The Cigna Group              | Healthcare         |          68.7 |  260.63 |      10   |  2.52 |        7 | 11.4 |    1.6 |         4 |        19 |          76 | 2025-12-31  | False            | True          |
+| BKNG     | Booking Holdings Inc. Common | Consumer Cyclical  |         112.5 |  151.25 |      13   |  6.13 |        6 | 15.9 |  -10.8 |         6 |        45 |         nan | 2025-12-31  | False            | True          |
+| INTU     | Intuit Inc.                  | Technology         |          72.8 |  276.47 |      12.6 |  3.61 |        8 | 15.5 |    4   |         7 |        38 |         nan | 2026-07-31  | False            | True          |
+| ACN      | Accenture plc                | Technology         |         129   |  218.71 |      11.5 |  2.41 |        6 | 15.5 |    4.1 |         8 |        29 |         nan | 2026-08-31  | False            | True          |
+| SOLV     | Solventum Corporation        | Healthcare         |          14.9 |   87.78 |       8.7 |  1.64 |        6 | 98.6 |    3.1 |         9 |        12 |         nan | 2025-12-31  | False            | True          |
+| DECK     | Deckers Outdoor Corporation  | Consumer Cyclical  |          10.1 |   75.68 |       6.8 |  1.41 |        7 |  9.9 |    4.4 |        10 |         4 |         nan | 2026-03-31  | False            | False         |
+| IT       | Gartner, Inc.                | Technology         |          10.8 |  170.57 |      12.1 |  2.4  |        6 | 11.9 | -313   |        11 |        34 |         nan | 2025-12-31  | False            | True          |
+| FICO     | Fair Isaac Corporation       | Technology         |          13.1 |  614.04 |      14.4 |  5.38 |        8 | 16.9 |   -3.4 |        12 |        59 |         nan | 2026-09-30  | False            | False         |
+| MO       | Altria Group, Inc.           | Consumer Defensive |         126.1 |   75.8  |      14.9 |  5.79 |        6 | 15.5 |  -56.7 |        13 |        67 |           4 | 2025-12-31  | False            | True          |
+| BMY      | Bristol-Myers Squibb Company | Healthcare         |         114   |   55.75 |      11   |  1.5  |        8 | 12.1 |    4.9 |        14 |        24 |          69 | 2025-12-31  | False            | True          |
+| MU       | Micron Technology, Inc.      | Technology         |         904.5 |  800    |       8.7 |  1.18 |        8 |  7.7 |    4.9 |        15 |        11 |         nan | 2026-08-31  | False            | False         |
+| INCY     | Incyte Corporation           | Healthcare         |          23.7 |  116.26 |      13.3 |  2    |        7 | 58.4 |    4.2 |        16 |        49 |         nan | 2025-12-31  | False            | True          |
+| CTSH     | Cognizant Technology Solutio | Technology         |          26.9 |   60.24 |       7.7 |  0.86 |        7 | 11   |    1.8 |        17 |         8 |         nan | 2025-12-31  | False            | False         |
+| LDOS     | Leidos Holdings, Inc.        | Technology         |          17   |  139.31 |      10   |  0.88 |        7 | 12.4 |    3.3 |        18 |        20 |         159 | 2025-12-31  | False            | False         |
+| FIS      | Fidelity National Informatio | Technology         |          12.7 |   24.55 |      14.6 |  1.36 |        6 |  3.6 |    0.8 |        20 |        61 |         nan | 2025-12-31  | False            | False         |
+| NFLX     | Netflix, Inc.                | Communication Serv |         259   |   63.07 |      19.8 |  6.65 |        7 | 17.9 |    8.8 |        21 |       120 |         nan | 2025-12-31  | False            | True          |
+| JKHY     | Jack Henry & Associates, Inc | Technology         |          10.5 |  151.36 |      16.6 |  2.11 |        7 | 20.8 |    5   |        23 |        93 |         135 | 2026-06-30  | False            | False         |
+| CRM      | Salesforce, Inc.             | Technology         |         123.7 |  155.35 |      15.8 |  1.63 |        7 | 13.8 |    3   |        24 |        79 |         nan | 2026-01-31  | False            | True          |
+| PAYX     | Paychex, Inc.                | Technology         |          38.3 |  107.46 |      16.6 |  1.93 |        7 | 20.9 |   10.3 |        25 |        92 |          90 | 2026-05-31  | False            | False         |
+| EME      | EMCOR Group, Inc.            | Industrials        |          30.2 |  690.3  |      17.3 |  2.28 |        7 | 19.8 |    7.1 |        26 |       102 |         nan | 2025-12-31  | False            | False         |
+| OTIS     | Otis Worldwide Corporation   | Industrials        |          26.5 |   69.71 |      16   |  1.64 |        6 | 17.3 |   -4.9 |        28 |        83 |         162 | 2025-12-31  | False            | True          |
+| BR       | Broadridge Financial Solutio | Technology         |          21.7 |  192.26 |      19.1 |  3.23 |        8 | 21.2 |    8.3 |        29 |       112 |         187 | 2026-06-30  | False            | True          |
+| AOS      | A.O. Smith Corporation       | Industrials        |           8.1 |   60.45 |      11.2 |  0.76 |        8 | 17.1 |    4.5 |        30 |        25 |         108 | 2025-12-31  | False            | False         |
+| FOXA     | Fox Corporation              | Communication Serv |          40.8 |   71.76 |      12.7 |  0.81 |        6 | 15.3 |    2.4 |        31 |        39 |         158 | 2026-06-30  | False            | False         |
+| CPAY     | Corpay, Inc.                 | Technology         |          29.3 |  458.63 |      18.7 |  1.85 |        6 | 25.2 |    9   |        33 |       108 |         nan | 2025-12-31  | False            | False         |
+| ADP      | Automatic Data Processing, I | Technology         |         121.5 |  307.76 |      21.2 |  5.61 |        6 | 26.9 |   23.9 |        34 |       144 |          60 | 2026-06-30  | False            | True          |
+| TPR      | Tapestry, Inc.               | Consumer Cyclical  |          24.2 |  123.14 |      14.1 |  0.83 |        8 | 15.5 |   70.8 |        35 |        53 |         nan | 2026-06-30  | False            | False         |
 
-## UK: cheap, good, not falling (10)
+## UK: cheap and good (10)
 
 | ticker   | name                         | sector             |   mcap_usd_bn |   price |   ev_ebit |   roc |   fscore |   pe |   pb |   mf_rank |   am_rank |   cons_rank | acct_year   | stale_accounts   | roc_floored   |
 |:---------|:-----------------------------|:-------------------|--------------:|--------:|----------:|------:|---------:|-----:|-----:|----------:|----------:|------------:|:------------|:-----------------|:--------------|
 | RKT.L    | RECKITT BENCKISER GROUP PLC  | Consumer Defensive |          44.3 |  5464   |       9.8 |  1.68 |        7 | 12.3 |  6.1 |         1 |         8 |          34 | 2025-12-31  | False            | True          |
 | IMB.L    | IMPERIAL BRANDS PLC ORD 10P  | Consumer Defensive |          32.7 |  3412   |       9.9 |  1.84 |        6 | 14.3 |  6.4 |         2 |        10 |          29 | 2025-09-30  | True             | True          |
 | BATS.L   | BRITISH AMERICAN TOBACCO PLC | Consumer Defensive |         122.1 |  4439   |      12.7 |  2.23 |        7 | 15.5 |  2.1 |         4 |        16 |          23 | 2025-12-31  | False            | True          |
+| GSK.L    | GSK PLC ORD 31 1/4P          | Healthcare         |          97   |  1876   |      11.3 |  0.79 |        9 | 17.5 |  4   |         5 |        12 |          33 | 2025-12-31  | False            | True          |
+| EDV.L    | ENDEAVOUR MINING PLC ORD USD | Basic Materials    |          11.1 |  3585   |       7.1 |  0.44 |        8 | 13.3 |  3.2 |         6 |         5 |         nan | 2025-12-31  | False            | True          |
 | HLN.L    | HALEON PLC ORD GBP0.01       | Healthcare         |          40.4 |   360.4 |      16.1 |  1.21 |        8 | 20   |  2   |         7 |        25 |          47 | 2025-12-31  | False            | True          |
 | IAG.L    | INTERNATIONAL CONSOLIDATED A | Industrials        |          25.4 |   460.4 |       5.9 |  0.23 |        8 |  8.2 |  2.8 |         8 |         1 |         nan | 2025-12-31  | False            | True          |
 | EXPN.L   | EXPERIAN PLC ORD USD0.10     | Industrials        |          35.8 |  3194   |      20.1 |  4.71 |        9 | 24.6 |  7.1 |         9 |        37 |         nan | 2026-03-31  | False            | False         |
+| AAF.L    | AIRTEL AFRICA PLC ORD USD0.5 | Communication Serv |          13.7 |   295.2 |       9.2 |  0.34 |        9 | 19.7 |  4.4 |        10 |         7 |         nan | 2026-03-31  | False            | True          |
 | ULVR.L   | UNILEVER PLC ORD 3.5P        | Consumer Defensive |         138.5 |  5015   |      17   |  1.01 |        7 | 13.6 |  8   |        11 |        29 |          41 | 2025-12-31  | False            | True          |
-| REL.L    | RELX PLC ORD 14 51/116P      | Industrials        |          72.4 |  3259   |      21   | 19.04 |        7 | 26.1 | 46   |        14 |        42 |         nan | 2025-12-31  | False            | True          |
-| NXT.L    | NEXT PLC ORD 10P             | Consumer Cyclical  |          21.9 | 14935   |      14.8 |  0.45 |        8 | 18.9 | 11.4 |        15 |        22 |          17 | 2026-01-31  | False            | False         |
-| SGE.L    | THE SAGE GROUP PLC ORD 1 4/7 | Technology         |          13.4 |  1162.5 |      22   |  3.68 |        6 | 27   | 25.7 |        16 |        45 |         nan | 2025-09-30  | True             | True          |
+
+## US: Magic Formula best tenth (34 names; on the paper ledger)
+
+| ticker   | name                         | sector             |   mcap_usd_bn |   price |   ev_ebit |   roc |   fscore |   pe |     pb |   mf_rank |   am_rank |   cons_rank | acct_year   | stale_accounts   | roc_floored   |
+|:---------|:-----------------------------|:-------------------|--------------:|--------:|----------:|------:|---------:|-----:|-------:|----------:|----------:|------------:|:------------|:-----------------|:--------------|
+| SNDK     | Sandisk Corporation          | Technology         |         104.6 |   91.85 |       8.1 |  3.98 |        8 |  6.1 |    5.8 |         1 |         9 |         nan | 2026-06-30  | False            | False         |
+| ADBE     | Adobe Inc.                   | Technology         |          78.9 |  202.61 |       9.1 |  3.98 |        7 | 10.9 |    6.4 |         2 |        16 |         nan | 2025-11-30  | False            | True          |
+| GEN      | Gen Digital Inc.             | Technology         |          19.1 |   32.26 |      12.7 | 16.96 |        7 | 15.8 |    7   |         3 |        42 |         nan | 2026-03-31  | False            | True          |
+| CI       | The Cigna Group              | Healthcare         |          68.7 |  260.63 |      10   |  2.52 |        7 | 11.4 |    1.6 |         4 |        19 |          76 | 2025-12-31  | False            | True          |
+| GDDY     | GoDaddy Inc.                 | Technology         |          11.5 |  101.27 |      12.7 |  6.02 |        5 | 13.9 |  -89.2 |         5 |        40 |         nan | 2025-12-31  | False            | True          |
+| BKNG     | Booking Holdings Inc. Common | Consumer Cyclical  |         112.5 |  151.25 |      13   |  6.13 |        6 | 15.9 |  -10.8 |         6 |        45 |         nan | 2025-12-31  | False            | True          |
+| INTU     | Intuit Inc.                  | Technology         |          72.8 |  276.47 |      12.6 |  3.61 |        8 | 15.5 |    4   |         7 |        38 |         nan | 2026-07-31  | False            | True          |
+| ACN      | Accenture plc                | Technology         |         129   |  218.71 |      11.5 |  2.41 |        6 | 15.5 |    4.1 |         8 |        29 |         nan | 2026-08-31  | False            | True          |
+| SOLV     | Solventum Corporation        | Healthcare         |          14.9 |   87.78 |       8.7 |  1.64 |        6 | 98.6 |    3.1 |         9 |        12 |         nan | 2025-12-31  | False            | True          |
+| DECK     | Deckers Outdoor Corporation  | Consumer Cyclical  |          10.1 |   75.68 |       6.8 |  1.41 |        7 |  9.9 |    4.4 |        10 |         4 |         nan | 2026-03-31  | False            | False         |
+| IT       | Gartner, Inc.                | Technology         |          10.8 |  170.57 |      12.1 |  2.4  |        6 | 11.9 | -313   |        11 |        34 |         nan | 2025-12-31  | False            | True          |
+| FICO     | Fair Isaac Corporation       | Technology         |          13.1 |  614.04 |      14.4 |  5.38 |        8 | 16.9 |   -3.4 |        12 |        59 |         nan | 2026-09-30  | False            | False         |
+| MO       | Altria Group, Inc.           | Consumer Defensive |         126.1 |   75.8  |      14.9 |  5.79 |        6 | 15.5 |  -56.7 |        13 |        67 |           4 | 2025-12-31  | False            | True          |
+| BMY      | Bristol-Myers Squibb Company | Healthcare         |         114   |   55.75 |      11   |  1.5  |        8 | 12.1 |    4.9 |        14 |        24 |          69 | 2025-12-31  | False            | True          |
+| MU       | Micron Technology, Inc.      | Technology         |         904.5 |  800    |       8.7 |  1.18 |        8 |  7.7 |    4.9 |        15 |        11 |         nan | 2026-08-31  | False            | False         |
+| INCY     | Incyte Corporation           | Healthcare         |          23.7 |  116.26 |      13.3 |  2    |        7 | 58.4 |    4.2 |        16 |        49 |         nan | 2025-12-31  | False            | True          |
+| CTSH     | Cognizant Technology Solutio | Technology         |          26.9 |   60.24 |       7.7 |  0.86 |        7 | 11   |    1.8 |        17 |         8 |         nan | 2025-12-31  | False            | False         |
+| LDOS     | Leidos Holdings, Inc.        | Technology         |          17   |  139.31 |      10   |  0.88 |        7 | 12.4 |    3.3 |        18 |        20 |         159 | 2025-12-31  | False            | False         |
+| PFE      | Pfizer, Inc.                 | Healthcare         |         148.8 |   26.11 |      11.5 |  0.9  |        5 | 37.8 |    1.7 |        19 |        28 |          23 | 2025-12-31  | False            | True          |
+| FIS      | Fidelity National Informatio | Technology         |          12.7 |   24.55 |      14.6 |  1.36 |        6 |  3.6 |    0.8 |        20 |        61 |         nan | 2025-12-31  | False            | False         |
+| NFLX     | Netflix, Inc.                | Communication Serv |         259   |   63.07 |      19.8 |  6.65 |        7 | 17.9 |    8.8 |        21 |       120 |         nan | 2025-12-31  | False            | True          |
+| NVR      | NVR, Inc.                    | Consumer Cyclical  |          12.8 | 4834.72 |       7.1 |  0.7  |        4 | 13.8 |    3.7 |        22 |         7 |         124 | 2025-12-31  | False            | False         |
+| JKHY     | Jack Henry & Associates, Inc | Technology         |          10.5 |  151.36 |      16.6 |  2.11 |        7 | 20.8 |    5   |        23 |        93 |         135 | 2026-06-30  | False            | False         |
+| CRM      | Salesforce, Inc.             | Technology         |         123.7 |  155.35 |      15.8 |  1.63 |        7 | 13.8 |    3   |        24 |        79 |         nan | 2026-01-31  | False            | True          |
+| PAYX     | Paychex, Inc.                | Technology         |          38.3 |  107.46 |      16.6 |  1.93 |        7 | 20.9 |   10.3 |        25 |        92 |          90 | 2026-05-31  | False            | False         |
+| EME      | EMCOR Group, Inc.            | Industrials        |          30.2 |  690.3  |      17.3 |  2.28 |        7 | 19.8 |    7.1 |        26 |       102 |         nan | 2025-12-31  | False            | False         |
+| HPQ      | HP Inc.                      | Technology         |          27.5 |   31.09 |      10.9 |  0.76 |        5 | 11.5 |   52.4 |        27 |        23 |         nan | 2025-10-31  | False            | True          |
+| OTIS     | Otis Worldwide Corporation   | Industrials        |          26.5 |   69.71 |      16   |  1.64 |        6 | 17.3 |   -4.9 |        28 |        83 |         162 | 2025-12-31  | False            | True          |
+| BR       | Broadridge Financial Solutio | Technology         |          21.7 |  192.26 |      19.1 |  3.23 |        8 | 21.2 |    8.3 |        29 |       112 |         187 | 2026-06-30  | False            | True          |
+| AOS      | A.O. Smith Corporation       | Industrials        |           8.1 |   60.45 |      11.2 |  0.76 |        8 | 17.1 |    4.5 |        30 |        25 |         108 | 2025-12-31  | False            | False         |
+| FOXA     | Fox Corporation              | Communication Serv |          40.8 |   71.76 |      12.7 |  0.81 |        6 | 15.3 |    2.4 |        31 |        39 |         158 | 2026-06-30  | False            | False         |
+| HON      | Honeywell International Inc. | Industrials        |          72.9 |  229.6  |      14.7 |  1.04 |        5 | 11.1 |    3.3 |        32 |        63 |          53 | 2025-12-31  | False            | False         |
+| CPAY     | Corpay, Inc.                 | Technology         |          29.3 |  458.63 |      18.7 |  1.85 |        6 | 25.2 |    9   |        33 |       108 |         nan | 2025-12-31  | False            | False         |
+| ADP      | Automatic Data Processing, I | Technology         |         121.5 |  307.76 |      21.2 |  5.61 |        6 | 26.9 |   23.9 |        34 |       144 |          60 | 2026-06-30  | False            | True          |
 
 ## US: Magic Formula top 20
 
@@ -126,6 +165,17 @@ Shares scanned 597; eligible for Magic Formula 404; accounts via yfinance (spot-
 | STT      | State Street Corporation     | Financial Services |          42.4 |  155.83 |     nan   | nan    |        6 | 12.7 |   1.7 |       nan |       nan |          18 | 2025-12-31  | False            | False         |
 | VZ       | Verizon Communications Inc.  | Communication Serv |         208   |   50.18 |      12.7 |   0.22 |        4 | 12.7 |   2   |       121 |        41 |          19 | 2025-12-31  | False            | True          |
 | BNY      | The Bank of New York Mellon  | Financial Services |          94.2 |  140.05 |     nan   | nan    |        6 | 15.5 |   2.4 |       nan |       nan |          20 | 2025-12-31  | False            | False         |
+
+## UK: Magic Formula best tenth (6 names; on the paper ledger)
+
+| ticker   | name                         | sector             |   mcap_usd_bn |   price |   ev_ebit |   roc |   fscore |   pe |   pb |   mf_rank |   am_rank |   cons_rank | acct_year   | stale_accounts   | roc_floored   |
+|:---------|:-----------------------------|:-------------------|--------------:|--------:|----------:|------:|---------:|-----:|-----:|----------:|----------:|------------:|:------------|:-----------------|:--------------|
+| RKT.L    | RECKITT BENCKISER GROUP PLC  | Consumer Defensive |          44.3 |    5464 |       9.8 |  1.68 |        7 | 12.3 |  6.1 |         1 |         8 |          34 | 2025-12-31  | False            | True          |
+| IMB.L    | IMPERIAL BRANDS PLC ORD 10P  | Consumer Defensive |          32.7 |    3412 |       9.9 |  1.84 |        6 | 14.3 |  6.4 |         2 |        10 |          29 | 2025-09-30  | True             | True          |
+| AUTO.L   | AUTOTRADER GROUP PLC ORD 1P  | Communication Serv |           5.6 |     581 |      11.6 |  3.71 |        5 | 16.6 | 19.8 |         3 |        14 |          28 | 2026-03-31  | False            | False         |
+| BATS.L   | BRITISH AMERICAN TOBACCO PLC | Consumer Defensive |         122.1 |    4439 |      12.7 |  2.23 |        7 | 15.5 |  2.1 |         4 |        16 |          23 | 2025-12-31  | False            | True          |
+| GSK.L    | GSK PLC ORD 31 1/4P          | Healthcare         |          97   |    1876 |      11.3 |  0.79 |        9 | 17.5 |  4   |         5 |        12 |          33 | 2025-12-31  | False            | True          |
+| EDV.L    | ENDEAVOUR MINING PLC ORD USD | Basic Materials    |          11.1 |    3585 |       7.1 |  0.44 |        8 | 13.3 |  3.2 |         6 |         5 |         nan | 2025-12-31  | False            | True          |
 
 ## UK: Magic Formula top 20
 
