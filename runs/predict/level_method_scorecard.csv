@@ -1,0 +1,91 @@
+cls,event,cut,h,n,after,alldays,expected_edge,t,yrs,edge_2024_26,hit,working
+crypto,LOSS,all,3,3094,0.097,0.472,0.375,-0.957,6/12,0.052,49.224,False
+crypto,LOSS,all,5,3094,0.129,0.807,0.678,-0.756,5/12,0.291,50.356,False
+crypto,LOSS,all,10,3082,0.469,1.685,1.216,0.116,6/12,0.26,51.655,False
+crypto,LOSS,with trend,3,2138,0.023,0.472,0.449,-0.878,5/12,0.038,49.205,False
+crypto,LOSS,with trend,5,2138,0.119,0.807,0.688,-0.638,6/12,0.289,49.205,False
+crypto,LOSS,with trend,10,2126,0.241,1.685,1.444,0.082,7/12,0.823,51.317,False
+crypto,LOSS,against trend,3,446,0.756,0.472,-0.283,-0.724,6/11,-0.238,46.637,False
+crypto,LOSS,against trend,5,446,0.941,0.807,-0.134,-0.603,6/11,0.328,49.327,False
+crypto,LOSS,against trend,10,446,1.486,1.685,0.199,0.574,5/11,-0.539,50.448,False
+crypto,FLIP,all,3,1949,0.273,0.472,0.199,-1.495,4/12,0.171,50.026,False
+crypto,FLIP,all,5,1946,0.157,0.807,0.65,-0.273,7/12,0.352,50.411,False
+crypto,FLIP,all,10,1930,0.538,1.685,1.147,-0.204,6/12,0.126,51.606,False
+crypto,FLIP,with trend,3,1351,0.25,0.472,0.222,-1.705,5/12,0.243,49.519,False
+crypto,FLIP,with trend,5,1348,0.215,0.807,0.593,0.013,6/12,0.449,49.926,False
+crypto,FLIP,with trend,10,1332,0.366,1.685,1.319,-0.481,6/12,1.031,50.601,False
+crypto,FLIP,against trend,3,266,0.76,0.472,-0.287,0.514,5/11,-0.844,47.744,False
+crypto,FLIP,against trend,5,266,1.09,0.807,-0.283,-0.146,4/11,-1.03,46.241,False
+crypto,FLIP,against trend,10,266,2.248,1.685,-0.563,0.493,5/11,-3.745,49.248,False
+crypto,FAILED,all,3,1748,0.567,0.472,-0.095,0.753,7/12,0.053,50.801,False
+crypto,FAILED,all,5,1748,0.665,0.807,0.142,1.153,8/12,0.298,50.973,False
+crypto,FAILED,all,10,1745,1.449,1.685,0.236,0.441,8/12,0.455,53.639,False
+crypto,FAILED,with trend,3,650,0.311,0.472,0.161,1.219,8/12,0.033,52.462,False
+crypto,FAILED,with trend,5,650,0.616,0.807,0.192,0.716,7/12,0.224,49.077,False
+crypto,FAILED,with trend,10,647,0.451,1.685,1.234,0.758,7/12,0.981,54.25,False
+crypto,FAILED,against trend,3,554,1.303,0.472,-0.83,-1.392,5/12,-0.311,48.014,False
+crypto,FAILED,against trend,5,554,1.362,0.807,-0.554,-0.56,7/12,0.382,50.722,False
+crypto,FAILED,against trend,10,554,3.686,1.685,-2.001,-1.563,4/12,0.08,52.347,False
+crypto,RECLAIM,all,3,1855,0.165,0.472,-0.308,0.349,7/12,-0.173,48.841,False
+crypto,RECLAIM,all,5,1850,0.323,0.807,-0.485,-0.329,6/12,-0.105,50.541,False
+crypto,RECLAIM,all,10,1845,0.341,1.685,-1.344,-1.166,4/12,-0.185,46.992,False
+crypto,RECLAIM,with trend,3,529,0.696,0.472,0.224,0.792,7/12,0.506,50.473,False
+crypto,RECLAIM,with trend,5,529,0.935,0.807,0.127,0.718,8/12,0.793,51.04,False
+crypto,RECLAIM,with trend,10,529,1.671,1.685,-0.014,-0.344,7/12,1.701,49.338,False
+crypto,RECLAIM,against trend,3,772,-0.038,0.472,-0.51,0.772,7/12,-0.48,50.13,False
+crypto,RECLAIM,against trend,5,768,-0.069,0.807,-0.877,-0.225,4/12,-0.859,50.911,False
+crypto,RECLAIM,against trend,10,763,-0.235,1.685,-1.92,-0.996,5/12,-0.968,46.134,False
+crypto,BREAK,all,3,2959,0.88,0.472,0.408,1.908,10/12,0.115,49.341,False
+crypto,BREAK,all,5,2957,1.532,0.807,0.724,1.543,8/12,0.186,50.659,False
+crypto,BREAK,all,10,2953,3.164,1.685,1.479,2.708,9/12,0.44,49.78,False
+crypto,BREAK,with trend,3,1879,1.41,0.472,0.938,2.326,10/12,0.634,51.73,False
+crypto,BREAK,with trend,5,1879,2.41,0.807,1.602,1.875,7/12,0.924,52.741,False
+crypto,BREAK,with trend,10,1879,4.914,1.685,3.229,2.58,10/12,2.046,52.102,False
+crypto,BREAK,against trend,3,583,-0.207,0.472,-0.679,-0.905,4/12,-0.717,43.568,False
+crypto,BREAK,against trend,5,582,-0.268,0.807,-1.076,0.003,5/12,-1.14,46.048,False
+crypto,BREAK,against trend,10,578,-0.129,1.685,-1.814,-0.053,4/12,-2.16,44.983,False
+indices,LOSS,all,3,12303,0.085,0.078,-0.008,-1.557,9/26,-0.006,45.371,False
+indices,LOSS,all,5,12294,0.151,0.128,-0.023,-1.676,6/26,-0.043,44.217,False
+indices,LOSS,all,10,12271,0.259,0.252,-0.007,-1.542,5/26,-0.33,43.126,False
+indices,LOSS,with trend,3,8058,0.086,0.078,-0.008,-0.699,9/26,-0.126,44.999,False
+indices,LOSS,with trend,5,8052,0.175,0.128,-0.048,-0.935,6/26,-0.28,43.753,False
+indices,LOSS,with trend,10,8046,0.296,0.252,-0.044,-0.987,5/26,-0.562,43.239,False
+indices,LOSS,against trend,3,1898,0.135,0.078,-0.057,-1.195,10/26,0.1,44.731,False
+indices,LOSS,against trend,5,1898,0.139,0.128,-0.011,-0.587,11/26,0.263,43.625,False
+indices,LOSS,against trend,10,1891,0.181,0.252,0.07,-0.189,13/26,0.537,42.147,False
+indices,FLIP,all,3,4877,0.074,0.078,0.004,-0.683,8/26,0.027,45.212,False
+indices,FLIP,all,5,4873,0.08,0.128,0.048,-0.401,8/26,-0.062,44.9,False
+indices,FLIP,all,10,4869,0.229,0.252,0.023,-0.792,6/26,-0.381,43.13,False
+indices,FLIP,with trend,3,3095,0.116,0.078,-0.039,-0.6,7/26,-0.097,44.233,False
+indices,FLIP,with trend,5,3092,0.119,0.128,0.009,-0.322,7/26,-0.179,44.599,False
+indices,FLIP,with trend,10,3090,0.288,0.252,-0.036,-0.492,6/26,-0.688,42.201,False
+indices,FLIP,against trend,3,828,0.062,0.078,0.016,0.07,11/26,0.122,45.652,False
+indices,FLIP,against trend,5,828,0.063,0.128,0.065,0.317,13/26,0.007,45.048,False
+indices,FLIP,against trend,10,826,0.135,0.252,0.117,0.225,14/26,0.579,41.162,False
+indices,FAILED,all,3,9148,0.04,0.078,0.038,1.585,15/26,0.033,45.529,False
+indices,FAILED,all,5,9142,0.076,0.128,0.052,1.292,16/26,0.076,45.121,False
+indices,FAILED,all,10,9126,0.199,0.252,0.053,1.064,15/26,0.118,44.039,False
+indices,FAILED,with trend,3,3003,0.064,0.078,0.014,-0.009,10/26,-0.211,43.623,False
+indices,FAILED,with trend,5,3001,0.132,0.128,-0.005,-0.246,11/26,-0.111,44.319,False
+indices,FAILED,with trend,10,2998,0.376,0.252,-0.124,-0.666,10/26,-0.202,42.428,False
+indices,FAILED,against trend,3,3048,0.038,0.078,0.039,1.093,15/26,0.159,45.965,False
+indices,FAILED,against trend,5,3048,0.041,0.128,0.087,1.922,19/26,0.204,45.538,False
+indices,FAILED,against trend,10,3040,0.094,0.252,0.158,1.621,21/26,0.499,44.474,False
+indices,RECLAIM,all,3,8044,0.078,0.078,0.0,0.929,17/26,-0.042,55.283,False
+indices,RECLAIM,all,5,8044,0.113,0.128,-0.015,0.951,17/26,0.093,56.502,False
+indices,RECLAIM,all,10,8036,0.258,0.252,0.006,1.419,17/26,0.043,57.765,False
+indices,RECLAIM,with trend,3,2507,0.046,0.078,-0.032,-0.404,15/26,0.071,54.368,False
+indices,RECLAIM,with trend,5,2507,0.09,0.128,-0.038,-0.054,14/26,0.066,55.844,False
+indices,RECLAIM,with trend,10,2502,0.186,0.252,-0.066,-0.515,9/26,-0.347,58.753,False
+indices,RECLAIM,against trend,3,2777,0.094,0.078,0.017,0.694,16/26,-0.216,55.275,False
+indices,RECLAIM,against trend,5,2777,0.112,0.128,-0.016,0.319,16/26,-0.01,56.644,False
+indices,RECLAIM,against trend,10,2775,0.363,0.252,0.112,0.932,17/26,0.238,56.793,False
+indices,BREAK,all,3,16206,0.06,0.078,-0.018,-1.669,9/26,0.004,54.677,False
+indices,BREAK,all,5,16204,0.095,0.128,-0.033,-2.107,8/26,0.034,55.653,False
+indices,BREAK,all,10,16193,0.22,0.252,-0.032,-2.327,8/26,-0.094,57.519,False
+indices,BREAK,with trend,3,10258,0.031,0.078,-0.046,-3.849,6/26,-0.05,54.143,False
+indices,BREAK,with trend,5,10258,0.08,0.128,-0.048,-2.513,7/26,-0.059,55.293,False
+indices,BREAK,with trend,10,10248,0.175,0.252,-0.077,-2.252,6/26,-0.276,57.26,False
+indices,BREAK,against trend,3,2716,0.114,0.078,0.036,0.401,13/26,0.076,56.038,False
+indices,BREAK,against trend,5,2715,0.129,0.128,0.001,-0.207,17/26,0.219,56.427,False
+indices,BREAK,against trend,10,2714,0.329,0.252,0.077,-0.101,17/26,0.348,58.254,False
