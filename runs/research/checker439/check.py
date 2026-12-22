@@ -158,3 +158,28 @@ for d in AL:
     if d>='2011': print(d,short_close(bno['Adj Close'],d))
 print(fut['2020-02-21':'2020-03-25'].round(2).to_string())
 print(brent['2020-02-21':'2020-03-25'].to_string())
+print('\n===== extras')
+x=tA.f5; print('A f5 t-stat 12:',round(x.mean()/(x.std()/len(x)**.5),2),' sd',round(x.std(),2))
+t25=table(brent,ev12+EXTRA); x=t25.f5; print('25 f5 t:',round(x.mean()/(x.std()/len(x)**.5),2),'ex 9/11 avg f5',round(x[t25.ev!=T('2001-09-12').date()].mean(),2),'f60',round(t25.f60[t25.ev!=T('2001-09-12').date()].mean(),2))
+t24=table(brent,BASE+EXTRA); m=t24.ev!=T('2001-09-12').date(); print('24 no2026 ex 9/11 f5',round(t24.f5[m].mean(),2),'med',round(t24.f5[m].median(),2))
+# day-move conditional: events where on-day move >+2% vs not (is it just 'big up day' momentum?)
+for nm,t in [('12',tA),('25',t25)]:
+    print(nm,'f5 when day>2%:',t.f5[t.day>2].mean().round(2),int((t.day>2).sum()),' else:',t.f5[t.day<=2].mean().round(2))
+print('outbreak short, FUT intraday, trail width sensitivity (2020-02-24 / avg of 7 fut-era):')
+for tr in (.04,.06,.08,.10,None):
+    r=[stop_intra(fut,d,20,side=-1,trail=tr)[0] for d in AL if d>='2008']
+    print(tr,[round(v,1) for v in r],'avg',round(np.mean(r),2),'avg ex 2020-02-24',round(np.mean([v for d,v in zip([d for d in AL if d>='2008'],r) if d!='2020-02-24']),2))
+print('2020-03-06 close -> 03-09 open/low/close FUT:',fut.loc['2020-03-06','Close'],fut.loc['2020-03-09',['Open','High','Low','Close']].round(2).tolist(), 'gap %',round((fut.loc['2020-03-09','Open']/fut.loc['2020-03-06','Close']-1)*100,1))
+print('spot 03-06 -> 03-09',brent['2020-03-06'],brent['2020-03-09'],round((brent['2020-03-09']/brent['2020-03-06']-1)*100,1))
+# spx/brent 20d from 2020-02-24 on futures
+i=fut.index.get_loc(T('2020-02-24')); print('FUT 20d from 2020-02-24',round((fut.Close.iloc[i+20]/fut.Close.iloc[i]-1)*100,1), fut.index[i+20].date())
+# roll-jump sanity on futures in event windows: biggest close-to-open gaps
+g=(fut.Open/fut.Close.shift()-1)*100
+for d in [d for d in ev12 if d>='2008']:
+    i=fut.index.searchsorted(T(d)); print(d,'max |overnight gap| next 10d',round(g.iloc[i+1:i+11].abs().max(),1))
+# long sim: war long intraday with entry at NEXT close (slow) fut N5
+for nm,evs in [('10',[d for d in ev12 if d>='2008'])]:
+    r=[]
+    for d in evs:
+        i=fut.index.searchsorted(T(d)); r.append(stop_intra(fut,fut.index[i+1],5,trail=.04)[0])
+    Bsum(r,'slow entry trail4 intraday N5'); 
