@@ -166,7 +166,12 @@ if __name__ == "__main__":
     while time.time() < end:
         for pair, epic in PAIRS.items():
             try: step(ig, S, pair, epic)
-            except Exception as e: log(pair, "step error", type(e).__name__, str(e)[:200])
+            except Exception as e:
+                log(pair, "step error", type(e).__name__, str(e)[:200])
+                if "Exceeded" in type(e).__name__:   # IG request limit: wait and try this pair once more, so a stop is not left off or on by a refused request
+                    time.sleep(25)
+                    try: step(ig, S, pair, epic)
+                    except Exception as e2: log(pair, "step error after retry", type(e2).__name__, str(e2)[:200])
             time.sleep(2)
         for nm_, ep_ in (("GOLD", "CS.D.USCGC.TODAY.IP"),):   # quotes only, no orders: IG's gold spread through the evening reopen and Asian hours (doc 412 paper ledger)
             try: b_, o_, s_, _ = quote(ig, ep_); wquote(nm_, b_, o_, s_)

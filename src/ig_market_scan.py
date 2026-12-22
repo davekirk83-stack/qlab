@@ -55,4 +55,4 @@ if __name__ == "__main__":
     while time.time() < end:
         snapshot(ig, seen)
         if first: details(ig, seen); first = False
-        h = dt.datetime.now(dt.timezone.utc); hm = h.hour * 60 + h.minute; time.sleep(120 if 21 * 60 + 40 <= hm <= 23 * 60 + 20 else 540)
+        h = dt.datetime.now(dt.timezone.utc); hm = h.hour * 60 + h.minute; time.sleep(540)   # 22 Dec: the 2-minute rollover mode is gone - together with the range session it pushed the demo account over IG's request limit (22 refused requests on 21 Dec, 21:41-23:12 UTC); the range session logs the rollover quotes itself
