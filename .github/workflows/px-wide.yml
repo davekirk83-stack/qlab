@@ -1,0 +1,28 @@
+name: px-wide
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "first N tickers only (test)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas numpy yfinance
+      - run: python src/get_px_wide.py
+        env:
+          WIDE_N: ${{ inputs.n }}
+      - name: commit
+        run: |
+          git config user.name "qlab-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f data_fund/wide_px
+          git diff --cached --quiet || git commit -m "wide month-end prices"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
