@@ -19,9 +19,9 @@ for f in sorted(glob.glob("data_binance/*USDT_5m.csv.gz")):
     fu = pd.read_csv(f.replace("_5m", "_fund")); fu.index = pd.to_datetime(fu.t, unit="ms"); f3 = fu.f.rolling(9).mean().resample("1D").last().reindex(c.index).ffill()
     S = pd.DataFrame({"c": c, "f3": f3}); hi = c >= c.rolling(50).max(); lo = c <= c.rolling(50).min(); hot = f3 > 0.0003; neg = f3 < 0
     S["FUND_NEG"] = neg; S["FUND_HOT"] = hot; S["HIGH50"] = hi; S["HIGH50_COOL"] = hi & ~hot; S["HIGH50_HOT"] = hi & hot; S["LOW50_NEG"] = lo & neg; S["TREND"] = c > c.rolling(100).mean()
-    S[c.rolling(100).mean().isna() | f3.isna()] = np.nan
+    S = S[~(c.rolling(100).mean().isna() | f3.isna())].copy()
     for h in (1, 3, 5, 10): S[f"r{h}"] = c.shift(-1 - h) / c.shift(-1) - 1
-    S["coin"] = n; Z.append(S.dropna(subset=["FUND_NEG"]))
+    S["coin"] = n; Z.append(S)
 Z = pd.concat(Z); Z.index.name = "date"; Z = Z.reset_index(); SIG = ["FUND_NEG", "FUND_HOT", "HIGH50", "HIGH50_COOL", "HIGH50_HOT", "LOW50_NEG", "TREND"]
 for s in SIG: Z[s] = Z[s].astype(bool)
 out = [f"coins {Z.coin.nunique()}, days {Z.date.min().date()} to {Z.date.max().date()}, coin-days {len(Z)}"]; res = []
