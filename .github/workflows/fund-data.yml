@@ -18,6 +18,7 @@ jobs:
       - run: pip install -q yfinance pandas
       - run: python src/get_fundamentals.py
         env:
+          SEC_UA: ${{ secrets.SEC_UA }}   # name + contact e-mail declared to the SEC; a repository secret set by DK, never written in this public repo
           FUND_TICKERS: ${{ inputs.tickers }}
           FUND_N: ${{ inputs.n }}
       - name: Commit data
