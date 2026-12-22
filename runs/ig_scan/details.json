@@ -1350,6 +1350,8 @@
   "rollover": null
  },
  "CS.D.AUDUSD.TODAY.IP": {
+  "asof": "2026-12-21 18:54",
+  "status": "TRADEABLE",
   "name": "AUD/USD",
   "expiry": "DFB",
   "type": "CURRENCIES",
@@ -3782,6 +3784,97 @@
   "currencies": [
    "EUR",
    "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CC.D.HO.USS.IP": {
+  "asof": "2026-12-21 18:54",
+  "status": "TRADEABLE",
+  "name": "Heating Oil",
+  "expiry": "DFB",
+  "type": "COMMODITIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 100.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "USD",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CC.D.RB.USS.IP": {
+  "asof": "2026-12-21 18:54",
+  "status": "TRADEABLE",
+  "name": "No Lead Gasoline",
+  "expiry": "DFB",
+  "type": "COMMODITIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 100.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CC.D.OJ.USS.IP": {
+  "asof": "2026-12-21 18:54",
+  "status": "TRADEABLE",
+  "name": "NY Orange Juice",
+  "expiry": "DFB",
+  "type": "COMMODITIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 10,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.04
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 160.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR"
   ],
   "slippageFactor": {
    "unit": "pct",
