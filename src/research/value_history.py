@@ -32,7 +32,10 @@ STOCK = {"ta": ["Assets"], "ca": ["AssetsCurrent"], "cl": ["LiabilitiesCurrent"]
          "std": ["DebtCurrent", "LongTermDebtCurrent", "ShortTermBorrowings", "CommercialPaper"], "cash": ["CashCashEquivalentsAndShortTermInvestments", "CashAndCashEquivalentsAtCarryingValue"],
          "ppe": ["PropertyPlantAndEquipmentNet"], "mi": ["MinorityInterest"], "shb": ["CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding"]}
 def annual(t):
-    d = pd.read_csv(f"{P}{t}.csv.gz", parse_dates=["start", "end", "filed"]); d = d[d.form.isin(["10-K", "10-K/A", "10-KT"])]
+    d = pd.read_csv(f"{P}{t}.csv.gz")
+    for c_ in ("start", "end", "filed"): d[c_] = pd.to_datetime(d[c_], errors="coerce")
+    d = d[d.form.isin(["10-K", "10-K/A", "10-KT"])]
+    if d.empty: return None
     fl = d[d.start.notna()]; fl = fl[((fl.end - fl.start).dt.days.between(340, 385))]; st = d[d.start.isna()]
     def first(x, names):
         for nm in names:
@@ -69,6 +72,7 @@ for f in sorted(glob.glob(P + "*.csv.gz")):
     if A is None or len(A) < 2: continue
     px = pd.read_csv(f"{P}px/{t}.csv.gz", index_col=0, parse_dates=True); px.index = px.index.tz_localize(None) if px.index.tz is not None else px.index
     adj = pd.read_csv(f"data_stocks/{t}.csv.gz", index_col=0, parse_dates=True).Close
+    px = px[~px.index.duplicated()].sort_index(); adj = adj[~adj.index.duplicated()].sort_index(); adj.index = adj.index.tz_localize(None) if adj.index.tz is not None else adj.index
     spl = px["Stock Splits"].replace(0, np.nan).dropna()
     M = pd.DataFrame({"date": mends}); cl = px.Close.reindex(px.index.union(mends)).ffill().reindex(mends); M["px"] = cl.values
     am = adj.reindex(adj.index.union(mends)).ffill().reindex(mends); M["ret1"] = (am.shift(-1) / am - 1).values; M["mom"] = (am.shift(1) / am.shift(12) - 1).values
@@ -81,7 +85,7 @@ for f in sorted(glob.glob(P + "*.csv.gz")):
     mm = MEM[MEM.ticker == t]; ok = np.zeros(len(M), bool)
     for _, r in mm.iterrows(): ok |= (M.date >= r.start_date).values & ((M.date <= r.end_date).values if pd.notna(r.end_date) else True)
     M = M[ok]; M["ticker"] = t; M["sector"] = snap.sector.get(t, np.nan) if t in snap.index else np.nan; rows.append(M); nt += 1
-Z = pd.concat(rows); Z = Z[Z.mcap > 0].dropna(subset=["ret1"])
+Z = pd.concat(rows, ignore_index=True); Z = Z[Z.mcap > 0].dropna(subset=["ret1"]).reset_index(drop=True)
 Z["ev"] = Z.mcap + Z.ltd.fillna(0) + Z["std"].fillna(0) - Z.cash.fillna(0) + Z.mi.fillna(0)
 nwc = (Z.ca - Z.cash.fillna(0)) - (Z.cl - Z["std"].fillna(0)); Z["cap"] = nwc.clip(lower=0) + Z.ppe; Z["ey"] = Z.opx / Z.ev; Z["roc"] = Z.opx / Z.cap
 Z["evebit"] = np.where((Z.opx > 0) & (Z.ev > 0), Z.ev / Z.opx, np.nan); Z["pay"] = (Z["div"].fillna(0) + Z.bb.fillna(0)) / Z.mcap
