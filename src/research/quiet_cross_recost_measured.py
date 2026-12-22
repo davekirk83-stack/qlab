@@ -12,8 +12,9 @@ def load(p, k):
     half = sp * 0.0001 / 2
     for f in "ohlc": d["b" + f] = d["m" + f] - half; d["a" + f] = d["m" + f] + half
     return d
+if __name__ != "__main__": sys.exit if False else None
 out = []
-for k in (1.0, 2.0):
+for k in ((1.0, 2.0) if __name__ == "__main__" else ()):
     Q.FINM = Q.FIN; rows = []
     for p in PROF:
         q = Q.bars(load(p, k))
@@ -23,4 +24,4 @@ for k in (1.0, 2.0):
         for p in PROF:
             x = T[(T.test == name) & (T.pair == p)]; xm = x.groupby(x.t.dt.to_period("M")).r.sum(); xe = x.sort_values("t").r.cumsum(); yr = x.groupby(x.t.dt.year).r.sum()
             out.append(f"rollover as measured x{k:.0f} | {name} {p}: n {len(x)} total {100*x.r.sum():+.1f}% mean {1e4*x.r.mean():+.1f}bp t {xm.mean()/xm.std()*np.sqrt(len(xm)):+.2f} worst stretch {100*(xe-xe.cummax()).min():+.1f}% years + {int((yr>0).sum())}/{len(yr)} | exits {x.why.value_counts().to_dict()}")
-print("\n".join(out)); open("runs/research/quiet_cross_recost_measured.txt", "w").write("\n".join(out))
+if __name__ == "__main__": print("\n".join(out)); open("runs/research/quiet_cross_recost_measured.txt", "w").write("\n".join(out))
