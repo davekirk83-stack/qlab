@@ -1,0 +1,82 @@
+## 1 Reproduction (UTC-date convention as original)
+SPX+NDX  TT          flagged n   195   +80.0bp win  63% | 00-09 +78 10-17 +21 18-26 +127
+                     rest    n   947    +7.1bp win  52% | 00-09 +16 10-17 +0 18-26 +4
+                     yearly diff +79.7bp t +2.86 yrs+ 20/27; worst flagged -7.8%
+SPX+NDX  TT_below200 flagged n   129  +104.9bp win  64% | 00-09 +99 10-17 +50 18-26 +145
+                     rest    n   250   +22.8bp win  52% | 00-09 +24 10-17 +20 18-26 +20
+                     yearly diff +83.3bp t +2.65 yrs+ 15/22; worst flagged -7.8%
+SPX+NDX  RSI4        flagged n    21  +192.8bp win  86% | 00-09 +283 10-17 +135 18-26 +181
+                     rest    n   286   +44.7bp win  76% | 00-09 +53 10-17 +54 18-26 +30
+                     yearly diff +92.5bp t +2.08 yrs+ 10/14; worst flagged -3.7%
+SPX+NDX  RSI4D       flagged n    69  +102.6bp win  64% | 00-09 +113 10-17 +102 18-26 +71
+                     rest    n   157   +21.8bp win  66% | 00-09 -24 10-17 +125 18-26 +28
+                     yearly diff +165.8bp t +1.48 yrs+ 10/17; worst flagged -12.1%
+all 16   TT          flagged n  1721   +43.9bp win  61% | 00-09 +40 10-17 +29 18-26 +65
+                     rest    n  7985    +0.1bp win  51% | 00-09 +1 10-17 -1 18-26 +1
+                     yearly diff +45.6bp t +4.10 yrs+ 23/27; worst flagged -10.6%
+all 16   TT_below200 flagged n  1206   +54.7bp win  61% | 00-09 +45 10-17 +49 18-26 +77
+                     rest    n  2623    +6.1bp win  52% | 00-09 +5 10-17 -1 18-26 +15
+                     yearly diff +45.5bp t +3.15 yrs+ 21/27; worst flagged -10.6%
+all 16   RSI4        flagged n   149  +112.2bp win  74% | 00-09 +152 10-17 +73 18-26 +109
+                     rest    n  2066   +19.6bp win  70% | 00-09 +25 10-17 +29 18-26 +7
+                     yearly diff +123.4bp t +5.40 yrs+ 24/26; worst flagged -11.1%
+all 16   RSI4D       flagged n   550   +84.4bp win  70% | 00-09 +66 10-17 +106 18-26 +98
+                     rest    n  1646   -13.1bp win  63% | 00-09 -38 10-17 +41 18-26 -30
+                     yearly diff +114.0bp t +3.27 yrs+ 20/27; worst flagged -18.1%
+
+## 2 Look-ahead / calendar
+TT entries by weekday (UTC date): True | nights held distribution SPX+NDX: {1: 1131, 2: 11}
+SPX: weeks 1408, weeks with no Monday session (holiday, no TT that week) 134
+NDX: weeks 1408, weeks with no Monday session (holiday, no TT that week) 134
+SPX TT: flag recomputed using only closes dated before the entry Monday: 585 checked, 0 mismatches
+ASX bar stamps by UTC hour: {0: 3567, 23: 3238, 6: 11} | UTC weekday counts: {0: 1330, 1: 1386, 2: 1384, 3: 1374, 4: 713, 6: 629}
+ASX UTC dates (original): flagged n    71   +42.2bp win  62% | 00-09 +32 10-17 +64 18-26 +31 | rest n   564    -0.6bp win  51% | 00-09 -4 10-17 +2 18-26 +1
+ASX local dates: flagged n    87   +48.1bp win  68% | 00-09 +4 10-17 +58 18-26 +97 | rest n   522    +1.4bp win  51% | 00-09 +3 10-17 +5 18-26 -4
+all 16 TT with ASX on local dates: flagged n  1737   +44.2bp win  61% | 00-09 +39 10-17 +28 18-26 +68 | rest n  7943    +0.2bp win  51% | 00-09 +1 10-17 -1 18-26 +0 | yearly diff +46.0bp t +4.09 yrs+ 23/27
+12 non-US indices TT: flagged n  1322   +36.5bp win  61% | 00-09 +33 10-17 +29 18-26 +51 | rest n  6033    -1.6bp win  51% | 00-09 -2 10-17 -2 18-26 -0 | yearly diff +42.4bp t +4.27 yrs+ 23/27
+
+## 3 Clustering - one observation per date
+all 16 TT: flagged trades 1721 on 470 distinct Mondays (avg 3.7 indices/date); rest 7985 on 1229 Mondays
+date-averaged: flagged +37.7bp (t over dates +4.66), rest +5.4bp (t +1.88)
+per-year means of date-averages: diff +31.4bp t +6.62 yrs+ 23/27
+two-sample (dates as obs) diff +32.4bp t +3.78
+all 16 RSI4: flagged 149 trades in 100 distinct entry weeks; week-averaged flagged +107.7bp v rest +35.8bp, t +2.43
+all 16 RSI4D: flagged 550 trades in 229 distinct entry weeks; week-averaged flagged +105.5bp v rest +41.1bp, t +2.20
+SPX+NDX TT: 195 flagged trades on 134 distinct Mondays; date-averaged flagged +66.0bp (t +2.88) v rest +4.8bp on 577 Mondays; diff t +2.61
+SPX+NDX RSI4 flagged: 21 trades in 18 distinct weeks, 14 distinct years; by year {2003: {'size': 2, 'mean': 409.0}, 2007: {'size': 2, 'mean': 180.0}, 2009: {'size': 2, 'mean': 260.0}, 2010: {'size': 3, 'mean': 321.0}, 2011: {'size': 1, 'mean': -371.0}, 2012: {'size': 1, 'mean': 6.0}, 2014: {'size': 1, 'mean': 160.0}, 2015: {'size': 1, 'mean': 167.0}, 2017: {'size': 1, 'mean': 157.0}, 2019: {'size': 1, 'mean': -24.0}, 2020: {'size': 2, 'mean': -1.0}, 2021: {'size': 1, 'mean': 456.0}, 2024: {'size': 2, 'mean': 314.0}, 2025: {'size': 1, 'mean': 211.0}}
+
+## 4 Threshold sweep, TT (prev week < threshold): n / net bp flagged | rest
+ +0.0%:  SPX+NDX n  488  +46.2 win 60% | rest  -0.3 (+52 +14 +67)  all16 n 4257  +23.2 win 57% | rest  -4.1 (+24 +18 +28)
+ -1.0%:  SPX+NDX n  309  +65.3 win 62% | rest  +2.6 (+68 +20 +94)  all16 n 2756  +31.9 win 59% | rest  -1.7 (+31 +24 +41)
+ -1.5%:  SPX+NDX n  239  +71.2 win 62% | rest  +5.9 (+68 +20 +110)  all16 n 2181  +37.2 win 60% | rest  -0.6 (+34 +28 +51)
+ -2.0%:  SPX+NDX n  195  +80.0 win 63% | rest  +7.1 (+78 +21 +127)  all16 n 1721  +43.9 win 61% | rest  +0.1 (+40 +29 +65)
+ -3.0%:  SPX+NDX n  115 +102.6 win 63% | rest +10.3 (+97 +7 +167)  all16 n 1057  +61.5 win 63% | rest  +1.3 (+51 +49 +93)
+ -4.0%:  SPX+NDX n   69 +125.7 win 62% | rest +12.7 (+100 +91 +222)  all16 n  648  +74.5 win 64% | rest  +3.1 (+50 +66 +140)
+bands SPX+NDX (prev week return): [-99.0,-4.0)% n 69 +126bp ; [-4.0,-3.0)% n 46 +68bp ; [-3.0,-2.0)% n 80 +47bp ; [-2.0,-1.0)% n 114 +40bp ; [-1.0,+0.0)% n 179 +13bp ; [+0.0,+1.0)% n 214 -6bp ; [+1.0,+99.0)% n 440 +3bp
+
+## 5 Flag v existing filters, TT on SPX+NDX
+TT all                 n  1142   +19.6bp win  54% | 00-09 +29 10-17 +2 18-26 +24 | worst -7.8% | maxDD -15.8% | +4.15%/yr per mkt
+flag only              n   195   +80.0bp win  63% | 00-09 +78 10-17 +21 18-26 +127 | worst -7.8% | maxDD -7.4% | +2.90%/yr per mkt
+below200 only          n   379   +50.7bp win  56% | 00-09 +47 10-17 +32 18-26 +69 | worst -7.8% | maxDD -13.8% | +3.57%/yr per mkt
+flag & below200        n   129  +104.9bp win  64% | 00-09 +99 10-17 +50 18-26 +145 | worst -7.8% | maxDD -6.0% | +2.51%/yr per mkt
+flag & ABOVE200        n    58   +33.4bp win  66% | 00-09 +23 10-17 -4 18-26 +90 | worst -2.6% | maxDD -4.7% | +0.36%/yr per mkt
+below200, NOT flagged  n   250   +22.8bp win  52% | 00-09 +24 10-17 +20 18-26 +20 | worst -3.5% | maxDD -10.9% | +1.06%/yr per mkt
+Monday fell >1%        n   406   +54.3bp win  58% | 00-09 +56 10-17 +38 18-26 +62 | worst -7.8% | maxDD -14.4% | +4.10%/yr per mkt
+Mon>1% & NOT flag      n   281   +25.3bp win  55% | 00-09 +30 10-17 +16 18-26 +24 | worst -4.6% | maxDD -8.7% | +1.32%/yr per mkt
+flag & Mon fall <=1%   n    70    +9.4bp win  59% | 00-09 +7 10-17 -61 18-26 +83 | worst -4.0% | maxDD -11.1% | +0.12%/yr per mkt
+flag OR below200       n   445   +47.8bp win  57% | 00-09 +44 10-17 +20 18-26 +72 | worst -7.8% | maxDD -13.8% | +3.95%/yr per mkt
+
+## 6 Years, TT flagged SPX+NDX
+2000: n12 +97 2001: n8 +34 2002: n18 +37 2003: n6 +25 2004: n5 +1 2005: n5 +33 2006: n8 -27 2007: n7 +155 2008: n19 +134 2009: n10 +180 2010: n7 -137 2011: n13 +110 2012: n3 +41 2013: n3 +61 2014: n5 -38 2015: n5 -10 2016: n3 +53 2017: n2 +79 2018: n10 +216 2019: n6 +152 2020: n3 +723 2021: n4 +96 2022: n16 +47 2023: n2 +114 2024: n2 +98 2025: n8 -16 2026: n5 +91
+years with flagged trades 27, positive 22; sum of net by year top3: 2008 +25.5%, 2020 +21.7%, 2018 +21.6%; total +155.9% (sum over both markets)
+2008+2020+2022: n 38 +143.8bp | all other years: n 157 +64.5bp win 64% t +3.51
+  2008: n 19 +134.1bp, rest-of-TT that year +89.6bp
+  2020: n 3 +723.0bp, rest-of-TT that year +32.1bp
+  2022: n 16 +46.7bp, rest-of-TT that year -10.0bp
+last 3 years (2024-26): flagged n 15 +35.0bp win 47% | rest n 93 -2.1bp
+flagged: top 10 trades are 49% of total net; median trade +49.3bp; trimmed mean (drop top/bottom 5%) +74.4bp
+
+## 7 Cost, TT flagged (net bp/trade at round-trip cost, financing kept)
+SPX+NDX: gross +84.9 financing 1.9 | 3bp: flagged +80.0 rest +7.1 6bp: flagged +77.0 rest +4.1 10bp: flagged +73.0 rest +0.1
+all 16: gross +48.9 financing 2.0 | 3bp: flagged +43.9 rest +0.1 6bp: flagged +40.9 rest -2.9 10bp: flagged +36.9 rest -6.9
+RSI4 SPX+NDX flagged at 3/6/10bp: +192.8 +189.8 +185.8
