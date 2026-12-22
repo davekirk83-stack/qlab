@@ -468,7 +468,11 @@ def tt_close(ig, s, name, epic, d, k, mid, day):
     sd = float(d.close.pct_change().rolling(14).std().iloc[-1]); atr_ig = d.atr.iloc[-1] / k
     f_ = fit(s, round(3 * sd * mid, 1), atr_ig, ig.min_size(epic), name)
     f_ = min_only("TT", f_, ig.min_size(epic))
-    if f_: sz, w, stp = f_; open_pos(ig, s, "TT", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp if LIVE else None)
+    bw = None
+    if not LIVE:   # DEMO ONLY (doc 426): the Monday after a week that closed down more than 2% -> double size. S&P 500 + Nasdaq 2000-26: +0.80% a trade after such a week v +0.07% otherwise (checker 426). Live sizing unchanged; DK's decision.
+        wk = d.close.iloc[:-1].resample("W-FRI").last().dropna(); bw = bool(len(wk) > 1 and wk.iloc[-1] / wk.iloc[-2] - 1 < -0.02); log(f"TT {name}: bad-week flag {'ON -> double size (demo test, doc 426)' if bw else 'off'}")
+        if f_ and bw: f_ = (round(f_[0] * 2, 2), f_[1] * 2, f_[2])
+    if f_: sz, w, stp = f_; open_pos(ig, s, "TT", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp if LIVE else None, **({} if LIVE else {"extra": {"badweek": bw}}))
 
 def job_close(ig, s, group, hist_fn):
     """Calendar books: exits after their fixed number of days, entries on their known dates; USCL exits at the European close."""
