@@ -209,3 +209,22 @@ NQ choppy: up to ≈28,030 in the EU morning, sharp drop of ≈300 points from 1
 - Live today −£1.88 on 7 (coil −£1.74 on 5, score −£0.14 on 2); demo +£7.38 on 11. No winners turned losers.
 
 Today's lesson: three of coil's five live losses went straight to the 50-point stop and price then moved 48–166 points the trade's way — the 13:50 short was stopped by the US pre-open spike just before a 300-point drop, and score's 14:40 short was stopped on the same spike. Coil's stop is too tight for the 13:30–14:45 pre-open window; worth testing a no-entry window (or wider stop) for both engines around the US pre-open.
+
+## 2026-12-22 (Tue)
+NQ down day: ≈27,950 at midnight to ≈27,400 by 15:00, a 150-point bounce 15:10–15:25, then lower again to ≈27,340 at 16:20.
+- LIVE coil NQ long | 01:50 Asia | −50.2 / −£0.50 (IG stop 02:15) | best +0.1 → straight to stop | 2h after: −127 more → loss was real.
+- LIVE coil NQ short | 03:35 Asia | +71.5 / +£0.71 (IG trail stop) | best +100.4, kept 71% | 2h after: +33 more.
+- LIVE coil NQ short | 06:40 pre-EU | +29.0 / +£0.29 (IG trail stop) | best +56.7, kept 51% | 2h after: +57 more → trail cut it early.
+- LIVE coil NQ short | 08:05 EU open | +24.1 / +£0.24 (IG trail stop, 105 min) | best +52.1, kept 46% (took a 42-pt drawdown first) | 2h after: +45 more.
+- LIVE coil NQ short | 12:50 EU midday | +39.1 / +£0.39 (IG trail stop) | best +68.5, kept 57% | 2h after: +40 more.
+- LIVE score NQ short | 14:35 US open | −44.4 / −£0.44 (IG stop 14:40, 5 min) | best ≈+33 inside the entry bar (≈74% of loss, bar order uncertain) → not a winner turned loser | 2h after: ≈+123 in the short's favour → stopped on the open spike, right direction. (Missing from trade_excursions output; read from the run log and 5-min bars.)
+- LIVE score NQ short | 14:50 US open | −57.4 / −£0.57 (IG stop 14:55, 5 min) | best ≈+34 inside the entry bar (≈59% of loss) → not a winner turned loser | ≈+85 in favour by 16:40 (bars end) → same pattern. (Also missing from trade_excursions.)
+- LIVE score NQ short | 15:35 US morning | +0.9 / +£0.01 (IG stop at breakeven 15:45) | best +34.3, kept 3% | 2h after: +109 more → breakeven stop gave the whole move away.
+- DEMO coil x5 mirrors live: −£0.50, +£0.70, +£0.70, +£0.22, +£0.36. Net +£1.48 (ledger).
+- DEMO range x4, all winners (USDJPY x3, US500 L), kept 92% of best. Net +£2.72 (ledger).
+- DEMO score NQ S 14:35 −£0.37 (best +69 vs loss 36.6 inside 5 min → winner turned loser on bar data, tiny; then +114 in favour).
+- DEMO wvb GOLD S 10:15 −£23.40 (IG stop after 270 min; best +16.0 = 68% of loss, not a winner turned loser; then +11.9 in favour). Demo wvb now 3 trades −£20.72 this week.
+- Account: IG balance £390.23 (book_eq pot.acc); runner pot £396.68, all books −£102.49 (us_close 20:40). Ledgers: book_eq −£66.28 + daily −£41.62 = −£107.90, gap £5.41 — within tolerance. ignition, wvb, TPS still paused (no new pause). Entries on.
+- Live today +£0.13 on 8 (coil +£1.13 on 5, score −£1.00 on 3); demo −£19.57 on 11. No live winners turned losers.
+
+Today's lesson: second day running, score's US-open shorts (14:35, 14:50) were stopped inside 5 minutes and price then went 85–125 points their way — the 14:30–15:00 window needs either no entries or a wider first-bar stop (test alongside doc 383's breakeven-stop test). Coil's trail kept about half of each short's peak on a trend day and each ran another 33–57 points. Also: trade_excursions.py dropped two of today's three live score trades, so it needs a fix before Saturday's review.
