@@ -1,0 +1,152 @@
+USO 2006-04-10 2026-12-21 5208
+BNO 2010-06-02 2026-12-21 4165
+DBO 2007-01-05 2026-12-21 5022
+GLD 2004-11-18 2026-12-21 5557
+WTI 2000-08-23 2026-12-21 6609
+BRENT 2007-07-30 2026-12-21 4829
+SPX 2000-01-03 2026-12-21 6783
+
+=== 1 Monday close-to-close, LONG gross
+USO Monday                                     n   976 mean   -17.3bp med   -8.9bp win  47% t_yr -2.25 yrs+ 6/21 | 2006-12 -21.5bp 2013-19 -22.4bp 2020-26 -8.2bp
+BNO Monday                                     n   781 mean   -13.6bp med  -10.4bp win  46% t_yr -1.26 yrs+ 7/17 | 2006-12 -3.1bp 2013-19 -26.9bp 2020-26 -4.2bp
+USO strict Fri->Mon                            n   940 mean   -16.1bp med   -8.2bp win  48% t_yr -2.11 yrs+ 7/21 | 2006-12 -19.6bp 2013-19 -21.1bp 2020-26 -7.6bp
+BNO strict Fri->Mon                            n   753 mean   -12.8bp med   -9.4bp win  46% t_yr -1.16 yrs+ 5/17 | 2006-12 -1.4bp 2013-19 -25.9bp 2020-26 -3.7bp
+
+=== 1 SHORT net
+USO short 4bp, zero financing        per trade +13.3bp per yr +6.2% t_yr(mean) +1.73 t_yr(sum) +1.69 yrs+ 13/21 | 2006-12 +17.5bp 2013-19 +18.4bp 2020-26 +4.2bp | worst Monday -12.2% (2019-09-16) maxDD -99.7% | sd/trade 2.57%
+USO short 4bp + 3x2.5bp financing    per trade +5.8bp per yr +2.7% t_yr(mean) +0.75 t_yr(sum) +0.74 yrs+ 11/21 | 2006-12 +10.0bp 2013-19 +10.9bp 2020-26 -3.3bp | worst Monday -12.3% (2019-09-16) maxDD -121.6% | sd/trade 2.57%
+   worst 5 short Mondays: [('2019-09-16', -12.3), ('2020-05-18', -8.7), ('2026-07-13', -8.5), ('2008-11-24', -7.7), ('2015-08-31', -6.9)]
+   DD from 2020-04-27 to 2026-07-20
+BNO short 4bp, zero financing        per trade +9.6bp per yr +4.4% t_yr(mean) +0.84 t_yr(sum) +1.01 yrs+ 8/17 | 2006-12 -0.9bp 2013-19 +22.9bp 2020-26 +0.2bp | worst Monday -13.0% (2019-09-16) maxDD -95.3% | sd/trade 2.44%
+BNO short 4bp + 3x2.5bp financing    per trade +2.1bp per yr +1.0% t_yr(mean) +0.06 t_yr(sum) +0.23 yrs+ 7/17 | 2006-12 -8.4bp 2013-19 +15.4bp 2020-26 -7.3bp | worst Monday -13.1% (2019-09-16) maxDD -117.2% | sd/trade 2.44%
+
+=== 2 fund or commodity
+USO Monday                                     n   976 mean   -17.3bp med   -8.9bp win  47% t_yr -2.25 yrs+ 6/21 | 2006-12 -21.5bp 2013-19 -22.4bp 2020-26 -8.2bp
+     weekday means Mon..Fri: -17.3bp -6.2bp +5.6bp +11.8bp +5.7bp | other-4 avg +4.2bp | Mon minus others -21.5bp
+     Welch t Mon vs other days -2.40
+BNO Monday                                     n   781 mean   -13.6bp med  -10.4bp win  46% t_yr -1.26 yrs+ 7/17 | 2006-12 -3.1bp 2013-19 -26.9bp 2020-26 -4.2bp
+     weekday means Mon..Fri: -13.6bp +0.9bp +6.2bp +12.2bp +15.2bp | other-4 avg +8.6bp | Mon minus others -22.3bp
+     Welch t Mon vs other days -2.35
+DBO Monday                                     n   944 mean    -8.2bp med   +0.0bp win  49% t_yr -1.40 yrs+ 8/20 | 2006-12 -14.8bp 2013-19 -19.4bp 2020-26 +8.8bp
+     weekday means Mon..Fri: -8.2bp -3.8bp +5.5bp +9.9bp +7.2bp | other-4 avg +4.7bp | Mon minus others -12.9bp
+     Welch t Mon vs other days -1.66
+WTI Monday                                     n   974 mean    -9.8bp med   -2.1bp win  49% t_yr -1.26 yrs+ 8/21 | 2006-12 -3.7bp 2013-19 -16.6bp 2020-26 -8.8bp
+     weekday means Mon..Fri: -9.8bp -3.5bp +7.6bp +17.3bp +6.7bp | other-4 avg +7.0bp | Mon minus others -16.9bp
+     Welch t Mon vs other days -1.68
+BRENT Monday                                   n   905 mean   -17.3bp med   -6.9bp win  47% t_yr -2.25 yrs+ 5/20 | 2006-12 -9.9bp 2013-19 -23.0bp 2020-26 -17.2bp
+     weekday means Mon..Fri: -17.3bp -7.2bp +9.9bp +19.6bp +10.3bp | other-4 avg +8.2bp | Mon minus others -25.4bp
+     Welch t Mon vs other days -2.62
+from BNO start 2010-06-03
+USO Monday since BNO start                     n   781 mean   -14.8bp med   -8.9bp win  47% t_yr -1.51 yrs+ 6/17 | 2006-12 -12.1bp 2013-19 -22.4bp 2020-26 -8.2bp
+WTI Monday since BNO start                     n   779 mean   -10.0bp med   -2.4bp win  49% t_yr -0.98 yrs+ 7/17 | 2006-12 +4.7bp 2013-19 -16.6bp 2020-26 -8.8bp
+BRENT Monday since BNO start                   n   771 mean   -16.4bp med   -7.1bp win  47% t_yr -1.62 yrs+ 5/17 | 2006-12 +4.0bp 2013-19 -23.0bp 2020-26 -17.2bp
+BNO Monday since BNO start                     n   781 mean   -13.6bp med  -10.4bp win  46% t_yr -1.26 yrs+ 7/17 | 2006-12 -3.1bp 2013-19 -26.9bp 2020-26 -4.2bp
+WTI: days where future-fund return gap >1.5%: 268; by weekday Mon..Fri [48 51 63 54 52] (18% Mondays v 19% of all days)
+WTI Monday excl gap days                       n   926 mean   -16.1bp med   -3.3bp win  49% t_yr -2.33 yrs+ 6/21 | 2006-12 -18.8bp 2013-19 -24.3bp 2020-26 -5.0bp
+     mean fut-minus-fund diff on Mondays +6.9bp, other days +2.2bp
+BRENT: days where future-fund return gap >1.5%: 274; by weekday Mon..Fri [54 53 54 56 57] (20% Mondays v 19% of all days)
+BRENT Monday excl gap days                     n   851 mean    -8.7bp med   -6.9bp win  47% t_yr -0.96 yrs+ 8/20 | 2006-12 -10.5bp 2013-19 -25.7bp 2020-26 +9.9bp
+     mean fut-minus-fund diff on Mondays -3.2bp, other days -0.5bp
+WTI Monday excl calendar day 17-25             n   694 mean   -21.1bp med   -9.6bp win  48% t_yr -2.02 yrs+ 9/21 | 2006-12 -26.5bp 2013-19 -16.9bp 2020-26 -20.1bp
+USO Monday, business day >10                   n   489 mean   -20.4bp med   -9.0bp win  46% t_yr -1.85 yrs+ 6/21 | 2006-12 -17.1bp 2013-19 -24.8bp 2020-26 -19.4bp
+USO Monday, business day <=10                  n   487 mean   -14.2bp med   -8.4bp win  48% t_yr -1.58 yrs+ 7/21 | 2006-12 -25.9bp 2013-19 -20.0bp 2020-26 +3.3bp
+USO Monday, business day 5-10                  n   296 mean   -22.1bp med  -15.1bp win  47% t_yr -1.42 yrs+ 7/21 | 2006-12 -26.5bp 2013-19 -25.9bp 2020-26 -13.7bp
+BNO Monday, business day >10                   n   392 mean   -18.0bp med  -16.5bp win  44% t_yr -1.31 yrs+ 7/17 | 2006-12 -19.0bp 2013-19 -21.3bp 2020-26 -14.4bp
+BNO Monday, business day <=10                  n   389 mean    -9.2bp med   +0.0bp win  48% t_yr -0.56 yrs+ 8/17 | 2006-12 +13.6bp 2013-19 -32.3bp 2020-26 +6.4bp
+BNO Monday, business day 5-10                  n   238 mean   -26.1bp med  -15.4bp win  44% t_yr -1.23 yrs+ 6/17 | 2006-12 -12.2bp 2013-19 -39.5bp 2020-26 -17.5bp
+WTI Monday, business day >10                   n   487 mean    -3.5bp med   -0.9bp win  49% t_yr -0.21 yrs+ 9/21 | 2006-12 +21.9bp 2013-19 -12.6bp 2020-26 -19.0bp
+WTI Monday, business day <=10                  n   487 mean   -16.1bp med   -6.7bp win  49% t_yr -1.42 yrs+ 7/21 | 2006-12 -29.7bp 2013-19 -20.5bp 2020-26 +1.6bp
+WTI Monday, business day 5-10                  n   297 mean   -17.5bp med  -11.6bp win  47% t_yr -1.00 yrs+ 7/21 | 2006-12 -17.1bp 2013-19 -23.9bp 2020-26 -11.3bp
+--- weekend gap v Monday session
+USO Fri close->Mon open                        n   976 mean   -16.8bp med  -10.3bp win  45% t_yr -1.94 yrs+ 8/21 | 2006-12 -20.6bp 2013-19 -14.7bp 2020-26 -15.2bp
+USO Mon open->Mon close                        n   976 mean    -0.6bp med   +2.8bp win  51% t_yr -0.04 yrs+ 9/21 | 2006-12 -1.0bp 2013-19 -7.7bp 2020-26 +7.0bp
+     all-day avg: night -0.2bp day +0.2bp | Tue-Fri night +3.7bp Tue-Fri day +0.4bp
+BNO Fri close->Mon open                        n   781 mean    -9.3bp med   -9.4bp win  46% t_yr -0.68 yrs+ 7/17 | 2006-12 -0.3bp 2013-19 -11.3bp 2020-26 -10.6bp
+BNO Mon open->Mon close                        n   781 mean    -4.2bp med   +0.0bp win  48% t_yr -0.72 yrs+ 6/17 | 2006-12 -2.1bp 2013-19 -15.7bp 2020-26 +6.7bp
+     all-day avg: night +5.2bp day -0.8bp | Tue-Fri night +8.6bp Tue-Fri day -0.0bp
+DBO Fri close->Mon open                        n   944 mean    -2.3bp med   -7.2bp win  47% t_yr -0.29 yrs+ 9/20 | 2006-12 +6.3bp 2013-19 -10.7bp 2020-26 -1.2bp
+DBO Mon open->Mon close                        n   944 mean    -4.1bp med   +7.6bp win  52% t_yr -0.65 yrs+ 7/20 | 2006-12 -15.3bp 2013-19 -8.8bp 2020-26 +10.2bp
+     all-day avg: night +5.1bp day -2.4bp | Tue-Fri night +6.8bp Tue-Fri day -2.0bp
+WTI Fri close->Mon open                        n   974 mean   +12.7bp med   +1.5bp win  51% t_yr +1.75 yrs+ 13/21 | 2006-12 +19.2bp 2013-19 +4.1bp 2020-26 +14.9bp
+WTI Mon open->Mon close                        n   974 mean   -22.1bp med  -12.4bp win  47% t_yr -4.06 yrs+ 4/21 | 2006-12 -22.6bp 2013-19 -20.9bp 2020-26 -22.9bp
+     all-day avg: night +4.8bp day -0.9bp | Tue-Fri night +2.9bp Tue-Fri day +4.0bp
+BRENT Fri close->Mon open                      n   905 mean    -4.0bp med   +0.0bp win  47% t_yr -0.78 yrs+ 8/20 | 2006-12 -8.8bp 2013-19 -2.1bp 2020-26 -2.1bp
+BRENT Mon open->Mon close                      n   906 mean   -13.4bp med   -1.7bp win  47% t_yr -1.71 yrs+ 10/20 | 2006-12 -1.0bp 2013-19 -21.1bp 2020-26 -15.3bp
+     all-day avg: night +1.7bp day +1.6bp | Tue-Fri night +3.0bp Tue-Fri day +5.0bp
+
+=== 3 general Monday effect (USO Monday dates)
+SPX Monday (own)                               n   976 mean    +2.6bp med   +7.0bp win  55% t_yr +0.78 yrs+ 12/21 | 2006-12 -2.7bp 2013-19 -2.2bp 2020-26 +12.6bp
+SPX on USO Mondays                             n   976 mean    +2.6bp med   +7.0bp win  55% t_yr +0.78 yrs+ 12/21 | 2006-12 -2.7bp 2013-19 -2.2bp 2020-26 +12.6bp
+GLD Monday (own)                               n   976 mean    -0.0bp med   +2.4bp win  51% t_yr -0.18 yrs+ 7/21 | 2006-12 -2.8bp 2013-19 -4.4bp 2020-26 +7.0bp
+GLD on USO Mondays                             n   976 mean    -0.0bp med   +2.4bp win  51% t_yr -0.18 yrs+ 7/21 | 2006-12 -2.8bp 2013-19 -4.4bp 2020-26 +7.0bp
+USO Monday, SPX down                           n   444 mean   -65.4bp med  -43.1bp win  38% t_yr -2.52 yrs+ 5/21 | 2006-12 -92.2bp 2013-19 -62.8bp 2020-26 -36.1bp
+USO Monday, SPX up                             n   532 mean   +22.8bp med  +25.0bp win  55% t_yr +1.93 yrs+ 15/21 | 2006-12 +47.4bp 2013-19 +14.8bp 2020-26 +9.9bp
+  corr USO,SPX Mondays 0.39 | all days 0.32
+  Mon: USO when SPX down -65.4bp (n 444), up +22.8bp (n 532); SPX mean +2.6bp; share SPX down 45%
+  Tue: USO when SPX down -50.9bp (n 503), up +34.1bp (n 562); SPX mean +8.0bp; share SPX down 47%
+  Wed: USO when SPX down -40.5bp (n 482), up +43.6bp (n 584); SPX mean +5.3bp; share SPX down 45%
+  Thu: USO when SPX down -29.1bp (n 475), up +45.9bp (n 569); SPX mean +1.3bp; share SPX down 45%
+  Fri: USO when SPX down -40.4bp (n 465), up +42.9bp (n 576); SPX mean +2.9bp; share SPX down 45%
+USO Monday minus 0.62xSPX                      n   976 mean   -18.9bp med  -10.5bp win  48% t_yr -2.48 yrs+ 7/21 | 2006-12 -19.9bp 2013-19 -21.0bp 2020-26 -16.0bp
+
+=== 4 robustness
+USO by year: 2006:32.0/-27 2007:48.0/-23 2008:48.0/-29 2009:48.0/-50 2010:47.0/+20 2011:46.0/-23 2012:47.0/-19 2013:48.0/-10 2014:48.0/-44 2015:48.0/-68 2016:46.0/-37 2017:46.0/-23 2018:48.0/-2 2019:48.0/+27 2020:48.0/-118 2021:47.0/+35 2022:45.0/+6 2023:45.0/+18 2024:48.0/+18 2025:48.0/-3 2026:47.0/-10
+USO last 5y (2022-26)                          n   234 mean    +6.8bp med  +17.2bp win  53% t_yr +1.13 yrs+ 4/6 | 2020-26 +6.8bp
+USO last 2y                                    n    97 mean    -5.2bp med  +50.8bp win  55% t_yr +0.71 yrs+ 1/3 | 2020-26 -5.2bp
+   10 worst: [('2020-03-09', -25.3), ('2020-04-27', -14.8), ('2020-03-16', -13.1), ('2020-04-20', -10.9), ('2008-09-29', -10.6), ('2009-03-02', -9.5), ('2026-03-23', -9.0), ('2026-07-27', -8.7), ('2025-06-23', -8.1), ('2016-01-25', -7.9)]
+USO excl 10 worst                              n   966 mean    -5.3bp med   -8.2bp win  48% t_yr -0.92 yrs+ 9/21 | 2006-12 -15.3bp 2013-19 -20.1bp 2020-26 +19.6bp
+USO excl 10 worst and 10 best                  n   956 mean   -13.3bp med   -8.9bp win  47% t_yr -2.34 yrs+ 6/21 | 2006-12 -19.8bp 2013-19 -25.9bp 2020-26 +6.5bp
+USO winsorised 1/99                            n   976 mean   -14.7bp med   -8.9bp win  47% t_yr -2.49 yrs+ 6/21 | 2006-12 -20.6bp 2013-19 -24.4bp 2020-26 +0.7bp
+   winsorised(all days) weekday means: -12.9bp -5.0bp +6.5bp +8.8bp +4.1bp
+   weekday medians: -8.9bp +3.1bp +15.7bp +14.3bp +8.8bp
+   weekday mean by period (bp):
+Date        0     1     2     3     4
+Date                                 
+2006-12 -21.5 -12.5  16.1   4.6   2.8
+2013-19 -22.4  -5.8   5.9   1.3   2.3
+2020-26  -8.2  -0.7  -4.9  29.2  11.8
+   shuffle within week x1000: P(Monday mean <= actual -17.3bp) = 0.004; P(any weekday that bad) = 0.021; P(t_yr <= -2.25) = 0.006
+BNO by year: 2010:28.0/+44 2011:46.0/-19 2012:47.0/-16 2013:48.0/-4 2014:48.0/-50 2015:48.0/-107 2016:46.0/-32 2017:46.0/-12 2018:48.0/+12 2019:48.0/+5 2020:48.0/-90 2021:47.0/+28 2022:45.0/-2 2023:45.0/+22 2024:48.0/+17 2025:48.0/+0 2026:47.0/-2
+BNO last 5y (2022-26)                          n   234 mean    +7.9bp med  +24.7bp win  54% t_yr +1.19 yrs+ 4/6 | 2020-26 +7.9bp
+BNO last 2y                                    n    97 mean    -0.1bp med  +47.4bp win  57% t_yr +0.93 yrs+ 2/3 | 2020-26 -0.1bp
+   10 worst: [('2020-03-09', -21.9), ('2020-03-16', -13.9), ('2026-03-23', -9.5), ('2022-03-28', -8.3), ('2020-04-27', -8.3), ('2015-07-06', -8.1), ('2026-11-02', -7.6), ('2025-06-23', -7.5), ('2026-07-27', -7.3), ('2022-05-09', -7.0)]
+BNO excl 10 worst                              n   771 mean    -0.9bp med   -6.6bp win  47% t_yr +0.06 yrs+ 10/17 | 2006-12 -3.1bp 2013-19 -24.5bp 2020-26 +24.4bp
+BNO excl 10 worst and 10 best                  n   761 mean   -11.0bp med  -10.4bp win  46% t_yr -1.13 yrs+ 8/17 | 2006-12 -3.1bp 2013-19 -30.6bp 2020-26 +6.5bp
+BNO winsorised 1/99                            n   781 mean   -12.1bp med  -10.4bp win  46% t_yr -1.26 yrs+ 6/17 | 2006-12 -3.1bp 2013-19 -28.7bp 2020-26 +1.3bp
+   winsorised(all days) weekday means: -10.4bp +2.4bp +6.6bp +9.9bp +14.2bp
+   weekday medians: -10.4bp +5.6bp +13.7bp +14.3bp +14.9bp
+   weekday mean by period (bp):
+Date        0     1     2     3     4
+Date                                 
+2006-12  -3.1  20.7  15.0  -3.2  12.5
+2013-19 -26.9  -5.6   9.9   2.3   8.3
+2020-26  -4.2   0.1  -0.9  28.0  23.3
+   shuffle within week x1000: P(Monday mean <= actual -13.6bp) = 0.001; P(any weekday that bad) = 0.019; P(t_yr <= -1.26) = 0.012
+
+=== 5 holidays / first trading day of week
+USO first trading day of week                  n  1078 mean   -18.6bp med   -8.9bp win  47% t_yr -2.39 yrs+ 6/21 | 2006-12 -20.0bp 2013-19 -23.6bp 2020-26 -12.3bp
+USO   of which not Monday                      n   102 mean   -30.9bp med   -0.7bp win  48% t_yr -1.69 yrs+ 8/21 | 2006-12 -5.1bp 2013-19 -36.1bp 2020-26 -49.8bp
+USO ordinary Tuesdays (Mon traded)             n   966 mean    -4.1bp med   +4.8bp win  51% t_yr -0.68 yrs+ 8/21 | 2006-12 -14.6bp 2013-19 -2.7bp 2020-26 +4.7bp
+BNO first trading day of week                  n   865 mean   -13.2bp med   -9.4bp win  46% t_yr -1.25 yrs+ 8/17 | 2006-12 +7.5bp 2013-19 -27.3bp 2020-26 -6.9bp
+BNO   of which not Monday                      n    84 mean    -9.4bp med   +4.6bp win  50% t_yr -0.55 yrs+ 7/17 | 2006-12 +93.0bp 2013-19 -31.4bp 2020-26 -31.9bp
+BNO ordinary Tuesdays (Mon traded)             n   774 mean    +2.0bp med   +5.6bp win  51% t_yr +0.21 yrs+ 7/17 | 2006-12 +11.2bp 2013-19 -3.0bp 2020-26 +3.7bp
+WTI first trading day of week                  n  1078 mean   -12.2bp med   -2.1bp win  49% t_yr -1.31 yrs+ 11/21 | 2006-12 +1.8bp 2013-19 -17.8bp 2020-26 -20.1bp
+WTI   of which not Monday                      n   104 mean   -34.7bp med   -1.9bp win  48% t_yr -1.01 yrs+ 9/21 | 2006-12 +54.7bp 2013-19 -29.4bp 2020-26 -119.4bp
+WTI ordinary Tuesdays (Mon traded)             n   965 mean    -2.5bp med   +3.6bp win  51% t_yr -0.32 yrs+ 10/21 | 2006-12 -14.8bp 2013-19 -0.3bp 2020-26 +7.1bp
+
+=== 6 gold
+from 2004-11-01
+GLD close->open                                n  5556 mean    +4.2bp med   +5.0bp win  53% t_yr +2.79 yrs+ 17/23 | 2006-12 +6.1bp 2013-19 +0.1bp 2020-26 +6.2bp
+GLD open->close                                n  5557 mean    +0.0bp med   +0.7bp win  50% t_yr +0.32 yrs+ 12/23 | 2006-12 +1.1bp 2013-19 -0.4bp 2020-26 -0.7bp
+GLD close->close                               n  5556 mean    +4.3bp med   +5.7bp win  53% t_yr +2.71 yrs+ 16/23 | 2006-12 +7.2bp 2013-19 -0.3bp 2020-26 +5.5bp
+from 2006-05-01
+GLD close->open                                n  5194 mean    +4.2bp med   +4.9bp win  53% t_yr +3.29 yrs+ 16/21 | 2006-12 +6.4bp 2013-19 +0.1bp 2020-26 +6.2bp
+GLD open->close                                n  5194 mean    -0.4bp med   +0.0bp win  50% t_yr -0.70 yrs+ 10/21 | 2006-12 -0.1bp 2013-19 -0.4bp 2020-26 -0.7bp
+GLD close->close                               n  5194 mean    +3.8bp med   +5.5bp win  53% t_yr +2.42 yrs+ 14/21 | 2006-12 +6.4bp 2013-19 -0.3bp 2020-26 +5.5bp
+GLD overnight net 1bp                          n  5194 mean    +3.2bp med   +3.9bp win  53% t_yr +2.51 yrs+ 15/21 | 2006-12 +5.4bp 2013-19 -0.9bp 2020-26 +5.2bp
+     per year +7.9% yrs+ 15/21 maxDD -55.4% | buy&hold per yr +9.4%
+GLD overnight net 2bp                          n  5194 mean    +2.2bp med   +2.9bp win  52% t_yr +1.74 yrs+ 13/21 | 2006-12 +4.4bp 2013-19 -1.9bp 2020-26 +4.2bp
+     per year +5.4% yrs+ 13/21 maxDD -66.2% | buy&hold per yr +9.4%
+   overnight by year (bp): 2006:+8.4 2007:+8.7 2008:+6.2 2009:+8.0 2010:+8.3 2011:+6.4 2012:-0.6 2013:-10.6 2014:-0.8 2015:-3.2 2016:+7.1 2017:+1.2 2018:+1.9 2019:+5.0 2020:+11.3 2021:+1.0 2022:-2.1 2023:+4.2 2024:+9.8 2025:+16.3 2026:+2.9
+   night by weekday: +2.5bp +3.5bp +6.8bp +2.4bp +5.5bp
+   GLD adj==close always? True | open==prev close share 0.007
