@@ -168,5 +168,8 @@ if __name__ == "__main__":
             try: step(ig, S, pair, epic)
             except Exception as e: log(pair, "step error", type(e).__name__, str(e)[:200])
             time.sleep(2)
+        for nm_, ep_ in (("GOLD", "CS.D.USCGC.TODAY.IP"),):   # quotes only, no orders: IG's gold spread through the evening reopen and Asian hours (doc 412 paper ledger)
+            try: b_, o_, s_, _ = quote(ig, ep_); wquote(nm_, b_, o_, s_)
+            except Exception as e: log(nm_, "quote error", str(e)[:100])
         save_state(S); h = now(); hm = h.hour * 60 + h.minute; time.sleep(55 if 21 * 60 + 40 <= hm <= 23 * 60 + 20 else 290)
     save_state(S); log("session end")
