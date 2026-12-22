@@ -44,7 +44,7 @@ for cls, mk in CL.items():
     for m in mk:
         if m not in SHOW: continue
         x = Z[Z.mkt == m].iloc[-1]; k = tab.get(x.state)
-        out.append(f"| {NAME[m]} | {Z[Z.mkt == m].index[-1].date()} | {x.close:,.4g} | {x.state} (RSI {x.rsi:.0f}, {100*(x.close/x.ma-1):+.1f}% v 200-day) | " + (f"{k['next5']:+.2f}% | {k['ordinary5']:+.2f}% | {k['up_pct']:.0f}% | {k['dates']} | {k['label']}{' (t %+.1f)' % k['t'] if k['label'] != 'NO EDGE' else ''} |" if k else "never seen | | | | |"))
+        out.append(f"| {NAME[m]} | {Z[Z.mkt == m].index[-1].date()} | {(format(x.close, ',.0f') if x.close >= 1000 else format(x.close, '.4g'))} | {x.state} (RSI {x.rsi:.0f}, {100*(x.close/x.ma-1):+.1f}% v 200-day) | " + (f"{k['next5']:+.2f}% | {k['ordinary5']:+.2f}% | {k['up_pct']:.0f}% | {k['dates']} | {k['label']}{' (t %+.1f)' % k['t'] if k['label'] != 'NO EDGE' else ''} |" if k else "never seen | | | | |"))
         now.append(dict(market=NAME[m], state=x.state, **({a: k[a] for a in ("next5", "ordinary5", "up_pct", "dates", "t", "label")} if k else {})))
     good = sorted([v for v in tab.values() if v["label"] != "NO EDGE"], key=lambda v: -abs(v["t"]))
     out += ["", "States with an edge in this class: " + ("; ".join(f"{v['state']} {v['edge']:+.2f}% ({v['label'].lower()}, t {v['t']:+.1f}, {v['dates']} dates)" for v in good) if good else "none"), ""]

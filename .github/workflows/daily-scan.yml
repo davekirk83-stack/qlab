@@ -25,6 +25,7 @@ jobs:
         run: |
           python src/research/predict_build3.py
           python src/badweek_state.py || true
+          python src/daily_read.py || true
       - name: Commit
         run: |
           git config user.name "daily-scan"; git config user.email "daily-scan@users.noreply.github.com"
