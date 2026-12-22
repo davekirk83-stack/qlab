@@ -1,0 +1,30 @@
+LOW50 delay 0 all 16      2087 trades avg  +11.3bp win 53% | +0.55%/yr | 2000-09 +9bp +0.5%/yr | 2010-17 +66bp +2.7%/yr | 2018-26 -35bp -1.5%/yr
+      worst fall: their measure (monthly sums of trades by entry month, avg per market) -20.2% | daily marked, added -24.1% (2018-09-03 to 2020-03-23) | daily marked, compounded -22.1%
+LOW50 delay 0 S&P+Nasdaq   247 trades avg  +40.9bp win 53% | +1.88%/yr | 2000-09 +33bp +2.3%/yr | 2010-17 +96bp +2.6%/yr | 2018-26 +19bp +0.8%/yr
+      worst fall: their measure (monthly sums of trades by entry month, avg per market) -14.9% | daily marked, added -20.6% (2004-08-02 to 2008-10-10) | daily marked, compounded -20.0%
+      SPX: 120 trades, sum +59%, worst fall daily added -20.2% (2020-03-10 to 2020-03-23), compounded -19.8% (2020-03-10 to 2020-03-23); time in market 9%
+      NDX: 127 trades, sum +42%, worst fall daily added -37.9% (2001-01-03 to 2001-09-21), compounded -33.7% (2001-01-03 to 2002-07-02); time in market 9%
+LOW50 delay 1 all 16      2087 trades avg  +22.9bp win 53% | +1.11%/yr | 2000-09 -3bp -0.2%/yr | 2010-17 +77bp +3.1%/yr | 2018-26 +9bp +0.4%/yr
+      worst fall: their measure (monthly sums of trades by entry month, avg per market) -15.1% | daily marked, added -27.2% (2007-11-14 to 2008-10-27) | daily marked, compounded -24.8%
+LOW50 delay 1 S&P+Nasdaq   247 trades avg  +45.6bp win 52% | +2.10%/yr | 2000-09 -18bp -1.2%/yr | 2010-17 +125bp +3.3%/yr | 2018-26 +101bp +4.2%/yr
+      worst fall: their measure (monthly sums of trades by entry month, avg per market) -27.3% | daily marked, added -35.6% (2008-03-11 to 2008-10-27) | daily marked, compounded -31.6%
+      SPX: 120 trades, sum +40%, worst fall daily added -41.5% (2000-11-27 to 2008-10-27), compounded -37.4% (2000-11-27 to 2008-10-27); time in market 9%
+      NDX: 127 trades, sum +73%, worst fall daily added -49.0% (2008-03-05 to 2009-03-09), compounded -41.4% (2008-03-05 to 2009-03-09); time in market 9%
+
+IBS delay 0 all 16     13005 trades avg   +4.4bp win 63% | +1.32%/yr | 2000-09 +5bp +1.6%/yr | 2010-17 +6bp +1.7%/yr | 2018-26 +2bp +0.7%/yr
+      worst fall: their measure (monthly sums of trades by entry month, avg per market) -35.2% | daily marked, added -37.2% (2000-11-07 to 2003-03-12) | daily marked, compounded -32.0%
+IBS delay 0 S&P+Nasdaq  1634 trades avg  +28.4bp win 67% | +8.63%/yr | 2000-09 +18bp +6.3%/yr | 2010-17 +25bp +6.0%/yr | 2018-26 +43bp +13.4%/yr
+      worst fall: their measure (monthly sums of trades by entry month, avg per market) -49.5% | daily marked, added -54.4% (2000-10-19 to 2002-10-09) | daily marked, compounded -45.9%
+      SPX: 810 trades, sum +158%, worst fall daily added -48.7% (2001-01-03 to 2002-10-09), compounded -40.4% (2000-10-27 to 2002-10-09); time in market 37%
+      NDX: 824 trades, sum +306%, worst fall daily added -61.6% (2000-01-03 to 2002-09-23), compounded -53.8% (2000-01-03 to 2002-10-07); time in market 38%
+IBS delay 1 all 16     12611 trades avg   +6.0bp win 67% | +1.77%/yr | 2000-09 +2bp +0.7%/yr | 2010-17 +11bp +2.9%/yr | 2018-26 +6bp +1.7%/yr
+      worst fall: their measure (monthly sums of trades by entry month, avg per market) -25.2% | daily marked, added -33.2% (2014-06-11 to 2020-03-18) | daily marked, compounded -29.2%
+IBS delay 1 S&P+Nasdaq  1583 trades avg  +24.4bp win 71% | +7.18%/yr | 2000-09 +20bp +6.7%/yr | 2010-17 +28bp +6.6%/yr | 2018-26 +27bp +8.2%/yr
+      worst fall: their measure (monthly sums of trades by entry month, avg per market) -34.0% | daily marked, added -36.7% (2001-01-29 to 2001-09-21) | daily marked, compounded -34.1%
+      SPX: 780 trades, sum +153%, worst fall daily added -39.9% (2002-05-23 to 2003-04-09), compounded -34.1% (2002-05-23 to 2003-04-09); time in market 31%
+      NDX: 803 trades, sum +233%, worst fall daily added -58.8% (2001-03-22 to 2001-09-21), compounded -47.0% (2001-01-29 to 2001-09-21); time in market 31%
+
+LOW50 all 16: delay1 minus delay0 per year: mean +0.56%/yr, t +1.14, delay1 better in 17/27 years; by period 2000-09:-0.63 2010-17:+0.49 2018-26:+1.95
+LOW50 S&P+Nasdaq: delay1 minus delay0 per year: mean +0.24%/yr, t +0.16, delay1 better in 16/25 years; by period 2000-09:-3.15 2010-17:+1.17 2018-26:+3.38
+IBS all 16: delay1 minus delay0 per year: mean +0.45%/yr, t +0.55, delay1 better in 11/27 years; by period 2000-09:-0.80 2010-17:+1.39 2018-26:+1.00
+IBS S&P+Nasdaq: delay1 minus delay0 per year: mean -1.44%/yr, t -0.86, delay1 better in 12/27 years; by period 2000-09:+0.35 2010-17:+0.61 2018-26:-5.25

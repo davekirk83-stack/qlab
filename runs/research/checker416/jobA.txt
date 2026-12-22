@@ -1,0 +1,39 @@
+D1F REPLICA resting, first 15m of each bar ignored (theirs) n  701 total  +24.6% mean  +3.5bp worst stretch  -5.1% yrs+ 11/15 exits {'mid': 587, 'stop': 114}
+D1F REPLICA approx pulled (normal spread), 15m ignored     n  699 total  +28.9% mean  +4.1bp worst stretch  -4.4% yrs+ 11/15 exits {'mid': 591, 'stop': 108}
+D1F A resting, measured spread, every minute               n  704 total  +22.8% mean  +3.2bp worst stretch  -5.5% yrs+ 11/15 exits {'mid': 588, 'stop': 116}
+D1F B claimed approx: window judged on normal spread       n  702 total  +27.3% mean  +3.9bp worst stretch  -4.6% yrs+ 11/15 exits {'mid': 592, 'stop': 110}
+D1F C faithful: stop off 16:35-18:00, limit resting        n  702 total  +27.3% mean  +3.9bp worst stretch  -4.5% yrs+ 11/15 exits {'mid': 593, 'stop': 109}
+D1F D faithful: stop AND limit off 16:35-18:00             n  702 total  +26.4% mean  +3.8bp worst stretch  -4.9% yrs+ 11/15 exits {'mid': 592, 'stop': 110}
+D1F E no rollover widening at all (1.5 always) reference   n  701 total  +30.2% mean  +4.3bp worst stretch  -4.4% yrs+ 11/15 exits {'mid': 593, 'stop': 108}
+
+D1F: stop-outs with stop resting = 116; of these inside 16:35-18:00 NY = 18 (16:35-16:40 0, 16:40-16:50 3, 16:50-18:00 15); in 18:00-18:45 = 2
+   matched in faithful run: 18 of 18; resting avg -76.7bp sum -13.80%  ->  stop off avg -53.0bp sum -9.55%
+      recovered to target                            6 trades, avg   -10.9bp (was   -81.3bp resting), worst -45bp
+      stopped at 18:00 reinstatement/within 100m     4 trades, avg   -74.3bp (was   -74.7bp resting), worst -95bp
+      stopped later                                  8 trades, avg   -74.0bp (was   -74.2bp resting), worst -112bp
+   wd of those: Sun-reopen/Fri 1
+   faithful run stops: 109; exits worse than stop level by >1pt: 0, avg slip on those +nanbp, worst -0.5bp
+   A by year: 2012:-1.3 2013:-1.0 2014:+4.6 2015:+1.9 2016:+1.8 2017:+0.4 2018:+1.2 2019:+2.0 2020:-2.9 2021:+0.6 2022:+3.8 2023:+7.6 2024:-0.3 2025:+3.1 2026:+1.1
+   B by year: 2012:-0.4 2013:-0.9 2014:+4.7 2015:+2.6 2016:+1.8 2017:+0.4 2018:+1.2 2019:+2.0 2020:-2.9 2021:+2.1 2022:+3.8 2023:+8.7 2024:-0.3 2025:+3.2 2026:+1.1
+   C by year: 2012:-0.6 2013:-1.0 2014:+4.6 2015:+2.5 2016:+1.8 2017:+0.4 2018:+1.2 2019:+2.9 2020:-2.9 2021:+1.9 2022:+3.8 2023:+8.7 2024:-0.3 2025:+3.1 2026:+1.1
+   D by year: 2012:-0.6 2013:-0.9 2014:+4.6 2015:+2.5 2016:+0.8 2017:+0.4 2018:+1.2 2019:+2.9 2020:-2.9 2021:+1.9 2022:+3.8 2023:+8.7 2024:-0.3 2025:+3.1 2026:+1.1
+
+D1 REPLICA resting, first 15m of each bar ignored (theirs) n 1137 total  +18.9% mean  +1.7bp worst stretch  -6.7% yrs+ 8/15 exits {'mid': 929, 'stop': 207, 'time': 1}
+D1 REPLICA approx pulled (normal spread), 15m ignored      n 1127 total  +27.0% mean  +2.4bp worst stretch  -6.4% yrs+ 10/15 exits {'mid': 931, 'stop': 195, 'time': 1}
+D1 A resting, measured spread, every minute                n 1140 total  +18.6% mean  +1.6bp worst stretch  -8.3% yrs+ 8/15 exits {'mid': 931, 'stop': 208, 'time': 1}
+D1 B claimed approx: window judged on normal spread        n 1130 total  +26.6% mean  +2.4bp worst stretch  -7.0% yrs+ 10/15 exits {'mid': 933, 'stop': 196, 'time': 1}
+D1 C faithful: stop off 16:35-18:00, limit resting         n 1129 total  +25.2% mean  +2.2bp worst stretch  -7.1% yrs+ 10/15 exits {'mid': 933, 'stop': 195, 'time': 1}
+D1 D faithful: stop AND limit off 16:35-18:00              n 1129 total  +24.1% mean  +2.1bp worst stretch  -8.1% yrs+ 10/15 exits {'mid': 932, 'stop': 196, 'time': 1}
+D1 E no rollover widening at all (1.5 always) reference    n 1126 total  +31.1% mean  +2.8bp worst stretch  -6.4% yrs+ 10/15 exits {'mid': 933, 'stop': 192, 'time': 1}
+
+D1: stop-outs with stop resting = 208; of these inside 16:35-18:00 NY = 31 (16:35-16:40 0, 16:40-16:50 3, 16:50-18:00 28); in 18:00-18:45 = 2
+   matched in faithful run: 31 of 31; resting avg -77.8bp sum -24.13%  ->  stop off avg -52.8bp sum -16.38%
+      recovered to target                           11 trades, avg   -10.7bp (was   -80.4bp resting), worst -45bp
+      stopped at 18:00 reinstatement/within 100m     6 trades, avg   -73.2bp (was   -73.8bp resting), worst -95bp
+      stopped later                                 14 trades, avg   -77.2bp (was   -77.6bp resting), worst -112bp
+   wd of those: Sun-reopen/Fri 7
+   faithful run stops: 195; exits worse than stop level by >1pt: 0, avg slip on those +nanbp, worst -0.5bp
+   A by year: 2012:-0.4 2013:-0.9 2014:+5.2 2015:-0.2 2016:-1.9 2017:+0.2 2018:-0.3 2019:+1.3 2020:-2.2 2021:+0.4 2022:+6.1 2023:+7.8 2024:-1.3 2025:+0.6 2026:+4.1
+   B by year: 2012:+0.7 2013:-0.6 2014:+5.3 2015:+0.5 2016:-1.3 2017:+0.2 2018:-0.2 2019:+1.6 2020:-1.2 2021:+2.6 2022:+6.1 2023:+8.5 2024:-1.3 2025:+1.7 2026:+4.2
+   C by year: 2012:+0.3 2013:-0.7 2014:+5.2 2015:+0.2 2016:-1.3 2017:+0.2 2018:-0.2 2019:+1.6 2020:-1.2 2021:+2.3 2022:+6.1 2023:+8.5 2024:-1.3 2025:+1.7 2026:+4.0
+   D by year: 2012:+0.3 2013:-0.6 2014:+5.2 2015:+0.2 2016:-2.3 2017:+0.2 2018:-0.2 2019:+1.6 2020:-1.2 2021:+2.3 2022:+6.1 2023:+8.5 2024:-1.3 2025:+1.7 2026:+3.8

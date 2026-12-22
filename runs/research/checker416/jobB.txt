@@ -1,0 +1,41 @@
+US share files used 501; member stock-days 1,792,309; 2005-10-17 to 2026-12-11; years 22
+coverage: membership tickers ever 1209, with a price file 492; names per day by year: 2005:215 2006:221 2007:230 2008:239 2009:258 2010:266 2011:272 2012:280 2013:290 2014:297 2015:306 2016:325 2017:344 2018:356 2019:368 2020:391 2021:404 2022:416 2023:433 2024:448 2025:466 2026:485
+tickers that LEFT the index: 737 in membership file, 31 have price data  (missing leavers = survivorship gap)
+
+== HIGH50: n 193,794 (10.8% of days) ==
+  raw 5d, entered next close                   mean +0.065 v all +0.290 | median +0.161 v all +0.334 | years in claimed direction: mean 22/22, median 22/22 | t across years -8.4 | last 5y gap -0.233
+  minus S&P 500 same 5 days                    mean -0.003 v all +0.075 | median -0.010 v all +0.024 | years in claimed direction: mean 16/22, median 13/22 | t across years -3.0 | last 5y gap +0.016
+  minus same-day average of all member shares  mean -0.079 v all +0.000 | median -0.072 v all -0.035 | years in claimed direction: mean 18/22, median 15/22 | t across years -4.0 | last 5y gap -0.051
+  volatility-scaled (5d move / 60d vol)        mean +0.025 v all +0.071 | median +0.050 v all +0.095 | years in claimed direction: mean 22/22, median 22/22 | t across years -8.8 | last 5y gap -0.049
+  share volatility on signal days: median 60d daily vol 1.43% v all 1.57%; up-rate 52.5% v 54.3%
+
+== RUN: n 273,587 (15.3% of days) ==
+  raw 5d, entered next close                   mean +0.110 v all +0.290 | median +0.207 v all +0.334 | years in claimed direction: mean 22/22, median 20/22 | t across years -5.8 | last 5y gap -0.142
+  minus S&P 500 same 5 days                    mean +0.001 v all +0.075 | median +0.002 v all +0.024 | years in claimed direction: mean 16/22, median 15/22 | t across years -3.0 | last 5y gap -0.006
+  minus same-day average of all member shares  mean -0.073 v all +0.000 | median -0.062 v all -0.035 | years in claimed direction: mean 18/22, median 15/22 | t across years -3.2 | last 5y gap -0.052
+  volatility-scaled (5d move / 60d vol)        mean +0.038 v all +0.071 | median +0.061 v all +0.095 | years in claimed direction: mean 20/22, median 20/22 | t across years -5.5 | last 5y gap -0.031
+  share volatility on signal days: median 60d daily vol 1.53% v all 1.57%; up-rate 52.9% v 54.3%
+
+== DIP: n 201,081 (11.2% of days) ==
+  raw 5d, entered next close                   mean +0.484 v all +0.290 | median +0.467 v all +0.334 | years in claimed direction: mean 17/22, median 17/22 | t across years +4.5 | last 5y gap +0.209
+  minus S&P 500 same 5 days                    mean +0.128 v all +0.075 | median +0.038 v all +0.024 | years in claimed direction: mean 18/22, median 13/22 | t across years +3.2 | last 5y gap -0.007
+  minus same-day average of all member shares  mean +0.069 v all +0.000 | median -0.011 v all -0.035 | years in claimed direction: mean 18/22, median 15/22 | t across years +3.4 | last 5y gap +0.055
+  volatility-scaled (5d move / 60d vol)        mean +0.111 v all +0.071 | median +0.133 v all +0.095 | years in claimed direction: mean 16/22, median 16/22 | t across years +3.6 | last 5y gap +0.049
+  share volatility on signal days: median 60d daily vol 1.60% v all 1.57%; up-rate 55.5% v 54.3%
+
+== is the all-days average inflated by crash rebounds? ==
+  S&P above 200-day: all +0.247 (median +0.286) | HIGH50 +0.080 (med +0.165, n 175,502) | RUN +0.141 (med +0.209) | DIP +0.389 (med +0.381)
+  S&P below 200-day: all +0.450 (median +0.605) | HIGH50 -0.078 (med +0.107, n 18,292) | RUN -0.059 (med +0.197) | DIP +0.735 (med +0.832)
+  winsorised 1%/99%: all +0.282 HIGH50 +0.061 RUN +0.107 DIP +0.462
+  by volatility third (60d vol ranked within the day): low: all +0.217 HIGH50 +0.065 RUN +0.116 | mid: all +0.282 HIGH50 +0.056 RUN +0.119 | high: all +0.371 HIGH50 +0.074 RUN +0.094
+
+== practical use as a filter (longs in names above their 200-day; 5 days, entered next close; cost not included) ==
+  all trend-up days            n 1,178,864 raw +0.227 med +0.295 | v S&P +0.040 (years below zero 4/22) | v same-day shares -0.022 | win 54.2%
+  overbought: RUN or HIGH50    n   273,421 raw +0.121 med +0.203 | v S&P +0.017 (years below zero 9/22) | v same-day shares -0.058 | win 53.1%
+  not overbought               n   905,443 raw +0.258 med +0.326 | v S&P +0.047 (years below zero 4/22) | v same-day shares -0.011 | win 54.6%
+  RUN only                     n   214,690 raw +0.141 med +0.216 | v S&P +0.028 (years below zero 10/22) | v same-day shares -0.048 | win 53.3%
+  HIGH50 only                  n   181,845 raw +0.078 med +0.171 | v S&P +0.004 (years below zero 11/22) | v same-day shares -0.072 | win 52.7%
+  pullback RSI2<10             n    99,389 raw +0.390 med +0.410 | v S&P +0.060 (years below zero 5/22) | v same-day shares +0.019 | win 55.5%
+  not-overbought minus overbought, raw: +0.138% per 5-day trade; positive in 19/22 years; relative to S&P: +0.030; within-day: +0.047
+  same-close entry instead of next close (HIGH50): +0.030 v all +0.289; day after the signal alone: -0.020 v all +0.059
+  shorting it: HIGH50 raw 5d mean +0.065 is still above zero - no short; typical share round-trip cost 0.05-0.10% is the size of the whole gap v S&P (-0.003)
