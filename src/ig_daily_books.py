@@ -64,7 +64,7 @@ BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"],
          "ONF": ["NQ"],   # ONF = overnight hold after a fear day (doc 284; QQQ was the strongest): DEMO ONLY
          "IBS": ["NQ", "US500"],   # IBS < 0.2 (doc 306, published; checker 3 Dec: no look-ahead, NQ t 3.9, hold-out 2016-26 t 4.9): LIVE from 4 Dec (doc 346, config/live_pot.json) and on demo
          "BBD": IDX,   # BBD = equity-index Bollinger dip book (doc 295: 10 indices +3.5%/yr on ~17% exposure, 10/10 markets up, checker passed 30 Nov): DEMO ONLY
-         "TT": ["NQ", "US500"],    # TT = Turnaround Tuesday alone (docs 306, 337: the distinct part of the Connors stack; NQ 2016-26 +5.0%/yr, DD -8.7%): on demo; LIVE on US 500 only at minimum stake from 10 Dec (doc 369/371, config book_markets)
+         "TT": ["NQ", "US500"] + ([] if LIVE else ["WALLST", "DAX", "FTSE"]),    # DEMO ONLY extra markets (doc 411/416, 22 Dec): Turnaround Tuesday on these three only while the index is below its own 200-day (all 16 indices 2000-26: +25bp a trade below, +0bp above). TT = Turnaround Tuesday alone (docs 306, 337: the distinct part of the Connors stack; NQ 2016-26 +5.0%/yr, DD -8.7%): on demo; LIVE on US 500 only at minimum stake from 10 Dec (doc 369/371, config book_markets)
          "CON": ["NQ", "US500"],   # CON = Connors stack, one position while any of five published dip sleeves is on (docs 313, 337): on demo; LIVE on US 500 only at minimum stake from 10 Dec (doc 369/371)
          "S3": IDX}   # S3 = RSI(2) pullback in DK v2's context (docs 279-281, DK 27 Nov "creation mode"): DEMO ONLY until the promotion rule is met
 if LIVE: BOOKS = {k: v for k, v in BOOKS.items() if k in L.engines("daily")}   # live books listed in config/live_pot.json (DK-approved)
@@ -464,6 +464,7 @@ def tt_close(ig, s, name, epic, d, k, mid, day):
         if p["days"] >= 1: close_pos(ig, s, p, mid, "next close", day.date())
     sig = bool(d.index[-1].dayofweek == 0 and d.close.iloc[-1] < d.close.iloc[-2]); log(f"TT {name}: {'down Monday -> ENTRY' if sig else 'no entry'}")
     if not sig or any(q["book"] == "TT" and q["market"] == name for q in s["pos"]): return
+    if name in ("WALLST", "DAX", "FTSE") and not bool(d.close.iloc[-1] < d.close.rolling(200).mean().iloc[-1]): log(f"TT {name}: above its 200-day - weak-market version only on this market (doc 411), no entry"); return
     sd = float(d.close.pct_change().rolling(14).std().iloc[-1]); atr_ig = d.atr.iloc[-1] / k
     f_ = fit(s, round(3 * sd * mid, 1), atr_ig, ig.min_size(epic), name)
     f_ = min_only("TT", f_, ig.min_size(epic))
