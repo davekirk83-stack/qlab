@@ -1,3 +1,5 @@
 Replay of src/ig_daily_books.py before/after the doc 426 demo change (Turnaround Tuesday double size after a bad week), 2 Jan 2024 - 18 Dec 2026.
 live (real config): byte-identical, 760 orders.   livebig (big pot, all live books trade): byte-identical.
-demo: 1,953 orders both; 56 differ, every one a Turnaround Tuesday open/close at exactly twice the size on a flagged Monday; flag logged 122 times, on 24.
+demo: 1,953 orders both; 56 differ. 48 are Turnaround Tuesday opens/closes at exactly twice the size on a flagged Monday. The other 8 (4 trades, US 500)
+are one stake-step larger (e.g. 0.04 -> 0.05): one flagged Monday where the doubling was capped, and three later trades sized off a slightly larger demo pot
+after the doubled wins. No order added, removed or moved. Flag logged 122 times, on 24.
