@@ -1,0 +1,7 @@
+Replay of src/ig_daily_books.py before/after the doc 428 change (Turnaround Tuesday takes a down Monday only after a bad week or a hard Monday),
+2 Jan 2024 - 18 Dec 2026. "Before" = the outputs saved in checker426/replay (same code as before this change).
+live (real config): 760 -> 694 orders. 35 Turnaround Tuesday trades removed (73 quiet Mondays skipped, 35 kept). Knock-on: two US Tech 100 trades by
+ another book now open on the Tuesday morning (18 Nov 2025, 25 Aug 2026) because the account is no longer holding the US 500 Tuesday trade, and one
+ FTSE trade (19 Nov 2025) no longer opens behind the first of them. Nothing else moves.
+livebig (big pot, all live books trade): 1,231 -> 1,161 orders: the same 35 trades removed, none added. No errors.
+demo: see numbers printed at commit time in doc 428a.

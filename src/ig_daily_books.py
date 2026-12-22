@@ -465,12 +465,17 @@ def tt_close(ig, s, name, epic, d, k, mid, day):
     sig = bool(d.index[-1].dayofweek == 0 and d.close.iloc[-1] < d.close.iloc[-2]); log(f"TT {name}: {'down Monday -> ENTRY' if sig else 'no entry'}")
     if not sig or any(q["book"] == "TT" and q["market"] == name for q in s["pos"]): return
     if name in ("WALLST", "DAX", "FTSE") and not bool(d.close.iloc[-1] < d.close.rolling(200).mean().iloc[-1]): log(f"TT {name}: above its 200-day - weak-market version only on this market (doc 411), no entry"); return
+    # LIVE AND DEMO from 22 Dec 2026 (doc 428; DK 22 Dec 12:32 Barbados "1 and 2 yes I'm happy with your suggestions"): take the trade only after a bad week
+    # (last completed Mon-Fri week closed down more than 2%) or a hard Monday (down more than 1%). The other down Mondays made nothing: S&P 500
+    # 1953-99 -0.08% a trade (851), US 500 2000-26 +0.01% (393); kept trades +0.48% (192). Checker 428: stands.
+    wk = d.close.iloc[:-1].resample("W-FRI").last().dropna(); bw = bool(len(wk) > 1 and wk.iloc[-1] / wk.iloc[-2] - 1 < -0.02); hard = bool(d.close.iloc[-1] / d.close.iloc[-2] - 1 < -0.01)
+    if not (bw or hard): log(f"TT {name}: quiet Monday (no bad week, down less than 1%) - skipped (doc 428)"); return
+    log(f"TT {name}: kept - {'bad week' if bw else ''}{' and ' if bw and hard else ''}{'hard Monday' if hard else ''}")
     sd = float(d.close.pct_change().rolling(14).std().iloc[-1]); atr_ig = d.atr.iloc[-1] / k
     f_ = fit(s, round(3 * sd * mid, 1), atr_ig, ig.min_size(epic), name)
     f_ = min_only("TT", f_, ig.min_size(epic))
-    bw = None
     if not LIVE:   # DEMO ONLY (doc 426): the Monday after a week that closed down more than 2% -> double size. S&P 500 + Nasdaq 2000-26: +0.80% a trade after such a week v +0.07% otherwise (checker 426). Live sizing unchanged; DK's decision.
-        wk = d.close.iloc[:-1].resample("W-FRI").last().dropna(); bw = bool(len(wk) > 1 and wk.iloc[-1] / wk.iloc[-2] - 1 < -0.02); log(f"TT {name}: bad-week flag {'ON -> double size (demo test, doc 426)' if bw else 'off'}")
+        log(f"TT {name}: bad-week flag {'ON -> double size (demo test, doc 426)' if bw else 'off'}")
         if f_ and bw: f_ = (round(f_[0] * 2, 2), f_[1] * 2, f_[2])
     if f_: sz, w, stp = f_; open_pos(ig, s, "TT", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp if LIVE else None, **({} if LIVE else {"extra": {"badweek": bw}}))
 
