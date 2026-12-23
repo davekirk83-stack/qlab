@@ -5762,3 +5762,11 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-12-19,peer earnings transfer,drift H=5,S&P500 shares,data_stocks,2006-2026,20bp rt,,,,,CLOSED lost money,"gross ~0, net -0.16%",389,src/research/peer_earnings_389.py
 2026-12-19,peer earnings transfer,own report day,S&P500 shares,data_stocks,2006-2026,20bp rt,,,,,CLOSED artifact,peers -1.2% on spike days whichever way leader moved,389,src/research/peer_earnings_389b.py
 2026-12-19,opex pin,SPX G50,SPX/NDX,data_daily,2000-2026,3bp,,,,,CLOSED lost money,"TRAIN -29bp t-3.1, TEST +2bp",389,src/research/opex_pin_389.py
+2026-12-23,spin-off drift,E1 12m,US shares,data_fund/wide_px,2009-2025,1% rt,88,,,,IN TESTING (money yes; unproven),abn mean +26% median +7.6%; ex-top3 +6%; TEST median +2%,443,src/research/spinoff_443.py
+2026-12-23,spin-off drift,E1 3m,US shares,data_fund/wide_px,2009-2025,1% rt,,,,,IN TESTING,see doc 443,443,src/research/spinoff_443.py
+2026-12-23,spin-off drift,E1 6m,US shares,data_fund/wide_px,2009-2025,1% rt,,,,,IN TESTING,see doc 443,443,src/research/spinoff_443.py
+2026-12-23,spin-off drift,E2 3m,US shares,data_fund/wide_px,2009-2025,1% rt,,,,,IN TESTING,see doc 443,443,src/research/spinoff_443.py
+2026-12-23,spin-off drift,E2 6m,US shares,data_fund/wide_px,2009-2025,1% rt,,,,,IN TESTING,see doc 443,443,src/research/spinoff_443.py
+2026-12-23,spin-off drift,E2 12m,US shares,data_fund/wide_px,2009-2025,1% rt,,,,,IN TESTING,see doc 443,443,src/research/spinoff_443.py
+2026-12-23,IPO lock-up expiry short,L5-L7,US new listings,data_fund/wide_px,2009-2024,1.5% rt+4%/yr,922,,,,CLOSED no timing edge,"TRAIN -0.4%, placebo L2-L4 larger",443,src/research/lockup_443b.py
+2026-12-23,new-listing fade short,L1-L13,US new listings,data_fund/wide_px,2009-2024,1.5% rt+4%/yr,1023,,,,CLOSED lost money in TRAIN; bubble-era only,"TRAIN -1.2%, TEST +15% all from 2020-22, squeezes >100% on 6% of trades",443,src/research/lockup_443b.py
