@@ -77,7 +77,7 @@ def step(ig, S, pair, epic):
     t = now().replace(tzinfo=None)
     # refresh bars when the newest stored bar's successor should have completed
     last = pd.Timestamp(st["bars"][-1]["t"]) if st["bars"] else None
-    if last is None or t >= last + pd.Timedelta(hours=8, minutes=1) or len(st["bars"]) < 45:
+    if (last is None or t >= last + pd.Timedelta(hours=8, minutes=1) or len(st["bars"]) < 45) and str(t) >= st.get("bars_blocked_until", ""):
         try:
             nb = fetch_bars(ig, epic, 60 if len(st["bars"]) < 45 else 4)
             have = {b["t"]: b for b in st["bars"]}
@@ -86,7 +86,9 @@ def step(ig, S, pair, epic):
             bars = [b for b in bars if pd.Timestamp(b["t"]) + pd.Timedelta(hours=4) <= t]   # completed bars only
             if bars and (not st["bars"] or bars[-1]["t"] != st["bars"][-1]["t"]): log(pair, "bars", len(bars), "last completed", bars[-1]["t"], "close", round(bars[-1]["close"], 1))
             st["bars"] = bars[-120:]
-        except Exception as e: log(pair, "bar fetch failed", str(e)[:150])
+        except Exception as e:
+            log(pair, "bar fetch failed", str(e)[:150])
+            if "allowance" in str(e): st["bars_blocked_until"] = str(t + pd.Timedelta(hours=6)); log(pair, "IG's weekly history allowance is used up - no more bar requests for 6 hours (each refused request counts against the rate limit; 23 Dec fix)")
     if len(st["bars"]) < 45: return
     ma, lo, hi, atr, adx = indicators(st["bars"]); i = len(st["bars"]) - 1; c = [b["close"] for b in st["bars"]]; bt = st["bars"][-1]["t"]
     age = (t - (pd.Timestamp(bt) + pd.Timedelta(hours=4))).total_seconds() / 60     # minutes since the last completed bar closed
