@@ -1,14 +1,18 @@
-14:33:36 job us_open; daily sub-book £503.71, open positions 5
-14:33:37 switch_account: error.switch.accountId-must-be-different
-14:33:38 REGIME: US 500 7349.2 below its 200-day 7382.5 — no new dip-book entries today
-14:33:39 US500: final close 2026-12-21 7349.2 RSI2 94.3 RSI4 77.3 5d 7142.9 200d 7382.5 ATR 133.3 | IG open 7304.1
-14:33:39 BBD US500: close 7349.2 lower band 6914.0 mean 7216.1 wild -> no entry
-14:33:39 REJECTED TPSS US500: ATTACHED_ORDER_LEVEL_ERROR
-14:33:39 NQ: final close 2026-12-21 27897.9 RSI2 95.1 RSI4 80.1 5d 27022.4 200d 28256.1 ATR 720.4 | IG open 27494.7
-14:33:39 BBD NQ: close 27897.9 lower band 25453.3 mean 26777.6 wild -> no entry
-14:33:39 SKIP TPSS NQ: already holding US500 (one US index at a time)
-14:33:40 WALLST: final close 2026-12-21 49799.8 RSI2 91.1 RSI4 68.3 5d 48795.6 200d 50840.2 ATR 781.4 | IG open 49757.5
-14:33:40 BBD WALLST: close 49799.8 lower band 47761.2 mean 49901.0 wild -> no entry
-14:33:40 SKIP TPSS WALLST: already holding US500 (one US index at a time)
-14:33:40 GOLD: final close 2026-12-21 3635.9 RSI2 24.2 RSI4 34.1 5d 3685.1 200d 4303.9 ATR 115.0 | IG open 3593.1
-14:33:40 done; book £503.71, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('CON', 'NQ', 0.01), ('TT', 'NQ', 0.01)]
+14:33:02 job us_open; daily sub-book £502.15, open positions 6
+14:33:03 switch_account: error.switch.accountId-must-be-different
+14:33:04 US500: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-21
+14:33:04 REGIME: US 500 7349.2 below its 200-day 7382.5 — no new dip-book entries today
+14:33:05 US500: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-21
+14:33:05 US500: final close 2026-12-21 7349.2 RSI2 94.3 RSI4 77.3 5d 7142.9 200d 7382.5 ATR 133.3 | IG open 7316.6
+14:33:05 BBD US500: close 7349.2 lower band 6914.0 mean 7216.1 wild -> no entry
+14:33:05 REJECTED TPSS US500: ATTACHED_ORDER_LEVEL_ERROR
+14:33:06 NQ: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-21
+14:33:06 NQ: final close 2026-12-21 27897.9 RSI2 95.1 RSI4 80.1 5d 27022.4 200d 28256.1 ATR 720.4 | IG open 27496.0
+14:33:06 BBD NQ: close 27897.9 lower band 25453.3 mean 26777.6 wild -> no entry
+14:33:06 SKIP TPSS NQ: already holding US500 (one US index at a time)
+14:33:06 WALLST: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-21
+14:33:06 WALLST: final close 2026-12-21 49799.8 RSI2 91.1 RSI4 68.3 5d 48795.6 200d 50840.2 ATR 781.4 | IG open 49884.8
+14:33:06 BBD WALLST: close 49799.8 lower band 47761.2 mean 49901.0 wild -> no entry
+14:33:06 SKIP TPSS WALLST: already holding US500 (one US index at a time)
+14:33:07 GOLD: final close 2026-12-22 3607.3 RSI2 16.0 RSI4 29.2 5d 3658.9 200d 4296.4 ATR 109.4 | IG open 3588.1
+14:33:07 done; book £502.15, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04)]
