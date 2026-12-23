@@ -47,7 +47,12 @@ idx = adj.index
 def win_ret(t_i, h):
     if t_i + h >= len(idx): return None
     return adj.iloc[t_i + h] / adj.iloc[t_i] - 1
+_bc = {}
 def bench(t_i, h, exclude):
+    k = (t_i, h)
+    if k in _bc: return _bc[k]
+    _bc[k] = _bench(t_i, h, form10_tickers); return _bc[k]
+def _bench(t_i, h, exclude):
     r = win_ret(t_i, h)
     if r is None: return np.nan, np.nan
     ok = (raw.iloc[t_i] >= 2) & (dv.iloc[t_i] >= 2e6) & (hist.iloc[t_i] > 24) & r.notna()
@@ -61,7 +66,7 @@ def run(tickers, entry_off, h, label):
         if not (raw[tk].iloc[t0] >= 2 and dv[tk].iloc[t0] >= 2e6): continue
         r = win_ret(t0, h)
         if r is None or pd.isna(r[tk]): continue
-        bm, bmed = bench(t0, h, form10_tickers | set(tickers))
+        bm, bmed = bench(t0, h, None)
         rows.append(dict(tk=tk, entry=idx[t0], year=idx[t0].year, month=idx[t0].month, ret=r[tk] - COST, bm=bm,
                          ab=(r[tk] - COST) - bm))
     return pd.DataFrame(rows)
