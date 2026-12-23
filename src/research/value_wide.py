@@ -15,11 +15,17 @@ UNIVERSE each month-end Jun 2012 - Nov 2026: accounts filed and not over 18 mont
 LISTS within each band, equal weight, held one month: MAGIC best fifth (and best tenth); ACQ cheapest fifth; FSCORE 7-9 (v 0-3); COMBO = best 30% on
  MAGIC and FSCORE >= 6. A month's return above +200% is cut to +200% (bad-print guard). No dealing costs (reported: none; small and micro spreads are wide).
 SCORE as doc 419: list minus its band's universe, % a year, t on the monthly series, years ahead, 2012-18 and 2019-26, last five years; best minus worst.
+VERSION 2 (23 Dec 2026, after checker 438; same rules and pass mark, data faults corrected): only figures filed in US dollars (and share counts) are read, so
+ foreign filers reporting in other currencies drop out; a figure is used only if it was filed within 270 days of its period end (stops a restated figure
+ being picked up under an old year: the 0.7% look-ahead); the share count is the balance-sheet / cover-page count where the two agree within 5x, the
+ larger of the two then (multiple share classes), and where they differ by about 1,000 or 1,000,000 the one in single units; a market value more than 500
+ times total assets is scaled down by 1,000 (and under 1/2000 of assets scaled up); the $1 floor is applied to the price as it was quoted at the time
+ (before later splits); adjusted prices at or below zero are dropped; Exxon and four other S&P 500 names that had no price column are in.
 PASS (per band) = ahead by more than 2% a year with t above 2, ahead in both halves and over the last five years. Not final until rebuilt by the checker."""
 import glob, os, re, numpy as np, pandas as pd
 src = open("src/research/value_history_v2.py").read(); P = "data_fund/"; exec(src[src.index("FLOW = {"):src.index("def annual(t):")]); body = src[src.index("def annual(t):"):src.index("rows = []; mends")]
 def load_facts(t): return pd.read_csv(f"data_fund/{t}.csv.gz") if os.path.exists(f"data_fund/{t}.csv.gz") else pd.read_csv(f"data_fund/wide/{t}.csv.gz")
-exec(body.replace('d = pd.read_csv(f"{P}{t}.csv.gz")', 'd = load_facts(t)').replace('d = d[d.form.isin(["10-K", "10-K/A", "10-KT"])]', 'd = d[d.form.isin(["10-K", "10-K/A", "10-KT", "20-F", "20-F/A", "40-F"])]'))
+exec(body.replace('d = pd.read_csv(f"{P}{t}.csv.gz")', 'd = load_facts(t)').replace('d = d[d.form.isin(["10-K", "10-K/A", "10-KT"])]', 'd = d[d.form.isin(["10-K", "10-K/A", "10-KT", "20-F", "20-F/A", "40-F"])]; d = d[d.unit.isin(["USD", "shares"]) & ((d.filed - d.end).dt.days <= 270)]'))
 RAW = pd.read_csv("data_fund/wide_px/monthly_raw.csv.gz", index_col=0, parse_dates=True); ADJ = pd.read_csv("data_fund/wide_px/monthly_adj.csv.gz", index_col=0, parse_dates=True); DV = pd.read_csv("data_fund/wide_px/monthly_dollar_volume.csv.gz", index_col=0, parse_dates=True)
 SP = pd.read_csv("data_fund/wide_px/splits.csv", parse_dates=["date"]); mends = pd.date_range("2012-06-30", "2026-11-30", freq="ME"); rows = []; nt = 0; skipped = 0
 T = sorted(set(os.path.basename(f)[:-7] for f in glob.glob("data_fund/wide/*.csv.gz")) | (set(os.path.basename(f)[:-7] for f in glob.glob("data_fund/*.csv.gz")) & set(RAW.columns)))
@@ -30,12 +36,14 @@ for t in T:
     if A is None or len(A) < 2: continue
     A = A.assign(avail=pd.to_datetime(A.avail, errors="coerce").astype("datetime64[ns]")).dropna(subset=["avail"]).sort_values("avail")
     if len(A) < 2: continue
-    M = pd.DataFrame({"date": mends.astype("datetime64[ns]"), "px": RAW[t].reindex(mends).values, "dv": DV[t].reindex(mends).values}); am = ADJ[t].reindex(pd.date_range("2012-05-31", "2026-12-31", freq="ME")); M["ret1"] = (am.shift(-1) / am - 1).reindex(mends).values
+    M = pd.DataFrame({"date": mends.astype("datetime64[ns]"), "px": RAW[t].reindex(mends).values, "dv": DV[t].reindex(mends).values}); am = ADJ[t].reindex(pd.date_range("2012-05-31", "2026-12-31", freq="ME")); am = am.where(am > 0); M["ret1"] = (am.shift(-1) / am - 1).reindex(mends).values
     M = pd.merge_asof(M, A.reset_index(drop=True), left_on="date", right_on="avail") if True else None; M = M[M.avail.notna() & ((M.date - M.avail).dt.days <= 550) & M.px.notna()]
     if M.empty: continue
     spl = SP[SP.ticker == t].set_index("date").ratio; fac = M.avail.map(lambda e: float(spl[spl.index > e].prod()) if (spl.index > e).any() else 1.0)
-    q = M.shb / M.sh; sc = np.where(q.between(500, 2000), 1e3, np.where(q.between(5e5, 2e6), 1e6, 1.0)); M["mcap"] = M.shs * np.where(M.sh.notna(), sc, 1.0) * fac * M.px; M["ticker"] = t; rows.append(M); nt += 1
-Z = pd.concat(rows, ignore_index=True); Z = Z[(Z.mcap >= 5e7) & (Z.px >= 1) & (Z.dv >= 1e5)].dropna(subset=["ret1"]).reset_index(drop=True); Z["ret1"] = Z.ret1.clip(upper=2.0)
+    q = M.shb / M.sh; shares = np.where(q.isna(), M.shs, np.where(q > 5, M.shb, np.where(q < 0.2, M.sh, np.maximum(M.sh.fillna(0), M.shb.fillna(0))))); M["mcap"] = shares * fac * M.px
+    M.loc[M.mcap > 500 * M.ta, "mcap"] /= 1000; M.loc[(M.mcap > 0) & (M.mcap < M.ta / 2000), "mcap"] *= 1000
+    M["px_then"] = M.px * M.date.map(lambda e: float(spl[spl.index > e].prod()) if (spl.index > e).any() else 1.0); M["ticker"] = t; rows.append(M); nt += 1
+Z = pd.concat(rows, ignore_index=True); Z = Z[(Z.mcap >= 5e7) & (Z.px_then >= 1) & (Z.dv >= 1e5) & (Z.ret1 > -1)].dropna(subset=["ret1"]).reset_index(drop=True); Z["ret1"] = Z.ret1.clip(upper=2.0)
 Z["band"] = pd.cut(Z.mcap, [5e7, 3e8, 2e9, 1e10, 1e16], labels=["MICRO $50-300m", "SMALL $300m-2bn", "MID $2-10bn", "LARGE $10bn+"], right=False)
 Z["ev"] = Z.mcap + Z.ltd.fillna(0) + Z["std"].fillna(0) - Z.cash.fillna(0) + Z.mi.fillna(0); nwc = (Z.ca - Z.cash.fillna(0)) - (Z.cl - Z["std"].fillna(0)); Z["cap"] = nwc.clip(lower=0) + Z.ppe
 Z["ey"] = Z.opx / Z.ev; Z["roc"] = Z.opx / Z.cap; Z["evebit"] = np.where((Z.opx > 0) & (Z.ev > 0), Z.ev / Z.opx, np.nan)
@@ -53,4 +61,4 @@ for bnd in list(Z.band.cat.categories)[::-1] + ["ALL"]:
     out += [score(Zb, uni, "MAGIC best fifth", Zb.mf_pct <= 0.2, Zb.mf_pct > 0.8), score(Zb, uni, "MAGIC best tenth", Zb.mf_pct <= 0.1, Zb.mf_pct > 0.9), score(Zb, uni, "ACQ cheapest fifth", Zb.acq_pct <= 0.2, Zb.acq_pct > 0.8),
             score(Zb, uni, "FSCORE 7-9", Zb.f >= 7, Zb.f <= 3), score(Zb, uni, "COMBO magic30 & F>=6", (Zb.mf_pct <= 0.3) & (Zb.f >= 6))]
 print("\n".join(out)); open("runs/research/value_wide.txt", "w").write("\n".join(out))
-Z[["date", "ticker", "band", "mcap", "ev", "opx", "ey", "roc", "evebit", "f", "mf_pct", "acq_pct", "ret1", "px", "dv"]].round(5).to_csv("runs/research/value_wide_panel.csv.gz", index=False)
+Z[["date", "ticker", "band", "mcap", "ev", "opx", "ey", "roc", "evebit", "f", "mf_pct", "acq_pct", "ret1", "px", "dv", "avail", "rev", "ni", "cfo", "ta", "ltd", "cash"]].round(5).to_csv("runs/research/value_wide_panel.csv.gz", index=False)
