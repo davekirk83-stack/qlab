@@ -5,6 +5,9 @@ on:
       n:
         description: "first N tickers only (test)"
         default: ""
+      tickers:
+        description: "comma-separated tickers to fetch and merge (leave empty for all)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -20,6 +23,7 @@ jobs:
       - run: python src/get_px_wide.py
         env:
           WIDE_N: ${{ inputs.n }}
+          WIDE_TICKERS: ${{ inputs.tickers }}
       - name: commit
         run: |
           git config user.name "qlab-bot"; git config user.email "bot@users.noreply.github.com"
