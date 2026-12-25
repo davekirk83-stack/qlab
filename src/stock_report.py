@@ -6,7 +6,7 @@ What it says and does not say: it reports where a company stands on measures tha
 2012 but have not passed our bar (docs 419, 437, 438). It is a screen and a fact sheet, not a recommendation. Figures are as filed; no forecasts."""
 import sys, os, numpy as np, pandas as pd
 Z = pd.read_csv("runs/research/value_wide_panel.csv.gz", parse_dates=["date", "avail", "fy_end"]); ADJ = pd.read_csv("data_fund/wide_px/monthly_adj.csv.gz", index_col=0, parse_dates=True)
-last = Z.date.max(); L = Z[Z.date == last].copy(); mom = (ADJ.shift(1).iloc[-1] / ADJ.shift(12).iloc[-1] - 1); L["mom"] = L.ticker.map(mom); L["above10m"] = L.ticker.map(ADJ.iloc[-1] > ADJ.rolling(10).mean().iloc[-1])
+last = Z.date.max(); ADJ = ADJ.loc[:last]; L = Z[Z.date == last].copy(); mom = (ADJ.shift(1).iloc[-1] / ADJ.shift(12).iloc[-1] - 1); L["mom"] = L.ticker.map(mom); L["above10m"] = L.ticker.map(ADJ.iloc[-1] > ADJ.rolling(10).mean().iloc[-1])
 for c in ("mom",): L[c + "_pct"] = L.groupby("band", observed=True)[c].rank(pct=True, ascending=False)
 # doc 454/454a: gross profitability (gross profit / total assets, rank in band) and share issuance over the last financial year
 L["gpa"] = (L.gp / L.ta).where(L.ta > 0); L["gp_pct"] = L.groupby("band", observed=True).gpa.rank(pct=True, ascending=False)
