@@ -1,0 +1,31 @@
+== ETHUSDT events 1802 {'P': 1441, 'W': 278, 'M': 56, 'Q': 27} 2020-01-02 08:00:00 2026-11-27 08:00:00
+-- T1 TRAIN
+  P   n= 833 median ratio post/pre 1.140  pre vol 233.9bp post vol 273.0bp  T2 mean d 0.268 (d1h 0.268)
+  W   n= 161 median ratio post/pre 1.084  pre vol 243.2bp post vol 275.1bp  T2 mean d 0.266 (d1h 0.266)
+  M   n=  32 median ratio post/pre 1.041  pre vol 261.3bp post vol 269.7bp  T2 mean d 0.278 (d1h 0.278)
+  Q   n=  16 median ratio post/pre 1.222  pre vol 219.9bp post vol 238.9bp  T2 mean d 0.267 (d1h 0.266)
+  QM  n=  48 median ratio post/pre 1.114  pre vol 244.4bp post vol 263.2bp  T2 mean d 0.274 (d1h 0.274)
+-- T1 TEST
+  P   n= 608 median ratio post/pre 1.218  pre vol 193.4bp post vol 241.4bp  T2 mean d 0.376 (d1h 0.376)
+  W   n= 117 median ratio post/pre 1.287  pre vol 182.5bp post vol 249.3bp  T2 mean d 0.376 (d1h 0.375)
+  M   n=  24 median ratio post/pre 1.335  pre vol 182.8bp post vol 261.3bp  T2 mean d 0.381 (d1h 0.380)
+  Q   n=  11 median ratio post/pre 1.088  pre vol 184.6bp post vol 233.6bp  T2 mean d 0.373 (d1h 0.370)
+  QM  n=  35 median ratio post/pre 1.283  pre vol 184.6bp post vol 246.6bp  T2 mean d 0.378 (d1h 0.377)
+-- T1 ALL
+  P   n=1441 median ratio post/pre 1.172  pre vol 213.1bp post vol 256.5bp  T2 mean d 0.313 (d1h 0.313)
+  W   n= 278 median ratio post/pre 1.175  pre vol 223.1bp post vol 255.6bp  T2 mean d 0.312 (d1h 0.312)
+  M   n=  56 median ratio post/pre 1.155  pre vol 218.5bp post vol 263.9bp  T2 mean d 0.322 (d1h 0.322)
+  Q   n=  27 median ratio post/pre 1.188  pre vol 216.3bp post vol 233.6bp  T2 mean d 0.310 (d1h 0.309)
+  QM  n=  83 median ratio post/pre 1.162  pre vol 216.3bp post vol 259.0bp  T2 mean d 0.318 (d1h 0.317)
+-- T3 trades (net)
+  baseline Mon-Thu long        n=1441 mean    -4.1bp  TRAIN     8.5 TEST   -21.5 ex-top2    -7.0 hit 48% t -0.38
+  (a) LONG Q+M                 n=  83 mean    12.0bp  TRAIN    43.7 TEST   -31.5 ex-top2    -5.5 hit 58% t 0.33
+  (b) LONG all Fridays         n= 361 mean    -9.0bp  TRAIN     5.1 TEST   -28.3 ex-top2   -14.6 hit 50% t -0.48
+  LONG Q only                  n=  27 mean   -60.3bp  TRAIN   -63.5 TEST   -55.6 ex-top2  -108.6 hit 48% t -0.93
+  LONG M only                  n=  56 mean    46.8bp  TRAIN    97.3 TEST   -20.5 ex-top2    23.0 hit 62% t 1.07
+  LONG W only                  n= 278 mean   -15.2bp  TRAIN    -6.4 TEST   -27.3 ex-top2   -22.6 hit 48% t -0.70
+  (c) FADE pre-24h move Q+M    n=  83 mean   -55.9bp  TRAIN   -63.9 TEST   -45.0 ex-top2   -78.1 hit 41% t -1.53
+  FADE pre-24h all Fridays     n= 361 mean   -63.5bp  TRAIN   -67.0 TEST   -58.8 ex-top2   -70.7 hit 46% t -3.41
+  baseline FADE Mon-Thu        n=1441 mean   -19.2bp  TRAIN   -19.4 TEST   -19.0 ex-top2   -21.6 hit 50% t -1.75
+  perm (a): event mean 12.0bp percentile 65
+  perm (c): event mean -55.9bp percentile 25
