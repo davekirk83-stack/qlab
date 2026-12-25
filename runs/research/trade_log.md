@@ -259,3 +259,7 @@ NQ: low ≈27,780 at 01:05, steady climb to ≈27,950 by midday, jump to ≈28,0
 - Live today +£0.26 on 6 (coil +£0.19 on 4, score +£0.07 on 2); demo −£5.55 on 13. No live winners turned losers. (Also noted for the week: live noise NQ short 22 Dec 17:30 −£0.74, band/TWAP stop — not in that day's section.)
 
 Today's lesson: the US-open window cut both ways today — score's 14:40 long kept 73% of a 72-point run, but demo range lost on three shorts opened 14:30–14:45 and score's 15:15 long was stopped on a 10-minute dip before a 67-point rise. The 14:30–15:00 no-entry test should be scored engine by engine, not as one blanket rule. trade_excursions.py has now missed live score trades three days in four.
+
+## 2026-12-25 (Fri, Christmas — markets closed)
+- No live or demo trades closed today (trade_excursions: 0 trades since 25 Dec).
+- Account: runner pot £402.84, all books −£96.09 (us_close 20:40), entries on. Ledgers: book_eq −£67.66 + daily −£41.62 = −£109.28, gap £13.19 — the usual ≈£5.4 closed-trade gap plus open profit on the three SANTA longs (DAX, FTSE, US500). ignition, wvb, TPS still paused; nothing newly paused. Weekly report was sent Thu 24 Dec.
