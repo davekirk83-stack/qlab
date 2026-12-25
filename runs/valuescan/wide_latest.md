@@ -2,6 +2,96 @@
 
 3061 US-listed companies after the floors. Per size band: the 12 best on each measure. EV/EBIT = enterprise value / operating profit; F = F-Score; mom = 12-month price change (skipping the last month).
 
+## LEAD SCREEN: small caps ($300m-2bn), high gross profitability and F-Score 7-9
+
+36 names. In the 2012-2026 test this list beat other small caps by about 5% a year, ahead in 13 of 15 years; it survived the independent check but is not proven (docs 454, 454a). Intended use: refresh quarterly. 'Also strong momentum' marks names in the top half of small caps on 12-month price change.
+
+| Ticker | Value | Gross profit / assets | F | EV/EBIT | 12m mom | Also strong momentum | Shares in issue, year change | Daily turnover |
+|---|---|---|---|---|---|---|---|---|
+| NRDS | $609m | 168% | 8 | 7.8 | -41% | no | -3.8% | $8.2m |
+| BCRX | $1.6bn | 166% | 7 | 4.6 | -3% | no | +5.7% | $29.0m |
+| BJRI | $1.5bn | 103% | 7 | 32.9 | +64% | yes | -4.8% | $32.5m |
+| TCMD | $650m | 91% | 7 | 19.3 | -4% | no | -3.5% | $5.8m |
+| BLMN | $996m | 88% | 7 | 46.5 | +89% | yes | -0.7% | $25.0m |
+| GIC | $1.7bn | 84% | 7 | 16.9 | +62% | yes | +0.0% | $7.5m |
+| GCO | $312m | 81% | 7 | 12.1 | +18% | yes | -2.0% | $4.8m |
+| INFU | $313m | 80% | 8 | 27.6 | +65% | yes | -2.8% | $2.5m |
+| PBYI | $416m | 79% | 7 | 9.3 | +38% | yes | +3.2% | $4.0m |
+| CMPR | $1.4bn | 79% | 7 | 11.2 | -15% | no | -1.2% | $16.4m |
+| APEI | $772m | 67% | 7 | 14.4 | +9% | yes | +2.8% | $9.9m |
+| SBH | $1.8bn | 67% | 8 | 7.5 | +29% | yes | -4.8% | $27.3m |
+| TRIP | $1.1bn | 67% | 7 | 14.9 | -45% | no | -9.7% | $43.5m |
+| LINC | $706m | 63% | 7 | 22.4 | -8% | no |  | $14.8m |
+| SGU | $446m | 60% | 7 | 5.3 | +17% | yes | -2.8% | $0.2m |
+| NGVC | $614m | 59% | 7 | 9.6 | +8% | yes | +0.7% | $3.3m |
+| BVS | $716m | 57% | 8 | 18.6 | +40% | yes | +6.8% | $6.9m |
+| PNRG | $565m | 56% | 7 | 18.3 | +37% | yes | -4.0% | $9.7m |
+| SCHL | $911m | 52% | 8 | 56.0 | +30% | yes | -12.3% | $8.8m |
+| BNED | $430m | 49% | 8 | 13.5 | +37% | yes | +31.6% | $1.6m |
+| MOV | $629m | 49% | 8 | 13.4 | +40% | yes | +0.0% | $4.0m |
+| BLBD | $1.8bn | 49% | 8 | 10.2 | +19% | yes | -1.4% | $24.3m |
+| TDAY | $956m | 49% | 7 | 19.0 | +26% | yes | +2.4% | $17.3m |
+| NUTX | $1.2bn | 48% | 7 | 4.2 | +5% | no | +25.7% | $24.7m |
+| CRTO | $1.1bn | 48% | 8 | 3.7 | -7% | no | -6.5% | $12.1m |
+| WLDN | $1.1bn | 47% | 7 | 23.9 | -31% | no | +5.8% | $16.0m |
+| FLXS | $362m | 45% | 7 | 8.1 | +70% | yes | -3.9% | $4.1m |
+| WOOF | $707m | 45% | 7 | 16.1 | -12% | no | +4.7% | $7.5m |
+| TILE | $1.9bn | 45% | 7 | 12.1 | +14% | yes | +0.5% | $15.9m |
+| TBCH | $347m | 44% | 7 | 14.0 | +21% | yes | -1.8% | $6.7m |
+| RCKY | $393m | 41% | 7 | 13.8 | +80% | yes | +0.7% | $2.5m |
+| DAKT | $913m | 41% | 8 | 13.0 | -6% | no | +3.8% | $6.7m |
+| SPH | $1.1bn | 39% | 7 | 10.7 | -4% | no | +2.3% | $4.4m |
+| APPS | $794m | 38% | 7 | 32.8 | +32% | yes | +8.8% | $25.5m |
+| MLKN | $1.4bn | 37% | 7 | 12.7 | +15% | yes | +0.5% | $9.0m |
+| MLAB | $776m | 37% | 8 | 44.1 | +79% | yes | +2.7% | $13.8m |
+
+## AVOID LIST: issuing more than 5% new shares a year with gross profitability in the bottom third of its size band
+
+147 names (largest 40 shown). In the test such companies trailed their size band by about 5% a year on average, with deep falls; the average is statistically weak, the typical (median) issuer lagging is the firmer result (doc 454a). A stock split can be misread as issuance in a few cases: check the fact sheet.
+
+| Ticker | Size band | Value | Shares in issue, year change | Gross profit / assets | F | 12m mom |
+|---|---|---|---|---|---|---|
+| PANW | LARGE | $329.2bn | +7.7% | 17% | 3 | +119% |
+| INTC | LARGE | $295.6bn | +5.8% | 9% | 6 | +60% |
+| BA | LARGE | $173.1bn | +17.8% | 3% | 6 | -21% |
+| WELL | LARGE | $170.9bn | +11.6% | 6% | 6 | +34% |
+| SNPS | LARGE | $79.5bn | +6.2% | 11% | 3 | -9% |
+| OKE | LARGE | $55.4bn | +6.7% | 15% | 6 | +26% |
+| LITE | LARGE | $48.8bn | +7.2% | 17% | 5 | +49% |
+| COHR | LARGE | $47.4bn | +26.3% | 15% | 6 | +31% |
+| BE | LARGE | $46.3bn | +5.7% | 13% | 4 | +121% |
+| EQT | LARGE | $32.0bn | +19.7% | 17% | 8 | -2% |
+| RKLB | LARGE | $29.5bn | +7.0% | 9% | 5 | -22% |
+| KC | LARGE | $28.4bn | +12.3% | 6% | 4 | -33% |
+| SYM | LARGE | $24.2bn | +21.1% | 16% | 6 | -33% |
+| IP | LARGE | $23.4bn | +42.8% | 18% | 4 | -11% |
+| SW | LARGE | $22.7bn | +35.2% | 13% | 7 | +16% |
+| U | LARGE | $22.2bn | +6.3% | 20% | 5 | +16% |
+| MSTR | LARGE | $22.1bn | +44.2% | 1% | 3 | -48% |
+| RGLD | LARGE | $21.3bn | +5.8% | 7% | 4 | +15% |
+| SOFI | LARGE | $17.1bn | +13.7% | 0% | 1 | -49% |
+| JHX | LARGE | $16.6bn | +26.2% | 13% | 3 | +38% |
+| SMCI | LARGE | $16.6bn | +11.0% | 14% | 1 | -19% |
+| RIVN | LARGE | $15.2bn | +17.1% | 1% | 4 | -38% |
+| BG | LARGE | $14.9bn | +17.0% | 8% | 3 | +3% |
+| KYMR | LARGE | $14.6bn | +12.6% | 0% | 3 | +122% |
+| GME | LARGE | $14.0bn | +39.1% | 12% | 6 | +27% |
+| SIRI | LARGE | $11.6bn | +5.6% | 16% | 5 | +69% |
+| SITM | LARGE | $11.6bn | +8.0% | 14% | 6 | +25% |
+| LTH | LARGE | $11.0bn | +6.8% | 18% | 7 | +83% |
+| AHR | MID | $9.9bn | +27.7% | 9% | 5 | +28% |
+| SARO | MID | $9.3bn | +15.4% | 14% | 8 | -3% |
+| PRMB | MID | $8.6bn | +54.7% | 19% | 3 | +43% |
+| AUR | MID | $8.1bn | +13.7% | -1% | 2 | +8% |
+| HL | MID | $8.1bn | +5.3% | 17% | 7 | -36% |
+| LINE | MID | $7.4bn | +19.4% | 9% | 3 | -3% |
+| NIO | MID | $7.2bn | +10.6% | 10% | 6 | -43% |
+| CLF | MID | $6.8bn | +5.8% | -4% | 2 | -10% |
+| JBTM | MID | $6.5bn | +61.5% | 16% | 1 | -17% |
+| CWST | MID | $6.3bn | +6.5% | 19% | 4 | +0% |
+| KTOS | MID | $5.2bn | +9.5% | 12% | 4 | -60% |
+| AVAV | MID | $5.1bn | +74.2% | 9% | 2 | -59% |
+
 ## LARGE $10bn+ (716 companies)
 
 **Magic Formula, best**
