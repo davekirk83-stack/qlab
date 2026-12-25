@@ -61,4 +61,4 @@ for bnd in list(Z.band.cat.categories)[::-1] + ["ALL"]:
     out += [score(Zb, uni, "MAGIC best fifth", Zb.mf_pct <= 0.2, Zb.mf_pct > 0.8), score(Zb, uni, "MAGIC best tenth", Zb.mf_pct <= 0.1, Zb.mf_pct > 0.9), score(Zb, uni, "ACQ cheapest fifth", Zb.acq_pct <= 0.2, Zb.acq_pct > 0.8),
             score(Zb, uni, "FSCORE 7-9", Zb.f >= 7, Zb.f <= 3), score(Zb, uni, "COMBO magic30 & F>=6", (Zb.mf_pct <= 0.3) & (Zb.f >= 6))]
 print("\n".join(out)); open("runs/research/value_wide.txt", "w").write("\n".join(out))
-Z[["date", "ticker", "band", "mcap", "ev", "opx", "ey", "roc", "evebit", "f", "mf_pct", "acq_pct", "ret1", "px", "dv", "avail", "rev", "ni", "cfo", "ta", "ltd", "cash"]].round(5).to_csv("runs/research/value_wide_panel.csv.gz", index=False)
+Z[["date", "ticker", "band", "mcap", "ev", "opx", "ey", "roc", "evebit", "f", "mf_pct", "acq_pct", "ret1", "px", "dv", "avail", "rev", "ni", "cfo", "ta", "ltd", "cash", "gp", "shs", "fy_end"]].round(5).to_csv("runs/research/value_wide_panel.csv.gz", index=False)
