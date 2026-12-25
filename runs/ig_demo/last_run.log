@@ -1,83 +1,25 @@
 munch is not present in the environment. See https://trading-ig.readthedocs.io/en/latest/faq.html#optional-dependencies
-11:39:47 delta-share threshold 0.0500 (percentile-matched on 58344 IG bars); registered 0.05
-11:39:48 history 300 bars to 2026-12-24 18:15:00+00:00
-11:39:48 INPUT CHECK primary: ok - 300 5-min bars, 0 complete weekdays, last 2026-12-24 18:15:00+00:00
-11:39:48 stream user Z6FARW endpoint https://demo-apd.marketdatasystems.com
-11:39:48 streaming IX.D.NASDAQ.CASH.IP
-11:39:48 ls status: CONNECTING
-11:39:49 ls status: CONNECTED:WS-STREAMING
-11:39:49 MARKET IX.D.NASDAQ.CASH.IP subscription error 21 Invalid group
-11:39:49 CHART IX.D.NASDAQ.CASH.IP subscribed
-11:39:49 CHART IX.D.NASDAQ.CASH.IP update: {'BID': None, 'OFR': None}
-11:39:49 stream subscribed on CHART via Z6FARW
-11:39:49 trading session on Z6FARW
-11:39:49 DEMO account Z6FARW, IX.D.NASDAQ.CASH.IP US Tech 100 min size 0.01 GBP/pt, status EDITS_ONLY
-11:39:51 [range] NQ: using the runner's own 300 IG bars
-11:39:51 [range] NQ: cache 77971 bars offset -24.0 to IG level, REST 300 bars to 2026-12-24 18:15:00+00:00
-11:39:51 [range] NQ: filled 859 missing 5-min bars from own logged IG bars
-11:39:51 [range] INPUT CHECK NQ: ok - 79130 5-min bars, 307 complete weekdays, last 2026-12-24 18:15:00+00:00
-11:39:51 [range] NQ: containment median 0.860 over 25993 15-min bars
-11:39:56 [range] WALLST: cache 46140 bars offset +1.6 to IG level, REST 300 bars to 2026-12-24 18:15:00+00:00
-11:39:56 [range] WALLST: filled 670 missing 5-min bars from own logged IG bars
-11:39:56 [range] INPUT CHECK WALLST: ok - 47103 5-min bars, 181 complete weekdays, last 2026-12-24 18:15:00+00:00
-11:39:56 [range] WALLST: containment median 0.860 over 15384 15-min bars
-11:40:00 [range] DAX: cache 46214 bars offset -8.8 to IG level, REST 300 bars to 2026-12-24 18:10:00+00:00
-11:40:00 [range] DAX: filled 863 missing 5-min bars from own logged IG bars
-11:40:00 [range] INPUT CHECK DAX: ok - 47372 5-min bars, 181 complete weekdays, last 2026-12-24 18:10:00+00:00
-11:40:00 [range] DAX: containment median 0.860 over 15414 15-min bars
-11:40:04 [range] US500: cache 76782 bars offset -1.6 to IG level, REST 300 bars to 2026-12-24 18:15:00+00:00
-11:40:04 [range] US500: filled 835 missing 5-min bars from own logged IG bars
-11:40:04 [range] INPUT CHECK US500: ok - 77912 5-min bars, 294 complete weekdays, last 2026-12-24 18:15:00+00:00
-11:40:04 [range] US500: containment median 0.880 over 25604 15-min bars
-11:40:09 [range] FTSE: cache 77062 bars offset +3.0 to IG level, REST 300 bars to 2026-12-24 18:10:00+00:00
-11:40:09 [range] FTSE: filled 647 missing 5-min bars from own logged IG bars
-11:40:09 [range] INPUT CHECK FTSE: ok - 78003 5-min bars, 294 complete weekdays, last 2026-12-24 18:10:00+00:00
-11:40:09 [range] FTSE: containment median 0.880 over 25719 15-min bars
-11:40:13 GBPUSD: history 2000 bars, last 2026-12-24 22:00:00+00:00 (asked IG for 166, got 165)
-11:40:13 [range] GBPUSD: cache 73364 bars offset -638.5 to IG level, REST 300 bars to 2026-12-24 22:00:00+00:00
-11:40:13 [range] GBPUSD: filled 4962 missing 5-min bars from own logged IG bars
-11:40:13 [range] INPUT CHECK GBPUSD: ok - 78599 5-min bars, 277 complete weekdays, last 2026-12-24 22:00:00+00:00
-11:40:13 [range] GBPUSD: containment median 0.900 over 24463 15-min bars
-11:40:17 [range] GOLD: cache 36432 bars offset -537.1 to IG level, REST 300 bars to 2026-12-24 18:40:00+00:00
-11:40:17 [range] GOLD: filled 4717 missing 5-min bars from own logged IG bars
-11:40:17 [range] INPUT CHECK GOLD: ok - 41426 5-min bars, 155 complete weekdays, last 2026-12-24 18:40:00+00:00
-11:40:17 [range] GOLD: containment median 0.900 over 12144 15-min bars
-11:40:21 [range] USDJPY: cache 73266 bars offset +425.0 to IG level, REST 300 bars to 2026-12-24 22:00:00+00:00
-11:40:21 [range] USDJPY: filled 4958 missing 5-min bars from own logged IG bars
-11:40:21 [range] INPUT CHECK USDJPY: ok - 78497 5-min bars, 277 complete weekdays, last 2026-12-24 22:00:00+00:00
-11:40:21 [range] USDJPY: containment median 0.900 over 24425 15-min bars
-11:40:21 [range] instruments: {'NQ': 'IX.D.NASDAQ.CASH.IP min 0.01 GBP/pt', 'WALLST': 'IX.D.DOW.DAILY.IP min 0.04 GBP/pt', 'DAX': 'IX.D.DAX.DAILY.IP min 0.04 GBP/pt', 'US500': 'IX.D.SPTRD.DAILY.IP min 0.04 GBP/pt', 'FTSE': 'IX.D.FTSE.DAILY.IP min 0.04 GBP/pt', 'GBPUSD': 'CS.D.GBPUSD.TODAY.IP min 0.03 GBP/pt', 'GOLD': 'CS.D.USCGC.TODAY.IP min 1.0 GBP/pt', 'USDJPY': 'CS.D.USDJPY.TODAY.IP min 0.04 GBP/pt'}
-11:40:21 streaming IX.D.DOW.DAILY.IP
-11:40:21 streaming IX.D.DAX.DAILY.IP
-11:40:21 streaming IX.D.SPTRD.DAILY.IP
-11:40:21 streaming IX.D.FTSE.DAILY.IP
-11:40:21 streaming CS.D.GBPUSD.TODAY.IP
-11:40:21 streaming CS.D.USCGC.TODAY.IP
-11:40:21 streaming CS.D.USDJPY.TODAY.IP
-11:40:21 [spike] markets: ['NQ', 'US500']
-11:40:21 [wvb] markets: ['NQ', 'USDJPY', 'US500', 'GOLD']
-11:40:21 [emac] markets: ['US500', 'WALLST', 'DAX', 'NQ']
-11:40:21 [noise] on NQ - decisions 10:00..15:30 NY every 30 min, flat at 16:00
-11:40:21 [overnight] on NQ - buy 15:55 NY above the 200-day on weeknights, sell at the next open
-11:40:21 [score] on NQ - 6000 own logged bars loaded to 2026-12-24 18:15:00+00:00 | trigger >= 60, cash hours, panel exit
-11:40:21 [coil] on NQ | stop 50, trail arms +47, trails 27.5 
-11:40:21 CHART IX.D.DOW.DAILY.IP subscribed
-11:40:21 MARKET IX.D.DOW.DAILY.IP subscription error 21 Invalid group
-11:40:21 MARKET IX.D.DAX.DAILY.IP subscription error 21 Invalid group
-11:40:21 MARKET IX.D.SPTRD.DAILY.IP subscription error 21 Invalid group
-11:40:21 MARKET IX.D.FTSE.DAILY.IP subscription error 21 Invalid group
-11:40:21 MARKET CS.D.GBPUSD.TODAY.IP subscription error 21 Invalid group
-11:40:21 CHART IX.D.SPTRD.DAILY.IP subscribed
-11:40:21 CHART IX.D.FTSE.DAILY.IP subscribed
-11:40:21 CHART IX.D.DAX.DAILY.IP subscribed
-11:40:21 CHART CS.D.GBPUSD.TODAY.IP subscribed
-11:40:21 CHART IX.D.DOW.DAILY.IP update: {'BID': None, 'OFR': None}
-11:40:21 CHART IX.D.SPTRD.DAILY.IP update: {'BID': None, 'OFR': None}
-11:40:21 CHART CS.D.USDJPY.TODAY.IP subscribed
-11:40:21 CHART CS.D.USCGC.TODAY.IP subscribed
-11:40:21 MARKET CS.D.USDJPY.TODAY.IP subscription error 21 Invalid group
-11:40:21 MARKET CS.D.USCGC.TODAY.IP subscription error 21 Invalid group
-11:40:21 [flush] on NQ - R 2.54%, 130 hourly bars for the 24 h window
-11:40:21 book 13 rehearsal: book equity £462.37 (risk x1.0), news events loaded 24
-17:19:47 [range] working orders cancelled; positions left to IG's limit (mid) and stop (break) until the next job
-17:19:47 done; ticks 10 bars 300
+17:24:50 delta-share threshold 0.0500 (percentile-matched on 58344 IG bars); registered 0.05
+17:24:51 FATAL Traceback (most recent call last):
+  File "/home/runner/work/qlab/qlab/src/ig_runner.py", line 685, in <module>
+    Runner(end, dry).run()
+    ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/qlab/qlab/src/ig_runner.py", line 87, in __init__
+    sess = self.ig.create_session(); self.ls_endpoint = sess.get("lightstreamerEndpoint"); cur = sess.get("currentAccountId")
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/trading_ig/rest.py", line 2067, in create_session
+    response = self._req(action, endpoint, params, session, version, check=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/trading_ig/rest.py", line 358, in _req
+    result = self._request(action, endpoint, params, session, version, check)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/trading_ig/rest.py", line 367, in _request
+    response = self.crud_session.req(action, endpoint, params, session, version)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/trading_ig/rest.py", line 160, in req
+    return d_actions[action](endpoint, params, session, version)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/trading_ig/rest.py", line 109, in create
+    raise ApiExceededException()
+trading_ig.rest.ApiExceededException
+
