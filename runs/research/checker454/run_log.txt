@@ -1,0 +1,76 @@
+== (a) LOOK-AHEAD ==
+ret1 vs price[t+1]/price[t]-1: rows compared 391704, |diff|>0.002 in 72 rows; of those ret1==2.0 (capped) 72
+ret1 max in panel = 2.0 (looks capped at +200%); rows where raw next-month return > 2: 72
+avail > date rows: 0 of 391704;  avail lag behind fy_end, median days 58, rows with avail<=fy_end 14
+days from avail to row date: min 0, rows with stale accounts (>500 days old) 113
+momentum uses price at t-1 and t-12 by construction (both <= row date).
+
+== REPRODUCTION (equal weight, excess vs band mean) ==
+C1 SMALL F>=7 & mom top half: +4.1%/yr t 1.92 | 2012-18 +2.7 | 2019-26 +5.4 | months 174 | avg names 35 | turnover 21%/mo
+C2 SMALL GP/TA top third & F>=7: +5.3%/yr t 2.22 | 2012-18 +6.6 | 2019-26 +4.3 | months 174 | avg names 23 | turnover 12%/mo
+C3 SMALL Magic30 & F>=6 & mom: +6.4%/yr t 2.28 | 2012-18 +9.4 | 2019-26 +4.0 | months 174 | avg names 18 | turnover 31%/mo
+C4 ALL issuers >5%: -2.3%/yr t -1.44 | 2012-18 -3.1 | 2019-26 -1.6 | months 173 | avg names 421 | turnover 8%/mo
+C5 ALL F>=7: +2.0%/yr t 2.15 | 2012-18 +1.4 | 2019-26 +2.5 | months 174 | avg names 293 | turnover 7%/mo
+C4 companion: non-issuers (iss<=5%, valid)  : +0.9%/yr t 1.42 | 2012-18 -0.4 | 2019-26 +2.1 | months 173
+C5 per band: LARGE +0.8 (t 1.0) ; MID +1.9 (t 1.7) ; SMALL +2.6 (t 1.5) ; MICRO +5.4 (t 1.5)
+
+== (b) OUTLIERS ==
+C1 SMALL F>=7 & mom top half: winsor+100% +4.7 (t 2.15) | drop best stock each month -6.2 (t -2.60) | median monthly excess +0.44% | months ahead 57%
+C2 SMALL GP/TA top third & F>=7: winsor+100% +5.7 (t 2.40) | drop best stock each month -10.3 (t -4.39) | median monthly excess +0.21% | months ahead 55%
+C3 SMALL Magic30 & F>=6 & mom: winsor+100% +7.0 (t 2.46) | drop best stock each month -10.6 (t -3.65) | median monthly excess +0.50% | months ahead 57%
+C4 ALL issuers >5%: winsor+100% -2.6 (t -1.72) | drop best stock each month -5.5 (t -3.67) | median monthly excess -0.27% | months ahead 45%
+C5 ALL F>=7: winsor+100% +2.2 (t 2.39) | drop best stock each month -0.1 (t -0.02) | median monthly excess +0.20% | months ahead 55%
+
+== (c) VALUE-WEIGHT AND RANK-BASED ==
+C1 SMALL F>=7 & mom top half: value-weight vs value-weight band +1.7 (t 0.89) | mcap-weight capped 5% vs EW band +2.4 (t 1.16) | portfolio MEDIAN stock vs band median +4.9 (t 2.53) | % of picks beating band median 53.1%
+C2 SMALL GP/TA top third & F>=7: value-weight vs value-weight band +3.9 (t 1.67) | mcap-weight capped 5% vs EW band +4.8 (t 1.98) | portfolio MEDIAN stock vs band median +6.3 (t 2.95) | % of picks beating band median 52.8%
+C3 SMALL Magic30 & F>=6 & mom: value-weight vs value-weight band +4.5 (t 1.61) | mcap-weight capped 5% vs EW band +5.8 (t 2.08) | portfolio MEDIAN stock vs band median +7.6 (t 2.73) | % of picks beating band median 53.5%
+C4 ALL issuers >5%: value-weight vs value-weight band -2.2 (t -0.64) | mcap-weight capped 5% vs EW band -0.8 (t -0.28) | portfolio MEDIAN stock vs band median -5.3 (t -4.41) | % of picks beating band median 48.2%
+C5 ALL F>=7: value-weight vs value-weight band +2.4 (t 1.85) | mcap-weight capped 5% vs EW band +2.4 (t 1.74) | portfolio MEDIAN stock vs band median +2.7 (t 3.63) | % of picks beating band median 51.4%
+
+== (d) YEAR BY YEAR (claims 1, 2) ==
+C1 SMALL F>=7 & mom top half | years ahead 10 of 15
+   2012:+5.9  2013:-2.6  2014:+1.3  2015:+7.8  2016:-1.1  2017:+1.5  2018:+5.2  2019:-3.8  2020:-7.3  2021:+11.1  2022:+24.6  2023:+13.5  2024:+7.6  2025:+2.3  2026:-1.7
+C2 SMALL GP/TA top third & F>=7 | years ahead 13 of 15
+   2012:+11.6  2013:+2.8  2014:+3.7  2015:+3.8  2016:+4.8  2017:+7.4  2018:+9.5  2019:+3.6  2020:+25.5  2021:-8.8  2022:+4.4  2023:+4.8  2024:+10.1  2025:-7.6  2026:+5.7
+
+== (e) QUARTERLY REBALANCE (claims 1, 2) ==
+C1 SMALL F>=7 & mom top half quarterly: +4.5%/yr t 2.14 | 2012-18 +3.1 | 2019-26 +5.7 | months 174 | names 36 | turnover 41%/quarter = 14%/mo equiv | held names that left SMALL band 3% (benchmarked to own band)
+   after 0.4% round-trip cost on turnover: monthly +3.1%/yr ; quarterly +3.8%/yr
+C2 SMALL GP/TA top third & F>=7 quarterly: +5.5%/yr t 2.26 | 2012-18 +6.2 | 2019-26 +4.9 | months 174 | names 23 | turnover 28%/quarter = 9%/mo equiv | held names that left SMALL band 4% (benchmarked to own band)
+   after 0.4% round-trip cost on turnover: monthly +4.7%/yr ; quarterly +5.0%/yr
+
+== (g) DATA SANITY ==
+duplicate (date,ticker) rows: 0
+C1 SMALL F>=7 & mom top half: ret1>3 rows 0, ret1>=2 (cap) 0, ret1>1 2, ret1<-0.95 0, of 6153
+C2 SMALL GP/TA top third & F>=7: ret1>3 rows 0, ret1>=2 (cap) 0, ret1>1 1, ret1<-0.95 0, of 3955
+C3 SMALL Magic30 & F>=6 & mom: ret1>3 rows 0, ret1>=2 (cap) 0, ret1>1 1, ret1<-0.95 0, of 3129
+C4 ALL issuers >5%: ret1>3 rows 0, ret1>=2 (cap) 29, ret1>1 193, ret1<-0.95 1, of 72832
+C5 ALL F>=7: ret1>3 rows 0, ret1>=2 (cap) 0, ret1>1 9, ret1<-0.95 0, of 50938
+whole panel: ret1>=2 rows 72 | ret1<-0.95 rows 3 | ret1<-0.8 99
+share-count year pairs 31643: outside -50%..+100% (ignored) 1273 (4.0%); of which ratio >=100x or <=1/100 (unit errors) 405
+   kept issuers (>5%..100%): 6756 pairs; share of them >+25%: 29%
+   issuer pairs with a stock split inside that financial year: 230 of 6756 (3.4%) -> splits mis-read as issuance
+   C4 issuers EXCLUDING split years: -2.6%/yr t -1.43 | 2012-18 -3.8 | 2019-26 -1.5 | months 173
+   C4 issuers 5-25% only: -2.1%/yr t -1.29 | 2012-18 -3.1 | 2019-26 -1.3 | months 173 | 25-100%: -3.2%/yr t -1.23 | 2012-18 -4.3 | 2019-26 -2.4 | months 172
+   C4 per band: LARGE -1.6 (t -0.7) ; MID -2.1 (t -1.0) ; SMALL -3.6 (t -1.3) ; MICRO -2.1 (t -0.8)
+   rows with no usable share change (first year / gap / out of range): 13% ; issuers are 21% of usable rows
+
+== (h) SURVIVORSHIP ==
+price file: 5197 tickers; price history ending before Nov 2026: 0
+panel: 3901 tickers; last panel row before Sep 2026: 684 (these fell out of the size bands or lost data, they did not delist)
+tickers in panel: Jun 2012 1371, Dec 2018 1993, Nov 2026 3061 | SMALL band: 504 -> 963
+band EW mean return %/yr over whole period: LARGE 13.0 ; MID 11.5 ; SMALL 11.6 ; MICRO 10.2
+monthly loss rate in panel: rows with ret1<-0.5: 24.3 per 10,000 ; SMALL low-F (F<=3) EW excess -1.4%/yr, SMALL bottom-half momentum -1.5%/yr
+   SMALL F<=3 & mom bottom half (the 'junk' corner): -3.3%/yr t -1.45 | 2012-18 -3.7 | 2019-26 -3.0 | months 174 | names 120
+   MICRO F<=3: +2.7%/yr t 1.46 | 2012-18 +4.7 | 2019-26 +1.1 | months 172 | names 168
+
+== EXTRA ==
+C1 SMALL F>=7 & mom top half: top 2.8% of returns cut from BOTH portfolio and band (NOT an edge estimate: only shows the band has the fatter right tail) +16.1 (t 6.90) | drop best AND worst stock each month +2.4 (t 1.21)
+C2 SMALL GP/TA top third & F>=7: top 4.4% of returns cut from BOTH portfolio and band (NOT an edge estimate: only shows the band has the fatter right tail) +20.9 (t 7.74) | drop best AND worst stock each month +2.7 (t 1.31)
+C3 SMALL Magic30 & F>=6 & mom: top 5.6% of returns cut from BOTH portfolio and band (NOT an edge estimate: only shows the band has the fatter right tail) +23.9 (t 7.64) | drop best AND worst stock each month +2.6 (t 1.10)
+C5 ALL F>=7: top 1.0% of returns cut from BOTH portfolio and band (NOT an edge estimate: only shows the band has the fatter right tail) +3.3 (t 3.53) | drop best AND worst stock each month +1.4 (t 1.57)
+C1 SMALL F>=7 & mom top half: without best year (2022) +2.8 (t 1.34) | without best 3 years +1.2 (t 0.64)
+C2 SMALL GP/TA top third & F>=7: without best year (2020) +4.0 (t 1.70) | without best 3 years +2.7 (t 1.13)
+C3 SMALL Magic30 & F>=6 & mom: without best year (2018) +5.5 (t 1.88) | without best 3 years +3.2 (t 1.11)
+share jumps +30..100% that reverse by -20% or more the next year (unit/split artefacts kept as 'issuers'): 41 of 1504
