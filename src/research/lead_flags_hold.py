@@ -24,17 +24,19 @@ def line(lab, T):
 out += ["(A) FLAGS", line("whole lead screen", S), line("no flags", S[S.nf == 0]), line("one flag", S[S.nf == 1]), line("no or one flag", S[S.nf <= 1]), line("two or more flags", S[S.nf >= 2])]
 for k in F: out += [line(f"with {k}", S[S[k]]), line(f"without {k}", S[~S[k]])]
 out += ["", "(B) HOLD PERIOD, cohort portfolios"]
-dates = sorted(Z.date.unique()); di = {d: i for i, d in enumerate(dates)}; Z["i"] = Z.date.map(di); R = Z.set_index(["i", "ticker"]).ret1; B = Z.groupby("i").bandret.first()
-E = S.sort_values(["ticker", "date"]).copy()
+dates = sorted(Z.date.unique()); di = {d: i for i, d in enumerate(dates)}; Z["i"] = Z.date.map(di); B = Z.groupby("i").bandret.first()
+RA = (ADJ.shift(-1) / ADJ - 1).clip(upper=3).reindex(dates)  # a held name keeps its return even after it leaves the small-cap band
+RA.index = range(len(dates)); R = RA.stack(); R.index.names = ["i", "ticker"]
+E = Z[Z.sel].sort_values(["ticker", "date"]).copy(); EI = E.groupby("i").ticker.apply(set).to_dict()
 def cohort(H):
     held = {}; rets = []; ent = []; last_in = {}
     for i in range(len(dates)):
-        today = set(E[E.i == i].ticker)
+        today = EI.get(i, set())
         new = [t for t in today if t not in held]
         for t in new: held[t] = i + H            # exit index
         held = {t: e for t, e in held.items() if e > i}
-        names = [t for t in held if (i, t) in R.index]
-        if len(names) >= 5: rets.append((dates[i], R.loc[[(i, t) for t in names]].mean() - B.loc[i], len(names), len(new)))
+        rr = RA.iloc[i].reindex(list(held)).dropna(); names = list(rr.index)
+        if len(names) >= 5: rets.append((dates[i], rr.mean() - B.loc[i], len(names), len(new)))
     D = pd.DataFrame(rets, columns=["d", "x", "n", "new"]).set_index("d"); x = D.x.iloc[H:]  # skip the build-up
     t = x.mean() / (x.std() / len(x) ** .5); h1, h2 = x[x.index.year <= 2018], x[x.index.year >= 2019]; to = (D.new / D.n).iloc[H:].mean()
     return f"  hold {H:2d} months: {D.n.iloc[H:].median():4.0f} names held  v small caps {ann(x):+5.1f}%/yr (t {t:+.1f})  2012-18 {ann(h1) if len(h1)>6 else float('nan'):+5.1f}  2019-26 {ann(h2):+5.1f}  months ahead {100*(x>0).mean():.0f}%  new names {100*to:.0f}%/mo  after 0.4% round trip {ann(x)-100*12*to*0.004:+5.1f}"
