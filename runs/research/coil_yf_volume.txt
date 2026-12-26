@@ -1,0 +1,21 @@
+Yahoo NQ=F 5-minute bars: 13295 from 2026-10-15 04:10:00+00:00 to 2026-12-24 18:00:00+00:00
+A. shared bars 6264 (2026-10-15 to 2026-11-20); Yahoo volume / true volume median 1.00
+   all bars   n  6264: surge rank correlation 0.996, same side of 1.386: 100%
+   wide bars  n  1427: surge rank correlation 0.998, same side of 1.386: 100%
+   MARK: MET
+
+B. real IG coil trades: 84 rows, 65 distinct signal bars (2026-12-07 to 2026-12-24); Yahoo surge known for 50
+   (i) signal bars after 20 Nov (unseen): all n  50    +2.2 a trade  won 54%  total +108
+        below 1.386: n  20    -8.0 a trade  won 50%  total -160
+        at or above: n  30    +9.0 a trade  won 57%  total +269
+        ig_demo: below n   8    +7.1 a trade  won 62%  total +56 | at or above n  15   +12.4 a trade  won 60%  total +186
+        ig_live: below n  12   -18.1 a trade  won 42%  total -217 | at or above n  15    +5.5 a trade  won 53%  total +83
+   (ii) all real trades: all n  50    +2.2 a trade  won 54%  total +108
+        below 1.386: n  20    -8.0 a trade  won 50%  total -160
+        at or above: n  30    +9.0 a trade  won 57%  total +269
+        ig_demo: below n   8    +7.1 a trade  won 62%  total +56 | at or above n  15   +12.4 a trade  won 60%  total +186
+        ig_live: below n  12   -18.1 a trade  won 42%  total -217 | at or above n  15    +5.5 a trade  won 53%  total +83
+   READING: gap (at-or-above minus below) on the unseen trades +17.0 points a trade -> supports the gate
+   by thirds of surge on the unseen trades: 0.00-1.32: n  17   -12.2 a trade  won 47%  total -208 | 1.32-1.87: n  16    +5.6 a trade  won 56%  total +89 | 1.87-99.00: n  17   +13.3 a trade  won 59%  total +226
+
+C. demo signals logged after 20 Nov: 286; surge known 227; at or above 1.386: 64%; by outcome: refused: 5x exposure cap n 19 pass 75%; rejected: range expansio n 14 pass 30%; rejected: trend gate n 129 pass 62%; skipped: 5 trades today n 12 pass 50%; skipped: closed window n 23 pass 88%; skipped: cooloff n 8 pass 67%; skipped: in position n 34 pass 83%; taken n 47 pass 59%
