@@ -8,7 +8,7 @@
  "exposure_x": 5.0,
  "day_stop": 0.04,
  "floor": 0.15,
- "index_risk_cap": 0.06,
+ "index_risk_cap": 0.08,
  "books": {
   "intraday": {
    "share": 1.0,
@@ -124,5 +124,6 @@
   "TT": 8,
   "coil": 25,
   "score": 15
- }
+ },
+ "_note_index_risk_cap_26dec": "DK 26 Dec 09:57 (Barbados) 'Set it all up for optimal profit / pot sharing' (docs 470, 470a). index_risk_cap 0.06 -> 0.08 after the pot-sharing replay (runs/research/pot_share/result.txt) and the independent check (runs/research/checker470/RESULT.txt), which approved 0.08 and NOT the 0.10 the first test chose: at 0.10 total exposure passed the 5x limit on 3 days and the gain vanished at the real pot after costs; 0.08 keeps most of the gain with exposure peaking at about 4.3-4.6x and a worst fall of about 14% of the pot, the same as at 0.06. It lets RSI4 and RSI4L take roughly one more minimum-stake index position that the 6% cap refused. Not a proven gain (t about 1.1). Every CAP-021 limit unchanged."
 }
