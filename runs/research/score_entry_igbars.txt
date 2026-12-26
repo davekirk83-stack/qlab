@@ -1,0 +1,23 @@
+Doc 465 - DK 26 Dec 08:00: "Is there a way to reduce the underwater period or average down on entry"  SCORE, US Tech 100. RULES FIXED BEFORE THE RUN.
+Doc 464: the average Score trade is about 1 point under water for its first 20-30 minutes and earns its money between one and three hours.
+Same signals (live rule with the 10:00-10:29 NY block), live exit (breakeven +25, trail 1 ATR, 9 ATR target, 3-hour cap counted from the signal),
+live-faithful mechanics. The stop PRICE is where live would put it (signal-entry price minus max(45, 1.5 ATR)) in every variant, so a better fill means
+less risk, not a wider stop. CORRECTION before any result was reported: in the bar where a resting order fills, the bar's high/low may have come before the fill, so only that bar's
+close is used for the breakeven/trail/target logic (the first run used the whole bar and flattered the pullback orders).
+A resting order counts as filled only if the market trades THROUGH its price (or opens beyond it, filled at the open).
+ E0  live: market order at the next bar's open
+ P1  pullback order 0.25 ATR better than the E0 price, good for 30 minutes; no fill = no trade
+ P2  pullback 0.5 ATR, 30 minutes          P3  pullback 1.0 ATR, 30 minutes          P4  pullback 0.5 ATR, good for 60 minutes
+ D1  wait: market order 15 minutes later    D2  market order 30 minutes later
+ A1  average down: half at market, half on a 0.5 ATR pullback order (30 min); if the pullback never fills the trade runs at half size
+ A2  half at market, half on a 1.0 ATR pullback (60 min)
+ A3  average down full: full size at market PLUS the same again at 1.0 ATR worse (60 min) (reported per unit of live stake, so it can exceed 1x risk)
+Reported for 2020-22 / 2023-25 / 2026: trades, points per trade (per unit of live stake), total points, win rate, share of signals filled; worst
+month 2020-25; and the average worst open loss before the best open profit ('under water', points). PASS (to DEMO as a candidate): more TOTAL points
+than E0 in all three periods with the 2020-25 worst month no worse. A higher per-trade figure on fewer trades with a lower total is not a pass.
+E0 live market                 | IG bars 18Nov-24Dec: n  114 +8.93/trade total  +1018 won 58% | worst month  +174 t(20-25) +1.16 | filled 99% of signals, avg size 1.00, under water -13.6 pts
+P1 pullback 0.25 ATR 30m       | IG bars 18Nov-24Dec: n  108 +12.19/trade total  +1317 won 57% | worst month  +540 t(20-25) +1.70 | filled 85% of signals, avg size 1.00, under water -20.3 pts | PASS
+P2 pullback 0.5 ATR 30m        | IG bars 18Nov-24Dec: n   96 +9.17/trade total   +881 won 56% | worst month  +404 t(20-25) +1.35 | filled 71% of signals, avg size 1.00, under water -14.1 pts | no
+P4 pullback 0.5 ATR 60m        | IG bars 18Nov-24Dec: n  103 +7.14/trade total   +735 won 54% | worst month  +132 t(20-25) +1.11 | filled 78% of signals, avg size 1.00, under water -14.9 pts | no
+P3 pullback 1.0 ATR 30m        | IG bars 18Nov-24Dec: n   71 +17.04/trade total  +1210 won 44% | worst month  +344 t(20-25) +1.93 | filled 47% of signals, avg size 1.00, under water -3.8 pts | PASS
+A1 half + half at 0.5 ATR      | IG bars 18Nov-24Dec: n  117 +6.94/trade total   +812 won 59% | worst month  +278 t(20-25) +1.31 | filled 99% of signals, avg size 0.82, under water -14.5 pts | no

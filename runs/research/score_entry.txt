@@ -1,0 +1,27 @@
+Doc 465 - DK 26 Dec 08:00: "Is there a way to reduce the underwater period or average down on entry"  SCORE, US Tech 100. RULES FIXED BEFORE THE RUN.
+Doc 464: the average Score trade is about 1 point under water for its first 20-30 minutes and earns its money between one and three hours.
+Same signals (live rule with the 10:00-10:29 NY block), live exit (breakeven +25, trail 1 ATR, 9 ATR target, 3-hour cap counted from the signal),
+live-faithful mechanics. The stop PRICE is where live would put it (signal-entry price minus max(45, 1.5 ATR)) in every variant, so a better fill means
+less risk, not a wider stop. CORRECTION before any result was reported: in the bar where a resting order fills, the bar's high/low may have come before the fill, so only that bar's
+close is used for the breakeven/trail/target logic (the first run used the whole bar and flattered the pullback orders).
+A resting order counts as filled only if the market trades THROUGH its price (or opens beyond it, filled at the open).
+ E0  live: market order at the next bar's open
+ P1  pullback order 0.25 ATR better than the E0 price, good for 30 minutes; no fill = no trade
+ P2  pullback 0.5 ATR, 30 minutes          P3  pullback 1.0 ATR, 30 minutes          P4  pullback 0.5 ATR, good for 60 minutes
+ D1  wait: market order 15 minutes later    D2  market order 30 minutes later
+ A1  average down: half at market, half on a 0.5 ATR pullback order (30 min); if the pullback never fills the trade runs at half size
+ A2  half at market, half on a 1.0 ATR pullback (60 min)
+ A3  average down full: full size at market PLUS the same again at 1.0 ATR worse (60 min) (reported per unit of live stake, so it can exceed 1x risk)
+Reported for 2020-22 / 2023-25 / 2026: trades, points per trade (per unit of live stake), total points, win rate, share of signals filled; worst
+month 2020-25; and the average worst open loss before the best open profit ('under water', points). PASS (to DEMO as a candidate): more TOTAL points
+than E0 in all three periods with the 2020-25 worst month no worse. A higher per-trade figure on fewer trades with a lower total is not a pass.
+E0 live market                 | 2020-22: n 2847 +1.31/trade total  +3733 won 61% | 2023-25: n 2919 +0.52/trade total  +1527 won 59% | 2026: n 1147 +1.33/trade total  +1528 won 56% | worst month  -593 t(20-25) +1.50 | filled 100% of signals, avg size 1.00, under water -15.0 pts
+P1 pullback 0.25 ATR 30m       | 2020-22: n 2687 +2.61/trade total  +7014 won 60% | 2023-25: n 2765 +0.96/trade total  +2661 won 57% | 2026: n 1074 +1.44/trade total  +1542 won 51% | worst month  -464 t(20-25) +2.96 | filled 88% of signals, avg size 1.00, under water -15.5 pts | PASS
+P2 pullback 0.5 ATR 30m        | 2020-22: n 2500 +3.10/trade total  +7756 won 57% | 2023-25: n 2588 +1.86/trade total  +4813 won 54% | 2026: n  975 +1.86/trade total  +1810 won 48% | worst month  -698 t(20-25) +4.16 | filled 75% of signals, avg size 1.00, under water -12.7 pts | no
+P3 pullback 1.0 ATR 30m        | 2020-22: n 2078 +2.20/trade total  +4564 won 47% | 2023-25: n 2128 +1.24/trade total  +2633 won 46% | 2026: n  794 +2.97/trade total  +2360 won 36% | worst month  -486 t(20-25) +3.07 | filled 52% of signals, avg size 1.00, under water -7.3 pts | PASS
+P4 pullback 0.5 ATR 60m        | 2020-22: n 2533 +3.53/trade total  +8944 won 58% | 2023-25: n 2623 +2.41/trade total  +6310 won 56% | 2026: n  997 +3.14/trade total  +3135 won 49% | worst month  -698 t(20-25) +4.99 | filled 80% of signals, avg size 1.00, under water -12.5 pts | no
+D1 market 15 min later         | 2020-22: n 2481 +1.07/trade total  +2648 won 55% | 2023-25: n 2535 -0.18/trade total   -460 won 51% | 2026: n  956 -1.80/trade total  -1718 won 47% | worst month  -623 t(20-25) +0.69 | filled 99% of signals, avg size 1.00, under water -15.7 pts | no
+D2 market 30 min later         | 2020-22: n 2170 -0.32/trade total   -695 won 49% | 2023-25: n 2251 -0.11/trade total   -256 won 49% | 2026: n  846 -2.66/trade total  -2254 won 43% | worst month  -783 t(20-25) -0.34 | filled 97% of signals, avg size 1.00, under water -16.1 pts | no
+A1 half + half at 0.5 ATR      | 2020-22: n 2907 +1.41/trade total  +4103 won 64% | 2023-25: n 2989 +0.51/trade total  +1536 won 62% | 2026: n 1164 +1.32/trade total  +1538 won 60% | worst month  -514 t(20-25) +1.91 | filled 100% of signals, avg size 0.86, under water -12.7 pts | PASS
+A2 half + half at 1.0 ATR 60m  | 2020-22: n 2906 +1.17/trade total  +3393 won 65% | 2023-25: n 2987 +0.51/trade total  +1522 won 63% | 2026: n 1165 +1.63/trade total  +1893 won 59% | worst month  -488 t(20-25) +1.98 | filled 100% of signals, avg size 0.77, under water -10.6 pts | no
+A3 full + full at 1.0 ATR 60m  | 2020-22: n 2906 +2.33/trade total  +6785 won 65% | 2023-25: n 2987 +1.02/trade total  +3045 won 63% | 2026: n 1165 +3.25/trade total  +3786 won 59% | worst month  -976 t(20-25) +1.98 | filled 100% of signals, avg size 1.54, under water -10.6 pts | no

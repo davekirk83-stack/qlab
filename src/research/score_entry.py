@@ -2,7 +2,9 @@
 Doc 464: the average Score trade is about 1 point under water for its first 20-30 minutes and earns its money between one and three hours.
 Same signals (live rule with the 10:00-10:29 NY block), live exit (breakeven +25, trail 1 ATR, 9 ATR target, 3-hour cap counted from the signal),
 live-faithful mechanics. The stop PRICE is where live would put it (signal-entry price minus max(45, 1.5 ATR)) in every variant, so a better fill means
-less risk, not a wider stop. A resting order counts as filled only if the market trades THROUGH its price (or opens beyond it, filled at the open).
+less risk, not a wider stop. CORRECTION before any result was reported: in the bar where a resting order fills, the bar's high/low may have come before the fill, so only that bar's
+close is used for the breakeven/trail/target logic (the first run used the whole bar and flattered the pullback orders).
+A resting order counts as filled only if the market trades THROUGH its price (or opens beyond it, filled at the open).
  E0  live: market order at the next bar's open
  P1  pullback order 0.25 ATR better than the E0 price, good for 30 minutes; no fill = no trade
  P2  pullback 0.5 ATR, 30 minutes          P3  pullback 1.0 ATR, 30 minutes          P4  pullback 0.5 ATR, good for 60 minutes
@@ -23,7 +25,7 @@ def run(mkt=1.0, delay=0, pull=None, pull_bars=6, pull_size=0.0):
     for i in np.flatnonzero(sig):
         if i <= busy or i + 1 + delay >= N or not np.isfinite(A[i]): continue
         nsig += 1; s = sig[i]; a = A[i]; e0 = O[i + 1]; sd = max(45.0, 1.5 * a); stop = e0 - s * sd; want = stop; tgt = e0 + s * 9 * a
-        legs = []; best = None; beon = False; r = None; lim = None if pull is None else e0 - s * pull * a; mae = 0.0; mfe = 0.0; cst = cost[i + 1]
+        legs = []; pfilled = False; best = None; beon = False; r = None; lim = None if pull is None else e0 - s * pull * a; mae = 0.0; mfe = 0.0; cst = cost[i + 1]
         for j in range(i + 1, N):
             k = (T[j] - T[i]) // 300
             if k > 36: r = (O[j], j); break
@@ -41,9 +43,12 @@ def run(mkt=1.0, delay=0, pull=None, pull_bars=6, pull_size=0.0):
                 px = stop
                 if (s == 1 and O[j] < stop) or (s == -1 and O[j] > stop): px = O[j]
                 r = (px, j); break
-            if (s == 1 and H[j] >= tgt) or (s == -1 and L[j] <= tgt): r = (tgt, j); break
+            if not (any(g[2] == 'p' for g in legs) and not pfilled) and ((s == 1 and H[j] >= tgt) or (s == -1 and L[j] <= tgt)): r = (tgt, j); break
             if k >= 36: r = (C[j], j); break
-            best = max(best, H[j]) if s == 1 else min(best, L[j]); adv = s * ((L[j] if s == 1 else H[j]) - avg)
+            newfill = any(g[2] == "p" for g in legs) and not pfilled
+            if newfill: pfilled = True
+            hi_ = C[j] if newfill else (H[j] if s == 1 else L[j])   # in the bar where a resting order fills, the bar's extreme may have come BEFORE the fill: only its close counts
+            best = max(best, hi_) if s == 1 else min(best, hi_); adv = s * ((L[j] if s == 1 else H[j]) - avg)
             if s * (best - avg) > mfe: mfe = s * (best - avg)
             elif adv < mae and mfe < 25: mae = adv
             if not beon and s * (best - avg) >= 25:
