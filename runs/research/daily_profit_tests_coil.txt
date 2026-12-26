@@ -1,0 +1,18 @@
+                variant  train_total    n  mean  total   h1    h2  hold_n  hold  worst_month    t
+                K0 live         1655 1859  0.89   1655 2.39 -0.58    1134  0.92      -1033.7 0.72
+K4 no fills 08:45-08:59         1596 1853  0.86   1596 2.30 -0.55    1132  1.10      -1033.7 0.70
+K5 no fills 08:30-08:59         2040 1838  1.11   2040 2.18  0.07    1123  1.09       -981.5 0.90
+K6 no fills 08:30-09:29         2271 1826  1.24   2271 2.41  0.11    1119  1.00       -811.6 1.00
+ D0 demo (no 07-13 UTC)         2165 1604  1.35   2165 1.28  1.42     941  2.24       -711.4 1.02
+  D4 demo + 08:45-08:59         2250 1601  1.41   2250 1.27  1.54     938  2.28       -711.4 1.07
+  D5 demo + 08:30-08:59         2221 1593  1.39   2221 1.25  1.54     925  2.63       -711.4 1.06
+  D6 demo + 08:30-09:29         1986 1567  1.27   1986 1.45  1.09     905  2.68       -651.6 0.95
+CALIBRATION OK
+-- against live:
+K4 no fills 08:45-08:59      not adopted  [mean, h1, h2, hold, worst] [np.False_, np.False_, np.True_, np.True_, np.True_]  d_mean -0.03 d_total -59
+K5 no fills 08:30-08:59      not adopted  [mean, h1, h2, hold, worst] [np.True_, np.False_, np.True_, np.True_, np.True_]  d_mean +0.22 d_total +385
+K6 no fills 08:30-09:29      ADOPT (demo)  [mean, h1, h2, hold, worst] [np.True_, np.True_, np.True_, np.True_, np.True_]  d_mean +0.35 d_total +616
+-- against demo:
+D4 demo + 08:45-08:59        not adopted  [mean, h1, h2, hold, worst] [np.True_, np.False_, np.True_, np.True_, np.True_]  d_mean +0.06 d_total +85
+D5 demo + 08:30-08:59        not adopted  [mean, h1, h2, hold, worst] [np.True_, np.False_, np.True_, np.True_, np.True_]  d_mean +0.04 d_total +56
+D6 demo + 08:30-09:29        not adopted  [mean, h1, h2, hold, worst] [np.False_, np.True_, np.False_, np.True_, np.True_]  d_mean -0.08 d_total -179
