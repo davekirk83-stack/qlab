@@ -52,7 +52,7 @@
    {
     "from_pot": 0,
     "risk_per_trade": 0.02,
-    "tps_min_stake": false,
+    "tps_min_stake": true,
     "tps_stop_frac": 0.05,
     "intraday_risk": 0.02,
     "floor": 0.4
@@ -83,16 +83,16 @@
    }
   ],
   "tps_auto_restart": true,
-  "tps_in_floor": true
+  "tps_in_floor": true,
+  "_note_26dec": "DK 26 Dec 09:05 (Barbados) 'Yes I think so - don't you?' to restoring TPS on live for the US 500, FTSE and gold only (docs 468, 467a, 469). Restored 26 Dec on GOLD first: manual pause removed; book_markets.TPS = gold; tps_rungs 4 -> 2; tps_min_stake on under 1,000 (without it every TPS leg is skipped at this pot). Why gold first: replay of the live runner with the real pot 2019-26 (runs/research/tps_restore_replay.txt) - TPS on gold adds its own profit and leaves every other book's trades unchanged; TPS on the US 500 or FTSE uses up the 6% equity-index risk cap and the one-US-index rule and displaces more of the other books' profit than it adds. A two-rung gold ladder at IG's minimum is 0.03 a point: a 4% fall costs about 4 pounds; worst ladder in the replay about -10; the TPS book stop stays at 5% of the pot. The US 500 and FTSE follow once TPS's risk is counted so that it does not crowd the other books (work in hand); adding them back is within what DK approved."
  },
  "min_stake_exception": {
   "_note": "Removed DK 10:43 (doc 216): changed nothing in the replay",
   "until_pot": 1000
  },
- "tps_rungs": 4,
+ "tps_rungs": 2,
  "manual_pause": {
-  "ignition": "doc 285: 2020-25 out-of-sample NQ test shows no edge (≈0 pts/trade after matched costs; all profit from the Oct 2025-Nov 2026 tuning period); taken off live 28 Nov as a risk cut — remove this entry to restore",
-  "tps": "doc 295: lost £37 on 17-19 Nov against a £22 limit — its £ limit is only checked 3x a day and its IG stops sit ~20% away; its auto-restart (US 500 back above its 200-day) would re-arm the same flaw. Taken off live 30 Nov as a risk cut — remove this entry to restore"
+  "ignition": "doc 285: 2020-25 out-of-sample NQ test shows no edge (≈0 pts/trade after matched costs; all profit from the Oct 2025-Nov 2026 tuning period); taken off live 28 Nov as a risk cut — remove this entry to restore"
  },
  "ibs_exception": {
   "_note": "DK 4 Dec 16:07 'Okay then, yes.' to: IBS trading the US Tech 100 at one minimum lot with about £31 at risk per trade (doc 346). IBS on the listed markets may take ONE minimum lot with its tested 5 ATR stop even when that risks more than risk_per_trade, up to max_risk_frac of the pot (Claude's guard: above that the trade is skipped). Applies to IBS only; every other book keeps the 2% rule. This position is not counted in index_risk_cap (it alone exceeds it); the one-US-index rule still stops any other US index position while it is open.",
@@ -109,6 +109,9 @@
   ],
   "TT": [
    "US500"
+  ],
+  "TPS": [
+   "GOLD"
   ]
  },
  "book_min_stake_only": [
