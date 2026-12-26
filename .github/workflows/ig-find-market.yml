@@ -1,0 +1,37 @@
+name: IG market lookup (doc 477; DEMO login, read-only, no orders)
+on:
+  workflow_dispatch:
+    inputs:
+      terms: { description: "search terms, separated by |", default: "Russell|US 2000" }
+permissions:
+  contents: write
+concurrency: { group: ig-scan-demo, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q trading-ig pandas
+      - name: Look up (demo account only; secrets never printed)
+        env:
+          IG_MODE: demo
+          IG_USERNAME: ${{ secrets.IG_USERNAME_DEMO_ACCOUNT || secrets.IIG_USERNAME_DEMO_ACCOUNT }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD_DEMO_ACCOUNT }}
+          IG_API_KEY: ${{ secrets.IG_API_KEY_DEMO_ACCOUNT }}
+          TERMS: ${{ github.event.inputs.terms }}
+        run: |
+          cd src && python - <<'PY'
+          import os, sys, runpy
+          sys.argv = ["ig_find_market.py"] + [t.strip() for t in os.environ["TERMS"].split("|") if t.strip()]
+          os.chdir(".."); sys.path.insert(0, "src"); runpy.run_path("src/ig_find_market.py", run_name="__main__")
+          PY
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "ig-scan"; git config user.email "ig-scan@users.noreply.github.com"
+          git add -f runs/ig_scan/find_*.json; git commit -m "ig market lookup $(date -u +%Y-%m-%dT%H:%M)" || true
+          for i in 1 2 3 4 5 6; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done
