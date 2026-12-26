@@ -55,8 +55,8 @@ if __name__ == '__main__':
         for s in range(1, 21):
             ws = []
             for m in mk:
-                w = windows(D_[m], s + 1, s + 5); w = w[w.end >= split]; ws.append(sign * w.ret.mean() - COST)
+                w = windows(D_[m], s, s + 4); w = w[w.end >= split]; ws.append(sign * w.ret.mean() - COST)
             rk[s] = np.mean(ws) * 1e4
         order = sorted(rk, key=lambda k: -rk[k]); a_pos = a - 1
-        print('TEST pooled net by start position (sessions s..s+4, start=a-1.. index): ' + ' '.join(f'{k}:{rk[k]:+.0f}' for k in rk))
-        print(f'rank of the registered window (start position {a-1+1}... ) = ', order.index(a) + 1 if a in order else 'n/a', 'of 20')
+        print('TEST pooled net by start position (sessions s..s+4): ' + ' '.join(f'{k}:{rk[k]:+.0f}' for k in rk))
+        print(f'rank of the registered window (starts session {a}) = ', order.index(a) + 1 if a in order else 'n/a', 'of 20')
