@@ -59,6 +59,9 @@ def scores(b):
     return out
 
 
+_sn = os.environ.get("IG_SCORE_SKIP_NY", "")   # "600-630" = no fills 10:00-10:29 New York (minutes after midnight)
+SKIPNY = tuple(int(x) for x in _sn.split("-")) if _sn.count("-") == 1 and all(x.strip().isdigit() for x in _sn.split("-")) else None
+
 class ScoreEngine:
     def __init__(self, ig, ccy, dry, range_engine, book, notional_fn, name="NQ"):
         self.loss_limit = 0.0
@@ -91,6 +94,7 @@ class ScoreEngine:
         if len(self.buf) < 800: return
         ny = ts.tz_convert(TZ); m = ny.hour * 60 + ny.minute
         if ny.weekday() >= 5 or not (570 <= m < 955): return
+        if SKIPNY and SKIPNY[0] <= m + 5 < SKIPNY[1]: return   # docs 460-461: no fills in this New York window (fill = bar start + 5 min). Env set on the DEMO workflow only; unset (live) = no change
         S = scores(self.buf); r = S.iloc[-1]
         if not (np.isfinite(r.trigger) and np.isfinite(r.atr) and r.side != 0): return
         if not (bool(r.agree) and r.trigger >= TRG_MIN): return
