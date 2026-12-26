@@ -29,7 +29,7 @@ U4, D4 = MF.add_rank_flags(M, A); first = pd.Series(C.index, index=C.index).grou
 E = {f: pd.DataFrame({k: FL[k][f] for k in S}).reindex(C.index).fillna(False).astype(bool) for f in ("U3", "D2")}; E["D4"] = D4 & first.values[:, None]
 hist = (C.notna().cumsum() >= 252) & fwd.notna()
 sp = pd.read_csv("data_daily/SPX.csv", index_col=0); sp.index = pd.to_datetime(sp.index, utc=True).tz_convert(None).normalize(); spup = (sp.close > sp.close.rolling(200).mean()).reindex(C.index).ffill()
-yr = C / C.shift(252) - 1; volx = V.rolling(20).mean() / V.rolling(250).mean()
+yr = C / C.shift(252) - 1; volx = V.rolling(20, min_periods=15).mean() / V.rolling(250, min_periods=200).mean()   # doc 477 fix: holiday gaps in the mixed calendar blanked every window
 Z = pd.read_csv("runs/research/value_wide_panel.csv.gz", usecols=["date", "ticker", "f", "ni", "mcap"], parse_dates=["date"]); Z = Z[Z.ticker.isin(C.columns)]
 pan = {c: Z.pivot_table(index="date", columns="ticker", values=c, aggfunc="last").reindex(C.index, method="ffill", limit=45) for c in ("f", "ni", "mcap")}
 rows = []

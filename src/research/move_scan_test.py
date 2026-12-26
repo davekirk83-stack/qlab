@@ -51,8 +51,9 @@ if __name__ == "__main__":
         d = pd.read_csv(f, index_col=0, parse_dates=True).rename(columns=str.lower); d = d[d.close > 0]
         if len(d) >= 600: S[os.path.basename(f)[:-7]] = d[["open", "high", "low", "close", "volume"]]
     R = {"stocks": study(S, False, 63, 0.20, 21, [("2006-2015", "2006-01-01", "2016-01-01"), ("2016-2026", "2016-01-01", "2027-01-01")], 100, "STOCKS")}
-    K = {}
-    for f in sorted(glob.glob("data_binance/*USDT_5m.csv.gz")):
-        x = pd.read_csv(f); x.index = pd.to_datetime(x.t, unit="ms"); d = x.resample("1D").agg({"o": "first", "h": "max", "l": "min", "c": "last", "v": "sum"}).dropna(); d.columns = ["open", "high", "low", "close", "volume"]; K[os.path.basename(f).split("_")[0]] = d
-    R["crypto"] = study(K, True, 30, 0.30, 10, [("2021-2023", "2021-01-01", "2024-01-01"), ("2024-2026", "2024-01-01", "2027-01-01")], 30, "CRYPTO")
+    K = {}   # doc 477: 30 coins, daily bars back to each listing (src/get_binance_daily.py) instead of the 10 coins of the first run; halves fixed before the rerun: 2018-2022 and 2023-2026
+    for f in sorted(glob.glob("data_binance/daily/*USDT_1d.csv.gz")):
+        d = pd.read_csv(f, index_col=0, parse_dates=True)
+        if len(d) >= 600: K[os.path.basename(f).split("USDT")[0]] = d[["open", "high", "low", "close", "volume"]]
+    R["crypto"] = study(K, True, 30, 0.30, 10, [("2018-2022", "2018-01-01", "2023-01-01"), ("2023-2026", "2023-01-01", "2027-01-01")], 30, "CRYPTO")
     json.dump(R, open("runs/scan/move_flag_record.json", "w"), indent=1); open("runs/research/move_scan_test.txt", "w").write("\n".join(out) + "\n")
