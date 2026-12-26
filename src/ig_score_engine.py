@@ -19,6 +19,9 @@ Logs: <OUT>/score_signals.csv (every candidate bar and what happened), <OUT>/sco
 """
 import os, json, csv, glob, datetime as dt, traceback
 import numpy as np, pandas as pd
+_sn = os.environ.get("IG_SCORE_SKIP_NY", "")   # "600-630" = no fills 10:00-10:29 New York (minutes after midnight)
+SKIPNY = tuple(int(x) for x in _sn.split("-")) if _sn.count("-") == 1 and all(x.strip().isdigit() for x in _sn.split("-")) else None
+# (kept above scores(): the independent checker executes the text from 'def scores' to 'class ScoreEngine' on its own)
 from ig_mode import OUT, LIVE
 
 STATE = f"{OUT}/score_state.json"; TRADES = f"{OUT}/score_trades.csv"; SIGS = f"{OUT}/score_signals.csv"
@@ -58,9 +61,6 @@ def scores(b):
     out["agree"] = (np.sign(dl) == side) & (F.htf == side) & (side != 0)
     return out
 
-
-_sn = os.environ.get("IG_SCORE_SKIP_NY", "")   # "600-630" = no fills 10:00-10:29 New York (minutes after midnight)
-SKIPNY = tuple(int(x) for x in _sn.split("-")) if _sn.count("-") == 1 and all(x.strip().isdigit() for x in _sn.split("-")) else None
 
 class ScoreEngine:
     def __init__(self, ig, ccy, dry, range_engine, book, notional_fn, name="NQ"):
