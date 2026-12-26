@@ -1,0 +1,12 @@
+IG bar logs: demo 7510 bars 2026-10-20 to 2026-12-24; live 7137 bars 2026-11-05 to 2026-12-25; pooled 9223
+
+A. bars in both with 21 consecutive bars on each side: 1607 (2026-10-20 to 2026-11-20)
+   all bars   n  1607: correlation 0.26, rank 0.57, raw ticks v raw volume rank 0.78, same side of 1.386: 82% (true below the cut 83%, IG below 99%)
+   wide bars  n   344: correlation 0.15, rank 0.54, raw ticks v raw volume rank 0.76, same side of 1.386: 45% (true below the cut 45%, IG below 99%)
+   IG surge level that cuts off the same share of wide bars as 1.386 does on true volume: 1.03; agreement at that level 70%
+   MARK (rank >= 0.75 and agreement >= 80% on wide bars): NOT MET
+
+B. IG's own coil record (small):
+   ig_demo: could not read (Error tokenizing data. C error: Expected 13 fields in line 262, saw 14
+)
+   ig_live: could not read (list index out of range)
