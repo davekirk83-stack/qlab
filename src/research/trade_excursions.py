@@ -70,7 +70,13 @@ for t in rows:
     if d is None: continue
     start = t["opened"] if t["entry_at_open"] else t["opened"] + pd.Timedelta("5min")
     w = d[(d.index >= start) & (d.index < t["closed"])]
-    if w.empty: continue
+    fb = False
+    if w.empty:   # weekly review 26 Dec: trades closed inside 5 min (score/coil US-open stops) were silently dropped
+        w = d[(d.index >= t["opened"].floor("5min")) & (d.index <= t["closed"])]; fb = True
+    if w.empty:   # no bars at all: keep the trade (counted, P&L kept) with no excursions rather than drop it
+        out.append({**t, "pts": (t["exit"] - t["entry"]) * t["side"] if pd.notna(t["exit"]) else np.nan, "mfe": np.nan, "mae": np.nan,
+                    "mins_to_mfe": np.nan, "mins_held": (t["closed"] - t["opened"]).total_seconds() / 60, "post2h": np.nan,
+                    "bar_rng": np.nan, "gave_back": np.nan, "entry_bar_only": True, "no_bars": True}); continue
     s = t["side"]; e = t["entry"]
     mfe = (w.h.max() - e) if s == 1 else (e - w.l.min())
     mae = (e - w.l.min()) if s == 1 else (w.h.max() - e)
@@ -82,7 +88,7 @@ for t in rows:
     rng = (d.h - d.l).rolling(48).mean().reindex([w.index[0]]).iloc[0]
     out.append({**t, "pts": pts, "mfe": mfe, "mae": mae, "mins_to_mfe": (t_mfe - start).total_seconds() / 60,
                 "mins_held": (t["closed"] - start).total_seconds() / 60, "post2h": post, "bar_rng": rng,
-                "gave_back": (mfe - pts) if pd.notna(pts) else np.nan})
+                "gave_back": (mfe - pts) if pd.notna(pts) else np.nan, "entry_bar_only": fb, "no_bars": False})
 
 X = pd.DataFrame(out)
 import sys
@@ -95,7 +101,7 @@ X["mfe_in_bar_rng"] = X.mfe / X.bar_rng
 os.makedirs("runs/research", exist_ok=True); X.drop(columns=["entry_at_open"]).to_csv("runs/research/trade_excursions.csv", index=False)
 
 pd.set_option("display.width", 250)
-cols = ["venue", "engine", "mkt", "side", "opened", "how", "pts", "mfe", "mae", "mins_to_mfe", "mins_held", "post2h", "gbp"]
+cols = ["venue", "engine", "mkt", "side", "opened", "how", "pts", "mfe", "mae", "mins_to_mfe", "mins_held", "post2h", "gbp", "entry_bar_only"]  # entry_bar_only: MFE/MAE read from the entry bar (bar order unknown)
 print("ALL TRADES with excursions:", len(X), "of", len(rows))
 for (v, eng), g in X.groupby(["venue", "engine"]):
     L = g[g.loss]
