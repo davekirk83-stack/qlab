@@ -1,0 +1,30 @@
+Doc 470 - DK 26 Dec 09:57: "Set it all up for optimal profit / pot sharing".  RULES FIXED BEFORE THE RUN.
+How the live daily books share the pot is set by a few numbers in config/live_pot.json. Today several of them make the books get in each other's way
+(doc 469: TPS on an index uses up the 6% equity-index risk cap and pushes out other books' better trades; 200+ trades a decade are skipped because IG's
+minimum stake risks a little over 2%). This tests the sharing rules as a set, on the live runner itself.
+Tool: src/research/replay_pot.py = the independent checker's replay of the live daily runner with protective stops enforced (checker 467), with the REAL
+pot (500 basis, compounding as the config says), IG's real minimum stake (0.01 a point) and the pauses and loss limits as written. 2019-01-02..2026-12-24.
+Limits not touched by any candidate (CAP-021): 5x exposure, -4% day stop, account floor, book loss limits, one US index at a time, TPS book stop 5% of pot.
+CANDIDATES (each is the full live config with only these changes):
+ A  today's live config (TPS on gold, 2 rungs; equity-index risk cap 6%; minimum-stake risk limit 2%)
+ B  equity-index risk cap 6% -> 10%
+ C  B + TPS also on the US 500 and FTSE (2 rungs)
+ D  C + TPS 3 rungs
+ E  B + minimum-stake risk limit 2% -> 3% (a trade at IG's minimum stake may risk up to 3% of the pot)
+ F  C + minimum-stake risk limit 3%
+ G  F + equity-index risk cap 15%
+ H  A + minimum-stake risk limit 3% only
+MEASURES: total pounds; by half (2019-22, 2023-26); worst calendar year; worst peak-to-trough fall of the running total (closed trades, pounds);
+trades; result by book. The replay still fills at daily prices with no spread (checker 467 faults 2-4), so pounds compare candidates, they are not a forecast.
+CHOICE RULE: the candidate with the highest total among those where (i) the worst peak-to-trough fall is no more than 1.5 times A's AND no more than
+75 pounds (15% of the 500 basis); (ii) the worst calendar year is no worse than -40 pounds; (iii) the total in EACH half is at least A's.
+If none qualifies, A stays. The chosen config goes to the independent checker before the live file is changed.
+A: total   732.9 | 2019-22  310.2 2023-26  422.7 | worst year   -1.1 | worst fall  -58.3 | trades 1336 | qualifies | by book {'CON': 28.0, 'IBS': 249.0, 'RSI4': 101.0, 'RSI4L': 91.0, 'SANTA': 21.0, 'TOM': 204.0, 'TPS': 27.0, 'TT': 11.0} | by year {2019: 82.0, 2020: 125.0, 2021: 104.0, 2022: -1.0, 2023: 125.0, 2024: 86.0, 2025: 141.0, 2026: 70.0}
+B: total   859.5 | 2019-22  323.0 2023-26  536.5 | worst year   -8.4 | worst fall  -73.3 | trades 1518 | qualifies | by book {'CON': 31.0, 'IBS': 237.0, 'RSI4': 148.0, 'RSI4L': 167.0, 'SANTA': 25.0, 'TOM': 215.0, 'TPS': 27.0, 'TT': 11.0} | by year {2019: 82.0, 2020: 123.0, 2021: 126.0, 2022: -8.0, 2023: 127.0, 2024: 106.0, 2025: 182.0, 2026: 122.0}
+C: total   796.6 | 2019-22  338.4 2023-26  458.2 | worst year   -7.3 | worst fall  -67.9 | trades 1709 | qualifies | by book {'CON': 30.0, 'IBS': 230.0, 'RSI4': 132.0, 'RSI4L': 100.0, 'SANTA': 21.0, 'TOM': 192.0, 'TPS': 82.0, 'TT': 11.0} | by year {2019: 75.0, 2020: 132.0, 2021: 139.0, 2022: -7.0, 2023: 113.0, 2024: 69.0, 2025: 184.0, 2026: 93.0}
+D: total   853.5 | 2019-22  343.8 2023-26  509.6 | worst year   -7.3 | worst fall  -78.3 | trades 1829 | out | by book {'CON': 30.0, 'IBS': 229.0, 'RSI4': 151.0, 'RSI4L': 109.0, 'SANTA': 21.0, 'TOM': 192.0, 'TPS': 110.0, 'TT': 11.0} | by year {2019: 79.0, 2020: 121.0, 2021: 151.0, 2022: -7.0, 2023: 110.0, 2024: 66.0, 2025: 214.0, 2026: 120.0}
+E: total   817.8 | 2019-22  324.1 2023-26  493.7 | worst year  -10.1 | worst fall  -80.9 | trades 1523 | out | by book {'CON': 30.0, 'IBS': 246.0, 'RSI4': 101.0, 'RSI4L': 164.0, 'SANTA': 31.0, 'TOM': 208.0, 'TPS': 27.0, 'TT': 11.0} | by year {2019: 82.0, 2020: 121.0, 2021: 131.0, 2022: -10.0, 2023: 129.0, 2024: 105.0, 2025: 182.0, 2026: 78.0}
+F: total   779.1 | 2019-22  340.3 2023-26  438.8 | worst year   -8.9 | worst fall  -67.9 | trades 1713 | qualifies | by book {'CON': 30.0, 'IBS': 246.0, 'RSI4': 95.0, 'RSI4L': 97.0, 'SANTA': 27.0, 'TOM': 193.0, 'TPS': 81.0, 'TT': 11.0} | by year {2019: 75.0, 2020: 130.0, 2021: 145.0, 2022: -9.0, 2023: 115.0, 2024: 61.0, 2025: 184.0, 2026: 79.0}
+G: total   875.2 | 2019-22  337.2 2023-26  537.9 | worst year   -8.9 | worst fall  -99.8 | trades 1843 | out | by book {'CON': 29.0, 'IBS': 224.0, 'RSI4': 143.0, 'RSI4L': 151.0, 'SANTA': 30.0, 'TOM': 213.0, 'TPS': 74.0, 'TT': 11.0} | by year {2019: 50.0, 2020: 120.0, 2021: 176.0, 2022: -9.0, 2023: 111.0, 2024: 91.0, 2025: 236.0, 2026: 100.0}
+H: total   716.0 | 2019-22  309.6 2023-26  406.4 | worst year   -3.3 | worst fall  -59.1 | trades 1338 | out | by book {'CON': 29.0, 'IBS': 246.0, 'RSI4': 92.0, 'RSI4L': 89.0, 'SANTA': 27.0, 'TOM': 196.0, 'TPS': 27.0, 'TT': 11.0} | by year {2019: 82.0, 2020: 123.0, 2021: 108.0, 2022: -3.0, 2023: 116.0, 2024: 87.0, 2025: 159.0, 2026: 44.0}
+CHOSEN: B
