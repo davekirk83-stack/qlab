@@ -1,0 +1,27 @@
+Doc 463 - SCORE VERSIONS REPLAYED ON IG'S OWN BARS. RULES FIXED BEFORE THE RUN.
+Why: the improved Score versions (docs 460-462) beat live in every year 2020-25 and lose to it in 2026, but the 2026 Dukascopy file has a third to a
+half of its days incomplete in several months. The demo runner has logged IG's own 5-minute US Tech 100 bars since 20 Oct 2026 (runs/ig_demo/bars_*.csv,
+with IG's own spread). That is a complete, unseen record on the prices the book actually trades.
+Data: all runs/ig_demo/bars_YYYY-MM-DD.csv joined (duplicates dropped, last kept). Engine warm-up needs 2,000 bars, so trades are counted from the first
+New York session after 2,000 bars exist. Simulator: the checker's live-faithful one, unchanged.
+Versions: S0 live | A1 block 10:00-10:29 | A2 block 10:00-10:59 | B1 A1 + wide trail (BE25, 3 ATR) | B2 A2 + wide trail | V4 wide trail, no block.
+Reported per version: trades, points per trade, total, win rate, worst day, days up; and against live, the paired daily difference (mean and t).
+This is about two months: it cannot prove anything. READING FIXED IN ADVANCE: if a version beats live here in total AND per trade, the 2026 weakness is
+more likely the patchy file and the version stays a demo candidate; if live wins here as well, 2026 is more likely real and the versions stay behind
+live. The actual demo and live Score trades in the same period are printed beside the replay as a sanity check on the simulator.
+IG bars 2026-10-20 17:35:00+00:00 .. 2026-12-24 18:15:00+00:00, 9059 bars; trades counted from 2026-11-18 07:25:00+00:00
+             version  trades  per_trade  total  win  days  days_up  worst_day                     by_month
+             S0 live     132       4.56    602   55    27       52       -281  {'11': 856.0, '12': -254.0}
+A1 block 10:00-10:29     115       8.82   1015   57    27       59       -194   {'11': 841.0, '12': 174.0}
+A2 block 10:00-10:59     101       5.59    564   55    27       59       -194    {'11': 547.0, '12': 18.0}
+  B1 A1 + wide trail     106      -1.29   -136   47    27       41       -215   {'11': -5.0, '12': -132.0}
+  B2 A2 + wide trail      97      -7.44   -722   43    27       37       -215 {'11': -355.0, '12': -367.0}
+  V4 wide trail only     122      -5.52   -674   45    27       33       -301 {'11': -233.0, '12': -441.0}
+
+A1 block 10:00-10:29     minus live, per day: mean +15.3 pts, total +413, t +1.01, better on 41% / worse on 26% of 27 days
+A2 block 10:00-10:59     minus live, per day: mean -1.4 pts, total -38, t -0.06, better on 44% / worse on 30% of 27 days
+B1 A1 + wide trail       minus live, per day: mean -27.3 pts, total -738, t -1.01, better on 41% / worse on 44% of 27 days
+B2 A2 + wide trail       minus live, per day: mean -49.0 pts, total -1324, t -1.68, better on 30% / worse on 56% of 27 days
+V4 wide trail only       minus live, per day: mean -47.2 pts, total -1276, t -2.21, better on 11% / worse on 67% of 27 days
+ACTUAL demo Score trades: n 33, points +115.5, per trade +3.50, first 2026-12-07
+ACTUAL live Score trades: n 29, points +496.3, per trade +17.11, first 2026-12-15

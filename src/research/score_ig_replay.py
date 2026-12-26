@@ -11,11 +11,14 @@ more likely the patchy file and the version stays a demo candidate; if live wins
 live. The actual demo and live Score trades in the same period are printed beside the replay as a sanity check on the simulator."""
 import sys, glob, os, numpy as np, pandas as pd
 if sys.argv[1:] == ["build"]:
-    fs = sorted(f for f in glob.glob("/home/claude/qlab/runs/ig_demo/bars_*.csv") if os.path.basename(f)[5:9] == "2026")
-    b = pd.concat([pd.read_csv(f, header=None, names=["ts", "open", "high", "low", "close", "vol", "delta", "spread"]) for f in fs]); b["ts"] = pd.to_datetime(b.ts, utc=True, format="mixed")
+    fs = sorted(glob.glob("/home/claude/qlab/runs/ig_demo/bars_2026-*.csv") + glob.glob("/home/claude/qlab/runs/ig_demo/bars_NQ_2026*.csv") + glob.glob("/home/claude/qlab/runs/ig_live/bars_2026-*.csv") + glob.glob("/home/claude/qlab/runs/ig_live/bars_NQ_2026*.csv"))
+    b = pd.concat([pd.read_csv(f, header=None, names=["ts", "open", "high", "low", "close", "vol", "delta", "spread"]) for f in fs]); b = b[b.ts != "ts"]; b["ts"] = pd.to_datetime(b.ts, utc=True, format="mixed")
+    for c in ("open", "high", "low", "close", "vol", "delta", "spread"): b[c] = pd.to_numeric(b[c], errors="coerce")
+    b = b.dropna(subset=["close"])
     b = b.drop_duplicates("ts", keep="last").set_index("ts").sort_index(); os.makedirs("data_nq_cache", exist_ok=True); b.to_csv("data_nq_cache/nq_5m.csv"); print(len(b), b.index[0], b.index[-1]); sys.exit()
 sys.path.insert(0, "/home/claude/qlab/runs/research/checker_1219")
-from faithful import simf, SIG_LIVE, V, m, IDX
+_src = open("/home/claude/qlab/runs/research/checker_1219/faithful.py").read(); _ns = {}; exec(_src[:_src.index("\nrows = []")], _ns)   # the simulator only; its 2020-25 table cannot run on two months of bars
+simf, SIG_LIVE, V, m, IDX = (_ns[k] for k in ("simf", "SIG_LIVE", "V", "m", "IDX"))
 fill = m + 5; blk = lambda lo, hi: np.where((fill >= lo) & (fill < hi), 0, SIG_LIVE); start = IDX[2000]
 X = {"S0 live": (SIG_LIVE, "V0"), "A1 block 10:00-10:29": (blk(600, 630), "V0"), "A2 block 10:00-10:59": (blk(600, 660), "V0"), "B1 A1 + wide trail": (blk(600, 630), "V4"), "B2 A2 + wide trail": (blk(600, 660), "V4"), "V4 wide trail only": (SIG_LIVE, "V4")}
 D = {}; rows = []
