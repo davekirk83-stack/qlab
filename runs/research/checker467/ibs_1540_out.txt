@@ -1,0 +1,12 @@
+Checker 467: the IBS book as the live runner really sees it. The runner's close job runs at 15:40 New York, 20 minutes before the cash close:
+it computes the day's range position from the high/low SO FAR and the price THEN, and buys / sells at that price. The replay decides on the
+official close and fills at the official close. This script runs the IBS rules both ways on the same 1-minute index data (jobpx.csv.gz, 2020-01..2026-11),
+US Tech 100 and US 500 independently (no one-US-index rule, no stops, no costs), and the day-2 / day-3 add-if-losing on both.
+Rules (src/ig_daily_books.py ibs_close): IBS < 0.2 -> buy; sell when the price is above the PRIOR day's full high, or after 5 days; half out at the first
+price above the prior day's official close.
+NQ    official close signal and fills (replay)   n 217 per trade +0.654% t +5.0 won 72% | 2020-22 +0.84 2023-26 +0.48 | add day 2 if losing: n 80 +0.82% t +3.5 | add day 3 if losing: n 68 +0.97% t +3.2
+NQ    15:40 signal, 15:40 fills (live)           n 218 per trade +0.437% t +3.5 won 67% | 2020-22 +0.44 2023-26 +0.44 | add day 2 if losing: n 75 +0.72% t +3.2 | add day 3 if losing: n 65 +0.65% t +2.0
+NQ    days IBS < 0.2 at the official close 325, at 15:40 325, both 227; move 15:40 -> close on official-signal days -0.217%, on 15:40-signal days -0.004%
+US500 official close signal and fills (replay)   n 218 per trade +0.413% t +4.0 won 70% | 2020-22 +0.55 2023-26 +0.29 | add day 2 if losing: n 74 +0.51% t +2.8 | add day 3 if losing: n 59 +0.75% t +3.0
+US500 15:40 signal, 15:40 fills (live)           n 211 per trade +0.286% t +2.5 won 71% | 2020-22 +0.32 2023-26 +0.26 | add day 2 if losing: n 69 +0.43% t +2.0 | add day 3 if losing: n 54 +0.33% t +1.0
+US500 days IBS < 0.2 at the official close 321, at 15:40 301, both 196; move 15:40 -> close on official-signal days -0.209%, on 15:40-signal days -0.007%

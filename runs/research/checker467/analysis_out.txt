@@ -1,0 +1,157 @@
+==================== 0. REPRODUCTION OF THE LEDGER
+my re-run of the checker428 harness (after, livebig, 2010-01-04..2026-12-24): 3563 rows v saved ledger 3563 rows; identical row for row: True
+
+==================== 1. THE % PER TRADE DEFINITION, DOUBLE COUNTING, DIRECTION
+rows 3563; pnl/(size*entry) v exit/entry-1: max abs difference 0.011% points, mean difference -0.0000 (difference = pnl rounded to 1p on small stakes)
+exact duplicate rows: 0; entry or exit date not a bar in that market's data: 0
+entry price = that day's OPEN in the data for RSI4/RSI4L/TPS and that day's CLOSE for IBS/CON/TT/TOM/SANTA: worst mismatch 0.0000%; exits likewise: 0.0000%  -> fills are at the bar price itself, NO spread in the ledger
+IBS: 711 ledger rows = 443 real trades; 268 rows are the first half of a trade sold at the first up close (the second half is a separate row).
+   per row: gross +0.282% net +0.244% t +3.6 (n 711);  per real trade (halves weighted by size): gross +0.418% net +0.381% t +4.8 (n 443)
+TPS: 1285 rows are ladder LEGS in 581 episodes (legs per episode: {1: 211, 2: 150, 3: 106, 4: 114}). per leg: net +0.367% t +6.9;
+   per episode, legs weighted by stake (what the money did per pound of ladder): net +0.810% t +12.3 (n 581); stake-weighted over all legs: +0.377%
+RSI4 trades entered the same day in the same market as an RSI4L trade: 49 of 175 (RSI4 < 25 is a subset of RSI4L < 35: mostly the same position twice)
+
+==================== A. RECORD BY BOOK (gross = exit/entry-1, no spread; net = after financing (FEDFUNDS at entry + 2.5)/365 per night)
+book    n     gross   net    t(net) t clustered by entry month | spread low / high (% of price, per round trip) | net after spread low / high | 2010-18 / 2019-26 after low spread
+CON      344 +0.352 +0.284  +3.0  +2.8 | 0.017 / 0.025 | +0.267 (t cl +2.6) / +0.259 | +0.206 / +0.341
+IBS      711 +0.282 +0.244  +3.6  +2.9 | 0.018 / 0.033 | +0.226 (t cl +2.7) / +0.210 | +0.132 / +0.320
+RSI4     175 +0.304 +0.201  +1.0  +1.2 | 0.015 / 0.024 | +0.185 (t cl +1.1) / +0.177 | +0.196 / +0.175
+RSI4L    437 +0.387 +0.299  +2.9  +2.8 | 0.015 / 0.023 | +0.283 (t cl +2.7) / +0.276 | +0.300 / +0.265
+SANTA     35 +1.106 +0.968  +2.4  +1.8 | 0.017 / 0.025 | +0.952 (t cl +1.8) / +0.943 | +0.872 / +1.104
+TOM      482 +0.286 +0.235  +2.7  +2.1 | 0.016 / 0.025 | +0.219 (t cl +1.9) / +0.210 | +0.010 / +0.426
+TPS     1285 +0.441 +0.367  +6.9  +4.2 | 0.018 / 0.029 | +0.349 (t cl +4.0) / +0.338 | +0.252 / +0.505
+TT        94 +0.514 +0.504  +2.7  +2.2 | 0.018 / 0.027 | +0.486 (t cl +2.1) / +0.477 | +0.257 / +0.696
+all books, net % summed by year (no spread): {2010: 122.0, 2011: 31.0, 2012: 97.0, 2013: 92.0, 2014: 15.0, 2015: 21.0, 2016: 41.0, 2017: 47.0, 2018: -31.0, 2019: 103.0, 2020: 182.0, 2021: 122.0, 2022: -31.0, 2023: 53.0, 2024: 71.0, 2025: 135.0, 2026: 31.0} -> positive 15 of 17
+   after low spread: positive 15 of 17, negative years {2018: -34.0, 2022: -33.0}; after high spread: positive 15 of 17, negative {2018: -35.0, 2022: -34.0}
+spread cost by market, % of price at the entries actually taken (low set): DAX 0.014 (2010-14 0.020, 2022-26 0.007); FTSE 0.015 (2010-14 0.017, 2022-26 0.012); GOLD 0.018 (2010-14 0.022, 2022-26 0.012); NQ 0.017 (2010-14 0.038, 2022-26 0.006); US500 0.018 (2010-14 0.028, 2022-26 0.008); WALLST 0.013 (2010-14 0.018, 2022-26 0.006)
+
+==================== 2. WHAT PRICE THE REPLAY FILLS AT v WHAT LIVE GETS
+US500  data 'open' identical to the previous close on 4% of days (2010-14 12%, 2020-26 0%); median |overnight gap| 0.13%
+NQ     data 'open' identical to the previous close on 0% of days (2010-14 0%, 2020-26 0%); median |overnight gap| 0.36%
+WALLST data 'open' identical to the previous close on 3% of days (2010-14 9%, 2020-26 0%); median |overnight gap| 0.07%
+GOLD   data 'open' identical to the previous close on 1% of days (2010-14 1%, 2020-26 2%); median |overnight gap| 0.19%
+DAX    data 'open' identical to the previous close on 0% of days (2010-14 0%, 2020-26 0%); median |overnight gap| 0.33%
+FTSE   data 'open' identical to the previous close on 94% of days (2010-14 100%, 2020-26 87%); median |overnight gap| 0.00%
+Re-priced at the times the runner really trades (1-minute index data 2020-01..2026-11: 08:05 London / 09:35 New York for the open jobs, 16:10 London / 15:40 New York for the close jobs); same trades, same dates, gross:
+book    n    ledger   real-time  difference (t of the difference)   by market: difference
+CON     130 +0.530  +0.420   -0.110 (t -2.9)   US500 n130 -0.11
+IBS     309 +0.359  +0.101   -0.258 (t -7.1)   NQ n262 -0.28; US500 n47 -0.16
+RSI4     76 +0.286  +0.213   -0.073 (t -0.6)   DAX n15 -0.06; FTSE n10 -0.21; GOLD n31 -0.08; NQ n11 +0.02; US500 n4 +0.01; WALLST n5 -0.11
+RSI4L   178 +0.403  +0.392   -0.011 (t -0.2)   DAX n51 -0.03; FTSE n36 -0.10; GOLD n48 +0.06; NQ n27 -0.03; US500 n6 +0.02; WALLST n10 +0.06
+SANTA     9 +1.677  +1.731   +0.054 (t +0.7)   DAX n5 +0.16; FTSE n2 +0.07; NQ n1 -0.36; WALLST n1 -0.10
+TOM     208 +0.403  +0.323   -0.080 (t -2.2)   DAX n56 -0.03; FTSE n40 -0.09; GOLD n78 -0.16; NQ n25 -0.02; US500 n5 +0.21; WALLST n4 +0.22
+TPS     404 +0.627  +0.599   -0.028 (t -0.7)   FTSE n10 +0.10; GOLD n188 +0.01; NQ n148 -0.08; US500 n57 -0.05; WALLST n1 +0.26
+TT       43 +0.704  +0.639   -0.066 (t -0.6)   US500 n43 -0.07
+
+==================== 3. STOPS: the checker428 harness never triggers the runner's protective stops. My replay with them enforced (replay_stops.py):
+book    n(no stops) net    worst  | n(stops) net    t     t cl   worst  stopped  avg of stopped | 2010-18 / 2019-26 net with stops | drawdown (sum of net %) no stops / stops
+CON      344 +0.284   -8.4 |   368 +0.274  +2.8  +2.8   -8.0   23 -4.96 | +0.238 / +0.316 | -16 / -14   sum +98 / +101
+IBS      711 +0.244   -8.4 |   731 +0.259  +3.8  +3.1   -8.4    3 -5.45 | +0.209 / +0.311 | -38 / -38   sum +173 / +190
+RSI4     175 +0.201  -14.2 |   207 +0.332  +2.2  +2.6   -8.8   31 -3.72 | +0.447 / +0.219 | -25 / -16   sum +35 / +69
+RSI4L    437 +0.299  -19.4 |   450 +0.228  +2.5  +2.3   -9.0   61 -3.49 | +0.270 / +0.181 | -30 / -22   sum +130 / +102
+SANTA     35 +0.968   -3.6 |    35 +0.968  +2.4  +1.8   -3.6    0 +0.00 | +0.892 / +1.114 | -11 / -11   sum +34 / +34
+TOM      482 +0.235   -9.3 |   488 +0.247  +2.8  +2.2   -9.3    2 -4.82 | +0.017 / +0.472 | -25 / -24   sum +113 / +121
+TPS     1285 +0.367  -12.3 |  1301 +0.375  +7.1  +4.3  -12.3    0 +0.00 | +0.281 / +0.525 | -60 / -60   sum +472 / +487
+TT        94 +0.504   -3.1 |    95 +0.507  +2.7  +2.2   -3.1    0 +0.00 | +0.295 / +0.706 | -6 / -6   sum +47 / +48
+with stops, all books net % by year: {2010: 128.0, 2011: 47.0, 2012: 99.0, 2013: 92.0, 2014: 12.0, 2015: 32.0, 2016: 41.0, 2017: 49.0, 2018: -15.0, 2019: 95.0, 2020: 188.0, 2021: 125.0, 2022: -30.0, 2023: 53.0, 2024: 76.0, 2025: 133.0, 2026: 27.0} -> positive 15 of 17; after low spread positive 15 of 17, negative {2018: -18.0, 2022: -31.0}
+
+==================== B. STILL OPEN AFTER THE CLOSE OF DAY k (entry day = day 0): return from that close to the actual exit, net of financing, no spread
+day counting checked: RSI4/RSI4L/TPS enter at the OPEN of day 0, so day k's close is the (k+1)th close held; IBS enters AT the close of day 0, so day k's close is k closes later. 'Still open' = exit bar strictly later than day k.
+book   k    n    remaining  t    t cl(month) | 2010-18 (n)   2019-26 (n) | losing then: n  rem   | in profit: n  rem  | loss-profit diff (Welch t) | exit already decided at that close: n (their rem)
+IBS    2   288  +0.42   +3.7  +3.7 | +0.31 (153)  +0.54 (135) |  218 +0.52 |   70 +0.12 | +0.40 (+1.5) | 0 (+0.00)
+IBS    3   192  +0.44   +3.0  +2.9 | +0.35 (104)  +0.55 (88) |  145 +0.57 |   47 +0.05 | +0.52 (+1.6) | 0 (+0.00)
+IBS    4   114  +0.26   +1.6  +1.7 | +0.08 (63)  +0.47 (51) |   96 +0.26 |   18 +0.23 | +0.03 (+0.1) | 0 (+0.00)
+RSI4L  2   331  +0.34   +3.3  +3.2 | +0.41 (176)  +0.27 (155) |  191 +0.50 |  140 +0.14 | +0.36 (+1.9) | 59 (+0.08)
+RSI4L  3   272  +0.42   +4.0  +4.3 | +0.43 (142)  +0.40 (130) |  181 +0.51 |   91 +0.23 | +0.27 (+1.5) | 41 (-0.01)
+RSI4L  4   231  +0.55   +5.1  +5.4 | +0.63 (120)  +0.46 (111) |  173 +0.69 |   58 +0.13 | +0.56 (+3.0) | 32 (+0.13)
+RSI4L  5   199  +0.54   +4.8  +4.6 | +0.71 (104)  +0.37 (95) |  156 +0.64 |   43 +0.20 | +0.44 (+2.2) | 38 (-0.08)
+RSI4L  7   119  +0.33   +2.2  +2.1 | +0.45 (67)  +0.18 (52) |  105 +0.35 |   14 +0.22 | +0.13 (+0.6) | 26 (-0.00)
+RSI4   2   148  +0.18   +0.9  +1.0 | -0.02 (69)  +0.36 (79) |   75 +0.27 |   73 +0.10 | +0.17 (+0.4) | 21 (+0.10)
+RSI4   3   127  +0.18   +0.9  +0.9 | +0.01 (57)  +0.32 (70) |   76 +0.33 |   51 -0.03 | +0.36 (+0.9) | 25 (+0.01)
+RSI4   4   102  +0.12   +0.5  +0.6 | -0.03 (47)  +0.25 (55) |   72 +0.16 |   30 +0.04 | +0.12 (+0.3) | 18 (-0.09)
+RSI4   5    84  +0.15   +0.6  +0.7 | -0.06 (39)  +0.34 (45) |   58 +0.10 |   26 +0.28 | -0.18 (-0.5) | 21 (+0.10)
+RSI4   7    52  +0.23   +0.9  +0.9 | +0.28 (24)  +0.19 (28) |   45 +0.25 |    7 +0.07 | +0.18 (+0.5) | 9 (+0.15)
+TPS    2   926  +0.39   +7.4  +5.0 | +0.34 (575)  +0.47 (351) |  510 +0.54 |  416 +0.21 | +0.33 (+3.3) | 207 (+0.04)
+TPS    3   719  +0.42   +7.4  +5.1 | +0.34 (452)  +0.56 (267) |  458 +0.61 |  261 +0.10 | +0.51 (+4.9) | 187 (+0.02)
+TPS    4   532  +0.51   +7.7  +5.0 | +0.43 (329)  +0.63 (203) |  403 +0.69 |  129 -0.05 | +0.74 (+6.1) | 130 (-0.01)
+TPS    5   402  +0.59   +7.1  +4.5 | +0.49 (253)  +0.76 (149) |  334 +0.69 |   68 +0.05 | +0.64 (+4.0) | 100 (-0.04)
+TPS    7   222  +0.65   +5.5  +3.5 | +0.54 (138)  +0.83 (84) |  205 +0.68 |   17 +0.19 | +0.49 (+1.5) | 63 (-0.00)
+
+==================== C. ADD ONE UNIT AT THE CLOSE OF DAY k IF THE TRADE SHOWS A LOSS; result = remaining return to the trade's own exit, net of financing
+cell        n    each   t     won  2010-18 2019-26 | t clustered: entry month / market-week | per real position: n  each  t  | after the add's own spread (low) | worst
+RSI4L day 3  181 +0.51  +3.5  72% +0.49  +0.53  | +3.7 / +3.5 |  181 +0.51 +3.5 (cl month +3.7) | +0.49 | -13.7
+RSI4L day 4  173 +0.69  +5.2  75% +0.79  +0.57  | +5.6 / +5.2 |  173 +0.69 +5.2 (cl month +5.6) | +0.67 | -10.2
+IBS   day 2  218 +0.52  +4.1  70% +0.24  +0.81  | +3.8 / +3.9 |  177 +0.47 +3.2 (cl month +3.3) | +0.50 | -6.9
+IBS   day 3  145 +0.57  +3.3  67% +0.42  +0.74  | +3.1 / +3.2 |  132 +0.51 +2.8 (cl month +2.8) | +0.55 | -6.2
+TPS   day 3  458 +0.61  +7.5  74% +0.51  +0.78  | +5.2 / +5.3 |  213 +0.82 +7.6 (cl month +4.7) | +0.59 | -7.9
+
+All (book, k) cells k=1..7 with at least 20 adds in each half (this is the family the lead was picked from):
+IBS d1 n282 +0.21/+0.46; IBS d2 n218 +0.24/+0.81; IBS d3 n145 +0.42/+0.74; IBS d4 n96 +0.13/+0.41; RSI4L d1 n197 +0.55/+0.11; RSI4L d2 n191 +0.61/+0.35; RSI4L d3 n181 +0.49/+0.53; RSI4L d4 n173 +0.79/+0.57; RSI4L d5 n156 +0.79/+0.46; RSI4L d6 n126 +0.62/+0.39; RSI4L d7 n105 +0.47/+0.20; RSI4 d1 n71 -0.51/+0.69 X; RSI4 d2 n75 -0.30/+0.70 X; RSI4 d3 n76 -0.27/+0.83 X; RSI4 d4 n72 -0.18/+0.47 X; RSI4 d5 n58 -0.21/+0.37 X; RSI4 d6 n50 -0.22/+0.32 X; RSI4 d7 n45 +0.28/+0.22; TPS d1 n563 +0.42/+0.68; TPS d2 n510 +0.45/+0.70; TPS d3 n458 +0.51/+0.78; TPS d4 n403 +0.55/+0.93; TPS d5 n334 +0.54/+0.97; TPS d6 n266 +0.60/+0.88; TPS d7 n205 +0.56/+0.89
+positive in BOTH halves: 19 of 25 cells
+
+Is the add better than plain extra size? per unit, net:
+RSI4L day 3: add +0.51% (sd 1.97, 7.1 nights, +0.071%/night) v the book's own trade +0.30% (sd 2.13, 7.7 nights, +0.039%/night) v any trade still open at day 3 +0.42% | mean/sd: add +0.26 book +0.14
+RSI4L day 4: add +0.69% (sd 1.75, 6.3 nights, +0.110%/night) v the book's own trade +0.30% (sd 2.13, 7.7 nights, +0.039%/night) v any trade still open at day 4 +0.55% | mean/sd: add +0.39 book +0.14
+IBS   day 2: add +0.52% (sd 1.87, 3.0 nights, +0.173%/night) v the book's own trade +0.24% (sd 1.83, 3.5 nights, +0.070%/night) v any trade still open at day 2 +0.42% | mean/sd: add +0.28 book +0.13
+IBS   day 3: add +0.57% (sd 2.05, 2.2 nights, +0.262%/night) v the book's own trade +0.24% (sd 1.83, 3.5 nights, +0.070%/night) v any trade still open at day 3 +0.44% | mean/sd: add +0.28 book +0.13
+TPS   day 3: add +0.61% (sd 1.73, 6.9 nights, +0.088%/night) v the book's own trade +0.37% (sd 1.90, 6.9 nights, +0.053%/night) v any trade still open at day 3 +0.42% | mean/sd: add +0.35 book +0.19
+
+Add sleeve alone and book + add, ledger without stops (net %, summed in order of exit date; drawdown = worst peak-to-trough of the running sum):
+RSI4L day 3: ADD alone sum +92, worst month 2020-03 -10.5, worst year 2026 -2.5, losing years 3, drawdown -13.7 | BOOK alone sum +130, worst month 2020-03 -25.1, worst year 2018 -9.0, losing years 4, drawdown -30.0 | BOOK+ADD sum +223, worst month 2020-03 -35.6, worst year 2026 -10.5, losing years 3, drawdown -37.3 | sum/drawdown book 4.3 v book+add 6.0 v book at the same total size 4.3 (plain extra size scales profit and drawdown alike)
+RSI4L day 4: ADD alone sum +119, worst month 2015-08 -10.1, worst year 2020 -4.0, losing years 1, drawdown -10.4 | BOOK alone sum +130, worst month 2020-03 -25.1, worst year 2018 -9.0, losing years 4, drawdown -30.0 | BOOK+ADD sum +249, worst month 2020-03 -31.2, worst year 2020 -10.8, losing years 3, drawdown -33.0 | sum/drawdown book 4.3 v book+add 7.6 v book at the same total size 4.3 (plain extra size scales profit and drawdown alike)
+IBS   day 2: ADD alone sum +112, worst month 2018-12 -6.9, worst year 2018 -9.5, losing years 4, drawdown -9.5 | BOOK alone sum +173, worst month 2022-04 -14.6, worst year 2012 -12.2, losing years 3, drawdown -37.7 | BOOK+ADD sum +286, worst month 2022-04 -17.9, worst year 2012 -9.0, losing years 2, drawdown -24.4 | sum/drawdown book 4.6 v book+add 11.7 v book at the same total size 4.6 (plain extra size scales profit and drawdown alike)
+IBS   day 3: ADD alone sum +83, worst month 2018-12 -4.7, worst year 2023 -4.4, losing years 3, drawdown -6.5 | BOOK alone sum +173, worst month 2022-04 -14.6, worst year 2012 -12.2, losing years 3, drawdown -37.7 | BOOK+ADD sum +256, worst month 2022-04 -19.1, worst year 2012 -9.0, losing years 3, drawdown -23.7 | sum/drawdown book 4.6 v book+add 10.8 v book at the same total size 4.6 (plain extra size scales profit and drawdown alike)
+TPS   day 3: ADD alone sum +278, worst month 2016-12 -29.7, worst year 2016 -5.7, losing years 1, drawdown -33.5 | BOOK alone sum +472, worst month 2016-12 -40.8, worst year 2016 -16.2, losing years 3, drawdown -60.2 | BOOK+ADD sum +750, worst month 2016-12 -70.5, worst year 2016 -22.0, losing years 1, drawdown -90.2 | sum/drawdown book 7.8 v book+add 8.3 v book at the same total size 7.8 (plain extra size scales profit and drawdown alike)
+
+How many adds are open at once (business days 2010-2026):
+RSI4L day 3: adds open at once, share of business days: 0: 82.5%, 1: 14.5%, 2: 2.7%, 3: 0.3% | max 3 on 2010-01-27
+RSI4L day 4: adds open at once, share of business days: 0: 85.3%, 1: 12.4%, 2: 2.1%, 3: 0.2% | max 3 on 2010-01-28
+IBS day 2: adds open at once, share of business days: 0: 90.9%, 1: 7.8%, 2: 1.3% | max 2 on 2010-07-02
+IBS day 3: adds open at once, share of business days: 0: 95.1%, 1: 4.6%, 2: 0.3% | max 2 on 2010-07-05
+TPS day 3: adds open at once, share of business days: 0: 79.7%, 1: 6.5%, 2: 4.7%, 3: 4.0%, 4: 3.6%, 5: 0.7%, 6: 0.3%, 7: 0.2%, 8: 0.0%, 9: 0.1% | max 9 on 2010-01-29
+RSI4L day 3 + IBS day 2 together: adds open at once, share of business days: 0: 74.7%, 1: 20.0%, 2: 4.8%, 3: 0.5% | max 3 on 2010-01-27
+RSI4L day 3 + IBS day 2 + TPS day 3 together: adds open at once, share of business days: 0: 66.3%, 1: 14.7%, 2: 6.3%, 3: 4.1%, 4: 4.2%, 5: 2.6%, 6: 1.0%, 7: 0.3%, 8: 0.2%, 9: 0.2%, 10: 0.0%, 12: 0.1% | max 12 on 2010-01-29
+RSI4L day 3 + IBS day 2 add sleeve: n 399 mean +0.51 t +5.4 t clustered by entry month +5.6; worst month 2020-03 -10.5; worst year 2018 -10.6; years negative 1 of 17: {2018: -10.6}; drawdown -13.7
+
+Executable variants of the add (the dip books only run at the OPEN; an add 'at the close of day k' needs a new close-time job):
+cell: (a) at the close of day k, excluding adds where the exit at the next open was already decided | (b) at the NEXT OPEN (day k+1) if day k closed at a loss and the trade is not being closed at that open
+RSI4L day 3: (a) n 180 +0.51 t +3.5 | (b) n 180 +0.51 t +3.6 t cl +3.9 halves +0.56/+0.46
+RSI4L day 4: (a) n 168 +0.70 t +5.1 | (b) n 168 +0.64 t +4.8 t cl +5.0 halves +0.78/+0.48
+IBS   day 2: (a) n 218 +0.52 t +4.1 | (b) n 218 +0.45 t +3.7 t cl +3.6 halves +0.25/+0.67
+IBS   day 3: (a) n 145 +0.57 t +3.3 | (b) n 145 +0.46 t +2.7 t cl +2.4 halves +0.30/+0.64
+TPS   day 3: (a) n 443 +0.63 t +7.6 | (b) n 443 +0.56 t +7.0 t cl +4.6 halves +0.47/+0.71
+
+Same add computed on the ledger WITH STOPS enforced (the add leaves with the trade, including at its stop):
+RSI4L day 3: n 157 +0.43 t +3.5 t cl month +3.9 halves +0.38/+0.49 worst -4.7 | per real position n 157 +0.43 t cl +3.9 | after add spread +0.42 | book's own trade with stops +0.23 | stopped later: 29 adds avg -1.79
+RSI4L day 4: n 139 +0.61 t +5.0 t cl month +4.9 halves +0.72/+0.49 worst -3.2 | per real position n 139 +0.61 t cl +4.9 | after add spread +0.59 | book's own trade with stops +0.23 | stopped later: 19 adds avg -1.66
+IBS   day 2: n 221 +0.52 t +4.2 t cl month +4.0 halves +0.28/+0.78 worst -6.9 | per real position n 180 +0.47 t cl +3.4 | after add spread +0.50 | book's own trade with stops +0.26 | stopped later: 2 adds avg -2.63
+IBS   day 3: n 147 +0.61 t +3.7 t cl month +3.5 halves +0.48/+0.74 worst -4.7 | per real position n 134 +0.55 t cl +3.1 | after add spread +0.59 | book's own trade with stops +0.26 | stopped later: 1 adds avg -2.91
+TPS   day 3: n 464 +0.62 t +7.7 t cl month +5.3 halves +0.53/+0.78 worst -7.9 | per real position n 215 +0.84 t cl +4.8 | after add spread +0.60 | book's own trade with stops +0.37 | stopped later: 0 adds avg +0.00
+
+Add sleeve alone and book + add, ledger WITH stops (net %, summed in order of exit date; drawdown = worst peak-to-trough of the running sum):
+RSI4L day 3: ADD alone sum +68, worst month 2026-03 -4.4, worst year 2023 -1.4, losing years 2, drawdown -7.6 | BOOK alone sum +102, worst month 2026-03 -17.7, worst year 2014 -11.5, losing years 3, drawdown -22.2 | BOOK+ADD sum +170, worst month 2026-03 -22.0, worst year 2026 -11.0, losing years 3, drawdown -29.4 | sum/drawdown book 4.6 v book+add 5.8 v book at the same total size 4.6 (plain extra size scales profit and drawdown alike)
+RSI4L day 4: ADD alone sum +85, worst month 2015-08 -4.2, worst year 2021 +0.6, losing years 0, drawdown -6.7 | BOOK alone sum +102, worst month 2026-03 -17.7, worst year 2014 -11.5, losing years 3, drawdown -22.2 | BOOK+ADD sum +187, worst month 2026-03 -16.8, worst year 2026 -7.5, losing years 3, drawdown -23.9 | sum/drawdown book 4.6 v book+add 7.8 v book at the same total size 4.6 (plain extra size scales profit and drawdown alike)
+IBS   day 2: ADD alone sum +115, worst month 2018-12 -6.9, worst year 2018 -4.7, losing years 4, drawdown -7.3 | BOOK alone sum +190, worst month 2022-04 -14.6, worst year 2012 -12.2, losing years 3, drawdown -37.7 | BOOK+ADD sum +304, worst month 2022-04 -17.9, worst year 2012 -9.0, losing years 1, drawdown -24.4 | sum/drawdown book 5.0 v book+add 12.5 v book at the same total size 5.0 (plain extra size scales profit and drawdown alike)
+IBS   day 3: ADD alone sum +89, worst month 2018-12 -4.7, worst year 2023 -4.4, losing years 2, drawdown -6.5 | BOOK alone sum +190, worst month 2022-04 -14.6, worst year 2012 -12.2, losing years 3, drawdown -37.7 | BOOK+ADD sum +279, worst month 2022-04 -19.1, worst year 2012 -9.0, losing years 2, drawdown -23.7 | sum/drawdown book 5.0 v book+add 11.7 v book at the same total size 5.0 (plain extra size scales profit and drawdown alike)
+TPS   day 3: ADD alone sum +287, worst month 2016-12 -29.7, worst year 2016 -5.7, losing years 1, drawdown -33.5 | BOOK alone sum +487, worst month 2016-12 -40.8, worst year 2016 -16.2, losing years 3, drawdown -60.2 | BOOK+ADD sum +774, worst month 2016-12 -70.5, worst year 2016 -22.0, losing years 2, drawdown -90.2 | sum/drawdown book 8.1 v book+add 8.6 v book at the same total size 8.1 (plain extra size scales profit and drawdown alike)
+with stops: cells positive in both halves 23 of 23
+B with stops (remaining return of trades still open after day k, net): IBS d2 +0.42 [+0.33/+0.53] loss +0.52 v profit +0.12; IBS d3 +0.46 [+0.38/+0.56] loss +0.61 v profit +0.03; IBS d4 +0.27 [+0.12/+0.47] loss +0.28 v profit +0.23; RSI4L d2 +0.27 [+0.32/+0.20] loss +0.43 v profit +0.07; RSI4L d3 +0.32 [+0.36/+0.28] loss +0.43 v profit +0.14; RSI4L d4 +0.42 [+0.54/+0.30] loss +0.61 v profit -0.03; RSI4L d5 +0.44 [+0.56/+0.30] loss +0.56 v profit +0.10; RSI4L d7 +0.41 [+0.37/+0.45] loss +0.44 v profit +0.25; TPS d2 +0.41 [+0.36/+0.49] loss +0.56 v profit +0.21; TPS d3 +0.43 [+0.36/+0.56] loss +0.62 v profit +0.11; TPS d4 +0.54 [+0.46/+0.67] loss +0.72 v profit -0.03; TPS d5 +0.61 [+0.51/+0.77] loss +0.71 v profit +0.08; TPS d7 +0.65 [+0.55/+0.83] loss +0.69 v profit +0.19
+
+The add at real job-time prices, 2020-01..2026-11 (add at 15:40 New York / 16:10 London on day k if the price then is below the real entry price; out at the time the runner really exits):
+RSI4L day 3: ledger prices n 70 +0.51 | real-time prices n 69 +0.41 (t +1.4, t cl month +1.4), both net of financing
+RSI4L day 4: ledger prices n 66 +0.54 | real-time prices n 61 +0.67 (t +2.6, t cl month +3.2), both net of financing
+IBS   day 2: ledger prices n 92 +0.75 | real-time prices n 92 +0.67 (t +3.3, t cl month +3.2), both net of financing
+IBS   day 3: ledger prices n 61 +0.71 | real-time prices n 65 +0.61 (t +2.0, t cl month +1.9), both net of financing
+TPS   day 3: ledger prices n 129 +0.86 | real-time prices n 128 +0.93 (t +5.7, t cl month +4.8), both net of financing
+
+==================== 6. SANITY
+trades with |%| > 15: 1
+   RSI4L DAX 2020-02-24 -> 2020-03-09 -19.2% (10 days); largest one-day close move inside 7.9%; closes 13579 -> min 10625 -> 10625
+US500  bars 4271; one-day close moves > 7%: [('2020-03-09', -7.6), ('2020-03-12', -9.5), ('2020-03-13', 9.3), ('2020-03-16', -12.0), ('2020-03-24', 9.4), ('2020-04-06', 7.0), ('2025-04-09', 9.5)]; high<low or close outside range: 0; calendar gaps > 5 days: 0
+NQ     bars 4271; one-day close moves > 7%: [('2020-03-12', -9.3), ('2020-03-13', 10.1), ('2020-03-16', -12.2), ('2020-03-24', 7.8), ('2020-04-06', 7.4), ('2022-11-10', 7.5), ('2025-04-09', 12.0)]; high<low or close outside range: 0; calendar gaps > 5 days: 0
+WALLST bars 4271; one-day close moves > 7%: [('2020-03-09', -7.8), ('2020-03-12', -10.0), ('2020-03-13', 9.4), ('2020-03-16', -12.9), ('2020-03-24', 11.4), ('2020-04-06', 7.7), ('2025-04-09', 7.9)]; high<low or close outside range: 0; calendar gaps > 5 days: 0
+GOLD   bars 4271; one-day close moves > 7%: [('2013-04-15', -9.4), ('2026-01-30', -10.8)]; high<low or close outside range: 25; calendar gaps > 5 days: 0
+DAX    bars 4310; one-day close moves > 7%: [('2020-03-09', -7.9), ('2020-03-12', -12.2), ('2020-03-24', 11.0), ('2022-03-09', 7.9)]; high<low or close outside range: 0; calendar gaps > 5 days: 4
+FTSE   bars 4289; one-day close moves > 7%: [('2020-03-09', -7.7), ('2020-03-12', -10.9), ('2020-03-24', 9.1)]; high<low or close outside range: 0; calendar gaps > 5 days: 0
+trades per book and market: CON: US500 344; IBS: NQ 536, US500 175; RSI4: GOLD 73, DAX 40, FTSE 25, NQ 20, US500 9, WALLST 8; RSI4L: GOLD 121, DAX 119, FTSE 98, NQ 54, US500 28, WALLST 17; SANTA: DAX 13, FTSE 12, NQ 8, US500 1, WALLST 1; TOM: GOLD 193, DAX 128, FTSE 92, NQ 54, US500 8, WALLST 7; TPS: GOLD 468, NQ 308, US500 242, FTSE 168, DAX 50, WALLST 49; TT: US500 94
+cells with under 30 trades: RSI4/FTSE (25, net +0.44), RSI4/NQ (20, net -0.81), RSI4/US500 (9, net -1.79), RSI4/WALLST (8, net -0.12), RSI4L/US500 (28, net +0.22), RSI4L/WALLST (17, net -0.02), SANTA/DAX (13, net +0.85), SANTA/FTSE (12, net +0.99), SANTA/NQ (8, net +1.56), SANTA/US500 (1, net -1.39), SANTA/WALLST (1, net -0.15), TOM/US500 (8, net +0.69), TOM/WALLST (7, net -0.33)

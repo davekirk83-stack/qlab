@@ -1,0 +1,106 @@
+CHECKER 467 - independent check of the daily books record (doc 466), the time-stop question and the add-to-losers lead (doc 467)
+26 Dec 2026. Own code throughout (analysis.py, replay_stops.py, jobpx.py, ibs_1540.py in this folder); src/research/daily_time_stop.py was not imported.
+All figures are % of position value per trade. "Net" = after overnight financing. Full tables: analysis_out.txt, ibs_1540_out.txt.
+
+VERDICTS
+A. Record by book        REPRODUCES exactly.  STANDS, BUT WEAKER: every book stays positive after every correction below, but the headline
+                         figures are before any spread, before the runner's stops, and (for the books that trade at the close) at a price the
+                         live runner cannot get. The t-statistics are overstated.
+B. Holding beats a time stop   REPRODUCES exactly.  STANDS. Day counting is right. No time stop is a candidate on any version of the data.
+C. Add-to-losers lead    REPRODUCES exactly.  STANDS AS A LEAD for RSI4L and IBS (weaker in size, still there with stops, at real trading
+                         times, and with honest t-statistics). For TPS it is only a bigger ladder. Fair candidate for a registered DEMO test;
+                         the rule I would register is at the end.
+
+WHAT I RE-RAN
+- Re-ran the checker428 harness for the whole period: 3,563 ledger rows, identical row for row to runs/research/daily_books_ledger_2010_2026.csv.
+- Wrote my own replay of the same runner with the protective stops enforced (ledger_stops.csv.gz: 3,675 rows, 120 stops hit).
+- Built the price of each market at the four times the runner really trades from the repo's 1-minute index data, 2020-01 to 2026-11 (jobpx.csv.gz).
+
+FAULTS FOUND (most important first)
+1. The harness never triggers a stop. Every order carries a stop (3 ATR on RSI4/RSI4L, 5 ATR on IBS/CON/TOM/SANTA, 20% on TPS) and the fake broker
+   ignores it. So the ledger is not "the live rules". With stops enforced: RSI4L net +0.30 -> +0.23 (61 trades stopped, average -3.5%; worst trade
+   -19% -> -9%); RSI4 +0.20 -> +0.33 (31 stopped, then re-enters); CON +0.28 -> +0.27 (23 stopped); IBS, TOM, TPS, TT, SANTA barely change
+   (0-3 stops each). Years positive still 15 of 17 (2018 and 2022 negative).
+2. No spread at all in the ledger. The harness quotes a 1-point-wide price but books every fill at the mid-point (entry = the bar's open or close to
+   the last decimal). IG's published minimum spreads in main hours (checked on IG's product page today): US 500 0.4, US Tech 100 1, Wall Street 2.4,
+   Germany 40 1.2, FTSE 100 1; spot gold about 0.3. Every job runs in main hours. Cost per round trip at the prices actually traded: 0.015-0.018% of
+   position value per book on the low set, 0.023-0.033% on the high set (0.6 / 2 / 2.4 / 2 / 1 / 0.5). Small: it takes about 0.02 off each book.
+   It was bigger early (US Tech 100 0.038% in 2010-14, 0.006% now).
+3. Books that trade "at the close" (IBS, CON, TT, TOM, SANTA) decide on the official close and fill at that same close. Live, the job runs at
+   15:40 New York / 16:10 London, about 20 minutes earlier, and decides on the price and the day's range at that moment. This matters for IBS:
+   on days that finish in the bottom fifth of their range the index fell a further 0.21% on average in those last 20 minutes, and the replay buys
+   after that fall. IBS rules run both ways on the same 1-minute data, 2020-26: US Tech 100 +0.65% a trade (replay timing) v +0.44% (live timing);
+   US 500 +0.41% v +0.29%. About a third of the IBS record is timing the runner cannot have. Same direction, smaller, for CON (about -0.11 a
+   trade when its trades are re-priced at 15:40), TOM (-0.08) and TT (-0.07); those three re-pricings are an upper limit on the harm.
+4. Books that trade at the open (RSI4, RSI4L, TPS) use the data's "open". FTSE's open in the data is the previous close on 94% of days (100% in
+   2010-14), US 500 12% and Wall Street 9% of days in 2010-14. That fills FTSE trades at the very close the decision was made on. Measured at the
+   real 08:05 / 09:35 prices 2020-26 the damage is small: RSI4L -0.01, TPS -0.03, RSI4 -0.07 a trade (FTSE alone -0.10 to -0.21, few trades).
+5. Trade counts are not independent trades. IBS: 711 rows are 443 trades (268 rows are the first half of a position sold at the first up close).
+   TPS: 1,285 rows are ladder legs in 581 episodes. 49 of 175 RSI4 trades are the same position as an RSI4L trade. The % definition
+   pnl / (size x entry) is right row by row (it equals exit/entry - 1 to within 0.011, the 1p rounding) and nothing is counted twice in pounds;
+   all 3,298 orders are buys. But t-statistics on rows are inflated. Clustered by entry month (all markets together): TPS 6.9 -> 4.2,
+   IBS 3.6 -> 2.9, RSI4L 2.9 -> 2.8, CON 3.0 -> 2.8, TOM 2.7 -> 2.1, TT 2.7 -> 2.2, SANTA 2.4 -> 1.8, RSI4 1.0 -> 1.2.
+6. Small points. Financing: IG divides by 360 on dollar and euro markets, not 365 (1% more cost, immaterial). Gold daily bars: 25 bars since
+   2010 have the close outside the day's high-low range (futures settlement v session range); no dip book is hurt by it. Thin cells: RSI4 on the
+   three US indices has 37 trades in 17 years and loses (-0.8 US Tech 100, -1.8 US 500); SANTA is 35 trades; TOM made nothing in 2010-18.
+
+A. HONEST NUMBERS (net of financing, stops enforced, IG minimum spread, then the timing correction where measured)
+   TPS    +0.37 -> about +0.33   (t by month 4.3; 2010-18 +0.28, 2019-26 +0.52 before spread)
+   RSI4L  +0.30 -> about +0.20   (t 2.3; both halves positive)
+   IBS    +0.24 -> about +0.16 a row at live timing (per real trade +0.38 at replay timing, about +0.25 live)
+   CON    +0.28 -> +0.15 to +0.26
+   TOM    +0.24 -> about +0.15   (2010-18 about zero)
+   TT     +0.50 -> about +0.42   (94 trades)
+   SANTA  +0.97 -> about +0.95   (35 trades, t 1.8)
+   RSI4   +0.20 -> about +0.25   (better with stops; t by month 2.6 with stops, 1.2 without; not established)
+   One trade beyond 15%: RSI4L Germany 40, 24 Feb - 9 Mar 2020, -19.2%. Real (Covid), not a data error; live it would have been stopped near -4%.
+   No bad daily closes found: every one-day move over 7% is a known date (March 2020, April 2025, gold April 2013 and 30 Jan 2026).
+
+B. DAY COUNTING AND THE RESULT
+   RSI4/RSI4L/TPS enter at the OPEN of day 0, so "close of day k" is the (k+1)th close held; IBS enters at the close of day 0. "Still open" means
+   the exit bar is strictly later than day k, and I confirmed entry and exit prices against the bars for all 3,563 rows. No off-by-one.
+   One wrinkle: for the open books, 15-28% of "still open" trades had their exit already decided by that same close and leave at the next open;
+   their remaining return is about zero, so they dilute the figure rather than create it.
+   Remaining return is positive in both halves for IBS k=2,3,4, RSI4L k=2..7 and TPS k=2..7, with and without stops. Losing trades have the
+   larger remaining return in every cell; the difference is statistically clear only for TPS days 2-5 (t 3-6) and RSI4L days 4-5 (t 2-3), not for IBS (t 1.5).
+
+C. THE ADD (one unit at the close of day k if the trade then shows a loss; out with the trade; net)
+                 claim            with stops       per real position    t by month   real times 2020-26
+   RSI4L day 3   +0.51 n 181      +0.43 n 157      same                 3.9          +0.41 (n 69, t 1.4)
+   RSI4L day 4   +0.69 n 173      +0.61 n 139      same                 4.9          +0.67 (n 61, t 2.6)
+   IBS   day 2   +0.52 n 218      +0.52 n 221      +0.47 n 177          3.3          +0.67 (n 92); live-timing rebuild +0.72 US Tech / +0.43 US 500
+   IBS   day 3   +0.57 n 145      +0.61 n 147      +0.51 n 132          2.8          +0.61 (n 65)
+   TPS   day 3   +0.61 n 458      +0.62 n 464      213 ladders          4.7          +0.93 (n 128)
+   - Picked after looking: yes. But the family is broad, not one lucky cell: of 25 (book, day 1-7) cells with 20+ adds in each half, 19 are
+     positive in both halves; all six failures are RSI4 in 2010-18. Every RSI4L, IBS and TPS cell is positive in both halves. Day 4 is the best
+     RSI4L cell and should not be the one registered.
+   - More than plain size? Yes for RSI4L and IBS: per unit the add earns +0.51 / +0.52 against the book's own +0.30 / +0.24, about twice the
+     return per night held, with the same spread of outcomes. For TPS no: profit over drawdown is 7.8 for the book and 8.3 with the add.
+   - Clustering. RSI4L day 3: an add open on 17% of days, never more than 3 at once. IBS day 2: 9% of days, never more than 2. Both together:
+     never more than 3. TPS day 3: up to 9 at once (12 with the other two) - this is where the sell-off risk sits.
+   - Worst periods, no stops (sum of %): RSI4L add alone worst month March 2020 -10.5, drawdown -13.7; book + add worst month -35.6 against
+     -25.1 for the book, drawdown -37 against -30, profit +223 against +130. With stops: add drawdown -7.6, book + add -29 against -22.
+     IBS add alone worst year 2018 -9.5, worst month Dec 2018 -6.9; book + add drawdown -24 against -38 for the book alone (it helps).
+     TPS: book + add worst month Dec 2016 -70.5 against -40.8, drawdown -90 against -60.
+   - Executable form. The RSI4L book only runs at the open. Adding at the NEXT open instead (if day 3 closed at a loss and the trade is not being
+     closed that morning) gives +0.51, n 180, t by month 3.9, halves +0.56 / +0.46: no loss from waiting. IBS already runs at the close.
+
+RULE I WOULD REGISTER FOR THE DEMO (before any add is placed)
+   1. RSI4L add: at the open job, if an RSI4L position has been through 4 closes counting its entry day's (the runner's days = 4, i.e. the morning
+      after the close of day 3), that last close is below its entry price, and RSI(4) on that close is not above 55, buy one more unit of the same stake. One add per position. Same stop level as the
+      position. It closes when the position closes.
+   2. IBS add: at the 15:40 close job on the second trading day after entry, if the position is still open after the exit checks and the price
+      is below the entry price, buy one more unit equal to the stake still held. One add per position, same stop; it follows the position's own exits
+      (including the half-out at the first up close if that has not happened yet).
+   3. Not TPS (it is already a ladder) and not RSI4. Adds count inside the existing exposure and equity-index risk caps; an add the caps refuse
+      is skipped and logged.
+   4. Ledger rows marked RSI4L+ and IBS+ so the sleeve is judged on its own, net of real spread and financing.
+   5. Judged at 30 adds or 12 months, whichever is first (history gives about 24 a year). Pass: average above +0.25% an add AND average fill
+      within 0.10% of the modelled price. Stop early if the sleeve's running sum falls 12% from its peak (history's worst: -13.7 without stops,
+      -7.6 with). Be plain about what this can show: 30 adds cannot prove a +0.5% edge (one standard error is about 0.35); the demo tests
+      that the rule can be executed at the modelled price, and the history carries the case for the edge.
+   Live is DK's decision and is not proposed here.
+
+WHAT I COULD NOT CHECK
+   Real-time prices exist only from 2020, so the timing corrections are measured on 2020-26 and assumed for 2010-19. The 1-minute data are
+   index CFD prices, close to but not IG's own. IG's spreads in 2010-2019 are assumed equal in points to today's.
