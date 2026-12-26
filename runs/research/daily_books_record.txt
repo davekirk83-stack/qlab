@@ -1,0 +1,25 @@
+Live daily-book rules replayed 2010-01-04..2026-12-24 (checker428 replay harness, 'livebig' = live config with a large pot so every book trades). % per trade = pnl / (size x entry).
+CON    n  344 (20/yr) avg +0.352% t +3.9 won 68% avgwin +1.11 avgloss -1.27 days 4.4 | 2010-18 +0.278 2019-26 +0.442 2025-26 +0.209 (n 35) | worst -8.0% | sum +121%
+        exits: no sleeve in a trade: n 344 avg +0.35 sum +121
+        markets: US500 n 344 +0.352
+IBS    n  711 (42/yr) avg +0.282% t +4.1 won 71% avgwin +1.13 avgloss -1.77 days 2.5 | 2010-18 +0.189 2019-26 +0.376 2025-26 +0.177 (n 82) | worst -8.3% | sum +201%
+        exits: 5 days: n 75 avg -2.34 sum -175; half out at the first up close: n 268 avg -0.01 sum -2; close above the prior day's high: n 368 avg +1.03 sum +378
+        markets: NQ n 536 +0.336; US500 n 175 +0.119
+RSI4   n  175 (10/yr) avg +0.304% t +1.6 won 73% avgwin +1.42 avgloss -2.70 days 5.7 | 2010-18 +0.281 2019-26 +0.327 2025-26 +0.760 (n 24) | worst -14.1% | sum +53%
+        exits: 10 days: n 29 avg -3.61 sum -105; RSI(4) > 55: n 146 avg +1.08 sum +158
+        markets: DAX n 40 +0.566; FTSE n 25 +0.546; GOLD n 73 +0.632; NQ n 20 -0.689; US500 n 9 -1.689; WALLST n 8 -0.027
+RSI4L  n  437 (26/yr) avg +0.387% t +3.9 won 70% avgwin +1.33 avgloss -1.85 days 5.3 | 2010-18 +0.382 2019-26 +0.393 2025-26 +0.364 (n 56) | worst -19.2% | sum +169%
+        exits: 10 days: n 58 avg -2.90 sum -168; RSI(4) > 55: n 379 avg +0.89 sum +337
+        markets: DAX n 119 +0.452; FTSE n 98 +0.140; GOLD n 121 +0.421; NQ n 54 +0.766; US500 n 28 +0.283; WALLST n 17 +0.087
+SANTA  n   35 (2/yr) avg +1.106% t +2.8 won 71% avgwin +2.16 avgloss -1.52 days 7.0 | 2010-18 +1.000 2019-26 +1.310 2025-26 +1.633 (n 3) | worst -3.5% | sum +39%
+        exits: 7 days: n 35 avg +1.11 sum +39
+        markets: DAX n 13 +0.999; FTSE n 12 +1.134; NQ n 8 +1.672; US500 n 1 -1.290; WALLST n 1 +0.041
+TOM    n  482 (28/yr) avg +0.286% t +3.2 won 59% avgwin +1.50 avgloss -1.45 days 3.0 | 2010-18 +0.069 2019-26 +0.502 2025-26 +0.856 (n 58) | worst -9.3% | sum +138%
+        exits: 3 days: n 482 avg +0.29 sum +138
+        markets: DAX n 128 -0.021; FTSE n 92 +0.309; GOLD n 193 +0.494; NQ n 54 +0.238; US500 n 8 +0.743; WALLST n 7 -0.276
+TPS    n 1285 (76/yr) avg +0.441% t +8.5 won 72% avgwin +1.30 avgloss -1.79 days 4.7 | 2010-18 +0.329 2019-26 +0.620 2025-26 +0.823 (n 99) | worst -11.9% | sum +566%
+        exits: 30 days: n 3 avg -11.34 sum -34; RSI2 > 70: n 1282 avg +0.47 sum +600
+        markets: DAX n 50 +0.810; FTSE n 168 +0.346; GOLD n 468 +0.328; NQ n 308 +0.799; US500 n 242 +0.235; WALLST n 49 +0.227
+TT     n   94 (6/yr) avg +0.514% t +2.7 won 61% avgwin +1.48 avgloss -0.97 days 1.0 | 2010-18 +0.292 2019-26 +0.719 2025-26 +0.171 (n 10) | worst -3.1% | sum +48%
+        exits: next close: n 94 avg +0.51 sum +48
+        markets: US500 n 94 +0.514
