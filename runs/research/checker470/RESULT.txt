@@ -1,0 +1,92 @@
+CHECKER 470 - independent check of the pot-sharing change (index_risk_cap 0.06 -> 0.10 on the live account)
+26 Dec 2026. Nothing in config/ or src/ was touched. My files: analysis.py, replay_fix.py, cfg_*.json, out_*.json, analysis_500.txt,
+analysis_403.txt, analysis_fix.txt (full tables). Ten replays run, 2019-01-02 to 2026-12-24. Replay logs deleted after counting (2.5 MB each).
+
+VERDICT: APPROVE A SMALLER STEP - index_risk_cap 0.06 -> 0.08. Do NOT go to 0.10.
+In plain terms at today's pot and prices: 0.06 lets the books hold three minimum-stake index positions at once (the three SANTA positions open
+now use 22.5 of the 24.2 pounds allowed), 0.08 lets in a fourth, 0.10 a fifth.
+
+The numbers that decide it (profit over the eight years; "worst fall" = peak to trough with open positions marked every day)
+                                        0.06 today    0.08      0.10 (B)   0.12
+ 1. The test as run (pot fixed at 500)
+    profit                                 733         823        860       889
+    worst fall                             -77         -82        -83       -98
+    worst day                              -25         -25        -34       -50
+    days down 4% of the pot or more          4           8         13        19
+    highest exposure (limit 5x)           3.50x       4.27x      5.17x     6.12x
+ 2. Same test at the real pot (403)
+    profit                                 632         681        670
+    worst fall                             -61         -73        -83
+    highest exposure                      3.71x       4.60x      5.39x
+    B minus A by month: mean +0.39, t 0.5 (0.08 minus A: +0.51, t 1.1)
+ 3. My corrected replay (starts at 402.84, pot compounds, 5x cap / day stop / floor / TPS stop actually applied)
+    profit                                 928        1235       1186
+    worst fall, % of the pot at the time  -14.1%      -14.2%     -16.1%
+    days worse than -4%                      0           2          7
+    highest exposure                      3.73x       3.93x      4.71x (cap refused 4 entries)
+So the gain is a slope, not a cliff: 0.08 gets 71% of B's gain in the test as run, and MORE than B at the real pot and in the corrected
+replay. Risk rises with every step in all three. 0.08 never passes 4.6x exposure in any version; 0.10 passes 5x wherever the cap is not enforced.
+After rough costs the replay leaves out (spread and overnight financing, below), B's extra profit at the real pot is about nil (+38 before,
+about 43 of extra cost); 0.08 keeps about +23 of +49. Be clear about how weak this is: at the real pot neither step is statistically
+distinguishable from no change. 0.08 is approved as "one more position of the same kind of trade, inside every limit", not as a proven gain.
+Staying at 0.06 would cost little.
+
+1. DOES THE REPLAY RUN WHAT IT SAYS?  Partly. Three things in the write-up are not true.
+ - Diff against checker 467's replay_stops.py: three changes only (usage line; config taken from the path given with no big-pot override, so
+   pauses and loss limits are as written; minimum stake 0.01 on all six). Nothing else changed. Confirmed.
+ - Minimum stake 0.01: confirmed from the live account. trades.csv has 0.01 dealt on US 500 (7 rows), Wall Street (2), FTSE, gold and US Tech 100;
+   Germany 40 is not in trades.csv but the live state file and logs show a SANTA Germany 40 position at 0.01 opened 22 Dec. (The demo dealt 0.04.)
+ - NOT compounding and NOT the real pot. The pot is set once to 500 and never refreshed; the code that updates it lives in the runner's main(),
+   which the replay does not call. The live pot is 402.84. At 403 the 2% minimum-stake rule logs 461 skips, against 209 at 500.
+ - Day stop, account floor and TPS book stop are never run (same reason). The logs hold no such message for any candidate because the checks
+   never happen, not because nothing tripped.
+ - The 5x exposure cap is not tested: the stand-in broker reports zero open exposure, so each trade is checked alone.
+
+2. REPRODUCTION.  Exact. My A and B ledgers and order lists are identical, row for row, to runs/research/pot_share (733 / 860, halves 310/423 and
+   323/537, worst year -1 / -8, closed-trade worst fall -58 / -73, trades 1,336 / 1,518).
+
+3. IS B'S GAIN REAL?  Real in kind, thin in evidence, and mostly "more size on the same dip".
+ - By book (B minus A, +127): RSI4L +75, RSI4 +46, TOM +11, SANTA +4, CON +3, IBS -12, TT 0, TPS 0.
+ - By year: 2019 0, 2020 -2, 2021 +22, 2022 -7, 2023 +1, 2024 +20, 2025 +41, 2026 +51. First half +13 (t 0.2), second half +114 (t 2.5).
+ - The wider cap lets in 233 entries worth +137 (average +0.59 a trade, the same as A's own +0.56; 69% win; t 1.9) and displaces 54 worth +10.
+   By book: RSI4L 87 (+68), RSI4 59 (+50), TOM 49 (+21), CON 16 (+6), IBS 15 (-11). By market: US Tech 100 52 (+72), FTSE 61 (+61),
+   Germany 40 57 (+56), US 500 51 (-42), Wall Street 12 (-10).
+ - 156 of the 233 add to a market another book already holds or buys the same day (RSI4 and RSI4L taking the same dip twice).
+ - Concentration: the best 5 months give 96 of the 137; the worst 5 lose 120 (Feb 2020 -43, Mar 2026 -23, Nov 2021 -22).
+ - Paired by month: mean +1.32, t 1.6; B better in 53% of months, worse in 25%, same in 22%. In A's ten worst months A lost 215, B 227.
+
+4. RISK, MARKED EVERY DAY (pot 500 as tested)                 A            B
+   worst fall                                       -77 (15.4%)   -83 (16.6%)    both Feb-Mar 2026; the closed-trade figure hid 19 and 10
+   worst day                                        -25.0 (5.0%)  -33.5 (6.7%)   10 Mar 2025 / 26 Nov 2021
+   worst month (Mar 2026)                               -58           -64
+   highest exposure                                    3.50x         5.17x       B over 5x on 3 days, Nov 2021
+   most index positions open at once                     6             7
+   days down 4% or more, close to close                  4            13
+   Floor: never near it from 500. In the corrected replay the day stop switched entries off on 0 runs for A, 2 for 0.08, 4 for B.
+   Note the registered rule's 75-pound limit fails for A and B alike once positions are marked daily.
+
+5. ROBUSTNESS: table above. 0.12 buys 29 more than B for a worst day of -50 and 6.1x exposure.
+
+6. SPREAD AND UNOBTAINABLE CLOSES.  They change the level, and at the real pot the order too.
+   121 of B's 127 come from RSI4 and RSI4L, which trade at the next open, so the close-price fault (IBS, TOM, CON, TT, SANTA: +5 together) does not
+   drive the result. But 62 of the extra profit is 43 FTSE trades filled at an "open" that is usually the previous close (checker 467 fault 4:
+   roughly 10-20 off), and spread plus financing on the extra exposure is about 54 (financing 6.5% a year, spread 0.03% a round trip).
+   At 500, B stays ahead of A by roughly 55-60. At 403 its 38 is gone.
+
+7. ROOM FROM TODAY.  Floor stops the books near 300, so about 103 of room. Worst fall from any month start (March 2026 in every case):
+   at the real pot A -59, 0.08 -69, B -79; the 500-pot test scaled to 403 gives -59 / -64 / -64 but minimum stakes cannot scale down,
+   so use the first set. B leaves about 24 above the floor, 0.08 about 34, A about 44, before costs and before the intraday books.
+
+FAULTS IN THE TEST
+ 1. "Real pot, compounding" is wrong: fixed 500, live is 403. The ranking of 0.08 and 0.10 changes at the real pot.
+ 2. Day stop, floor, TPS stop and the whole-account 5x cap are not applied, though the write-up lists them as untouched limits.
+ 3. B breaks 5x in the replay (5.17x; 5.39x at 403). Live would refuse those entries, so B's total includes trades the account would not take.
+ 4. Worst fall on closed trades only understates it: -58 v -77 for A, -73 v -83 for B.
+ 5. No spread or financing: about 43% of B's gain at 500, all of it at 403.
+ 6. No candidate between 0.06 and 0.10, so the rule could not find 0.08.
+ 7. The intraday books (coil, score, spike, noise) share the same pot, 5x cap, day stop and floor and are absent. One US Tech 100 position at
+    the minimum stake is about 0.6x of the pot on its own.
+ 8. 1,518 "trades" are not independent; the honest test is by month (t 1.6).
+ 9. A pound pot held fixed while indices rose 2.7x: 2019-21 behaves like a much larger pot. The 2024-26 years are the relevant ones.
+
+IF 0.08 IS MADE: change that one number only; re-run the grid with the corrected replay (replay_fix.py) before any further step.
