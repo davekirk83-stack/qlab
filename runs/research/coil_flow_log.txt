@@ -1,0 +1,40 @@
+Price-only live rule on the true-flow window: all  +1.3 (55%, n 758) | H1  +0.7 (54%, n 391) | H2  +2.1 (55%, n 367) | March  -0.9 (53%, n 83)
+
+reading  third      whole window         H1 Apr-Jul           H2 Aug-Nov           March
+ds       low    +0.4 (52%, n 253)      -1.9 (50%, n 133)      +3.0 (54%, n 120)      -4.1 (54%, n 28)      cuts 0.086 / 0.164
+ds       mid    +4.0 (58%, n 252)      +8.7 (61%, n 120)      -0.3 (55%, n 132)     -25.0 (26%, n 19)   
+ds       high   -0.4 (54%, n 253)      -3.9 (51%, n 138)      +3.9 (57%, n 115)     +14.2 (67%, n 36)   
+         high-low gap H1 -2.1, H2 +0.9, March +18.3 | dropping the high third changes points a trade by H1 +2.5, H2 -0.8, March -11.6 -> no
+ratio    low    +0.4 (52%, n 253)      -1.9 (50%, n 133)      +3.0 (54%, n 120)      -4.1 (54%, n 28)      cuts 1.187 / 1.391
+ratio    mid    +4.0 (58%, n 252)      +8.7 (61%, n 120)      -0.3 (55%, n 132)     -25.0 (26%, n 19)   
+ratio    high   -0.4 (54%, n 253)      -3.9 (51%, n 138)      +3.9 (57%, n 115)     +14.2 (67%, n 36)   
+         high-low gap H1 -2.1, H2 +0.9, March +18.3 | dropping the high third changes points a trade by H1 +2.5, H2 -0.8, March -11.6 -> no
+cd5      low    +1.7 (55%, n 253)      -3.6 (52%, n 120)      +6.5 (57%, n 133)     -10.3 (47%, n 30)      cuts -0.003 / 0.038
+cd5      mid    -0.7 (52%, n 252)      -3.6 (47%, n 131)      +2.4 (57%, n 121)      +4.2 (54%, n 26)   
+cd5      high   +3.0 (57%, n 253)      +8.3 (62%, n 140)      -3.5 (51%, n 113)      +4.5 (59%, n 27)   
+         high-low gap H1 +11.9, H2 -10.0, March +14.9 | dropping the low third changes points a trade by H1 +1.9, H2 -2.5, March +5.3 -> no
+cd20     low    +5.5 (57%, n 253)      +4.3 (57%, n 117)      +6.5 (57%, n 136)      -2.1 (52%, n 33)      cuts -0.002 / 0.023
+cd20     mid    -2.3 (52%, n 252)      -4.0 (49%, n 137)      -0.3 (55%, n 115)      +1.8 (58%, n 19)   
+cd20     high   +0.8 (55%, n 253)      +2.1 (56%, n 137)      -0.7 (53%, n 116)      -1.4 (52%, n 31)   
+         high-low gap H1 -2.2, H2 -7.2, March +0.6 | dropping the high third changes points a trade by H1 -0.8, H2 +1.3, March +0.3 -> no
+vsurge   low    -4.0 (52%, n 253)      -6.7 (50%, n 125)      -1.3 (55%, n 128)      +3.5 (57%, n 28)      cuts 1.386 / 2.115
+vsurge   mid    +5.6 (58%, n 252)      +9.4 (61%, n 127)      +1.7 (55%, n 125)     -13.3 (46%, n 24)   
+vsurge   high   +2.4 (54%, n 253)      -0.7 (52%, n 139)      +6.3 (56%, n 114)      +4.6 (55%, n 31)   
+         high-low gap H1 +5.9, H2 +7.6, March +1.1 | dropping the low third changes points a trade by H1 +3.4, H2 +1.8, March -2.3 -> LEAD
+eff      low    +0.3 (54%, n 253)      -1.9 (52%, n 128)      +2.6 (57%, n 125)      +3.8 (56%, n 27)      cuts 0.335 / 0.647
+eff      mid    +1.6 (55%, n 252)      +1.9 (57%, n 141)      +1.2 (52%, n 111)      -9.2 (42%, n 24)   
+eff      high   +2.2 (55%, n 253)      +2.0 (53%, n 122)      +2.3 (56%, n 131)      +1.2 (59%, n 32)   
+         high-low gap H1 +3.9, H2 -0.3, March -2.6 | dropping the low third changes points a trade by H1 +1.3, H2 -0.3, March -2.3 -> no
+absorb   low    +1.5 (54%, n 253)      -3.8 (52%, n 118)      +6.1 (56%, n 135)     -10.3 (47%, n 30)      cuts -0.002 / 0.019
+absorb   mid    -1.6 (52%, n 252)      -2.8 (50%, n 127)      -0.3 (55%, n 125)      +6.0 (54%, n 28)   
+absorb   high   +4.1 (57%, n 253)      +7.2 (60%, n 146)      -0.2 (54%, n 107)      +2.6 (60%, n 25)   
+         high-low gap H1 +11.0, H2 -6.4, March +12.9 | dropping the low third changes points a trade by H1 +1.9, H2 -2.4, March +5.3 -> no
+
+His literal gates on these trades (true flow):
+  delta share >= 0.05  pass: all  +1.7 (56%, n 615) H1  +1.4 (55%, n 324) H2  +2.1 (56%, n 291) March  +0.1 (54%, n 68) | fail: all  -0.2 (50%, n 143) H1  -2.8 (48%, n 67) H2  +2.2 (53%, n 76) March  -5.8 (47%, n 15)
+  ratio >= 1.19        pass: all  +1.8 (56%, n 503) H1  +1.7 (56%, n 257) H2  +1.9 (56%, n 246) March  +0.0 (52%, n 54) | fail: all  +0.5 (52%, n 255) H1  -1.3 (51%, n 134) H2  +2.5 (54%, n 121) March  -2.8 (55%, n 29)
+  both                 pass: all  +1.8 (56%, n 503) H1  +1.7 (56%, n 257) H2  +1.9 (56%, n 246) March  +0.0 (52%, n 54) | fail: all  +0.5 (52%, n 255) H1  -1.3 (51%, n 134) H2  +2.5 (54%, n 121) March  -2.8 (55%, n 29)
+
+All leads applied together (trade kept only if it is outside every dropped third):
+  kept: all  +4.0 (56%, n 505) H1  +4.1 (56%, n 266) H2  +3.9 (56%, n 239) March  -3.2 (51%, n 55) | dropped: all  -4.0 (52%, n 253) March  +3.5 (57%, n 28)
+  (the skipped trades are not replaced by later ones here - a quick read; a full re-simulation is the next step if this holds)

@@ -31,7 +31,7 @@ def trades(t, m1):
     X["cd5"] = (dl.rolling(5).sum() / vol.rolling(5).sum()).shift(1); X["cd20"] = (dl.rolling(20).sum() / vol.rolling(20).sum()).shift(1)
     X["vsurge"] = vol / vol.rolling(20).mean().shift(1); X["eff"] = F.eff
     X["rng5"] = ((t.high.rolling(5).max() - t.low.rolling(5).min()) / F.atr).shift(1)
-    sb = (T.t - pd.Timedelta(minutes=5)).dt.floor("5min"); x = X.reindex(sb.values); x.index = T.index
+    sb = (T.t - pd.Timedelta(minutes=5)).dt.floor("5min"); x = X.reindex(pd.DatetimeIndex(sb)); x.index = T.index   # plumbing fix after the first run printed all-NaN (tz dropped by .values); no rule changed
     T["ds"] = x.dsr * T.side; T["ratio"] = np.exp(x.lr * T.side); T["cd5"] = x.cd5 * T.side; T["cd20"] = x.cd20 * T.side; T["vsurge"] = x.vsurge; T["eff"] = x.eff
     T["absorb"] = T.cd5 / x.rng5      # flow on the trade's side per unit of range already travelled: high = pressure that has not moved price yet
     T["ig"] = T.pts - np.where(T.cash, 1.2, 2.2); return T
