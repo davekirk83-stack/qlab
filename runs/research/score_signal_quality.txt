@@ -1,0 +1,34 @@
+Doc 467 - SCORE: WHICH SIGNALS ARE WORTH TAKING? RULES FIXED BEFORE THE RUN.
+Checker 465: 12% of live Score trades never dip 0.25 ATR in their first 30 minutes and make all the profit (+40 a trade, 94% won); the other 88% lose.
+Question: does anything KNOWN WHEN THE SIGNAL FIRES separate good signals from bad?
+Signals: live rule with the 10:00-10:29 NY block. Outcome of a signal = result of the live exit from a market entry (live-faithful mechanics).
+FEATURES (all known at the signal bar's close; fixed list, no others will be added after seeing results):
+  trig   trigger score            setup  setup score              atrp   ATR as % of price
+  barsz  signal bar's range / ATR  ext    how far the close is beyond the session's prior high (longs) or low (shorts), in ATR (negative = inside)
+  tod    New York minute of the fill   dayrun  move from the session open to the signal close, in the trade's direction, in ATR   side   long / short
+PART A (description): every signal scored independently (as if no other trade were open), each feature cut into thirds at the 2020-22 cut points;
+  mean result per third for 2020-22, 2023-25 and 2026.
+PART B (test): for each feature, the proper one-position-at-a-time simulation with the WORST 2020-22 third removed (for side: the worse side removed).
+  A filter is a CANDIDATE (to the independent checker, then demo) only if against the unfiltered book total points are higher in 2020-22, 2023-25 AND
+  2026 and the 2020-25 worst month is no worse. 2023-25 and 2026 play no part in choosing which third to remove.
+With eight features, one passing by luck is plausible (roughly a 1-in-8 chance each for a coin-flip feature to agree in two unseen periods, so about a
+40% chance that at least one of eight does): a pass here is a lead for the checker, not a finding.
+PART A: 13457 signals scored independently; mean result by third (cut at 2020-22 thirds)
+  trig    cuts    65.98    73.94 | 2020-22: low +0.14 (n 2012) mid +2.29 high +2.69 (n 2011) | 2023-25: low -0.57 (n 1978) mid +0.65 high -0.25 (n 1632) | 2026: low +4.09 (n 633) mid +0.20 high +2.89 (n 602)
+  setup   cuts    36.04    53.60 | 2020-22: low +1.24 (n 2012) mid +0.29 high +3.60 (n 2012) | 2023-25: low +1.16 (n 1869) mid +0.56 high -1.82 (n 1897) | 2026: low +2.43 (n 636) mid +3.91 high +1.15 (n 671)
+  atrp    cuts     0.12     0.20 | 2020-22: low +2.76 (n 2012) mid +3.83 high -1.46 (n 2012) | 2023-25: low -0.13 (n 2978) mid -0.09 high +0.47 (n 652) | 2026: low +3.57 (n 815) mid +1.18 high +2.17 (n 322)
+  barsz   cuts     1.17     1.60 | 2020-22: low +1.89 (n 2012) mid +1.38 high +1.86 (n 2012) | 2023-25: low -3.58 (n 1806) mid +2.65 high +0.71 (n 1954) | 2026: low +2.09 (n 592) mid +2.67 high +2.44 (n 660)
+  ext     cuts    -1.55    -0.07 | 2020-22: low +1.14 (n 1928) mid +3.43 high +0.76 (n 1928) | 2023-25: low -1.51 (n 1691) mid +0.74 high +0.62 (n 1783) | 2026: low +0.47 (n 619) mid +4.42 high +2.95 (n 563)
+  tod     cuts   685.00   860.00 | 2020-22: low +0.58 (n 2045) mid +1.14 high +3.48 (n 1950) | 2023-25: low +0.08 (n 2120) mid +0.55 high -1.03 (n 1467) | 2026: low +4.10 (n 723) mid -0.10 high +3.08 (n 503)
+  dayrun  cuts     2.52     5.89 | 2020-22: low +0.25 (n 2012) mid +1.88 high +3.01 (n 2012) | 2023-25: low -1.36 (n 1989) mid +1.52 high -0.21 (n 1728) | 2026: low -1.01 (n 652) mid +3.46 high +5.00 (n 615)
+  side               | 2020-22: long +3.89 (n 3528) short -1.36 (n 2507) | 2023-25: long +0.65 (n 3549) short -1.29 (n 2018) | 2026: long +2.90 (n 957) short +1.88 (n 898)
+
+PART B: unfiltered  totals +3807 / +1616 / +1524  worst month -597  trades 6916  t(20-25) +1.55
+  trig    drop low third     totals  +3853 /   +472 /  +1281  worst month  -577  trades 5310  t(20-25) +1.43  no
+  setup   drop middle third  totals  +5088 /   -794 /   +757  worst month  -738  trades 5214  t(20-25) +1.42  no
+  atrp    drop high third    totals  +4439 /  +1794 /  +1354  worst month  -691  trades 5201  t(20-25) +2.29  no
+  barsz   drop middle third  totals  +4261 /  -1191 /  +1721  worst month  -489  trades 5449  t(20-25) +1.00  no
+  ext     drop high third    totals  +3169 /   +641 /  +1735  worst month  -883  trades 5629  t(20-25) +1.20  no
+  tod     drop low third     totals  +3764 /  +2240 /   +548  worst month  -420  trades 4226  t(20-25) +2.21  no
+  dayrun  drop low third     totals  +3599 /  +2594 /  +2151  worst month -1107  trades 4493  t(20-25) +2.21  no
+  side    drop shorts        totals  +5004 /  +2450 /   +768  worst month  -875  trades 3903  t(20-25) +2.97  no
