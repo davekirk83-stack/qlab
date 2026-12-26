@@ -1,0 +1,60 @@
+CHECKER 474 - replay_fix.py (checker 470) and recost_record.py (doc 473), 26 Dec 2026
+Files: replay_chk.py (copy of replay_fix.py with two test switches), recost_chk.py (own re-cost), recost_chk_output.txt (its full output).
+
+VERDICT ON THE REPLAY TOOL: SOUND WITH CORRECTIONS. It runs the runner's own job_open/job_close/open_pos code, so the 2% risk, 5x cap,
+index risk cap, one-US-index rule, book_markets, TPS gold/2 rungs, IBS exception and 0.01 minimums are applied exactly as live code applies
+them. No look-ahead found. One real data fault (FTSE opens) flatters the result by roughly a tenth; the cost model is a little light.
+
+1. WHAT I CHECKED IN THE REPLAY
+ - Look-ahead: none. hist() hands the runner future bars, but every use cuts at index < day. Proved by rerunning 2021 with history cut at the
+   replay day: ledger, orders and daily pot identical (165 orders). Open books decide on yesterday's final close and fill at today's open.
+ - Pot compounding: yes. pot_now = start + closed + open marked, refreshed before each of the 4 jobs; risk tier, TPS book stop, day stop and
+   floor follow it. Exposure cap sees all positions (peak 3.3-4.6x, never over 5x). Day stop fired on 2-6 days per run; floor never.
+ - Stake = money counted: pnl equals (exit - entry) x size on every row (max difference 1p). recost_record's re-derived size is unnecessary
+   but harmless: its financing matches mine on the dealt size to the pound (234/610/942, 322/697/1175).
+ - Stops: gap through the stop -> out at the open; else low <= stop -> out at the stop; a close entry cannot be stopped that day; an open
+   entry can (2 cases in 17 years). No slippage beyond the stop level (about 160 stops, -£5,700 at £1,000; 3% slippage would be about £170).
+ - Data: Yahoo cash indices (^GSPC, ^NDX, ^DJI, ^GDAXI, ^FTSE), unadjusted, full 2010-26 history, 247-257 bars a year, no gaps, no survivorship
+   (six fixed markets). DAX is a total-return index. Gold is GC=F front-month futures, not spot: roll jumps, and 150 days 2010-20 with high = low
+   (stops cannot trigger on those bars). Gold is 5% of 2010-18 gross but 34% of 2019-26.
+
+2. FAULTS, WITH SIZE
+ F1 FTSE open is not an open. Yahoo's ^FTSE open equals the previous close on 95% of days (and within 0.06% on the rest). RSI4/RSI4L on FTSE are
+    therefore filled at the very close the signal was computed on, and FTSE gap stops never fire (0 of 16 gap stops). FTSE dip books = 20% of
+    2010-18 gross and 8% of 2019-26. Rerun with the FTSE open estimated as previous close x (1 + beta x DAX overnight gap), £1,000:
+       2010-18 gross 3,596 -> 3,241 (FTSE dip books 733 -> 452); 2019-26 gross 2,418 -> 2,120 (187 -> 85). About -10 to -12% of gross,
+       -1.2 to -1.5 points a year. The proxy is an estimate, not real opens; real FTSE opening prices (IG or futures) are needed to settle it.
+       (On the markets with real opens, moving both fills to the previous close did not help the dip books, so the size of F1 is uncertain.)
+ F2 IG's fee is higher than assumed. IG's funding page today gives 3.4% (not 2.5%) over the benchmark for index spread bets, /360 for
+    non-sterling markets. Using each market's own currency rate (the claim uses the US rate for all) LOWERS financing 5-7%; the higher fee
+    raises it; net +1% to +10% on financing (£1,000: 610 -> 670 in 2010-18, 697 -> 704 in 2019-26). Small: 0.1-0.3 points a year.
+    (Sterling and euro rates are my approximate annual averages; gold taken at rate + 1.5% as IG's page gives for spot metals.)
+ F3 2010-18 had near-zero rates. Average charge was 3.1% a year on the money borrowed then against 6.1% in 2019-26. At today's rates the
+    2010-18 financing doubles (£1,000: 610 -> 1,276) and its net falls from about 15% to about 12.5% a year (11% with F1).
+ F4 Worst fall is understated in the claim. 11-13% is on closed trades; marked daily from the 'daylog' pot it is 12-15% (about 16% in my reruns).
+ F5 Not modelled, direction against the claim: close books fill at the official close, live deals about 20 minutes earlier on a provisional
+    signal (IBS, TOM, SANTA, CON, TT = 27% of 2010-18 gross, 51% of 2019-26; cannot be sized on daily bars); dealer-gamma half-size switched
+    off; the intraday books share the same pot, cap and day stop live; drift pauses; stop slippage.
+ F6 Not modelled, in the claim's favour: IG credits dividends to long index bets (US, FTSE). Roughly +£283 (2010-18) and +£137 (2019-26)
+    at £1,000 (my yield assumptions), about +0.5 to +1 point a year. Roughly offsets F2 and stop slippage.
+ Spread model is right: one full spread per round trip x stake, IG's in-hours figures; the HI column is a fair everyday allowance.
+ Stake x price is the right notional for a £-a-point bet; calendar nights correctly charges three nights over a weekend.
+
+3. REPRODUCED (own code, from the JSON ledgers)
+ Gross: 2010-18 £400 +1,205, £1,000 +3,596, £2,000 +6,697; 2019-26 +1,209, +2,418, +3,966. All match the claim.
+ Losing years gross (closed trades): 0-1 per period. Net: 1-2 per period (2014/2018 and 2022; 2026 also with F1).
+ Net with the claim's own costs: reproduces recost_record.txt exactly (13.0-15.8% and 10.9-15.4% a year).
+ Net with IG's 3.4% fee, own-currency rates, wider spread: 2010-18 12.8 / 14.9 / 14.8% a year (£400 / £1,000 / £2,000); 2019-26 15.0 / 12.6 / 10.8%.
+ Same plus the FTSE correction, £1,000 (only pot rerun): 13.7% (2010-18), 11.1% (2019-26); at today's interest rates 11.1% and 10.9%.
+ Costs are 24-35% of gross as claimed; financing is 2.5-6 times the spread cost. Concentration: US Tech 100 made 59% of 2010-18 gross
+ (2017 alone 44%); Wall Street lost money in both periods at £1,000 and the US 500 in 2010-18.
+
+4. MY ESTIMATE (judgement, not a measurement)
+ £1,000 pot: about 10% a year net (about £100 in year one), honest range 4-14%. £400 pot: about 10% a year (about £40), range 3-15% - wider
+ because almost every stake is IG's minimum and fewer trades fit. Expect a worst fall of about 15-20% of the pot and one losing year in four or five.
+ The central figure is the corrected 11% less a haircut for rules chosen with these same years in view (thresholds, TOM filter, TT filter, index cap
+ 0.08, TPS on gold were tuned on data that includes both periods, so 2010-18 is not a clean unseen period) and for the 15:40 fills.
+ Still not captured: real FTSE opens; 15:40 v official close; spot gold v futures; stop slippage; dividend credits; gamma half-size; intraday
+ books sharing the pot; IG minimum stakes or margin rules changing; the on-disk replays were not rerun end to end (only my FTSE variants were).
+
+Figures the owner can rely on: gross figures reproduce exactly; after the FTSE correction and IG's current charges the record nets about 11-14% a year at £1,000 (not 13-16%), about 11% at today's interest rates, with a worst daily fall of about 15-16%; plan on roughly 10% a year (4-14%) going forward.

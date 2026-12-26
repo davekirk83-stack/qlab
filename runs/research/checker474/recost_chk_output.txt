@@ -1,0 +1,50 @@
+A. GROSS, reproduced from the ledgers (closed trades; 'end' = daylog pot at the last close incl. open positions)
+ 2010-18 £400: gross +1205 (end pot 1623); worst fall daily-marked -14.8%, closed-trade -12.7%; losing years (closed) 0; max exposure 4.55x; pnl v move x size max diff £0.01
+ 2010-18 £1000: gross +3596 (end pot 4637); worst fall daily-marked -15.0%, closed-trade -13.4%; losing years (closed) 1; max exposure 4.55x; pnl v move x size max diff £0.01
+ 2010-18 £2000: gross +6697 (end pot 8749); worst fall daily-marked -11.9%, closed-trade -10.7%; losing years (closed) 1; max exposure 3.29x; pnl v move x size max diff £0.01
+ 2019-26 £400: gross +1209 (end pot 1624); worst fall daily-marked -13.8%, closed-trade -11.3%; losing years (closed) 0; max exposure 3.95x; pnl v move x size max diff £0.01
+ 2019-26 £1000: gross +2418 (end pot 3446); worst fall daily-marked -14.3%, closed-trade -13.1%; losing years (closed) 0; max exposure 3.97x; pnl v move x size max diff £0.01
+ 2019-26 £2000: gross +3966 (end pot 5995); worst fall daily-marked -13.4%, closed-trade -13.1%; losing years (closed) 1; max exposure 4.33x; pnl v move x size max diff £0.01
+
+B. NET. fin: claim = (Fed+2.5%)/365 all markets | ccy = own-currency rate +2.5% | ig = IG page today (3.4% index bets, own rate, 360/365; gold +1.5%) | fwd = ig formula at TODAY's rates in every year
+ period pot   gross | fin claim  ccy   ig   fwd | spread lo/hi | NET claim(lo..hi) %/yr | NET ig-fee (hi spread) %/yr | NET fwd (hi) %/yr | losing yrs ig/fwd | their fin (re-derived size)
+ 2010-18   400    1205 |    234   221   253   483 |   90/ 167 |    881..   804 13.8-13.0 |    785 12.8 |    555 10.2 | 2/2 |    234
+ 2010-18  1000    3596 |    610   575   670  1276 |  237/ 438 |   2749..  2548 15.8-15.1 |   2488 14.9 |   1883 12.5 | 2/2 |    610
+ 2010-18  2000    6697 |    942   899  1058  2020 |  384/ 710 |   5371..  5045 15.6-15.0 |   4928 14.8 |   3966 12.9 | 1/2 |    942
+ 2019-26   400    1209 |    322   301   328   343 |   31/  57 |    856..   829 15.4-15.1 |    824 15.0 |    808 14.8 | 1/1 |    322
+ 2019-26  1000    2418 |    697   647   704   738 |   68/ 126 |   1653..  1595 13.0-12.7 |   1587 12.6 |   1554 12.4 | 1/1 |    697
+ 2019-26  2000    3966 |   1175  1087  1190  1267 |  120/ 222 |   2671..  2569 11.2-10.9 |   2554 10.8 |   2477 10.6 | 1/1 |   1175
+
+C. where the financing goes (£1,000 pot): notional-nights/365 = average £ borrowed for a year, by market; dividend credit IG pays longs (not in any figure above)
+ 2010-18: £-years borrowed {'DAX': 3295.0, 'FTSE': 4967.0, 'GOLD': 4559.0, 'NQ': 3885.0, 'US500': 1991.0, 'WALLST': 750.0} total 19447; avg rate claim 3.14% ccy 2.96% ig 3.45%; est. dividend credit to longs about +£283; nights by weekday of entry ok; trades held 0 nights 2
+ 2019-26: £-years borrowed {'DAX': 2757.0, 'FTSE': 2689.0, 'GOLD': 2775.0, 'NQ': 1996.0, 'US500': 635.0, 'WALLST': 644.0} total 11496; avg rate claim 6.06% ccy 5.63% ig 6.13%; est. dividend credit to longs about +£137; nights by weekday of entry ok; trades held 0 nights 0
+
+D. FTSE dip books (RSI4, RSI4L, TPS are filled at the 'open'; Yahoo's FTSE open is the previous close) and the same test on markets with real opens
+ 2010-18 RSI4+RSI4L by market (£1,000 pot):
+          n  at_open  at_prev_close
+market                             
+DAX     131    642.0          652.0
+FTSE    118    733.0          733.0
+GOLD     96     74.0           -5.0
+NQ       85   1480.0         1323.0
+US500    47   -153.0         -107.0
+WALLST   22   -155.0         -184.0
+   markets with real opens: open fills keep 112% of the previous-close result (DAX alone 98%); FTSE dip books are 20% of the period's gross
+   stops: 83 rows £-3561; opened and stopped the same day 2 (£-115); gap stops 11 (£-555), of which FTSE 0
+ 2019-26 RSI4+RSI4L by market (£1,000 pot):
+          n  at_open  at_prev_close
+market                             
+DAX     115    500.0          414.0
+FTSE     73    187.0          190.0
+GOLD    108    431.0          382.0
+NQ       71    171.0          199.0
+US500    17     46.0           70.0
+WALLST   26   -155.0         -202.0
+   markets with real opens: open fills keep 115% of the previous-close result (DAX alone 121%); FTSE dip books are 8% of the period's gross
+   stops: 78 rows £-2171; opened and stopped the same day 0 (£0); gap stops 5 (£-215), of which FTSE 0
+
+E. my reruns with the FTSE open replaced by previous close x (1 + beta x DAX overnight gap) (replay_chk.py, CHK_FTSE=proxy), £1,000
+ 2010-18: gross +3241 (original +3596); FTSE dip books +452 (original +733); worst fall -15.8%; net claim-costs hi +2232 = 13.9%/yr; net IG-fee hi +2172 = 13.7%/yr; net fwd hi +1587 = 11.1%/yr
+    net by year (IG fee, hi spread): {2010: 392.0, 2011: 102.0, 2012: 140.0, 2013: 333.0, 2014: -17.0, 2015: 153.0, 2016: 313.0, 2017: 1086.0, 2018: -330.0}
+ 2019-26: gross +2120 (original +2418); FTSE dip books +85 (original +187); worst fall -15.8%; net claim-costs hi +1331 = 11.2%/yr; net IG-fee hi +1324 = 11.1%/yr; net fwd hi +1290 = 10.9%/yr
+    net by year (IG fee, hi spread): {2019: 116.0, 2020: 80.0, 2021: 243.0, 2022: -28.0, 2023: 215.0, 2024: 111.0, 2025: 624.0, 2026: -37.0}
