@@ -1,0 +1,14 @@
+Doc 472 - TPS sizing that fits the pot. RULES FIXED BEFORE ANY RESULT WAS READ (26 Dec 2026, DK 13:16 Barbados "Good idea." to fixing TPS's sizing).
+Problem (doc 471): TPS's ladder is sized so the whole ladder loses 2% of the pot at a 15% fall. At a small pot IG's minimum stake is many times that,
+so TPS is either switched off, confined to gold, or far oversized; at a large pot it is so small it earns almost nothing.
+Change under test (config key tps_fit; unset = today's behaviour, to be proved by an identical replay):
+  kill_for_sizing        the fall at which the whole ladder loses its 2% budget (today 0.15). Smaller = larger ladder.
+  max_ladder_notional_x  a TPS leg may use IG's minimum stake only if the whole ladder at minimum stake is no bigger than this multiple of the pot.
+                         This replaces the hand-picked market list: a market joins when the pot is big enough for it.
+Unchanged in every variant: TPS book stop at 5% of the pot, 20% protective stop, 15% kill exit, four rungs, 5x exposure cap, day stop, floor,
+equity-index risk cap 8%, one US index at a time.
+Variants: T0 today's live config | F1 kill 0.05, fit 1.0x | F2 kill 0.10, fit 1.0x | F3 kill 0.05, fit 0.5x.   Pots: 400, 1,000, 2,000, 5,000.
+Tool: the checker's corrected replay (runs/research/checker470/replay_fix.py), 2019-01-02..2026-12-24.
+CHOICE RULE: a variant qualifies only if, at EVERY pot size, its profit is at least T0's and its worst fall is no more than 5 percentage points deeper
+than T0's. Among those that qualify, the one with the highest average yearly return across the four pots. If none qualifies, no change.
+The chosen variant goes to the independent checker (with the identity proof) before the live runner or config is changed.
