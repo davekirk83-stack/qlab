@@ -6,6 +6,8 @@ the checker's simulator. Three questions, each answered on 2020-22, 2023-25 and 
  Q2 TIME STOP ON THE LIVE EXIT: live exit (breakeven +25, trail 1 ATR, target 9 ATR) but closed at the bar close N minutes after entry if still open,
     N = 15, 30, 60, 90, 120 against 180 (live).
  Q3 CLOCK: live exit, but everything still open is closed at a fixed New York time: 11:30, 13:00, 15:00, 15:55 (and no entries after it).
+Q4 (added 26 Dec after Q1-Q3 were read, so it is a follow-up, not part of the first registration): Q1 showed the average still rising at 180 minutes
+    in 2020-25. Is the 3-hour cap too SHORT? Live exit and stop-only, capped at 240, 300 and 390 minutes, against 180.
 PASS for any variant (to DEMO as a candidate): better than the live exit in points per trade AND in total on 2020-22, 2023-25 AND 2026, with the worst
 month of 2020-25 no worse. A variant chosen by looking at Q1 is not thereby proven; Q1 is description."""
 import sys, numpy as np, pandas as pd
@@ -59,4 +61,7 @@ out.append("\nQ2 TIME STOP ON THE LIVE EXIT"); live = run(); out.append(line("  
 for k in (3, 6, 12, 18, 24): out.append(line(f"  live exit, closed at {5*k:3d} min", run(maxbars=k)))
 out.append("\nQ3 CLOCK (live exit; all out and no entries after)")
 for c, nm in ((690, "11:30"), (780, "13:00"), (900, "15:00"), (955, "15:55")): out.append(line(f"  all out by {nm} New York", run(clock=c)))
+out.append("\nQ4 LONGER CAP")
+for k in (36, 48, 60, 78): out.append(line(f"  live exit, cap {5*k:3d} min", run(maxbars=k)))
+for k in (36, 48, 60, 78): out.append(line(f"  stop only, cap {5*k:3d} min", run(maxbars=k, be=None, trail=None)))
 open("/home/claude/qlab/runs/research/score_exit_time.txt", "w").write(__doc__ + "\n" + "\n".join(out) + "\n"); print("\n".join(out))

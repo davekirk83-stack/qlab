@@ -1,0 +1,47 @@
+Doc 464 part 2 - DK 26 Dec 07:56: "Is there a best time to exit?"  SCORE on the US Tech 100. RULES FIXED BEFORE THE RUN.
+Entries: live rule with the 10:00-10:29 New York block (as demo runs). Entry at the next bar's open, initial stop max(45, 1.5 ATR) as live, IG cost as
+the checker's simulator. Three questions, each answered on 2020-22, 2023-25 and 2026 separately:
+ Q1 THE PATH: with ONLY the initial stop (no breakeven, no trail, no target), what is the average result if the trade is closed N minutes after entry,
+    N = 5, 10, 15, 20, 30, 45, 60, 90, 120, 180? (A trade stopped earlier keeps its stop loss.) Where the average peaks is the 'best time'.
+ Q2 TIME STOP ON THE LIVE EXIT: live exit (breakeven +25, trail 1 ATR, target 9 ATR) but closed at the bar close N minutes after entry if still open,
+    N = 15, 30, 60, 90, 120 against 180 (live).
+ Q3 CLOCK: live exit, but everything still open is closed at a fixed New York time: 11:30, 13:00, 15:00, 15:55 (and no entries after it).
+Q4 (added 26 Dec after Q1-Q3 were read, so it is a follow-up, not part of the first registration): Q1 showed the average still rising at 180 minutes
+    in 2020-25. Is the 3-hour cap too SHORT? Live exit and stop-only, capped at 240, 300 and 390 minutes, against 180.
+PASS for any variant (to DEMO as a candidate): better than the live exit in points per trade AND in total on 2020-22, 2023-25 AND 2026, with the worst
+month of 2020-25 no worse. A variant chosen by looking at Q1 is not thereby proven; Q1 is description.
+Q1 THE PATH (initial stop only; result if closed N minutes after entry; same trades throughout)
+  closed after   5 min             | 2020-22: n 1880 -1.10/trade total  -2064 | 2023-25: n 1978 -1.28/trade total  -2533 | 2026: n  786 -1.98/trade total  -1555 | worst month  -675 t(20-25) -3.10
+  closed after  10 min             | 2020-22: n 1880 -1.08/trade total  -2028 | 2023-25: n 1978 -0.70/trade total  -1386 | 2026: n  786 -2.47/trade total  -1940 | worst month  -929 t(20-25) -1.69
+  closed after  15 min             | 2020-22: n 1880 -0.89/trade total  -1666 | 2023-25: n 1978 -0.90/trade total  -1781 | 2026: n  786 -2.31/trade total  -1816 | worst month  -853 t(20-25) -1.48
+  closed after  20 min             | 2020-22: n 1880 -0.62/trade total  -1168 | 2023-25: n 1978 -1.12/trade total  -2217 | 2026: n  786 -2.07/trade total  -1628 | worst month  -998 t(20-25) -1.32
+  closed after  30 min             | 2020-22: n 1880 -0.11/trade total   -203 | 2023-25: n 1978 +0.36/trade total   +713 | 2026: n  786 -1.79/trade total  -1405 | worst month -1478 t(20-25) +0.16
+  closed after  45 min             | 2020-22: n 1880 -0.54/trade total  -1023 | 2023-25: n 1978 +1.07/trade total  +2114 | 2026: n  786 -2.29/trade total  -1802 | worst month  -994 t(20-25) +0.30
+  closed after  60 min             | 2020-22: n 1880 +0.00/trade total     +4 | 2023-25: n 1978 +1.48/trade total  +2929 | 2026: n  786 -2.98/trade total  -2339 | worst month -1111 t(20-25) +0.75
+  closed after  90 min             | 2020-22: n 1880 +0.46/trade total   +869 | 2023-25: n 1978 +1.47/trade total  +2900 | 2026: n  786 +0.93/trade total   +729 | worst month -1063 t(20-25) +0.87
+  closed after 120 min             | 2020-22: n 1880 +1.65/trade total  +3106 | 2023-25: n 1978 +1.18/trade total  +2344 | 2026: n  786 +1.02/trade total   +803 | worst month -1349 t(20-25) +1.17
+  closed after 180 min             | 2020-22: n 1880 +2.78/trade total  +5236 | 2023-25: n 1978 +1.84/trade total  +3633 | 2026: n  786 +0.49/trade total   +389 | worst month -1287 t(20-25) +1.72
+
+Q2 TIME STOP ON THE LIVE EXIT
+  live (180 min cap)               | 2020-22: n 2847 +1.34/trade total  +3807 | 2023-25: n 2921 +0.55/trade total  +1616 | 2026: n 1148 +1.33/trade total  +1524 | worst month  -597 t(20-25) +1.55
+  live exit, closed at  15 min     | 2020-22: n 4157 -0.96/trade total  -3980 | 2023-25: n 3999 -0.58/trade total  -2333 | 2026: n 1381 -0.20/trade total   -274 | worst month  -799 t(20-25) -2.21
+  live exit, closed at  30 min     | 2020-22: n 3565 +0.32/trade total  +1140 | 2023-25: n 3493 -0.37/trade total  -1300 | 2026: n 1266 +0.22/trade total   +281 | worst month  -686 t(20-25) -0.05
+  live exit, closed at  60 min     | 2020-22: n 3147 +0.99/trade total  +3102 | 2023-25: n 3139 +0.27/trade total   +852 | 2026: n 1190 +1.48/trade total  +1761 | worst month  -588 t(20-25) +1.16
+  live exit, closed at  90 min     | 2020-22: n 2981 +1.19/trade total  +3562 | 2023-25: n 3015 +0.41/trade total  +1248 | 2026: n 1169 +1.17/trade total  +1368 | worst month  -634 t(20-25) +1.38
+  live exit, closed at 120 min     | 2020-22: n 2921 +1.36/trade total  +3977 | 2023-25: n 2963 +0.52/trade total  +1549 | 2026: n 1159 +1.08/trade total  +1255 | worst month  -616 t(20-25) +1.58
+
+Q3 CLOCK (live exit; all out and no entries after)
+  all out by 11:30 New York        | 2020-22: n 1168 +0.49/trade total   +577 | 2023-25: n 1254 -0.97/trade total  -1221 | 2026: n  477 +3.23/trade total  +1542 | worst month  -598 t(20-25) -0.30
+  all out by 13:00 New York        | 2020-22: n 1572 -0.14/trade total   -216 | 2023-25: n 1720 +0.06/trade total   +100 | 2026: n  668 +1.98/trade total  +1321 | worst month  -593 t(20-25) -0.05
+  all out by 15:00 New York        | 2020-22: n 2355 +0.14/trade total   +320 | 2023-25: n 2475 +0.56/trade total  +1381 | 2026: n  969 -0.38/trade total   -371 | worst month  -689 t(20-25) +0.57
+  all out by 15:55 New York        | 2020-22: n 2790 +0.73/trade total  +2045 | 2023-25: n 2873 +0.10/trade total   +299 | 2026: n 1125 +0.39/trade total   +437 | worst month  -721 t(20-25) +0.71
+
+Q4 LONGER CAP
+  live exit, cap 180 min           | 2020-22: n 2847 +1.34/trade total  +3807 | 2023-25: n 2921 +0.55/trade total  +1616 | 2026: n 1148 +1.33/trade total  +1524 | worst month  -597 t(20-25) +1.55
+  live exit, cap 240 min           | 2020-22: n 2833 +1.39/trade total  +3931 | 2023-25: n 2905 +0.58/trade total  +1674 | 2026: n 1143 +1.38/trade total  +1576 | worst month  -583 t(20-25) +1.59
+  live exit, cap 300 min           | 2020-22: n 2825 +1.44/trade total  +4060 | 2023-25: n 2898 +0.55/trade total  +1581 | 2026: n 1140 +1.29/trade total  +1472 | worst month  -632 t(20-25) +1.60
+  live exit, cap 390 min           | 2020-22: n 2814 +1.46/trade total  +4111 | 2023-25: n 2894 +0.52/trade total  +1513 | 2026: n 1140 +1.26/trade total  +1434 | worst month  -677 t(20-25) +1.59
+  stop only, cap 180 min           | 2020-22: n 1880 +2.78/trade total  +5236 | 2023-25: n 1978 +1.84/trade total  +3633 | 2026: n  786 +0.49/trade total   +389 | worst month -1287 t(20-25) +1.72
+  stop only, cap 240 min           | 2020-22: n 1774 +3.55/trade total  +6305 | 2023-25: n 1842 +2.70/trade total  +4975 | 2026: n  718 +1.87/trade total  +1345 | worst month -1495 t(20-25) +2.09
+  stop only, cap 300 min           | 2020-22: n 1665 +2.89/trade total  +4817 | 2023-25: n 1734 +3.46/trade total  +5999 | 2026: n  673 +0.52/trade total   +351 | worst month -1113 t(20-25) +1.95
+  stop only, cap 390 min           | 2020-22: n 1447 +3.51/trade total  +5079 | 2023-25: n 1547 +4.38/trade total  +6777 | 2026: n  607 -0.83/trade total   -506 | worst month -1526 t(20-25) +2.01
