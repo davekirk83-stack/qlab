@@ -1,0 +1,27 @@
+diff --git a/src/ig_daily_books.py b/src/ig_daily_books.py
+index 77004085..13002988 100644
+--- a/src/ig_daily_books.py
++++ b/src/ig_daily_books.py
+@@ -304,6 +304,9 @@ def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=No
+             if lost <= -lim: log(f"{book} LOSS LIMIT: live result £{lost:+.2f} is at or beyond -£{lim:.0f} - no new {book} entries until DK restarts it"); return None
+         if book == "TPS" and s.get("tps", {}).get("stopped"): log(f"SKIP TPS {name}: TPS stopped at its £ limit (DK restarts it)"); return None
+         tps_min = book == "TPS" and L.tier(s.get("pot_now", START_EQ)).get("tps_min_stake", False)
++        _tf = L.C.get("tps_fit")   # doc 472 (26 Dec): when set, a TPS leg may use IG's minimum stake only if the WHOLE ladder at minimum stake is no bigger than max_ladder_notional_x times the pot (replaces the per-tier switch); unset = no change
++        if book == "TPS" and _tf and _tf.get("max_ladder_notional_x") is not None:
++            tps_min = sum(range(1, TPS_RUNGS + 1)) * ig.min_size(epic) * mid <= float(_tf["max_ladder_notional_x"]) * s.get("pot_now", START_EQ)
+         if size > want * 1.0001 and not tps_min: log(f"SKIP {book} {name}: IG minimum {size}/pt is more than {RISK:.0%} risk ({want:.4f}/pt)"); return None
+         want = size   # live: the stake placed is the stake counted
+     # 22 Nov (doc 254): live 17-19 Nov TPS held US 500 AND Wall Street together = the same bet twice; Wall Street at minimum stake lost
+@@ -622,9 +625,10 @@ def job_open(ig, s, group, hist_fn):
+                 if not bool(entries(d, bk).iloc[-1]): continue
+                 mn = ig.min_size(epic)
+                 if bk == "TPS":   # whole ladder (1+2+3+4 = 10 units) loses 2% of the book at the 15% kill
+-                    unitw = TPS_RISK * size_eq(s) / (sum(range(1, TPS_RUNGS + 1)) * 0.15 * mid); unit = max(mn, math.floor(unitw * 100) / 100)
++                    ks = float((L.C.get("tps_fit") or {}).get("kill_for_sizing", 0.15)) if LIVE else 0.15   # doc 472: the fall at which the whole ladder loses its risk budget; 0.15 = as before
++                    unitw = TPS_RISK * size_eq(s) / (sum(range(1, TPS_RUNGS + 1)) * ks * mid); unit = max(mn, math.floor(unitw * 100) / 100)
+                     open_pos(ig, s, "TPS", name, epic, unit, mid, k, stop_level=round(mid * 0.80, 1), extra={"unit": unit, "unitw": unitw, "sig_close": float(b.close)},
+-                             want=unitw, risk=0.15 * unitw * mid)
++                             want=unitw, risk=ks * unitw * mid)
+                 else:
+                     f_ = fit(s, round(STOP_ATR[bk] * atr_ig, 1), atr_ig, mn, name)
+                     if f_: sz, w, stop_pts = f_; open_pos(ig, s, bk, name, epic, sz, mid, k, stop_pts=stop_pts, want=w, risk=(w * stop_pts if (LIVE or bk != "RSI4D") else None))   # checker 414: RSI4D (demo measurement book) must not use up the index risk cap of the other demo books

@@ -3,7 +3,7 @@
 import json, io, os, re, collections, pandas as pd
 out = []
 for p in (400, 1000, 2000, 5000):
-    for kind, nm in (("today", "today's rules (TPS on gold, 2 rungs)"), ("fulltps", "full TPS (gold + 4 indices, 4 rungs)")):
+    for kind, nm in (("today", "T0 today's rules (TPS on gold, 2 rungs)"), ("fulltps", "full TPS at minimum stake (4 rungs)"), ("F1", "F1 fit 1.0x, sized at a 5% fall"), ("F2", "F2 fit 1.0x, sized at a 10% fall"), ("F3", "F3 fit 0.5x, sized at a 5% fall")):
         f = f"runs/research/pot_size/out_{kind}_{p}.json"
         if not os.path.exists(f): continue
         d = json.load(open(f)); T = pd.read_csv(io.StringIO(d["ledger"]), parse_dates=["closed", "entered"]).sort_values("closed"); eq = p + T.pnl_gbp.cumsum(); dd = (eq / eq.cummax() - 1).min(); y = T.groupby(T.closed.dt.year).pnl_gbp.sum()
