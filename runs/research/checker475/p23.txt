@@ -1,0 +1,56 @@
+Yahoo rows 13340 dups 0 zero-vol 45
+
+== C2 ==
+  Yahoo index shifted -5 min: shared 7313, close-change corr 0.091, volume rank corr 0.870, median |close diff| 13.75, median close ratio 1.0000
+  Yahoo index shifted +0 min: shared 7314, close-change corr 0.997, volume rank corr 0.995, median |close diff| 0.00, median close ratio 1.0000
+  Yahoo index shifted +5 min: shared 7292, close-change corr 0.099, volume rank corr 0.868, median |close diff| 14.00, median close ratio 1.0000
+  shared bars 7314 2026-10-15 04:10:00+00:00 to 2026-11-20 21:55:00+00:00; volume ratio median 1.000, 5-95% 0.998-1.006, exact equal 37%, within 2% 98%, off >10% 1.4%
+  surge (strict 20 consecutive bars): n 6264, rank corr 0.9958, same side of cut 99.8%, disagreements 13
+  on simulated coil signal bars in the overlap: n 121, Yahoo reading for 97, same side of cut 100%, rank corr 1.000
+  Yahoo price level check: first close 29835.0 (2026-10-15), close 20 Nov 25126.5 v true 25291.0, last close 28267.2 (2026-12-24)
+
+== C3 ==
+rows 84 unparseable 0 | by src {'ig_demo': 48, 'ig_live': 36} | signal bars from 2026-12-07 04:10:00+00:00 to 2026-12-24 16:10:00+00:00 | all after 20 Nov: True
+opened - signal_bar (min) distribution: {5.0: 84} | signal_bar minute%5 all zero: True
+IG signal_close vs Yahoo close at index 0 / +5 / -5 (median abs diff, after removing the median basis):
+   Yahoo bar at signal_bar+0min: n 79, basis median -279.5, MAD about basis 6.85
+   Yahoo bar at signal_bar+5min: n 80, basis median -270.8, MAD about basis 20.35
+   Yahoo bar at signal_bar-5min: n 80, basis median -251.0, MAD about basis 24.02
+signal bars traded on both: 19; same side 19; pts correlation 0.99; mean |pts diff| 3.7; same sign of result 19; live mean -0.6 demo mean -0.5
+live-only bars 17, demo-only bars 29; live period 2026-12-15 to 2026-12-24, demo 2026-12-07 to 2026-12-24
+
+headline rebuild (live-preferred, strict surge, Yahoo bar = signal_bar):
+  live-preferred                                 read 50/65 | below n 20   -8.0 won 50% tot -160 | at/above n 30   +8.9 won 57% tot +268 | gap  +17.0 one-sided perm p 0.130
+  thirds (cuts 1.32/1.87): n 17  -12.2 won 47% tot -208 | n 16   +5.6 won 56% tot +89 | n 17  +13.3 won 59% tot +226
+  Welch t 1.18; rank corr surge~pts +0.20; pts std 51.7
+dedupe variants:
+  live-preferred                                 read 50/65 | below n 20   -8.0 won 50% tot -160 | at/above n 30   +8.9 won 57% tot +268 | gap  +17.0 one-sided perm p 0.130
+  demo-preferred                                 read 50/65 | below n 20   -6.7 won 50% tot -135 | at/above n 30   +8.3 won 57% tot +250 | gap  +15.1 one-sided perm p 0.154
+  live only                                      read 27/36 | below n 12  -18.1 won 42% tot -217 | at/above n 15   +5.5 won 53% tot +83 | gap  +23.6 one-sided perm p 0.119
+  demo only                                      read 38/48 | below n 15   -2.7 won 53% tot -41 | at/above n 23  +17.1 won 65% tot +393 | gap  +19.9 one-sided perm p 0.124
+  both (not independent)                         read 65/84 | below n 27   -9.6 won 48% tot -258 | at/above n 38  +12.5 won 61% tot +476 | gap  +22.1 one-sided perm p 0.043
+  average of live and demo per bar               read 50/65 | below n 20   -7.4 won 50% tot -148 | at/above n 30   +8.6 won 57% tot +259 | gap  +16.0 one-sided perm p 0.144
+alignment variants (live-preferred): Yahoo bar read at signal_bar + shift
+  shift +0 min                                   read 50/65 | below n 20   -8.0 won 50% tot -160 | at/above n 30   +8.9 won 57% tot +268 | gap  +17.0 one-sided perm p 0.130
+  shift +5 min                                   read 50/65 | below n 31   +5.0 won 58% tot +156 | at/above n 19   -2.5 won 47% tot -48 | gap   -7.5 one-sided perm p 0.691
+  shift -5 min                                   read 50/65 | below n 39   +1.5 won 54% tot +59 | at/above n 11  +12.4 won 64% tot +136 | gap  +10.8 one-sided perm p 0.267
+surge definition variants (live-preferred):
+  loose (previous 20 available bars, gaps allowed) read 60/65 | below n 28   -7.1 won 50% tot -200 | at/above n 32   +5.2 won 53% tot +168 | gap  +12.4 one-sided perm p 0.180
+  bar BEFORE the signal bar (strict)             read 49/65 | below n 38   +0.6 won 53% tot +22 | at/above n 11  +12.4 won 64% tot +136 | gap  +11.8 one-sided perm p 0.251
+  cut 1.2: below n 12  -15.2 won 42% tot -182 | above n 38   +7.6 won 58% tot +290
+  cut 1.3: below n 17  -12.2 won 47% tot -208 | above n 33   +9.6 won 58% tot +316
+  cut 1.5: below n 24   -0.3 won 54% tot -7 | above n 26   +4.4 won 54% tot +116
+  cut 1.75: below n 30   -2.3 won 53% tot -68 | above n 20   +8.8 won 55% tot +176
+
+why no reading: {'read': 50, 'fewer than 20 consecutive prior bars': 10, 'bar absent from Yahoo': 5}
+  missing 15: n 15   -3.9 won 53% tot -58 | by src {'ig_live': 9, 'ig_demo': 6} | UTC hours [0, 5, 5, 5, 5, 5, 6, 6, 7, 11, 14, 23, 23, 23, 23] | dates {datetime.date(2026, 12, 8): 2, datetime.date(2026, 12, 15): 1, datetime.date(2026, 12, 16): 1, datetime.date(2026, 12, 17): 3, datetime.date(2026, 12, 18): 1, datetime.date(2026, 12, 22): 2, datetime.date(2026, 12, 23): 1, datetime.date(2026, 12, 24): 4}
+  read 50: UTC hours histogram {1: 7, 2: 6, 3: 3, 4: 2, 7: 1, 8: 5, 9: 4, 10: 2, 11: 3, 12: 4, 13: 4, 14: 1, 15: 1, 16: 3, 17: 2, 18: 1, 20: 1}
+  missing ones under the loose definition: read 10
+Yahoo gaps >5 min: 98 | per-day bar counts (min/median/max): {'min': 10.0, 'median': 274.0, 'max': 275.0} | zero-vol bars by UTC hour: {4: 1, 20: 2, 21: 6, 22: 9, 23: 27}
+trades by date (read ones): 2026-12-07: n3 -69; 2026-12-08: n2 -100; 2026-12-09: n4 +82; 2026-12-10: n1 +40; 2026-12-11: n2 +132; 2026-12-14: n5 +52; 2026-12-16: n7 +100; 2026-12-17: n3 +128; 2026-12-18: n6 -53; 2026-12-21: n5 -174; 2026-12-22: n4 +84; 2026-12-23: n5 -33; 2026-12-24: n3 -81
+24 Dec trades: 3 n  3  -27.1 won 33% tot -81 | Yahoo bars 24 Dec: 103 last 2026-12-24 18:00:00+00:00
+Yahoo daily volume around the Dec roll (Dec contract expiry 3rd Fri = 18 Dec; roll ~ 14 Dec): {'2026-12-07': 724522, '2026-12-08': 565317, '2026-12-09': 735012, '2026-12-10': 807593, '2026-12-11': 715546, '2026-12-13': 4914, '2026-12-14': 589229, '2026-12-15': 726768, '2026-12-16': 732129, '2026-12-17': 652873, '2026-12-18': 637674, '2026-12-20': 5069, '2026-12-21': 495719, '2026-12-22': 485297, '2026-12-23': 414437, '2026-12-24': 174511}
+largest 5-min close jumps in Yahoo Dec (a continuous-contract switch would show): {Timestamp('2026-12-04 13:55:00+0000', tz='UTC'): 221.0, Timestamp('2026-12-14 16:30:00+0000', tz='UTC'): 195.8, Timestamp('2026-12-10 14:30:00+0000', tz='UTC'): 182.8, Timestamp('2026-12-09 14:30:00+0000', tz='UTC'): 178.5}
+IG signal_close minus Yahoo close by date (basis; a step = contract switch): {datetime.date(2026, 12, 7): -34.0, datetime.date(2026, 12, 8): -36.0, datetime.date(2026, 12, 9): -28.0, datetime.date(2026, 12, 10): -32.0, datetime.date(2026, 12, 11): -18.0, datetime.date(2026, 12, 14): -15.0, datetime.date(2026, 12, 15): -279.0, datetime.date(2026, 12, 16): -281.0, datetime.date(2026, 12, 17): -277.0, datetime.date(2026, 12, 18): -280.0, datetime.date(2026, 12, 21): -287.0, datetime.date(2026, 12, 22): -290.0, datetime.date(2026, 12, 23): -291.0, datetime.date(2026, 12, 24): -274.0}
+leave-one-day-out gap: {'2026-12-07': np.float64(16.1), '2026-12-08': np.float64(16.8), '2026-12-09': np.float64(20.0), '2026-12-10': np.float64(15.9), '2026-12-11': np.float64(18.6), '2026-12-14': np.float64(16.7), '2026-12-16': np.float64(23.6), '2026-12-17': np.float64(9.0), '2026-12-18': np.float64(18.8), '2026-12-21': np.float64(23.2), '2026-12-22': np.float64(10.7), '2026-12-23': np.float64(15.2), '2026-12-24': np.float64(18.2)}
+below-cut trades: [('12-16 08:40', 'live', -50.0, 0.96), ('12-16 11:05', 'live', 25.8, 1.24), ('12-16 12:10', 'live', -50.5, 1.21), ('12-16 16:00', 'live', 39.9, 1.08), ('12-17 02:35', 'live', -50.6, 1.08), ('12-18 01:05', 'live', 24.5, 1.36), ('12-18 08:45', 'live', -50.2, 0.87), ('12-21 02:00', 'live', 28.2, 1.2), ('12-21 09:30', 'live', -50.3, 0.76), ('12-22 01:45', 'live', -50.2, 1.3), ('12-23 09:10', 'live', -52.4, 0.6), ('12-24 02:45', 'live', 19.1, 1.16), ('12-07 04:10', 'demo', -50.0, 1.35), ('12-08 11:55', 'demo', -50.4, 0.72), ('12-09 01:05', 'demo', 27.3, 1.28), ('12-09 03:20', 'demo', 21.4, 1.19), ('12-11 16:20', 'demo', 63.2, 0.97), ('12-16 18:35', 'demo', 72.8, 1.36), ('12-16 20:00', 'demo', 22.2, 1.25), ('12-24 16:10', 'demo', -50.0, 0.9)]

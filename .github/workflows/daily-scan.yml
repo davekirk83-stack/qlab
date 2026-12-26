@@ -26,8 +26,9 @@ jobs:
           python src/research/predict_build3.py
           python src/badweek_state.py || true
           python src/daily_read.py || true
+          python src/move_scan.py || true   # doc 475: big-move scanner (shares and crypto), data only
       - name: Commit
         run: |
           git config user.name "daily-scan"; git config user.email "daily-scan@users.noreply.github.com"
-          git add -f data_daily data_commod data_stocks runs/predict; git commit -q -m "daily data + prediction scan $(date -u +%Y-%m-%dT%H:%M)" || true
+          git add -f data_daily data_commod data_stocks runs/predict runs/scan; git commit -q -m "daily data + prediction scan $(date -u +%Y-%m-%dT%H:%M)" || true
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done

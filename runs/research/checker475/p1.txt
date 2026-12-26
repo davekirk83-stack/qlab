@@ -1,0 +1,60 @@
+bar label check, corr of 5m high changes true-CME vs Dukascopy: label=bar start 0.982 | label=bar end 0.169
+true bars: n 45849 gaps>5min: 172 of which <=60min: 5 | zero-vol bars 0 | delta col raw max 2399
+
+[main] my simulator: n 758, IG +1.34/trade total +1019 | CE.simulate: n 758, IG +1.34 | same entry times: 758
+   signal-bar alignment: floor(T.t-5min)==true signal bar for 757/758; entry lag after bar close (min) value counts {0.0: 753, 1.0: 2, 2.0: 1, 4.0: 1, 6.0: 1}
+
+[march] my simulator: n 83, IG -0.94/trade total -78 | CE.simulate: n 83, IG -0.94 | same entry times: 83
+   signal-bar alignment: floor(T.t-5min)==true signal bar for 83/83; entry lag after bar close (min) value counts {0.0: 83}
+
+C1 thirds of vsurge(20): cuts 1.391 / 2.115
+  low  all  -4.3 (52%, n 253) | H1  -7.0 (49%, n 124) | H2  -1.7 (54%, n 129) | March  +3.5 (57%, n 28)
+  mid  all  +5.9 (58%, n 252) | H1  +9.6 (61%, n 128) | H2  +2.1 (56%, n 124) | March -13.3 (46%, n 24)
+  high all  +2.4 (54%, n 253) | H1  -0.7 (52%, n 139) | H2  +6.3 (56%, n 114) | March  +4.6 (55%, n 31)
+below 1.386: all  -4.1 (52%, n 252) H1  -7.0 (49%, n 124) H2  -1.3 (55%, n 128) | at/above: all  +4.1 (56%, n 506) H1  +4.2 (56%, n 267) H2  +3.9 (56%, n 239) | March below  +3.5 (57%, n 28) above  -3.2 (51%, n 55)
+by month (below | above):
+  2026-04: below -10.0 (48%, n 25) | above  -1.9 (48%, n 75) | gap +8.2
+  2026-05: below  -3.9 (50%, n 18) | above  +7.0 (58%, n 67) | gap +10.8
+  2026-06: below  -5.5 (52%, n 42) | above  +7.7 (63%, n 59) | gap +13.3
+  2026-07: below  -8.0 (46%, n 39) | above  +5.2 (58%, n 66) | gap +13.2
+  2026-08: below -12.6 (41%, n 32) | above  +2.3 (57%, n 63) | gap +15.0
+  2026-09: below  -5.3 (55%, n 33) | above  +3.9 (56%, n 68) | gap +9.3
+  2026-10: below  +6.4 (61%, n 41) | above  +1.0 (54%, n 63) | gap -5.4
+  2026-11: below  +6.7 (64%, n 22) | above +10.2 (56%, n 45) | gap +3.5
+  cash hours: below  -4.7 (53%, n 43) | above  +0.2 (49%, n 96) | gap +4.9
+  not cash  : below  -4.0 (52%, n 209) | above  +5.0 (58%, n 410) | gap +9.0
+  long      : below  -8.4 (47%, n 117) | above  +3.3 (56%, n 268) | gap +11.6
+  short     : below  -0.4 (56%, n 135) | above  +5.0 (56%, n 238) | gap +5.4
+  share of trades in cash hours: below 17%, above 19%
+  exits below: {'trail': 129, 'stop': 120, 'day end': 3} above: {'trail': 280, 'stop': 216, 'day end': 10} | mean hold min below 64 above 60
+
+below-v-above gap +8.18 pts, Welch t 2.08, permutation p (two-sided) 0.0458
+   H1: gap +11.21, t 2.05, p 0.051
+   H2: gap +5.24, t 0.92, p 0.376
+   day-block bootstrap of the gap: 95% interval +0.0 to +16.6; share <= 0: 2.5%
+
+multiple testing. Observed: largest |outer third - rest| gap over 7 readings x 2 outer thirds = 8.48; readings meeting LEAD = 1; rank corr ds~ratio 1.000, cd5~absorb 0.985
+   under random labels (5000 shuffles): P(some reading shows an outer-third gap >= 8.48) = 0.305; P(at least one reading meets the LEAD mark) = 0.629; P(a LEAD with gap >= observed 8.48) = 0.083
+
+sensitivity (below | above, gap; H1 gap, H2 gap; March gap):
+  look-back 10 cut 1.200: below  -7.7 (47%, n 129) | above  +3.2 (56%, n 629) | gap +10.9 | H1 +14.0 H2  +7.6 | March  +3.1 (n below 22)
+  look-back 10 cut 1.300: below  -4.0 (50%, n 165) | above  +2.8 (56%, n 593) | gap  +6.9 | H1  +9.7 H2  +4.2 | March  +3.1 (n below 22)
+  look-back 10 cut 1.386: below  -4.4 (50%, n 211) | above  +3.6 (56%, n 547) | gap  +8.0 | H1  +7.1 H2  +9.1 | March  +9.7 (n below 30)
+  look-back 10 cut 1.500: below  -2.4 (52%, n 271) | above  +3.4 (56%, n 487) | gap  +5.9 | H1  +4.0 H2  +8.0 | March  +9.7 (n below 30)
+  look-back 10 cut 1.750: below  -1.9 (53%, n 375) | above  +4.5 (56%, n 383) | gap  +6.5 | H1  +4.1 H2  +9.2 | March +12.5 (n below 39)
+  look-back 20 cut 1.200: below  -6.2 (51%, n 172) | above  +3.6 (56%, n 586) | gap  +9.8 | H1 +11.7 H2  +7.8 | March  -3.7 (n below 23)
+  look-back 20 cut 1.300: below  -4.0 (53%, n 215) | above  +3.4 (55%, n 543) | gap  +7.4 | H1  +6.8 H2  +8.2 | March  -6.7 (n below 28)
+  look-back 20 cut 1.386: below  -4.1 (52%, n 252) | above  +4.1 (56%, n 506) | gap  +8.2 | H1 +11.2 H2  +5.2 | March  -6.7 (n below 28)
+  look-back 20 cut 1.500: below  -3.4 (52%, n 296) | above  +4.4 (56%, n 462) | gap  +7.7 | H1  +8.2 H2  +7.4 | March  -4.1 (n below 32)
+  look-back 20 cut 1.750: below  -2.3 (53%, n 396) | above  +5.3 (57%, n 362) | gap  +7.5 | H1  +3.3 H2 +12.4 | March  +2.8 (n below 40)
+  look-back 40 cut 1.200: below  -0.7 (55%, n 244) | above  +2.3 (54%, n 514) | gap  +3.0 | H1  +2.7 H2  +3.3 | March  -8.9 (n below 31)
+  look-back 40 cut 1.300: below  +0.3 (56%, n 268) | above  +1.9 (54%, n 490) | gap  +1.6 | H1  +0.2 H2  +3.1 | March  -1.0 (n below 36)
+  look-back 40 cut 1.386: below  -0.6 (55%, n 309) | above  +2.7 (54%, n 449) | gap  +3.3 | H1  +3.8 H2  +2.9 | March  -4.8 (n below 38)
+  look-back 40 cut 1.500: below  +0.2 (55%, n 346) | above  +2.3 (54%, n 412) | gap  +2.2 | H1  +2.8 H2  +1.6 | March  +2.6 (n below 42)
+  look-back 40 cut 1.750: below  -0.3 (55%, n 423) | above  +3.4 (55%, n 335) | gap  +3.8 | H1  +4.9 H2  +2.7 | March  +6.5 (n below 47)
+
+fine grid, look-back 20: gap by cut: 1.00:+6.2, 1.10:+7.8, 1.20:+9.8, 1.30:+7.4, 1.40:+8.6, 1.50:+7.7, 1.60:+9.0, 1.70:+8.3, 1.80:+6.4, 1.90:+5.7, 2.00:+3.1, 2.10:+1.8, 2.20:+1.3, 2.30:-1.3, 2.40:-2.0, 2.50:-0.8
+deciles of vsurge(20), IG pts/trade: -8.5, -1.1, -1.4, +0.3, -3.7, +12.5, +8.2, +8.4, +3.0, -4.1
+
+March: n 83, vsurge median 1.77 (main 1.69), share below cut 34% (main 33%); mean bar volume March 1589 v main 2057; March below-cut se of mean 10.5 pts; March trades by week: {np.uint32(11): {'size': 23, 'mean': -8.5}, np.uint32(12): {'size': 24, 'mean': 15.1}, np.uint32(13): {'size': 26, 'mean': -9.1}, np.uint32(14): {'size': 10, 'mean': -1.0}}
+   March gap -6.7, t -0.53, p 0.60; main-window monthly gaps above for comparison

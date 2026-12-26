@@ -1,0 +1,76 @@
+
+===== STOCKS: 601 symbols, 2005-01-03 to 2026-12-24; window 63 days, major = 20% =====
+flag                      period      events  major up  major down  median   touched +big  touched -big   x base (own side)
+BASE every symbol-day     2006-2015  1251699     9.6%       5.7%    +3.3%       18.3%         13.7%     
+BASE every symbol-day     2016-2026  1534070    11.3%       4.4%    +3.5%       20.7%         11.7%     
+BASE every symbol-day     all        2785769    10.6%       5.0%    +3.4%       19.6%         12.6%     
+U1   base breakout        2006-2015     4072     3.0%       1.6%    +2.7%        6.3%          4.5%     0.3x
+U1   base breakout        2016-2026     3874     4.3%       3.3%    +2.5%        7.8%          8.5%     0.4x
+U1   base breakout        all           7946     3.6%       2.4%    +2.6%        7.0%          6.5%     0.3x
+     -> not informative on its own side
+U2   trend turn up        2006-2015     1266    11.7%       8.7%    +3.0%       25.8%         20.0%     1.2x
+U2   trend turn up        2016-2026     1812    12.0%       6.2%    +3.0%       22.0%         15.1%     1.1x
+U2   trend turn up        all           3078    11.9%       7.2%    +3.0%       23.6%         17.1%     1.1x
+     -> not informative on its own side
+U3   thrust off the low   2006-2015      920    20.4%      19.2%    +1.8%       44.5%         40.9%     2.1x
+U3   thrust off the low   2016-2026     1079    25.6%       7.6%    +6.9%       43.8%         17.6%     2.3x
+U3   thrust off the low   all           1999    23.2%      13.0%    +4.5%       44.1%         28.3%     2.2x
+     -> INFORMATIVE
+U4   leader               2006-2015     4420    14.5%       7.5%    +4.2%       26.5%         18.7%     1.5x
+U4   leader               2016-2026     5865    16.0%       5.7%    +3.4%       29.8%         16.0%     1.4x
+U4   leader               all          10285    15.3%       6.5%    +3.8%       28.4%         17.2%     1.4x
+     -> not informative on its own side
+D1   trend break down     2006-2015     3275     9.1%       4.1%    +4.4%       17.3%         12.6%     0.7x
+D1   trend break down     2016-2026     3616    12.7%       3.3%    +4.7%       22.0%         14.6%     0.8x
+D1   trend break down     all           6891    11.0%       3.7%    +4.5%       19.8%         13.7%     0.7x
+     -> not informative on its own side
+D2   breakdown on volume  2006-2015     2675    19.0%      12.7%    +3.9%       37.7%         33.8%     2.2x
+D2   breakdown on volume  2016-2026     3572    21.7%       5.7%    +7.5%       38.3%         20.6%     1.3x
+D2   breakdown on volume  all           6247    20.5%       8.7%    +6.1%       38.1%         26.2%     1.7x
+     -> not informative on its own side
+D3   failed breakout      2006-2015      934    15.2%       9.6%    +4.8%       31.9%         23.0%     1.7x
+D3   failed breakout      2016-2026     1515    21.9%       5.7%    +5.9%       37.2%         29.3%     1.3x
+D3   failed breakout      all           2449    19.4%       7.2%    +5.6%       35.2%         26.9%     1.4x
+     -> not informative on its own side
+D4   laggard              2006-2015     3560    16.7%      11.3%    +3.7%       31.4%         25.1%     2.0x
+D4   laggard              2016-2026     4857    18.4%       8.1%    +3.8%       34.2%         19.9%     1.8x
+D4   laggard              all           8417    17.7%       9.5%    +3.8%       33.0%         22.1%     1.9x
+     -> INFORMATIVE
+
+===== CRYPTO: 10 symbols, 2020-01-01 to 2026-11-30; window 30 days, major = 30% =====
+flag                      period      events  major up  major down  median   touched +big  touched -big   x base (own side)
+BASE every symbol-day     2021-2023    10551    14.9%       7.3%    -1.5%       27.9%         19.9%     
+BASE every symbol-day     2024-2026    10350     9.2%       4.5%    -0.9%       18.9%         17.4%     
+BASE every symbol-day     all          20901    12.1%       5.9%    -1.2%       23.4%         18.7%     
+U1   base breakout        2021-2023        5     0.0%       0.0%   +10.3%        0.0%          0.0%     0.0x
+U1   base breakout        2024-2026        5    20.0%       0.0%    +8.9%       40.0%          0.0%     2.2x
+U1   base breakout        all             10    10.0%       0.0%    +9.6%       20.0%          0.0%     0.8x
+     -> not informative on its own side
+U2   trend turn up        2021-2023       20    10.0%       0.0%    +0.4%       35.0%          5.0%     0.7x
+U2   trend turn up        2024-2026       27    33.3%       0.0%   +19.3%       51.9%          0.0%     3.6x
+U2   trend turn up        all             47    23.4%       0.0%   +13.3%       44.7%          2.1%     1.9x
+     -> not informative on its own side
+U3   thrust off the low   2021-2023       13     7.7%       0.0%    +3.6%       30.8%          0.0%     0.5x
+U3   thrust off the low   2024-2026       10    20.0%       0.0%    +3.6%       20.0%         10.0%     2.2x
+U3   thrust off the low   all             23    13.0%       0.0%    +3.6%       26.1%          4.3%     1.1x
+     -> not informative on its own side
+U4   leader               2021-2023       37    13.5%       8.1%    +0.6%       18.9%         24.3%     0.9x
+U4   leader               2024-2026       36    13.9%       5.6%    -4.3%       30.6%         25.0%     1.5x
+U4   leader               all             73    13.7%       6.8%    -3.8%       24.7%         24.7%     1.1x
+     -> not informative on its own side
+D1   trend break down     2021-2023       24    16.7%       8.3%    -1.3%       33.3%         29.2%     1.1x
+D1   trend break down     2024-2026       24     4.2%       0.0%    -3.4%       12.5%          8.3%     0.0x
+D1   trend break down     all             48    10.4%       4.2%    -2.3%       22.9%         18.8%     0.7x
+     -> not informative on its own side
+D2   breakdown on volume  2021-2023       43     2.3%       9.3%    -1.5%       11.6%         25.6%     1.3x
+D2   breakdown on volume  2024-2026       42     0.0%       0.0%    -6.9%        9.5%         21.4%     0.0x
+D2   breakdown on volume  all             85     1.2%       4.7%    -2.8%       10.6%         23.5%     0.8x
+     -> not informative on its own side
+D3   failed breakout      2021-2023       24    29.2%       8.3%    +1.0%       66.7%         41.7%     1.1x
+D3   failed breakout      2024-2026       14     0.0%       0.0%    +5.4%       35.7%         14.3%     0.0x
+D3   failed breakout      all             38    18.4%       5.3%    +3.3%       55.3%         31.6%     0.9x
+     -> not informative on its own side
+D4   laggard              2021-2023       24    12.5%       4.2%    +2.4%       33.3%         12.5%     0.6x
+D4   laggard              2024-2026       23    21.7%       0.0%    -0.2%       34.8%          4.3%     0.0x
+D4   laggard              all             47    17.0%       2.1%    +0.4%       34.0%          8.5%     0.4x
+     -> not informative on its own side

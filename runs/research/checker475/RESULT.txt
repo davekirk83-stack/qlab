@@ -1,0 +1,70 @@
+CHECKER 475 - Coil volume gate (docs 473/474). 26 Dec 2026. Own code: common.py (own simulator), p1.py (C1), p23.py (C2, C3), p4.py (phantom / late gate).
+Full outputs: p1.txt, p23.txt, p4.txt, c1_trades.csv in this folder.
+
+0. THE SIMULATION (coil_ignition_exact.simulate, read line by line; then rebuilt independently)
+ - No look-ahead in features: coil high/low, ATR, range-expansion and volume averages are all shifted one bar; EMAs end at the signal bar's close. The f10/f25/f50 forward columns exist but are not used for signals.
+ - Bar labels are bar START (true-CME 5m highs v Dukascopy 1m: corr 0.982 as bar-start, 0.169 as bar-end). Entry = open of the 1-minute bar at bar start + 5 min. Correct.
+ - floor(T.t - 5min) = true signal bar for 757 of 758 trades (one trade entered 6 min late because of a missing minute; it is mis-tagged by one bar). Harmless: 252 below the cut on my tagging v 253.
+ - Volume surge = vol[i] / mean(vol[i-20..i-1]); hand-checked; nothing after the signal bar. It does NOT check that the 20 bars are consecutive (172 gaps in the file, nearly all session breaks).
+ - Fill assumptions: entry at Dukascopy BID open for both sides, cost taken as a flat 1.2/2.2. Within a minute the stop is tested before the favourable extreme (conservative). Signals come from CME futures bars, fills from the CFD index path: a basis mismatch, not a bias. Known open issue (the engine's own header): the 27.5-pt trail sits inside one-minute noise.
+ - My own simulator reproduces it exactly: 758 trades, +1.34 a trade, +1019 total; March 83 trades, -0.94.
+
+1. C1 REBUILT - CONFIRMED AS ARITHMETIC, WEAK AS EVIDENCE
+ below 1.386: n 252, -4.1 a trade (H1 -7.0, H2 -1.3)   at/above: n 506, +4.1 (H1 +4.2, H2 +3.9)   March: below +3.5 (n 28), above -3.2 (n 55) - opposite.
+ thirds (cuts 1.391 / 2.115): low -4.3 | mid +5.9 | high +2.4.   H1: -7.0 / +9.6 / -0.7.   H2: -1.7 / +2.1 / +6.3.   March: +3.5 / -13.3 / +4.6.
+ deciles of surge: -8.5 -1.1 -1.4 +0.3 -3.7 +12.5 +8.2 +8.4 +3.0 -4.1  -> not a smooth rise; the top tenth loses too.
+ gap above-minus-below by month: Apr +8.2, May +10.8, Jun +13.3, Jul +13.2, Aug +15.0, Sep +9.3, Oct -5.4, Nov +3.5  (7 of 8 positive; the two most recent months are the weakest).
+ cash hours gap +4.9 (below -4.7 n 43, above +0.2 n 96); outside cash +9.0 (below -4.0 n 209, above +5.0 n 410). Long gap +11.6 (below -8.4, above +3.3); short +5.4 (below -0.4, above +5.0).
+ significance: gap +8.2 pts, Welch t 2.08, permutation p 0.046 two-sided. H1 alone p 0.05, H2 alone p 0.38. Day-block bootstrap 95% interval +0.0 to +16.6.
+ MULTIPLE TESTING: 'ds' and 'ratio' are the same reading (rank corr 1.000, identical tables) and cd5/absorb are 0.985 - so about five readings, not seven. With outcomes shuffled:
+   chance that SOME reading shows an outer-third gap this big (8.5): 31%.   chance that at least one reading meets the LEAD mark: 63%.   chance of a LEAD with a gap this big: 8%.
+   So 'one of seven met its mark' is what chance alone produces more often than not. Corrected for the search, the in-sample result is about p 0.1-0.3, not 0.05.
+ sensitivity: look-back 20, cuts 1.2/1.3/1.386/1.5/1.75 -> gap +9.8/+7.4/+8.2/+7.7/+7.5, positive in both halves at every cut (flat from 1.1 to 1.8, gone above 2.0). Look-back 10: +10.9/+6.9/+8.0/+5.9/+6.5, both halves positive.
+   Look-back 40: +3.0/+1.6/+3.3/+2.2/+3.8 - mostly gone. Not a knife-edge on the cut; is sensitive to the look-back.
+ MARCH: 83 trades, 28 below the cut; standard error of the below-cut mean is 10.5 pts, gap -6.7, p 0.60. It neither agrees nor refutes - too small. March volume per bar was 23% lower but the surge distribution is the same (median 1.77 v 1.69, 34% below cut v 33%), so it is not a scaling artefact; a main-window month (Oct) also has the sign reversed. Most likely just noise.
+
+2. C2 - CONFIRMED
+ Yahoo bars are bar-start, same as the true file (close-change corr 0.997 at zero shift, 0.09 at +/-5 min). Volume ratio median 1.000 (5-95%: 0.998-1.006; within 2% on 98% of bars; off by >10% on 1.4%).
+ Surge rank corr 0.996 on 6,264 bars; same side of 1.386 on 99.8% (13 disagreements). On the 97 simulated coil signal bars in the overlap with a reading: same side 100%.
+ Caveat found: Yahoo's NQ=F switched from the December to the March contract on 14 Dec about 16:30 UTC (IG-minus-Yahoo basis steps from -15 to -280). Surge readings in the ~100 minutes after the switch mix two contracts (one trade, 14 Dec 17:15). C2 was verified only on Oct-Nov, before any roll.
+
+3. C3 REBUILT - NUMBERS CONFIRMED, NOT STATISTICALLY SIGNIFICANT
+ 84 rows (36 live, 48 demo), 65 distinct signal bars, 7-24 Dec: all after 20 Nov, so unseen by the cut. opened - signal_bar = 5 min on every row: signal_bar is bar START, same as Yahoo. IG signal close matches Yahoo's close best at zero shift (spread about the basis 6.9 pts v 20-24 at +/-5).
+ Headline (live preferred, 50 with a reading): below n 20 -8.0, won 50%; at/above n 30 +8.9, won 57%; gap +17.0. Thirds -12.2 / +5.6 / +13.3. Matches the claim.
+ PERMUTATION p for the gap on these 50 trades: 0.13 one-sided (about 0.26 two-sided). Welch t about 1.1.
+ dedupe: demo preferred: same picture; live only (27): -18.1 v +5.5, p 0.12; demo only (38): -2.7 v +17.1, p 0.12; per-bar average: -7.4 v +8.6, p 0.14. 'Both' gives p 0.04 but that is double counting:
+   the 19 bars traded on both accounts are the same trade (same side 19/19, pts correlation 0.99, mean difference 3.7 pts). Dedupe is fair. Demo and live are not independent evidence.
+ alignment, reported honestly: shift 0 (the correct one): gap +17.0.   Yahoo bar 5 min later: gap -7.5 (reversed).   5 min earlier: gap +10.8.
+ bar BEFORE the signal bar (information available a bar earlier): below n 38 +0.6, at/above n 11 +12.4, gap +11.8, p 0.25 - same direction, weaker, only 11 pass.
+ other cuts on the 50: 1.2 -> -15.2 v +7.6; 1.3 -> -12.2 v +9.6; 1.5 -> -0.3 v +4.4; 1.75 -> -2.3 v +8.8.
+ the 15 without a reading: 10 lack 20 consecutive prior bars (signal in the first 100 min after the 22:00-23:00 UTC break or a data gap), 5 bars are absent from Yahoo. They made -3.9 a trade (n 15, 53% won); 9 of the 15 are live trades;
+   they cluster at 23:00 and 05:00-07:00 UTC, hours where the read 50 have almost none. With a looser surge (previous 20 available bars) 60 are read: -7.1 (n 28) v +5.2 (n 32), gap +12.4, p 0.18.
+   So a live gate has to decide what to do in the first 100 minutes of the session; about a quarter of trades fall in the unread group.
+ 24 Dec (half-day): 3 read trades, -81 total; Yahoo has bars to 18:00 UTC; 4 of the 15 unread are that day. Leave-one-day-out gap stays +9 to +24, so no single day makes it.
+ The below-cut loss is 9 full stops out of 20 - i.e. two or three stops fewer and the gap is gone.
+
+4. PHANTOM RULE AND LATE GATE (own full re-simulation, Apr-20 Nov 2026, after IG cost)
+                                               trades  pts/trade  total   H1 /trade (total)   H2 /trade (total)   worst stretch
+ C0 control                                      758    +1.34    +1019    +0.65 (+256)        +2.08 (+763)          -916
+ gate at once, skipped frees the slot            668    +1.68    +1123    +2.51 (+853)        +0.82 (+270)         -1077
+ gate at once, PHANTOM rule                      506    +4.07    +2057    +4.21 (+1124)       +3.91 (+934)          -612
+ late control: EVERY signal entered 1 bar late   748    +2.25    +1686    +0.34 (+131)        +4.26 (+1556)        -1072
+ late control + skip if ran >25                  733    +2.70    +1978    +1.07 (+401)        +4.42 (+1577)        -1023
+ gate 1 bar late, frees slot, skip >25 (=D1)     620    +2.40    +1488    +2.60 (+816)        +2.20 (+672)          -835
+ gate 1 bar late, PHANTOM from the same time     497    +4.66    +2318    +3.88 (+1013)       +5.53 (+1305)         -541
+ same + skip real entry if ran >25               481    +5.01    +2409    +4.06 (+1032)       +6.07 (+1377)         -552
+ by month, phantom at once (n/total): Apr 75/-142, May 67/+467, Jun 59/+455, Jul 66/+343, Aug 63/+147, Sep 68/+267, Oct 63/+61, Nov 45/+458 (control: -393, +398, +222, +29, -256, +90, +323, +606).
+ by month, late phantom: Apr 73/+220, May 64/+48, Jun 58/+771, Jul 66/-27, Aug 63/+385, Sep 66/+287, Oct 61/+49, Nov 46/+584.
+ March (unseen, 83 control trades): control -0.9 (-78); phantom at once -3.2 (n 55, -177); late phantom +0.4 (n 54, +22); gate-frees-slot -4.4 (-313).
+ FINDINGS
+  a. The phantom rule at zero delay is NOT a new test. Because the paper trade follows the same path as the real one, the book's trade sequence is identical to the control's, so its result is exactly the C1 split (verified: same 506 trades). 'Better in both halves' is true but is the in-sample table restated.
+  b. C4's own numbers confirmed (free-slot 668 trades +1.7, loses to control in H2; D1 +2.4, I get 620 trades +2.40).
+  c. D1's +2.4 is not the gate. Entering EVERY signal one bar late with no volume gate makes +2.25 a trade and MORE in total (+1686 v D1's +1488); with the 25-pt skip and no gate +2.70 / +1978. The late gate in free-slot form adds nothing over simply being late. (The late-entry gain itself is unproven: se 1.9 a trade, and March says -2.5.)
+  d. Late phantom v a random gate with the same pass rate under the same rule: random averages +2.1 a trade, 95th percentile +4.2; the volume gate's +4.66 is beaten by 1.7% of random gates. In-sample, single-test p about 0.02 - before the seven-readings correction.
+  e. Mechanism worth noting: replacement trades taken right after a skipped low-volume signal are bad (free-slot form gains nothing), which is why only the 'stand aside' form works. That is a second fitted choice made after seeing the first form fail.
+
+5. VERDICT
+ (a) Fair candidate for a SILENT, LOG-ONLY overlay on demo: yes - it costs nothing, the direction held on 50 unseen trades, and it is not knife-edge on the cut. Log, for every taken signal: the surge on the signal bar, the surge on the bar before, the time the Yahoo figure actually became available, and whether a reading existed. Fix now, before more data: cut 1.386, look-back 20, phantom (stand-aside) rule, and the treatment of no-reading signals. Nothing beyond logging is justified.
+ (b) Trades needed: about 750 distinct unseen signal bars with a reading (about 250 below the cut) to see a true gap of the in-sample size (8 pts; trade sd 53) at t = 2; about 1,150 for 80% power. Roughly 9-12 months of the book. Interim rule: at 200 read trades the gap must still be at least +15 to count as t = 2; if it has fallen below about +5 by then, drop it. Demo and live fills on the same bar count once. Today there are 50.
+ (c) Artefact risks: (1) the search - one LEAD among ~5 independent readings is a 63% event by chance; (2) the phantom rule is the in-sample split restated and was adopted after the natural re-simulation failed; (3) D1's edge is the delay, not the gate; (4) the effect vanishes at look-back 40 and is non-monotonic (top decile loses; the 'mid' third carries H1, the 'high' third carries H2); (5) the Dec test is 20 v 30 trades, p 0.13, and flips sign if the Yahoo bar is read 5 minutes late - so a live feed's timestamping must be exact; (6) Yahoo's contract switch on 14 Dec and the unread first 100 minutes of each session; (7) March and October disagree.
+ Verdict: log-only on demo is fair; the gate is unproven (in-sample p ~0.05 before, ~0.1-0.3 after correcting for the search; unseen p 0.13 on 50 trades); do not gate any book until ~750 unseen read trades, with a first look at 200.

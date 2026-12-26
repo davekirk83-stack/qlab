@@ -1,0 +1,44 @@
+
+===== Apr-20 Nov 2026 (in-sample for the cut) =====
+C0 control (entry next open)                         all n 758 +1.34/tr tot  +1019 won 55% (se 1.9) | H1 n 391 +0.65/tr tot   +256 won 54% | H2 n 367 +2.08/tr tot   +763 won 55% | worst stretch   -916 | phantoms 0
+                                                     by month n/total: 04:100/-393 05:85/+398 06:101/+222 07:105/+29 08:95/-256 09:101/+90 10:104/+323 11:67/+606
+G-free: gate at once, skipped signal frees slot      all n 668 +1.68/tr tot  +1123 won 53% (se 2.1) | H1 n 340 +2.51/tr tot   +853 won 54% | H2 n 328 +0.82/tr tot   +270 won 52% | worst stretch  -1077 | phantoms 0
+                                                     by month n/total: 04:88/-174 05:77/+400 06:85/+555 07:90/+72 08:88/-127 09:90/-77 10:94/+89 11:56/+385
+G-phantom: gate at once, skipped tracked on paper    all n 506 +4.07/tr tot  +2057 won 56% (se 2.4) | H1 n 267 +4.21/tr tot  +1124 won 56% | H2 n 239 +3.91/tr tot   +934 won 56% | worst stretch   -612 | phantoms 252
+                                                     by month n/total: 04:75/-142 05:67/+467 06:59/+455 07:66/+343 08:63/+147 09:68/+267 10:63/+61 11:45/+458
+   check: phantom-rule real trades identical to control trades tagged >= cut: True
+L0 late control: ALL signals entered one bar late    all n 748 +2.25/tr tot  +1686 won 56% (se 1.9) | H1 n 383 +0.34/tr tot   +131 won 55% | H2 n 365 +4.26/tr tot  +1556 won 56% | worst stretch  -1072 | phantoms 0
+                                                     by month n/total: 04:96/+63 05:81/-12 06:102/+379 07:104/-300 08:95/-51 09:100/+212 10:103/+599 11:67/+796
+L0r late control + skip if ran >25                   all n 733 +2.70/tr tot  +1978 won 56% (se 2.0) | H1 n 376 +1.07/tr tot   +401 won 55% | H2 n 357 +4.42/tr tot  +1577 won 56% | worst stretch  -1023 | phantoms 0
+                                                     by month n/total: 04:94/+20 05:81/+49 06:100/+479 07:101/-147 08:93/-78 09:99/+263 10:101/+751 11:64/+641
+L-free: gate one bar late, frees slot, skip if ran>25 (=D1) all n 620 +2.40/tr tot  +1488 won 55% (se 2.2) | H1 n 314 +2.60/tr tot   +816 won 57% | H2 n 306 +2.20/tr tot   +672 won 53% | worst stretch   -835 | phantoms 0
+                                                     by month n/total: 04:80/+93 05:74/+154 06:77/+824 07:83/-254 08:79/+286 09:85/+127 10:89/-6 11:53/+265
+L-free without the 25-pt skip                        all n 645 +2.19/tr tot  +1411 won 56% (se 2.1) | H1 n 330 +2.51/tr tot   +829 won 57% | H2 n 315 +1.85/tr tot   +581 won 54% | worst stretch   -953 | phantoms 0
+                                                     by month n/total: 04:82/+199 05:75/+42 06:84/+855 07:89/-267 08:82/+261 09:86/-71 10:91/-36 11:56/+428
+L-phantom: gate one bar late, phantom from same time all n 497 +4.66/tr tot  +2318 won 58% (se 2.4) | H1 n 261 +3.88/tr tot  +1013 won 58% | H2 n 236 +5.53/tr tot  +1305 won 57% | worst stretch   -541 | phantoms 251
+                                                     by month n/total: 04:73/+220 05:64/+48 06:58/+771 07:66/-27 08:63/+385 09:66/+287 10:61/+49 11:46/+584
+L-phantom + skip real entry if ran >25 (slot freed)  all n 481 +5.01/tr tot  +2409 won 57% (se 2.5) | H1 n 254 +4.06/tr tot  +1032 won 57% | H2 n 227 +6.07/tr tot  +1377 won 57% | worst stretch   -552 | phantoms 254
+                                                     by month n/total: 04:72/+258 05:63/+160 06:56/+670 07:63/-56 08:60/+410 09:65/+339 10:59/+160 11:43/+468
+   placebo: random gate, same pass rate (0.71), late-phantom rule, 300 draws: mean +2.12/tr, 95th pct +4.23, share >= the real late-phantom figure printed above: see RESULT
+
+===== 8-31 Mar 2026 =====
+C0 control (entry next open)                         all n  83 -0.94/tr tot    -78 won 53% (se 5.9) | H1 n  83 -0.94/tr tot    -78 won 53% | H2 n 0 | worst stretch   -611 | phantoms 0
+                                                     by month n/total: 03:83/-78
+G-free: gate at once, skipped signal frees slot      all n  72 -4.35/tr tot   -313 won 49% (se 6.4) | H1 n  72 -4.35/tr tot   -313 won 49% | H2 n 0 | worst stretch   -587 | phantoms 0
+                                                     by month n/total: 03:71/-261 04:1/-52
+G-phantom: gate at once, skipped tracked on paper    all n  55 -3.22/tr tot   -177 won 51% (se 7.2) | H1 n  55 -3.22/tr tot   -177 won 51% | H2 n 0 | worst stretch   -439 | phantoms 28
+                                                     by month n/total: 03:55/-177
+   check: phantom-rule real trades identical to control trades tagged >= cut: True
+L0 late control: ALL signals entered one bar late    all n  83 -2.51/tr tot   -209 won 58% (se 11.7) | H1 n  83 -2.51/tr tot   -209 won 58% | H2 n 0 | worst stretch  -1039 | phantoms 0
+                                                     by month n/total: 03:83/-209
+L0r late control + skip if ran >25                   all n  82 -4.43/tr tot   -363 won 56% (se 11.8) | H1 n  82 -4.43/tr tot   -363 won 56% | H2 n 0 | worst stretch  -1091 | phantoms 0
+                                                     by month n/total: 03:82/-363
+L-free: gate one bar late, frees slot, skip if ran>25 (=D1) all n  69 -1.90/tr tot   -131 won 49% (se 6.7) | H1 n  69 -1.90/tr tot   -131 won 49% | H2 n 0 | worst stretch   -372 | phantoms 0
+                                                     by month n/total: 03:69/-131
+L-free without the 25-pt skip                        all n  71 -1.13/tr tot    -80 won 51% (se 6.5) | H1 n  71 -1.13/tr tot    -80 won 51% | H2 n 0 | worst stretch   -372 | phantoms 0
+                                                     by month n/total: 03:71/-80
+L-phantom: gate one bar late, phantom from same time all n  54 +0.41/tr tot    +22 won 54% (se 7.2) | H1 n  54 +0.41/tr tot    +22 won 54% | H2 n 0 | worst stretch   -370 | phantoms 29
+                                                     by month n/total: 03:54/+22
+L-phantom + skip real entry if ran >25 (slot freed)  all n  53 +0.06/tr tot     +3 won 53% (se 7.3) | H1 n  53 +0.06/tr tot     +3 won 53% | H2 n 0 | worst stretch   -370 | phantoms 29
+                                                     by month n/total: 03:53/+3
+   placebo: random gate, same pass rate (0.70), late-phantom rule, 300 draws: mean -2.56/tr, 95th pct +10.69, share >= the real late-phantom figure printed above: see RESULT

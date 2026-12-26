@@ -14,13 +14,13 @@ def P(*a):
     s = " ".join(str(x) for x in a); print(s); out.append(s)
 def study(D, crypto, H, BIG, gap, splits, minn, label):
     C = pd.DataFrame({k: d.close for k, d in D.items()}); Hh = pd.DataFrame({k: d.high for k, d in D.items()}); Ll = pd.DataFrame({k: d.low for k, d in D.items()})
-    fwd = C.shift(-H) / C - 1; mx = Hh[::-1].rolling(H).max()[::-1].shift(-1) / C - 1; mn = Ll[::-1].rolling(H).min()[::-1].shift(-1) / C - 1
+    fwd = C.shift(-H) / C - 1; mx = Hh[::-1].rolling(H, min_periods=1).max()[::-1].shift(-1) / C - 1; mn = Ll[::-1].rolling(H, min_periods=1).min()[::-1].shift(-1) / C - 1   # min_periods: a holiday gap in one market no longer blanks the window (plumbing fix)
     FL = {k: MF.flags(d, crypto) for k, d in D.items()}; M = pd.DataFrame({k: f.mom for k, f in FL.items()}); A = pd.DataFrame({k: f.above200 for k, f in FL.items()}).reindex(C.index).fillna(False).astype(bool)
     U4, D4 = MF.add_rank_flags(M.reindex(C.index), A); first = pd.Series(C.index, index=C.index).groupby(C.index.to_period("M")).transform("min") == C.index
     E = {f: pd.DataFrame({k: FL[k][f] for k in D}).reindex(C.index).fillna(False).astype(bool) for f in ("U1", "U2", "U3", "D1", "D2", "D3")}; E["U4"] = U4 & first.values[:, None]; E["D4"] = D4 & first.values[:, None]
     hist = C.notna().cumsum() >= 252; rows = []
     def rates(mask):
-        x = fwd.where(mask).stack(); a = mx.where(mask).stack(); b = mn.where(mask).stack()
+        mv = mask.values & fwd.notna().values; x = pd.Series(fwd.values[mv]); a = pd.Series(mx.values[mv]); b = pd.Series(mn.values[mv])   # plumbing fix after the first run (stack kept the empty cells, so every rate was diluted); no rule changed
         return dict(n=len(x), up=(x >= BIG).mean(), dn=(x <= -BIG).mean(), med=x.median(), tup=(a >= BIG).mean(), tdn=(b <= -BIG).mean())
     P(f"\n===== {label}: {C.shape[1]} symbols, {C.index[0].date()} to {C.index[-1].date()}; window {H} days, major = {int(BIG * 100)}% =====")
     P("flag                      period      events  major up  major down  median   touched +big  touched -big   x base (own side)")
