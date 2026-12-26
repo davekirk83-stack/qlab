@@ -1,0 +1,95 @@
+CHECKER 478 - Russell 2000 on the demo daily books (IG_RUSSELL switch) - 26 Dec 2026
+Change checked: uncommitted diff of src/ig_daily_books.py (= runs/research/add_rule/russell_runner.patch)
+
+VERDICT: NOT READY AS WRITTEN. One real defect: the RSI4L "below 25 on the Russell" threshold is never applied.
+Live is untouched. With a 3-line fix (proposed_fix.diff, tested here) it is fine to switch on for DEMO.
+
+DEFECT 1 (must fix) - RSI4L on RUT trades at RSI(4) < 35, not < 25
+  entries(d, name) is called as entries(d, bk): 'name' is the BOOK name ("RSI4L"), never the market. So
+  `25.0 if name == "RUT" else ...` is always the else branch. Shown three ways:
+   - th_check.py: on data_daily/RUT 2019-26 the runner flags 237 RSI4L days = up & r4<35 (237), not up & r4<25 (102).
+   - /home/claude/demo_rut.json: of the 83 RSI4L RUT rows, 63 were entered on a signal RSI(4) between 25 and 35.
+   - 83 rows equals the research BASE R0 count for 2019-26 (83); R1 has 44.
+  So the claimed "RSI4L 83 rows +0.50%" is the untested-as-better base rule, not R1.
+  Fix (proposed_fix.diff): def entries(d, name, mkt=None); threshold `25.0 if mkt == "RUT" else float(env IG_RSI4L_TH, 35)`;
+  the job_open call becomes entries(d, bk, name). Tested on a copy outside src (demo, switch on, 2023-01-02..2026-12-24):
+  highest signal RSI(4) of any RUT RSI4L entry 24.6; RUT RSI4L 25 rows mean +0.99% gross (as patched: 51 rows +0.61%),
+  RSI4L+ 5 rows +0.65%; 0 job failures; RUT traded only by IBS, IBS+, RSI4L, RSI4L+.
+  Consequence to know: R1 is only about 6 RSI4L trades a year on the Russell and about 1 add a year.
+
+1. LIVE SAFETY - PASS
+  - RUT_ON = MODE != "live" and IG_RUSSELL == "1": false in live, so MKT, LOCAL, BOOKS are not touched.
+  - IBS_TH(name) returns 0.20 for every name except "RUT" (checked for all six: US500, NQ, WALLST, GOLD, DAX, FTSE); 0.20 == 0.2.
+  - RSI4L expression: for every existing call it is float(os.environ.get("IG_RSI4L_TH", "35")), exactly as before (override kept).
+  - Given evidence: /home/claude/live_rut.json and live_fix.json are byte-identical (orders 1417, ledger, open_at_end 3, stops 97, fails 0).
+  - My own rerun, live mode, IG_RUSSELL=1 and IG_ADD_RULE=1 exported, 2023-01-02..2026-12-24, HEAD file (git show) v patched file:
+    byte-identical output (743 orders, 750 ledger rows, 51 stops, 0 fails).
+  - Fixed file (proposed_fix.diff applied to a copy) v HEAD, live, 2025-01-02..2026-12-24: byte-identical (350 orders, 356 rows, 24 stops, 0 fails).
+  - No workflow sets IG_RUSSELL yet; ig-daily-live.yml does not pass it, and the code would ignore it anyway.
+
+2. DEMO, SWITCH OFF - PASS
+  Logic: same two expressions as above. Replay demo (IG_ADD_RULE=1, IG_RUSSELL unset) 2025-01-02..2026-12-24, HEAD v patched:
+  byte-identical (765 orders, 764 ledger rows, 40 stops, 0 fails).
+
+3. DEMO, SWITCH ON - walk-through
+  - No book iterates all of MKT to trade. job_open / job_close loop over MKT but every entry is gated by `name in BOOKS[bk]`
+    (RSI4, RSI4D, TPS, TOM, SANTA, HALLO, TPSS, LBS, INS, BBD, S3, CON, TT, ONF all exclude RUT). Replay: only IBS, IBS+, RSI4L, RSI4L+ rows on RUT.
+  - group "us": handled by us_open / us_close. job_close sort key (NQ first) fine. job_eu_open, gold jobs: fixed names, unaffected.
+  - Not in IDX: no gamma halving, not in the 6% equity-index risk cap (risk passed, never summed), add legs pass risk=None.
+    Not in US_IDX: can be held alongside an NQ/US500 IBS or RSI4L trade = the same US dip twice on demo, outside the cap. Deliberate, but
+    it does use the shared 5x exposure cap and the shared sub-book: 9-10 trades in other markets differ between the two 2019-26 replays.
+  - History: yahoo() asks for 3 years (about 750 bars) so the 200-day and ATR exist on run one. NOT tested here (no yfinance in this
+    sandbox); data_daily/RUT.csv has 6,786 bars to 24 Dec 2026. patch_stale and today_bar are generic (use MKT[name][1]).
+  - IG minimum 0.04: size_for places max(0.04, intended) and counts the result at the intended stake, so no rejection; stops are
+    3-5 ATR (100-200 points) against a 1-point minimum. On a £500 book the intended stake is about 0.025, so the demo places 0.04
+    and scales the result by about 0.6. The half-out needs 0.08 placed, so early on RUT IBS trades are held whole (existing rule, doc 346).
+  - Add rule: applies to RUT (IBS day 2, RSI4L day 3). Two points: (a) the research did NOT find the add better on the Russell
+    (I10 '-', worst year -35.7; R5 fails the guard), and (b) RUT adds land in the same IBS+/RSI4L+ ledger labels as the registered
+    doc 473 test (30 adds / -12% stop) and are outside the index risk cap that REGISTERED.txt item 3 says adds count in.
+    Judge the registered test with market != RUT, or say so in REGISTERED.txt.
+  - Cosmetic: a whitespace-only line was left inside the entries() dict (line 111).
+
+4. NUMBERS - reproduced from the JSON ledgers (rut_numbers.py, rut_rows.csv)
+  demo total £1,684.08 -> £2,126.00; RUT £329.81; other markets £1,796.19 (+£112).
+  The +£112 is the bigger shared book sizing later trades (3,141 of about 3,150 non-RUT trades are the same trades, scaled up),
+  plus a handful of trades changed by the shared exposure cap. It is not extra edge.
+  RUT rows, gross at mid:      n    mean    after 1.0-pt spread + 0.025%/night    t (net)
+    IBS  (incl 66 half-outs)  281  +0.29%   +0.14%  (4.0 nights)                  1.0
+    IBS+                       95  +0.56%   +0.43%  (3.2 nights)                  1.8
+    RSI4L (really RSI4<35)     83  +0.50%   +0.27%  (7.0 nights)                  1.0
+    RSI4L+                     29  +0.33%   +0.17%  (4.5 nights)                  0.4
+    all 488 rows                   +0.38%   +0.22%                                2.1
+  Spread 1.0 point = 0.05% of the average entry over 2019-26 (0.037% at 2,700). In money: £330 gross, about £160 of cost, about £170 net.
+  RUT by year (gross £): 2019 5, 2020 15, 2021 17, 2022 23, 2023 16, 2024 68, 2025 87, 2026 98 - most of it is late, on a bigger book.
+  Worst row -16.1%: IBS bought at the close of 9 Mar 2020 at 1,313.44, 5 ATR stop 1,101.54 (212 points: ATR was about 42 in the
+  crash). 13 Mar low 1,109.4 missed it; 16 Mar opened 1,175.0 (above the stop - not a gap) and fell to 1,035.2, so it is booked
+  at the stop. Add leg bought 11 Mar at 1,264.30, same stop, -12.9%. Together £10.71 = about 2% of the book, as sized. The replay
+  assumes no slippage at the stop on a -12% day.
+
+5. RESEARCH (src/research/russell_improve.py) - no look-ahead found; demo candidate only
+  - IBS: signal and entry at close i, stop from ATR at i, next-day checks in order gap -> stop -> exit at close. RSI4L: signal close i,
+    entry open i+1, exit at the open after RSI(4) > 55, stop from ATR at i. Costs 0.04% + 0.025% a calendar night. Sound.
+  - Small differences from the runner: no half-out, no US-500-below-200-day sit-out for RSI4L, no same-bar re-entry; add-leg nights
+    approximated in calendar days. None changes the verdicts.
+  - 17 variants at t 2.4 (p about 0.016) is about a 1-in-4 chance of at least one such pass by luck. What lifts I1 above that is the
+    guard (S&P + Nasdaq +0.29% -> +0.45%) and a sensible dose-response. Against: at the 15:40 dealing price I1 is +0.39% with t 1.6,
+    and 2021 and 2024 lose. R1 rests on 106 trades. Correct label: demo test, not evidence for live.
+
+APPROVE to commit and switch on for DEMO: no - apply proposed_fix.diff first (RSI4L threshold on RUT), then yes.
+
+ADDENDUM 22:05 - the file changed while this check was running
+  At 22:00:47 src/ig_daily_books.py was rewritten by another process (md5 c0397d984202...). Everything above describes the
+  version in russell_runner.patch (as it stood at 21:47). The new on-disk version already contains the same fix as
+  proposed_fix.diff (entries(d, name, mkt=None), both call sites pass the market) AND switches the add rule off on RUT
+  (`ADD_RULE and name != "RUT"` in both places), which answers point 3's add-rule concern. Checked on the new version:
+   - th_check.py: entries(d, "RSI4L", "RUT") flags 102 days = up & r4<25. IBS_TH unchanged.
+   - live, IG_RUSSELL=1 and IG_ADD_RULE=1, 2025-01-02..2026-12-24: byte-identical to HEAD (350 orders, 356 rows).
+   - demo, switch off, IG_ADD_RULE=1, 2025-01-02..2026-12-24: byte-identical to HEAD (765 orders, 764 rows).
+   - NOT replayed here: demo with the switch on for the new version. My fixed copy (same threshold fix, adds still on RUT)
+     ran 2023-26 clean: RUT IBS 109 rows +0.44%, RSI4L 25 rows +0.99% gross, 0 failures. With adds off on RUT the IBS+/RSI4L+
+     RUT rows disappear and the parent rows are unchanged, apart from second-order book-size effects.
+  Still to do before commit: (1) regenerate runs/research/add_rule/russell_runner.patch - it no longer matches the working tree;
+  (2) rerun the 2019-26 demo replay on the new version and restate the claimed numbers - the "RSI4L 83 rows +0.50%, RSI4L+ 29,
+  IBS+ 95, RUT about £330" figures belong to the old code (RSI4<35 and adds on); (3) the header comment / doc should say adds are off on RUT.
+
+APPROVE (version on disk at 22:00:47, md5 c0397d98): yes for DEMO, once the patch file and the quoted numbers are regenerated from it.

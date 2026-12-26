@@ -1,0 +1,12 @@
+90c90
+< def entries(d, name):
+---
+> def entries(d, name, mkt=None):
+110c110
+<     return {"RSI4": up & (d.r4 < th4), "RSI4D": (d.close < d.ma200) & (d.r4 < 25), "RSI4L": up & (d.r4 < (25.0 if name == "RUT" else float(os.environ.get("IG_RSI4L_TH", "35")))),   # Russell: RSI(4) below 25 (russell_improve.py R1)
+---
+>     return {"RSI4": up & (d.r4 < th4), "RSI4D": (d.close < d.ma200) & (d.r4 < 25), "RSI4L": up & (d.r4 < (25.0 if mkt == "RUT" else float(os.environ.get("IG_RSI4L_TH", "35")))),   # Russell: RSI(4) below 25 (russell_improve.py R1)
+643c643
+<                 if not bool(entries(d, bk).iloc[-1]): continue
+---
+>                 if not bool(entries(d, bk, name).iloc[-1]): continue

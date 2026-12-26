@@ -14,4 +14,5 @@ Replay of this exact code, demo mode, 2019-2026, fills at mid (no spread, no fin
   IBS+   71 adds, +0.65% each, 77% won, worst -4.1%;  RSI4L+ 51 adds, +0.46% each, 67% won, worst -3.5%.
   (before the index-risk cap was applied to adds: 90 and 72 adds, +0.65% and +0.63%.)
 Live identity: replay of the live rules 2019-2026 with this code and IG_ADD_RULE=1 exported is identical (orders, ledger, open positions) to the committed version before the change.
+Russell (doc 477): adds are OFF on market RUT; this test covers the six original markets only.
 Known and accepted: on the real demo an index add is halved when dealer gamma is negative (as any dip-book entry is); an add is tried once only.

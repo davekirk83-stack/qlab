@@ -1,0 +1,13 @@
+RUSSELL 2000 ON THE DEMO DAILY BOOKS - registered demo test (doc 477, 26 Dec 2026; DK: "try to find targeted ways to make the Russell trades more profitable")
+Switch: IG_RUSSELL=1 in .github/workflows/ig-daily.yml (demo). In live mode the runner ignores it (RUT_ON = MODE != "live" and ...).
+Market: US Russell 2000, IG epic IX.D.RUSSELL.DAILY.IP (confirmed on the demo login 26 Dec: spread 1.0 point at about 2,700, minimum 0.04 a point).
+IBS on the Russell: buy the close when it is in the bottom 10% of the day's range (the other markets stay at 20%); exits and 5 ATR stop as the IBS book.
+RSI4L on the Russell: above the 200-day and RSI(4) below 25 (the other markets stay at 35); exits and 3 ATR stop as the RSI4L book.
+No adds on the Russell (the add did not test better there; the doc 473 add test stays clean). Not in the one-US-index rule or the index risk cap (demo measurement).
+Why these two: src/research/russell_improve.py, 17 one-change variants, 2010-26 after cost. Base IBS +0.16% a trade (t 1.5) -> bottom 10% +0.30% (t 2.4), better per trade
+and per year in both halves, worst year -4.8% v -12.9%; at the 15:40 dealing price 2020-26 +0.39% v +0.10%. Base RSI4L +0.23% (t 1.4) -> below 25 +0.60% (t 2.4), both halves.
+Both also improve the same rule on the S&P 500 + US Tech 100 taken together (the guard). Checker 478: no look-ahead; 17 tried at t 2.4 is about a 1-in-4 chance of a
+lucky pass, so this is a demo test, not evidence for live.
+Replay of this exact code, demo mode, 2019-26, fills at mid: IBS 281 ledger rows (half-outs counted) +0.29% gross / +0.14% after spread and financing;
+RSI4L 44 trades +0.88% / +0.65%. Live rules replay identical with the switch exported; demo with the switch off identical to before.
+JUDGED at 40 Russell trades or 12 months: PASS = net of cost positive on each book and fills within 0.10% of the model price. Promotion is DK's decision.

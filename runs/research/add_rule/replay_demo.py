@@ -21,7 +21,7 @@ H = {n: m.local(n) for n in m.MKT}
 CLOCK = {"d": dt.date.fromisoformat(start)}
 m.utcnow = lambda: dt.datetime.combine(CLOCK["d"], dt.time(15, 0), tzinfo=dt.timezone.utc)
 m.gex_negative = lambda: False
-MINSZ = {"US500": 0.01, "NQ": 0.01, "WALLST": 0.01, "GOLD": 0.01, "DAX": 0.01, "FTSE": 0.01}   # the live account has dealt 0.01 on each of these
+MINSZ = {"RUT": 0.04, "US500": 0.01, "NQ": 0.01, "WALLST": 0.01, "GOLD": 0.01, "DAX": 0.01, "FTSE": 0.01}   # the live account has dealt 0.01 on each of these
 EPIC2NAME = {v[1]: k for k, v in m.MKT.items()}
 ORDERS = []
 

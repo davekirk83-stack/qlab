@@ -1,0 +1,85 @@
+diff --git a/src/ig_daily_books.py b/src/ig_daily_books.py
+index 47df15d8..a1050d19 100644
+--- a/src/ig_daily_books.py
++++ b/src/ig_daily_books.py
+@@ -53,6 +53,9 @@ MKT = {   # name: (yahoo ticker, IG spread-bet epic, group)
+     "FTSE":   ("^FTSE", "IX.D.FTSE.DAILY.IP", "eu"),
+ }
+ LOCAL = {"US500": "SPX", "NQ": "NDX", "WALLST": "DJI", "GOLD": "GOLD", "DAX": "DAX", "FTSE": "FTSE"}   # data_daily/ names (offline check)
++RUT_ON = MODE != "live" and os.environ.get("IG_RUSSELL") == "1"   # doc 477 (26 Dec): DEMO ONLY - the US Russell 2000 for the IBS and RSI4L books, with the deeper entries that tested better there
++if RUT_ON: MKT["RUT"] = ("^RUT", "IX.D.RUSSELL.DAILY.IP", "us"); LOCAL["RUT"] = "RUT"   # epic confirmed on the demo login 26 Dec (runs/ig_scan/find_2026-12-26_2134.json): spread 1.0, minimum 0.04 a point
++IBS_TH = lambda name: 0.10 if name == "RUT" else 0.20   # Russell: bottom 10% of the day's range (russell_improve.py I1: +0.30% a trade v +0.16%, both halves)
+ IDX = ["US500", "NQ", "WALLST", "DAX", "FTSE"]
+ US_IDX = {"US500", "NQ", "WALLST"}   # move almost in step: one of them at a time (doc 254)
+ BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"],
+@@ -67,6 +70,7 @@ BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"],
+          "TT": ["NQ", "US500"] + ([] if LIVE else ["WALLST", "DAX", "FTSE"]),    # DEMO ONLY extra markets (doc 411/416, 22 Dec): Turnaround Tuesday on these three only while the index is below its own 200-day (all 16 indices 2000-26: +25bp a trade below, +0bp above). TT = Turnaround Tuesday alone (docs 306, 337: the distinct part of the Connors stack; NQ 2016-26 +5.0%/yr, DD -8.7%): on demo; LIVE on US 500 only at minimum stake from 10 Dec (doc 369/371, config book_markets)
+          "CON": ["NQ", "US500"],   # CON = Connors stack, one position while any of five published dip sleeves is on (docs 313, 337): on demo; LIVE on US 500 only at minimum stake from 10 Dec (doc 369/371)
+          "S3": IDX}   # S3 = RSI(2) pullback in DK v2's context (docs 279-281, DK 27 Nov "creation mode"): DEMO ONLY until the promotion rule is met
++if RUT_ON: BOOKS["IBS"] = BOOKS["IBS"] + ["RUT"]; BOOKS["RSI4L"] = BOOKS["RSI4L"] + ["RUT"]
+ if LIVE: BOOKS = {k: v for k, v in BOOKS.items() if k in L.engines("daily")}   # live books listed in config/live_pot.json (DK-approved)
+ 
+ def utcnow(): return dt.datetime.now(dt.timezone.utc)
+@@ -83,7 +87,7 @@ def add_ind(d):
+     d["atr"] = tr.rolling(20).mean(); d["ma200"] = d.close.rolling(200).mean(); d["ma5"] = d.close.rolling(5).mean(); d["r2"] = rsi(d.close, 2); d["r4"] = rsi(d.close, 4)
+     return d
+ 
+-def entries(d, name):
++def entries(d, name, mkt=None):
+     """Entry flags for every bar (used live on the last bar, and offline to check against the backtests)."""
+     t = d.index; up = d.close > d.ma200
+     bme = pd.Series(t == (t + pd.offsets.BMonthEnd(0)), index=t); bqe = pd.Series(t == (t + pd.offsets.BQuarterEnd(0)), index=t)
+@@ -103,7 +107,7 @@ def entries(d, name):
+     th4 = float(os.environ.get("IG_RSI4_TH", "25"))   # DK 15 Nov 08:19: run BOTH — RSI4 (< 25) and RSI4L (< 35) side by side (10y: £87/yr vs £35)
+     tht = float(os.environ.get("IG_TPS_TH", "30" if os.environ.get("IG_DAILY_LOOSE") == "1" else "25"))
+     two = os.environ.get("IG_TPS_CLOSES", "1" if os.environ.get("IG_DAILY_LOOSE") == "1" else "2") == "2"
+-    return {"RSI4": up & (d.r4 < th4), "RSI4D": (d.close < d.ma200) & (d.r4 < 25), "RSI4L": up & (d.r4 < float(os.environ.get("IG_RSI4L_TH", "35"))),
++    return {"RSI4": up & (d.r4 < th4), "RSI4D": (d.close < d.ma200) & (d.r4 < 25), "RSI4L": up & (d.r4 < (25.0 if mkt == "RUT" else float(os.environ.get("IG_RSI4L_TH", "35")))),   # Russell (mkt, demo only): RSI(4) below 25 (russell_improve.py R1; checker 478: name here is the BOOK, the market comes in as mkt)
+             "TPS": up & (d.r2 < tht) & ((d.r2.shift(1) < tht) if two else True),
+             "TOM": bme, "SANTA": santa,
+             "HALLO": bme & pd.Series(np.isin(nxt, [11, 12, 1, 2, 3, 4]), index=t)}[name]
+@@ -404,14 +408,14 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
+                 log(f"HALF OUT IBS {name} first up close: {half}/pt {p['entry_ig']} -> {float(lvl):.1f} = £{pnl:+.2f}; {p['size']}/pt left (book £{s['eq']:.2f})")
+             # 4 Dec (doc 346): a stake too small to halve is HELD for the usual exit. Selling it all at the first up close (the earlier code) is a different,
+             # weaker rule: US 500 2020-26 +0.15% a trade against +0.25% (src/research/ibs_live_form.py).
+-        if ADD_RULE and p in s["pos"] and p["days"] == 2 and not p.get("is_add") and not p.get("add_done") and mid < p["entry_ig"]: _adds.append(p)
++        if ADD_RULE and name != "RUT" and p in s["pos"] and p["days"] == 2 and not p.get("is_add") and not p.get("add_done") and mid < p["entry_ig"]: _adds.append(p)
+     for p in _adds:   # the add: the stake still held, same stop, same entry date so it leaves with the position; never halved
+         p["add_done"] = True   # checker 473 fix A: flag BEFORE the order - open_pos writes the state file, so a rerun of this job cannot add twice
+         q = open_pos(ig, s, "IBS", name, epic, p["size"], mid, k, stop_level=p["stop_ig"], want=p.get("want", p["size"]), risk=(p.get("want", p["size"]) * max(mid - p["stop_ig"], 0.0) if name in IDX else None), extra={"entered": p["entered"], "is_add": True, "half": True})
+         if q: log(f"ADD IBS {name}: day 2, {mid:.1f} below entry {p['entry_ig']:.1f} - one more {p['size']}/pt (demo test, doc 473)")
+         else: p.pop("add_done", None)
+-    log(f"IBS {name}: IBS {ibs:.2f} -> {'ENTRY' if ibs < 0.2 else 'no entry'}")
+-    if ibs >= 0.2 or any(q["book"] == "IBS" and q["market"] == name for q in s["pos"]): return
++    log(f"IBS {name}: IBS {ibs:.2f} -> {'ENTRY' if ibs < IBS_TH(name) else 'no entry'}")
++    if ibs >= IBS_TH(name) or any(q["book"] == "IBS" and q["market"] == name for q in s["pos"]): return
+     atr_ig = b.atr / k
+     if LIVE:
+         mn = ig.min_size(epic); stp5 = round(5 * atr_ig, 1); cap = float(L.C.get("max_risk_at_min_stake", RISK)); ex = L.C.get("ibs_exception", {})
+@@ -506,7 +510,7 @@ def job_close(ig, s, group, hist_fn):
+                 if p["days"] >= MAXD[p["book"]]: close_pos(ig, s, p, mid, f"{p['days']} days", day.date())
+             for bk in CLOSE_BOOKS:
+                 if bk not in BOOKS or name not in BOOKS[bk] or any(q["book"] == bk and q["market"] == name for q in s["pos"]): continue
+-                if not bool(entries(d, bk).iloc[-1]): continue
++                if not bool(entries(d, bk, name).iloc[-1]): continue
+                 f_ = fit(s, round(STOP_ATR[bk] * atr_ig, 1), atr_ig, ig.min_size(epic), name)
+                 if f_: sz, w, stop_pts = f_; open_pos(ig, s, bk, name, epic, sz, mid, k, stop_pts=stop_pts, want=w, risk=w * stop_pts)
+             if "S3" in BOOKS and name in BOOKS["S3"]:   # same bar, same market (never a stale d)
+@@ -575,7 +579,7 @@ def job_open(ig, s, group, hist_fn):
+                 if p["book"] == "INS" and p.get("be") and mid >= p["entry_ig"]: why = "back to breakeven"
+                 if why is None and p["days"] >= MAXD[p["book"]]: why = f"{p['days']} days"
+                 if why: close_pos(ig, s, p, mid, why, day.date())
+-                elif ADD_RULE and p["book"] == "RSI4L" and p["days"] == 4 and not p.get("is_add") and not p.get("add_done") and mid - float(snap.get("netChange") or 0) < p["entry_ig"]:
++                elif ADD_RULE and name != "RUT" and p["book"] == "RSI4L" and p["days"] == 4 and not p.get("is_add") and not p.get("add_done") and mid - float(snap.get("netChange") or 0) < p["entry_ig"]:
+                     # the open after the close of day 3 (entry day = day 0), THAT CLOSE below entry (IG's own previous close = mid - netChange; checker 473 fix B: b.close / k is only this morning's mid),
+                     # RSI(4) not above 55 (else it would have exited): one equal unit, same stop, same entry date so it leaves with the position. Counts inside the index risk cap (fix C).
+                     pc_ = mid - float(snap.get("netChange") or 0); p["add_done"] = True   # fix A: flag before the order (open_pos saves the state)
+@@ -635,7 +639,7 @@ def job_open(ig, s, group, hist_fn):
+             for bk in OPEN_BOOKS:
+                 if bear and bk != "RSI4D": continue   # the long dip books sit out while the US 500 is below its 200-day; RSI4D (demo) exists to trade exactly then (doc 414)
+                 if bk not in BOOKS or name not in BOOKS[bk] or any(q["book"] == bk and q["market"] == name for q in s["pos"]): continue
+-                if not bool(entries(d, bk).iloc[-1]): continue
++                if not bool(entries(d, bk, name).iloc[-1]): continue
+                 mn = ig.min_size(epic)
+                 if bk == "TPS":   # whole ladder (1+2+3+4 = 10 units) loses 2% of the book at the 15% kill
+                     unitw = TPS_RISK * size_eq(s) / (sum(range(1, TPS_RUNGS + 1)) * 0.15 * mid); unit = max(mn, math.floor(unitw * 100) / 100)
