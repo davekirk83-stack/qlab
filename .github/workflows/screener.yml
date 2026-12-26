@@ -2,6 +2,12 @@ name: screener
 # doc 279: cross-asset setup screener — DATA + PAPER ONLY (no orders, no trading API calls). Alpaca market data + Binance public data.
 on:
   schedule:
+    # 26 Dec (doc 476): GitHub fired these 3-4 hours late all December, after the pre-close window, so the US page had not been written since 3 Dec.
+    # Now the US job starts early and WAITS for 15:40 New York (as the IG daily jobs do); whichever start arrives first writes the page, later ones see it and stop.
+    - cron: "40 15 * * 1-5"
+    - cron: "40 16 * * 1-5"
+    - cron: "40 17 * * 1-5"
+    - cron: "40 18 * * 1-5"
     - cron: "40 19 * * 1-5"   # 20 min before the NYSE close in US summer time (script checks the New York clock)
     - cron: "40 20 * * 1-5"   # 20 min before the NYSE close in US winter time
     - cron: "20 23 * * *"     # crypto, ~40 min before the UTC daily close (GitHub can fire late; script handles late runs)
@@ -13,7 +19,7 @@ permissions: { contents: write }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +30,14 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "${{ github.event.schedule }}" = "20 23 * * *" ]; then export MODE=crypto; else export MODE=us; fi
           else export MODE="${{ github.event.inputs.mode }}"; export FORCE="${{ github.event.inputs.force }}"; fi
+          if [ "$MODE" = "us" ] && [ "$FORCE" != "1" ]; then
+            TODAY=$(TZ=America/New_York date +%F)
+            if head -1 runs/screener/latest_us.md 2>/dev/null | grep -q "$(date -u +%F)"; then echo "US page already written today - stop"; exit 0; fi
+            WAIT=$(( $(TZ=America/New_York date -d "$TODAY 15:40" +%s) - $(date +%s) ))
+            if [ "$WAIT" -gt 18000 ]; then echo "more than 5 hours early - stop"; exit 0; fi
+            if [ "$WAIT" -gt 0 ]; then echo "waiting $WAIT s for 15:40 New York"; sleep "$WAIT"; git pull -q --rebase origin main || true
+              if head -1 runs/screener/latest_us.md 2>/dev/null | grep -q "$(date -u +%F)"; then echo "US page written while waiting - stop"; exit 0; fi; fi
+          fi
           python src/screener.py
         env:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
