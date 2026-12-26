@@ -1,0 +1,28 @@
+union index days 5656 per year 257.1 ; holes (share started, no price that day): 2.15% of cells
+own trading days inside 63 union rows: mean 61.65, min 0, 5th pct 60
+share-days with a price whose union-row forward is blank because row t+63 is a hole: 2.07%
+first union day of month: months where under half of US shares have a price: 10 of 264 ; same for UK shares: 13
+(7) volx on the union calendar (first 120 shares): non-blank on 0.26% of share-days; with min_periods (20->15, 250->200) it would be 98.1%
+
+(8) CRYPTO U2 trend turn up: n 47 rose 30%+ 23.4% fell 30%+ 0.0%; base 12.1% / 5.9% (n 20916)
+  events by coin: {'LTCUSDT': 11, 'AVAXUSDT': 6, 'ADAUSDT': 5, 'LINKUSDT': 5, 'BNBUSDT': 4, 'DOGEUSDT': 4, 'ETHUSDT': 4, 'SOLUSDT': 4, 'BTCUSDT': 2, 'XRPUSDT': 2}
+  distinct calendar months: 16 ; the 11 winners fall in months: {'2024-11': 4, '2026-09': 2, '2025-07': 2, '2023-11': 1, '2021-10': 1, '2026-08': 1}
+  by period: 2021-23 n 20 up 10%; 2024-26 n 27 up 33%
+  market episodes (events more than 15 days apart): 14
+        start   n  win       med
+cl                              
+0  2021-10-15   1    1  0.472664
+1  2022-09-22   1    0 -0.042413
+2  2022-10-28   6    0  0.034764
+3  2023-01-12   4    0  0.089365
+4  2023-02-20   1    0 -0.185881
+5  2023-04-11   1    0 -0.123310
+6  2023-11-01   4    1  0.112957
+7  2023-12-08   1    0 -0.182177
+8  2023-12-27   1    0 -0.118390
+9  2024-02-08   1    0  0.287335
+10 2024-10-19   6    4  0.865574
+11 2025-06-09   1    0  0.033063
+12 2025-07-02   5    2  0.173181
+13 2026-08-13  14    3  0.163042
+  binomial p (treating 47 as independent, which they are not): 0.022; zero falls of 30% when base is 5.9%: chance 0.06

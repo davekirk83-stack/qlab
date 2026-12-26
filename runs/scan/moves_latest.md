@@ -1,60 +1,55 @@
-# Big-move scanner, 2026-12-26 20:58 UTC
+# Big-move scanner, 2026-12-26 21:49 UTC
 
-Where a large move is more likely than usual, from price and volume alone. Each flag carries its own past record; several point to a big move in either direction rather than one way. Shares: today's list only, so past rates are flattered. Data only. Not a recommendation.
+Where a large move over the next three months is more likely than usual. It does not say which way unless a line below says so. Odds are from 2006-26 on today's share list (companies that failed are missing, so falls are understated). Data only. Not a recommendation.
 
 ## Shares: 603 scanned, prices to 2026-12-24
 
-Base rate over any three months: up 20% or more 11% of the time, down 20% or more 5%.
+The average share rises 20% or more in three months about 11% of the time and falls 20% or more about 5%.
 
-### thrust off the low (U3): 10 names
-After this flag in the past (1999 cases): up 20%+ 23%, down 20%+ 13%, middle case +4%. Record points to: **a big move either way**.
+### The most volatile tenth (60 shares)
+In the past: rose 20%+ about 26% of the time, fell 20%+ about 12%. A big move is likely; direction unknown.
 
-| Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
-|---|---|---|---|---|---|
-| MRO.L | 2026-12-23 | 691 | +42% | +20% | +39% |
-| SKYD | 2026-12-24 | 8.77 | +34% | -34% | -6% |
-| AKAM | 2026-12-21 | 118.6 | +34% | +33% | +6% |
-| AVGO | 2026-12-24 | 398.4 | +33% | +15% | +8% |
-| AXON | 2026-12-23 | 440.5 | +28% | -25% | -2% |
-| RDDT | 2026-12-24 | 115.3 | +26% | -49% | -21% |
-| VST | 2026-12-21 | 148.7 | +23% | -7% | +1% |
-| META | 2026-12-21 | 736.9 | +21% | +11% | +17% |
-| PSH.L | 2026-12-21 | 4,006 | +4% | -17% | +2% |
-| BBOX.L | 2026-12-21 | 148.8 | +3% | -2% | -2% |
+| Symbol | Price | 60-day volatility (a year) | 1 month | 12 months |
+|---|---|---|---|---|
+| BE | 212.4 | 118% | +39% | +132% |
+| COHR | 257.4 | 116% | +31% | +34% |
+| LITE | 632.3 | 114% | +33% | +63% |
+| SNDK | 87.46 | 112% | +19% | +186% |
+| CIEN | 267.4 | 107% | +10% | +11% |
+| MRVL | 160.6 | 101% | +23% | +83% |
+| DELL | 369.7 | 100% | +24% | +193% |
+| MU | 760.2 | 98% | +26% | +175% |
+| INTC | 57.07 | 97% | +5% | +57% |
+| AMD | 481.1 | 97% | +18% | +124% |
+| STX | 601 | 97% | +27% | +114% |
+| WDC | 359.8 | 96% | +32% | +102% |
+| FLEX | 85.31 | 94% | +27% | +34% |
+| MPWR | 1,435 | 93% | +20% | +53% |
+| TER | 220.3 | 93% | +4% | +11% |
+| APP | 505.6 | 92% | +33% | -31% |
+| NVDA | 141.8 | 90% | -5% | -25% |
+| VRT | 185.6 | 90% | +7% | +12% |
+| SMCI | 27.68 | 87% | +19% | -10% |
+| P | 140.7 | 87% | +49% | +109% |
+| MRNA | 250.9 | 86% | +14% | +677% |
+| HPE | 50.92 | 85% | +25% | +110% |
+| LRCX | 179.1 | 85% | -3% | +3% |
+| RDDT | 115.3 | 81% | +26% | -49% |
+| SKYD | 8.77 | 81% | +34% | -34% |
 
-### trend turn up (U2): 4 names
-After this flag in the past (3078 cases): up 20%+ 12%, down 20%+ 7%, middle case +3%. Record points to: **no better than the base rate**.
-
-| Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
-|---|---|---|---|---|---|
-| HII | 2026-12-21 | 322.2 | +8% | -8% | +4% |
-| MLM | 2026-12-23 | 566 | +6% | -11% | +3% |
-| PEP | 2026-12-23 | 141.9 | -0% | +3% | +2% |
-| CSGP | 2026-12-21 | 32.16 | -5% | -52% | -1% |
-
-### base breakout (U1): 3 names
-After this flag in the past (7946 cases): up 20%+ 4%, down 20%+ 2%, middle case +3%. Record points to: **no better than the base rate**.
-
-| Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
-|---|---|---|---|---|---|
-| AMT | 2026-12-18 | 204.3 | +11% | +22% | +16% |
-| LAND.L | 2026-12-18 | 729 | +6% | +18% | +13% |
-| HSX.L | 2026-12-18 | 2,074 | +5% | +46% | +15% |
-
-### leader (U4): 49 names
-After this flag in the past (10285 cases): up 20%+ 15%, down 20%+ 6%, middle case +4%. Record points to: **no better than the base rate**.
+### Breakdown to a 12-month low on heavy volume: 5 shares
+More often a rebound than a further fall: 21% rose 20%+ (15.5% for equally volatile shares); 8% fell 20%+ (10%). US shares rebound more often than UK ones.
 
 | Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
 |---|---|---|---|---|---|
-| FTNT | 2026-12-24 | 202.1 | +50% | +151% | +43% |
-| PANW | 2026-12-24 | 500.9 | +41% | +166% | +60% |
-| HPE | 2026-12-24 | 50.92 | +25% | +110% | +13% |
-| NTAP | 2026-12-24 | 206.2 | +25% | +91% | +25% |
-| CRWD | 2026-12-24 | 259.6 | +24% | +117% | +35% |
-| ... 24 more in moves_log.csv | | | | | |
+| LEN | 2026-12-21 | 63.16 | -27% | -38% | -25% |
+| NVR | 2026-12-18 | 4,857 | -19% | -34% | -21% |
+| DHI | 2026-12-18 | 131.5 | -16% | -8% | -9% |
+| GIS | 2026-12-18 | 30.93 | -15% | -29% | -10% |
+| NKE | 2026-12-18 | 33.29 | -8% | -40% | -17% |
 
-### laggard (D4): 45 names
-After this flag in the past (8417 cases): up 20%+ 18%, down 20%+ 9%, middle case +4%. Record points to: **a big move either way**.
+### Laggard (weakest tenth over 12 months, below its 200-day average): 45 shares
+About a quarter more likely to fall 20%+ than equally volatile shares: 10% against 8% on this list, probably 13-15% in truth once failed companies are counted. 18% rose 20%+.
 
 | Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
 |---|---|---|---|---|---|
@@ -83,53 +78,27 @@ After this flag in the past (8417 cases): up 20%+ 18%, down 20%+ 9%, middle case
 | FSLR | 2026-12-24 | 149.8 | +1% | -44% | -26% |
 | LII | 2026-12-24 | 356.6 | +2% | -27% | -18% |
 | ALB | 2026-12-24 | 82.71 | +2% | -43% | -37% |
-| ... 20 more in moves_log.csv | | | | | |
+| ZTS | 2026-12-24 | 84.35 | +2% | -30% | -0% |
+| XYL | 2026-12-24 | 98.51 | +2% | -28% | -10% |
+| BKNG | 2026-12-24 | 153 | +3% | -29% | -10% |
+| STJ.L | 2026-12-24 | 1,102 | +3% | -20% | -4% |
+| BSX | 2026-12-24 | 47.05 | +4% | -51% | -5% |
 
-### breakdown on volume (D2): 5 names
-After this flag in the past (6247 cases): up 20%+ 21%, down 20%+ 9%, middle case +6%. Record points to: **a big move either way**.
+_Tested and dropped (no better than equally volatile shares): thrust off the low, base breakout, 200-day crosses up or down, failed breakout, momentum leaders._
 
-| Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
-|---|---|---|---|---|---|
-| LEN | 2026-12-21 | 63.16 | -27% | -38% | -25% |
-| NVR | 2026-12-18 | 4,857 | -19% | -34% | -21% |
-| DHI | 2026-12-18 | 131.5 | -16% | -8% | -9% |
-| GIS | 2026-12-18 | 30.93 | -15% | -29% | -10% |
-| NKE | 2026-12-18 | 33.29 | -8% | -40% | -17% |
+## Crypto: 30 coins, prices to 2026-12-25
 
-### failed breakout (D3): 2 names
-After this flag in the past (2449 cases): up 20%+ 19%, down 20%+ 7%, middle case +6%. Record points to: **upside**.
+No chart flag has a usable record on crypto (30 coins back to listing, both halves tested). Shown for information: the most volatile coins and where each stands against its 200-day average.
 
-| Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
-|---|---|---|---|---|---|
-| BBOX.L | 2026-12-22 | 148.8 | +3% | -2% | -2% |
-| PSH.L | 2026-12-22 | 4,006 | +4% | -17% | +2% |
-
-### trend break down (D1): 3 names
-After this flag in the past (6891 cases): up 20%+ 11%, down 20%+ 4%, middle case +5%. Record points to: **no better than the base rate**.
-
-| Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
-|---|---|---|---|---|---|
-| IFF | 2026-12-22 | 78.81 | -8% | +21% | -0% |
-| BEN | 2026-12-21 | 31.39 | -7% | +36% | +1% |
-| PKG | 2026-12-18 | 232.9 | -6% | +15% | +1% |
-
-## Crypto: 30 scanned, prices to 2026-12-25
-
-Base rate over any 30 days: up 30% or more 12% of the time, down 30% or more 6%.
-
-### laggard (D4): 2 names
-After this flag in the past (47 cases): up 30%+ 17%, down 30%+ 2%, middle case +0%. Record points to: **no better than the base rate**.
-
-| Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
-|---|---|---|---|---|---|
-| APT | 2026-12-25 | 0.3536 | +9% | -65% | -40% |
-| DOT | 2026-12-25 | 0.561 | +10% | -58% | -36% |
-
-### breakdown on volume (D2): 1 name
-After this flag in the past (85 cases): up 30%+ 1%, down 30%+ 5%, middle case -3%. Record points to: **no better than the base rate**.
-
-| Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
-|---|---|---|---|---|---|
-| ONDO | 2026-12-21 | 0.1594 | -29% | -41% | -55% |
-
-_Crypto record is thin (10 coins, 2020-26): treat the crypto odds as rough._
+| Coin | Price | 30-day volatility (a year) | 30 days | Against 200-day |
+|---|---|---|---|---|
+| ONDO | 0.1594 | 116% | -44% | -55% |
+| HBAR | 0.0474 | 101% | -9% | -34% |
+| FET | 0.0815 | 100% | -25% | -49% |
+| FIL | 0.4471 | 98% | -19% | -41% |
+| INJ | 5.252 | 94% | -12% | -12% |
+| NEAR | 2.257 | 92% | -26% | -21% |
+| BCH | 187.6 | 92% | -9% | -20% |
+| TON | 1.6 | 91% | -16% | +3% |
+| ICP | 1.476 | 91% | -27% | -37% |
+| UNI | 4.474 | 91% | -6% | -14% |

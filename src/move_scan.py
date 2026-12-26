@@ -38,18 +38,35 @@ def section(name, R, T, last, n, win, big):
         o.append("")
     return o
 if __name__ == "__main__":
-    out = [f"# Big-move scanner, {NOW.strftime('%Y-%m-%d %H:%M')} UTC", "", "Where a large move is more likely than usual, from price and volume alone. Each flag carries its own past record; several point to a big move in either direction rather than one way. Shares: today's list only, so past rates are flattered. Data only. Not a recommendation.", ""]
+    # doc 477 (checker 477): against equally volatile shares only two flags add anything, and plain volatility does most of the work. The page now says exactly that.
+    out = [f"# Big-move scanner, {NOW.strftime('%Y-%m-%d %H:%M')} UTC", "", "Where a large move over the next three months is more likely than usual. It does not say which way unless a line below says so. Odds are from 2006-26 on today's share list (companies that failed are missing, so falls are understated). Data only. Not a recommendation.", ""]
     S = {}
     for f in sorted(glob.glob("data_stocks/*.csv.gz")):
         d = pd.read_csv(f, index_col=0, parse_dates=True).rename(columns=str.lower); d = d[d.close > 0]
         if len(d) >= 300: S[os.path.basename(f)[:-7]] = d[["open", "high", "low", "close", "volume"]]
-    T, last = scan(S, False); T["cls"] = "share"; out += section("Shares", REC["stocks"], T, last, len(S), "three months", "20%"); logs = [T]
+    T, last = scan(S, False); T["cls"] = "share"
+    BAD = {"BGEO.L", "PCT.L", "PSH.L"}   # price files with pence-pounds flips (checker 477)
+    vol = pd.Series({k: d.close.pct_change().iloc[-60:].std() * np.sqrt(252) for k, d in S.items() if d.index[-1] >= last - pd.Timedelta(days=6) and k not in BAD}).dropna(); cut = vol.quantile(0.9); W = vol[vol >= cut].sort_values(ascending=False)
+    out += [f"## Shares: {len(S)} scanned, prices to {last.date()}", "", "The average share rises 20% or more in three months about 11% of the time and falls 20% or more about 5%.", "",
+            f"### The most volatile tenth ({len(W)} shares)", "In the past: rose 20%+ about 26% of the time, fell 20%+ about 12%. A big move is likely; direction unknown.", "", "| Symbol | Price | 60-day volatility (a year) | 1 month | 12 months |", "|---|---|---|---|---|"]
+    for k in W.index[:25]:
+        c = S[k].close; out.append(f"| {k} | {c.iloc[-1]:,.4g} | {100 * W[k]:.0f}% | {100 * (c.iloc[-1] / c.iloc[-21] - 1):+.0f}% | {100 * (c.iloc[-1] / c.iloc[-253] - 1):+.0f}% |" if len(c) > 253 else f"| {k} | {c.iloc[-1]:,.4g} | {100 * W[k]:.0f}% | | |")
+    out.append("")
+    for fl, title, line in (("D2", "Breakdown to a 12-month low on heavy volume", "More often a rebound than a further fall: 21% rose 20%+ (15.5% for equally volatile shares); 8% fell 20%+ (10%). US shares rebound more often than UK ones."),
+                            ("D4", "Laggard (weakest tenth over 12 months, below its 200-day average)", "About a quarter more likely to fall 20%+ than equally volatile shares: 10% against 8% on this list, probably 13-15% in truth once failed companies are counted. 18% rose 20%+.")):
+        x = T[T.flag == fl].sort_values("chg_1m"); out += [f"### {title}: {len(x)} share{'s' if len(x) != 1 else ''}", line, "", "| Symbol | Fired | Price | 1 month | 12 months | Against 200-day |", "|---|---|---|---|---|---|"]
+        out += [f"| {q.symbol} | {q.fired} | {q.price:,.4g} | {100 * q.chg_1m:+.0f}% | {'' if pd.isna(q.chg_12m) else f'{100 * q.chg_12m:+.0f}%'} | {100 * q.vs_200d:+.0f}% |" for q in x.head(30).itertuples()] + [""]
+    out += ["_Tested and dropped (no better than equally volatile shares): thrust off the low, base breakout, 200-day crosses up or down, failed breakout, momentum leaders._", ""]
+    logs = [T[T.flag.isin(["D2", "D4"])], pd.DataFrame({"flag": "VOL10", "symbol": W.index, "fired": last.date(), "price": [S[k].close.iloc[-1] for k in W.index], "chg_1m": np.nan, "chg_12m": np.nan, "vs_200d": np.nan, "cls": "share"})]
     try:
         K = {}
         for c in COINS:
             try: K[c] = binance(c); time.sleep(0.2)
             except Exception as e: print("coin failed", c, e)
-        Tc, lastc = scan(K, True); Tc["cls"] = "crypto"; out += section("Crypto", REC["crypto"], Tc, lastc, len(K), "30 days", "30%"); out.append("_Crypto record is thin (10 coins, 2020-26): treat the crypto odds as rough._"); logs.append(Tc)
+        lastc = max(d.index[-1] for d in K.values()); cv = pd.Series({k: d.close.pct_change().iloc[-30:].std() * np.sqrt(365) for k, d in K.items()}).sort_values(ascending=False)
+        out += [f"## Crypto: {len(K)} coins, prices to {lastc.date()}", "", "No chart flag has a usable record on crypto (30 coins back to listing, both halves tested). Shown for information: the most volatile coins and where each stands against its 200-day average.", "", "| Coin | Price | 30-day volatility (a year) | 30 days | Against 200-day |", "|---|---|---|---|---|"]
+        for k in cv.index[:10]:
+            c = K[k].close; out.append(f"| {k} | {c.iloc[-1]:,.4g} | {100 * cv[k]:.0f}% | {100 * (c.iloc[-1] / c.iloc[-31] - 1):+.0f}% | {100 * (c.iloc[-1] / c.rolling(200).mean().iloc[-1] - 1):+.0f}% |")
     except Exception as e: out.append(f"## Crypto: not available this run ({e})")
     open("runs/scan/moves_latest.md", "w").write("\n".join(out) + "\n")
-    Lg = pd.concat(logs); Lg.insert(0, "run", NOW.strftime("%Y-%m-%d")); p = "runs/scan/moves_log.csv"; Lg.to_csv(p, mode="a", header=not os.path.exists(p), index=False); print("\n".join(out[:60]))
+    Lg = pd.concat(logs); Lg.insert(0, "run", NOW.strftime("%Y-%m-%d")); p = "runs/scan/moves_log.csv"; Lg.to_csv(p, mode="a", header=not os.path.exists(p), index=False); print("\n".join(out[:40]))

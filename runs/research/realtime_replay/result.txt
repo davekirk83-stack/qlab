@@ -1,9 +1,10 @@
 Doc 475: live daily rules, GBP 1,000 start, 6 Jan 2020 - 25 Nov 2026, replay_rt.py (copy of checker 470's replay_fix.py; REPLAY_RT=1 swaps in job-time prices from checker 467's jobpx; 255 market-days had no job price and used the official one). Before spread and financing. Not independently checked.
-official open and close prices: rows 1271, profit £1805 on £1,000 (16.1% a year before costs), worst daily fall -14.2%
+official open and close prices: rows 1271, profit £1805 on £1,000 (16.1% a year before costs), worst peak-to-trough fall (marked daily) -14.2%
    by year {'2020': 75, '2021': 271, '2022': -21, '2023': 321, '2024': 257, '2025': 806, '2026': 96}
    by book {'CON': 28, 'IBS': 377, 'RSI4': 422, 'RSI4L': 482, 'SANTA': 58, 'TOM': 373, 'TPS': 55, 'TT': 10}
    by market {'DAX': 383, 'FTSE': 324, 'GOLD': 616, 'NQ': 470, 'US500': 104, 'WALLST': -93}
-prices at the times the live jobs deal (08:05/16:10 London, 09:35/15:40 New York): rows 1217, profit £1522 on £1,000 (14.3% a year before costs), worst daily fall -15.5%
+prices at the times the live jobs deal (08:05/16:10 London, 09:35/15:40 New York): rows 1217, profit £1522 on £1,000 (14.3% a year before costs), worst peak-to-trough fall (marked daily) -15.5%
    by year {'2020': 72, '2021': 257, '2022': -15, '2023': 219, '2024': 187, '2025': 708, '2026': 93}
    by book {'CON': 24, 'IBS': 241, 'RSI4': 365, 'RSI4L': 367, 'SANTA': 75, 'TOM': 427, 'TPS': 12, 'TT': 11}
    by market {'DAX': 302, 'FTSE': 236, 'GOLD': 505, 'NQ': 258, 'US500': 222, 'WALLST': -1}
+Checker 477: confirmed to the pound. Worst single day -5.4% (17 Jun 2021). The gap to official prices is between a twentieth and a third by year, about a sixth overall; IBS (377 -> 241) is the dependable part, the FTSE share is a data fix (official FTSE opens are not real). No book x market cell is reliably negative.

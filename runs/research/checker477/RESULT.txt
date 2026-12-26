@@ -1,0 +1,74 @@
+CHECKER 477 - 26 Dec 2026.  Own code: a1.py a2.py a3.py (scanner), b1.py b2.py (replay). Outputs: a2_out.txt a3_out.txt b1_out.txt b2_out.txt, ledger_rt.csv, fallbacks.csv, bigmoves.csv, rt.json.
+
+================ PART A - BIG-MOVE SCANNER ================
+(1) NUMBERS REPRODUCE. My code, each share on its own calendar (true 63 trading days), 2006-2026, up20 / down20:
+      base 10.9 / 5.1 (claimed 10.6 / 5.0)      U3 thrust 23.4 / 12.3, n 2,007 (23 / 13, n 1,999)
+      D4 laggard 18.3 / 10.1, n 10,023 (18 / 9.5, n 8,417)   D2 breakdown 20.7 / 8.4, n 6,285 (21 / 9)
+      U1 base breakout 3.8 / 2.6 (4 / 2)        U2 200-day cross up 12.5 / 7.1, D1 cross down 11.2 / 4.0: no better than base. Agreed.
+(2) LOOK-AHEAD: none found in the flags. U1 high, range and volume average are all shifted one day; U3's 252-day low is taken at t-20;
+    D3 uses only closes to date (its 'recent high' is a 272-day high, not 252 as the docstring says - wording only).
+    Forward return starts at the flag-day close, which is not dealable (the docstring says 'from the next close'; the code does not).
+    It does not matter: from next open U3 24.6/12.6, D4 18.1/10.2, D2 20.5/8.7; from next close 24.6/11.9, 17.9/10.3, 20.0/8.8.
+(3) DATA. 160 one-day moves over 35%; 71 of them in 2008-09 and 20 in 2020, nearly all real (banks, HIG, MS, AIG, oil in Mar 2020).
+    Bad: BGEO.L x54 on 28 Feb 2012; PCT.L x10 / divide-by-10 flips 2009-2013 (pence v pounds); PSH.L +55% then -35% Dec 2026;
+    DHR +61% on 5 Jul 2016 (Fortive spin-off mis-adjusted); JCI -53% on 2 Jul 2007. Dropping those five shares changes no rate by more than 0.1 pt.
+    Events with ANY >35% day in the window: U3 1.9%, D4 1.6%, D2 1.4%; without them U3 23.1/11.6, D4 18.0/9.5, D2 20.6/7.9. Not manufactured by bad prints.
+    Pence: harmless apart from the two shares above. Short history: 132 of 601 start after 2006, 3 files under 600 rows are dropped; harmless.
+    Mixed calendar: the union index has 257 rows a year and 2.15% holes. C.shift(-63) is on average 61.65 own trading days, not 63, and 2.1% of
+    share-days lose their forward return because row t+63 is a holiday for that share. On 10 of 264 months the 'first trading day' is a US holiday
+    (13 for UK), so that month's D4/U4 sample has only the other country and the ranking is among ~100 shares: that is why the study has 8,417
+    D4 events and I have 10,023. Rates are unaffected; it is sloppy, not wrong.
+    UK v US: UK shares make big UP moves less often (base 8.6 v 11.3; D4 12.9 v 20.0; D2 14.3 v 22.3). Quote US and UK odds separately.
+(4) IT IS VOLATILITY. Base rate by 60-day-volatility decile runs from 2 / 2 (calmest) to 26 / 12 (wildest). Flag v all shares in the same month and
+    same volatility decile (ratio, 90% range by resampling months):
+      U3 thrust   23.4/12.3 v matched 27.2/12.6   up 0.86 [0.79-0.92]  down 0.98 [0.89-1.14]   -> adds nothing; slightly FEWER rises than equally wild shares
+      D4 laggard  18.3/10.1 v 17.2/8.0            up 1.07 [1.00-1.13]  down 1.26 [1.15-1.38]   -> a real but small extra down-risk, both periods (11.7 v 9.5; 8.9 v 6.9)
+      D2 breakdown 20.7/8.4 v 15.5/9.7            up 1.33 [1.26-1.40]  down 0.86 [0.79-0.95]   -> more REBOUNDS than peers, fewer further falls, both periods
+      U4 leader   15.9/7.2 v 13.9/6.8             up 1.14 [1.06-1.23]  down 1.06
+      U2 cross up 12.5/7.1 v 17.4/6.3             up 0.71              D1 cross down 11.2/4.0 v 9.5/5.5: up 1.18, down 0.74
+    So '2-3x as likely' is true against the average share and false against shares that are equally volatile. A plain 'top tenth by 60-day volatility'
+    list gives 26 / 12 with no flag at all - better odds than any of the three flags.
+(5) SURVIVORSHIP. Today's list only: failures (Lehman, WaMu, Northern Rock, Carillion...) and takeovers are missing, and the list includes shares
+    because they later did well. Down-rates are understated, most of all for D4/D2/U3, which are exactly where a dying share sits. Not measurable from
+    this data; my rough sum: ~1% of large-company names a year failing would add about 0.5 pt to the base down-rate (5 -> 5.5) and 3-5 pts to D4's
+    (10 -> 13-15). Missing takeovers understate up-rates by under 1 pt. Net: the true picture after D4 is nearer 'up 17, down 13-15' than 'up 18, down 10'.
+(6) U1 'LESS THAN BASE' IS AN ARTEFACT of the 30% range rule. Median U1 event is in volatility decile 3. Without the range rule: 8.2 / 4.2 (n 16,267),
+    0.94x / 0.98x of matched shares = nothing. With it, still 0.70x up v matched - a quiet share stays quiet. Not a finding about breakouts.
+(7) VOLUME SPLIT BUG: volx = V.rolling(20).mean() / V.rolling(250).mean() on the union calendar. Any holiday hole inside the 250-row window makes it
+    blank: it is non-blank on 0.26% of share-days. With min_periods (or computed per share) it is 98%. The volume split was never tested; so the
+    count is 21 splits tested, not 24 (3 flags x volume).
+(8) CRYPTO. 'Trend turn up' reproduces exactly: 47 events, 23.4% rose 30%+, none fell 30%, base 12.1% / 5.9%. But the 47 are 14 market episodes
+    (14 events in Aug 2026 alone, 6 in Oct 2024); 9 of the 11 winners come from three episodes; 2021-23 was 10% (below base), 2024-26 33%.
+    Ten coins that move together = about 14 observations. Nothing can be said. Zero falls out of 47 has a 6% chance under base even if independent.
+VERDICT A: no flag gives direction. Keep at most: D4 laggard (label: 'down-risk about a quarter higher than equally volatile shares; in this survivor-only
+list 10% fell 20%+ in 3 months v 8% for peers, 18% rose 20%+; true fall rate probably 13-15%') and D2 breakdown on volume (label: 'more often a rebound
+than a further fall: 21% rose 20%+ v 15.5% for equally volatile shares, 8% fell 20%+ v 10%'). Drop U3 (pure volatility), U1, U2, D1 and all crypto flags.
+Never print 'x base' against the all-share average; print against the volatility-matched rate.
+
+================ PART B - REAL DEALING TIMES REPLAY ================
+(5) RERUN CONFIRMS every figure: 1,217 rows, +£1,522, 14.4% a year; by year 72, 257, -15, 219, 187, 708, 93; gold 505, DAX 302, FTSE 236,
+    NQ 258, US 500 222, Wall St -1; IBS 241; RSI4L NQ -£11 over 40 trades. 74 stops hit.
+    ERROR IN result.txt: '-15.5% worst daily fall' is the worst peak-to-trough fall. The worst single day is -5.4% (17 Jun 2021).
+    I did not re-run the official-price case (no time; it was checker 470's and is taken from result.txt).
+(1) SCALING. Index bridges are good: official close v Dukascopy cash close moves 5-6 bp a day (US), 16 bp (DAX, FTSE); return correlation 0.999 / 0.99.
+    Sessions are right; job times are computed in local time in the workflow and in jobpx, so daylight-saving weeks are handled. Early closes (about 3
+    a year): the 16:00 bridge is 3 hours after the 13:00 close and the 15:40 'job' price is after hours - shows up as 9-13 days with under 300 bars; noise.
+    Today's official close is used as the level for the 15:40 price: not a look-ahead in the decision (it only fixes units; basis is steady).
+    GOLD IS MIS-BRIDGED: the official GC=F close is the 13:30 New York settlement (basis sd 18 bp at 13:30 v 49 bp at 16:00; the 16:00 basis moves over
+    50 bp on 343 days). So the replay's gold 'close job' price is really the 13:30 price, and the open price misses the previous 13:30-16:00 move.
+    Re-pricing every gold trade with a 13:30 bridge: £505 -> £512 (RSI4 79 -> 70, RSI4L 187 -> 195, TOM 227 -> 229, TPS 12 -> 17). Noise, no bias.
+    FTSE: the official file's open equals the previous close on 93% of days, so the OFFICIAL-price FTSE figures for the open books were never real;
+    the real-time run fixes that (324 -> 236). That part of the 'sixth' is a data fix, not a timing cost.
+(2) Close books get high/low/price up to the job only (jobpx 'tojob' = session open to 15:40 / 16:10; today_bar scale k = 1). No look-ahead.
+(3) Stops on the official daily bar: only 1 of 74 stops fell on the day of entry (-£19), so 'stopped on a low before 09:35' is worth at most £19.
+    A 15:40 entry cannot be stopped that day; stops are 3-5 ATR away and the next morning's gap check catches it. Negligible.
+(4) Fallbacks: I count 159 market-days (gold 44, Wall St 34, US 500 26, NQ 21, DAX 17, FTSE 17; spread over all years; half are early-close days with no
+    15:40 bar) - the 255 counts price requests. Only 32 of 1,217 trades touch one, worth +£54. Dropping them: +£1,468. No change.
+(6) Bid at both ends: no bias visible. Job-open v official open averages -0.5 to +0.4 bp (US, DAX); close job v cash close -0.7 to +0.3 bp.
+THE SIXTH: 1,805 -> 1,522 is -16% overall, but -3 to -5% in 2020-21 and 2026, -32% in 2023, -27% in 2024, -12% in 2025. By market it is not a clean
+timing cost: NQ -212 but US 500 +118 and Wall St +92 (the one-US-index rule hands the slot to a different market when prices shift), FTSE -88 is the
+data fix above. It is one path. Fair wording: 'dealing at the real times costs somewhere between a twentieth and a third of gross, about a sixth on this
+run; the dependable part is IBS (377 -> 241, dealing 20 minutes before the close)'.
+NEGATIVE CELLS (real times): RSI4L NQ -£11 / 40 trades (t -0.12, 68% winners, by year -25 +24 -27 +8 +26 +41 -56); RSI4L FTSE -£4 / 45 (t -0.04);
+RSI4 US 500 -£5 / 5; RSI4 Wall St -£4 / 9; TOM Wall St -£9 / 4; SANTA NQ -£19 / 3. None is reliably negative: all are zero within noise.
+RSI4L on NQ and on FTSE are 'no evidence of profit', not 'loses money'.

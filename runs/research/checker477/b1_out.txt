@@ -1,0 +1,23 @@
+(1) bridge quality: official daily close v Dukascopy 'cash close' (2020-2026). basis = log(official close / p_cash_close); a good bridge has a basis that barely moves day to day
+  US500  days 1722  basis day-to-day sd    5.8 bp, |change|>50bp on 0 days, >100bp 0; corr of daily returns 0.9990 | job-open v official open: mean -0.1 bp sd 26 | close job v cash close: mean -0.5 bp sd 31 | nbars median 390, days under 300 bars 13
+  NQ     days 1725  basis day-to-day sd    6.3 bp, |change|>50bp on 3 days, >100bp 0; corr of daily returns 0.9993 | job-open v official open: mean -0.2 bp sd 26 | close job v cash close: mean -0.7 bp sd 35 | nbars median 390, days under 300 bars 12
+  WALLST days 1715  basis day-to-day sd    4.7 bp, |change|>50bp on 2 days, >100bp 0; corr of daily returns 0.9993 | job-open v official open: mean +0.4 bp sd 36 | close job v cash close: mean -0.3 bp sd 30 | nbars median 390, days under 300 bars 13
+  GOLD   days 1718  basis day-to-day sd   49.1 bp, |change|>50bp on 343 days, >100bp 92; corr of daily returns 0.9191 | job-open v official open: mean +0.1 bp sd 96 | close job v cash close: mean -0.0 bp sd 11 | nbars median 390, days under 300 bars 9
+  DAX    days 1743  basis day-to-day sd   15.5 bp, |change|>50bp on 20 days, >100bp 4; corr of daily returns 0.9924 | job-open v official open: mean -0.5 bp sd 19 | close job v cash close: mean -0.1 bp sd 17 | nbars median 510, days under 300 bars 0
+  FTSE   days 1734  basis day-to-day sd   15.7 bp, |change|>50bp on 15 days, >100bp 3; corr of daily returns 0.9883 | job-open v official open: mean +1.7 bp sd 72 | close job v cash close: mean +0.3 bp sd 16 | nbars median 510, days under 300 bars 6
+
+(4) market-days with no job price (my count): 159 ; by market x phase: {('DAX', 'both'): 15, ('DAX', 'open'): 2, ('FTSE', 'both'): 9, ('FTSE', 'close'): 6, ('FTSE', 'open'): 2, ('GOLD', 'both'): 33, ('GOLD', 'close'): 11, ('NQ', 'both'): 8, ('NQ', 'close'): 12, ('NQ', 'open'): 1, ('US500', 'both'): 12, ('US500', 'close'): 12, ('US500', 'open'): 2, ('WALLST', 'both'): 19, ('WALLST', 'close'): 12, ('WALLST', 'open'): 3}
+   by year: {2020: 26, 2021: 11, 2022: 21, 2023: 22, 2024: 23, 2025: 28, 2026: 28}
+   official-data days per market: {'US500': 1733, 'NQ': 1733, 'WALLST': 1733, 'GOLD': 1736, 'DAX': 1757, 'FTSE': 1740}
+   sample: [('US500', '2020-03-09', 'open'), ('US500', '2020-03-16', 'open'), ('US500', '2020-11-27', 'close'), ('US500', '2020-12-24', 'close'), ('US500', '2021-11-26', 'close'), ('US500', '2022-04-05', 'both'), ('US500', '2022-04-08', 'both'), ('US500', '2022-05-23', 'both'), ('US500', '2022-11-25', 'close'), ('US500', '2023-07-03', 'close'), ('US500', '2023-10-25', 'both'), ('US500', '2023-11-24', 'close')]
+
+(1b) GOLD: day-to-day sd of log(official GC=F close / XAUUSD at time t, New York) - the smallest is the time the official close really belongs to
+   09:35                    sd   87.8 bp  (days 1553)
+   12:00                    sd   44.1 bp  (days 1553)
+   13:30                    sd   18.1 bp  (days 1550)
+   14:30                    sd   36.2 bp  (days 1544)
+   15:40                    sd   48.5 bp  (days 1541)
+   15:50                    sd   49.0 bp  (days 1541)
+   16:30                    sd   51.2 bp  (days 1541)
+   16:50                    sd   53.9 bp  (days 1541)
+   16:00(last bar before)   sd   50.1 bp  (days 1553)

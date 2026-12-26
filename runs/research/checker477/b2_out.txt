@@ -1,0 +1,53 @@
+
+REAL DEALING TIMES (my rerun): ledger rows 1217, closed profit £1522, end pot £2525 (open positions at end 1), 14.4% a year, worst daily fall -5.4%, stops hit 74
+   by year {2020: 72, 2021: 257, 2022: -15, 2023: 219, 2024: 187, 2025: 708, 2026: 93}
+   by book {'CON': 24, 'IBS': 241, 'RSI4': 365, 'RSI4L': 367, 'SANTA': 75, 'TOM': 427, 'TPS': 12, 'TT': 11}
+   by market {'DAX': 302, 'FTSE': 236, 'GOLD': 505, 'NQ': 258, 'US500': 222, 'WALLST': -1}
+
+book x market, £ (real times):
+market  DAX  FTSE  GOLD   NQ  US500  WALLST
+book                                       
+CON       0     0     0    0     24       0
+IBS       0     0     0  169     73       0
+RSI4    133    82    79   80     -5      -4
+RSI4L    98    -4   187  -11     94       4
+SANTA    58    28     0  -19      0       8
+TOM      13   130   227   39     27      -9
+TPS       0     0    12    0      0       0
+TT        0     0     0    0     11       0
+trades:
+market  DAX  FTSE  GOLD   NQ  US500  WALLST
+book                                       
+CON       0     0     0    0    164       0
+IBS       0     0     0  218     38       0
+RSI4     30    24    33   24      5       9
+RSI4L    69    45    53   40     11      18
+SANTA     5     3     0    3      0       1
+TOM      66    55    78   40      3       4
+TPS       0     0   135    0      0       0
+TT        0     0     0    0     43       0
+
+cells with negative total (real times):
+              size    sum  mean    std     t   win%
+book  market                                       
+RSI4  US500      5  -5.29 -1.06  21.33 -0.11  60.00
+      WALLST     9  -4.16 -0.46  17.47 -0.08  66.67
+RSI4L FTSE      45  -4.34 -0.10  17.85 -0.04  68.89
+      NQ        40 -10.89 -0.27  14.74 -0.12  67.50
+SANTA NQ         3 -19.16 -6.39   6.02 -1.84   0.00
+TOM   WALLST     4  -8.58 -2.14   7.55 -0.57  50.00
+   RSI4 US500 by year: {2020: -7.0, 2022: 16.4, 2023: -29.4, 2025: 14.7}
+   RSI4 WALLST by year: {2021: -9.8, 2023: 3.1, 2024: -17.3, 2025: 32.6, 2026: -12.8}
+   RSI4L FTSE by year: {2020: -15.7, 2021: 12.9, 2023: 9.0, 2024: -45.7, 2025: 0.3, 2026: 34.9}
+   RSI4L NQ by year: {2020: -25.0, 2021: 23.6, 2022: -26.9, 2023: 7.5, 2024: 25.5, 2025: 40.6, 2026: -56.2}
+   SANTA NQ by year: {2023: -1.4, 2024: -13.1, 2026: -4.6}
+   TOM WALLST by year: {2022: 1.0, 2023: -5.7, 2024: -10.5, 2026: 6.7}
+
+(3) stops: 74 rows closed by 'IG stop', £-1733; of which gap 8; stopped on the day of entry 1 (£-19); by book {'CON': 13, 'IBS': 1, 'RSI4': 18, 'RSI4L': 37, 'TOM': 2, 'TPS': 2, 'TT': 1}
+
+(4) ledger rows entered or closed on a fallback market-day: 32 of 1217, £54; the rest £1468
+
+(1b) GOLD, real-time replay as run v the same trades re-priced with the bridge the official close really belongs to (13:30 New York settlement):
+   entry phase x exit phase: {('close', 'close'): 77, ('close', 'off-close'): 1, ('off-open', 'off-open'): 1, ('off-open', 'open'): 4, ('open', 'off-open'): 6, ('open', 'open'): 202, ('open', 'other'): 8}
+   gold profit as run £505; re-priced £512; by book as run {'RSI4': 79.0, 'RSI4L': 187.0, 'TOM': 227.0, 'TPS': 12.0} re-priced {'RSI4': 70.0, 'RSI4L': 195.0, 'TOM': 229.0, 'TPS': 17.0}
+   XAU 13:30 -> 16:00 move: mean +1.1 bp, sd 33 bp

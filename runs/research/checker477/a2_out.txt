@@ -1,0 +1,67 @@
+one-day moves over 35%: 160  over 50%: 47 ; by year: {2005: 3, 2006: 4, 2007: 1, 2008: 42, 2009: 29, 2011: 5, 2012: 4, 2013: 5, 2014: 2, 2016: 4, 2018: 5, 2019: 4, 2020: 20, 2021: 5, 2022: 6, 2023: 3, 2024: 6, 2025: 9, 2026: 3}
+judged bad prints / mis-adjustments: {'BGEO.L': 'x54 jump 2012-02-28', 'PCT.L': 'x10 / div10 flips 2009-2013 (pence/pounds)', 'PSH.L': '+55% then -35% Dec 2026', 'DHR': '+61% 2016-07-05 (Fortive spin-off day, mis-adjusted)', 'JCI': '-53% 2007-07-02 (looks like unadjusted split/merger history)'}
+
+(1) OWN RECOMPUTE, each share on its own calendar (true 63 trading days), flag-day close to close
+                            n  up20  dn20  median | 2006-15 up/dn | 2016-26 up/dn | from next open up/dn | from next close up/dn | excl. 5 bad-print shares up/dn
+BASE                  2843846  10.9   5.1  +3.5   |   9.9/ 5.7 |  11.6/ 4.5 |  11.0/ 5.1 |  10.9/ 5.1 |  10.8/ 5.1 (n 2821517)
+U1                       7982   3.8   2.6  +2.5   |   3.4/ 1.5 |   4.2/ 3.6 |   3.8/ 2.6 |   3.8/ 2.4 |   3.8/ 2.6 (n 7919)
+U1 no range rule        16267   8.2   4.2  +2.8   |   7.0/ 3.3 |   9.4/ 4.9 |   8.3/ 4.2 |   8.1/ 4.1 |   8.2/ 4.2 (n 16121)
+U2                       3098  12.5   7.1  +3.1   |  12.5/ 8.3 |  12.4/ 6.2 |  13.3/ 7.3 |  13.0/ 7.3 |  12.5/ 7.1 (n 3079)
+U3                       2007  23.4  12.3  +5.0   |  20.4/18.1 |  25.9/ 7.4 |  24.6/12.6 |  24.6/11.9 |  23.3/12.3 (n 1995)
+U4                      12376  16.0   7.2  +3.8   |  15.0/ 8.1 |  16.7/ 6.5 |  16.2/ 7.5 |  16.1/ 7.2 |  15.9/ 7.3 (n 12247)
+D1                       6950  11.2   4.0  +4.6   |   9.1/ 4.3 |  13.1/ 3.7 |  11.6/ 4.2 |  10.9/ 4.0 |  11.2/ 4.0 (n 6900)
+D2                       6285  20.7   8.4  +6.2   |  19.2/12.7 |  21.8/ 5.2 |  20.5/ 8.7 |  20.0/ 8.8 |  20.7/ 8.4 (n 6234)
+D4                      10023  18.3  10.1  +3.6   |  17.4/11.7 |  19.0/ 8.9 |  18.1/10.2 |  17.9/10.3 |  18.4/10.0 (n 9957)
+
+(3) share of events whose forward window contains a one-day move over 35% (real or not), and rates without them
+BASE                 with such a day  0.3% (7926)  rates without: up 10.8 dn 5.0
+U1                   with such a day  0.0% (3)  rates without: up 3.8 dn 2.6
+U1 no range rule     with such a day  0.1% (19)  rates without: up 8.1 dn 4.2
+U2                   with such a day  0.6% (19)  rates without: up 12.4 dn 6.6
+U3                   with such a day  1.9% (38)  rates without: up 23.1 dn 11.6
+U4                   with such a day  0.3% (39)  rates without: up 15.8 dn 7.1
+D1                   with such a day  0.1% (9)  rates without: up 11.2 dn 3.9
+D2                   with such a day  1.4% (85)  rates without: up 20.6 dn 7.9
+D4                   with such a day  1.6% (158)  rates without: up 18.0 dn 9.5
+
+US v UK
+BASE                 US n 2367810 up 11.3 dn  5.1 | UK n  477140 up  8.6 dn  4.8
+U1                   US n    6777 up  3.9 dn  2.6 | UK n    1209 up  3.5 dn  2.2
+U1 no range rule     US n   13773 up  8.5 dn  4.3 | UK n    2500 up  6.5 dn  3.2
+U2                   US n    2492 up 13.4 dn  7.0 | UK n     606 up  8.7 dn  7.3
+U3                   US n    1727 up 23.6 dn 11.9 | UK n     280 up 21.8 dn 15.0
+U4                   US n   10912 up 16.0 dn  7.7 | UK n    1473 up 15.8 dn  3.7
+D1                   US n    5870 up 11.7 dn  4.0 | UK n    1080 up  8.4 dn  3.9
+D2                   US n    5029 up 22.3 dn  8.4 | UK n    1256 up 14.3 dn  8.4
+D4                   US n    7665 up 20.0 dn 10.2 | UK n    2364 up 12.9 dn  9.7
+
+base rate by volatility decile (all months): d1 2/2; d2 4/2; d3 6/3; d4 7/3; d5 9/4; d6 10/5; d7 12/5; d8 14/7; d9 19/8; d10 26/12
+
+(4) VOLATILITY-MATCHED: flag rate v the rate of all shares in the same month and same 60-day-volatility decile
+                           n   flag up/dn    matched up/dn    ratio up / dn    median vol decile   | top-decile events only: n, flag up/dn, matched up/dn
+U1                      7986    3.8/ 2.6      5.5/ 3.2     0.70 [0.64-0.76] / 0.81 [0.65-0.95]   d3  | 117, 13.7/6.8, 20.4/9.0
+      2006-15: n 4090 flag 3.4/1.5 matched 4.7/2.3
+      2016-26: n 3892 flag 4.2/3.6 matched 6.2/4.1
+U1 no range rule       16273    8.2/ 4.2      8.7/ 4.3     0.94 [0.88-0.99] / 0.98 [0.90-1.05]   d5  | 1481, 23.6/10.6, 22.7/10.5
+      2006-15: n 7781 flag 7.0/3.3 matched 7.7/3.6
+      2016-26: n 8486 flag 9.4/4.9 matched 9.7/4.9
+U2                      3098   12.5/ 7.1     17.4/ 6.3     0.71 [0.65-0.78] / 1.12 [0.99-1.27]   d7  | 517, 23.4/12.8, 30.7/11.0
+      2006-15: n 1271 flag 12.5/8.3 matched 19.6/8.6
+      2016-26: n 1827 flag 12.4/6.2 matched 16.0/4.8
+U3                      2007   23.4/12.3     27.2/12.6     0.86 [0.79-0.92] / 0.98 [0.89-1.14]   d9  | 706, 27.9/16.7, 31.2/16.1
+      2006-15: n 925 flag 20.4/18.1 matched 24.4/20.6
+      2016-26: n 1082 flag 25.9/7.4 matched 29.6/5.8
+U4                     12385   15.9/ 7.2     13.9/ 6.8     1.14 [1.06-1.23] / 1.06 [0.96-1.18]   d8  | 3101, 26.4/11.5, 23.4/11.3
+      2006-15: n 5410 flag 15.0/8.1 matched 13.0/7.1
+      2016-26: n 6966 flag 16.7/6.5 matched 14.7/6.5
+D1                      6950   11.2/ 4.0      9.5/ 5.5     1.18 [1.10-1.26] / 0.74 [0.64-0.86]   d5  | 626, 22.5/8.9, 22.8/12.2
+      2006-15: n 3289 flag 9.1/4.3 matched 7.7/5.1
+      2016-26: n 3661 flag 13.1/3.7 matched 11.2/5.7
+D2                      6285   20.7/ 8.4     15.5/ 9.7     1.33 [1.26-1.40] / 0.86 [0.79-0.95]   d7  | 1006, 28.0/13.5, 25.3/15.7
+      2006-15: n 2672 flag 19.2/12.7 matched 12.8/14.2
+      2016-26: n 3613 flag 21.8/5.2 matched 17.6/6.4
+D4                     10029   18.3/10.1     17.2/ 8.0     1.07 [1.00-1.13] / 1.26 [1.15-1.38]   d8  | 3031, 29.6/14.1, 27.8/12.6
+      2006-15: n 4257 flag 17.4/11.7 matched 16.1/9.5
+      2016-26: n 5766 flag 19.0/8.9 matched 18.0/6.9
+
+(6) U1 events: median 60-day vol decile shown above; share of U1 events in the bottom 3 vol deciles:
