@@ -80,7 +80,7 @@ for book, vs in (("IBS", [f"I{k}" for k in range(11)]), ("RSI4L", [f"R{k}" for k
     P("variant                            n   net/trade   t   | 2010-18 n  net  a year | 2019-26 n  net  a year | all a year  worst year | S&P+Nasdaq net/trade (base) | verdict")
     base = None; gbase = None
     for v in vs:
-        s = stats(run(D["RUT"], book, v)); g = pd.concat([run(D[m], book, v) for m in ("SPX", "NDX")]); g = g[g.t >= "2010-01-01"].net.mean()
+        s = stats(run(D["RUT"], book, v)); g = pd.concat([run(D[m], book, v) for m in ("SPX", "NDX")]); g["t"] = pd.to_datetime(g.t); g = g[g.t >= "2010-01-01"].net.mean()   # plumbing: the lagged-the-S&P variants have no S&P trades (empty frame); guard then rests on the US Tech 100 alone
         if base is None: base, gbase = s, g
         ok = v[1:] != "0" and s["a"] > base["a"] and s["z"] > base["z"] and s["ya"] >= base["ya"] and s["yz"] >= base["yz"] and s["t"] >= 2.0; guard = g >= gbase - 1e-9
         verdict = "" if v[1:] == "0" else ("BETTER" + ("" if guard else " but fails the guard") if ok else "-")

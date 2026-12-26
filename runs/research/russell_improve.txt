@@ -1,0 +1,34 @@
+
+===== RUSSELL 2000 IBS (net of cost; 'a year' = sum of net % a year on one unit) =====
+variant                            n   net/trade   t   | 2010-18 n  net  a year | 2019-26 n  net  a year | all a year  worst year | S&P+Nasdaq net/trade (base) | verdict
+I0  base                            569  +0.160   +1.5 |  288 +0.190  +6.1 |  281 +0.129  +4.5 |  +5.4   -12.9 | +0.294 (+0.294) | 
+I1  bottom 10% of range             425  +0.295   +2.4 |  217 +0.264  +6.4 |  208 +0.327  +8.5 |  +7.4    -4.8 | +0.450 (+0.294) | BETTER
+I2  down 1%+ on the day             365  +0.208   +1.4 |  186 +0.206  +4.3 |  179 +0.210  +4.7 |  +4.5   -21.1 | +0.337 (+0.294) | -
+I3  VIX above its 10-day            376  +0.199   +1.4 |  207 +0.284  +6.5 |  169 +0.094  +2.0 |  +4.4   -26.0 | +0.255 (+0.294) | -
+I4  lagged the S&P over 5 days      389  +0.152   +1.1 |  200 +0.181  +4.0 |  189 +0.122  +2.9 |  +3.5   -17.0 | +0.573 (+0.294) | -
+I5  below its 10-day average        387  +0.233   +1.6 |  208 +0.262  +6.0 |  179 +0.199  +4.5 |  +5.3   -12.5 | +0.321 (+0.294) | -
+I6  above its 200-day               379  -0.005   -0.0 |  210 +0.061  +1.4 |  169 -0.087  -1.8 |  -0.1    -8.2 | +0.148 (+0.294) | -
+I7  below its 200-day               212  +0.534   +2.3 |   91 +0.729  +7.4 |  121 +0.388  +5.9 |  +6.7   -20.3 | +0.662 (+0.294) | BETTER
+I8  exit first close above entry    635  +0.079   +0.9 |  324 +0.013  +0.5 |  311 +0.147  +5.7 |  +3.0   -18.0 | +0.283 (+0.294) | -
+I9  hold to 8 days                  538  +0.173   +1.5 |  275 +0.172  +5.2 |  263 +0.174  +5.7 |  +5.5   -14.4 | +0.335 (+0.294) | -
+I10 add at day 2 if under water     822  +0.165   +1.9 |  426 +0.205  +9.7 |  396 +0.122  +6.0 |  +8.0   -35.7 | +0.300 (+0.294) | -
+
+===== RUSSELL 2000 RSI4L (net of cost; 'a year' = sum of net % a year on one unit) =====
+variant                            n   net/trade   t   | 2010-18 n  net  a year | 2019-26 n  net  a year | all a year  worst year | S&P+Nasdaq net/trade (base) | verdict
+R0  base                            197  +0.232   +1.4 |  114 +0.223  +2.8 |   83 +0.245  +2.5 |  +2.7   -11.2 | +0.305 (+0.305) | 
+R1  RSI(4) below 25                 106  +0.595   +2.4 |   62 +0.562  +3.9 |   44 +0.641  +3.5 |  +3.7    -8.3 | +0.348 (+0.305) | BETTER
+R2  VIX above its 10-day            179  +0.358   +2.1 |  102 +0.294  +3.3 |   77 +0.441  +4.2 |  +3.8   -13.3 | +0.293 (+0.305) | BETTER but fails the guard
+R3  lagged the S&P over 5 days      176  +0.153   +0.9 |  102 +0.038  +0.4 |   74 +0.311  +2.9 |  +1.6   -11.0 | +0.256 (+0.305) | -
+R4  exit at RSI(4) above 65         177  +0.142   +0.7 |  102 +0.068  +0.8 |   75 +0.242  +2.3 |  +1.5    -9.9 | +0.116 (+0.305) | -
+R5  add after day 3 if under water  265  +0.282   +2.0 |  153 +0.308  +5.2 |  112 +0.246  +3.4 |  +4.4   -14.2 | +0.293 (+0.305) | BETTER but fails the guard
+R6  no stop                         184  +0.068   +0.3 |  104 +0.176  +2.0 |   80 -0.073  -0.7 |  +0.7   -12.3 | +0.366 (+0.305) | -
+
+BETTER and passing the guard: IBS I1 (bottom 10% of range), IBS I7 (below its 200-day), RSI4L R1 (RSI(4) below 25)
+
+===== IBS on the Russell 2000 at real dealing time, 2020-01-02 to 2026-11-25 (Dukascopy 1-minute; indicators from the same series) =====
+  official close (16:00)                 I0  base                         n  192  net +0.233%  t +1.3  a year +6.9  by year {2020: 9.6, 2021: -0.2, 2022: 19.6, 2023: 16.4, 2024: -9.7, 2025: 5.5, 2026: 3.5}
+  official close (16:00)                 I1  bottom 10% of range          n  122  net +0.586%  t +2.7  a year +11.0  by year {2020: 5.9, 2021: -4.7, 2022: 22.1, 2023: 16.8, 2024: 7.6, 2025: 19.2, 2026: 4.6}
+  official close (16:00)                 I7  below its 200-day            n   73  net +0.647%  t +1.9  a year +7.3  by year {2021: 9.7, 2022: 19.6, 2023: 10.4, 2025: -1.7, 2026: 9.3}
+  15:40 New York, as the live job deals  I0  base                         n  190  net +0.103%  t +0.6  a year +3.0  by year {2020: 6.5, 2021: 2.3, 2022: 8.0, 2023: 7.7, 2024: -10.7, 2025: -1.0, 2026: 6.9}
+  15:40 New York, as the live job deals  I1  bottom 10% of range          n  120  net +0.388%  t +1.6  a year +7.2  by year {2020: 2.9, 2021: -5.1, 2022: 14.2, 2023: 17.2, 2024: -6.2, 2025: 18.6, 2026: 4.9}
+  15:40 New York, as the live job deals  I7  below its 200-day            n   74  net +0.418%  t +1.3  a year +4.8  by year {2021: 2.4, 2022: 8.0, 2023: 11.4, 2025: -2.1, 2026: 11.3}
