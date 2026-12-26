@@ -1,0 +1,15 @@
+/home/claude/qlab/src/research/coil_ignition_exact.py:47: RuntimeWarning: invalid value encountered in divide
+  rexp = rng / S(tr).rolling(n).mean().shift(1).values; ad = np.abs(dl); dn = ad / S(ad).rolling(n).mean().shift(1).values
+{'variant': 'K0 live', 'train_total': 1655, 'n': 1859, 'mean': np.float64(0.89), 'total': 1655, 'h1': np.float64(2.39), 'h2': np.float64(-0.58), 'hold_n': 1134, 'hold': np.float64(0.92), 'worst_month': np.float64(-1033.7), 't': np.float64(0.72)}
+{'variant': 'K1 no fills 09:30-09:59', 'train_total': 1556, 'n': 1783, 'mean': np.float64(0.87), 'total': 1556, 'h1': np.float64(2.19), 'h2': np.float64(-0.41), 'hold_n': 1101, 'hold': np.float64(1.42), 'worst_month': np.float64(-1148.8), 't': np.float64(0.69)}
+{'variant': 'K2 no fills 08:30-09:59', 'train_total': 2146, 'n': 1718, 'mean': np.float64(1.25), 'total': 2146, 'h1': np.float64(2.41), 'h2': np.float64(0.13), 'hold_n': 1070, 'hold': np.float64(1.79), 'worst_month': np.float64(-875.5), 't': np.float64(0.98)}
+{'variant': 'K3 no fills 09:30-10:29', 'train_total': 1683, 'n': 1753, 'mean': np.float64(0.96), 'total': 1683, 'h1': np.float64(2.19), 'h2': np.float64(-0.23), 'hold_n': 1091, 'hold': np.float64(1.55), 'worst_month': np.float64(-1148.8), 't': np.float64(0.76)}
+                variant  train_total    n  mean  total   h1    h2  hold_n  hold  worst_month    t
+                K0 live         1655 1859  0.89   1655 2.39 -0.58    1134  0.92      -1033.7 0.72
+K1 no fills 09:30-09:59         1556 1783  0.87   1556 2.19 -0.41    1101  1.42      -1148.8 0.69
+K2 no fills 08:30-09:59         2146 1718  1.25   2146 2.41  0.13    1070  1.79       -875.5 0.98
+K3 no fills 09:30-10:29         1683 1753  0.96   1683 2.19 -0.23    1091  1.55      -1148.8 0.76
+CALIBRATION OK
+K1 no fills 09:30-09:59      not adopted  [mean, h1, h2, hold, worst] [np.False_, np.False_, np.True_, np.True_, np.False_]  d_mean -0.02 d_total -99
+K2 no fills 08:30-09:59      ADOPT (demo)  [mean, h1, h2, hold, worst] [np.True_, np.True_, np.True_, np.True_, np.True_]  d_mean +0.36 d_total +491
+K3 no fills 09:30-10:29      not adopted  [mean, h1, h2, hold, worst] [np.True_, np.False_, np.True_, np.True_, np.False_]  d_mean +0.07 d_total +28
