@@ -1,0 +1,11 @@
+Out-of-sample test (registered in doc 472): 'fit 1.0x, sized at a 10% fall' (F2) v today's rules, 2010-01-04..2018-12-31, checker's corrected replay, pot compounding. Pass = at each pot F2 profit >= today's and worst fall no more than 5 points deeper.
+£  400 today  profit £  1205 = 16.7%/yr | worst year £    4 | losing years 0 of 9 | worst fall -13.1% | trades 1577 | TPS £   -1 on 1 markets | by book {'CON': 12.0, 'IBS': 232.0, 'RSI4': 456.0, 'RSI4L': 381.0, 'SANTA': 55.0, 'TOM': 66.0, 'TPS': -1.0, 'TT': 5.0}
+£  400 F2     profit £  1021 = 15.2%/yr | worst year £ -156 | losing years 2 of 9 | worst fall -17.8% | trades 2315 | TPS £  192 on 5 markets | by book {'CON': 13.0, 'IBS': 229.0, 'RSI4': 239.0, 'RSI4L': 212.0, 'SANTA': 41.0, 'TOM': 90.0, 'TPS': 192.0, 'TT': 5.0}
+        -> FAIL at £400
+£ 1000 today  profit £  3596 = 18.5%/yr | worst year £ -123 | losing years 1 of 9 | worst fall -13.4% | trades 1658 | TPS £    1 on 1 markets | by book {'CON': 12.0, 'IBS': 572.0, 'RSI4': 1392.0, 'RSI4L': 1228.0, 'SANTA': 128.0, 'TOM': 257.0, 'TPS': 1.0, 'TT': 5.0}
+£ 1000 F2     profit £  1894 = 12.6%/yr | worst year £ -298 | losing years 2 of 9 | worst fall -15.5% | trades 2514 | TPS £  168 on 6 markets | by book {'CON': 13.0, 'IBS': 335.0, 'RSI4': 582.0, 'RSI4L': 504.0, 'SANTA': 99.0, 'TOM': 188.0, 'TPS': 168.0, 'TT': 5.0}
+        -> FAIL at £1000
+£ 2000 today  profit £  6697 = 17.8%/yr | worst year £  -14 | losing years 1 of 9 | worst fall -10.9% | trades 1837 | TPS £    7 on 1 markets | by book {'CON': 12.0, 'IBS': 851.0, 'RSI4': 2808.0, 'RSI4L': 2345.0, 'SANTA': 187.0, 'TOM': 483.0, 'TPS': 7.0, 'TT': 4.0}
+£ 2000 F2     profit £  4198 = 13.4%/yr | worst year £ -307 | losing years 2 of 9 | worst fall -13.7% | trades 2651 | TPS £  293 on 6 markets | by book {'CON': 12.0, 'IBS': 554.0, 'RSI4': 1475.0, 'RSI4L': 1131.0, 'SANTA': 148.0, 'TOM': 581.0, 'TPS': 293.0, 'TT': 4.0}
+        -> FAIL at £2000
+OVERALL: FAIL
