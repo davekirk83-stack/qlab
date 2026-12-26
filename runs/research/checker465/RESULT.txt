@@ -1,0 +1,92 @@
+CHECKER 465 - independent check of the Score PULLBACK ENTRY (0.25 ATR better, good 30 minutes), US Tech 100.   26 Dec 2026
+Own simulator (sim.py), written from the rules, not from score_entry.run(). Scripts: load.py, sim.py, run1.py, run2.py, run3.py. Full tables: out1.txt, out2.txt, out3.txt.
+All figures are points per unit stake. "Live" = market order at the next bar's open. Periods are 2020-22 / 2023-25 / 2026.
+
+VERDICT: NOT VALID as claimed. The arithmetic reproduces, but the result depends on an order-handling rule that cannot be traded.
+Modelled the way orders could really be worked, the pullback entry makes LESS than live in 2023-25 and in 2026. Honest size of the edge: none
+(about -0.2 points a trade against live, not distinguishable from zero), and clearly negative if a fill needs the price to go even half a point through the order.
+
+1. DOES IT REPRODUCE?  YES.
+   Live              original +3,733 / +1,527 / +1,528    mine +3,733 / +1,518 / +1,524
+   Pullback 0.25/30  original +7,014 / +2,661 / +1,542    mine +7,014 / +2,661 / +1,542   worst month -464 v live -593 (mine -464 v -597), t 2.96, 88% filled: all REPRODUCE
+   0.5 ATR / 60 min  original +8,944 / +6,310 / +3,135    mine +8,944 / +6,292 / +3,135   worst month -698: REPRODUCES
+   IG's own bars     original +1,317 v +1,018             mine +1,317 v +1,015: REPRODUCES
+   Delayed market entry (15 / 30 min): worse than live in my run too (totals differ by a few hundred points from the original; not chased, same conclusion).
+   (These match when a target is filled at the target price. Live-faithful - a bar opening beyond the target fills at its open - gives live +3,807 / +1,616 / +1,524
+    and pullback +7,014 / +2,760 / +1,542. I use that base below.)
+
+2. THE FAULT THAT DECIDES IT: HINDSIGHT IN WHICH ORDER IS WORKING (attack 3)
+   Half of all signals are followed by another signal within 30 minutes. The original handles this as follows: if the first order fills at any point in its 30 minutes,
+   it takes that fill (the deepest, best price) and ignores the later signals; if the first order never fills, it goes back and uses the orders from those later
+   signals. Whether the later orders "existed" therefore depends on whether the first one is going to fill - which nobody knows at the time. Tradeable versions:
+                                                         2020-22  2023-25   2026    worst month   paired daily t v live (all years)
+   Live                                                   +3,807   +1,616  +1,524      -597
+   Original's handling (not tradeable)                    +7,014   +2,760  +1,542      -464         +1.69
+   One working order, a new same-side signal replaces it  +4,821     +677    +194      -455         -0.48
+   Several orders resting at once, first one hit wins     +4,821     +700    +260      -455         -0.45
+   One order, rests 30 min, signals meanwhile ignored     +3,832     -446    -679      -626         -1.54
+   Every tradeable version FAILS the pre-registered pass rule (more total than live in all three periods). The only thing that survives is the shallower worst month.
+   The same holds for the other sizes: 0.15, 0.35, 0.5 ATR and 60-minute windows all fall to live or below once one order (or true several orders) is modelled;
+   the "0.5 ATR / 60 min, t 4.99" line becomes +3,322 / +893 / +404 (worse than live in 2 of 3 periods).
+
+3. SELECTION (attack 4): THE MISSED TRADES ARE THE WINNERS
+   Take exactly the signals live trades and give each its own pullback order, 2020-2026 (6,916 trades):
+   - 6,106 fill (88%). On those, live LOSES 25,596 points (-4.2 a trade); the pullback turns that into +2,613. Gain +28,209 (average price improvement 6.8 points).
+   - 810 never fill (12%). Live MADE +32,543 on them: +40.2 a trade, 94% winners. These are the trades that go straight away. The pullback misses every one.
+   - Net, like for like: pullback is 4,334 points WORSE than live (-778 / -1,590 / -1,967 by period).
+   The original's reported advantage (+4,369) exists only because of +8,703 from "extra" trades taken after a missed order - i.e. the hindsight handling in section 2.
+   On IG's own bars the same split: 16 missed trades made live +1,093 (+68 each); like for like the pullback is 665 points worse.
+
+4. FILL REALISM (attack 1)
+   The original's rule is internally CONSISTENT, not optimistic in itself, provided the live order is defined on the dealing side: for a long, "IG's OFFER at the signal
+   minus 0.25 ATR" (bid low below the limit = offer at the order level; charging the spread on top books the buy at the offer). If the engine instead sets a long's level
+   from the bid or mid, the order is effectively deeper and fills less often.
+   But the result is extremely sensitive to marginal fills. Using the original's (untradeable) order handling, flattering the pullback:
+     fill needs 0.5 pt through the limit   +5,386 / +1,428 /   +894   (below live in 2 of 3 periods)
+     fill needs 1 pt through               +4,309 /   +740 /   +421
+     fill needs 2 pt through               +2,214 / -1,999 /   -468
+     long needs bid low < limit - spread   +5,640 /   +919 /   +763   (this double-counts the spread on longs, so it is harsher than reality)
+     1 pt adverse fill slippage            +5,578 /   -253 /   +756        2 pt: +3,352 / -3,166 / -567
+   With tradeable order handling AND 0.5 pt through: +2,814 / -789 / -455. With strict fills + 1 pt slippage: -2,169 / -6,956 / -2,375.
+   Reason: about 1% of fills are trades where the low only just reached the order and bounced - perfect bottom-tick entries worth roughly 40 points each. Dukascopy's
+   bid and IG's price differ by more than half a point, so the back-test cannot tell whether those would have filled. (IG does not slip limit orders against you, so the
+   slippage lines are stress tests, not expectations.) Also: the order distance is small - median 5.3 points, under 4 points on 30% of signals - which may be inside
+   IG's minimum order distance at times; check before any build.
+
+5. FILL BAR (attack 2): CLEAN
+   No remaining use of the fill bar's favourable extreme: only its close feeds breakeven/trail, and the target is not checked in that bar. The stop IS checked against the
+   whole fill bar, and that is exact, not optimistic (a long's stop is below its limit, so a low at the stop came after the fill). "Fill bar touches the stop = stopped" is
+   therefore already the base case (371 such trades). Ignoring the fill bar altogether for breakeven/trail: +6,087 / +2,730 / +2,220 - no material change.
+
+6. ROBUSTNESS (attack 5), on the original's handling
+   Surface: smooth, not a spike - deeper and longer is better throughout (0.10 ATR is no better than live; 0.5 ATR/60 min best). That pattern is what the hindsight
+   handling produces: the deeper the order, the more it is worth to be given the deep fill AND a second chance.
+   By year, live v pullback: 2020 +261 v +1,171; 2021 +1,008 v +1,546; 2022 +2,539 v +4,298; 2023 +900 v +407; 2024 -513 v +1,822; 2025 +1,229 v +531; 2026 +1,524 v +1,542.
+   Ahead in 4 years, behind in 2, level in 1. Longs +8,602 -> +10,717; shorts -1,655 -> +600 (gain is even between sides, so no bid-side artefact).
+   Daily difference (pullback minus live): +4,369 in total, but +1,187 without its 10 best days.
+   Paired daily t, pullback minus live: 2020-22 +2.26, 2023-25 +0.77, 2026 +0.01, all +1.69, IG bars +0.65. Even on its own terms, nothing since 2023.
+   Tradeable handling: 2020-22 +0.72, 2023-25 -0.61, 2026 -0.85, all -0.48, IG bars +0.63.
+
+7. WITHOUT THE 10:00-10:29 BLOCK (attack 6)
+   Live +1,885 / +55 / +2,232. Original handling +6,659 / +2,347 / +3,047 (beats). One working order +3,360 / -906 / +1,230; several orders +3,360 / -906 / +1,297
+   (worse than live in 2 of 3 periods). Same story.
+
+8. COST (attack 7): FAIR
+   Charging the same round-trip spread to a limit entry as to a market entry is right for IG spread betting: a buy limit is filled at IG's offer and the exit is at the bid,
+   so the full spread is still paid. There is no maker saving. Average charged 1.06-1.43 points a trade. Fair only if the order level is set off the dealing side (see 4).
+
+9. IG'S OWN BARS
+   +1,317 v +1,015 reproduces and barely moves under any of my tests (+1,308 with one working order). But it is 108 trades over 26 days, paired t +0.6: no evidence either way.
+
+FAULTS IN THE ORIGINAL
+ a. Hindsight order handling (section 2) - decisive. An unfilled order never blocks later signals, but a filled one hides them.
+ b. "Filled 88% of signals" hides that the 12% missed are live's best trades (+40 a trade, 94% winners); no decomposition was shown.
+ c. No sensitivity to marginal fills; the whole edge (0.67 points a trade) is smaller than the uncertainty in whether a touch fills.
+ d. t 2.96 is the pullback's own t, not the difference from live; the paired difference is t 1.69 and about zero since 2023.
+ e. Targets are filled at the target even when the bar opens beyond it (live-faithful code fills at the open). Small: about 100 points.
+ f. The 2026 "pass" is +1,542 v +1,528 - 14 points on 1,074 trades; it is a tie, and a pass rule of "more" should not be met by that.
+
+WHAT COULD STILL BE DONE
+ A DEMO forward test of this entry is not justified by the back-test. If one is wanted anyway, it should be a shadow log only (record, per live signal, whether a
+ 0.25 ATR order off IG's offer would have filled and its result) with ONE working order replaced by each new signal - that settles the marginal-fill question on IG's
+ real prices at no cost. The averaging-down versions were not re-tested here.

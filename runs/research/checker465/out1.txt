@@ -1,0 +1,22 @@
+LONG HISTORY (Dukascopy bid bars)
+E0 live market                     2020-22: n 2847 tot  +3807 | 2023-25: n 2921 tot  +1616 | 2026: n 1148 tot  +1524 | worst month  -597 | t(20-25) +1.55 | filled 100%
+P1 pullback 0.25 ATR 30m           2020-22: n 2687 tot  +7014 | 2023-25: n 2765 tot  +2760 | 2026: n 1074 tot  +1542 | worst month  -464 | t(20-25) +2.99 | filled 88%
+P2 pullback 0.5 ATR 30m            2020-22: n 2500 tot  +7756 | 2023-25: n 2588 tot  +4912 | 2026: n  975 tot  +1810 | worst month  -698 | t(20-25) +4.19 | filled 75%
+P3 pullback 1.0 ATR 30m            2020-22: n 2078 tot  +4628 | 2023-25: n 2128 tot  +2732 | 2026: n  794 tot  +2360 | worst month  -486 | t(20-25) +3.12 | filled 52%
+P4 pullback 0.5 ATR 60m            2020-22: n 2533 tot  +8944 | 2023-25: n 2623 tot  +6391 | 2026: n  997 tot  +3135 | worst month  -698 | t(20-25) +5.00 | filled 80%
+D1 market 15 min later             2020-22: n 2492 tot  +2665 | 2023-25: n 2551 tot   -363 | 2026: n  958 tot  -1631 | worst month  -628 | t(20-25) +0.73 | filled 100%
+D2 market 30 min later             2020-22: n 2220 tot   -461 | 2023-25: n 2307 tot   +375 | 2026: n  862 tot  -1616 | worst month  -786 | t(20-25) -0.03 | filled 100%
+IG BARS
+E0 live market                     IG bars: n  168 tot  +1192 | filled 100%
+P1 pullback 0.25 ATR 30m           IG bars: n  153 tot  +1473 | filled 85%
+P2 pullback 0.5 ATR 30m            IG bars: n  139 tot  +1336 | filled 71%
+P3 pullback 1.0 ATR 30m            IG bars: n  103 tot  +1103 | filled 47%
+P4 pullback 0.5 ATR 60m            IG bars: n  146 tot  +1553 | filled 78%
+D1 market 15 min later             IG bars: n  143 tot   +701 | filled 99%
+D2 market 30 min later             IG bars: n  136 tot  -1086 | filled 100%
+SAME, target filled at the target price even when the bar opens beyond it (what the original's run() does)
+E0 live market                     2020-22: n 2847 tot  +3733 | 2023-25: n 2921 tot  +1518 | 2026: n 1148 tot  +1524 | worst month  -597 | t(20-25) +1.50 | filled 100%
+P1 pullback 0.25 ATR 30m           2020-22: n 2687 tot  +7014 | 2023-25: n 2765 tot  +2661 | 2026: n 1074 tot  +1542 | worst month  -464 | t(20-25) +2.96 | filled 88%
+P4 pullback 0.5 ATR 60m            2020-22: n 2533 tot  +8944 | 2023-25: n 2623 tot  +6292 | 2026: n  997 tot  +3135 | worst month  -698 | t(20-25) +4.98 | filled 80%
+E0 live market                     IG bars 18Nov-24Dec: n 115 tot +1015
+P1 pullback 0.25 ATR 30m           IG bars 18Nov-24Dec: n 108 tot +1317

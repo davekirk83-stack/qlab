@@ -1,0 +1,92 @@
+columns: totals 2020-22 / 2023-25 / 2026 | worst month 2020-25 | trade t 2020-25 | share of signals filled | IG bars 18Nov-24Dec total
+E0 live market                                  +3807  +1616  +1524 | wm  -597 | t +1.55 | fill 100% | IG  +1015 (n 115)
+P1 0.25 ATR 30m (original fill rule)            +7014  +2760  +1542 | wm  -464 | t +2.99 | fill  88% | IG  +1317 (n 108) | paired daily t v live: +2.26 +0.77 +0.01 all +1.69 IG +0.65
+
+1. FILL REALISM
+touch counts as fill (low <= limit)             +7014  +2760  +1542 | wm  -464 | t +2.99 | fill  88% | IG  +1317 (n 108) | paired daily t v live: +2.26 +0.77 +0.01 all +1.69 IG +0.65
+must trade 0.5 pt THROUGH the limit             +5386  +1428   +894 | wm  -471 | t +2.09 | fill  87% | IG  +1317 (n 108) | paired daily t v live: +1.12 -0.12 -0.40 all +0.29 IG +0.65
+must trade 1 pt THROUGH the limit               +4309   +740   +421 | wm  -456 | t +1.55 | fill  85% | IG  +1339 (n 107) | paired daily t v live: +0.36 -0.58 -0.70 all -0.57 IG +0.69
+must trade 2 pt THROUGH the limit               +2214  -1999   -468 | wm  -575 | t +0.07 | fill  83% | IG  +1509 (n 107) | paired daily t v live: -1.04 -2.26 -1.33 all -2.70 IG +1.08
+must trade 3 pt THROUGH the limit                -650  -4085   -814 | wm  -621 | t -1.48 | fill  81% | IG  +1225 (n 104) | paired daily t v live: -2.89 -3.45 -1.56 all -4.61 IG +0.41
+strict: long needs bid low < limit - spread     +5640   +919   +763 | wm  -506 | t +2.01 | fill  86% | IG  +1473 (n 108) | paired daily t v live: +1.27 -0.46 -0.49 all +0.14 IG +0.99
+strict + short needs 1 pt through               +2256   -950   -234 | wm  -616 | t +0.40 | fill  83% | IG  +1494 (n 107) | paired daily t v live: -1.07 -1.66 -1.11 all -2.22 IG +1.03
+original fill, 1 pt adverse fill slippage       +5578   -253   +756 | wm  -557 | t +1.61 | fill  88% | IG  +1559 (n 108) | paired daily t v live: +1.31 -1.27 -0.50 all -0.34 IG +1.45
+original fill, 2 pt adverse fill slippage       +3352  -3166   -567 | wm  -621 | t +0.06 | fill  88% | IG  +1322 (n 107) | paired daily t v live: -0.33 -3.37 -1.37 all -2.92 IG +0.86
+strict(+1 short) AND 1 pt slippage               +818  -3695   -966 | wm  -825 | t -0.88 | fill  83% | IG  +1734 (n 107) | paired daily t v live: -2.14 -3.45 -1.57 all -4.13 IG +1.95
+strict(+1 short) AND 2 pt slippage              -1278  -6595  -2236 | wm  -889 | t -2.38 | fill  83% | IG  +1464 (n 105) | paired daily t v live: -3.51 -5.54 -2.40 all -6.57 IG +1.28
+
+2. FILL BAR
+fill bar ignored for breakeven/trail            +6087  +2730  +2220 | wm  -443 | t +2.64 | fill  88% | IG  +2095 (n 104) | paired daily t v live: +1.52 +0.74 +0.43 all +1.53 IG +3.11
+   (the stop is always checked against the fill bar's full range in my simulator and in the original: for a long the stop is below the limit,
+    so a low at the stop must have come after the fill. 'Fill bar touches stop = stopped' is therefore already the base case.)
+
+3. PENDING ORDERS
+one order: same side replaces, opposite cancels+new  +4821   +677   +194 | wm  -455 | t +1.67 | fill  85% | IG  +1308 (n 107) | paired daily t v live: +0.72 -0.61 -0.85 all -0.48 IG +0.63
+one order: same side replaces, opposite only cancels  +4821   +682   +194 | wm  -455 | t +1.68 | fill  85% | IG  +1308 (n 107) | paired daily t v live: +0.72 -0.61 -0.85 all -0.48 IG +0.63
+one order: first rests 30 min, others ignored   +3832   -446   -679 | wm  -626 | t +1.07 | fill  88% | IG   +648 (n 101) | paired daily t v live: +0.02 -1.36 -1.28 all -1.54 IG -0.61
+replace + strict(+1 short) + 1 pt slip          -2169  -6956  -2375 | wm  -882 | t -2.78 | fill  80% | IG  +1588 (n 107) | paired daily t v live: -4.27 -5.38 -2.47 all -6.98 IG +1.63
+replace + strict(+1 short) + 2 pt slip          -4199  -9946  -3664 | wm  -948 | t -4.26 | fill  80% | IG  +1320 (n 105) | paired daily t v live: -5.50 -7.46 -3.33 all -9.39 IG +0.84
+first + strict(+1 short) + 1 pt slip            -2827  -7768  -3023 | wm  -831 | t -3.38 | fill  84% | IG   +956 (n 100) | paired daily t v live: -4.32 -6.11 -2.62 all -7.40 IG -0.11
+
+4. SELECTION: the SAME signals live trades, each given the pullback order on its own (no interaction between trades)
+   long history 2020-22    : live trades 2847, filled 2516 (88%). Filled: live  -7160 -> pullback  +3029 = gain +10189 (price improvement alone +14980, 6.0/trade). MISSED 331: live made +10967 on them (+33.1/trade, won 94%; filled ones live -2.8/trade). Net   -778
+   long history 2023-25    : live trades 2921, filled 2581 (88%). Filled: live -11556 -> pullback    +27 = gain +11583 (price improvement alone +16373, 6.3/trade). MISSED 340: live made +13172 on them (+38.7/trade, won 95%; filled ones live -4.5/trade). Net  -1590
+   long history 2026       : live trades 1148, filled 1009 (88%). Filled: live  -6880 -> pullback   -443 = gain  +6437 (price improvement alone +10340, 10.2/trade). MISSED 139: live made  +8404 on them (+60.5/trade, won 90%; filled ones live -6.8/trade). Net  -1967
+   long history all        : live trades 6916, filled 6106 (88%). Filled: live -25596 -> pullback  +2613 = gain +28209 (price improvement alone +41693, 6.8/trade). MISSED 810: live made +32543 on them (+40.2/trade, won 94%; filled ones live -4.2/trade). Net  -4334
+   actual P1 run minus this like-for-like set (extra trades taken because a missed order leaves the book free): 2020-22 +3985 2023-25 +2733 2026 +1985 all +8703
+   IG bars 18Nov-24Dec: live trades 115, filled 99 (86%). Filled: live    -78 -> pullback   +350 = gain   +428 (price improvement alone  +1423, 14.4/trade). MISSED 16: live made  +1093 on them (+68.3/trade, won 81%; filled ones live -0.8/trade). Net   -665
+
+5. ROBUSTNESS  surface: total 2020-22 / 2023-25 / 2026 | worst month | t | fill | IG  (original fill rule; then strict+1pt slip, one order replace)
+pull 0.10 ATR, 15 min                           +4333   -538  +1111 | wm  -565 | t +1.11 | fill  93% | IG  +1108 (n 115) | paired daily t v live: +0.48 -1.79 -0.36 all -1.03 IG +0.27
+pull 0.15 ATR, 15 min                           +5956    +28  +1084 | wm  -672 | t +1.76 | fill  90% | IG   +940 (n 111) | paired daily t v live: +1.83 -1.21 -0.34 all +0.06 IG -0.19
+pull 0.25 ATR, 15 min                           +5160  +1753  +1670 | wm  -496 | t +2.13 | fill  83% | IG  +1186 (n 105) | paired daily t v live: +1.00 +0.09 +0.10 all +0.64 IG +0.36
+pull 0.35 ATR, 15 min                           +5120  +2054  +1487 | wm  -610 | t +2.31 | fill  77% | IG  +1575 (n 100) | paired daily t v live: +0.90 +0.26 -0.02 all +0.64 IG +1.26
+pull 0.50 ATR, 15 min                           +4859  +1791  +2105 | wm  -620 | t +2.27 | fill  67% | IG  +1097 (n 90) | paired daily t v live: +0.64 +0.09 +0.34 all +0.60 IG +0.18
+pull 0.10 ATR, 30 min                           +5549   +148  +1211 | wm  -599 | t +1.66 | fill  95% | IG  +1108 (n 115) | paired daily t v live: +1.60 -1.21 -0.30 all -0.02 IG +0.27
+pull 0.15 ATR, 30 min                           +7824  +1118   +789 | wm  -612 | t +2.62 | fill  93% | IG   +957 (n 113) | paired daily t v live: +3.26 -0.38 -0.56 all +1.25 IG -0.15
+pull 0.25 ATR, 30 min                           +7014  +2760  +1542 | wm  -464 | t +2.99 | fill  88% | IG  +1317 (n 108) | paired daily t v live: +2.26 +0.77 +0.01 all +1.69 IG +0.65
+pull 0.35 ATR, 30 min                           +7232  +3721  +1428 | wm  -613 | t +3.47 | fill  83% | IG  +1476 (n 105) | paired daily t v live: +2.20 +1.26 -0.06 all +1.98 IG +1.07
+pull 0.50 ATR, 30 min                           +7756  +4912  +1810 | wm  -698 | t +4.19 | fill  75% | IG   +881 (n 96) | paired daily t v live: +2.26 +1.86 +0.16 all +2.47 IG -0.27
+pull 0.10 ATR, 60 min                           +6169   +158  +1657 | wm  -599 | t +1.84 | fill  96% | IG  +1108 (n 116) | paired daily t v live: +2.20 -1.20 +0.12 all +0.53 IG +0.27
+pull 0.15 ATR, 60 min                           +8646  +1428  +1162 | wm  -612 | t +2.95 | fill  94% | IG   +957 (n 115) | paired daily t v live: +3.95 -0.14 -0.27 all +1.91 IG -0.15
+pull 0.25 ATR, 60 min                           +8042  +3213  +2423 | wm  -467 | t +3.44 | fill  90% | IG  +1300 (n 113) | paired daily t v live: +2.99 +1.06 +0.56 all +2.57 IG +0.61
+pull 0.35 ATR, 60 min                           +8418  +4438  +2480 | wm  -613 | t +4.07 | fill  86% | IG  +1579 (n 109) | paired daily t v live: +2.97 +1.68 +0.62 all +3.05 IG +1.34
+pull 0.50 ATR, 60 min                           +8944  +6391  +3135 | wm  -698 | t +5.00 | fill  80% | IG   +735 (n 103) | paired daily t v live: +2.98 +2.61 +0.94 all +3.80 IG -0.54
+   -- same surface under strict fill (+1 short) + 1 pt slip + one working order (replace)
+STRICT pull 0.10 ATR, 15 min                    -2936  -7786  -1897 | wm  -815 | t -3.15 | fill  86% | IG  +1052 (n 112) | paired daily t v live: -5.78 -7.50 -2.99 all -9.50 IG +0.11
+STRICT pull 0.15 ATR, 15 min                    -2116  -7471  -1808 | wm  -758 | t -2.85 | fill  83% | IG   +615 (n 108) | paired daily t v live: -4.71 -6.62 -2.47 all -7.98 IG -1.11
+STRICT pull 0.25 ATR, 15 min                    -2797  -6386  -1586 | wm  -780 | t -2.85 | fill  75% | IG  +1526 (n 103) | paired daily t v live: -4.96 -5.04 -2.00 all -6.85 IG +1.44
+STRICT pull 0.35 ATR, 15 min                    -2249  -6010  -2690 | wm  -649 | t -2.69 | fill  69% | IG  +1119 (n 97) | paired daily t v live: -3.84 -4.36 -2.58 all -6.25 IG +0.21
+STRICT pull 0.50 ATR, 15 min                    -2584  -5394   -340 | wm  -790 | t -2.78 | fill  60% | IG   +866 (n 88) | paired daily t v live: -3.66 -3.67 -1.04 all -4.86 IG -0.31
+STRICT pull 0.10 ATR, 30 min                    -2131  -8388  -2228 | wm  -832 | t -3.07 | fill  88% | IG   +990 (n 113) | paired daily t v live: -4.96 -7.86 -3.28 all -9.43 IG -0.07
+STRICT pull 0.15 ATR, 30 min                    -1387  -7846  -2610 | wm  -822 | t -2.72 | fill  85% | IG   +629 (n 110) | paired daily t v live: -3.99 -6.88 -3.02 all -8.03 IG -1.09
+STRICT pull 0.25 ATR, 30 min                    -2169  -6956  -2375 | wm  -882 | t -2.78 | fill  80% | IG  +1588 (n 107) | paired daily t v live: -4.27 -5.38 -2.47 all -6.98 IG +1.63
+STRICT pull 0.35 ATR, 30 min                    -2460  -5982  -3139 | wm  -708 | t -2.69 | fill  74% | IG  +1080 (n 105) | paired daily t v live: -3.89 -4.33 -2.87 all -6.42 IG +0.14
+STRICT pull 0.50 ATR, 30 min                    -2156  -5172  -1678 | wm  -835 | t -2.45 | fill  66% | IG   +746 (n 97) | paired daily t v live: -3.35 -3.59 -1.78 all -5.05 IG -0.56
+STRICT pull 0.10 ATR, 60 min                    -2239  -8447  -2087 | wm  -832 | t -3.11 | fill  89% | IG   +990 (n 115) | paired daily t v live: -5.04 -7.80 -3.12 all -9.35 IG -0.07
+STRICT pull 0.15 ATR, 60 min                    -1488  -8135  -2306 | wm  -822 | t -2.83 | fill  87% | IG   +575 (n 113) | paired daily t v live: -4.05 -6.94 -2.75 all -7.95 IG -1.22
+STRICT pull 0.25 ATR, 60 min                    -2424  -7016  -2459 | wm  -882 | t -2.87 | fill  81% | IG  +1568 (n 111) | paired daily t v live: -4.46 -5.31 -2.51 all -7.06 IG +1.54
+STRICT pull 0.35 ATR, 60 min                    -2784  -6405  -2920 | wm  -725 | t -2.91 | fill  76% | IG  +1077 (n 109) | paired daily t v live: -4.16 -4.47 -2.62 all -6.49 IG +0.14
+STRICT pull 0.50 ATR, 60 min                    -2628  -5506  -1683 | wm  -959 | t -2.68 | fill  69% | IG   +623 (n 104) | paired daily t v live: -3.66 -3.61 -1.77 all -5.24 IG -0.80
+   year by year (live | P1 original | P1 strict+1pt slip+replace):
+     2020:   +261 |  +1171 |  -2539
+     2021:  +1008 |  +1546 |  -1274
+     2022:  +2539 |  +4298 |  +1644
+     2023:   +900 |   +407 |  -1989
+     2024:   -513 |  +1822 |  -1924
+     2025:  +1229 |   +531 |  -3042
+     2026:  +1524 |  +1542 |  -2375
+   live         total  +6947; without 10 best days  +2396; without 10 worst +10297; without both  +5746
+   P1 original  total +11317; without 10 best days  +6373; without 10 worst +14240; without both  +9297
+   P1 strict    total -11500; without 10 best days -15962; without 10 worst  -8202; without both -12664
+   daily difference P1-live: total +4369; without its 10 best days +1187; without 10 worst +7390; days positive 65% negative 35%
+   live         longs n 3863  +8602 (+2.23) | shorts n 3053  -1655 (-0.54)
+   P1 original  longs n 3636 +10717 (+2.95) | shorts n 2890   +600 (+0.21)
+   P1 strict    longs n 3481  -3909 (-1.12) | shorts n 2857  -7591 (-2.66)
+
+6. WITHOUT the 10:00-10:29 block (plain live signals)
+   E0 no block           +1885    +55  +2232 | wm  -759 | IG   +602
+   P1 no block           +6659  +2347  +3047 | wm  -499 | IG  +1339 | paired t all +2.90
+   P1 strict no block    -3831  -9472  -1040 | wm  -880 | IG   +nan | paired t all -6.62
+
+7. COST. spread (points) charged per trade, mean by year: 2020:1.37 2021:1.32 2022:1.31 2023:1.35 2024:1.43 2025:1.33 2026:1.06 | IG file: 1.35

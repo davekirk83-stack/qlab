@@ -1,0 +1,29 @@
+E0 live market                                        +3807  +1616  +1524 | n 6916 | wm  -597 | IG  +1015
+P1 as the original models it                          +7014  +2760  +1542 | n 6526 | wm  -464 | t +2.99 | IG  +1317 | paired daily t v live: +2.26 +0.77 +0.01 all +1.69 IG +0.65
+TRUE several orders, first hit wins, 0 pt through     +4821   +700   +260 | n 6553 | wm  -455 | t +1.68 | IG  +1308 | paired daily t v live: +0.72 -0.59 -0.81 all -0.45 IG +0.63
+TRUE several orders, first hit wins, 0.5 pt through   +2814   -789   -388 | n 6503 | wm  -545 | t +0.62 | IG  +1308 | paired daily t v live: -0.71 -1.54 -1.22 all -2.03 IG +0.63
+TRUE several orders, first hit wins, 1 pt through     +1528  -1927   -885 | n 6450 | wm  -545 | t -0.12 | IG  +1308 | paired daily t v live: -1.62 -2.26 -1.52 all -3.12 IG +0.63
+TRUE several orders, first hit wins, 2 pt through      -995  -5146  -1761 | n 6353 | wm  -689 | t -1.91 | IG  +1479 | paired daily t v live: -3.18 -4.09 -2.16 all -5.49 IG +1.01
+ONE order (replace), 0 pt through                     +4821   +677   +194 | n 6553 | wm  -455 | t +1.67 | IG  +1308 | paired daily t v live: +0.72 -0.61 -0.85 all -0.48 IG +0.63
+ONE order (replace), 0.5 pt through                   +2814   -789   -455 | n 6503 | wm  -545 | t +0.62 | IG  +1308 | paired daily t v live: -0.71 -1.54 -1.26 all -2.05 IG +0.63
+ONE order (replace), 1 pt through                     +1604  -1950   -952 | n 6451 | wm  -545 | t -0.11 | IG  +1308 | paired daily t v live: -1.56 -2.27 -1.57 all -3.13 IG +0.63
+ONE order (replace), 2 pt through                      -945  -5146  -1827 | n 6353 | wm  -689 | t -1.90 | IG  +1479 | paired daily t v live: -3.15 -4.09 -2.21 all -5.49 IG +1.01
+ONE order (replace) pull 0.15 30m                     +5994   -532   -199 | n 6690 | wm  -655 | t +1.60 | IG   +947 | paired daily t v live: +1.80 -1.64 -1.27 all -0.75 IG -0.18
+TRUE several orders      pull 0.15 30m                +5994   -532   -199 | n 6690 | wm  -655 | t +1.60 | IG   +947 | paired daily t v live: +1.80 -1.64 -1.27 all -0.75 IG -0.18
+ONE order (replace) pull 0.35 30m                     +4060   +552   +104 | n 6389 | wm  -702 | t +1.45 | IG  +1311 | paired daily t v live: +0.17 -0.63 -0.92 all -0.81 IG +0.63
+TRUE several orders      pull 0.35 30m                +4011   +575   +166 | n 6389 | wm  -702 | t +1.45 | IG  +1311 | paired daily t v live: +0.13 -0.61 -0.88 all -0.80 IG +0.63
+ONE order (replace) pull 0.5 30m                      +3476  +1128   +576 | n 6107 | wm  -788 | t +1.52 | IG   +945 | paired daily t v live: -0.20 -0.27 -0.53 all -0.58 IG -0.15
+TRUE several orders      pull 0.5 30m                 +3477  +1128   +630 | n 6107 | wm  -788 | t +1.52 | IG   +945 | paired daily t v live: -0.19 -0.27 -0.50 all -0.56 IG -0.15
+ONE order (replace) pull 0.25 60m                     +4552   +579   +661 | n 6607 | wm  -455 | t +1.56 | IG  +1291 | paired daily t v live: +0.53 -0.66 -0.55 all -0.44 IG +0.59
+TRUE several orders      pull 0.25 60m                +4552   +602   +728 | n 6607 | wm  -455 | t +1.57 | IG  +1291 | paired daily t v live: +0.53 -0.64 -0.50 all -0.40 IG +0.59
+ONE order (replace) pull 0.5 60m                      +3322   +893   +404 | n 6240 | wm  -788 | t +1.38 | IG   +828 | paired daily t v live: -0.29 -0.38 -0.63 all -0.75 IG -0.38
+TRUE several orders      pull 0.5 60m                 +3324   +916   +457 | n 6240 | wm  -788 | t +1.38 | IG   +828 | paired daily t v live: -0.29 -0.37 -0.60 all -0.73 IG -0.38
+no 10:00 block:
+E0 live market, no block                              +1885    +55  +2232
+P1 original mechanics, no block                       +6659  +2347  +3047 | n 7268 | wm  -499 | t +2.61 | IG  +1339 | paired daily t v live: +3.34 +1.49 +0.47 all +2.90
+ONE order (replace), no block                         +3360   -906  +1230 | n 7319 | wm  -660 | t +0.71 | IG  +1331 | paired daily t v live: +1.05 -0.59 -0.58 all -0.18
+TRUE several orders, no block                         +3360   -906  +1297 | n 7319 | wm  -660 | t +0.71 | IG  +1331 | paired daily t v live: +1.05 -0.59 -0.54 all -0.15
+original P1 trades 6526, true-multi trades 6553, same signal bar in both 6254
+signals: 13457; next signal within 1 bar 17%, within 6 bars 51%
+true-multi: trades whose exit bar = fill bar (stopped in the fill bar) 371
+order distance 0.25 ATR in points: median 5.3, 10th pct 2.7, 1st pct 1.3, share under 4 pts 29.9%
