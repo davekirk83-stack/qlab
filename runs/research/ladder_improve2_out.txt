@@ -1,0 +1,22 @@
+Doc 461 part 2 - range ladder, second improvement round (DK 26 Dec: "Find ways to improve these"; "Search online for ideas about execution").
+Doc 391 showed the ladder wins about 70% of the time and still loses roughly its costs: the average loss is over twice the average win.
+Ideas taken from published practice (Weissman, Mechanical Trading Systems: Bollinger mean reversion with an ADX filter for a non-trending market;
+practitioner breakout/reversion scripts: reject setups in trends, cap risk per trade, deeper entries only). FIXED BEFORE THE RUN:
+  BASE     as doc 391 (reference; must reproduce A -43.3% / B -52.3%)
+  ADX20    new ladders only while ADX(14) on 15-minute bars at the last closed bar is below 20
+  ADX15    same, below 15
+  DEEP     only the two deepest rungs (lower band -0.25 and -0.55 ATR), budget split 50/50
+  DEEP+ADX20
+  DEEP+ADX20+HOLD   (no regime exit)
+  TIGHT+ADX20       stop at 1.5 ATR below the average entry instead of 5% (caps the loss near the size of a win)
+Same data, costs, periods and PASS rule as doc 391: the variant with the largest pooled sum on A (2020-22) is the candidate; PASS = pooled result after
+cost positive on A AND on B (2023-Nov 2026) AND positive in at least 3 of 5 markets. Also reported: average win, average loss, win rate.
+BASE             | A n  8494 sum   -40.9% | B n 11190 sum   -54.3% | mean -0.0048% won 70% avg win +0.060% avg loss -0.157% | NQ -27%, US500 -23%, FTSE -23%, GBPUSD +4%, USDJPY -27% | by year {2020: 2, 2021: -12, 2022: -31, 2023: -8, 2024: -19, 2025: -14, 2026: -14} | by exit {'break': -341, 'cap': -1, 'mid': 768, 'regime': -522}
+ADX20            | A n  6059 sum   -38.4% | B n  8056 sum   -20.2% | mean -0.0042% won 72% avg win +0.055% avg loss -0.154% | NQ -14%, US500 -15%, FTSE -13%, GBPUSD +5%, USDJPY -21% | by year {2020: -14, 2021: -14, 2022: -10, 2023: -2, 2024: -7, 2025: -6, 2026: -5} | by exit {'break': -225, 'cap': 0, 'mid': 509, 'regime': -342}
+ADX15            | A n  3482 sum   -21.1% | B n  4594 sum   -15.4% | mean -0.0045% won 73% avg win +0.050% avg loss -0.151% | NQ -8%, US500 -12%, FTSE -9%, GBPUSD +7%, USDJPY -15% | by year {2020: -12, 2021: -7, 2022: -3, 2023: -4, 2024: -6, 2025: -5, 2026: 0} | by exit {'break': -137, 'cap': 0, 'mid': 267, 'regime': -165}
+DEEP             | A n  6794 sum   -43.1% | B n  8897 sum   -52.8% | mean -0.0061% won 60% avg win +0.090% avg loss -0.152% | NQ -34%, US500 -27%, FTSE -13%, GBPUSD +8%, USDJPY -30% | by year {2020: 3, 2021: -11, 2022: -36, 2023: -11, 2024: -19, 2025: -16, 2026: -6} | by exit {'break': -380, 'cap': -1, 'mid': 797, 'regime': -513}
+DEEP+ADX20       | A n  4700 sum   -29.0% | B n  6208 sum   -21.1% | mean -0.0046% won 63% avg win +0.083% avg loss -0.151% | NQ -14%, US500 -19%, FTSE -4%, GBPUSD +7%, USDJPY -19% | by year {2020: -12, 2021: -12, 2022: -5, 2023: -4, 2024: -5, 2025: -11, 2026: -2} | by exit {'break': -252, 'cap': 0, 'mid': 524, 'regime': -322}
+DEEP+ADX20+HOLD  | A n  4675 sum   -22.0% | B n  6176 sum   -10.2% | mean -0.0030% won 70% avg win +0.081% avg loss -0.198% | NQ -13%, US500 -17%, FTSE +10%, GBPUSD +12%, USDJPY -24% | by year {2020: -12, 2021: -5, 2022: -5, 2023: 1, 2024: -3, 2025: -8, 2026: 0} | by exit {'break': -420, 'cap': -11, 'mid': 398}
+TIGHT+ADX20      | A n  6151 sum   -50.1% | B n  8177 sum   -21.9% | mean -0.0050% won 60% avg win +0.054% avg loss -0.093% | NQ -12%, US500 -23%, FTSE -30%, GBPUSD +6%, USDJPY -14% | by year {2020: -21, 2021: -18, 2022: -11, 2023: 1, 2024: -8, 2025: -11, 2026: -4} | by exit {'break': -1, 'cap': 0, 'mid': 453, 'regime': -40, 'stop': -483}
+
+CANDIDATE (largest sum on A): ADX15: A -21.1%, B -15.4%, markets positive 1/5  PASS: False
