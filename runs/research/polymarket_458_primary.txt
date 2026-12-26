@@ -1,0 +1,57 @@
+
+=== PRIMARY top-volume  H=30d  usable markets 523
+                n  price    won    gap
+b                                     
+(0.019, 0.1]  147  0.054  0.102  0.048
+(0.1, 0.2]     77  0.150  0.221  0.071
+(0.2, 0.3]     71  0.251  0.324  0.073
+(0.3, 0.4]     41  0.347  0.390  0.043
+(0.4, 0.5]     35  0.460  0.400 -0.060
+(0.5, 0.6]     44  0.548  0.636  0.088
+(0.6, 0.7]     41  0.651  0.780  0.130
+(0.7, 0.8]     29  0.749  0.655 -0.094
+(0.8, 0.9]     22  0.849  0.864  0.015
+(0.9, 0.98]    16  0.934  0.938  0.004
+P1 c=0.01 n=147 mean=-6.26% EV/contract=-5.82c win=90% | TRAIN n=59 -0.99% TEST n=88 -9.79% | ex5worst -2.96% | clustered t=-2.42 | maxDD=9.9 stakes
+   worst5 ret: [-1.0, -1.0, -1.0, -1.0, -1.0]  neg-risk share 0.65
+   2024: n=31 mean=+1.26%
+   2025: n=53 mean=-11.62%
+   2026: n=62 mean=-3.92%
+   2027: n=1 mean=-100.00%
+P1 c=0.00 n=147 mean=-5.27% EV/contract=-4.82c win=90% | TRAIN n=59 +0.06% TEST n=88 -8.84% | ex5worst -1.93% | clustered t=-2.11 | maxDD=8.8 stakes
+P1 c=0.02 n=147 mean=-7.23% EV/contract=-6.82c win=90% | TRAIN n=59 -2.01% TEST n=88 -10.72% | ex5worst -3.96% | clustered t=-2.74 | maxDD=11.0 stakes
+P2 c=0.01 n=17 mean=-6.49% EV/contract=-5.93c win=88% | TRAIN n=9 -5.67% TEST n=8 -7.42% | ex5worst +6.96% | clustered t=-0.76 | maxDD=1.6 stakes
+   worst5 ret: [-1.0, -1.0, 0.01, 0.02, 0.03]  neg-risk share 0.76
+   2024: n=2 mean=+4.84%
+   2025: n=8 mean=-6.56%
+   2026: n=7 mean=-9.66%
+P2 c=0.00 n=17 mean=-5.49% EV/contract=-4.93c win=88% | TRAIN n=9 -4.66% TEST n=8 -6.43% | ex5worst +8.12% | clustered t=-0.63 | maxDD=1.6 stakes
+P2 c=0.02 n=17 mean=-7.48% EV/contract=-6.93c win=88% | TRAIN n=9 -6.66% TEST n=8 -8.39% | ex5worst +5.83% | clustered t=-0.88 | maxDD=1.7 stakes
+
+=== PRIMARY top-volume  H=7d  usable markets 554
+                n  price    won    gap
+b                                     
+(0.019, 0.1]  131  0.050  0.107  0.057
+(0.1, 0.2]     67  0.149  0.194  0.045
+(0.2, 0.3]     53  0.245  0.283  0.038
+(0.3, 0.4]     44  0.352  0.409  0.057
+(0.4, 0.5]     53  0.453  0.415 -0.038
+(0.5, 0.6]     64  0.551  0.594  0.043
+(0.6, 0.7]     62  0.655  0.710  0.055
+(0.7, 0.8]     35  0.752  0.771  0.020
+(0.8, 0.9]     24  0.853  0.875  0.022
+(0.9, 0.98]    21  0.942  0.952  0.011
+P1 c=0.01 n=131 mean=-7.09% EV/contract=-6.72c win=89% | TRAIN n=52 +0.02% TEST n=79 -11.77% | ex5worst -3.40% | clustered t=-2.63 | maxDD=10.1 stakes
+   worst5 ret: [-1.0, -1.0, -1.0, -1.0, -1.0]  neg-risk share 0.54
+   2024: n=28 mean=+0.48%
+   2025: n=44 mean=-7.88%
+   2026: n=59 mean=-10.10%
+P1 c=0.00 n=131 mean=-6.11% EV/contract=-5.72c win=89% | TRAIN n=52 +1.08% TEST n=79 -10.85% | ex5worst -2.39% | clustered t=-2.31 | maxDD=9.4 stakes
+P1 c=0.02 n=131 mean=-8.05% EV/contract=-7.72c win=87% | TRAIN n=52 -1.01% TEST n=79 -12.68% | ex5worst -4.40% | clustered t=-2.94 | maxDD=10.9 stakes
+P2 c=0.01 n=22 mean=+0.39% EV/contract=+0.47c win=95% | TRAIN n=9 +4.06% TEST n=13 -2.15% | ex5worst +6.00% | clustered t=0.05 | maxDD=0.9 stakes
+   worst5 ret: [-1.0, 0.01, 0.01, 0.02, 0.02]  neg-risk share 0.73
+   2024: n=1 mean=+2.09%
+   2025: n=14 mean=+4.91%
+   2026: n=7 mean=-8.89%
+P2 c=0.00 n=22 mean=+1.46% EV/contract=+1.47c win=95% | TRAIN n=9 +5.16% TEST n=13 -1.10% | ex5worst +7.14% | clustered t=0.26 | maxDD=0.9 stakes
+P2 c=0.02 n=22 mean=-0.65% EV/contract=-0.53c win=95% | TRAIN n=9 +2.99% TEST n=13 -3.18% | ex5worst +4.89% | clustered t=-0.15 | maxDD=0.9 stakes

@@ -1,0 +1,24 @@
+
+==== LEG1 short d5-9
+WTI       n=305 gross mean= -36.0bp | TRAIN n=145 net  -40.9bp | TEST n=160 net  -46.7bp | hit 44%
+BRENT     n=223 gross mean= -49.5bp | TRAIN n=62 net  -63.3bp | TEST n=161 net  -55.3bp | hit 43%
+NATGAS    n=304 gross mean= -37.2bp | TRAIN n=143 net  -15.0bp | TEST n=161 net  -72.1bp | hit 47%
+HEATOIL   n=306 gross mean= -68.2bp | TRAIN n=145 net  -70.3bp | TEST n=161 net  -81.5bp | hit 45%
+GASOLINE  n=306 gross mean= -65.5bp | TRAIN n=143 net  -69.5bp | TEST n=163 net  -77.0bp | hit 41%
+POOLED n=1444 net -59.4bp hit 44% | TRAIN -50.4bp (n 638) | TEST -66.6bp (n 806)
+ex 5 best windows: -66.3bp ; markets positive: 0/5
+monthly-block t = -2.67 (months 309)
+TEST pooled net by start position (sessions s..s+4): 1:+nan 2:-38 3:-33 4:-56 5:-67 6:-68 7:-39 8:-42 9:-25 10:-19 11:-13 12:-19 13:-45 14:-36 15:-61 16:-82 17:-98 18:+1 19:-41 20:+nan
+rank of the registered window (starts session 5) =  16 of 20
+
+==== LEG2 long d10-14
+WTI       n=298 gross mean= -12.0bp | TRAIN n=140 net  -36.6bp | TEST n=158 net   -5.3bp | hit 49%
+BRENT     n=214 gross mean= +24.4bp | TRAIN n=59 net   -1.4bp | TEST n=155 net  +23.2bp | hit 50%
+NATGAS    n=291 gross mean= -47.4bp | TRAIN n=135 net  -39.1bp | TEST n=156 net  -69.5bp | hit 45%
+HEATOIL   n=302 gross mean=  +4.3bp | TRAIN n=142 net  -39.0bp | TEST n=160 net  +27.7bp | hit 49%
+GASOLINE  n=299 gross mean=  -8.0bp | TRAIN n=140 net  -78.0bp | TEST n=159 net  +38.6bp | hit 49%
+POOLED n=1404 net -17.4bp hit 48% | TRAIN -43.7bp (n 616) | TEST +3.1bp (n 788)
+ex 5 best windows: -25.8bp ; markets positive: 1/5
+monthly-block t = -0.86 (months 305)
+TEST pooled net by start position (sessions s..s+4): 1:+nan 2:+22 3:+17 4:+40 5:+51 6:+52 7:+23 8:+26 9:+9 10:+3 11:-3 12:+3 13:+29 14:+20 15:+45 16:+66 17:+82 18:-17 19:+25 20:+nan
+rank of the registered window (starts session 10) =  17 of 20
