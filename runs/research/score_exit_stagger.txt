@@ -1,0 +1,21 @@
+Doc 464 part 3 - DK 26 Dec 07:56: "How is the exit structured? Staggered? A fixed percentage gain? Trailing stop?"  RULES FIXED BEFORE THE RUN.
+LIVE Score exit today: ONE position, all out together. Initial stop max(45 points, 1.5 ATR). Target 9 ATR (rarely reached). Once the trade has been
++25 points in profit the stop moves to breakeven (entry plus cost), and from then it trails 1 ATR behind the best price. Closed after 3 hours if still
+open. No staggering, no fixed-gain exit.
+TEST, same entries (live rule with the 10:00-10:29 NY block), same live-faithful mechanics, 2020-22 / 2023-25 / 2026 reported separately:
+ L0  live exit (reference)
+ F1  fixed gain: all out at +1 ATR, initial stop only           F2  all out at +2 ATR           F3  all out at +3 ATR
+ S1  staggered: half out at +1 ATR; rest: stop to breakeven once the first half is banked, then held to the 3-hour cap (no trail)
+ S2  staggered: half out at +1 ATR; rest: breakeven, then trail 3 ATR
+ S3  staggered: half out at +2 ATR; rest: breakeven, then held to the cap
+ S4  staggered: half out at +25 points; rest: live exit (breakeven +25, trail 1 ATR)
+Result per trade = the average of the two halves (same total stake as live). PASS (to DEMO as a candidate): better than L0 per trade AND in total in all
+three periods with the 2020-25 worst month no worse. Note for use: IG's minimum is 1p a point, so a staggered exit needs at least 2p a point.
+L0 live                              | 2020-22: n 2847 +1.31/trade total  +3733 won 61% | 2023-25: n 2921 +0.52/trade total  +1518 won 59% | 2026: n 1148 +1.33/trade total  +1524 won 56% | worst month  -597 months up 53% t(20-25) +1.50
+F1 all out +1 ATR                    | 2020-22: n 3513 -0.00/trade total     -7 won 71% | 2023-25: n 3480 -0.81/trade total  -2832 won 68% | 2026: n 1255 -1.81/trade total  -2267 won 62% | worst month -1240 months up 47% t(20-25) -0.93 | no
+F2 all out +2 ATR                    | 2020-22: n 2793 +0.56/trade total  +1562 won 56% | 2023-25: n 2852 -0.05/trade total   -150 won 53% | 2026: n 1056 -2.85/trade total  -3011 won 44% | worst month  -931 months up 51% t(20-25) +0.37 | no
+F3 all out +3 ATR                    | 2020-22: n 2461 +0.52/trade total  +1273 won 48% | 2023-25: n 2513 +0.53/trade total  +1330 won 45% | 2026: n  933 +0.39/trade total   +366 won 38% | worst month  -758 months up 53% t(20-25) +0.62 | no
+S1 half +1 ATR, rest BE then hold    | 2020-22: n 2485 +1.14/trade total  +2838 won 69% | 2023-25: n 2562 -0.55/trade total  -1415 won 66% | 2026: n  928 +0.95/trade total   +883 won 59% | worst month  -778 months up 49% t(20-25) +0.45 | no
+S2 half +1 ATR, rest BE + trail 3    | 2020-22: n 2583 +0.91/trade total  +2358 won 69% | 2023-25: n 2635 -0.39/trade total  -1038 won 65% | 2026: n  949 +1.46/trade total  +1388 won 60% | worst month  -765 months up 51% t(20-25) +0.42 | no
+S3 half +2 ATR, rest BE then hold    | 2020-22: n 2150 +0.72/trade total  +1543 won 55% | 2023-25: n 2245 -0.04/trade total    -82 won 52% | 2026: n  845 -0.37/trade total   -316 won 44% | worst month  -863 months up 51% t(20-25) +0.39 | no
+S4 half +25 pts, rest live           | 2020-22: n 2847 +1.01/trade total  +2888 won 65% | 2023-25: n 2921 -0.11/trade total   -318 won 63% | 2026: n 1148 +0.37/trade total   +424 won 66% | worst month  -713 months up 51% t(20-25) +0.88 | no
