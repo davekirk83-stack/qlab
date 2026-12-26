@@ -1,0 +1,19 @@
+long 2020-01-01 23:00:00+00:00 2026-12-24 18:10:00+00:00 423943 dups 0
+refreshed 2025-10-15 00:00:00+00:00 2026-12-24 18:10:00+00:00 78235
+monthly 2020-01-01 23:00:00+00:00 2025-12-31 21:10:00+00:00 359596
+-- 2020 2025-10-15 long 346869 monthly 346869 refreshed 0
+  long v monthly: common 346869, only-a 0, only-b 0, OHLC differ>0.01: 0, spread differ>0.001: 0
+-- 2025-10-15 2026 long 12727 monthly 12727 refreshed 13888
+  long v monthly: common 12727, only-a 0, only-b 0, OHLC differ>0.01: 0, spread differ>0.001: 0
+  long v refreshed: common 12289, only-a 438, only-b 1599, OHLC differ>0.01: 0, spread differ>0.001: 1562
+  monthly v refreshed: common 12289, only-a 438, only-b 1599, OHLC differ>0.01: 0, spread differ>0.001: 1562
+-- 2026 2027 long 64347 monthly 0 refreshed 64347
+  long v refreshed: common 64347, only-a 0, only-b 0, OHLC differ>0.01: 0, spread differ>0.001: 0
+long {'2025-09': 4932, '2025-10': 5157, '2025-11': 4642, '2025-12': 5283, '2026-01': 5220}
+monthly {'2025-09': 4932, '2025-10': 5157, '2025-11': 4642, '2025-12': 5283}
+refreshed {'2025-10': 3264, '2025-11': 4993, '2025-12': 5631, '2026-01': 5220}
+seam_nov1                V0 2020-25 n 6389 mean +0.358 t 0.62 h2 +0.124 hold n 513 +1.40
+seam_dec1                V0 2020-25 n 6395 mean +0.318 t 0.55 h2 +0.045 hold n 513 +1.40
+union_monthly_first      V0 2020-25 n 6393 mean +0.303 t 0.52 h2 +0.017 hold n 513 +1.40
+union_refreshed_first    V0 2020-25 n 6393 mean +0.303 t 0.52 h2 +0.017 hold n 513 +1.40
+19 Dec table:            V0 2020-25 n 6393 mean +0.30 t 0.52 h2 +0.02 hold n 513 +1.40

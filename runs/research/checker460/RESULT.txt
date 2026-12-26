@@ -1,0 +1,88 @@
+CHECKER 460 - independent check of the daily-profit tests (src/research/daily_profit_tests.py), 26 Dec 2026
+
+How I checked. I reused only the vetted simulators (checker_1219 signals + faithful simulator for Score; coil_vol_stop for Coil). The windows,
+clean-day filter, period splits, statistics and pass/fail logic are my own code (this folder). Full tables: out_score.txt, out_score_unclean.txt,
+out_coil.txt, out_data.txt, out_score_union_data.txt. Points are per trade after costs unless stated.
+
+------------------------------------------------------------------------------------------------------------------------------------
+WHAT REPRODUCES
+A. Score, no fills 10:00-10:29 New York: REPRODUCES, every figure. 2020-25 +0.92 v +0.27 (t 1.51 v 0.46), halves 1.34 v 0.60 and 0.51 v -0.05,
+   worst month -597 v -759. Hold-out Aug-Dec 2026: all days +0.40 (463 trades) v +1.50 (531); clean days +2.01 (325) v +1.19 (374).
+B. Score exits: REPRODUCES. None passes. V1 and V4 beat V0 on mean, both halves and the clean hold-out, with a worse worst month (-991, -907 v -759).
+C. Coil: REPRODUCES, every figure (08:45-08:59 -0.03; 08:30-09:29 +1.24 v +0.89, halves 2.41/0.11 v 2.39/-0.58, test 1.00 v 0.92, worst month
+   -812 v -1034; demo rule +1.35, halves 1.28/1.42, test 2.24, worst month -711; nothing passes on top of the demo rule).
+D. Calibration +0.27 v +0.30: EXPLAINED EXACTLY. See below.
+
+------------------------------------------------------------------------------------------------------------------------------------
+D. WHY THE CALIBRATION MISSED
+The long file used today is the monthly files to end-2025 followed by the refreshed file from 1 Jan 2026. The file used on 19 Dec (and this morning
+for the US-open test) was the monthly files PLUS every bar of the refreshed file, which starts 15 Oct 2025 and holds 1,599 bars for 15 Oct-31 Dec
+2025 that the monthly files lack (all but 3 are outside cash hours). Rebuilding it that way gives V0 2020-25 = 6,393 trades, +0.30, t 0.52,
+2023-25 +0.02: the 19 Dec numbers to the last digit. The missing overnight bars shift the indicators, so the last 11 weeks of 2025 change by about
+220 points in total. Nothing before 15 Oct 2025 and nothing in 2026 changes.
+Does it matter? Not for any verdict. On the 19 Dec style file claim A reads +0.94 v +0.30, halves 1.34/0.55 v 0.60/0.02, worst month the same, and
+the hold-out is identical. The long file should still be rebuilt as the union, since the fuller data is the better data.
+
+------------------------------------------------------------------------------------------------------------------------------------
+A. SCORE 10:00-10:29 BLOCK - STRESS TESTS
+1. In sample or out? The window was picked from the same 2020-25 data, as the worst of 13 half-hours. A shuffle test puts the chance of a worst
+   half-hour that bad, if time of day meant nothing, at about 5%. So the three in-sample legs of the rule were passed before the test began; the
+   hold-out is the only real test.
+   Hold-out Aug-Dec 2026, daily difference (blocked minus live):
+     all days    -610 points over 104 days, t -0.75 (worse)
+     clean days  +207 points over 68 days,  t +0.34 (better)
+   By month the block is better in Aug and Dec and worse in Sep, Oct and Nov, on both counts. Without its 3 best days the clean-day gain is -231.
+   The trades the block removes (live fills 10:00-10:29):
+                      all days                clean days
+     2020-22          419, -3.77, t -1.71     408, -3.49, t -1.57
+     2023-25          442, -3.96, t -1.79     433, -3.85, t -1.70
+     2026 Jan-Jul     119, +1.15, t +0.18      90, -1.08, t -0.13
+     2026 Aug-Dec      82, +5.82, t +0.55      58, -8.54, t -1.01
+   Is "clean days only" fair? No, it flatters. 36 of 104 hold-out weekdays are thrown out, and with them 24 trades in the blocked window that made
+   +973 points. The largest is a short on 19 Nov 2026 that hit its target for +631 within the hour on a 1,000-point down day; the day is
+   "unclean" only because bars are missing from 14:00, hours after the trade closed. Eight of the 24 were on days whose data is complete to 13:00.
+   A fairer filter (keep a trade when no bar is missing between its signal and its 3-hour limit) gives hold-out +0.35 v +1.38: the block FAILS.
+   2026 as a whole (Jan-Jul was in neither sample): all days the block costs 708 points (t -0.66); clean days it adds 406 (t +0.46).
+   Out of sample there is no evidence either way. The pass rests on the choice of filter and, in the end, on one trade.
+2. Neighbouring windows (2020-25 change in mean / total against live):
+     09:45-10:14  -0.09 / -692     10:15-10:44  +0.20 / +1,017     10:30-10:59  +0.18 / +959     10:00-10:59  +0.85 / +4,021
+   The weak zone is 10:00 to 11:00 as a whole, with a hard edge at 10:00 (fills 09:45-09:59 make money in both halves). Moving the window later
+   or widening it keeps a gain; moving it 15 minutes earlier loses it. 10:00-10:59 also passes on clean days and fails on all days.
+3. Year by year, removed trades' mean and the change in the year's total:
+     2020 -5.33 / +638    2021 -4.73 / +1,155    2022 -1.95 / +129    2023 -3.50 / +163    2024 -2.76 / +117    2025 -5.45 / +1,367
+     2026 +3.06 / -708
+   Negative in all six in-sample years (none significant alone), then the sign flips in 2026. Two thirds of the gain comes from 2021 and 2025.
+4. Extreme days, 2020-25 gain +3,570: without the 10 most helpful days +2,095; without the 10 best and 10 worst +3,618 (t 2.98 on changed days);
+   without the 25 most helpful +567. By half, without the 10 most helpful: +700 and +331. It survives, but it is a fat-tailed result.
+5. Mechanism: none found. The first bar is not the problem: fills at 10:00 exactly average -1.80 (t -0.48), and blocking only that bar does
+   nothing (-0.04). The loss sits at 10:05 (-7.85) and 10:20 (-8.40). On a rough proxy for ISM days (1st and 3rd trading day of the month) the
+   removed trades MADE +3.18 (93 trades); the loss is on ordinary days (-4.72, t -2.85). I had no dated calendar for JOLTS, confidence or
+   home sales, so that part is untested.
+VERDICT A: VALID WITH CAVEATS, as a demo-only forward test and nothing more. The in-sample pattern is steady (both halves, six years, paired daily
+t about 2.0 and 1.6) and a demo trial costs nothing. But the "pass on the clean-day hold-out" should not be counted as confirmation: it fails on all
+days, fails on the fairer trade-level filter, and 2026 leans the other way. No case for live.
+
+------------------------------------------------------------------------------------------------------------------------------------
+C. COIL - STRESS TESTS
+6. Paired daily difference, variant minus live (points, t):
+                          train (2024-Nov 25)   2024            2025 Jan-Nov     test (Dec 25-26 Nov 26)
+     08:30-09:29 block    +617, t 1.06          -25, t -0.07    +642, t 1.47     +79, t 0.16
+     demo rule            +510, t 0.38          -1,169, t -1.40 +1,679, t 1.60   +1,069, t 0.77
+   The 08:30-09:29 block "passes" 2024 only because 2.41 beats 2.39 on fewer trades; the 2024 total is lower. The 98 trades it removes in train
+   were not losers (+0.23 each, +23 in total): the whole gain comes from which later trades the book then takes. Without the 10 most helpful
+   days the train gain is -483.
+2. Neighbours: 08:15-09:14 is WORSE than live (-505 in train, 2024 -733); 08:00-08:59 -857; 08:45-09:44 +334 (t 0.45); 09:00-09:59 +236.
+   Fills 08:00-08:29 were the best of the morning in train. The result does not survive moving the edges.
+VERDICT C, 08:30-09:29 block: NOT VALID. It meets the letter of the rule on noise. The demo already runs a rule that does better.
+Demo rule v live: fails the registered rule (2024 half 1.28 v 2.39) and is not statistically separable from live; the test period favours it
+(+1,069). Fair to leave on the demo as a trial; not proven.
+
+------------------------------------------------------------------------------------------------------------------------------------
+FAULTS IN THE ORIGINAL SCRIPT
+1. The calibration failed and the script carried on to a verdict. A failed calibration should stop the run.
+2. The clean-day filter drops valid trades because of bars missing after they closed; the one pass depends on it. Use a trade-level filter.
+3. The rule compares means rounded to 2 decimals with no test of the difference, so 2.41 v 2.39 counts as a pass while the total falls.
+4. Windows picked on 2020-25 are then "tested" on 2020-25; only the hold-out leg carries information, and Jan-Jul 2026 is used by neither side.
+5. Since commit 9e14b380 the engine text between scores() and ScoreEngine holds an os.environ line, so checker_1219/indep.py now fails with
+   NameError. daily_profit_tests.py score and us_open_window.py score cannot be re-run as committed. I worked round it in memory; no file changed.
+6. The Coil data ends 26 Nov 2026, so its "test" is Dec 2025 to 26 Nov 2026, not to date.

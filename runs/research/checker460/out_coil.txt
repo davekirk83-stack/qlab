@@ -1,0 +1,50 @@
+coil data ends 2026-11-26 23:55:00+00:00
+                        n  mean     t  total    h1    h2  worst_m  test_n  test  test_t  test_tot
+run                                                                                              
+K0 live              1859  0.89  0.72   1655  2.39 -0.58  -1033.7    1134  0.92    0.58      1043
+K4 08:45-08:59       1853  0.86  0.70   1596  2.30 -0.55  -1033.7    1132  1.10    0.69      1243
+K5 08:30-08:59       1838  1.11  0.90   2040  2.18  0.07   -981.5    1123  1.09    0.68      1219
+K6 08:30-09:29       1826  1.24  1.00   2271  2.41  0.11   -811.6    1119  1.00    0.63      1123
+KN1 08:15-09:14      1819  0.63  0.51   1150  1.62 -0.34   -978.5    1120  1.36    0.86      1527
+KN2 08:45-09:44      1769  1.12  0.90   1989  2.53 -0.26   -904.6    1088  1.63    1.02      1774
+KN3 08:00-08:59      1819  0.44  0.35    798  1.65 -0.74  -1094.9    1113  1.16    0.73      1289
+KN4 09:00-09:59      1756  1.08  0.85   1890  2.51 -0.32   -927.7    1089  1.35    0.84      1470
+D0 demo              1604  1.35  1.02   2165  1.28  1.42   -711.4     941  2.24    1.28      2112
+D4 demo+08:45-08:59  1601  1.41  1.07   2250  1.27  1.54   -711.4     938  2.28    1.30      2139
+D5 demo+08:30-08:59  1593  1.39  1.06   2221  1.25  1.54   -711.4     925  2.63    1.49      2437
+D6 demo+08:30-09:29  1567  1.27  0.95   1986  1.45  1.09   -651.6     905  2.68    1.50      2422
+
+registered rule [mean,h1,h2,test,worst month] and PAIRED DAILY difference (variant minus control, days where either traded)
+  K4 08:45-08:59         v K0 live  fail [False, False, True, True, True] d_mean -0.03 d_total -59 | train: sum    -59 t -0.25 (changed days 11, t -0.24) | 2024: sum    -86 t -0.47 (changed days 6, t -0.44) | 2025 Jan-Nov: sum    +27 t +0.18 (changed days 5, t +0.16) | test: sum   +199 t +0.79 (changed days 10, t +0.78)
+  K5 08:30-08:59         v K0 live  fail [True, False, True, True, True] d_mean +0.22 d_total +385 | train: sum   +385 t +0.84 (changed days 54, t +0.84) | 2024: sum   -222 t -0.80 (changed days 29, t -0.79) | 2025 Jan-Nov: sum   +606 t +1.66 (changed days 25, t +1.72) | test: sum   +175 t +0.47 (changed days 32, t +0.47)
+  K6 08:30-09:29         v K0 live  PASS [True, True, True, True, True] d_mean +0.35 d_total +616 | train: sum   +617 t +1.06 (changed days 97, t +1.06) | 2024: sum    -25 t -0.07 (changed days 53, t -0.07) | 2025 Jan-Nov: sum   +642 t +1.47 (changed days 44, t +1.48) | test: sum    +79 t +0.16 (changed days 50, t +0.16)
+  KN1 08:15-09:14        v K0 live  fail [False, False, True, True, True] d_mean -0.26 d_total -505 | train: sum   -505 t -0.87 (changed days 94, t -0.87) | 2024: sum   -733 t -2.00 (changed days 47, t -2.05) | 2025 Jan-Nov: sum   +228 t +0.51 (changed days 47, t +0.50) | test: sum   +484 t +1.09 (changed days 50, t +1.09)
+  KN2 08:45-09:44        v K0 live  PASS [True, True, True, True, True] d_mean +0.23 d_total +334 | train: sum   +334 t +0.45 (changed days 144, t +0.45) | 2024: sum    +25 t +0.05 (changed days 71, t +0.05) | 2025 Jan-Nov: sum   +309 t +0.54 (changed days 73, t +0.54) | test: sum   +730 t +1.13 (changed days 81, t +1.13)
+  KN3 08:00-08:59        v K0 live  fail [False, False, False, True, False] d_mean -0.45 d_total -857 | train: sum   -857 t -1.28 (changed days 102, t -1.28) | 2024: sum   -713 t -1.64 (changed days 46, t -1.67) | 2025 Jan-Nov: sum   -144 t -0.28 (changed days 56, t -0.28) | test: sum   +246 t +0.42 (changed days 67, t +0.42)
+  KN4 09:00-09:59        v K0 live  PASS [True, True, True, True, True] d_mean +0.19 d_total +235 | train: sum   +236 t +0.31 (changed days 148, t +0.31) | 2024: sum    -19 t -0.04 (changed days 73, t -0.04) | 2025 Jan-Nov: sum   +254 t +0.43 (changed days 75, t +0.43) | test: sum   +427 t +0.64 (changed days 75, t +0.64)
+  D0 demo                v K0 live  fail [True, False, True, True, True] d_mean +0.46 d_total +510 | train: sum   +510 t +0.38 (changed days 350, t +0.38) | 2024: sum  -1169 t -1.40 (changed days 167, t -1.40) | 2025 Jan-Nov: sum  +1679 t +1.60 (changed days 183, t +1.60) | test: sum  +1069 t +0.77 (changed days 225, t +0.77)
+  D4 demo+08:45-08:59    v D0 demo  fail [True, False, True, True, True] d_mean +0.06 d_total +85 | train: sum    +85 t +0.52 (changed days 7, t +0.49) | 2024: sum     -4 t -0.03 (changed days 4, t -0.03) | 2025 Jan-Nov: sum    +89 t +1.19 (changed days 3, t +1.33) | test: sum    +27 t +0.17 (changed days 4, t +0.15)
+  D5 demo+08:30-08:59    v D0 demo  fail [True, False, True, True, True] d_mean +0.04 d_total +56 | train: sum    +56 t +0.17 (changed days 28, t +0.17) | 2024: sum    -31 t -0.12 (changed days 17, t -0.12) | 2025 Jan-Nov: sum    +87 t +0.41 (changed days 11, t +0.39) | test: sum   +324 t +1.30 (changed days 21, t +1.33)
+  D6 demo+08:30-09:29    v D0 demo  fail [False, True, False, True, True] d_mean -0.08 d_total -179 | train: sum   -179 t -0.31 (changed days 105, t -0.31) | 2024: sum   +111 t +0.26 (changed days 59, t +0.26) | 2025 Jan-Nov: sum   -290 t -0.74 (changed days 46, t -0.74) | test: sum   +309 t +0.63 (changed days 62, t +0.63)
+
+K0 live trades by fill time (New York), 15-minute buckets 07:00-10:14: n / mean after IG cost / total;  2024 | 2025 Jan-Nov | test
+  07:00   14 -17.01   -238 |  20 -12.94   -259 |  37  -7.22   -267
+  07:15    9 +20.83   +187 |   4  -7.56    -30 |   8 +22.36   +179
+  07:30    7 -13.18    -92 |  11  -8.65    -95 |  14  -8.30   -116
+  07:45   10 +19.07   +191 |  12 +11.97   +144 |  19  +7.29   +138
+  08:00   12 +19.83   +238 |  20 +25.69   +514 |  25  -3.03    -76
+  08:15    7 +21.77   +152 |  11 +18.70   +206 |  10 -16.30   -163
+  08:30   23  +2.11    +49 |  20  -4.09    -82 |  22  -7.57   -167
+  08:45    6  -7.44    -45 |   5  +3.91    +20 |  10 -27.62   -276
+  09:00   13 +27.67   +360 |  11  +5.95    +65 |   8 -13.12   -105
+  09:15   12 -16.38   -197 |   8 -18.45   -148 |  10 +18.49   +185
+  09:30   41  +5.70   +234 |  52  -2.01   -105 |  57  -0.89    -51
+  09:45   10  -7.16    -72 |   6 -13.70    -82 |   3 -51.20   -154
+  10:00   13  +4.30    +56 |   3 -21.22    -64 |   7  -9.30    -65
+
+REMOVED by K6 (K0 fills 08:30-09:29 NY): train: n 98 mean +0.23 t +0.04 total +23 | 2024: n 54 mean +3.10 t +0.39 total +167 | 2025 Jan-Nov: n 44 mean -3.28 t -0.40 total -144 | test: n 50 mean -7.26 t -0.91 total -363
+REMOVED by demo rule (K0 fills 07:00-12:59 UTC): train: n 470 mean -0.02 t -0.01 total -10 | 2024: n 211 mean +3.63 t +0.95 total +767 | 2025 Jan-Nov: n 259 mean -3.00 t -0.90 total -777 | test: n 408 mean -1.13 t -0.43 total -460
+K6 08:30-09:29 v live, train gain +617: without 10 most helpful days -483; without both tails +479
+   by year: {'2024': -25.0, '2025': 705.0, '2026': 17.0} | test by quarter: {'2025Q4': 63.0, '2026Q1': -32.0, '2026Q2': -74.0, '2026Q3': 136.0, '2026Q4': -14.0}
+D0 demo v live, train gain +510: without 10 most helpful days -1440; without both tails +186
+   by year: {'2024': -1169.0, '2025': 1429.0, '2026': 1319.0} | test by quarter: {'2025Q4': -250.0, '2026Q1': 390.0, '2026Q2': 653.0, '2026Q3': 1080.0, '2026Q4': -803.0}

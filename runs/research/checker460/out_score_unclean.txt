@@ -1,0 +1,41 @@
+HOLD-OUT removed trades (fills 10:00-10:29) on UNCLEAN days:
+                        t  side   pts  how  cash_bars first_missing_bar  miss_before_13
+2026-08-12 13:55:00+00:00     1  36.4  cap         66             10:00              12
+2026-08-18 14:05:00+00:00    -1  22.7 stop         72             09:30               6
+2026-08-19 14:10:00+00:00    -1 -92.4 stop         66             11:00              12
+2026-08-25 14:10:00+00:00    -1   0.0 stop         54             11:00              12
+2026-08-27 13:55:00+00:00    -1 -63.6 stop         66             12:00              12
+2026-08-31 13:55:00+00:00    -1  31.6 stop         54             13:00               0
+2026-08-31 14:20:00+00:00    -1 -57.7 stop         54             13:00               0
+2026-09-02 13:55:00+00:00     1 111.9 stop         66             14:00               0
+2026-10-07 14:00:00+00:00    -1 -46.0 stop         72             09:30               6
+2026-11-04 14:55:00+00:00     1  59.6 stop         66             15:00               0
+2026-11-17 15:00:00+00:00    -1  31.2 stop         54             12:00              12
+2026-11-18 15:00:00+00:00    -1   0.0 stop         54             11:00              24
+2026-11-18 15:20:00+00:00    -1  68.3 stop         54             11:00              24
+2026-11-19 15:05:00+00:00    -1 630.9  tgt         66             14:00               0
+2026-11-23 14:55:00+00:00     1   0.0 stop         66             10:00              12
+2026-11-24 15:05:00+00:00    -1 142.9 stop         66             11:00              12
+2026-11-25 15:05:00+00:00    -1 137.7 stop         42             11:00              24
+2026-11-26 15:10:00+00:00     1 -46.0 stop         42             13:00               0
+2026-11-27 14:55:00+00:00    -1 -91.9 stop         45             13:15               0
+2026-11-30 15:05:00+00:00    -1   2.4 stop         72             09:30               6
+2026-12-07 15:10:00+00:00    -1  -0.0 stop         72             09:30               6
+2026-12-08 15:10:00+00:00    -1 -46.0 stop         60             09:30              18
+2026-12-18 15:05:00+00:00     1 138.7 stop         72             09:30               6
+2026-12-24 15:00:00+00:00     1   2.2 stop         45             13:15               0
+  day's bars complete 09:30-13:00 (only the afternoon is short): n 8 mean +80.1 total +641 | bars missing before 13:00: n 16 mean +20.8 total +332
+  top 3 of these 24 trades sum +913 of +973
+  hold-out unclean weekdays: 36 | first missing cash bar by hour: {'09': 7, '10': 7, '11': 9, '12': 5, '13': 5, '14': 2, '15': 1} | median cash bars 66
+
+2026 WHOLE YEAR (Jan-Jul was never looked at when the window was picked; Aug-Dec is the registered hold-out)
+  all days     live n 1313 mean +1.70 total +2228 | blocked n 1149 mean +1.32 total +1520 | daily diff sum -708 t -0.66 | removed trades n 201 mean +3.06 t +0.53
+  clean days   live n 993 mean +1.84 total +1826 | blocked n 871 mean +2.56 total +2232 | daily diff sum +406 t +0.46 | removed trades n 148 mean -4.00 t -0.67
+  unclean days live n 320 mean +1.26 total +402 | blocked n 278 mean -2.56 total -712 | daily diff sum -1114 t -1.81 | removed trades n 53 mean +22.77 t +1.62
+
+S0 2020-25 by half hour of fill:
+         09:30   10:00   10:30   11:00   11:30   12:00   12:30   13:00   13:30   14:00   14:30   15:00   15:30
+count  1340.00  861.00  569.00  266.00  272.00  294.00  315.00  365.00  388.00  419.00  371.00  444.00  494.00
+mean      0.94   -3.87   -2.70    0.87   -0.05    0.93   -1.03    2.92    0.48    2.01    4.08   -1.30    4.31
+t         0.73   -2.48   -1.42    0.30   -0.02    0.38   -0.43    1.22    0.23    1.00    1.56   -0.63    1.68
+  worst half-hour t -2.48; chance that the worst of 13 half-hours is at least that bad if time of day meant nothing (shuffle test, 2000 runs): 5%
