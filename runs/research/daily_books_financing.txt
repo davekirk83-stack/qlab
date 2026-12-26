@@ -1,0 +1,19 @@
+Daily books re-costed with IG overnight financing on long bets: (US policy rate that month + 2.5%) / 365 per calendar night held (FRED FEDFUNDS; latest value carried forward). % of position value per trade.
+book    n    gross   financing  net     t(net)  2010-18 net  2019-26 net  2023-26 net (high rates)
+CON     344  +0.352  0.068     +0.284   +3.0   +0.229       +0.350       +0.249 (n 75)
+IBS     711  +0.282  0.039     +0.244   +3.6   +0.160       +0.328       +0.216 (n 170)
+RSI4    175  +0.304  0.104     +0.201   +1.0   +0.215       +0.187       +0.414 (n 60)
+RSI4L   437  +0.387  0.089     +0.299   +2.9   +0.319       +0.276       +0.328 (n 123)
+SANTA    35  +1.106  0.138     +0.968   +2.4   +0.892       +1.114       +0.807 (n 4)
+TOM     482  +0.286  0.051     +0.235   +2.7   +0.031       +0.437       +0.401 (n 112)
+TPS    1285  +0.441  0.074     +0.367   +6.9   +0.274       +0.516       +0.417 (n 270)
+TT       94  +0.514  0.011     +0.504   +2.7   +0.283       +0.706       +0.353 (n 16)
+
+TOM by market (net): DAX n 128 -0.074 [2010-18 -0.20, 2019-26 +0.05]; FTSE n 92 +0.260 [2010-18 -0.04, 2019-26 +0.53]; GOLD n 193 +0.442 [2010-18 +0.22, 2019-26 +0.69]; NQ n 54 +0.192 [2010-18 -0.05, 2019-26 +0.40]; US500 n 8 +0.689 [2010-18 +0.92, 2019-26 +0.55]; WALLST n 7 -0.327 [2010-18 -1.35, 2019-26 +0.08]
+TOM without DAX and Wall Street: n 347 net +0.360 t +3.7 | 2010-18 +0.131 2019-26 +0.594  (all markets: +0.235, 2010-18 +0.031, 2019-26 +0.437)
+IBS by market (net): NQ n 536 +0.295 [2010-18 +0.24, 2019-26 +0.34]; US500 n 175 +0.086 [2010-18 +0.01, 2019-26 +0.25]
+RSI4 by market (net): DAX n 40 +0.470 [+0.98, -0.04]; FTSE n 25 +0.443 [+0.61, +0.20]; GOLD n 73 +0.529 [+0.46, +0.59]; NQ n 20 -0.812 [-0.67, -0.93]; US500 n 9 -1.793 [-3.56, +0.41]; WALLST n 8 -0.124 [-1.16, +0.22]
+RSI4L by market (net): DAX n 119 +0.374 [+0.55, +0.19]; FTSE n 98 +0.050 [+0.02, +0.10]; GOLD n 121 +0.313 [+0.25, +0.36]; NQ n 54 +0.693 [+0.77, +0.62]; US500 n 28 +0.218 [+0.12, +0.50]; WALLST n 17 -0.017 [+0.46, -0.27]
+TPS by market (net): DAX n 50 +0.772 [+0.77, +nan]; FTSE n 168 +0.300 [+0.24, +1.26]; GOLD n 468 +0.230 [+0.12, +0.33]; NQ n 308 +0.729 [+0.60, +0.84]; US500 n 242 +0.170 [+0.10, +0.33]; WALLST n 49 +0.185 [+0.19, +0.15]
+all books, net % summed by year: {2010: 119.0, 2011: 49.0, 2012: 89.0, 2013: 88.0, 2014: 8.0, 2015: 25.0, 2016: 46.0, 2017: 48.0, 2018: -24.0, 2019: 94.0, 2020: 189.0, 2021: 116.0, 2022: -32.0, 2023: 43.0, 2024: 85.0, 2025: 140.0, 2026: 19.0}
+net by days held (all dip books RSI4, RSI4L, IBS, TPS): {Interval(0, 1, closed='right'): {'count': 438, 'mean': 1.05}, Interval(1, 2, closed='right'): {'count': 477, 'mean': 1.15}, Interval(2, 3, closed='right'): {'count': 383, 'mean': 0.98}, Interval(3, 5, closed='right'): {'count': 625, 'mean': 0.39}, Interval(5, 7, closed='right'): {'count': 292, 'mean': 0.05}, Interval(7, 10, closed='right'): {'count': 313, 'mean': -1.72}, Interval(10, 40, closed='right'): {'count': 80, 'mean': -3.72}}
