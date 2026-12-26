@@ -1,0 +1,26 @@
+Doc 464 part 1 - WHICH MARKET SUITS WHICH SCORE EXIT? RULES FIXED BEFORE THE RUN.
+Docs 461-463: the wide trail (breakeven +25, trail 3 ATR) beat the tight trail (1 ATR) in 2020-25 and lost to it in 2026, on IG's own bars too.
+Hypothesis (one, fixed): a wide trail pays when days are large against the stop and a tight trail when days are small; so switch on recent daily range.
+STATE, known before the session opens: R20 = average of the last 20 completed New York cash sessions' (high - low) / close, in %.
+THRESHOLD: the MEDIAN of R20 over 2020-2022 only. Nothing else is fitted. Rule SW: on a day with R20 above the threshold use the wide trail, else the tight.
+Both books take the same entries rule (live window, with the 10:00-10:29 block, as demo runs from 28 Dec); the day's trades are taken from the run of
+whichever exit the state selects (a position is never carried overnight, so days are independent).
+Reported for T0 tight, W0 wide, SW switch: points per trade and total for 2020-22 (where the threshold was fitted), 2023-25 (unseen), 2026 (unseen),
+worst month; and the tight-v-wide difference per day inside each state, by period, with t. PASS for SW (to DEMO as a candidate only): beats BOTH T0 and W0
+in total points on 2023-25 AND on 2026, with worst month 2020-25 no worse than T0's. Also printed: R20 by year, so it is visible where 2026 sits.
+threshold: R20 median 2020-22 = 1.895%
+R20 mean by year: {'2020': 2.16, '2021': 1.32, '2022': 2.35, '2023': 1.46, '2024': 1.25, '2025': 1.48, '2026': 1.46}
+share of days above threshold by year: {'2020': 51.0, '2021': 10.0, '2022': 84.0, '2023': 15.0, '2024': 7.0, '2025': 17.0, '2026': 13.0}
+
+T0: | 2020-22 (fitted) n 2847 +1.34/trade total +3807 | 2023-25 unseen n 2921 +0.55/trade total +1616 | 2026 unseen n 1148 +1.33/trade total +1524 | worst month 2020-25 -597, months up 53%, 2020-25 t +1.55
+W0: | 2020-22 (fitted) n 2472 +1.99/trade total +4917 | 2023-25 unseen n 2543 +1.12/trade total +2846 | 2026 unseen n 1016 +0.67/trade total +676 | worst month 2020-25 -709, months up 57%, 2020-25 t +1.86
+SW: | 2020-22 (fitted) n 2609 +2.23/trade total +5805 | 2023-25 unseen n 2877 +0.27/trade total +778 | 2026 unseen n 1138 +1.52/trade total +1735 | worst month 2020-25 -597, months up 53%, 2020-25 t +1.69
+
+wide minus tight, 2020-22 (fitted), big-range days: 365 days, +5.5 pts/day, total +1998, t +1.64
+wide minus tight, 2020-22 (fitted), small-range days: 375 days, -2.4 pts/day, total -888, t -1.29
+wide minus tight, 2023-25 unseen, big-range days: 98 days, -8.6 pts/day, total -838, t -0.62
+wide minus tight, 2023-25 unseen, small-range days: 652 days, +3.2 pts/day, total +2068, t +1.50
+wide minus tight, 2026 unseen, big-range days: 32 days, +6.6 pts/day, total +211, t +0.36
+wide minus tight, 2026 unseen, small-range days: 221 days, -4.8 pts/day, total -1059, t -0.76
+
+PASS (switch beats both on 2023-25 and 2026, worst month no worse than tight): False
