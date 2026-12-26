@@ -43,4 +43,8 @@ try:
     S = pd.read_csv("runs/ig_demo/coil_signals.csv", on_bad_lines="skip"); S["sb"] = pd.to_datetime(S.bar, utc=True, errors="coerce"); S = S[S.sb > "2026-11-20 23:59"]; S["ys"] = Y.ys.reindex(pd.DatetimeIndex(S.sb)).values
     P(f"\nC. demo signals logged after 20 Nov: {len(S)}; surge known {int(S.ys.notna().sum())}; at or above {CUT}: {100 * (S.ys.dropna() >= CUT).mean():.0f}%; by outcome: " + "; ".join(f"{k} n {len(g)} pass {100 * (g.ys.dropna() >= CUT).mean():.0f}%" for k, g in S.groupby(S.what.astype(str).str[:24]) if len(g) >= 8))
 except Exception as e: P("C. signals file unreadable:", e)
+# doc 476 (checker 475's terms): the standing unseen ledger. Cut 1.386 and 20-bar look-back fixed; first look at 200 read trades (keep if the gap is +15 or more, drop below +5); believed at about 750.
+R["ys_prev"] = Y.ys.reindex(pd.DatetimeIndex(R.sb) - pd.Timedelta(minutes=5)).values; R["read"] = R.ys.notna(); R["side_of_cut"] = np.where(R.ys.isna(), "no reading", np.where(R.ys >= CUT, "at or above", "below"))
+R[["sb", "src", "side", "pts", "how", "ys", "ys_prev", "side_of_cut"]].rename(columns={"sb": "signal_bar", "ys": "yahoo_volume_surge", "ys_prev": "surge_bar_before"}).to_csv("runs/research/coil_volume_ledger.csv", index=False)
+P(f"\nLEDGER: {int(R.read.sum())} read trades of the 200 needed for a first look (750 to be believed); gap so far {gap:+.1f} points a trade")
 open("runs/research/coil_yf_volume.txt", "w").write("\n".join(out) + "\n")
