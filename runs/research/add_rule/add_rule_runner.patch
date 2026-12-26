@@ -1,8 +1,27 @@
 diff --git a/src/ig_daily_books.py b/src/ig_daily_books.py
-index 77004085..5232b65e 100644
+index 77004085..47df15d8 100644
 --- a/src/ig_daily_books.py
 +++ b/src/ig_daily_books.py
-@@ -350,6 +350,7 @@ def tps_check(ig, s, hist_fn=None):
+@@ -245,7 +245,8 @@ def close_pos(ig, s, p, mid, why, day):
+     pnl = r.get("profit"); pnl = float(pnl) if pnl not in (None, "") else side * (float(lvl) - p["entry_ig"]) * p["size"]
+     pnl = pnl * p.get("want", p["size"]) / p["size"]; s["eq"] += pnl; s["pos"].remove(p)
+     if p["book"] == "TPS": s.setdefault("tps", {}); s["tps"]["realised"] = s["tps"].get("realised", 0.0) + pnl
+-    ledger({"closed": day, "book": p["book"], "market": p["market"], "entered": p["entered"], "entry": p["entry_ig"], "exit": round(float(lvl), 2),
++    ledger({"closed": day, "book": p["book"] + ("+" if p.get("is_add") else ""),   # checker 473 fix D: add legs are marked RSI4L+ / IBS+ in the ledger (demo only: is_add is never set on live)
++             "market": p["market"], "entered": p["entered"], "entry": p["entry_ig"], "exit": round(float(lvl), 2),
+             "size": p["size"], "pnl_gbp": round(pnl, 2), "days": p.get("days", 0), "why": why})
+     log(f"CLOSE {p['book']} {p['market']} {why}: {p['size']}/pt {p['entry_ig']} -> {float(lvl):.1f} = £{pnl:+.2f} (book £{s['eq']:.2f})")
+     save_state(s)   # doc 371 (checker 369 defect 7): state on disk after every order, not only at the end of the job
+@@ -259,7 +260,7 @@ def reconcile(ig, s, day):
+         if lvl is None: lvl, how = p["stop_ig"], "IG stop (level estimated; check IG history)"
+         pnl = side * (lvl - p["entry_ig"]) * p.get("want", p["size"]); s["eq"] += pnl; s["pos"].remove(p)
+         if p["book"] == "TPS": s.setdefault("tps", {}); s["tps"]["realised"] = s["tps"].get("realised", 0.0) + pnl
+-        ledger({"closed": day, "book": p["book"], "market": p["market"], "entered": p["entered"], "entry": p["entry_ig"], "exit": round(lvl, 2),
++        ledger({"closed": day, "book": p["book"] + ("+" if p.get("is_add") else ""), "market": p["market"], "entered": p["entered"], "entry": p["entry_ig"], "exit": round(lvl, 2),
+                 "size": p["size"], "pnl_gbp": round(pnl, 2), "days": p.get("days", 0), "why": how})
+         log(f"CLOSED by IG ({how}): {p['book']} {p['market']} £{pnl:+.2f}")
+ 
+@@ -350,6 +351,7 @@ def tps_check(ig, s, hist_fn=None):
              except Exception: log("TPS stop close failed:", traceback.format_exc())
  
  # ------------------------------------------------------------------ jobs
@@ -10,7 +29,7 @@ index 77004085..5232b65e 100644
  OPEN_BOOKS = ("RSI4", "RSI4L", "TPS", "RSI4D")            # price-based signals: decided on the FINAL daily close, traded at the next open (doc 206 review)
  CLOSE_BOOKS = ("TOM", "SANTA", "HALLO")  # date-based signals (known in advance): traded about 20 min before the close
  TPS_RUNGS = int(L.C.get("tps_rungs", 4)) if LIVE else 4   # doc 216: 3 rungs keeps ~77% of the profit, halves the worst loss
-@@ -383,6 +384,7 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
+@@ -383,6 +385,7 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
      US Tech 100 +0.40%/trade (t 3.9; hold-out 2016-26 t 4.9), US500 +0.23% (t 3.1). Compounded at 1x: NQ 11.9%/yr, worst DD -64% (2000-02),
      -22% from 2003."""
      b = d.iloc[-1]; ibs = (b.close - b.low) / (b.high - b.low) if b.high > b.low else 0.5
@@ -18,25 +37,30 @@ index 77004085..5232b65e 100644
      for p in [p for p in s["pos"] if p["market"] == name and p["book"] == "IBS"]:
          p["days"] = int((d.index > pd.Timestamp(p["entered"])).sum())
          if b.close > d.high.iloc[-2]: close_pos(ig, s, p, mid, "close above the prior day's high", day.date())
-@@ -401,6 +403,10 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
+@@ -401,6 +404,12 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
                  log(f"HALF OUT IBS {name} first up close: {half}/pt {p['entry_ig']} -> {float(lvl):.1f} = £{pnl:+.2f}; {p['size']}/pt left (book £{s['eq']:.2f})")
              # 4 Dec (doc 346): a stake too small to halve is HELD for the usual exit. Selling it all at the first up close (the earlier code) is a different,
              # weaker rule: US 500 2020-26 +0.15% a trade against +0.25% (src/research/ibs_live_form.py).
 +        if ADD_RULE and p in s["pos"] and p["days"] == 2 and not p.get("is_add") and not p.get("add_done") and mid < p["entry_ig"]: _adds.append(p)
 +    for p in _adds:   # the add: the stake still held, same stop, same entry date so it leaves with the position; never halved
-+        q = open_pos(ig, s, "IBS", name, epic, p["size"], mid, k, stop_level=p["stop_ig"], want=p.get("want", p["size"]), risk=None, extra={"entered": p["entered"], "is_add": True, "half": True})
-+        if q: p["add_done"] = True; log(f"ADD IBS {name}: day 2, {mid:.1f} below entry {p['entry_ig']:.1f} - one more {p['size']}/pt (demo test, doc 473)")
++        p["add_done"] = True   # checker 473 fix A: flag BEFORE the order - open_pos writes the state file, so a rerun of this job cannot add twice
++        q = open_pos(ig, s, "IBS", name, epic, p["size"], mid, k, stop_level=p["stop_ig"], want=p.get("want", p["size"]), risk=(p.get("want", p["size"]) * max(mid - p["stop_ig"], 0.0) if name in IDX else None), extra={"entered": p["entered"], "is_add": True, "half": True})
++        if q: log(f"ADD IBS {name}: day 2, {mid:.1f} below entry {p['entry_ig']:.1f} - one more {p['size']}/pt (demo test, doc 473)")
++        else: p.pop("add_done", None)
      log(f"IBS {name}: IBS {ibs:.2f} -> {'ENTRY' if ibs < 0.2 else 'no entry'}")
      if ibs >= 0.2 or any(q["book"] == "IBS" and q["market"] == name for q in s["pos"]): return
      atr_ig = b.atr / k
-@@ -566,6 +572,10 @@ def job_open(ig, s, group, hist_fn):
+@@ -566,6 +575,13 @@ def job_open(ig, s, group, hist_fn):
                  if p["book"] == "INS" and p.get("be") and mid >= p["entry_ig"]: why = "back to breakeven"
                  if why is None and p["days"] >= MAXD[p["book"]]: why = f"{p['days']} days"
                  if why: close_pos(ig, s, p, mid, why, day.date())
-+                elif ADD_RULE and p["book"] == "RSI4L" and p["days"] == 4 and not p.get("is_add") and not p.get("add_done") and b.close / k < p["entry_ig"]:
-+                    # the open after the close of day 3 (entry day = day 0), close below entry, RSI(4) not above 55 (else it would have exited): one equal unit, same stop, same entry date so it leaves with the position
-+                    q = open_pos(ig, s, "RSI4L", name, epic, p["size"], mid, k, stop_level=p["stop_ig"], want=p.get("want", p["size"]), risk=None, extra={"entered": p["entered"], "is_add": True})
-+                    if q: p["add_done"] = True; log(f"ADD RSI4L {name}: day 3 close {b.close / k:.1f} below entry {p['entry_ig']:.1f} - one more {p['size']}/pt (demo test, doc 473)")
++                elif ADD_RULE and p["book"] == "RSI4L" and p["days"] == 4 and not p.get("is_add") and not p.get("add_done") and mid - float(snap.get("netChange") or 0) < p["entry_ig"]:
++                    # the open after the close of day 3 (entry day = day 0), THAT CLOSE below entry (IG's own previous close = mid - netChange; checker 473 fix B: b.close / k is only this morning's mid),
++                    # RSI(4) not above 55 (else it would have exited): one equal unit, same stop, same entry date so it leaves with the position. Counts inside the index risk cap (fix C).
++                    pc_ = mid - float(snap.get("netChange") or 0); p["add_done"] = True   # fix A: flag before the order (open_pos saves the state)
++                    q = open_pos(ig, s, "RSI4L", name, epic, p["size"], mid, k, stop_level=p["stop_ig"], want=p.get("want", p["size"]), risk=(p.get("want", p["size"]) * max(mid - p["stop_ig"], 0.0) if name in IDX else None), extra={"entered": p["entered"], "is_add": True})
++                    if q: log(f"ADD RSI4L {name}: day 3 close {pc_:.1f} below entry {p['entry_ig']:.1f} - one more {p['size']}/pt (demo test, doc 473)")
++                    else: p.pop("add_done", None)
              if "BBD" in BOOKS and name in BOOKS["BBD"]:
                  # BBD (doc 295, src/engine/strategies/daily_set.py Bollinger long calm): final close below the lower 20-day 2-sd band -> buy this open;
                  # sell at the open after a close at or above the 20-day mean; no new entry when 20-day volatility is above 1.5x its 250-day median.

@@ -1,0 +1,93 @@
+CHECKER 473 - the demo-only "add rule" patch to src/ig_daily_books.py (uncommitted working tree, 26 Dec 2026)
+Own code throughout: add_numbers.py (numbers), replay_patched.py / replay_head.py (live identity), replay_demo_restart.py (restart),
+replay_demo_crash.py (job dies after an add order). Nothing committed, nothing in src/ or config/ touched.
+
+1. LIVE SAFETY - PASS
+   Code: ADD_RULE = (not LIVE) and env IG_ADD_RULE == "1", set once at import (line 353), never reassigned (1 assignment, 3 uses).
+   Both add branches start with "ADD_RULE and ..." (lines 406, 575), and "is_add": True is set only inside them (408, 577). LIVE is
+   IG_MODE == "live" after strip/lower. Loaded directly with IG_MODE=live and IG_ADD_RULE=1: LIVE True, ADD_RULE False. Demo mode logs in
+   to IG's demo endpoint (acc_type "demo"), so an add order cannot reach the live account from a demo-mode run either. Neither live
+   workflow sets IG_ADD_RULE. The other patch lines (_adds = [] and the empty loop over it) do nothing when the flag is off.
+   Replay proof: replay_pot.py 1 2019-01-02 2026-12-24, config/live_pot.json, live mode.
+     patched tree with IG_ADD_RULE=1 exported -> live_patched_add1.json : 1,417 orders, 1,439 ledger rows, 97 stops
+     committed version (git show HEAD:src/ig_daily_books.py, same data and config) -> live_head.json : 1,417 / 1,439 / 97
+     orders, ledger, open_at_end, books, stops_hit, fails all identical; the two files are byte-identical (sha256 0457d2b1c95005f7...).
+     No "ADD" line in the live log; no is_add / add_done on any position.
+
+2. DEMO LOGIC - PASS WITH FIXES (it works and survives restarts; it does not do exactly what the registered rule says in four places,
+   and there is one duplicate-order hole)
+   Correct:
+   - Day counting. RSI4L: open job, bars strictly before today, days = bars on or after the entry date -> days == 4 is the open after the
+     close of day 3 (entry day = day 0), as registered. IBS: close job with today's bar, days = bars after the entry date -> days == 2 is the
+     second close after the entry close. All 162 replay adds have an order on exactly T+4 open (RSI4L) / T+2 close (IBS).
+   - Not when the trade is closing (RSI4L add sits in the elif after the close; IBS needs the parent still in s["pos"]).
+   - Same stop level; same entry date, so same days count; the add leaves with the parent on RSI>55, max days, close above prior high,
+     5-day limit and IG stop (replay: 14 RSI4L adds stopped, every one with its parent). An add is never added to (is_add), one per
+     parent (0 positions with two add rows). Size = stake still held, also after a half-out (two cases 0.03 -> 0.02 held -> add 0.02).
+   - The add does not block or duplicate a new entry: the parent already blocks it.
+   - Exposure cap is NOT bypassed (want x mid is tested against 5x the book); the one-US-index rule applies; an IG rejection returns
+     None, leaves no flag and is logged. The demo runner has no day stop or floor to break (those are live-only in main()).
+   - Ledger £ = (exit - entry) x want, same scaling as the parent.
+   - Restart: state file written and re-read after every open and close job for 2019-01-02..2020-06-30 gives a ledger and order list
+     identical to the uninterrupted run (560 rows, 554 orders, 24 adds).
+   Wrong or different from the registered rule:
+   A. DUPLICATE ADD IF THE JOB DIES RIGHT AFTER THE ORDER (bug). open_pos saves the state file BEFORE the caller sets add_done, so on
+      disk the parent is unflagged straight after all 24 adds tested. Rerunning the same job from that file (what the backup cron does when
+      the first run did not finish) placed a second add both times I tried: IBS US Tech 100 8 Mar 2019 and RSI4L gold 18 Apr 2019.
+      Fix (both places): set the flag first.
+        -    q = open_pos(...)
+        -    if q: p["add_done"] = True; log(...)
+        +    p["add_done"] = True          # before the order: open_pos writes the state file, so the flag is saved with the add
+        +    q = open_pos(...)
+        +    if q: log(...)
+        +    else: p.pop("add_done", None)
+   B. RSI4L "BELOW ENTRY" TESTS THIS MORNING'S OPEN, NOT DAY 3'S CLOSE. In job_open k = b.close / mid, so b.close / k is mid, always.
+      The comment and the log line ("day 3 close ... below entry") are wrong, and so is the same idiom in the TPS kill test (old code).
+      In the replay: 68 cases agree; 6 adds were taken that the registered rule would not take (close above entry, open below; they
+      made +1.59% each); 9 the rule would take were skipped (open back above entry; they would have made +0.59%). Either fix the code
+      or re-register the rule as "open below entry" - but not leave them different.
+        -    ... and b.close / k < p["entry_ig"]:
+        +    ... and mid - float(snap.get("netChange") or 0) < p["entry_ig"]:     # IG's own previous close, as today_bar() uses
+   C. INDEX RISK CAP NOT COUNTED. risk=None skips the 6% equity-index cap and stores the add's risk as 0, so later entries do not see it
+      either. Registered rule 3 says adds count inside it. Up to 4 adds were open at once (3 on indices): up to about 3% of unrecorded risk.
+        -    risk=None
+        +    risk=(p.get("want", p["size"]) * max(mid - p["stop_ig"], 0.0) if name in IDX else None)
+      (rerun the demo replay afterwards: a few adds or later entries may be refused.)
+   D. NO LEDGER MARK. Registered rule 4 wants rows marked RSI4L+ / IBS+. The ledger cannot tell an add from its parent. Fix in
+      close_pos and reconcile (never true on live because is_add is never set there; rerun the live identity check after):
+        -    "book": p["book"],
+        +    "book": p["book"] + ("+" if p.get("is_add") else ""),
+   E. IBS ADD NEVER HALVED. Registered rule 2 says the add follows the half-out if that has not happened yet; the code creates it with
+      half=True. 8 of 90 adds affected; mean +0.653% as coded, +0.641% if halved with the parent. Harmless - change the rule's wording.
+   F. On the real demo an RSI4L add on an index is halved when dealer gamma is negative (open_pos, DIP_BOOKS), on top of any halving
+      the parent already had - not "equal stake". The replay never sees this (gamma is switched off in it). Minor; affects £, not %.
+   G. An add is tried once only: if that job is skipped or the cap refuses, it is not taken later. Fine.
+
+3. NUMBERS - PASS (every figure reproduced; fills are at mid, no spread, no financing)
+   From /home/claude/demo_on.json and demo_off.json:
+   - Whole ledger £1,519.22 without, £1,847.09 with: +£327.87. The add rows themselves are £230.49 (IBS £98.91, RSI4L £131.58); the
+     other £97 is bigger stakes on later trades from the larger book.
+   - IBS: 90 adds, mean +0.653%, median +0.95%, 77% won, worst -4.07%, none stopped, t 3.9, 3.1 nights. US Tech 100 +0.76 (40),
+     US 500 +0.57 (50). Every year positive (weakest 2023 +0.18, 2024 +0.24).
+   - RSI4L: 72 adds, mean +0.626%, median +0.77%, 69% won, worst -3.49%, 14 stopped, t 3.0, 4.5 nights. Gold +0.77 (26), DAX +0.50
+     (17), FTSE +0.07 (16), US Tech +2.37 (6), US 500 -0.20 (6), Wall St 1. One losing year (2022, one add).
+   - Identification. "Same book/market/entered, lower entry than the parent" gives 90 + 72 rows; they match one for one the 162 ADD
+     lines the runner logged (book, market, fill, parent entry) and 162 orders on the expected day. Sound in the replay, because a fill
+     at mid below entry is guaranteed there. NOT guaranteed on the real demo (IG fills at the offer; RSI4L after fix B) - hence fix D.
+   - Spread (my assumption: IG in-hours spreads US 500 0.4, US Tech 1, Wall St 2.4, Germany 40 1.4, FTSE 1, gold 0.3 points; one full
+     spread per add): US 500 0.009%, US Tech 0.007%, Wall St 0.007%, Germany 0.009%, FTSE 0.012%, gold 0.015%. Average 0.008% an IBS
+     add, 0.012% an RSI4L add. Out of hours it could be 2-3 times that. Financing is the bigger cost and is also missing: at roughly
+     0.02% a night, about 0.06% (IBS) and 0.09% (RSI4L). Net roughly +0.58% and +0.52%.
+   - Against checker 467 (its column is real-time prices 2020-26, net of financing): IBS +0.67 n 92 v +0.65 n 90 here (+0.63 n 81
+     for 2020-26) - the same. RSI4L +0.41 n 69 v +0.63 n 72 here (+0.59 n 64 for 2020-26) - higher. Taking off financing and the 6
+     adds the registered close test would not have made leaves about +0.45 (66 adds at +0.54 gross): in line. One standard error is
+     about 0.2, so the gap is noise plus item B.
+   - Worst month: April 2022, -4.44% summed over 3 IBS adds (in £: November 2025, -£15.57). RSI4L alone: October 2020, -2.31%.
+     Worst fall of the running sum, both sleeves: -5.13% (the registered early-stop is 12%).
+   - Most adds open at once: 4, on 31 May and 3 June 2019 (IBS US 500; RSI4L Germany 40, US 500, FTSE). 467 said never more than 3 -
+     the demo trades more markets. An add was open on 18% of days; 3 or more on 8 days.
+
+NOT CHECKED: real IG behaviour (stop_level on a second deal in the same market, fills); the gamma halving on real data; fixes A-D are
+written, not applied or rerun.
+
+APPROVE to commit and switch on for DEMO: yes - live is untouched; apply fix A first, and settle B (code or rule wording) before the first add.

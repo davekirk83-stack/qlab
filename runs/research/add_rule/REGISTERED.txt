@@ -1,0 +1,17 @@
+ADD RULE - registered DEMO test (doc 473, 26 Dec 2026; rule from checker 467, code checked by checker 473, fixes A-D applied)
+Switch: IG_ADD_RULE=1 in .github/workflows/ig-daily.yml (demo). In live mode the runner ignores the flag (ADD_RULE = not LIVE and ...).
+1. RSI4L: at the open job after the close of day 3 (entry day = day 0), if IG's previous close (mid - netChange) is below the entry price and the
+   trade is not being closed that morning (RSI(4) not above 55, 10-day limit not reached): buy one more unit of the stake held. One add per position.
+2. IBS: at the close job on day 2 (two closes after the entry close), if still open and the price is below entry: buy the stake still held.
+   The add is not halved at a later first up close (wording changed from checker 467's draft; checker 473 item E: 8 of 90 cases, no difference in result).
+3. Same stop level as the parent; leaves with the parent on every exit. Counts inside the 5x exposure cap and the equity-index risk cap; refused if either is full.
+4. Ledger rows of adds are marked RSI4L+ / IBS+.
+5. Not on TPS (already a ladder) and not on RSI4.
+JUDGED at 30 adds or 12 months, whichever first: PASS = more than +0.25% an add after spread and financing, with fills within 0.10% of the model price.
+STOP EARLY if the running sum of add results reaches -12%.
+Promotion to live is DK's decision under the usual rule (2 weeks of demo and 20+ trades).
+Replay of this exact code, demo mode, 2019-2026, fills at mid (no spread, no financing; those take about 0.07-0.10% off an add):
+  IBS+   71 adds, +0.65% each, 77% won, worst -4.1%;  RSI4L+ 51 adds, +0.46% each, 67% won, worst -3.5%.
+  (before the index-risk cap was applied to adds: 90 and 72 adds, +0.65% and +0.63%.)
+Live identity: replay of the live rules 2019-2026 with this code and IG_ADD_RULE=1 exported is identical (orders, ledger, open positions) to the committed version before the change.
+Known and accepted: on the real demo an index add is halved when dealer gamma is negative (as any dip-book entry is); an add is tried once only.

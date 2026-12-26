@@ -1,0 +1,13 @@
+STEP 0: Dukascopy volume surge v true CME volume surge on 757 trades: correlation 0.52, rank 0.61
+   Dukascopy vs low : all  +1.1 (55%, n 253) | H1  -2.0 (52%, n 118) | H2  +3.7 (59%, n 135)   cuts 1.02 / 1.21
+   Dukascopy vs mid : all  +5.1 (59%, n 252) | H1  +4.6 (60%, n 104) | H2  +5.5 (58%, n 148)
+   Dukascopy vs high: all  -2.1 (50%, n 253) | H1  +0.1 (52%, n 169) | H2  -6.6 (45%, n 84)
+
+STEP 1: CUT (lower third of the control's 2024 trades) = 1.054
+2024 (set the cut)   control n  920 won 53%    +2195 pts (+2.39 a trade)  worst stretch  -1051 | gated n  788 won 52%    +1163 pts (+1.48 a trade)  worst stretch   -847
+2025 Jan-Nov         control n  939 won 50%     -540 pts (-0.58 a trade)  worst stretch  -2033 | gated n  774 won 50%     +161 pts (+0.21 a trade)  worst stretch  -1223
+test year Dec 2025-  control n 1134 won 54%    +1043 pts (+0.92 a trade)  worst stretch  -1580 | gated n  921 won 51%     -778 pts (-0.84 a trade)  worst stretch  -1760
+ALL 2024-26          control n 2993 won 52%    +2698 pts (+0.90 a trade)  worst stretch  -2307 | gated n 2483 won 51%     +545 pts (+0.22 a trade)  worst stretch  -2279
+control's own trades by vs third (cuts from 2024): 2024 (set the cut) below cut +3.7 (n 307), above +1.7 (n 613) | 2025 Jan-Nov below cut -1.4 (n 313), above -0.1 (n 626) | test year Dec 2025- below cut +3.7 (n 448), above -0.9 (n 686)
+by year after IG: control {2024: 2195, 2025: -908, 2026: 1411} | gated {2024: 1163, 2025: -207, 2026: -410}
+PASS: False
