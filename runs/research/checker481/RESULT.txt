@@ -1,0 +1,70 @@
+CHECKER 481 - commodity trend (doc 479 part A, M5 'trend, vol-scaled') - 27 Dec 2026
+Own code: runs/research/checker481/chk.py (does not import the script under test); full numbers: numbers.txt
+
+1. REBUILD - every claimed figure reproduced
+ M5 trend vol-scaled  3% charge: +1.5%/yr t 0.9 (+1.4 / +1.6)   [worst yr -15.0 2016, fall -18.4, 8 losing yrs of 19]
+ M5 trend vol-scaled 0.4% charge: +3.2%/yr t 1.8 (+3.0 / +3.3), worst yr -13.4 (2016), worst fall -16.3, 4 losing yrs of 19
+ M1 unscaled: +1.5 (3%) / +4.1 t 1.3 (0.4%).   M3 carry: -3.4 at 3% (but only -0.8, t -0.3 at 0.4%: the '-3.4' is mostly the 3% charge).
+ No costs at all: +3.7%/yr t 2.1. Switch costs take 0.27. Mean |stake| 0.64 a market.
+ 11 of 13 markets positive (PPLT -0.2, SOYB -1.7; best GLD +7.4, CPER +6.5, BNO +5.8, CORN +5.7).
+ Paper book positions in runs/commod_trend/latest.md match mine exactly.
+
+2. LOOK-AHEAD - none found
+ Signal and volatility use data to the end of month t; position is shifted one month. Partial current month: harmless in the test (Dec 2026 = to 24 Dec) and the
+ paper book only counts fully passed months. Minor: when the calendar month end is a weekend and the run is on the last trading day, the paper book shows the new
+ positions one run late (display only). First opening trade is not charged 0.10% (trivial).
+ BUT it deals at the same close the signal is read from. Entering 1 trading day later: +2.6%/yr t 1.4 (first half +1.9); 2 days later: +2.3 t 1.2. About a fifth to a quarter of the result is that timing.
+
+3. IS THE ETF THE RIGHT YARDSTICK
+ (a) Collateral interest and ETF fees: restated return = ETF return - fed funds + ETF fee (fees ASSUMED from memory 0.4-1.1%; fed funds from data_daily/FEDFUNDS.csv, mean 1.5%).
+     Result: +3.1%/yr t 1.8 (+2.8 / +3.3) at 0.4%; +1.4 at 3%. Bias is only ~0.1%/yr because the book is balanced (47% of market-months long, mean net stake -0.02).
+     Long/flat variant loses more (+2.1 -> +1.8). So this worry is real in principle but small here.
+ (b) USO, UNG: Close = Adj Close throughout, no split artefacts; USO's largest days are real (Mar/Apr 2020). Data fault found: CPER has two zero-volume bad prints
+     (2014-12-04 13.05, 2015-02-02 11.90; -33%/+50% days). Not on month ends; removing them changes nothing at one decimal (+3.2, t 1.8) - but the file should be cleaned.
+     Teucrium funds and post-2020 USO hold several maturities; an IG forward tracks one nearby contract, so real P&L will differ from the ETF market by market (noise, not an obvious bias for a long/short book).
+     Physical metal ETFs: a forward bet earns spot minus interest; covered by (a).
+ (c) Carry proxy is not a fair test. For the four physical ETFs the 'carry' is ETF fee plus close-time noise (mean -0.5%, sd 0.7-1.8%): it says 'short' ~80% of the time through a metals bull market.
+     For futures ETFs it is last year's realised roll yield plus interest minus fee, blurred by roll jumps and mixed maturities - not today's curve slope, and a sign rule not the ranking the papers use.
+     Futures ETFs only: -3.0 (3%) / -0.4 (0.4%). Ranked top v bottom third of 9 futures ETFs: +1.4 t 0.3 (-6.4 / +4.8). Fair wording: 'carry NOT TESTED PROPERLY - needs second-month contract prices', not 'carry does not work'.
+
+4. ROBUSTNESS (0.4% charge; raw | adjusted for 3a)
+ look-back 3: -0.1 | 6: +3.0 t 1.9 | 9: +2.5 t 1.6 | 12: +3.2 t 1.8.   skip last month (12-1): +1.4 t 0.8 (second half +0.4)  <- weak spot
+ vol target 10/15/20%: +2.1/+3.2/+4.2, t 1.8 each (pure scaling). cap 1/2/3: no difference (cap never binds much). vol window 20/120 days: +3.3/+3.3.
+ 27-cell grid (look-back 6/9/12 x vol target x cap): t 1.60 to 1.99, median 1.83 (adjusted 1.58-1.97). Stable, never reaches 2.
+ Equal weight (M1) +4.1 t 1.3, fall -32%; vol-scaled is the better form (same return per unit risk, half the fall).
+ Without the 4 physical metals +3.5 t 1.7; metals only +2.8 t 1.1. Energy +3.8 t 1.3; metals+copper +3.4 t 1.4; grains/softs +2.8 t 1.0. Drop UNG +2.8 t 1.5. Positive in every sector, significant in none.
+ By year %: 2008 -0.4, 09 +3.2, 10 +10.7, 11 +4.1, 12 -6.9, 13 +9.7, 14 +6.4, 15 +13.6, 16 -13.4, 17 +2.6, 18 +1.0, 19 +1.9, 20 +10.2, 21 +0.8, 22 +4.2, 23 -3.4, 24 +3.4, 25 +11.8, 26 +0.7. Total +60.
+ 2008 gave nothing (only 3 markets then: 5 until 2011, 13 from 2013). 2014-15 gave +20, 2020 +10, 2022 +4: those five years +34 of the +60; the other 14 years +26 (about +1.9 a year).
+ Four years (2010, 2013, 2015, 2025) each made 10%+; half the years are within +/-4%. Ex 2008 and 2014-15: +2.5 t 1.5.
+ DEFLATION: t 1.83 = one-sided p 0.033. For 5 rules x 2 costs: p 0.33 (x10) or 0.17 (x5, rules only). The best of 5-10 useless rules would show t 1.2-1.5 by luck. My grid adds no better t.
+ In its favour: this is the form the literature would pick in advance; both halves positive and alike; random-side placebo with the same stakes averaged -0.5%/yr (sd 1.4), beaten by the real rule 99.4% of the time
+ (placebo treats markets as independent, so that overstates it). Net: suggestive, NOT proven.
+
+5. THE 0.4% COST ASSUMPTION - too low; but the result does not hinge on it
+ KNOWN (IG UK/IE commodity spread-bet product pages, stored copy fetched 25-26 Dec 2026), standard spread undated / forward, in IG points:
+  US crude 2.8/6, Brent 2.8/6, nat gas 3/20, gasoline 30/30, gold 0.3/0.6, silver 2/3, platinum 1.8/2, palladium 1.2/2, copper 20/40, corn 0.6/1, wheat 0.6/1, soybeans 1.2/2, sugar 3/5.
+  Undated funding = market carry + 3% a year admin (2.5% base metals; 0.8-1% spot gold/silver). Rolling a forward = close and reopen, i.e. one full spread (IE page: 40% concession on the reopening half).
+ ASSUMED: prices = last front-month close in data_commod; rolls a year = how often I believe each contract is listed (oil, gas, gasoline monthly; metals, grains 4-5; sugar 4) - not verified.
+  forward spread as % of price: crude 0.07, Brent 0.07, nat gas 0.58, gasoline 0.12, gold 0.02, silver 0.07, platinum 0.15, palladium 0.22, copper 0.07, corn 0.22, wheat 0.18, soybeans 0.16, sugar 0.29.
+  cost a year rolling quarterly: crude 0.30, Brent 0.26, nat gas 2.3, gasoline 0.5, gold 0.07, silver 0.28, platinum 0.6, palladium 0.9, copper 0.29, corn 0.9, wheat 0.7, soybeans 0.6, sugar 1.1  -> mean 0.7% (median 0.6%)
+  cost a year rolling every listed contract (monthly energy): crude 0.9, Brent 0.8, nat gas 7.0, gasoline 1.5, rest as above -> mean 1.3% (0.8% without nat gas)
+ So a fair range is 0.7-1.3% a year, not 0.4%. Net then: +3.0 (0.7%) / +2.8 (1.0%) / +2.6 (1.3%); with the 3a adjustment about 0.1 less; with next-day dealing about 0.6 less: +2.0 to +2.5.
+ BREAK-EVEN annual charge: 5.4% of notional (5.25% adjusted). The rule stays above zero even at IG's 3% daily-funded charge (+1.5, t 0.9). Gold/silver could even be held undated at 0.8-1%.
+ Natural gas forwards are the outlier (0.6% a roll): worth considering undated or quarterly only, or dropping it (book without UNG +2.8).
+
+6. SIZE - not feasible as a 13-market vol-scaled book on 400 or 1,000 pounds
+ Notional at the brief's assumed smallest stakes (0.04 a point; prices from data): crude 324, Brent 363, nat gas 138, gasoline 968, gold 146, silver 170, platinum 55, palladium 37, copper 2,180, corn 18, wheat 22, soybeans 51, sugar 70 = about 4,500 pounds.
+ At 1 a point: crude 8,100, nat gas 3,400, gold 3,600, corn 450, wheat 550, soybeans 1,280, sugar 1,750, copper 54,500.
+ IG's published minimums are far larger (US crude 0.25, Brent/nat gas/gasoline 1, gold 5, silver 3, platinum 5, palladium 10, copper 0.5, grains 15, sugar 3 a point): gold alone would be ~18,000 notional. The repo config shows smaller live minimums on some markets (gold 0.015-0.03), so the real per-market minimum must be read from the IG API before any live talk.
+ The rule wants stakes of 0.3-1.0 units a market. If a unit = pot/13 that is 25-80 pounds notional a market on a 1,000 pot: below the minimum on most markets, and no room to scale by volatility.
+ Even at 0.04 a point everywhere the book is 4.5x a 1,000 pot (11x a 400 pot), unscaled, dominated by copper and gasoline. Margin (10%, gold 5%) would be ~450.
+ And the prize is small: about 5% a year on notional before the worst case, i.e. roughly 100-200 pounds a year on 4,500 of exposure with a worst year around -600 to -900. Paper only is right.
+
+VERDICT
+ 'Paper book from January, not proven, about +3% a year if the cost assumption holds' is FAIR, with four corrections:
+  - say '+2 to +3% a year, t 1.4-1.8'; the 0.4% roll cost should be 0.7-1.3% (costs 0.2-0.6), and dealing a day after the signal costs another 0.6;
+  - the cost assumption is not the weak point (break-even 5.4%); the weak point is that t 1.8 is the best of 5 rules, a third of the profit came from 2014-15, and skipping the latest month halves it;
+  - 'carry does not work' should read 'carry not properly tested';
+  - it cannot be traded at this pot: no live case exists until minimum stakes are read from IG and the pot is several thousand pounds.
+ Housekeeping: clean the two bad CPER prints; change the paper book's charge to ~1% a year (nat gas higher) so the paper record is not flattered.
+Commodity trend verdict: fair as described - real but unproven (+2 to +3% a year, t 1.4-1.8 after realistic costs, deflated p about 0.2-0.3); keep it on paper only, raise the cost assumption to about 1%, and do not treat it as tradeable at a 400-1,000 pound pot.

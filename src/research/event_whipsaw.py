@@ -71,9 +71,9 @@ for ev in EV:
     E = A[(A.ev == ev)]; P(f"\n===== {ev} =====  usual 30-minute range S (median, % of price): " + ", ".join(f"{k} {g.S.median():.2f}%" for k, g in E[E.event].groupby('mk')))
     P("style a    market        events  net % an event   t   | 2020-23   2024-26 | won  both sides filled | worst event | placebo (ordinary days) net %")
     for grp, lab in (("ig", "indices + gold"), ("crypto", "Bitcoin + Ether")):
-        for style in ("FADE", "BREAK"):
+        for style in ("FADE", "BREAK"):      # plumbing fix after the first run printed nothing: E.style is a pandas attribute, so the column is read as E["style"]
             for a in (0.5, 1.0):
-                X = E[(E.grp == grp) & (E.style == style) & (E.a == a)]; x = X[X.event]; pl = X[~X.event]; h = x.day < "2024-01-01"
+                X = E[(E.grp == grp) & (E["style"] == style) & (E.a == a)]; x = X[X.event]; pl = X[~X.event]; h = x.day < "2024-01-01"
                 pe = x.groupby("day").r.mean()      # one number per event day across the group's markets, for the t
                 ok = x[h].r.mean() > 0 and x[~h].r.mean() > 0 and tt(pe) >= 2.0 and x.r.mean() > pl.r.mean()
                 P(f"{style:5s} {a:.1f}  {lab:13s} {x.day.nunique():4d}   {x.r.mean():+.3f}        {tt(pe):+5.1f} | {x[h].r.mean():+.3f}   {x[~h].r.mean():+.3f} | {100 * (x.r > 0).mean():3.0f}%  {100 * (x.fills == 2).mean():3.0f}% | {x.r.min():+.2f} | {pl.r.mean():+.3f}  {'PASS' if ok else ''}")
