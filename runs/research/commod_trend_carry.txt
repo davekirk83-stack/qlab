@@ -1,0 +1,12 @@
+
+===== PART B: IBS on eleven non-US indices, net % a trade =====
+rule                              n    net    t   | 2010-18 n net | 2019-26 n net | a year (sum %, all markets) | markets positive | verdict
+I0    base, bottom 20%              5716 -0.073  -2.5 |  3023 -0.088 |  2693 -0.057 |   -24.7 | 2 of 11 | -
+I1    bottom 10%                    3766 -0.089  -2.3 |  1975 -0.063 |  1791 -0.118 |   -19.8 | 2 of 11 | -
+I7    below the 200-day             2187 -0.080  -1.3 |  1251 -0.095 |   936 -0.060 |   -10.3 | 4 of 11 | -
+        by market: AEX -0.23 (164), CAC -0.24 (215), DAX -0.03 (150), FTSE +0.07 (187), HSI -0.17 (239), IBEX -0.17 (236), KOSPI +0.00 (231), N225 +0.16 (204), SMI +0.01 (195), STOXX50 -0.15 (191), TSX -0.11 (175)
+HV    high volatility only          2741 +0.018  +0.3 |  1384 -0.005 |  1357 +0.040 |    +2.8 | 5 of 11 | -
+        by market: AEX -0.16 (237), CAC -0.15 (232), DAX -0.20 (247), FTSE +0.22 (252), HSI +0.12 (245), IBEX +0.02 (229), KOSPI +0.26 (261), N225 +0.18 (300), SMI -0.01 (254), STOXX50 -0.16 (234), TSX -0.00 (250)
+I1+HV bottom 10% in high volatility  1820 -0.012  -0.2 |   905 +0.054 |   915 -0.077 |    -1.3 | 5 of 11 | -
+        by market: AEX -0.03 (166), CAC -0.12 (164), DAX -0.32 (154), FTSE +0.02 (166), HSI +0.01 (136), IBEX +0.14 (151), KOSPI +0.27 (189), N225 +0.32 (200), SMI -0.11 (168), STOXX50 -0.32 (158), TSX -0.12 (168)
+PART B passed: none
