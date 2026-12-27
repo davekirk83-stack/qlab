@@ -1,0 +1,22 @@
+days 1803 same-day corr with BTC: {'AUDUSD': np.float64(0.301), 'AUDJPY': np.float64(0.269), 'USDJPY': np.float64(-0.01)}  2024+: {'AUDUSD': np.float64(0.268), 'AUDJPY': np.float64(0.278), 'USDJPY': np.float64(0.051)}
+A AUDUSD day -> BTC next day           | train n1039 net -15.3bp t -1.23 corr -0.037 | test n754 net -7.2bp t -0.70 corr -0.009
+A AUDUSD day -> BTC next 5d            | train n1039 net +15.4bp t +0.53 corr -0.022 | test n750 net +1.0bp t +0.04 corr +0.002
+B AUDUSD big day -> BTC next day       | train n138 net +6.3bp t +0.19 corr +0.025 | test n85 net -50.4bp t -1.40 corr -0.063
+B AUDUSD big day -> BTC next 3d        | train n138 net -21.6bp t -0.31 corr -0.032 | test n85 net -67.4bp t -1.05 corr -0.035
+C AUDUSD 4h -> BTC next 4h             | train n5944 net -5.0bp t -2.41 corr +0.040 | test n4349 net -8.5bp t -5.17 corr +0.020
+D AUDUSD Asia -> BTC 06-14 UTC         | train n1037 net -0.8bp t -0.12 corr +0.035 | test n754 net -11.3bp t -2.29 corr +0.036
+E BTC weekend -> AUDUSD Monday         | train n205 net -1.2bp t -0.27 corr +0.026 | test n150 net -4.6bp t -1.22 corr +0.018
+A AUDJPY day -> BTC next day           | train n1040 net -19.1bp t -1.53 corr -0.051 | test n755 net -6.1bp t -0.59 corr -0.016
+A AUDJPY day -> BTC next 5d            | train n1040 net -12.6bp t -0.43 corr +0.000 | test n751 net -18.7bp t -0.80 corr -0.022
+B AUDJPY big day -> BTC next day       | train n117 net -5.6bp t -0.15 corr -0.060 | test n88 net -55.5bp t -1.41 corr -0.107
+B AUDJPY big day -> BTC next 3d        | train n117 net -49.8bp t -0.69 corr -0.095 | test n88 net -45.2bp t -0.73 corr -0.050
+C AUDJPY 4h -> BTC next 4h             | train n5963 net -6.5bp t -3.12 corr +0.046 | test n4359 net -6.5bp t -3.98 corr +0.017
+D AUDJPY Asia -> BTC 06-14 UTC         | train n1038 net -0.1bp t -0.02 corr +0.070 | test n755 net -8.4bp t -1.68 corr +0.030
+E BTC weekend -> AUDJPY Monday         | train n205 net +0.4bp t +0.08 corr +0.037 | test n150 net +4.6bp t +1.07 corr +0.083
+A USDJPY day -> BTC next day           | train n1034 net -8.2bp t -0.66 corr -0.028 | test n754 net -14.2bp t -1.36 corr -0.007
+A USDJPY day -> BTC next 5d            | train n1034 net +28.1bp t +0.96 corr +0.026 | test n750 net -26.2bp t -1.12 corr -0.024
+B USDJPY big day -> BTC next day       | train n106 net -36.3bp t -1.01 corr -0.072 | test n76 net -6.7bp t -0.19 corr +0.032
+B USDJPY big day -> BTC next 3d        | train n106 net -11.1bp t -0.15 corr +0.016 | test n76 net -24.2bp t -0.34 corr +0.000
+C USDJPY 4h -> BTC next 4h             | train n5956 net -11.2bp t -5.41 corr +0.010 | test n4328 net -9.9bp t -6.01 corr +0.004
+D USDJPY Asia -> BTC 06-14 UTC         | train n1032 net -8.8bp t -1.30 corr +0.066 | test n756 net -15.0bp t -3.02 corr -0.000
+E BTC weekend -> USDJPY Monday         | train n203 net -0.6bp t -0.18 corr +0.022 | test n151 net +7.3bp t +1.90 corr +0.077
