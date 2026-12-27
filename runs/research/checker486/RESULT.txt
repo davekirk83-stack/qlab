@@ -1,0 +1,125 @@
+CHECKER 486 - US 10-year T-note, long the last 3 sessions of every month
+========================================================================
+VERDICT: CONFIRMED (as a real, robust effect, good enough for a forward paper ledger and then a demo trial)
+         - but it is a SMALL earner and the last four years are about half the long-run size.
+Plain English for the owner: "The month-end bond lift is real - it shows in every period, in the bear market, in the
+ETFs, and it is not a data or contract-roll artefact - but at IG's cost it is worth only about £12 a year per £1,000
+of notional (about £4 on 2023-26 form), with a worst run of about £27 per £1,000; worth a paper ledger and a demo
+trial, not worth getting excited about."
+
+Data: data_daily/TNOTE.csv 21 Sep 2000 - 6 Nov 2026 (so the last trade is Oct 2026; Nov 2026 is not in the file).
+All my figures are simple returns in bp of price, GROSS unless marked net. Own code: common.py, s1_repro.py, s2_roll.py,
+s3_main.py (output s3_out.txt), s4_etf.py (output s4_out.txt). Trades listed in tn_blocks.csv.
+
+1. REPRODUCTION - yes
+   net of 1.5bp            mine                      claim
+   2000-12                 +19.5 (t 3.3, n 148)      +19.2 (t 3.2, n 146)
+   2013-26                 +12.2 (t 3.3, n 166)      +12.1 (t 3.2, n 166)
+   2013-19                 +13.4 (t 3.0)             +13.3
+   2020-26                 +11.0 (t 1.8)             +10.9 (t 1.8)
+   2024-26 ("last 3y")     +7.5  (t 0.9, n 34)       +7.4 (t 0.9)
+   rank of 18 blocks       1st (all years and 2013+) 1st
+   IEF 2016-26             +21.1 (t 3.9, n 130)      +20.2 (t 3.8)
+   TLT 2016-26             +28.1 (t 2.6, n 130)      +26.2 (t 2.4)
+   Differences explained after reading the original: it uses log returns and drops months with <15 sessions (I keep
+   Sep 2000 etc). ETF gap: the ETF files end 27 Nov 2026, which is NOT month end (30 Nov is); the original counts
+   24-27 Nov as a "last 3 sessions" trade. Including that wrong month I get IEF +20.9 / TLT +27.5 net; log returns explain the rest. Minor.
+   Win rate 63% all years, 61% 2013-26. Median trade +21bp all, +16bp 2013-26.
+
+2. CONTRACT ROLLS - not the source
+   - Yahoo switches contract at expiry, about 7 sessions before the end of Mar/Jun/Sep/Dec: the biggest overnight
+     gap of the quarter month sits 6 sessions before month end in 76 of 105 quarter months (5-12 before in nearly
+     all the rest). Median jump -74bp (2000-12), -40bp (2013-19), -21bp (2020-26). It is DOWN, and outside the window.
+     (This jump is why the original's blocks ending 4-6 sessions before month end look like -16 to -21bp, t -5: that
+     is the roll, not a market effect. With roll gaps removed those blocks are -1 to -6bp.)
+   - No switch in or next to the last 3 sessions: no roll-sized gap in Feb/May/Aug/Nov month ends; the four quarter
+     months whose biggest gap fell at 0-3 sessions before month end (Sep 2000, Jun 2008, Jun 2015 Greece weekend,
+     Sep 2022) are market moves.
+   - Excluding every month with a roll candidate or any >25bp overnight gap in/next to the window (24 months):
+     2000-26 +15.6 (t 4.6, n 290); 2000-12 +19.4 (t 3.2); 2013-26 +12.4 (t 3.3). Unchanged.
+   - Open-to-close only (all overnight gaps thrown away): 2000-26 +15.9 (t 4.7); 2013-26 +13.8 (t 3.6). Gaps add ~0.
+   - Independent cross-check against IEF 2016-26: T-note daily return minus 0.77 x IEF on window days averages
+     -1.0bp a day - the future is, if anything, slightly BEHIND the ETF in the window. No hidden upward jump.
+   - Quarter-end months: 2000-26 +16.8 (t 3.0, n 105); 2013-26 +17.9 (t 2.9).
+     Non-quarter months: 2000-26 +17.3 (t 4.1, n 209); 2013-26 +11.6 (t 2.5).
+     Month before quarter (Feb/May/Aug/Nov): +23.8 (t 3.9); 2013-26 +15.7 (t 2.5).  Jan/Apr/Jul/Oct: +10.8 (t 1.8); 2013-26 +7.6 (t 1.1).
+   - By calendar month 2000-26 (2013-26): Jan +21 (+33), Feb +25 (+14), Mar +31 (+35), Apr +6 (+5), May +22 (+26),
+     Jun +2 (+14), Jul +17 (+9), Aug +18 (+2), Sep +14 (+3), Oct +1 (-17), Nov +30 (+22), Dec +21 (+20).
+     Positive in all 12 months over the full sample, 11 of 12 since 2013 (October is the dud). n is 13-27 a month, so
+     do not pick months.
+   - By year: positive 23 of 27 years; 12 of 14 since 2013. Losers: 2003 (-51), 2009 (-17), 2021 (-20), 2026 (-54 in
+     10 trades). Best: 2001 (+772), 2010 (+528), 2002 (+471). Top 5 trades = 19% of the total; with the best and
+     worst 5 trades removed the mean is +16.8 (t 5.6). Not concentrated.
+
+3. ETF ARTEFACTS
+   - The files are NOT price-only. IEF opens at 82.46 on 4 Jan 2016 and there is no ex-dividend drop: on the first
+     session of Feb-Dec the IEF move unexplained by the T-note is -1.1bp, where a real ex-date would show about
+     -20bp (TLT -1.4bp). These are dividend-adjusted (total-return) prices. So there is no ex-date artefact, but the
+     interest accrual IS inside the ETF figure.
+   - Size of the accrual: mean holding is 3.9 calendar days. I cannot read the yield from an adjusted file, so I
+     ASSUME an average distribution yield of 2.5% (IEF) and 3% (TLT) over 2016-26: accrual = 2.7bp and 3.2bp a trade
+     (range 1.5-4% yield gives 1.6-4.3bp).
+   - What is left: IEF about +20 gross / +18.5 net of 1.5bp (t about 3.6); TLT about +26 gross / +25 net (t about 2.4).
+     Accrual is roughly a tenth of the ETF figure, not the story.
+   - The T-note future in the same 130 months made +14.6 (t 3.3). IEF moves 1.18x the future, so the future implies
+     about +17 for IEF; the ETF's clean +20 is a little more, plausibly the 4pm ETF close catching more of the
+     month-end index buying than the futures close. TLT moves 2.0x the future and makes 2.0x. Trade-by-trade
+     correlation with the future 0.96 (IEF), 0.82 (TLT). The ETFs confirm the future; they are the same effect, not
+     separate evidence.
+   - TLT is weak lately: 2020-26 +18.7 (t 1.3); 2023-26 +13.8 (t 0.7). IEF 2023-26 +17.8 (t 2.0).
+
+4. STATISTICS (gross)
+   - Year-clustered t: 2000-26 5.3 (plain 5.0); 2000-12 3.6; 2013-26 4.4 (plain 3.7); 2020-26 2.3; 2023-26 1.4.
+   - Bootstrap 95% range of the mean: 2000-26 +10.5 to +23.8; 2013-26 +6.4 to +21.0 (year blocks +7.6 to +19.7);
+     2020-26 +0.9 to +24.4; 2023-26 -6.4 to +20.4 (chance the true mean is <=0: 16%; 5% by year blocks).
+   - Random 3-session block in the same month (roll gaps removed, 5,000 shuffles): actual +16.8 v random +1.7,
+     p < 0.0002 (2000-26); 2013-26 +13.3 v -1.6, p < 0.0002; 2020-26 +12.9 v -4.3, p 0.004; 2023-26 +7.0 v -3.2, p 0.11.
+   - Window length, 2000-26 / 2013-26 / 2020-26 / 2023-26:
+       1 session   +8.2 (t 4.2) /  +5.0 (2.6) /  +5.1 (1.6) /  +2.5 (0.6)
+       2 sessions +13.1 (4.6)  /  +5.6 (1.8) /  +8.2 (1.6) /  +9.4 (1.5)
+       3 sessions +17.1 (5.0)  / +13.7 (3.7) / +12.5 (2.1) /  +7.0 (1.0)
+       4 sessions +17.9 (4.7)  / +15.0 (3.7) / +12.8 (2.0) /  +9.5 (1.2)
+       5 sessions +19.4 (4.8)  / +18.0 (4.0) / +16.3 (2.3) / +15.4 (1.6)
+       6 sessions +19.3 (4.3)  / +16.9 (3.3) / +13.4 (1.7) / +11.7 (1.2)
+     3 is on a plateau (3 to 6 all work), not a lucky pick; nothing extra is earned per day beyond day 3, though.
+     Which day carries it moves about: 2000-12 it was the last two days (+12, +10); 2013-19 the third-last (+12)
+     and last (+5); 2020-26 spread evenly (+5, +3.5, +5). That drift is a reason to hold the whole 3 days and
+     not to fine-tune.
+   - Is it just "bonds go up"? No. Average of ANY 3 sessions (roll gaps removed): 2000-12 +6.3, 2013-26 -1.0,
+     2020-26 -2.9. Excess of the month-end window over that: +14.6 / +14.7 / +15.4 - the same number in the bull
+     market and after it. In the 2021-23 bear market: window +9.8 (t 0.9, n 36) while the average 3 sessions lost
+     7.3 - excess +17.0. It survived the bear market as a relative effect; in absolute terms 2021 lost 20bp, 2022
+     made +357, 2023 +15.
+
+5. DECAY
+   - Rolling 5-year mean (60 trades), gross: 2005 +21, 2007 +6, 2009 +12, 2012 +25, 2014 +23, 2016 +18, 2018 +16,
+     2020 +21, 2022 +20, 2023 +16, 2024 +15, 2025 +12, Oct 2026 +13 (t 1.8). Never negative; it has been as low as
+     +6 before (2007) and recovered. Drifting down since 2022.
+   - Since Jan 2023: +7.0 (t 1.0, n 46, 59% wins, median +12). Since Jan 2024: +9.0 (t 1.1, 65% wins). Since Jan
+     2025: +6.6 (t 0.7). Something is left, about half the long-run size, and not distinguishable from zero on its own
+     (nor from the long-run +14).
+   - 2026 is a losing year so far: Jul -75, Aug -69, Sep -63 back to back, then Oct +56.
+
+6. TRADEABILITY ON IG (cannot check IG; ASSUMPTION: 3.5bp of price round trip, i.e. a spread of roughly 0.04 on a
+   price near 107, no overnight funding on a quarterly forward bet; 3 and 4bp also in s3_out.txt). 12 trades a year.
+                  net/trade      per year            per £1,000 notional
+   2000-26        +13.6 (t 4.0)  +164bp = 1.64%      £16.40
+   2013-26        +10.2 (t 2.7)  +123bp = 1.23%      £12.30
+   2020-26         +9.0 (t 1.5)  +108bp = 1.08%      £10.80
+   2023-26         +3.5 (t 0.5)   +42bp = 0.42%       £4.20
+   (each extra 1bp of spread costs 12bp = £1.20 per £1,000 a year)
+   Risk, net, 2013-26: worst trade -123bp (Feb 2021); worst year -89bp (2026, 10 trades); longest losing run 5
+   trades; worst drawdown -269bp (to May 2021) - and -262bp in 2026 alone. Full sample: worst trade -171bp (Jun 2011),
+   worst year -93bp (2003), worst drawdown -489bp (to May 2009). One trade's standard deviation is about 48bp
+   (60bp pre-2013), so a single month is roughly 5 parts noise to 1 part edge; a year is about 123bp +/- 140bp.
+   Practical points: entry and exit are at the US close (9pm UK); in quarter months IG's near bet may already be the
+   next contract - harmless, the window never spans a roll. A demo trial of 12 trades cannot tell +10 from zero;
+   the paper ledger needs years, so judge it on "nothing broken", not on profit.
+
+CAVEATS
+   - Not out-of-sample: the 3-day shape was seen on this same file by doc 364's checker. The honest prior is the
+     2013-26 size (about +12 net of 1.5bp) shaded toward the 2023-26 size.
+   - The mechanism (index funds extending duration at month end) is public and well known; the slow fade fits that.
+   - Process note: before the coordinator's instruction not to use outside tools arrived I had made three Alpha
+     Vantage calls (10-year yield, IEF and TLT dividends). None of that data is used anywhere above; everything is
+     from the repo's price files, with the yield assumption stated in section 3.

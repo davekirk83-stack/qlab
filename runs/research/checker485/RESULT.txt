@@ -1,0 +1,77 @@
+CHECKER 485 - IBS dip-buy: deal at 15:40 or nearer the New York close?            27 Dec 2026
+=========================================================================================
+VERDICT: WEAK. The table reproduces, but "later is better" is not statistically separable from
+noise, nearly all of the gain is 2020, and since mid-2023 the difference is about zero.
+
+Plain English for the owner: "The numbers are right as printed, but the extra profit from dealing
+at 15:58 instead of 15:40 came almost entirely from 2020; over the last three and a half years the
+two times earned the same within noise (+7 points on ~320 trades, range -30 to +43). Moving the
+dealing time costs nothing extra at IG and does no harm, so a demo trial is fine as a free option,
+but do not expect it to add anything measurable and a demo cannot prove it either way in under
+several years. If it is moved, use about 15:55-15:57 and make sure the order is in before 16:00,
+when IG's spread widens."
+
+Own code (lib.py, s1_table.py, s2_analysis.py), written from raw minute files before reading the
+original. ATR(20) Wilder from data_daily/SPX.csv, NDX.csv, RUT.csv as of the previous close
+(a variant with daily bars built from the minute data is in s1_out.txt; it changes little).
+"Price at T" = open of the minute bar stamped T, New York time. One position per market.
+Full sessions = day in the daily file, >=380 cash minutes, not a 13:00 early close.
+
+1. REPRODUCTION - YES (to within 1-4 points; second half matches almost exactly)
+   The original lets a new trade open on the day the last one exits; with that convention:
+   pooled   mine: n, avg net %, total | first half total | second half avg, total      claim
+   15:00    610  +0.088   +53.9 | h1   +1.2 | h2 +0.178  +52.7        +0.12  (h1 differs: claim +22.3)
+   15:30    652  +0.137   +89.5 | h1  +40.5 | h2 +0.152  +49.0        +0.16
+   15:40    659  +0.239  +157.7 | h1 +120.3 (avg +0.353) | h2 +0.118  +37.5     +0.24, +156.5, +0.350/+0.118
+   15:50    683  +0.231  +157.6 | h1 +128.7 | h2 +0.092  +28.9        +0.23
+   15:55    691  +0.325  +224.4 | h1 +192.1 (avg +0.516) | h2 +0.101  +32.3     +0.32, +0.509/+0.101
+   15:58    690  +0.343  +236.7 | h1 +192.4 (avg +0.521) | h2 +0.138  +44.3     +0.34, +232.6, +0.513/+0.138
+   16:00    664  +0.316  +210.0 | h1 +184.2 | h2 +0.084  +25.8        +0.31
+   Per market, total 15:40 -> 15:58: US 500 +47.1 -> +78.6 (claim 46.0 -> 75.4); US Tech 100
+   +71.3 -> +107.3 (71.3 -> 107.2); Russell +39.4 -> +50.8 (39.3 -> 49.9). Full table: s1_out.txt.
+   Only real mismatch: 15:00 first half (US Tech 100 2020 stop handling), not relevant to the claim.
+   If re-entry on the exit day is NOT allowed: 15:40 +148.4, 15:58 +227.4 (same picture).
+
+2. REAL OR NOISE - NOISE CANNOT BE RULED OUT
+   15:58 minus 15:40, bootstrap over entry months (20,000 resamples, three markets kept together):
+     whole period   +78.9 pts   95% range -22 to +188   (per trade +0.10%, range -0.04 to +0.26)   chance <=0: 7%
+     first half     +72.1 pts   95% range -21 to +175
+     second half     +6.8 pts   95% range -30 to +43    (per trade +0.02%, range -0.09 to +0.13)   chance <=0: 36%
+     without 2020   +16.2 pts   95% range -64 to +104   chance <=0: 36%
+   15:55 minus 15:40: whole +66.6 (-36 to +177); second half -5.2 (-50 to +38); without 2020 -10.6.
+   15:50 minus 15:40: -0.2.  16:00 minus 15:40: +52.3 (-62 to +170); second half -11.7.
+   Running every minute 15:30-16:00 shows how bumpy it is: totals jump 30-60 pts between
+   neighbouring minutes (15:41 +168, 15:43 +97, 15:45 +180, 15:50 +158, 15:51 +214, 15:56 +183,
+   15:59 +266, 16:00 +210). There is a step up after 15:50 in the first half (about +120-130 to
+   +150-200); in the second half every minute sits in a +17 to +62 band with no slope.
+
+3. WHERE THE GAIN COMES FROM
+   Split of the +78.9: on the 442 days both times traded, lower entry price +45.1, worse exit
+   price -13.5; different set of days +48.0 (15:58-only trades 248 at +0.385 vs 15:40-only 217
+   at +0.219). Second half: entry +6.1, exit -5.1, set change +5.9.
+   The "lower entry" is selection, not a drift: on ALL days with a 15:40 signal the market moves
+   -0.001% on average from 15:40 to 15:58 (t -0.1; first half -0.04%, second half +0.03%).
+   Days where it kept falling stay signals at 15:58 (bought cheaper); days where it bounced drop out.
+   By year (15:58 minus 15:40): 2020 +62.8, 2021 -2.6, 2022 +4.7, 2023 -8.0, 2024 +4.6,
+   2025 +14.1, 2026 +3.4. So 80% is 2020 (US Tech 100 2020 alone +37.9). 2022 is not the source.
+   By month: 47 up, 36 down; top three months (May 2022, Apr 2020, Jul 2020) = +61 of the +79;
+   without the top six months the total is -14.
+
+4. REALISM
+   Spread: data_dukas_ask has no index files (FX only), so no Dukascopy ask-bid check possible.
+   IG's own 5-min record for US 500 (data_ig_cache, Nov 2025-Dec 2026, spread column): 0.50 pts
+   (0.007%) on every bar from 14:00 to 15:55, rising to about 0.70 pts (0.009%) from 16:00.
+   So no extra spread at 15:55-15:58 at IG; +0.2 pt if the deal slips past 16:00. No such record
+   for US Tech 100 or Russell. Minute ranges are no wider at 15:58 than 15:40 (median 0.045% vs
+   0.042% on US 500) but double at 15:50 and 15:59 (the closing-auction imbalance minutes).
+   Extra cost per trade at 15:58: +0.02% -> still +65 ahead overall, second half level (+37.9 vs
+   +37.5); +0.05% -> +44 ahead overall, second half behind (+28.3 vs +37.5). Break-even extra
+   cost: 0.11% whole period, 0.02% second half.
+   Late job (decide 15:58): deal 15:59 +233.8, 16:00 +238.9, 16:01 +214.6 (vs +236.7 on time).
+   Decide 15:55, deal 15:56-15:58: +218 to +229. One to two minutes late does not matter;
+   past 16:00 it starts to cost.
+
+5. One line: WEAK - worth a free demo trial only as a no-harm change, not as an expected gain.
+
+Files: lib.py, s1_table.py (-> s1_out.txt), s2_analysis.py (-> s2_out.txt), trades_<mkt>_<T>.csv
+(no-same-day-re-entry variant). Run times 16 s and 38 s.
