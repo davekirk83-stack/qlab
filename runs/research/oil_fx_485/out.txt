@@ -1,0 +1,23 @@
+PART 1 oil by time of day (bp, gross; net = |mean| - 6bp in train direction)
+ BRENT    07-13  train n930   +1.6bp t +0.35 | test n704   -1.3bp t -0.26 | test net in train direction -7.3bp 
+ BRENT    13-19  train n914   -2.0bp t -0.33 | test n687   +6.8bp t +1.19 | test net in train direction -12.8bp 
+ BRENT    19-22  train n291   -4.6bp t -1.17 | test n203   -0.4bp t -0.11 | test net in train direction -5.6bp 
+ BRENT    h04    train n921   +2.5bp t +2.43 | test n675   +0.1bp t +0.16 | test net in train direction -5.9bp lead
+ USCRUDE  23-07  train n599   +8.4bp t +1.91 | test n489   -1.0bp t -0.23 | test net in train direction -7.0bp 
+ USCRUDE  07-13  train n898   +1.3bp t +0.27 | test n722   +1.1bp t +0.22 | test net in train direction -4.9bp 
+ USCRUDE  13-19  train n879   +1.3bp t +0.18 | test n708   +5.5bp t +0.91 | test net in train direction -0.5bp 
+ USCRUDE  19-22  train n286   -1.7bp t -0.40 | test n215   +1.9bp t +0.52 | test net in train direction -7.9bp 
+PART 2 Brent - US crude spread fade
+ spread now 8.9 % ; trades 59
+  train 2020-23: n36 net +64.1bp t +1.25 hit 56% total +23.1%
+  test 2024-26: n23 net +74.2bp t +2.32 hit 70% total +17.1%
+PART 3 FX rate gap only when a gap exists (net % a year; monthly t)
+ G1 own gap       X=0: 1976-2009 +2.57% t +2.76 | 2010-26 +0.62% t +0.45 | 2010-17 -0.96% t -0.41 | 2018-26 +2.03% t +1.30 | last 3y +2.08% t +0.80 | months active since 2010 100%
+ G2 dollar carry  X=0: 1976-2009 +4.51% t +3.30 | 2010-26 -0.73% t -0.38 | 2010-17 -3.58% t -1.22 | 2018-26 +1.82% t +0.71 | last 3y +1.85% t +0.42 | months active since 2010 100%
+ G1 own gap       X=1: 1976-2009 +2.44% t +2.76 | 2010-26 +0.38% t +0.41 | 2010-17 -0.75% t -0.52 | 2018-26 +1.40% t +1.14 | last 3y +1.64% t +0.63 | months active since 2010 88%
+ G2 dollar carry  X=1: 1976-2009 +5.41% t +4.39 | 2010-26 +0.78% t +0.49 | 2010-17 -0.84% t -0.35 | 2018-26 +2.24% t +1.07 | last 3y +1.85% t +0.42 | months active since 2010 67%
+ G1 own gap       X=2: 1976-2009 +2.17% t +2.74 | 2010-26 +0.22% t +0.41 | 2010-17 -0.11% t -0.12 | 2018-26 +0.51% t +0.88 | last 3y +0.66% t +0.50 | months active since 2010 76%
+ G2 dollar carry  X=2: 1976-2009 +3.00% t +2.89 | 2010-26   n/a | 2010-17   n/a | 2018-26   n/a | last 3y   n/a | months active since 2010 0%
+ G1 own gap       X=3: 1976-2009 +1.96% t +3.04 | 2010-26 +0.11% t +0.40 | 2010-17 -0.04% t -0.10 | 2018-26 +0.25% t +0.62 | last 3y +0.98% t +1.00 | months active since 2010 53%
+ G2 dollar carry  X=3: 1976-2009 +2.14% t +2.80 | 2010-26   n/a | 2010-17   n/a | 2018-26   n/a | last 3y   n/a | months active since 2010 0%
+ X chosen on 1976-2009: {'G1 own gap': 3, 'G2 dollar carry': 1}
