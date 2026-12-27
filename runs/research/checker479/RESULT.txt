@@ -1,0 +1,73 @@
+CHECKER 479 - independent check of doc 479 (Asia IBS in high volatility; RSI4 abroad).  27 Dec 2026.
+Own code: c1_daily.py, c2_intraday.py, c3_rsi4.py (outputs *.txt alongside). Nothing imported from the scripts under test.
+
+================ FINDING 1: IBS in high volatility on Japan 225, Hong Kong, Korea ================
+(a) REBUILD - exact match. Base high-vol pooled +0.203 / +0.098 / +0.285, all +0.193 (n 1201, t 2.3). Bottom-10% +0.418 / +0.176 / +0.269, all +0.287 (n 789, t 2.7).
+    Japan base +0.405/+0.225/+0.131 (t 1.9), 10% +0.572/+0.443/+0.164 (t 2.4). Low vol -0.11 (claim -0.10; the script labels early-2001 trades with no
+    volatility history as 'low' - trivial). Eleven non-US indices base IBS -0.073, t -2.5 (matches; clustered by month the t is only -1.2).
+    Month-clustered t (trades in three markets overlap): base 2.0, 10% 2.6.
+(b) LOOK-AHEAD - none found. ATR and the state use data to the signal close only; median is shifted. Using the state as known the day BEFORE: +0.213 (t 2.5) base, +0.260 10%.
+    Exit rule uses that day's close v the prior day's high - no peeking.
+(c) DATA - the three Yahoo files are clean enough: ~94% of weekdays present, no weekend bars, no close outside high/low, 3 zero-range bars in total (N225 1, KOSPI 2).
+    Dropping suspicious bars changes nothing (+0.208 base, +0.316 10%).
+    TWO REAL CONCERNS: (1) Japan closes EXACTLY on its low on 6.4% of days in 2001-09 (3.6% after). Those 96 high-vol trades made +0.89% each; the other 357 Japan
+    trades made +0.09%. Japan's edge is mostly 'bought the exact low print at the bell'. (2) KOSPI 2026 in the file runs 3,456 -> 9,115 -> 5,246 with nine days of
+    +/-8-18% and one O=H=L=C bar; 2026 alone gives Korea +73% of its +56% total. Korea without its best 3 years: -0.13 a trade. Needs a second data source.
+(d) TRADABILITY - Dukascopy 1-minute exists for Japan and Hong Kong 2020-01 to 2026-11 ONLY. Nothing for Korea. Nothing before 2020, so the years where most of
+    the paper profit sits (2001, 2013) cannot be tested in tradable form.
+    Rule rebuilt on the CFD, range over the cash session to the decision minute, entry/exit at that minute, stop watched on every minute, same costs, 20% version, high vol:
+      Japan  Yahoo close (same window) +0.06 (n 118) | CFD at the close +0.13 | 10 min before +0.13 | 15 min +0.13 (n 121, t 0.5) | 20 min +0.09 | 30 min +0.24
+      HK     Yahoo close               +0.22 (n 95)  | CFD at the close +0.07 | 10 min +0.12 | 15 min +0.18 (n 102, t 0.5) | 20 min +0.33 | 30 min +0.04
+      Japan + HK at 15 min before: high vol +0.15% a trade (n 223, t 0.75); low vol -0.29 (n 201, t -1.75).
+      Bottom-10% at 15 min: Japan -0.24 (n 67), HK +0.59 (n 57) - no consistent gain from the deeper version.
+    Dealing early does not destroy it (CFD tracks the cash close within 0.05-0.09%; 70-84% of cash-close signals are already signals 15 min early), and the
+    high-v-low gap shows again. But +0.15% at t 0.75 is not distinguishable from nothing. Tradable evidence: not against, not for.
+(e) CRASH REBOUNDS? No - the opposite for the base rule. Crash episodes (2008, 2011, 2015-16, 2020, Aug 2024): n 297, -0.05 a trade. Everything else: +0.27 (t 3.1).
+    The concentration is in three YEARS: 2026 (+59), 2001 (+58), 2013 (+47) of a +232 total. Without those three: +0.067 a trade, t 0.7 (10% version +0.17, t 1.5).
+    18 of 26 years positive. Top 1% of trades (12) = +98 of +232. Per market without its best 3 years: Japan +0.09, HK +0.03, Korea -0.13.
+    Not just 'long in high vol': buying every high-vol close for the same hold made -0.02.
+(f) MULTIPLE TESTING. Before this cut: commod_trend_carry part B ran 5 rule versions on 11 markets and printed by-market tables for three of them;
+    dip_vol_state ran 3 books x 2 states x up to 6 markets plus a VIX split; 'Asia v continental Europe' was drawn after seeing the by-market line. Call it 15-20
+    region/state/variant cuts. Whole-sample t 2.3 (p 0.02) does not survive that; 10% version t 2.7 (p 0.007) is borderline (about 0.1 after correction).
+    The only clean test is 2001-09: base pooled +0.20, t 1.22 (one-sided p 0.11; clustered t 1.03, p 0.15), Korea negative. The 'CONFIRMED' rule only asked for a plus
+    sign - roughly a coin toss under no edge. The 10% version in 2001-09 is better (+0.42, t 2.05) but was not the judged test.
+    The 'US hypothesis, so Asia is out-of-sample' argument: half right. What carries over is the DIFFERENCE - high beats low by +0.31 in Asia (t 2.9) and by about
+    +0.18 on all eleven non-US markets. What does not carry over is PROFIT: on the eleven, high-vol IBS made +0.02 (t 0.3). Asia was then picked as the 3 winners of 11
+    (chance of a named trio all landing among the 5 positive markets: 6%, before allowing for other groupings).
+(g) IG COSTS. Japan 225 at 60,245: 7-8 points = 0.012-0.013%. At the 2005 average of 12,423: 0.056-0.064%. Hong Kong at 22,697: 5-8 points = 0.022-0.035%; at 2005's
+    14,353: 0.035-0.056%. So 0.04% is generous today, too low for Japan in 2001-09 (takes ~0.02 off the +0.41). Financing 0.025% a night = 9.1% a year, above
+    what local rate + about 3% would give for Japan (~3.5-4%) and near it for Hong Kong (~6-7%) - NOT verified against IG's current rate sheet. At 0.03% + 0.012% a
+    night the pooled figure is +0.26. Costs are not the problem. Whether IG offers Korea as a spread bet at all was not verified.
+VERDICT: needs more work. Arithmetic right, no look-ahead, but the unseen test is t 1.2, three years carry it, Korea rests on one suspect year, Japan rests on
+    close-on-the-low bars, and the tradable rebuild (2020-26 only) shows +0.15% at t 0.75.
+    To do: (1) 1-minute or futures data for Japan/HK before 2020 so the tradable form can be run on 2001-19; (2) second source for KOSPI 2026 and for N225
+    close==low days in 2001-09; (3) confirm IG deals Korea; (4) if DK wants it watched meanwhile, Japan 225 + Hong Kong only, 20% version, 15 min before the close.
+TELL THE OWNER: "The Asia high-volatility dip result is correctly calculated and has no look-ahead, but it is not proven. The unseen 2001-09 test was positive
+    but weak (t 1.2). Three years (2001, 2013, 2026) make nearly all the profit; without them it is +0.07% a trade. Korea's profit is one extraordinary year in
+    the file and should be checked against another source. Rebuilt as it would actually be dealt - on the CFD 15 minutes before the Tokyo and Hong Kong closes,
+    2020-26, the only years with minute data - it made +0.15% a trade over 223 trades, which is too small to tell from zero. Not a live candidate. Worth a demo on
+    Japan and Hong Kong only if a job at the Asian closes is cheap to build; otherwise wait for earlier minute data."
+
+================ FINDING 2: RSI4 (RSI(4) < 25 above the 200-day, next open) abroad ================
+REBUILD - exact match: pooled +0.181 / +0.043 / +0.209, all +0.139, n 1460, t 2.1; CAC, IBEX, HSI, DAX each match. RSI<35: +0.05 (t 1.1).
+    BUT trades cluster in time across ten markets: month-clustered t is 1.3, not 2.1. By period: t 1.3 / 0.4 / 1.8 (clustered 0.8 / 0.3 / 1.1).
+    13 of 26 years positive. Best three years (2017, 2009, 2003) removed: +0.005 a trade. 19% of trades end on the 3-ATR stop.
+OPENS - real (not copied from the previous close) on CAC, AEX, SMI, DAX, N225, HSI, KOSPI. Problems: IBEX 2001-09 8.5% of opens equal the prior close (its best
+    period, +0.55); TSX 2010-18 8.5%; STOXX50 2019-26 has bad open prints (gap s.d. 2.2% against a daily s.d. of 1.2%; 31% of opens are the day's high or low) and only
+    starts in 2007. Against Dukascopy at the cash open, 2020-26: DAX slope 0.98, CAC 0.95, HSI 0.89, N225 0.63 - the Japan cash open is a stale print, you cannot deal it.
+    Same trades dealt on the CFD two minutes after the open (DAX, CAC, HSI, N225): +0.32 a trade against +0.39 on Yahoo opens (n 162, t 1.4). About 0.07% is lost. No
+    minute data for Spain, so IBEX opens cannot be checked.
+JUST LONG A RISING MARKET? No. Buying the open after every day above the 200-day for the same hold, same costs: -0.09. Excess +0.12 / +0.26 / +0.28 by period.
+PICKING FOUR FROM TEN. Chosen on 2001-13 alone, the top four are the same four (HSI, DAX, CAC, IBEX). On 2014-26 they made +0.30 (n 313, t 2.0, clustered 1.8);
+    the six not chosen +0.10 (t 0.9); all ten +0.17 (t 2.0, clustered 1.3). Rank correlation of markets between the halves is only +0.19, and 2010-18 v 2019-26 is -0.27,
+    so 'which market' is mostly luck: expect 1.25 of 10 to be positive in all three periods by chance; four were. DAX is not new - it was already in the doc 478 set.
+2010-18 AT +0.04: noise-level (t 0.4) for nine years. The rule is a small edge at best (+0.14%, about +0.07 after real opens), not an established one.
+VERDICT: demo candidate, weak - demo only, DAX and CAC (opens verified on the CFD), HSI optional; not IBEX until its opens are checked, not Japan (stale open),
+    not live on this evidence. Judge it pooled, not market by market.
+TELL THE OWNER: "RSI4 abroad is calculated correctly and it does beat simply being long in an uptrend in all three periods. But it is thin: +0.14% a trade,
+    half the years lose, 2010-18 was flat, and three good years account for all of it. Allowing for trades bunching across markets the t is 1.3, not 2.1. The four
+    'consistent' markets do hold up when picked on 2001-13 and tested on 2014-26 (+0.30%, t about 2), though that is one borderline test. Dealt at real opening
+    prices it loses about 0.07%. Fit for a small demo on Germany 40 and France 40 (Hong Kong optional); not for live money."
+
+Asia IBS verdict: needs more work
+RSI4 abroad verdict: demo candidate (weak, demo only - DAX and CAC, HSI optional)

@@ -1,0 +1,27 @@
+diff --git a/src/ig_daily_books.py b/src/ig_daily_books.py
+index a1050d19..12bf1436 100644
+--- a/src/ig_daily_books.py
++++ b/src/ig_daily_books.py
+@@ -55,6 +55,7 @@ MKT = {   # name: (yahoo ticker, IG spread-bet epic, group)
+ LOCAL = {"US500": "SPX", "NQ": "NDX", "WALLST": "DJI", "GOLD": "GOLD", "DAX": "DAX", "FTSE": "FTSE"}   # data_daily/ names (offline check)
+ RUT_ON = MODE != "live" and os.environ.get("IG_RUSSELL") == "1"   # doc 477 (26 Dec): DEMO ONLY - the US Russell 2000 for the IBS and RSI4L books, with the deeper entries that tested better there
+ if RUT_ON: MKT["RUT"] = ("^RUT", "IX.D.RUSSELL.DAILY.IP", "us"); LOCAL["RUT"] = "RUT"   # epic confirmed on the demo login 26 Dec (runs/ig_scan/find_2026-12-26_2134.json): spread 1.0, minimum 0.04 a point
++IBS_VOLSIZE = MODE != "live" and os.environ.get("IG_IBS_VOLSIZE") == "1"   # doc 479 (27 Dec): DEMO ONLY - IBS stake 1.5x in high volatility, 0.5x in low
+ IBS_TH = lambda name: 0.10 if name == "RUT" else 0.20   # Russell: bottom 10% of the day's range (russell_improve.py I1: +0.30% a trade v +0.16%, both halves)
+ IDX = ["US500", "NQ", "WALLST", "DAX", "FTSE"]
+ US_IDX = {"US500", "NQ", "WALLST"}   # move almost in step: one of them at a time (doc 254)
+@@ -432,7 +433,13 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
+                 open_pos(ig, s, "IBS", name, epic, mn, mid, k, stop_pts=stp5, want=mn, risk=None, extra={"exception": True, "risk_gbp": round(mn * stp5, 2)}); return
+             log(f"SKIP IBS {name}: IG minimum {mn}/pt with the 5 ATR stop ({stp5:.0f} pts) risks £{mn * stp5:.2f} > {cap:.0%} of £{size_eq(s):.0f}" + (f" and over the exception cap {float(ex.get('max_risk_frac', 0)):.0%}" if name in ex.get("markets", []) else "")); return
+     f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
+-    if f_: sz, w, stp = f_; open_pos(ig, s, "IBS", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp)
++    vx = {}
++    if f_ and IBS_VOLSIZE:   # DEMO ONLY (doc 479): stake follows volatility. HIGH = ATR(20)/close above its own median of the previous 252 days -> 1.5x the
++        # counted stake, LOW -> 0.5x (dip_vol_state.py: IBS +0.34% a trade in HIGH v +0.15% in LOW, three US indices, both halves of 2010-26). Live sizing unchanged.
++        st_ = (d.atr / d.close).dropna(); hi_ = bool(len(st_) > 253 and st_.iloc[-1] > st_.iloc[-253:-1].median()); m_ = 1.5 if hi_ else 0.5
++        f_ = (max(ig.min_size(epic), round(f_[1] * m_, 2)), f_[1] * m_, f_[2]); vx = {"extra": {"volhi": hi_}}
++        log(f"IBS {name}: volatility state {'HIGH -> 1.5x' if hi_ else 'LOW -> 0.5x'} stake (demo test, doc 479)")
++    if f_: sz, w, stp = f_; open_pos(ig, s, "IBS", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp, **vx)
+ 
+ def con_sleeves(d):
+     """Which of the five published sleeves are in a trade AFTER the last bar's close (doc 306 rules, unchanged; same logic as

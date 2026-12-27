@@ -55,6 +55,8 @@ MKT = {   # name: (yahoo ticker, IG spread-bet epic, group)
 LOCAL = {"US500": "SPX", "NQ": "NDX", "WALLST": "DJI", "GOLD": "GOLD", "DAX": "DAX", "FTSE": "FTSE"}   # data_daily/ names (offline check)
 RUT_ON = MODE != "live" and os.environ.get("IG_RUSSELL") == "1"   # doc 477 (26 Dec): DEMO ONLY - the US Russell 2000 for the IBS and RSI4L books, with the deeper entries that tested better there
 if RUT_ON: MKT["RUT"] = ("^RUT", "IX.D.RUSSELL.DAILY.IP", "us"); LOCAL["RUT"] = "RUT"   # epic confirmed on the demo login 26 Dec (runs/ig_scan/find_2026-12-26_2134.json): spread 1.0, minimum 0.04 a point
+CAC_ON = MODE != "live" and os.environ.get("IG_FRANCE") == "1"   # doc 479 (27 Dec): DEMO ONLY - France 40 on the RSI4 book (the deep dip in an uptrend; checker 479: weak demo candidate, Germany 40 and France 40)
+if CAC_ON: MKT["CAC"] = ("^FCHI", "IX.D.CAC.DAILY.IP", "eu"); LOCAL["CAC"] = "CAC"   # epic confirmed on the demo login 27 Dec (runs/ig_scan/find_2026-12-27_0331.json): minimum 0.04 a point
 IBS_TH = lambda name: 0.10 if name == "RUT" else 0.20   # Russell: bottom 10% of the day's range (russell_improve.py I1: +0.30% a trade v +0.16%, both halves)
 IDX = ["US500", "NQ", "WALLST", "DAX", "FTSE"]
 US_IDX = {"US500", "NQ", "WALLST"}   # move almost in step: one of them at a time (doc 254)
@@ -71,6 +73,7 @@ BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"],
          "CON": ["NQ", "US500"],   # CON = Connors stack, one position while any of five published dip sleeves is on (docs 313, 337): on demo; LIVE on US 500 only at minimum stake from 10 Dec (doc 369/371)
          "S3": IDX}   # S3 = RSI(2) pullback in DK v2's context (docs 279-281, DK 27 Nov "creation mode"): DEMO ONLY until the promotion rule is met
 if RUT_ON: BOOKS["IBS"] = BOOKS["IBS"] + ["RUT"]; BOOKS["RSI4L"] = BOOKS["RSI4L"] + ["RUT"]
+if CAC_ON: BOOKS["RSI4"] = BOOKS["RSI4"] + ["CAC"]
 if LIVE: BOOKS = {k: v for k, v in BOOKS.items() if k in L.engines("daily")}   # live books listed in config/live_pot.json (DK-approved)
 
 def utcnow(): return dt.datetime.now(dt.timezone.utc)

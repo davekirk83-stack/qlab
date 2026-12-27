@@ -1,0 +1,37 @@
+CHECKER 480 - France 40 (CAC) on the demo RSI4 book - 27 Dec 2026
+Diff checked: git diff HEAD -- src/ig_daily_books.py (3 added lines: 58, 59, 76); identical to runs/research/add_rule/france_runner.patch.
+
+1. LIVE SAFETY - PASS
+ - CAC_ON = MODE != "live" and IG_FRANCE == "1". MODE is validated to demo/live (line 34), so live => CAC_ON False => MKT, LOCAL, BOOKS untouched.
+   In live, BOOKS is also cut to config/live_pot.json engines (line 77). ig-daily-live.yml sets none of IG_FRANCE / IG_RUSSELL / IG_ADD_RULE.
+ - live_cac.json v live_fix.json: ledger, orders, open_at_end identical; no key differs at all.
+
+2. DEMO SWITCH OFF - PASS
+ - demo_nocac.json v demo_rut2.json: ledger, orders, open_at_end identical; no key differs.
+
+3. DEMO SWITCH ON - PASS, two things to note
+ - Rows on CAC in demo_cac.json: RSI4 50, nothing else. 50 CAC orders, all BUY, all in the open phase, smallest stop 124.7 pts (IG minimum stop 8).
+ - No other book can trade CAC: every entry is gated by `name in BOOKS[bk]` (job_open 592/612/624/633/644, job_close 515/519-531);
+   IDX-built lists and the fixed lists do not hold CAC. No loop over MKT trades without that gate. job_eu_open (DAX/FTSE hard-coded) is not called.
+ - eu_open (group "eu") handles CAC: RSI4 exits at 565-584 (RSI(4) > 55, 10 days), entries at 642-653. eu_close only reads a price for CAC and does nothing.
+ - CAC is outside IDX: not in the 6% index risk cap (326-328) and not halved on negative gamma (298). Demo measurement choice, same as Russell;
+   it means DAX + FTSE + CAC dips can all be on at once with CAC uncapped.
+ - Add rule does not touch RSI4 (IBS at 414, RSI4L at 585 only).
+ - No market-keyed dict lacks CAC: MKT and LOCAL both get it; STOP_ATR / MAXD are keyed by book; minimum size comes from IG per epic;
+   patch_stale and today_bar take any MKT name; gold code uses GOLD only. data_daily/CAC.csv exists (2000-01-03 to 2026-12-24).
+ - Epic confirmed in runs/ig_scan/find_2026-12-27_0331.json: IX.D.CAC.DAILY.IP, France 40, DFB, minimum 0.04, GBP, margin 5%.
+ NOTE A (knock-on, not a fault): CAC shares the demo sub-book equity and the 5x exposure cap, so it is not perfectly isolated from the other demo books.
+   With CAC on, the other books' ledger has 3,473 rows v 3,474, about 15 trades shift or drop (e.g. HALLO NQ 2022 and 2023 not taken), 215 placed stakes
+   differ by 0.01, and their total is GBP 1,961.02 v 1,950.90 (+10.12 over 8 years). RSI4 on the old markets -6.98, TT -7.22, HALLO +7.42. Small, but
+   "CAC adds GBP 39.30" is its own rows only; the whole demo book is +49.42.
+ NOTE B: IG's minimum 0.04 is placed while the book counts the intended stake (about 0.02 at a GBP 500 book), so real demo-account P&L on CAC is
+   about double the counted figure. Standard demo behaviour.
+ NOTE C: the switch is not on yet. .github/workflows/ig-daily.yml has IG_RUSSELL and IG_ADD_RULE but no IG_FRANCE line.
+
+4. NUMBERS - claims confirmed
+ - RSI4 rows on CAC: 50. Mean gross +0.384% a row. Total GBP 39.30. 34 winners of 50.
+ - By year: 2019 8 rows +6.94 | 2020 6 -12.26 | 2021 9 +25.07 | 2022 none | 2023 8 +49.71 | 2024 6 -1.11 | 2025 6 +25.26 | 2026 7 -54.31.
+ - Exits: 35 RSI(4) > 55, 11 stops (3 gaps), 4 at 10 days. Mean hold 5.1 days. First half +0.36%, second half +0.41%.
+ - Weak: sd 2.3%, t 1.17 - not distinguishable from zero on 50 trades. Gross of spread and about 5 nights' financing. Latest year is the worst.
+
+APPROVE to commit and switch on for DEMO: yes (fix required: none; add IG_FRANCE: "1" to ig-daily.yml to switch on; record Notes A and B in the doc)

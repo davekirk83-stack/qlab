@@ -1,0 +1,97 @@
+=== (a) REBUILD, own code. net % a trade ===
+IBS base HIGH vol
+  N225   2001-09 n  153 +0.405 | 2010-18 n  163 +0.225 | 2019-26 n  137 +0.131 | all n  453 +0.258 t +1.9 tc +2.1
+  HSI    2001-09 n  122 +0.237 | 2010-18 n  137 -0.018 | 2019-26 n  108 +0.302 | all n  367 +0.161 t +1.1 tc +0.9
+  KOSPI  2001-09 n  120 -0.089 | 2010-18 n  114 +0.054 | 2019-26 n  147 +0.415 | all n  381 +0.148 t +0.9 tc +1.0
+  POOLED 2001-09 n  395 +0.203 | 2010-18 n  414 +0.098 | 2019-26 n  392 +0.285 | all n 1201 +0.193 t +2.3 tc +2.0
+IBS base LOW vol
+  N225   2001-09 n  156 -0.177 | 2010-18 n  149 +0.072 | 2019-26 n   99 -0.334 | all n  404 -0.124 t -1.2 tc -1.2
+  HSI    2001-09 n  141 +0.109 | 2010-18 n  133 -0.266 | 2019-26 n  130 -0.200 | all n  404 -0.114 t -1.0 tc -1.0
+  KOSPI  2001-09 n  162 +0.062 | 2010-18 n  153 -0.058 | 2019-26 n  100 -0.428 | all n  415 -0.100 t -0.9 tc -0.9
+  POOLED 2001-09 n  459 -0.005 | 2010-18 n  435 -0.077 | 2019-26 n  329 -0.310 | all n 1223 -0.112 t -1.8 tc -1.5
+IBS 10% HIGH vol
+  N225   2001-09 n  106 +0.572 | 2010-18 n  111 +0.443 | 2019-26 n   89 +0.164 | all n  306 +0.407 t +2.4 tc +2.6
+  HSI    2001-09 n   73 +0.712 | 2010-18 n   82 -0.002 | 2019-26 n   54 +0.034 | all n  209 +0.257 t +1.2 tc +1.3
+  KOSPI  2001-09 n   85 -0.027 | 2010-18 n   78 -0.017 | 2019-26 n  111 +0.468 | all n  274 +0.176 t +0.9 tc +1.0
+  POOLED 2001-09 n  264 +0.418 | 2010-18 n  271 +0.176 | 2019-26 n  254 +0.269 | all n  789 +0.287 t +2.7 tc +2.6
+IBS 10% LOW vol
+  N225   2001-09 n  107 -0.190 | 2010-18 n  104 +0.037 | 2019-26 n   60 -0.429 | all n  271 -0.156 t -1.2 tc -1.2
+  HSI    2001-09 n   81 +0.027 | 2010-18 n   80 -0.419 | 2019-26 n   71 -0.482 | all n  232 -0.282 t -1.9 tc -1.8
+  KOSPI  2001-09 n  114 +0.249 | 2010-18 n   92 -0.157 | 2019-26 n   63 -0.574 | all n  269 -0.083 t -0.6 tc -0.5
+  POOLED 2001-09 n  302 +0.034 | 2010-18 n  276 -0.160 | 2019-26 n  194 -0.495 | all n  772 -0.168 t -2.0 tc -1.7
+IBS base ALL
+  N225   2001-09 n  311 +0.096 | 2010-18 n  312 +0.152 | 2019-26 n  236 -0.064 | all n  859 +0.072 t +0.8 tc +0.9
+  HSI    2001-09 n  267 +0.190 | 2010-18 n  270 -0.140 | 2019-26 n  238 +0.028 | all n  775 +0.025 t +0.3 tc +0.3
+  KOSPI  2001-09 n  286 +0.039 | 2010-18 n  267 -0.010 | 2019-26 n  247 +0.074 | all n  800 +0.033 t +0.3 tc +0.4
+  POOLED 2001-09 n  864 +0.106 | 2010-18 n  849 +0.008 | 2019-26 n  721 +0.014 | all n 2434 +0.044 t +0.8 tc +0.7
+
+=== (b) look-ahead: same rule with the volatility state taken from the PREVIOUS day (hv_lag) ===
+  thr 0.2 HIGH(lag) 2001-09 n  383 +0.261 | 2010-18 n  399 +0.097 | 2019-26 n  375 +0.287 | all n 1157 +0.213 t +2.5 tc +2.2
+  thr 0.2 LOW(lag)  2001-09 n  471 -0.046 | 2010-18 n  450 -0.070 | 2019-26 n  346 -0.283 | all n 1267 -0.119 t -1.9 tc -1.7
+  thr 0.1 HIGH(lag) 2001-09 n  253 +0.398 | 2010-18 n  263 +0.104 | 2019-26 n  238 +0.287 | all n  754 +0.260 t +2.3 tc +2.3
+  thr 0.1 LOW(lag)  2001-09 n  313 +0.064 | 2010-18 n  284 -0.084 | 2019-26 n  210 -0.457 | all n  807 -0.124 t -1.5 tc -1.3
+
+=== eleven non-US indices, base IBS, 2010-26 (data from 2008-06 as the script) ===
+  all n 5716 net -0.073 t -2.5 tc -1.2; HV n 2741 +0.018
+  HV by market: AEX -0.16(237), CAC -0.15(232), DAX -0.20(247), FTSE +0.22(252), HSI +0.12(245), IBEX +0.02(229), KOSPI +0.26(261), N225 +0.18(300), SMI -0.01(254), STOXX50 -0.16(234), TSX -0.00(250)
+
+=== (c) DATA QUALITY of the Yahoo files ===
+  N225  2000-04: bars 1231 (94% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 0, close outside H/L 0, open outside H/L 0, open==prev close 0.0%, open==high or low 21%, |ret|>8% 0, gaps>5d 6, weekend bars 0
+  N225  2005-09: bars 1225 (94% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 0, close outside H/L 0, open outside H/L 0, open==prev close 0.0%, open==high or low 17%, |ret|>8% 6, gaps>5d 6, weekend bars 0
+  N225  2010-18: bars 2207 (94% of weekdays), high==low 1, O=H=L=C 1, range<0.15% 1, close==prev 1, close outside H/L 0, open outside H/L 0, open==prev close 0.0%, open==high or low 7%, |ret|>8% 1, gaps>5d 8, weekend bars 0
+  N225  2019-26: bars 1945 (93% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 0, close outside H/L 0, open outside H/L 0, open==prev close 0.0%, open==high or low 7%, |ret|>8% 4, gaps>5d 10, weekend bars 0
+  HSI   2000-04: bars 1234 (95% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 0, close outside H/L 0, open outside H/L 0, open==prev close 0.3%, open==high or low 19%, |ret|>8% 2, gaps>5d 1, weekend bars 0
+  HSI   2005-09: bars 1234 (95% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 0, close outside H/L 0, open outside H/L 0, open==prev close 0.0%, open==high or low 14%, |ret|>8% 10, gaps>5d 3, weekend bars 0
+  HSI   2010-18: bars 2216 (94% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 0, close outside H/L 0, open outside H/L 0, open==prev close 0.0%, open==high or low 19%, |ret|>8% 0, gaps>5d 5, weekend bars 0
+  HSI   2019-26: bars 1965 (94% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 0, close outside H/L 0, open outside H/L 0, open==prev close 0.0%, open==high or low 16%, |ret|>8% 3, gaps>5d 4, weekend bars 0
+  KOSPI 2000-04: bars 1227 (94% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 1, close outside H/L 0, open outside H/L 0, open==prev close 0.1%, open==high or low 9%, |ret|>8% 4, gaps>5d 7, weekend bars 0
+  KOSPI 2005-09: bars 1242 (95% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 2, close outside H/L 0, open outside H/L 0, open==prev close 0.0%, open==high or low 9%, |ret|>8% 3, gaps>5d 2, weekend bars 0
+  KOSPI 2010-18: bars 2217 (95% of weekdays), high==low 0, O=H=L=C 0, range<0.15% 0, close==prev 1, close outside H/L 0, open outside H/L 0, open==prev close 0.1%, open==high or low 8%, |ret|>8% 0, gaps>5d 8, weekend bars 0
+  KOSPI 2019-26: bars 1958 (94% of weekdays), high==low 2, O=H=L=C 2, range<0.15% 2, close==prev 0, close outside H/L 0, open outside H/L 0, open==prev close 0.2%, open==high or low 10%, |ret|>8% 13, gaps>5d 9, weekend bars 0
+  IBS distribution check (share of days IBS<0.2 / <0.1 / exactly 0):
+    N225 2001-2009: <0.2 24.6%  <0.1 14.5%  ==0 6.43%  ==1 7.79%
+    N225 2010-2026: <0.2 21.1%  <0.1 11.7%  ==0 3.59%  ==1 4.62%
+    HSI 2001-2009: <0.2 18.4%  <0.1 8.6%  ==0 0.95%  ==1 1.76%
+    HSI 2010-2026: <0.2 19.8%  <0.1 8.8%  ==0 1.08%  ==1 2.99%
+    KOSPI 2001-2009: <0.2 20.6%  <0.1 11.8%  ==0 3.14%  ==1 7.18%
+    KOSPI 2010-2026: <0.2 20.5%  <0.1 11.5%  ==0 3.21%  ==1 6.49%
+  Re-run after DROPPING suspicious bars (range<0.15% of close, or close outside high/low, or |ret|>12%) before anything is computed:
+    thr 0.2 HIGH 2001-09 n  396 +0.250 | 2010-18 n  414 +0.098 | 2019-26 n  391 +0.282 | all n 1201 +0.208 t +2.5 tc +2.2
+    thr 0.1 HIGH 2001-09 n  265 +0.487 | 2010-18 n  271 +0.176 | 2019-26 n  253 +0.287 | all n  789 +0.316 t +2.9 tc +2.8
+  Entries where close == low exactly (IBS=0; cannot tell a real close-on-low from a bad bar), HIGH vol base:
+    N225: n 96 of 453, net on those +0.887, on the rest +0.088
+    HSI: n 25 of 367, net on those -0.028, on the rest +0.175
+    KOSPI: n 59 of 381, net on those +0.345, on the rest +0.112
+
+=== (e) CONCENTRATION: base HIGH vol pooled, by year (n, sum %, mean) ===
+ base: 2001 n47 +57.6; 2002 n52 -4.3; 2003 n34 +0.7; 2004 n29 -13.5; 2005 n23 +6.3; 2006 n49 +11.4; 2007 n67 +17.0; 2008 n68 -9.5; 2009 n26 +14.5; 2010 n28 +4.9; 2011 n64 +19.6; 2012 n19 +9.2; 2013 n60 +47.3; 2014 n31 +2.3; 2015 n65 -25.8; 2016 n38 +28.8; 2017 n23 -5.6; 2018 n86 -40.3; 2019 n24 +5.2; 2020 n55 -2.3; 2021 n48 +8.9; 2022 n60 +3.1; 2023 n34 +22.7; 2024 n63 -8.4; 2025 n42 +23.7; 2026 n66 +58.8
+   total sum +232.3; years positive 18 of 26; best 3 years [(2026, 58.8), (2001, 57.6), (2013, 47.3)]
+   without best 3 years: n 1028 net +0.067 t +0.7; without worst 3 too: +0.175
+   crash episodes (2008, 2011, 2015-16, 2020, Aug 2024): n 297 net -0.050 sum -14.9 | everything else: n 904 net +0.273 sum +247.2 t +3.1
+   top 1% of trades (12) sum +98.0; without them net +0.100; median trade +0.704; win rate 63%; worst trade -14.6
+   N225: sum +116.7, best 3 yrs [(2013, 36.3), (2001, 32.3), (2022, 15.6)], without them net +0.087
+   HSI: sum +59.1, best 3 yrs [(2001, 19.7), (2025, 17.4), (2007, 13.9)], without them net +0.026
+   KOSPI: sum +56.5, best 3 yrs [(2026, 73.3), (2011, 13.5), (2007, 10.3)], without them net -0.134
+ 10%: 2001 n31 +33.7; 2002 n42 -1.9; 2003 n21 +4.0; 2004 n21 -1.0; 2005 n16 +0.4; 2006 n33 +9.8; 2007 n37 +22.5; 2008 n46 +35.8; 2009 n17 +6.9; 2010 n16 +6.9; 2011 n43 +22.9; 2012 n9 +3.0; 2013 n42 +43.1; 2014 n17 -3.6; 2015 n49 -10.8; 2016 n24 +23.6; 2017 n19 +0.9; 2018 n52 -38.4; 2019 n15 -4.7; 2020 n37 +11.4; 2021 n36 +25.7; 2022 n37 +1.3; 2023 n19 +8.4; 2024 n42 -11.0; 2025 n31 +22.1; 2026 n37 +15.2
+   total sum +226.3; years positive 19 of 26; best 3 years [(2013, 43.1), (2008, 35.8), (2001, 33.7)]
+   without best 3 years: n 670 net +0.170 t +1.5; without worst 3 too: +0.330
+   crash episodes (2008, 2011, 2015-16, 2020, Aug 2024): n 203 net +0.344 sum +69.9 | everything else: n 586 net +0.267 sum +156.4 t +2.3
+   top 1% of trades (7) sum +61.2; without them net +0.222; median trade +0.796; win rate 65%; worst trade -16.9
+   N225: sum +124.4, best 3 yrs [(2013, 33.2), (2022, 16.9), (2001, 15.2)], without them net +0.236
+   HSI: sum +53.6, best 3 yrs [(2001, 15.2), (2008, 14.0), (2007, 11.9)], without them net +0.074
+   KOSPI: sum +48.3, best 3 yrs [(2026, 29.7), (2011, 16.4), (2025, 14.7)], without them net -0.057
+
+=== BENCHMARK: is it just being long in high volatility? mean net of buying EVERY close in the same state and holding the same nights (matched by hold length) ===
+  thr 0.2 2001-09: trades +0.203 v random-in-high-vol -0.065
+  thr 0.2 2010-18: trades +0.098 v random-in-high-vol -0.080
+  thr 0.2 2019-26: trades +0.285 v random-in-high-vol +0.079
+  thr 0.2 all: trades +0.193 v benchmark -0.023
+  thr 0.1 2001-09: trades +0.418 v random-in-high-vol -0.071
+  thr 0.1 2010-18: trades +0.176 v random-in-high-vol -0.076
+  thr 0.1 2019-26: trades +0.269 v random-in-high-vol +0.094
+  thr 0.1 all: trades +0.287 v benchmark -0.020
+
+=== exits / holding: base HIGH: {'exit': 969, 'time': 215, 'stop': 13, 'gap': 4} mean nights 4.4; gross +0.344 net +0.193
+  2001-09 alone (the 'unseen' test): pooled t 1.22, month-clustered t 1.03; base LOW-vol 2001-09 -0.005; HIGH minus LOW 2001-09 +0.208
+  HIGH minus LOW all years: +0.306, Welch t +2.90
+  cost sensitivity base HIGH pooled: gross +0.344; at 0.04+0.025/night +0.193; at 0.03+0.012/night +0.261; at 0.06+0.025 +0.173

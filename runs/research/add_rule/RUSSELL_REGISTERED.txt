@@ -11,3 +11,10 @@ lucky pass, so this is a demo test, not evidence for live.
 Replay of this exact code, demo mode, 2019-26, fills at mid: IBS 281 ledger rows (half-outs counted) +0.29% gross / +0.14% after spread and financing;
 RSI4L 44 trades +0.88% / +0.65%. Live rules replay identical with the switch exported; demo with the switch off identical to before.
 JUDGED at 40 Russell trades or 12 months: PASS = net of cost positive on each book and fills within 0.10% of the model price. Promotion is DK's decision.
+
+FRANCE 40 ON THE DEMO RSI4 BOOK (doc 479, 27 Dec 2026; checker 479 'weak demo candidate', checker 480 approved the code)
+Switch IG_FRANCE=1 (demo only). Market France 40, IG epic IX.D.CAC.DAILY.IP, minimum 0.04 a point. RSI4 rule unchanged (above the 200-day, RSI(4) below 25, next open).
+Why: RSI4 on ten non-US indices 2001-26 made +0.14% a trade after cost and beat simply holding in an uptrend in all three periods, but it is thin (month-clustered t 1.3;
+2010-18 flat). Markets chosen on 2001-13 (Hong Kong, Germany 40, France 40, Spain) made +0.30% on 2014-26 (t about 2). Germany 40 is already traded; France's opening
+prices are verified against minute data; Spain's are not; Hong Kong needs an Asian-hours job. Replay of this code 2019-26 at mid: 50 trades, +0.38% gross, about +0.17% net.
+Judged pooled with Germany 40's RSI4 trades, at 40 France trades or 18 months: PASS = net of cost positive. Promotion is DK's decision.
