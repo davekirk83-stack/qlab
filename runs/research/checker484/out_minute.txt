@@ -1,0 +1,53 @@
+
+######## AS DEALT at 15:40 New York, Dukascopy minute CFD, ATR = Wilder; state and ATR from the daily file as of the PREVIOUS close ########
+   NDX: 2 files, sessions usable 1715 of 1755 daily-file days, 2020-01-02 to 2026-11-25; 15:40 price v daily close: mean abs gap 0.21%; signals (IBS<0.2 at 15:40) 325, of which also bottom-20% on the daily bar: 242
+   SPX: 2 files, sessions usable 1711 of 1755 daily-file days, 2020-01-02 to 2026-11-25; 15:40 price v daily close: mean abs gap 0.18%; signals (IBS<0.2 at 15:40) 301, of which also bottom-20% on the daily bar: 223
+   RUT: 8 files, sessions usable 1710 of 1755 daily-file days, 2020-01-02 to 2026-11-25; 15:40 price v daily close: mean abs gap 0.21%; signals (IBS<0.2 at 15:40) 356, of which also bottom-20% on the daily bar: 252
+-- exit when the 15:40 price is above the previous day's full cash-session high (09:30-16:00) --
+NDX     HIGH n  109 +0.263 (t +0.9)   LOW n  111 +0.414 (t +2.3)   diff -0.151 (month-clustered t -0.54) | 2020-mid23 +0.370 / +0.555 | mid23-26 +0.120 / +0.264 | in risk units HIGH +0.032 LOW +0.291 diff t -1.60 | worst HIGH -11.0 LOW -5.8
+SPX     HIGH n  101 +0.100 (t +0.3)   LOW n  113 +0.306 (t +2.5)   diff -0.206 (month-clustered t -0.77) | 2020-mid23 +0.275 / +0.260 | mid23-26 -0.135 / +0.347 | in risk units HIGH -0.084 LOW +0.309 diff t -2.12 | worst HIGH -9.1 LOW -4.5
+RUT     HIGH n   91 +0.089 (t +0.2)   LOW n  137 +0.155 (t +0.8)   diff -0.065 (month-clustered t -0.18) | 2020-mid23 +0.130 / +0.287 | mid23-26 +0.033 / +0.052 | in risk units HIGH -0.051 LOW +0.051 diff t -0.56 | worst HIGH -10.0 LOW -8.2
+POOLED  HIGH n  301 +0.156 (t +0.8)   LOW n  361 +0.282 (t +2.8)   diff -0.126 (month-clustered t -0.50) | 2020-mid23 +0.265 / +0.369 | mid23-26 +0.008 / +0.204 | in risk units HIGH -0.032 LOW +0.206 diff t -1.68 | worst HIGH -11.0 LOW -8.2
+ex-RUT  HIGH n  210 +0.185 (t +0.9)   LOW n  224 +0.359 (t +3.3)   diff -0.175 (month-clustered t -0.72) | 2020-mid23 +0.324 / +0.413 | mid23-26 -0.002 / +0.308 | in risk units HIGH -0.024 LOW +0.300 diff t -2.12 | worst HIGH -11.0 LOW -5.8
+   POOLED month-bootstrap 95% CI of diff [-0.61, +0.36], share of draws <= 0: 0.701; stops HIGH 12 LOW 3
+   sizing flat 1           : total +148.6 avg stake 1.00; yearly sd 15.1; worst year +3.0 (2024); max drawdown -77.8; total/maxDD 1.9; worst trade -11.0
+   sizing 1.5/0.5          : total +121.2 avg stake 0.95; yearly sd 20.4; worst year -2.8 (2024); max drawdown -110.6; total/maxDD 1.1; worst trade -16.5
+   sizing opposite 0.5/1.5 : total +176.0 avg stake 1.05; yearly sd 13.8; worst year +8.9 (2024); max drawdown -53.1; total/maxDD 3.3; worst trade -12.3
+-- exit when the 15:40 price is above the previous day's high as measured 09:30-15:40 --
+NDX     HIGH n  109 +0.232 (t +0.8)   LOW n  111 +0.414 (t +2.3)   diff -0.182 (month-clustered t -0.63) | 2020-mid23 +0.317 / +0.555 | mid23-26 +0.120 / +0.264 | in risk units HIGH +0.020 LOW +0.291 diff t -1.65 | worst HIGH -11.0 LOW -5.8
+SPX     HIGH n  101 +0.055 (t +0.2)   LOW n  113 +0.306 (t +2.5)   diff -0.251 (month-clustered t -0.95) | 2020-mid23 +0.208 / +0.260 | mid23-26 -0.153 / +0.347 | in risk units HIGH -0.103 LOW +0.309 diff t -2.23 | worst HIGH -9.1 LOW -4.5
+RUT     HIGH n   91 +0.069 (t +0.2)   LOW n  137 +0.155 (t +0.8)   diff -0.085 (month-clustered t -0.23) | 2020-mid23 +0.096 / +0.287 | mid23-26 +0.033 / +0.052 | in risk units HIGH -0.061 LOW +0.051 diff t -0.61 | worst HIGH -10.0 LOW -8.2
+POOLED  HIGH n  301 +0.123 (t +0.7)   LOW n  361 +0.282 (t +2.8)   diff -0.158 (month-clustered t -0.63) | 2020-mid23 +0.213 / +0.369 | mid23-26 +0.003 / +0.204 | in risk units HIGH -0.045 LOW +0.206 diff t -1.77 | worst HIGH -11.0 LOW -8.2
+ex-RUT  HIGH n  210 +0.147 (t +0.7)   LOW n  224 +0.359 (t +3.3)   diff -0.213 (month-clustered t -0.87) | 2020-mid23 +0.264 / +0.413 | mid23-26 -0.010 / +0.308 | in risk units HIGH -0.039 LOW +0.300 diff t -2.20 | worst HIGH -11.0 LOW -5.8
+   POOLED month-bootstrap 95% CI of diff [-0.65, +0.33], share of draws <= 0: 0.739; stops HIGH 12 LOW 3
+   sizing flat 1           : total +138.9 avg stake 1.00; yearly sd 13.9; worst year +3.0 (2024); max drawdown -78.5; total/maxDD 1.8; worst trade -11.0
+   sizing 1.5/0.5          : total +106.6 avg stake 0.95; yearly sd 17.9; worst year -2.8 (2024); max drawdown -111.7; total/maxDD 1.0; worst trade -16.5
+   sizing opposite 0.5/1.5 : total +171.2 avg stake 1.05; yearly sd 13.7; worst year +8.9 (2024); max drawdown -53.5; total/maxDD 3.2; worst trade -12.3
+
+######## AS DEALT at 15:40 New York, Dukascopy minute CFD, ATR = simple mean; state and ATR from the daily file as of the PREVIOUS close ########
+-- exit when the 15:40 price is above the previous day's full cash-session high (09:30-16:00) --
+NDX     HIGH n  112 +0.288 (t +1.0)   LOW n  108 +0.506 (t +3.0)   diff -0.219 (month-clustered t -0.81) | 2020-mid23 +0.400 / +0.691 | mid23-26 +0.127 / +0.328 | in risk units HIGH +0.050 LOW +0.373 diff t -1.99 | worst HIGH -11.8 LOW -5.5
+SPX     HIGH n  100 -0.074 (t -0.2)   LOW n  113 +0.436 (t +4.0)   diff -0.510 (month-clustered t -1.78) | 2020-mid23 +0.123 / +0.383 | mid23-26 -0.358 / +0.480 | in risk units HIGH -0.215 LOW +0.448 diff t -3.28 | worst HIGH -9.7 LOW -4.5
+RUT     HIGH n   97 +0.283 (t +0.8)   LOW n  131 +0.027 (t +0.1)   diff +0.256 (month-clustered t +0.65) | 2020-mid23 +0.237 / +0.162 | mid23-26 +0.339 / -0.087 | in risk units HIGH +0.081 LOW -0.048 diff t +0.63 | worst HIGH -10.4 LOW -8.0
+POOLED  HIGH n  309 +0.169 (t +0.9)   LOW n  352 +0.305 (t +3.2)   diff -0.136 (month-clustered t -0.54) | 2020-mid23 +0.259 / +0.402 | mid23-26 +0.046 / +0.220 | in risk units HIGH -0.026 LOW +0.240 diff t -1.78 | worst HIGH -11.8 LOW -8.0
+ex-RUT  HIGH n  212 +0.117 (t +0.6)   LOW n  221 +0.470 (t +4.8)   diff -0.353 (month-clustered t -1.45) | 2020-mid23 +0.269 / +0.539 | mid23-26 -0.102 / +0.408 | in risk units HIGH -0.075 LOW +0.411 diff t -3.08 | worst HIGH -11.8 LOW -5.5
+   POOLED month-bootstrap 95% CI of diff [-0.63, +0.35], share of draws <= 0: 0.712; stops HIGH 10 LOW 2
+   sizing flat 1           : total +159.6 avg stake 1.00; yearly sd 15.0; worst year +9.0 (2025); max drawdown -70.6; total/maxDD 2.3; worst trade -11.8
+   sizing 1.5/0.5          : total +132.0 avg stake 0.97; yearly sd 17.8; worst year -2.9 (2025); max drawdown -97.3; total/maxDD 1.4; worst trade -17.6
+   sizing opposite 0.5/1.5 : total +187.2 avg stake 1.03; yearly sd 13.7; worst year +13.5 (2026); max drawdown -51.4; total/maxDD 3.6; worst trade -12.1
+-- exit when the 15:40 price is above the previous day's high as measured 09:30-15:40 --
+NDX     HIGH n  112 +0.258 (t +0.9)   LOW n  108 +0.506 (t +3.0)   diff -0.248 (month-clustered t -0.90) | 2020-mid23 +0.349 / +0.691 | mid23-26 +0.127 / +0.328 | in risk units HIGH +0.038 LOW +0.373 diff t -2.04 | worst HIGH -11.8 LOW -5.5
+SPX     HIGH n  100 -0.120 (t -0.4)   LOW n  113 +0.436 (t +4.0)   diff -0.556 (month-clustered t -1.98) | 2020-mid23 +0.057 / +0.383 | mid23-26 -0.376 / +0.480 | in risk units HIGH -0.237 LOW +0.448 diff t -3.43 | worst HIGH -9.7 LOW -4.5
+RUT     HIGH n   97 +0.264 (t +0.8)   LOW n  131 +0.027 (t +0.1)   diff +0.237 (month-clustered t +0.60) | 2020-mid23 +0.202 / +0.162 | mid23-26 +0.339 / -0.087 | in risk units HIGH +0.072 LOW -0.048 diff t +0.58 | worst HIGH -10.4 LOW -8.0
+POOLED  HIGH n  309 +0.137 (t +0.8)   LOW n  352 +0.305 (t +3.2)   diff -0.168 (month-clustered t -0.66) | 2020-mid23 +0.209 / +0.402 | mid23-26 +0.041 / +0.220 | in risk units HIGH -0.040 LOW +0.240 diff t -1.88 | worst HIGH -11.8 LOW -8.0
+ex-RUT  HIGH n  212 +0.079 (t +0.4)   LOW n  221 +0.470 (t +4.8)   diff -0.391 (month-clustered t -1.60) | 2020-mid23 +0.211 / +0.539 | mid23-26 -0.110 / +0.408 | in risk units HIGH -0.092 LOW +0.411 diff t -3.18 | worst HIGH -11.8 LOW -5.5
+   POOLED month-bootstrap 95% CI of diff [-0.66, +0.32], share of draws <= 0: 0.748; stops HIGH 10 LOW 2
+   sizing flat 1           : total +149.9 avg stake 1.00; yearly sd 13.8; worst year +8.2 (2025); max drawdown -71.4; total/maxDD 2.1; worst trade -11.8
+   sizing 1.5/0.5          : total +117.4 avg stake 0.97; yearly sd 15.8; worst year -4.0 (2025); max drawdown -98.4; total/maxDD 1.2; worst trade -17.6
+   sizing opposite 0.5/1.5 : total +182.4 avg stake 1.03; yearly sd 13.2; worst year +12.7 (2022); max drawdown -51.8; total/maxDD 3.5; worst trade -12.1
+
+-- for comparison: daily-close rule (Yahoo), same years 2020-2026, Wilder ATR, state at the signal close --
+NDX     HIGH n  124 +0.589 (t +2.3)   LOW n  114 +0.545 (t +3.6)   diff +0.044
+SPX     HIGH n  115 +0.318 (t +1.3)   LOW n  121 +0.152 (t +1.2)   diff +0.165
+RUT     HIGH n  123 +0.198 (t +0.7)   LOW n  143 -0.054 (t -0.3)   diff +0.252
+POOLED  HIGH n  362 +0.370 (t +2.4)   LOW n  378 +0.193 (t +2.1)   diff +0.177

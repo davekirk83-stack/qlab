@@ -1,0 +1,152 @@
+
+################ ATR(20) = simple 20-day mean of true range ################
+
+== 1. TABLE  2010-2026 (the claim): net % a trade, state at the signal close ==
+SPX     HIGH n  250 +0.205 (t +1.4)   LOW n  262 +0.171 (t +2.1)   diff +0.034 | 2010-18 +0.119 / +0.153 | 2019-26 +0.293 / +0.187
+NDX     HIGH n  279 +0.442 (t +2.8)   LOW n  250 +0.349 (t +3.6)   diff +0.093 | 2010-18 +0.281 / +0.191 | 2019-26 +0.619 / +0.486
+RUT     HIGH n  285 +0.263 (t +1.5)   LOW n  309 +0.014 (t +0.1)   diff +0.248 | 2010-18 +0.405 / -0.023 | 2019-26 +0.128 / +0.053
+POOLED  HIGH n  814 +0.306 (t +3.2)   LOW n  821 +0.166 (t +3.0)   diff +0.140 | 2010-18 +0.273 / +0.095 | 2019-26 +0.341 / +0.233
+-- 2. state as of the PREVIOUS close (2010-2026 (the claim)) --
+SPX     HIGH n  240 +0.241 (t +1.6)   LOW n  272 +0.140 (t +1.7)   diff +0.101
+NDX     HIGH n  269 +0.430 (t +2.7)   LOW n  260 +0.364 (t +3.7)   diff +0.066
+RUT     HIGH n  262 +0.327 (t +1.7)   LOW n  332 -0.019 (t -0.2)   diff +0.346
+POOLED  HIGH n  771 +0.336 (t +3.4)   LOW n  864 +0.146 (t +2.6)   diff +0.190
+   trades whose state changes when the previous close is used: 81 of 1635 (5.0%)
+-- 3. is the difference real? (2010-2026 (the claim)) --
+SPX     diff +0.034  plain Welch t +0.20 | clustered by month t +0.22 (198 months) | by entry date t +0.20 (512 dates) | month-bootstrap 95% CI [-0.28, +0.33], share of draws <= 0: 0.401
+NDX     diff +0.093  plain Welch t +0.50 | clustered by month t +0.54 (197 months) | by entry date t +0.50 (529 dates) | month-bootstrap 95% CI [-0.25, +0.43], share of draws <= 0: 0.302
+RUT     diff +0.248  plain Welch t +1.19 | clustered by month t +1.09 (200 months) | by entry date t +1.19 (594 dates) | month-bootstrap 95% CI [-0.22, +0.68], share of draws <= 0: 0.141
+POOLED  diff +0.140  plain Welch t +1.27 | clustered by month t +1.00 (204 months) | by entry date t +0.99 (949 dates) | month-bootstrap 95% CI [-0.13, +0.41], share of draws <= 0: 0.158
+ex-RUT  diff +0.072  plain Welch t +0.57 | clustered by month t +0.52 (201 months) | by entry date t +0.46 (680 dates) | month-bootstrap 95% CI [-0.20, +0.34], share of draws <= 0: 0.313
+ex-NDX  diff +0.150  plain Welch t +1.09 | clustered by month t +0.88 (204 months) | by entry date t +0.96 (819 dates) | month-bootstrap 95% CI [-0.19, +0.47], share of draws <= 0: 0.187
+ex-SPX  diff +0.187  plain Welch t +1.33 | clustered by month t +1.23 (203 months) | by entry date t +1.21 (871 dates) | month-bootstrap 95% CI [-0.12, +0.49], share of draws <= 0: 0.106
+   POOLED permutation: shuffle labels trade by trade p(one-sided) 0.101; slide the state calendar (keeps bunching) p one-sided 0.163, two-sided 0.328 (null sd of diff 0.138)
+   ex-Russell slide-calendar permutation: diff +0.072, p one-sided 0.330
+   POOLED median net: HIGH +0.771 LOW +0.494; win rate HIGH 67.8% LOW 63.9%; std HIGH 2.71 LOW 1.60; mean ATR% HIGH 1.97 LOW 1.15
+   exits: stop/gap HIGH 14 LOW 6; worst trade HIGH -16.4 LOW -8.2; avg nights HIGH 4.44 LOW 4.32
+-- 4. per unit of risk (2010-2026 (the claim)) --   R = net / ATR% at entry
+SPX     R a trade HIGH +0.066 (t +0.7) LOW +0.176 (t +2.0) diff -0.110 month-clustered t -0.95 | mean/std of net: HIGH +0.086 LOW +0.133
+NDX     R a trade HIGH +0.168 (t +2.0) LOW +0.280 (t +3.4) diff -0.112 month-clustered t -1.04 | mean/std of net: HIGH +0.167 LOW +0.226
+RUT     R a trade HIGH +0.064 (t +0.7) LOW -0.013 (t -0.2) diff +0.077 month-clustered t +0.64 | mean/std of net: HIGH +0.086 LOW +0.008
+POOLED  R a trade HIGH +0.100 (t +2.0) LOW +0.137 (t +2.8) diff -0.036 month-clustered t -0.40 | mean/std of net: HIGH +0.113 LOW +0.104
+   POOLED R diff month-bootstrap 95% CI [-0.208, +0.144], share <= 0: 0.651
+   by quintile of ATR% at entry (pooled): Q1 atr 0.81 net +0.080 R +0.101; Q2 atr 1.10 net +0.121 R +0.116; Q3 atr 1.36 net -0.028 R -0.022; Q4 atr 1.75 net +0.283 R +0.158; Q5 atr 2.75 net +0.723 R +0.240
+-- 4b. sizing rules (2010-2026 (the claim)); trades ordered by exit date; all in 'sum of net %' of one unit --
+   flat 1                                    : a year 2010-18 +16.7, 2019-26 +29.5; total +385.9; avg stake 1.00; yearly mean +22.7 sd  23.7 ratio 0.96; worst year  -25.3 (2018); losing years 3/17; max drawdown  -46.6; total/maxDD 8.3; worst trade -16.4; per-trade mean/std 0.106
+   1.5 HIGH / 0.5 LOW                        : a year 2010-18 +20.8, 2019-26 +31.9; total +442.4; avg stake 1.00; yearly mean +26.0 sd  30.3 ratio 0.86; worst year  -32.9 (2018); losing years 3/17; max drawdown  -66.2; total/maxDD 6.7; worst trade -24.5; per-trade mean/std 0.092
+   OPPOSITE 0.5 HIGH / 1.5 LOW               : a year 2010-18 +12.6, 2019-26 +27.0; total +329.3; avg stake 1.00; yearly mean +19.4 sd  22.0 ratio 0.88; worst year  -21.9 (2015); losing years 3/17; max drawdown  -40.9; total/maxDD 8.0; worst trade -12.3; per-trade mean/std 0.103
+   risk parity (median ATR% / ATR%, causal)  : a year 2010-18 +11.9, 2019-26 +24.6; total +303.3; avg stake 1.00; yearly mean +17.8 sd  21.2 ratio 0.84; worst year  -29.3 (2015); losing years 4/17; max drawdown  -48.1; total/maxDD 6.3; worst trade -10.7; per-trade mean/std 0.096
+   risk parity (1/ATR%, mean stake 1)        : a year 2010-18 +12.2, 2019-26 +17.5; total +250.4; avg stake 1.00; yearly mean +14.7 sd  22.1 ratio 0.67; worst year  -32.1 (2015); losing years 4/17; max drawdown  -56.4; total/maxDD 4.4; worst trade -11.4; per-trade mean/std 0.084
+
+== 1. TABLE  2001-2009 (UNSEEN decade; 2000 is warm-up): net % a trade, state at the signal close ==
+SPX     HIGH n  153 +0.164 (t +0.6)   LOW n  167 +0.034 (t +0.3)   diff +0.129 | 2001-mid05 -0.214 / -0.014 | mid05-09 +0.415 / +0.118
+NDX     HIGH n  127 +0.139 (t +0.4)   LOW n  190 +0.282 (t +1.3)   diff -0.144 | 2001-mid05 -0.418 / +0.254 | mid05-09 +0.395 / +0.344
+RUT     HIGH n  161 +0.577 (t +2.0)   LOW n  183 -0.008 (t -0.1)   diff +0.585 | 2001-mid05 +0.183 / -0.130 | mid05-09 +0.857 / +0.209
+POOLED  HIGH n  441 +0.307 (t +1.8)   LOW n  540 +0.107 (t +1.1)   diff +0.200 | 2001-mid05 -0.104 / +0.045 | mid05-09 +0.561 / +0.223
+-- 2. state as of the PREVIOUS close (2001-2009 (UNSEEN decade; 2000 is warm-up)) --
+SPX     HIGH n  142 +0.268 (t +1.0)   LOW n  178 -0.041 (t -0.3)   diff +0.308
+NDX     HIGH n  114 +0.014 (t +0.0)   LOW n  203 +0.343 (t +1.7)   diff -0.330
+RUT     HIGH n  142 +0.509 (t +1.6)   LOW n  202 +0.094 (t +0.6)   diff +0.415
+POOLED  HIGH n  398 +0.281 (t +1.6)   LOW n  583 +0.140 (t +1.4)   diff +0.141
+   trades whose state changes when the previous close is used: 51 of 981 (5.2%)
+-- 3. is the difference real? (2001-2009 (UNSEEN decade; 2000 is warm-up)) --
+SPX     diff +0.129  plain Welch t +0.46 | clustered by month t +0.47 (108 months) | by entry date t +0.46 (320 dates) | month-bootstrap 95% CI [-0.43, +0.65], share of draws <= 0: 0.315
+NDX     diff -0.144  plain Welch t -0.36 | clustered by month t -0.40 (106 months) | by entry date t -0.36 (317 dates) | month-bootstrap 95% CI [-0.82, +0.55], share of draws <= 0: 0.646
+RUT     diff +0.585  plain Welch t +1.77 | clustered by month t +1.56 (108 months) | by entry date t +1.77 (344 dates) | month-bootstrap 95% CI [-0.13, +1.32], share of draws <= 0: 0.058
+POOLED  diff +0.200  plain Welch t +1.02 | clustered by month t +0.69 (108 months) | by entry date t +0.74 (519 dates) | month-bootstrap 95% CI [-0.36, +0.76], share of draws <= 0: 0.241
+ex-RUT  diff -0.014  plain Welch t -0.06 | clustered by month t -0.05 (108 months) | by entry date t -0.05 (422 dates) | month-bootstrap 95% CI [-0.57, +0.54], share of draws <= 0: 0.513
+ex-NDX  diff +0.363  plain Welch t +1.66 | clustered by month t +1.21 (108 months) | by entry date t +1.33 (455 dates) | month-bootstrap 95% CI [-0.23, +0.95], share of draws <= 0: 0.118
+ex-SPX  diff +0.244  plain Welch t +0.95 | clustered by month t +0.77 (108 months) | by entry date t +0.80 (458 dates) | month-bootstrap 95% CI [-0.37, +0.87], share of draws <= 0: 0.217
+   POOLED permutation: shuffle labels trade by trade p(one-sided) 0.142; slide the state calendar (keeps bunching) p one-sided 0.235, two-sided 0.468 (null sd of diff 0.273)
+   ex-Russell slide-calendar permutation: diff -0.014, p one-sided 0.528
+   POOLED median net: HIGH +0.922 LOW +0.553; win rate HIGH 66.7% LOW 62.4%; std HIGH 3.52 LOW 2.35; mean ATR% HIGH 2.51 LOW 1.60
+   exits: stop/gap HIGH 1 LOW 5; worst trade HIGH -12.2 LOW -11.6; avg nights HIGH 4.62 LOW 4.81
+-- 4. per unit of risk (2001-2009 (UNSEEN decade; 2000 is warm-up)) --   R = net / ATR% at entry
+SPX     R a trade HIGH +0.097 (t +0.9) LOW +0.034 (t +0.3) diff +0.063 month-clustered t +0.47 | mean/std of net: HIGH +0.052 LOW +0.021
+NDX     R a trade HIGH +0.105 (t +1.0) LOW +0.163 (t +1.7) diff -0.058 month-clustered t -0.45 | mean/std of net: HIGH +0.037 LOW +0.094
+RUT     R a trade HIGH +0.248 (t +2.2) LOW -0.061 (t -0.5) diff +0.309 month-clustered t +2.04 | mean/std of net: HIGH +0.157 LOW -0.004
+POOLED  R a trade HIGH +0.154 (t +2.4) LOW +0.047 (t +0.8) diff +0.107 month-clustered t +0.97 | mean/std of net: HIGH +0.087 LOW +0.046
+   POOLED R diff month-bootstrap 95% CI [-0.113, +0.328], share <= 0: 0.168
+   by quintile of ATR% at entry (pooled): Q1 atr 0.97 net +0.091 R +0.096; Q2 atr 1.31 net +0.014 R +0.011; Q3 atr 1.62 net +0.079 R +0.056; Q4 atr 2.15 net +0.552 R +0.246; Q5 atr 4.00 net +0.250 R +0.067
+-- 4b. sizing rules (2001-2009 (UNSEEN decade; 2000 is warm-up)); trades ordered by exit date; all in 'sum of net %' of one unit --
+   flat 1                                    : total +193.5; avg stake 1.00; yearly mean +21.5 sd  48.8 ratio 0.44; worst year  -67.5 (2001); losing years 3/9; max drawdown -149.0; total/maxDD 1.3; worst trade -12.2; per-trade mean/std 0.067
+   1.5 HIGH / 0.5 LOW                        : total +232.3; avg stake 0.95; yearly mean +25.8 sd  49.3 ratio 0.52; worst year  -46.4 (2001); losing years 3/9; max drawdown -162.4; total/maxDD 1.4; worst trade -18.3; per-trade mean/std 0.065
+   OPPOSITE 0.5 HIGH / 1.5 LOW               : total +154.7; avg stake 1.05; yearly mean +17.2 sd  53.9 ratio 0.32; worst year  -88.6 (2001); losing years 3/9; max drawdown -146.2; total/maxDD 1.1; worst trade -17.5; per-trade mean/std 0.055
+   risk parity (median ATR% / ATR%, causal)  : total +170.8; avg stake 1.03; yearly mean +19.0 sd  55.1 ratio 0.34; worst year  -90.9 (2001); losing years 3/9; max drawdown -153.2; total/maxDD 1.1; worst trade -15.3; per-trade mean/std 0.062
+   risk parity (1/ATR%, mean stake 1)        : total +146.5; avg stake 1.00; yearly mean +16.3 sd  35.2 ratio 0.46; worst year  -56.0 (2001); losing years 3/9; max drawdown -105.2; total/maxDD 1.4; worst trade  -8.2; per-trade mean/std 0.069
+
+################ ATR(20) = Wilder smoothing ################
+
+== 1. TABLE  2010-2026 (the claim): net % a trade, state at the signal close ==
+SPX     HIGH n  242 +0.238 (t +1.5)   LOW n  272 +0.139 (t +1.8)   diff +0.099 | 2010-18 +0.110 / +0.121 | 2019-26 +0.362 / +0.157
+NDX     HIGH n  271 +0.432 (t +2.7)   LOW n  258 +0.361 (t +3.7)   diff +0.070 | 2010-18 +0.257 / +0.221 | 2019-26 +0.613 / +0.491
+RUT     HIGH n  277 +0.372 (t +2.1)   LOW n  317 -0.063 (t -0.6)   diff +0.435 | 2010-18 +0.501 / -0.095 | 2019-26 +0.245 / -0.031
+POOLED  HIGH n  790 +0.351 (t +3.6)   LOW n  847 +0.131 (t +2.4)   diff +0.220 | 2010-18 +0.297 / +0.069 | 2019-26 +0.405 / +0.191
+-- 2. state as of the PREVIOUS close (2010-2026 (the claim)) --
+SPX     HIGH n  232 +0.243 (t +1.5)   LOW n  282 +0.139 (t +1.8)   diff +0.104
+NDX     HIGH n  262 +0.445 (t +2.7)   LOW n  267 +0.351 (t +3.5)   diff +0.093
+RUT     HIGH n  250 +0.334 (t +1.7)   LOW n  344 -0.002 (t -0.0)   diff +0.336
+POOLED  HIGH n  744 +0.344 (t +3.4)   LOW n  893 +0.148 (t +2.6)   diff +0.196
+   trades whose state changes when the previous close is used: 80 of 1637 (4.9%)
+-- 3. is the difference real? (2010-2026 (the claim)) --
+SPX     diff +0.099  plain Welch t +0.56 | clustered by month t +0.62 (198 months) | by entry date t +0.56 (514 dates) | month-bootstrap 95% CI [-0.22, +0.40], share of draws <= 0: 0.262
+NDX     diff +0.070  plain Welch t +0.37 | clustered by month t +0.41 (197 months) | by entry date t +0.37 (529 dates) | month-bootstrap 95% CI [-0.26, +0.41], share of draws <= 0: 0.353
+RUT     diff +0.435  plain Welch t +2.08 | clustered by month t +1.98 (200 months) | by entry date t +2.08 (594 dates) | month-bootstrap 95% CI [-0.02, +0.84], share of draws <= 0: 0.031
+POOLED  diff +0.220  plain Welch t +1.97 | clustered by month t +1.58 (204 months) | by entry date t +1.52 (950 dates) | month-bootstrap 95% CI [-0.05, +0.49], share of draws <= 0: 0.056
+ex-RUT  diff +0.093  plain Welch t +0.72 | clustered by month t +0.65 (201 months) | by entry date t +0.58 (681 dates) | month-bootstrap 95% CI [-0.19, +0.37], share of draws <= 0: 0.264
+ex-NDX  diff +0.279  plain Welch t +2.02 | clustered by month t +1.68 (204 months) | by entry date t +1.78 (821 dates) | month-bootstrap 95% CI [-0.04, +0.60], share of draws <= 0: 0.043
+ex-SPX  diff +0.274  plain Welch t +1.94 | clustered by month t +1.83 (203 months) | by entry date t +1.75 (871 dates) | month-bootstrap 95% CI [-0.03, +0.58], share of draws <= 0: 0.038
+   POOLED permutation: shuffle labels trade by trade p(one-sided) 0.023; slide the state calendar (keeps bunching) p one-sided 0.060, two-sided 0.120 (null sd of diff 0.135)
+   ex-Russell slide-calendar permutation: diff +0.093, p one-sided 0.303
+   POOLED median net: HIGH +0.859 LOW +0.480; win rate HIGH 68.1% LOW 63.8%; std HIGH 2.72 LOW 1.62; mean ATR% HIGH 1.90 LOW 1.20
+   exits: stop/gap HIGH 20 LOW 5; worst trade HIGH -14.9 LOW -8.4; avg nights HIGH 4.39 LOW 4.35
+-- 4. per unit of risk (2010-2026 (the claim)) --   R = net / ATR% at entry
+SPX     R a trade HIGH +0.073 (t +0.7) LOW +0.140 (t +1.8) diff -0.067 month-clustered t -0.55 | mean/std of net: HIGH +0.097 LOW +0.108
+NDX     R a trade HIGH +0.144 (t +1.6) LOW +0.280 (t +3.6) diff -0.136 month-clustered t -1.31 | mean/std of net: HIGH +0.162 LOW +0.233
+RUT     R a trade HIGH +0.129 (t +1.4) LOW -0.061 (t -0.8) diff +0.190 month-clustered t +1.65 | mean/std of net: HIGH +0.124 LOW -0.034
+POOLED  R a trade HIGH +0.117 (t +2.2) LOW +0.108 (t +2.4) diff +0.009 month-clustered t +0.11 | mean/std of net: HIGH +0.129 LOW +0.081
+   POOLED R diff month-bootstrap 95% CI [-0.158, +0.179], share <= 0: 0.446
+   by quintile of ATR% at entry (pooled): Q1 atr 0.86 net +0.047 R +0.057; Q2 atr 1.13 net +0.110 R +0.099; Q3 atr 1.38 net -0.093 R -0.072; Q4 atr 1.71 net +0.253 R +0.155; Q5 atr 2.61 net +0.868 R +0.322
+-- 4b. sizing rules (2010-2026 (the claim)); trades ordered by exit date; all in 'sum of net %' of one unit --
+   flat 1                                    : a year 2010-18 +16.2, 2019-26 +30.3; total +388.5; avg stake 1.00; yearly mean +22.9 sd  24.4 ratio 0.94; worst year  -28.5 (2018); losing years 3/17; max drawdown  -43.8; total/maxDD 8.9; worst trade -14.9; per-trade mean/std 0.107
+   1.5 HIGH / 0.5 LOW                        : a year 2010-18 +21.1, 2019-26 +35.2; total +471.8; avg stake 0.98; yearly mean +27.8 sd  30.9 ratio 0.90; worst year  -38.9 (2018); losing years 2/17; max drawdown  -65.6; total/maxDD 7.2; worst trade -22.3; per-trade mean/std 0.099
+   OPPOSITE 0.5 HIGH / 1.5 LOW               : a year 2010-18 +11.3, 2019-26 +25.5; total +305.2; avg stake 1.02; yearly mean +18.0 sd  22.4 ratio 0.80; worst year  -23.6 (2015); losing years 4/17; max drawdown  -44.3; total/maxDD 6.9; worst trade -12.6; per-trade mean/std 0.094
+   risk parity (median ATR% / ATR%, causal)  : a year 2010-18 +10.9, 2019-26 +25.2; total +299.8; avg stake 0.99; yearly mean +17.6 sd  21.8 ratio 0.81; worst year  -29.3 (2015); losing years 4/17; max drawdown  -51.5; total/maxDD 5.8; worst trade -11.1; per-trade mean/std 0.094
+   risk parity (1/ATR%, mean stake 1)        : a year 2010-18 +10.6, 2019-26 +18.3; total +241.6; avg stake 1.00; yearly mean +14.2 sd  23.2 ratio 0.61; worst year  -35.2 (2018); losing years 4/17; max drawdown  -61.6; total/maxDD 3.9; worst trade -12.0; per-trade mean/std 0.079
+
+== 1. TABLE  2001-2009 (UNSEEN decade; 2000 is warm-up): net % a trade, state at the signal close ==
+SPX     HIGH n  143 +0.170 (t +0.6)   LOW n  177 +0.036 (t +0.3)   diff +0.134 | 2001-mid05 -0.066 / -0.099 | mid05-09 +0.313 / +0.273
+NDX     HIGH n  132 +0.100 (t +0.3)   LOW n  186 +0.316 (t +1.4)   diff -0.217 | 2001-mid05 -0.703 / +0.334 | mid05-09 +0.436 / +0.275
+RUT     HIGH n  152 +0.473 (t +1.6)   LOW n  192 +0.120 (t +0.8)   diff +0.353 | 2001-mid05 +0.102 / -0.050 | mid05-09 +0.742 / +0.402
+POOLED  HIGH n  427 +0.256 (t +1.5)   LOW n  555 +0.159 (t +1.6)   diff +0.097 | 2001-mid05 -0.155 / +0.072 | mid05-09 +0.495 / +0.322
+-- 2. state as of the PREVIOUS close (2001-2009 (UNSEEN decade; 2000 is warm-up)) --
+SPX     HIGH n  128 +0.222 (t +0.8)   LOW n  192 +0.011 (t +0.1)   diff +0.211
+NDX     HIGH n  116 +0.039 (t +0.1)   LOW n  202 +0.334 (t +1.6)   diff -0.295
+RUT     HIGH n  143 +0.489 (t +1.6)   LOW n  201 +0.124 (t +0.8)   diff +0.365
+POOLED  HIGH n  387 +0.266 (t +1.4)   LOW n  595 +0.159 (t +1.6)   diff +0.107
+   trades whose state changes when the previous close is used: 52 of 982 (5.3%)
+-- 3. is the difference real? (2001-2009 (UNSEEN decade; 2000 is warm-up)) --
+SPX     diff +0.134  plain Welch t +0.46 | clustered by month t +0.49 (108 months) | by entry date t +0.46 (320 dates) | month-bootstrap 95% CI [-0.42, +0.66], share of draws <= 0: 0.316
+NDX     diff -0.217  plain Welch t -0.55 | clustered by month t -0.62 (106 months) | by entry date t -0.55 (318 dates) | month-bootstrap 95% CI [-0.90, +0.46], share of draws <= 0: 0.732
+RUT     diff +0.353  plain Welch t +1.04 | clustered by month t +0.91 (108 months) | by entry date t +1.04 (344 dates) | month-bootstrap 95% CI [-0.39, +1.12], share of draws <= 0: 0.184
+POOLED  diff +0.097  plain Welch t +0.49 | clustered by month t +0.34 (108 months) | by entry date t +0.36 (520 dates) | month-bootstrap 95% CI [-0.47, +0.66], share of draws <= 0: 0.365
+ex-RUT  diff -0.043  plain Welch t -0.18 | clustered by month t -0.16 (108 months) | by entry date t -0.15 (423 dates) | month-bootstrap 95% CI [-0.58, +0.49], share of draws <= 0: 0.556
+ex-NDX  diff +0.247  plain Welch t +1.09 | clustered by month t +0.80 (108 months) | by entry date t +0.88 (455 dates) | month-bootstrap 95% CI [-0.35, +0.86], share of draws <= 0: 0.219
+ex-SPX  diff +0.083  plain Welch t +0.32 | clustered by month t +0.26 (108 months) | by entry date t +0.27 (459 dates) | month-bootstrap 95% CI [-0.54, +0.72], share of draws <= 0: 0.394
+   POOLED permutation: shuffle labels trade by trade p(one-sided) 0.307; slide the state calendar (keeps bunching) p one-sided 0.382, two-sided 0.768 (null sd of diff 0.263)
+   ex-Russell slide-calendar permutation: diff -0.043, p one-sided 0.604
+   POOLED median net: HIGH +0.887 LOW +0.595; win rate HIGH 65.3% LOW 63.6%; std HIGH 3.55 LOW 2.38; mean ATR% HIGH 2.51 LOW 1.65
+   exits: stop/gap HIGH 2 LOW 4; worst trade HIGH -12.2 LOW -11.6; avg nights HIGH 4.60 LOW 4.83
+-- 4. per unit of risk (2001-2009 (UNSEEN decade; 2000 is warm-up)) --   R = net / ATR% at entry
+SPX     R a trade HIGH +0.093 (t +0.8) LOW +0.053 (t +0.5) diff +0.040 month-clustered t +0.30 | mean/std of net: HIGH +0.054 LOW +0.021
+NDX     R a trade HIGH +0.104 (t +0.9) LOW +0.161 (t +1.7) diff -0.057 month-clustered t -0.44 | mean/std of net: HIGH +0.027 LOW +0.103
+RUT     R a trade HIGH +0.184 (t +1.6) LOW +0.021 (t +0.2) diff +0.164 month-clustered t +1.04 | mean/std of net: HIGH +0.126 LOW +0.056
+POOLED  R a trade HIGH +0.129 (t +1.9) LOW +0.078 (t +1.4) diff +0.051 month-clustered t +0.46 | mean/std of net: HIGH +0.072 LOW +0.067
+   POOLED R diff month-bootstrap 95% CI [-0.165, +0.267], share <= 0: 0.320
+   by quintile of ATR% at entry (pooled): Q1 atr 0.98 net +0.165 R +0.161; Q2 atr 1.34 net -0.007 R -0.011; Q3 atr 1.63 net +0.010 R +0.013; Q4 atr 2.13 net +0.525 R +0.245; Q5 atr 4.05 net +0.311 R +0.092
+-- 4b. sizing rules (2001-2009 (UNSEEN decade; 2000 is warm-up)); trades ordered by exit date; all in 'sum of net %' of one unit --
+   flat 1                                    : total +197.4; avg stake 1.00; yearly mean +21.9 sd  47.9 ratio 0.46; worst year  -64.0 (2001); losing years 3/9; max drawdown -145.5; total/maxDD 1.4; worst trade -12.2; per-trade mean/std 0.068
+   1.5 HIGH / 0.5 LOW                        : total +208.0; avg stake 0.93; yearly mean +23.1 sd  47.4 ratio 0.49; worst year  -55.5 (2002); losing years 3/9; max drawdown -156.5; total/maxDD 1.3; worst trade -18.3; per-trade mean/std 0.059
+   OPPOSITE 0.5 HIGH / 1.5 LOW               : total +186.8; avg stake 1.07; yearly mean +20.8 sd  57.8 ratio 0.36; worst year  -93.3 (2001); losing years 3/9; max drawdown -152.7; total/maxDD 1.2; worst trade -17.5; per-trade mean/std 0.065
+   risk parity (median ATR% / ATR%, causal)  : total +185.6; avg stake 1.03; yearly mean +20.6 sd  52.7 ratio 0.39; worst year  -76.8 (2001); losing years 3/9; max drawdown -140.4; total/maxDD 1.3; worst trade -14.2; per-trade mean/std 0.068
+   risk parity (1/ATR%, mean stake 1)        : total +156.0; avg stake 1.00; yearly mean +17.3 sd  33.7 ratio 0.51; worst year  -48.4 (2001); losing years 3/9; max drawdown  -98.5; total/maxDD 1.6; worst trade  -8.4; per-trade mean/std 0.074

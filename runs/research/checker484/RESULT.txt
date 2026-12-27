@@ -1,0 +1,85 @@
+CHECKER 484 - IBS and the volatility state (finding: src/research/dip_vol_state.py, doc 478)        27 Dec 2026
+Own code throughout: chk_daily.py, chk_minute.py, chk_bridge.py. Full output: out_daily.txt, out_minute.txt, out_bridge.txt. Trades: trades_daily.csv, trades_1540.csv.
+Nothing imported from src/. No commits, no changes outside this folder.
+
+1. REBUILD (net % a trade, 2010-2026, state at the signal close)
+   The table reproduces when ATR(20) is Wilder-smoothed:
+                 HIGH                 LOW                  claim
+     S&P 500     +0.24 (n 242)        +0.14 (n 272)        +0.21 (240) v +0.16 (257)
+     US Tech 100 +0.43 (n 271)        +0.36 (n 258)        +0.47 (270) v +0.33 (240)
+     Russell     +0.37 (n 277)        -0.06 (n 317)        +0.33 (275) v  0.00 (294)
+     POOLED      +0.35 (t 3.6, n 790) +0.13 (t 2.4, n 847) +0.34 (t 3.4) v +0.15 (t 2.6)
+     halves      2010-18 +0.30 v +0.07; 2019-26 +0.41 v +0.19        claim +0.28 v +0.08; +0.41 v +0.22
+   My trade count is about 4% higher (I allow a new entry on the bar a trade exits). Numbers agree.
+   It is sensitive to how ATR is averaged: with a plain 20-day mean of true range the pooled gap drops from +0.22 to +0.14
+   (HIGH +0.31 v LOW +0.17). The S&P 500 in 2010-18 is the wrong way round on both versions (and in the finding's own table).
+
+2. LOOK-AHEAD: none that matters. The state at the signal close needs that day's high, low and close, which the live job (dealing ~20 minutes
+   early) does not have - but using the state as of the PREVIOUS close changes only 5% of trades (80 of 1,637) and the pooled result is the same:
+   HIGH +0.34 v LOW +0.15.
+
+3. IS THE DIFFERENCE REAL?  Not established.
+   Pooled 2010-26 difference +0.22% a trade. Plain t 1.97; clustered by entry month t 1.58; clustered by entry date t 1.52.
+   Month-block bootstrap 95% range -0.05 to +0.49 (5.6% of draws at or below zero).
+   Permutation that keeps the bunching (slide the whole state calendar): p 0.06 one-sided, 0.12 two-sided.
+   With the plain-mean ATR: difference +0.14, clustered t 1.0, permutation p 0.16.
+   One market carries it: Russell difference +0.44 (t 2.0). S&P 500 +0.10 (t 0.6), US Tech 100 +0.07 (t 0.4).
+   Without the Russell: +0.09, clustered t 0.65, permutation p 0.30.
+   UNSEEN DECADE 2001-2009 (2000 used as warm-up), same rule, same split:
+     S&P 500 +0.17 (143) v +0.04 (177); US Tech 100 +0.10 (132) v +0.32 (186) - the wrong way; Russell +0.47 (152) v +0.12 (192).
+     Pooled +0.26 (427) v +0.16 (555): difference +0.10, clustered t 0.34, permutation p 0.38. First half (2001 to mid-2005) the wrong way
+     round: -0.16 v +0.07. Without the Russell the difference is -0.04.
+   So the direction is the same in the unseen decade, but far too weak to count as confirmation, and again it is the Russell.
+
+4. IS IT MORE THAN 'BIGGER MOVES WHEN MARKETS ARE VOLATILE'?  No.
+   2010-26: a HIGH trade has a spread of 2.72% against 1.62% in LOW (ATR 1.90% v 1.20%), 20 stop-outs against 5, worst trade -14.9% v -8.4%.
+   Per unit of risk (net / ATR%): HIGH +0.117, LOW +0.108. Difference +0.009, t 0.1. With plain-mean ATR it reverses (+0.100 v +0.137).
+   Mean/std per trade: HIGH 0.129 v LOW 0.081 (Wilder); 0.113 v 0.104 (plain mean). Per market in risk units: S&P and US Tech 100 are BETTER
+   in LOW (S&P 0.07 v 0.14; Tech 0.14 v 0.28); only the Russell is better in HIGH (0.13 v -0.06).
+   2001-09: per unit of risk +0.13 v +0.08, t 0.5.
+   The extra pay sits in the most volatile fifth of entries only (ATR% quintiles, net a trade: +0.05, +0.11, -0.09, +0.25, +0.87).
+   SIZING, 2010-26, sum of net % (one unit = 1), trades in exit order:
+                              total   a year 10-18/19-26  yearly sd  worst year   max drawdown  total/drawdown  worst trade
+     flat 1 unit              +388    +16.2 / +30.3       24.4       -28.5 (2018)  -43.8          8.9            -14.9
+     1.5 HIGH / 0.5 LOW       +472    +21.1 / +35.2       30.9       -38.9 (2018)  -65.6          7.2            -22.3
+     OPPOSITE 0.5 / 1.5       +305    +11.3 / +25.5       22.4       -23.6 (2015)  -44.3          6.9            -12.6
+     risk parity (1/ATR%)     +300    +10.9 / +25.2       21.8       -29.3 (2015)  -51.5          5.8            -11.1
+   The 1.5/0.5 rule: 21% more profit, 27% more year-to-year swing, a 50% deeper worst drawdown and a 50% bigger worst trade. Yearly mean/sd
+   0.90 against 0.94 flat. That is more risk, not more skill. (My worst year is 1.36x the flat stake's - over the finding's own 1.25x pass line;
+   the finding's -22.8 v -18.6 is 1.23x and only just inside it.) The opposite rule and risk parity are also worse than flat for the risk taken, so
+   the honest reading is: flat staking is as good as any of them.
+   2001-09: flat +197, drawdown -146; 1.5/0.5 +208 (average stake 0.93), drawdown -157. No gain.
+
+5. AS DEALT (Dukascopy minute CFD, 2020 to Nov 2026; signal on the 09:30-15:40 New York range, entry and exits at the 15:40 price, exit when the
+   15:40 price is above the previous day's cash-session high or after 5 trading days, stop 5 x ATR watched round the clock, state and ATR from the
+   daily file as of the PREVIOUS close; same costs). Net % a trade:
+                 HIGH             LOW
+     US Tech 100 +0.26 (n 109)    +0.41 (n 111)
+     US 500      +0.10 (n 101)    +0.31 (n 113)
+     Russell     +0.09 (n  91)    +0.15 (n 137)
+     POOLED      +0.16 (n 301)    +0.28 (n 361)    difference -0.13, clustered t -0.5; per unit of risk -0.03 v +0.21 (t -1.7)
+   The split is the WRONG WAY ROUND in all three markets (not significantly). Both halves (2020 to mid-23, mid-23 to 2026) the wrong way.
+   Sizing as dealt: flat +149 (drawdown -78); 1.5/0.5 +121 (drawdown -111); the opposite rule +176 (drawdown -53).
+   On the same years the daily-close rule shows HIGH +0.37 v LOW +0.19, so the gap between backtest and as-dealt is the finding. Why (chk_bridge.py):
+   - The last 20 minutes. On the daily rule's signal days the market falls on average from 15:40 to the close, and falls more in HIGH: about -0.24%
+     against -0.11% (US Tech 100 -0.25 v -0.13; US 500 -0.22 v -0.13; Russell -0.24 v -0.07). The daily backtest buys that lower close; the live job,
+     dealing at 15:40, cannot. That alone is roughly the size of the claimed edge.
+   - The stop. Watched round the clock on the CFD it is hit 12 times in HIGH and 3 in LOW. With no stop at all the as-dealt split is level
+     (+0.25 v +0.24).
+   Caveat: this is my reading of the live job, not its code; 662 trades over seven years; the as-dealt difference is not significant in either direction.
+
+6. VERDICT
+   (a) 'IBS pays more per trade in high volatility' - true as a description of the daily-close backtest (+0.35 v +0.13), NOT sound as a finding.
+       The difference has a clustered t of about 1.5, rests on the Russell (nothing without it), is not confirmed in the unseen 2001-09 decade
+       (t 0.3), vanishes per unit of risk, and reverses when the trade is rebuilt as actually dealt at 15:40.
+   (b) The 1.5/0.5 sizing rule is risk-taking dressed up. It is not worth a demo test: on daily closes it buys 21% more profit with a 50% deeper
+       drawdown, and as dealt on 2020-26 it made LESS than flat staking with a deeper drawdown.
+   (c) Wording for the owner:
+       "The dip trades do make more per trade when markets are volatile in the daily backtest, but only because the moves are bigger - per unit of
+        risk there is no difference, it is mostly the Russell, and the earlier decade does not confirm it. Rebuilt the way the job actually deals
+        (20 minutes before the close) the advantage disappears and, if anything, reverses, because on volatile dip days the market keeps falling
+        into the close and the backtest was buying that lower price. Staking 1.5 in volatile markets and 0.5 in quiet ones is simply taking more
+        risk when risk is high; it would have deepened the worst drawdown by about half. Keep the stake flat. No demo test."
+       One thing worth a separate look, not part of this finding: the as-dealt IBS loses 0.1-0.25% a trade to the last 20 minutes on signal days.
+
+IBS volatility verdict: NOT CONFIRMED - the high-volatility edge is bigger moves, not better trades (t ~1.5, Russell-driven, nil per unit of risk, reversed as dealt at 15:40); the 1.5/0.5 sizing rule is extra risk and should not go to demo - keep flat staking.

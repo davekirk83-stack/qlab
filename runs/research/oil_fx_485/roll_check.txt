@@ -1,0 +1,17 @@
+biggest one-day spread changes that came across a break (roll candidates):
+ts
+2020-04-20 18:59:00    30.56
+2020-04-28 18:59:00    22.76
+2020-04-23 18:59:00    16.61
+2020-05-01 18:59:00    13.21
+2020-03-31 18:59:00    12.44
+2020-04-29 18:59:00     9.53
+2026-09-25 18:59:00     6.27
+2026-04-27 18:59:00     6.04
+days with break-jump >0.3%: 239 of 1482
+train all n39 net +135.7bp t +1.50 hit 54%
+train insess n39 net +40.6bp t +0.58 hit 49%
+train entries triggered within a day of a >0.3% break-jump: 25 of 39  | P&L in-session of the others: +9.0bp n14
+test all n23 net +74.3bp t +2.32 hit 70%
+test insess n23 net -9.0bp t -0.32 hit 52%
+test entries triggered within a day of a >0.3% break-jump: 13 of 23  | P&L in-session of the others: +7.2bp n10
