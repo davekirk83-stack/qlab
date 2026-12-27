@@ -5770,3 +5770,4 @@ date,idea,variant,market,data,period,costs,trades,annual,sharpe,t_month,verdict,
 2026-12-23,spin-off drift,E2 12m,US shares,data_fund/wide_px,2009-2025,1% rt,,,,,IN TESTING,see doc 443,443,src/research/spinoff_443.py
 2026-12-23,IPO lock-up expiry short,L5-L7,US new listings,data_fund/wide_px,2009-2024,1.5% rt+4%/yr,922,,,,CLOSED no timing edge,"TRAIN -0.4%, placebo L2-L4 larger",443,src/research/lockup_443b.py
 2026-12-23,new-listing fade short,L1-L13,US new listings,data_fund/wide_px,2009-2024,1.5% rt+4%/yr,1023,,,,CLOSED lost money in TRAIN; bubble-era only,"TRAIN -1.2%, TEST +15% all from 2020-22, squeezes >100% on 6% of trades",443,src/research/lockup_443b.py
+2026-12-27,FOMC-cycle even weeks,even long,NDX SPX RUT DAX FTSE,data_daily,2018-2026,1bp+1.9bp/night,70 cycles,,,,CLOSED lost money 1st half; even<odd,"NDX diff -3.4bp/day t -0.5; checker reproduced",480,src/research/fomc_cycle_480.py
