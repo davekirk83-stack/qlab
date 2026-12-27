@@ -1,0 +1,43 @@
+events with one-second data: fed 49, cpi 70
+
+PART 1 - Fed decisions (98 coin-events). Median move from the pre-release price, in units of the usual range S: 10 s 0.12, 1 min 0.19, 5 min 0.32, 30 min 0.49
+   went half an S BOTH ways: within 5 min 7%, within 30 min 16%; a full S both ways within 30 min 2%
+   after the first half-S move (in the first 10 min; 61 cases): within 60 s it came back a quarter S first 21%, ran another half S first 26%, neither 52%
+   after the first half-S move (in the first 10 min; 61 cases): within 300 s it came back a quarter S first 34%, ran another half S first 38%, neither 28%
+
+PART 1 - CPI releases (140 coin-events). Median move from the pre-release price, in units of the usual range S: 10 s 0.17, 1 min 0.28, 5 min 0.34, 30 min 0.51
+   went half an S BOTH ways: within 5 min 1%, within 30 min 6%; a full S both ways within 30 min 2%
+   after the first half-S move (in the first 10 min; 83 cases): within 60 s it came back a quarter S first 27%, ran another half S first 24%, neither 49%
+   after the first half-S move (in the first 10 min; 83 cases): within 300 s it came back a quarter S first 43%, ran another half S first 41%, neither 16%
+
+PARTS 2-3 - Fed decisions: net % of price an event (average of the two coins)
+style  orders at  target      out after | events  net    t   | 2020-23  2024-26 | events with a fill  won | worst event
+FADE   0.5 S     0.25 S back   5 min   |   49  -0.192  -3.4 | -0.136  -0.260 |  67%   30% | -1.29  
+FADE   0.5 S     0.25 S back  15 min   |   49  -0.213  -3.4 | -0.148  -0.292 |  67%   33% | -1.29  
+FADE   0.5 S     0.50 S back   5 min   |   49  -0.246  -3.1 | -0.230  -0.265 |  67%   15% | -2.20  
+FADE   0.5 S     0.50 S back  15 min   |   49  -0.260  -3.2 | -0.246  -0.276 |  67%   18% | -2.20  
+FADE   1.0 S     0.25 S back   5 min   |   49  -0.058  -1.6 | -0.091  -0.018 |  39%   53% | -0.87  
+FADE   1.0 S     0.25 S back  15 min   |   49  -0.040  -1.0 | -0.072  -0.001 |  39%   59% | -0.87  
+FADE   1.0 S     0.50 S back   5 min   |   49  -0.133  -2.1 | -0.209  -0.039 |  39%   25% | -2.20  
+FADE   1.0 S     0.50 S back  15 min   |   49  -0.089  -1.3 | -0.166  +0.006 |  39%   38% | -2.20  
+BREAK  0.5 S     0.50 S on     5 min   |   49  -0.065  -1.3 | -0.117  -0.001 |  67%   53% | -1.07  
+BREAK  0.5 S     0.50 S on    15 min   |   49  -0.044  -0.8 | -0.105  +0.031 |  67%   57% | -1.07  
+BREAK  1.0 S     0.50 S on     5 min   |   49  -0.060  -1.7 | -0.038  -0.087 |  39%   38% | -0.83  
+BREAK  1.0 S     0.50 S on    15 min   |   49  -0.077  -1.9 | -0.056  -0.103 |  39%   34% | -1.05  
+
+PARTS 2-3 - CPI releases: net % of price an event (average of the two coins)
+style  orders at  target      out after | events  net    t   | 2020-23  2024-26 | events with a fill  won | worst event
+FADE   0.5 S     0.25 S back   5 min   |   70  -0.170  -2.8 | -0.138  -0.224 |  67%   37% | -1.61  
+FADE   0.5 S     0.25 S back  15 min   |   70  -0.148  -2.4 | -0.108  -0.216 |  67%   46% | -1.61  
+FADE   0.5 S     0.50 S back   5 min   |   70  -0.337  -4.6 | -0.401  -0.229 |  67%   21% | -3.10  
+FADE   0.5 S     0.50 S back  15 min   |   70  -0.357  -4.8 | -0.419  -0.251 |  67%   22% | -3.10  
+FADE   1.0 S     0.25 S back   5 min   |   70  -0.027  -0.7 | +0.013  -0.095 |  37%   51% | -0.99  
+FADE   1.0 S     0.25 S back  15 min   |   70  -0.041  -0.9 | -0.015  -0.085 |  37%   56% | -1.31  
+FADE   1.0 S     0.50 S back   5 min   |   70  -0.095  -2.3 | -0.104  -0.082 |  37%   29% | -1.17  
+FADE   1.0 S     0.50 S back  15 min   |   70  -0.112  -2.4 | -0.136  -0.072 |  37%   33% | -1.61  
+BREAK  0.5 S     0.50 S on     5 min   |   70  -0.042  -0.8 | -0.058  -0.016 |  67%   51% | -1.70  
+BREAK  0.5 S     0.50 S on    15 min   |   70  -0.062  -1.1 | -0.086  -0.022 |  67%   49% | -1.70  
+BREAK  1.0 S     0.50 S on     5 min   |   70  -0.087  -2.2 | -0.122  -0.027 |  37%   36% | -1.70  
+BREAK  1.0 S     0.50 S on    15 min   |   70  -0.074  -1.8 | -0.096  -0.038 |  37%   38% | -1.70  
+
+versions passing: 0 of 24
