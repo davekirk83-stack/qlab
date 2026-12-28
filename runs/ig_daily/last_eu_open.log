@@ -1,5 +1,12 @@
-08:02:46 job eu_open; daily sub-book £502.15, open positions 7
-08:02:47 switch_account: error.switch.accountId-must-be-different
-08:02:48 DAX: market EDITS_ONLY — skipped
-08:02:49 FTSE: market EDITS_ONLY — skipped
-08:02:49 done; book £502.15, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TPSS', 'US500', 0.08)]
+08:02:58 job eu_open; daily sub-book £502.15, open positions 7
+08:02:59 switch_account: error.switch.accountId-must-be-different
+08:03:00 US500: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+08:03:01 DAX: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-23
+08:03:01 DAX: final close 2026-12-23 26305.6 RSI2 97.4 RSI4 83.7 5d 25734.6 200d 25111.0 ATR 333.2 | IG open 26375.7
+08:03:01 BBD DAX: close 26305.6 lower band 24866.5 mean 25578.5 calm -> no entry
+08:03:01 FTSE: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+08:03:01 FTSE: final close 2026-12-24 10938.0 RSI2 97.2 RSI4 79.8 5d 10817.2 200d 10585.7 ATR 106.3 | IG open 10925.0
+08:03:01 BBD FTSE: close 10938.0 lower band 10517.9 mean 10806.1 calm -> no entry
+08:03:02 CAC: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+08:03:02 CAC: final close 2026-12-24 8382.2 RSI2 97.3 RSI4 81.3 5d 8276.2 200d 8198.3 ATR 88.8 | IG open 8381.4
+08:03:02 done; book £502.15, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TPSS', 'US500', 0.08)]
