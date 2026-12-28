@@ -1,7 +1,23 @@
-20:38:10 job us_close; daily sub-book £502.15, open positions 7
-20:38:12 switch_account: error.switch.accountId-must-be-different
-20:38:12 NQ: market EDITS_ONLY — skipped
-20:38:12 US500: market EDITS_ONLY — skipped
-20:38:13 WALLST: market EDITS_ONLY — skipped
-20:38:13 GOLD: market EDITS_ONLY — skipped
-20:38:13 done; book £502.15, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TPSS', 'US500', 0.08)]
+20:37:44 job us_close; daily sub-book £502.15, open positions 7
+20:37:46 switch_account: error.switch.accountId-must-be-different
+20:37:47 NQ: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+20:37:47 S3 NQ: RSI2 64.4 IBS 0.78 no context sigma 0.0190 -> no entry
+20:37:47 IBS NQ: IBS 0.78 -> no entry
+20:37:47 CON NQ: sleeves on: Turnaround Tuesday
+20:37:47 OPEN CON NQ 0.01/pt (counted at 0.0018/pt) at 27914.1 stop 25070.4
+20:37:47 TT NQ: down Monday -> ENTRY
+20:37:48 TT NQ: quiet Monday (no bad week, down less than 1%) - skipped (doc 428)
+20:37:48 US500: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+20:37:48 S3 US500: RSI2 82.8 IBS 0.82 uptrend sigma 0.0147 -> no entry
+20:37:48 IBS US500: IBS 0.82 -> no entry
+20:37:48 CON US500: sleeves on: Turnaround Tuesday
+20:37:49 OPEN CON US500 0.04/pt (counted at 0.0096/pt) at 7421.5 stop 6899.3
+20:37:49 TT US500: down Monday -> ENTRY
+20:37:49 TT US500: quiet Monday (no bad week, down less than 1%) - skipped (doc 428)
+20:37:49 WALLST: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+20:37:49 S3 WALLST: RSI2 98.0 IBS 0.84 no context sigma 0.0131 -> no entry
+20:37:49 TT WALLST: no entry
+20:37:50 GOLD: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+20:37:51 RUT: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+20:37:51 IBS RUT: IBS 0.42 -> no entry
+20:37:51 done; book £502.15, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TPSS', 'US500', 0.08), ('CON', 'NQ', 0.01), ('CON', 'US500', 0.04)]
