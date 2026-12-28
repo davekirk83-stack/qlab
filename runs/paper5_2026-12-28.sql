@@ -1,0 +1,6 @@
+INSERT OR REPLACE INTO pb5_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow) VALUES ('2026-12-28', 2000.0000, 2000.0000, 1, 0, 0);
+CREATE TABLE IF NOT EXISTS pb5_v11_equity (d TEXT PRIMARY KEY, equity REAL, shadow_equity REAL, open_positions INTEGER, closed_total INTEGER, closed_shadow INTEGER);
+INSERT OR REPLACE INTO pb5_v11_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow) VALUES ('2026-12-28', 1815.2890, 1722.6046, 2, 14, 15);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-28', 'ZECUSD@v11', '2026-12-25 00:00:00+00:00', '2026-12-28 00:00:00+00:00', -0.028402, 'hold', 0);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-28', 'ADAUSD@v11', '2026-12-25 08:00:00+00:00', '2026-12-27 12:00:00+00:00', -0.063639, 'stop', 1);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2026-12-28', 'QNTUSD@v11', '2026-12-25 00:00:00+00:00', '2026-12-28 00:00:00+00:00', -0.038751, 'hold', 1);
