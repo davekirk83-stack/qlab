@@ -1,7 +1,18 @@
-14:33:05 job us_open; daily sub-book £502.15, open positions 7
-14:33:06 switch_account: error.switch.accountId-must-be-different
-14:33:08 US500: market EDITS_ONLY — skipped
-14:33:08 NQ: market EDITS_ONLY — skipped
-14:33:08 WALLST: market EDITS_ONLY — skipped
-14:33:08 GOLD: market EDITS_ONLY — skipped
-14:33:08 done; book £502.15, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TPSS', 'US500', 0.08)]
+14:32:21 job us_open; daily sub-book £502.15, open positions 7
+14:32:22 switch_account: error.switch.accountId-must-be-different
+14:32:23 US500: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+14:32:24 US500: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+14:32:24 US500: final close 2026-12-24 7430.9 RSI2 92.0 RSI4 80.4 5d 7355.6 200d 7391.3 ATR 108.0 | IG open 7402.5
+14:32:24 BBD US500: close 7430.9 lower band 6916.3 mean 7241.4 wild -> no entry
+14:32:24 SKIP TPSS US500: equity-index risk would be £31.17 > 6% of the book
+14:32:25 NQ: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+14:32:25 NQ: final close 2026-12-24 28003.5 RSI2 80.0 RSI4 73.4 5d 27824.3 200d 28298.7 ATR 584.6 | IG open 27786.4
+14:32:25 BBD NQ: close 28003.5 lower band 25563.4 mean 26997.1 wild -> no entry
+14:32:26 WALLST: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+14:32:26 WALLST: final close 2026-12-24 50539.1 RSI2 97.9 RSI4 81.6 5d 49960.3 200d 50878.0 ATR 640.5 | IG open 50466.5
+14:32:26 BBD WALLST: close 50539.1 lower band 47780.1 mean 49932.5 calm -> no entry
+14:32:27 GOLD: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+14:32:27 GOLD: final close 2026-12-24 3646.7 RSI2 67.6 RSI4 46.6 5d 3637.3 200d 4280.7 ATR 100.6 | IG open 3587.5
+14:32:28 RUT: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+14:32:28 RUT: final close 2026-12-24 2701.4 RSI2 81.7 RSI4 67.4 5d 2690.0 200d 2821.1 ATR 38.3 | IG open 2699.6
+14:32:28 done; book £502.15, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TPSS', 'US500', 0.08)]
