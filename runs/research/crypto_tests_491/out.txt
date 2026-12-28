@@ -1,0 +1,13 @@
+T1 DK v2, add on confirmation (% of the ladder budget)
+ base 20/30/30/20               n  275 mean +0.228 win 75% total   +62.7 | halves total  +50.5/ +12.2 tot/fall  3.3/ 1.1 | worst fall  -15.3 month-t +2.3 last24m -3.9
+ A last 20% on reclaim          n  258 mean +0.260 win 70% total   +67.2 | halves total  +61.7/  +5.5 tot/fall  4.1/ 0.4 | worst fall  -15.1 month-t +2.3 last24m -4.8
+ B third, then 2/3 on reclaim   n  268 mean +0.163 win 59% total   +43.8 | halves total  +40.0/  +3.9 tot/fall  2.5/ 0.2 | worst fall  -20.3 month-t +1.6 last24m -1.5
+ C all on reclaim               n  226 mean -0.042 win 45% total    -9.6 | halves total  +10.3/ -19.9 tot/fall  0.4/-0.5 | worst fall  -36.4 month-t -0.3 last24m -18.7
+T2 liquidation ladder, volatility-scaled (toxic filter on)
+ fixed 1% rungs, 4% stop        n 1278 mean +0.050 win 66% total   +63.4 | halves total  +30.3/ +33.1 tot/fall  0.8/ 1.1 | worst fall  -38.5 month-t +1.0 last24m +5.5
+ V1 scaled rungs+stop, +3%      n 1278 mean -0.002 win 70% total    -2.5 | halves total   +8.1/ -10.7 tot/fall  0.1/-0.2 | worst fall  -84.8 month-t -0.0 last24m -20.7
+ V2 scaled, target 3 steps      n 1278 mean -0.021 win 64% total   -27.5 | halves total  -19.9/  -7.6 tot/fall -0.2/-0.1 | worst fall -119.5 month-t -0.3 last24m -18.9
+T3 absorption at the cluster (buy the close of the tap bar; +3% / stop 4% under the level / 7 days; % of the trade)
+ absorption (heavy selling, held) n  630 mean -0.071 win 58% total   -44.6 | halves total   +2.6/ -47.2 tot/fall  0.0/-0.5 | worst fall  -94.3 month-t -0.5 last24m -51.9
+ held, no heavy selling         n  925 mean -0.087 win 58% total   -80.2 | halves total  +36.5/-116.7 tot/fall  0.3/-0.7 | worst fall -224.3 month-t -0.5 last24m -134.2
+ closed below the level         n  977 mean -0.253 win 52% total  -246.9 | halves total  -61.5/-185.4 tot/fall -0.4/-0.8 | worst fall -318.3 month-t -1.9 last24m -194.2
