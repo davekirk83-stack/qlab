@@ -19,6 +19,7 @@ on:
     - cron: "35 18 * * 1-5"   # gold_flat (target 19:00 UTC)
 permissions:
   contents: write
+  actions: write   # doc 499: this demo job starts two DATA-ONLY workflows whose own timers GitHub is not firing
 concurrency:
   group: ig-daily-${{ (github.event.schedule == '35 5 * * 1-5' || github.event.schedule == '35 18 * * 1-5' || startsWith(github.event.inputs.job, 'gold')) && 'gold' || 'books' }}
   cancel-in-progress: false
@@ -33,6 +34,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q trading-ig pandas numpy yfinance
       - name: Run (demo account only; secrets never printed)
+        id: books
         env:
           IG_MODE: demo
           IG_TPS_KILL: "0.10"   # 27 Nov (doc 268): TPS episode kill at -10% on demo first
@@ -60,7 +62,18 @@ jobs:
             if [ "$WAIT" -gt 0 ]; then echo "waiting $WAIT s for $T $TZN"; sleep $WAIT; fi
           fi
           [ "$DRY" = "true" ] && DRYF="--dry" || DRYF=""
+          echo "job=$JOB" >> "$GITHUB_OUTPUT"
           QLAB_ROOT=$PWD python src/ig_daily_books.py "$JOB" $DRYF
+      - name: Start the data-only jobs GitHub's timer is not firing (doc 499; never a live workflow)
+        if: always() && steps.books.outputs.job != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          J="${{ steps.books.outputs.job }}"
+          # 28 Dec 2026: none of the US screener's six weekday crons fired, and the Yahoo volume job's 15:07 / 19:07 crons never fired at all.
+          # This demo job does start on time (the session clock starts it), so it hands over to them. Data and paper only: no orders, no secrets, no live flags.
+          if [ "$J" = "us_open" ] || [ "$J" = "us_close" ]; then gh workflow run nq-yf-volume.yml --ref main || true; fi
+          if [ "$J" = "us_close" ]; then gh workflow run screener.yml --ref main -f mode=us -f force=0 || true; fi
       - name: Commit results
         if: always()
         run: |
