@@ -1,0 +1,53 @@
+OWNER: RUN 1960 trades 28% win +0.41R gross +0.26R net; to2023 +385 / 2024-26 +121; t 1.9; BTC +0.26 ETH +0.31 SOL +0.11 XRP +0.35
+OWNER: 2:1  2418 trades 30.3% hit +0.07 gross -0.05 net
+
+--- reading variants (pooled 4 coins) ---
+RUN from1 newonly=0 armclose=0     n= 1988 win=27.1% gross=+0.386R net=+0.233R tot= +463.3R to2023  +366.8 (1059) / 2024-26   +96.5 (929) t=+1.74 stop%=2.44 net%/tr=+0.372
+2:1 from1                          n= 2265 win=35.1% gross=+0.052R net=-0.063R tot= -142.0R to2023    +8.1 (1187) / 2024-26  -150.1 (1078) t=-1.53 stop%=2.64 net%/tr=-0.120  target hit=35.1%
+RUN from1 newonly=0 armclose=1     n= 1971 win=27.2% gross=+0.393R net=+0.241R tot= +475.7R to2023  +383.2 (1049) / 2024-26   +92.5 (922) t=+1.78 stop%=2.45 net%/tr=+0.376
+RUN from1 newonly=1 armclose=0     n= 1988 win=27.1% gross=+0.385R net=+0.233R tot= +462.5R to2023  +366.8 (1059) / 2024-26   +95.7 (929) t=+1.74 stop%=2.44 net%/tr=+0.371
+RUN from1 newonly=1 armclose=1     n= 1971 win=27.2% gross=+0.393R net=+0.241R tot= +474.9R to2023  +383.2 (1049) / 2024-26   +91.7 (922) t=+1.78 stop%=2.45 net%/tr=+0.375
+RUN skipday newonly=0 armclose=0   n= 1982 win=27.2% gross=+0.390R net=+0.237R tot= +470.5R to2023  +371.3 (1055) / 2024-26   +99.2 (927) t=+1.77 stop%=2.45 net%/tr=+0.380
+2:1 skipday                        n= 2265 win=35.1% gross=+0.053R net=-0.062R tot= -139.3R to2023   +12.5 (1183) / 2024-26  -151.9 (1082) t=-1.51 stop%=2.64 net%/tr=-0.117  target hit=35.1%
+RUN skipday newonly=0 armclose=1   n= 1965 win=27.3% gross=+0.397R net=+0.246R tot= +482.9R to2023  +387.7 (1045) / 2024-26   +95.2 (920) t=+1.81 stop%=2.45 net%/tr=+0.385
+RUN skipday newonly=1 armclose=0   n= 1982 win=27.2% gross=+0.389R net=+0.237R tot= +469.6R to2023  +371.3 (1055) / 2024-26   +98.3 (927) t=+1.77 stop%=2.45 net%/tr=+0.379
+RUN skipday newonly=1 armclose=1   n= 1965 win=27.3% gross=+0.397R net=+0.245R tot= +482.0R to2023  +387.7 (1045) / 2024-26   +94.3 (920) t=+1.81 stop%=2.45 net%/tr=+0.384
+RUN cross newonly=0 armclose=0     n= 1987 win=27.1% gross=+0.386R net=+0.234R tot= +464.3R to2023  +367.8 (1058) / 2024-26   +96.5 (929) t=+1.75 stop%=2.44 net%/tr=+0.374
+2:1 cross                          n= 2271 win=35.1% gross=+0.052R net=-0.063R tot= -143.5R to2023    +9.0 (1186) / 2024-26  -152.5 (1085) t=-1.56 stop%=2.64 net%/tr=-0.118  target hit=35.1%
+RUN cross newonly=0 armclose=1     n= 1970 win=27.3% gross=+0.394R net=+0.242R tot= +476.7R to2023  +384.2 (1048) / 2024-26   +92.5 (922) t=+1.79 stop%=2.45 net%/tr=+0.379
+RUN cross newonly=1 armclose=0     n= 1987 win=27.1% gross=+0.386R net=+0.233R tot= +463.5R to2023  +367.8 (1058) / 2024-26   +95.7 (929) t=+1.74 stop%=2.44 net%/tr=+0.373
+RUN cross newonly=1 armclose=1     n= 1970 win=27.3% gross=+0.393R net=+0.242R tot= +475.8R to2023  +384.2 (1048) / 2024-26   +91.7 (922) t=+1.78 stop%=2.45 net%/tr=+0.378
+
+--- BASELINE reading: first bar (not bar 0) closing above R1; trail armed when a HIGH reaches +1R; any latest known 4h swing low ---
+BTCUSDT                            n=  553 win=27.8% gross=+0.439R net=+0.236R tot= +130.3R to2023  +117.6 (306) / 2024-26   +12.7 (247) t=+1.50 stop%=1.89 net%/tr=+0.134  signals=898 stop=P in 100%
+ETHUSDT                            n=  515 win=29.7% gross=+0.434R net=+0.288R tot= +148.4R to2023  +116.5 (279) / 2024-26   +32.0 (236) t=+1.81 stop%=2.41 net%/tr=+0.508  signals=852 stop=P in 100%
+SOLUSDT                            n=  434 win=27.0% gross=+0.201R net=+0.091R tot=  +39.4R to2023   +41.7 (205) / 2024-26    -2.3 (229) t=+0.61 stop%=3.06 net%/tr=+0.174  signals=661 stop=P in 100%
+XRPUSDT                            n=  486 win=23.7% gross=+0.438R net=+0.299R tot= +145.2R to2023   +91.0 (269) / 2024-26   +54.2 (217) t=+1.16 stop%=2.56 net%/tr=+0.673  signals=722 stop=P in 100%
+POOLED                             n= 1988 win=27.1% gross=+0.386R net=+0.233R tot= +463.3R to2023  +366.8 (1059) / 2024-26   +96.5 (929) t=+1.74 stop%=2.44 net%/tr=+0.372
+exit types: stop 100.0%, time 0.0%, data end 0.0%; median bars held 112, mean 183
+
+by year (pooled):
+  2020 n= 204 win=37.7% gross=+1.475 net=+1.334 tot= +272.1R
+  2021 n= 254 win=33.1% gross=+0.557 net=+0.463 tot= +117.5R
+  2022 n= 294 win=23.1% gross=-0.151 net=-0.279 tot=  -82.0R
+  2023 n= 307 win=24.8% gross=+0.377 net=+0.193 tot=  +59.2R
+  2024 n= 322 win=26.7% gross=+0.336 net=+0.185 tot=  +59.5R
+  2025 n= 324 win=23.8% gross=+0.119 net=-0.042 tot=  -13.5R
+  2026 n= 283 win=25.1% gross=+0.374 net=+0.178 tot=  +50.5R
+
+by coin x year total net R:
+sym   BTCUSDT  ETHUSDT  SOLUSDT  XRPUSDT
+et                                      
+2020    110.9    112.2    -10.9     59.9
+2021     -2.4     41.1     23.8     55.1
+2022    -26.5    -12.5    -16.4    -26.6
+2023     35.6    -24.4     45.3      2.7
+2024     34.1      2.7    -14.6     37.4
+2025    -19.5     12.1    -12.1      6.0
+2026     -1.9     17.2     24.4     10.7
+
+2:1 target variants (pooled):
+2:1 maxbars=2880 tgtcost=0         n= 2265 win=35.1% gross=+0.052R net=-0.063R tot= -142.0R to2023    +8.1 (1187) / 2024-26  -150.1 (1078) t=-1.53 stop%=2.64 net%/tr=-0.120  hit=35.1%
+2:1 maxbars=2880 tgtcost=1         n= 2265 win=35.1% gross=+0.052R net=-0.089R tot= -200.5R to2023   -20.9 (1187) / 2024-26  -179.6 (1078) t=-2.20 stop%=2.64 net%/tr=-0.171  hit=35.1%
+2:1 maxbars=96 tgtcost=0           n= 2841 win=41.3% gross=+0.082R net=-0.048R tot= -136.2R to2023   +22.1 (1497) / 2024-26  -158.3 (1344) t=-1.64 stop%=2.53 net%/tr=-0.070  hit=20.6%
+2:1 maxbars=672 tgtcost=0          n= 2333 win=36.0% gross=+0.068R net=-0.047R tot= -110.6R to2023   +25.2 (1227) / 2024-26  -135.9 (1106) t=-1.18 stop%=2.61 net%/tr=-0.091  hit=34.5%

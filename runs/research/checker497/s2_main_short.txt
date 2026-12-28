@@ -1,0 +1,41 @@
+SET main_short  portfolios=600  (percentile = share of random portfolios the real result beats; mean net R per trade and total net R)
+
+== POOLED ==   REAL: n=1936 mean net -0.050R total -95.9R | 2024-26: n=877 mean -0.001R total -1.3R
+  a_sameday            n~ 1823 mean R: avg +0.299 (5-95%: +0.261..+0.339) real pctile   0.0 | total: avg  +545.1 real pctile   0.0 || 2024-26 mean avg +0.348 pctile   0.0; total avg  +288.8 pctile   0.0
+  b_anyday             n~ 1844 mean R: avg -0.152 (5-95%: -0.217..-0.084) real pctile  99.3 | total: avg  -280.6 real pctile  99.3 || 2024-26 mean avg -0.112 pctile  97.2; total avg   -85.2 pctile  97.2
+  bm_samemonth         n~ 1828 mean R: avg -0.125 (5-95%: -0.185..-0.068) real pctile  98.7 | total: avg  -229.0 real pctile  98.3 || 2024-26 mean avg -0.100 pctile  96.7; total avg   -82.7 pctile  96.7
+  d_randlevel          n~ 2125 mean R: avg -0.219 (5-95%: -0.265..-0.171) real pctile 100.0 | total: avg  -465.7 real pctile 100.0 || 2024-26 mean avg -0.150 pctile 100.0; total avg  -132.2 pctile 100.0
+  d2_randlevel_Pstop   n~ 2050 mean R: avg -0.201 (5-95%: -0.275..-0.123) real pctile 100.0 | total: avg  -412.1 real pctile 100.0 || 2024-26 mean avg -0.160 pctile  98.3; total avg  -146.2 pctile  98.3
+  c_break_yday_high    n= 1951 mean R -0.065 total  -126.2 | 2024-26 n=910 mean -0.010 total    -9.4
+
+== BTCUSDT ==   REAL: n=533 mean net -0.066R total -35.0R | 2024-26: n=227 mean -0.032R total -7.2R
+  a_sameday            n~  504 mean R: avg +0.264 (5-95%: +0.187..+0.339) real pctile   0.0 | total: avg  +133.1 real pctile   0.0 || 2024-26 mean avg +0.210 pctile   0.0; total avg   +46.1 pctile   0.0
+  b_anyday             n~  479 mean R: avg -0.194 (5-95%: -0.314..-0.055) real pctile  93.2 | total: avg   -93.3 real pctile  92.0 || 2024-26 mean avg -0.179 pctile  89.3; total avg   -34.2 pctile  89.0
+  bm_samemonth         n~  489 mean R: avg -0.184 (5-95%: -0.290..-0.074) real pctile  96.0 | total: avg   -90.1 real pctile  95.2 || 2024-26 mean avg -0.205 pctile  94.8; total avg   -44.4 pctile  94.5
+  d_randlevel          n~  526 mean R: avg -0.225 (5-95%: -0.335..-0.105) real pctile  98.3 | total: avg  -118.7 real pctile  98.2 || 2024-26 mean avg -0.194 pctile  93.3; total avg   -41.2 pctile  92.8
+  d2_randlevel_Pstop   n~  533 mean R: avg -0.251 (5-95%: -0.381..-0.101) real pctile  97.7 | total: avg  -134.0 real pctile  97.7 || 2024-26 mean avg -0.231 pctile  88.3; total avg   -52.0 pctile  88.3
+  c_break_yday_high    n=  515 mean R -0.118 total   -60.8 | 2024-26 n=222 mean -0.107 total   -23.7
+
+== ETHUSDT ==   REAL: n=518 mean net -0.091R total -46.9R | 2024-26: n=223 mean +0.083R total +18.5R
+  a_sameday            n~  484 mean R: avg +0.290 (5-95%: +0.209..+0.371) real pctile   0.0 | total: avg  +140.1 real pctile   0.0 || 2024-26 mean avg +0.505 pctile   0.0; total avg  +104.3 pctile   0.0
+  b_anyday             n~  473 mean R: avg -0.159 (5-95%: -0.283..-0.033) real pctile  82.0 | total: avg   -75.7 real pctile  77.8 || 2024-26 mean avg -0.073 pctile  90.5; total avg   -14.3 pctile  91.8
+  bm_samemonth         n~  476 mean R: avg -0.138 (5-95%: -0.243..-0.033) real pctile  75.7 | total: avg   -65.8 real pctile  71.8 || 2024-26 mean avg -0.038 pctile  86.2; total avg    -8.0 pctile  88.8
+  d_randlevel          n~  536 mean R: avg -0.197 (5-95%: -0.288..-0.088) real pctile  94.8 | total: avg  -106.1 real pctile  94.8 || 2024-26 mean avg -0.061 pctile  93.5; total avg   -13.7 pctile  94.2
+  d2_randlevel_Pstop   n~  540 mean R: avg -0.274 (5-95%: -0.395..-0.116) real pctile  96.7 | total: avg  -148.0 real pctile  96.7 || 2024-26 mean avg -0.093 pctile  86.2; total avg   -21.6 pctile  86.3
+  c_break_yday_high    n=  523 mean R -0.137 total   -71.4 | 2024-26 n=230 mean +0.104 total   +24.0
+
+== SOLUSDT ==   REAL: n=398 mean net +0.105R total +41.7R | 2024-26: n=210 mean +0.060R total +12.7R
+  a_sameday            n~  381 mean R: avg +0.405 (5-95%: +0.310..+0.505) real pctile   0.0 | total: avg  +154.0 real pctile   0.0 || 2024-26 mean avg +0.409 pctile   0.0; total avg   +81.9 pctile   0.0
+  b_anyday             n~  418 mean R: avg -0.113 (5-95%: -0.239..+0.026) real pctile  99.0 | total: avg   -47.6 real pctile  98.8 || 2024-26 mean avg -0.110 pctile  94.0; total avg   -20.8 pctile  94.7
+  bm_samemonth         n~  403 mean R: avg -0.063 (5-95%: -0.181..+0.059) real pctile  98.5 | total: avg   -25.8 real pctile  98.7 || 2024-26 mean avg -0.099 pctile  94.0; total avg   -20.9 pctile  93.8
+  d_randlevel          n~  500 mean R: avg -0.168 (5-95%: -0.261..-0.075) real pctile 100.0 | total: avg   -84.2 real pctile 100.0 || 2024-26 mean avg -0.152 pctile  99.5; total avg   -34.3 pctile  99.5
+  d2_randlevel_Pstop   n~  448 mean R: avg -0.016 (5-95%: -0.198..+0.173) real pctile  84.8 | total: avg    -7.8 real pctile  82.2 || 2024-26 mean avg -0.110 pctile  92.7; total avg   -25.5 pctile  91.7
+  c_break_yday_high    n=  427 mean R +0.071 total   +30.2 | 2024-26 n=226 mean +0.046 total   +10.4
+
+== XRPUSDT ==   REAL: n=487 mean net -0.114R total -55.7R | 2024-26: n=217 mean -0.117R total -25.3R
+  a_sameday            n~  454 mean R: avg +0.260 (5-95%: +0.182..+0.333) real pctile   0.0 | total: avg  +117.8 real pctile   0.0 || 2024-26 mean avg +0.279 pctile   0.0; total avg   +56.5 pctile   0.0
+  b_anyday             n~  474 mean R: avg -0.134 (5-95%: -0.258..+0.006) real pctile  62.8 | total: avg   -64.0 real pctile  60.2 || 2024-26 mean avg -0.083 pctile  39.2; total avg   -16.0 pctile  34.2
+  bm_samemonth         n~  461 mean R: avg -0.102 (5-95%: -0.203..+0.003) real pctile  42.3 | total: avg   -47.4 real pctile  38.3 || 2024-26 mean avg -0.045 pctile  25.2; total avg    -9.4 pctile  22.7
+  d_randlevel          n~  564 mean R: avg -0.277 (5-95%: -0.356..-0.185) real pctile  99.5 | total: avg  -156.8 real pctile  99.5 || 2024-26 mean avg -0.189 pctile  82.7; total avg   -43.1 pctile  83.2
+  d2_randlevel_Pstop   n~  530 mean R: avg -0.230 (5-95%: -0.348..-0.082) real pctile  91.8 | total: avg  -122.3 real pctile  92.7 || 2024-26 mean avg -0.204 pctile  81.7; total avg   -47.1 pctile  82.5
+  c_break_yday_high    n=  486 mean R -0.050 total   -24.1 | 2024-26 n=232 mean -0.087 total   -20.2

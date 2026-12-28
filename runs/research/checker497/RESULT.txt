@@ -1,0 +1,82 @@
+CHECKER 497 - 'pivot R1 breakout' with the RUN exit (BTC ETH SOL XRP, 15m, 2020 - Nov 2026)   28 Dec 2026
+=====================================================================================================
+VERDICT: WEAK.
+It is NOT drift and NOT luck in the pick: the rule beats random longs with the same exit and stops (99.8th percentile on the
+four coins, 99.3rd on six unseen coins). But what it has is the ordinary "buy after a big up-move" momentum effect - nothing to
+do with the pivot - and that effect is about the size of the costs. Net money came from 2020-21 and from ~10-20 huge trades;
+since 2024 it is +0.10R a trade on the four coins (one-in-three chance that is nothing), flat on the unseen six, and the short
+mirror loses.
+For the owner: "The R1 breakout is a real but thin momentum effect, not a pivot edge - any close about half of yesterday's range
+above yesterday's close does the same - and after costs it has made no reliable money since 2024, so it is not worth a book as it stands."
+
+Own code (lib497.py + eng497.c). Reading used: first bar after the day's first whose close > R1; trail armed when a HIGH reaches
+entry+1R; stop checked before anything else in each bar; data cut at 30 Nov 2026 for all coins. Other readings (skip the day if
+bar 0 is above, cross only, arm on close, only swings newer than entry) move the result by <0.015R (s1_out.txt).
+
+1. REPRODUCTION (owner: 1,960 trades, 28% won, +0.41R gross, +0.26R net, +385/+121, t 1.9)
+   Mine: 1,988 trades, 27.1% won, +0.386R gross, +0.233R net, total +463R; to 2023 +367R, 2024-26 +96R; month t 1.74.  REPRODUCED.
+   By coin net: BTC +0.236 (553), ETH +0.288 (515), SOL +0.091 (434), XRP +0.299 (486)   [owner +0.26 +0.31 +0.11 +0.35]
+   By year (net R/trade, total): 2020 +1.33 +272 | 2021 +0.46 +118 | 2022 -0.28 -82 | 2023 +0.19 +59 | 2024 +0.19 +60 | 2025 -0.04 -14 | 2026 +0.18 +51
+   2020 alone is 59% of the total. Every exit is a stop (the 30-day limit never fires); median hold 28 hours.
+   2:1 target: 2,265 trades, 35.1% hit, +0.05R gross, -0.06R net (owner 2,418 / 30.3% / +0.07 / -0.05): same conclusion, count differs.
+   In plain % of position (equal money per trade, not equal risk): +0.37%/trade whole period, but 2024-26 is -0.03%/trade (-26% summed).
+   The +96R of 2024-26 exists only under R-sizing, i.e. it comes from trades with very tight stops.
+
+2. THE CONTROL (600 random portfolios each; percentile = share of random portfolios the real result beats; net R/trade)
+   Pooled 4 coins                        control avg (5-95%)        real +0.233 pctile | 2024-26: control avg, real +0.104 pctile
+   (b) random bar, any day               +0.035 (-0.05..+0.13)      99.8              | -0.064   99.5
+   (b') random bar, same month           +0.054 (-0.02..+0.13)      100               | -0.052   99.5
+   (d) random level, real stop sizes     +0.027 (-0.03..+0.11)      100               | -0.076   99.8
+   (d') random level, stop at the pivot  -0.008 (-0.09..+0.09)      100               | -0.037   91.3
+   (c) first close above yesterday HIGH  +0.149 (2,094 trades, +311R)                  | +0.018 (+17R)   <- one run, not random
+   (a) random bar on the SAME DAYS       +0.627 (+0.57..+0.68)      0                 | +0.493   0
+   (a) is not a fair control: it knows the day will close a bar above R1, so entries earlier that day are buying before a known rise.
+       It shows only that the signal day matters, not the bar. Ignore it for the verdict.
+   So the earlier lesson does NOT apply here: with these stops a random long with this trail makes ~+0.03R net (about +67R on the same
+   number of trades, vs +463R). The R1 result is not the coins' rise.
+   Per coin vs (b) whole / 2024-26 percentile: BTC 98 / 87, ETH 100 / 95, SOL 88 / 88, XRP 85 / 87.   vs (b'): BTC 97/81, ETH 100/95, SOL 87/89, XRP 95/92.
+   No single coin is beyond doubt on its own; pooled it is.
+
+3. MIRROR SHORT (first close below S1, stop at P, trail on 4h swing highs)
+   4 coins: 1,936 trades, 27.4% won, -0.050R net, total -96R (2024-26: -0.001R, -1R). By coin BTC -0.07, ETH -0.09, SOL +0.10, XRP -0.11.
+   Unseen 6: 2,932 trades, -0.028R, -82R (2024-26 -0.018R).
+   Random shorts: -0.152R (4 coins), -0.135R (unseen); the mirror beats 99.3% / 99.8% of them. So the breakout effect exists on the
+   short side too (about +0.10R better than random) but it does NOT make money where drift does not help. Costs eat it.
+
+4. UNSEEN COINS (ADA AVAX BNB DOGE LINK LTC), same rule, long
+   Pooled: 2,899 trades, 27.6% won, +0.130R net, +378R; to 2023 +375R, 2024-26 +3.5R (+0.003R/trade).
+   Random long (b): -0.025R; real at the 99.3rd percentile (2024-26: control -0.115, real 97.5th). (b') 100 / 97.8.
+   Each (net R, pctile vs b):  ADA +0.259 (99.7) | AVAX -0.024 (60) | BNB +0.181 (81) | DOGE +0.345 (82) | LINK +0.122 (99) | LTC -0.084 (90)
+   2024-26 each: ADA -0.03, AVAX -0.09, BNB +0.04, DOGE +0.29, LINK -0.00, LTC -0.18  -> only DOGE made money.
+   Holds against the control; does not hold as a money-maker after 2023.
+
+5. CONCENTRATION (4 coins, 1,988 trades, +463R)
+   Without best 5: +201R (+0.10R). Without best 10: +24R (+0.01R). Without best 20: -177R. Best trade +76R (XRP Nov 2020); top 1% = +624R.
+   Median trade -1.08R. Months positive 48% (40 of 83), median month -1.5R; without the best 3 months +137R.
+   Longest losing run 58 trades; 6 losing months in a row; worst drawdown -133R.
+   Bootstrap by month: total 5-95% +43..+908R, chance <=0 3.4%.  2024-26 total (+96R): -196..+429R, chance <=0 33%.
+   EXCESS over random long (b): +397R, 5-95% +40..+760R, chance <=0 3.6%; 2024-26 excess +148R, chance <=0 15%.
+   Excess by year: 2020 +183, 2021 +57, 2022 -8, 2023 +17, 2024 +33, 2025 +12, 2026 +103.
+   All 10 coins: total +841R, chance <=0 4.1%; excess +848R, chance <=0 1.3%; 2024-26 excess +292R, chance <=0 9%;
+   but 10-coin total without the best 20 trades (of 4,887) is -1R.
+
+6. IS IT THE WIDE STOP?  No.
+   The stop is always the pivot (100% of signals), on average 2.44% away (median 2.2%); unseen coins 2.76%.
+   Same entry bars, 4 coins:        0.5x stop (1.2%): +0.316R, +751R  | 1x: +0.233R, +463R | 2x (5.2%): +0.192R, +252R
+   Random longs at the same widths:            -0.053R             |     +0.033R        |            +0.069R
+   So any long with this stop and trail does NOT do as well; the entry carries it and the width hardly matters (tighter is better in R).
+   And is it R1? No. R1 is simply yesterday's close + about 0.5 x yesterday's range (10-90%: 0.37..0.61). First close above
+   "yesterday's close + k x range", same stop/exit, 4 coins: k 0.2 +0.08R | 0.4 +0.13 | 0.5 +0.24 | 0.6 +0.29 | 0.8 +0.27 | 1.0 +0.29
+   (2024-26: -0.00, +0.03, +0.12, +0.11, +0.14, +0.18).  Unseen: 0.5 +0.09 | 0.6 +0.11 | 0.8 +0.15 | 1.0 +0.10 (2024-26 all -0.04..+0.05).
+   A smooth rise with the size of the up-move: generic momentum after a strong day, with R1 one arbitrary point on the curve.
+   By stop size (4 coins): the 78 trades with stops under 0.75% make +169R of the +463R. Risking 1% of the pot on a 0.5% stop means a
+   position of twice the pot - check the account can actually take those before counting them.
+
+7. ONE LINE
+   WEAK - beats the random-long control clearly (seen and unseen, and relative to random on the short side), so it is not drift;
+   but it is generic breakout momentum worth roughly the cost of trading, the profit is 2020-21 plus a handful of giant trades,
+   2024-26 is +0.10R (4 coins) / 0.00R (unseen) / negative (shorts) and negative in plain % terms.
+
+Files: s1_repro.py/s1_out.txt (reproduction), s2_controls.py + s2_{main,unseen}_{long,short}.txt (controls, 600 portfolios),
+s3_levels_stops.py/s3_out.txt (level grid, stop widths), s4_conc_boot.py/s4_out.txt (concentration, bootstrap), s5_stopbuckets.txt,
+trades_*.csv, ctl_*.npz. Each script runs in under 5 minutes.

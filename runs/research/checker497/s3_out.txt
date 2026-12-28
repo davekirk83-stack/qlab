@@ -1,0 +1,68 @@
+
+===== MAIN long =====
+R1 (the rule)             n= 1988 win=27.1% net=+0.233R tot= +463.3R | 2024-26 n= 929 net=+0.104R tot=  +96.5R | stop%=2.44 net%/trade=+0.372 tot%=   +739
+  (R1 sits at yesterday close + k x range with k median 0.49, 10-90% 0.37..0.61)
+yesterday high            n= 2094 win=26.0% net=+0.149R tot= +311.3R | 2024-26 n= 950 net=+0.018R tot=  +17.0R | stop%=2.43 net%/trade=+0.299 tot%=   +626
+prev close + 0.0 x range  n= 5005 win=14.1% net=-0.240R tot=-1199.3R | 2024-26 n=2124 net=-0.332R tot= -705.1R | stop%=1.08 net%/trade=-0.102 tot%=   -510
+prev close + 0.1 x range  n= 4274 win=15.3% net=-0.108R tot= -460.4R | 2024-26 n=1870 net=-0.301R tot= -563.0R | stop%=1.23 net%/trade=-0.024 tot%=   -101
+prev close + 0.2 x range  n= 3584 win=17.1% net=+0.075R tot= +269.1R | 2024-26 n=1588 net=-0.004R tot=   -5.8R | stop%=1.44 net%/trade=+0.009 tot%=    +34
+prev close + 0.3 x range  n= 3083 win=18.9% net=+0.065R tot= +199.3R | 2024-26 n=1398 net=-0.033R tot=  -45.9R | stop%=1.69 net%/trade=+0.018 tot%=    +57
+prev close + 0.4 x range  n= 2582 win=22.6% net=+0.130R tot= +335.9R | 2024-26 n=1192 net=+0.033R tot=  +39.2R | stop%=1.97 net%/trade=+0.179 tot%=   +462
+prev close + 0.5 x range  n= 2079 win=26.0% net=+0.243R tot= +506.2R | 2024-26 n= 963 net=+0.119R tot= +115.0R | stop%=2.30 net%/trade=+0.327 tot%=   +680
+prev close + 0.6 x range  n= 1687 win=28.9% net=+0.290R tot= +489.4R | 2024-26 n= 791 net=+0.110R tot=  +87.2R | stop%=2.59 net%/trade=+0.513 tot%=   +866
+prev close + 0.8 x range  n= 1141 win=31.6% net=+0.273R tot= +311.3R | 2024-26 n= 560 net=+0.137R tot=  +77.0R | stop%=3.02 net%/trade=+0.511 tot%=   +583
+prev close + 1.0 x range  n=  798 win=34.8% net=+0.292R tot= +233.3R | 2024-26 n= 406 net=+0.180R tot=  +73.0R | stop%=3.30 net%/trade=+0.893 tot%=   +712
+-- stop width: same entry bars (all signals passing the 0.3-6% filter at 1x), one trade at a time --
+stop x0.5  n= 2377 win=18.4% net=+0.316R tot= +750.8R | 2024-26 n=1115 net=+0.136R tot= +151.5R | stop%=1.23 net%/trade=+0.271 tot%=   +645 || random-long same width: net -0.053R, +0.001%/trade; real beats 100% (R) 100% (%)
+stop x1.0  n= 1988 win=27.1% net=+0.233R tot= +463.3R | 2024-26 n= 929 net=+0.104R tot=  +96.5R | stop%=2.44 net%/trade=+0.372 tot%=   +739 || random-long same width: net +0.033R, +0.170%/trade; real beats 100% (R) 97% (%)
+stop x2.0  n= 1311 win=38.5% net=+0.192R tot= +252.2R | 2024-26 n= 569 net=+0.170R tot=  +96.9R | stop%=5.17 net%/trade=+0.691 tot%=   +906 || random-long same width: net +0.069R, +0.432%/trade; real beats 99% (R) 95% (%)
+
+===== UNSEEN long =====
+R1 (the rule)             n= 2899 win=27.6% net=+0.130R tot= +378.1R | 2024-26 n=1354 net=+0.003R tot=   +3.5R | stop%=2.76 net%/trade=+0.389 tot%=  +1127
+  (R1 sits at yesterday close + k x range with k median 0.49, 10-90% 0.37..0.62)
+yesterday high            n= 3160 win=25.3% net=+0.041R tot= +130.5R | 2024-26 n=1432 net=-0.028R tot=  -40.5R | stop%=2.69 net%/trade=+0.198 tot%=   +627
+prev close + 0.0 x range  n= 8153 win=13.9% net=-0.212R tot=-1724.7R | 2024-26 n=3521 net=-0.469R tot=-1652.7R | stop%=1.15 net%/trade=-0.142 tot%=  -1155
+prev close + 0.1 x range  n= 6921 win=14.8% net=-0.105R tot= -723.7R | 2024-26 n=3021 net=-0.336R tot=-1015.8R | stop%=1.34 net%/trade=-0.064 tot%=   -441
+prev close + 0.2 x range  n= 5644 win=16.7% net=-0.112R tot= -634.5R | 2024-26 n=2511 net=-0.180R tot= -452.4R | stop%=1.56 net%/trade=-0.008 tot%=    -43
+prev close + 0.3 x range  n= 4663 win=19.2% net=+0.022R tot= +101.4R | 2024-26 n=2122 net=-0.104R tot= -221.0R | stop%=1.82 net%/trade=+0.215 tot%=  +1005
+prev close + 0.4 x range  n= 3843 win=22.8% net=+0.052R tot= +200.7R | 2024-26 n=1765 net=-0.035R tot=  -61.0R | stop%=2.17 net%/trade=+0.310 tot%=  +1190
+prev close + 0.5 x range  n= 3065 win=25.8% net=+0.085R tot= +260.3R | 2024-26 n=1452 net=-0.035R tot=  -50.2R | stop%=2.59 net%/trade=+0.261 tot%=   +800
+prev close + 0.6 x range  n= 2455 win=28.1% net=+0.105R tot= +259.0R | 2024-26 n=1156 net=+0.024R tot=  +28.1R | stop%=2.94 net%/trade=+0.323 tot%=   +794
+prev close + 0.8 x range  n= 1600 win=31.7% net=+0.146R tot= +233.8R | 2024-26 n= 772 net=+0.046R tot=  +35.5R | stop%=3.43 net%/trade=+0.526 tot%=   +841
+prev close + 1.0 x range  n= 1040 win=33.7% net=+0.098R tot= +101.4R | 2024-26 n= 523 net=+0.034R tot=  +17.8R | stop%=3.79 net%/trade=+0.393 tot%=   +408
+-- stop width: same entry bars (all signals passing the 0.3-6% filter at 1x), one trade at a time --
+stop x0.5  n= 3573 win=17.2% net=+0.086R tot= +308.5R | 2024-26 n=1695 net=-0.117R tot= -197.5R | stop%=1.38 net%/trade=+0.139 tot%=   +498 || random-long same width: net -0.130R, -0.120%/trade; real beats 99% (R) 100% (%)
+stop x1.0  n= 2899 win=27.6% net=+0.130R tot= +378.1R | 2024-26 n=1354 net=+0.003R tot=   +3.5R | stop%=2.76 net%/trade=+0.389 tot%=  +1127 || random-long same width: net -0.021R, -0.008%/trade; real beats 99% (R) 100% (%)
+stop x2.0  n= 2009 win=39.3% net=+0.069R tot= +139.4R | 2024-26 n= 910 net=-0.008R tot=   -7.0R | stop%=5.77 net%/trade=+0.602 tot%=  +1210 || random-long same width: net +0.021R, +0.191%/trade; real beats 89% (R) 100% (%)
+
+===== MAIN short =====
+R1 (the rule)             n= 1936 win=27.4% net=-0.050R tot=  -95.9R | 2024-26 n= 877 net=-0.001R tot=   -1.3R | stop%=2.51 net%/trade=-0.203 tot%=   -392
+  (R1 sits at yesterday close + k x range with k median 0.51, 10-90% 0.39..0.63)
+yesterday high            n= 1951 win=27.0% net=-0.065R tot= -126.2R | 2024-26 n= 910 net=-0.010R tot=   -9.4R | stop%=2.49 net%/trade=-0.229 tot%=   -446
+prev close + 0.0 x range  n= 5125 win=13.6% net=-0.405R tot=-2076.7R | 2024-26 n=2141 net=-0.478R tot=-1022.7R | stop%=1.00 net%/trade=-0.339 tot%=  -1738
+prev close + 0.1 x range  n= 4354 win=15.6% net=-0.282R tot=-1227.0R | 2024-26 n=1783 net=-0.229R tot= -408.8R | stop%=1.18 net%/trade=-0.346 tot%=  -1506
+prev close + 0.2 x range  n= 3604 win=17.6% net=-0.231R tot= -831.0R | 2024-26 n=1506 net=-0.198R tot= -298.9R | stop%=1.37 net%/trade=-0.301 tot%=  -1083
+prev close + 0.3 x range  n= 3049 win=20.6% net=-0.195R tot= -594.2R | 2024-26 n=1307 net=-0.165R tot= -215.1R | stop%=1.59 net%/trade=-0.212 tot%=   -645
+prev close + 0.4 x range  n= 2629 win=22.6% net=-0.139R tot= -365.1R | 2024-26 n=1141 net=-0.059R tot=  -67.0R | stop%=1.90 net%/trade=-0.251 tot%=   -661
+prev close + 0.5 x range  n= 2100 win=25.2% net=-0.064R tot= -133.4R | 2024-26 n= 930 net=-0.024R tot=  -22.3R | stop%=2.28 net%/trade=-0.232 tot%=   -487
+prev close + 0.6 x range  n= 1696 win=27.5% net=-0.050R tot=  -84.0R | 2024-26 n= 779 net=-0.055R tot=  -42.8R | stop%=2.60 net%/trade=-0.181 tot%=   -307
+prev close + 0.8 x range  n= 1116 win=31.7% net=-0.024R tot=  -26.7R | 2024-26 n= 544 net=-0.037R tot=  -20.2R | stop%=3.07 net%/trade=-0.037 tot%=    -42
+prev close + 1.0 x range  n=  759 win=34.5% net=+0.006R tot=   +4.7R | 2024-26 n= 370 net=+0.051R tot=  +19.1R | stop%=3.42 net%/trade=+0.102 tot%=    +77
+-- stop width: same entry bars (all signals passing the 0.3-6% filter at 1x), one trade at a time --
+stop x0.5  n= 2327 win=18.4% net=-0.035R tot=  -80.3R | 2024-26 n=1062 net=+0.026R tot=  +27.9R | stop%=1.26 net%/trade=-0.084 tot%=   -195 || random-long same width: net -0.273R, -0.271%/trade; real beats 100% (R) 100% (%)
+stop x1.0  n= 1936 win=27.4% net=-0.050R tot=  -95.9R | 2024-26 n= 877 net=-0.001R tot=   -1.3R | stop%=2.51 net%/trade=-0.203 tot%=   -392 || random-long same width: net -0.157R, -0.340%/trade; real beats 99% (R) 93% (%)
+stop x2.0  n= 1299 win=40.0% net=-0.035R tot=  -45.8R | 2024-26 n= 596 net=+0.008R tot=   +4.5R | stop%=5.23 net%/trade=-0.250 tot%=   -325 || random-long same width: net -0.124R, -0.582%/trade; real beats 99% (R) 99% (%)
+
+===== UNSEEN short =====
+R1 (the rule)             n= 2932 win=28.9% net=-0.028R tot=  -82.2R | 2024-26 n=1365 net=-0.018R tot=  -25.0R | stop%=2.80 net%/trade=-0.195 tot%=   -570
+  (R1 sits at yesterday close + k x range with k median 0.51, 10-90% 0.38..0.63)
+yesterday high            n= 2962 win=29.0% net=-0.014R tot=  -40.7R | 2024-26 n=1411 net=-0.002R tot=   -2.8R | stop%=2.81 net%/trade=-0.210 tot%=   -621
+prev close + 0.0 x range  n= 8011 win=14.1% net=-0.334R tot=-2679.5R | 2024-26 n=3330 net=-0.302R tot=-1006.7R | stop%=1.11 net%/trade=-0.343 tot%=  -2749
+prev close + 0.1 x range  n= 6899 win=15.1% net=-0.269R tot=-1853.5R | 2024-26 n=2844 net=-0.180R tot= -513.2R | stop%=1.30 net%/trade=-0.365 tot%=  -2520
+prev close + 0.2 x range  n= 5623 win=16.6% net=-0.232R tot=-1302.3R | 2024-26 n=2405 net=-0.185R tot= -445.5R | stop%=1.54 net%/trade=-0.340 tot%=  -1909
+prev close + 0.3 x range  n= 4710 win=19.7% net=-0.136R tot= -641.3R | 2024-26 n=2067 net=-0.165R tot= -341.9R | stop%=1.79 net%/trade=-0.246 tot%=  -1161
+prev close + 0.4 x range  n= 3971 win=23.4% net=-0.090R tot= -357.4R | 2024-26 n=1772 net=-0.087R tot= -154.0R | stop%=2.15 net%/trade=-0.228 tot%=   -907
+prev close + 0.5 x range  n= 3155 win=26.4% net=-0.047R tot= -148.6R | 2024-26 n=1426 net=-0.014R tot=  -19.4R | stop%=2.59 net%/trade=-0.262 tot%=   -828
+prev close + 0.6 x range  n= 2503 win=29.6% net=-0.036R tot=  -90.4R | 2024-26 n=1172 net=-0.039R tot=  -45.8R | stop%=2.90 net%/trade=-0.200 tot%=   -501
+prev close + 0.8 x range  n= 1589 win=33.5% net=-0.021R tot=  -33.3R | 2024-26 n= 783 net=-0.040R tot=  -31.3R | stop%=3.44 net%/trade=-0.190 tot%=   -303
+prev close + 1.0 x range  n= 1016 win=37.6% net=-0.017R tot=  -17.6R | 2024-26 n= 528 net=-0.059R tot=  -31.2R | stop%=3.81 net%/trade=-0.099 tot%=   -101
