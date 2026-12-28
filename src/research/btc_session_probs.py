@@ -35,7 +35,7 @@ def trade(levels, a, z, exit_next=False):
     return pd.Series(out)
 def rep(nm, r):
     if len(r) < 20: print(f" {nm}: n{len(r)}"); return
-    h1, h2 = r[r.index < "2024"], r[r.index >= "2024"]; u = up.reindex(r.index)
+    h1, h2 = r[r.index < "2024"], r[r.index >= "2024"]; u = up.reindex(r.index).astype(bool).values
     print(f" {nm:44s} n{len(r):4d} net {r.mean() * 100:+.3f}% t {r.mean() / r.std() * len(r) ** .5:+.1f} win {pc(r > 0)} | halves {h1.mean() * 100:+.3f}/{h2.mean() * 100:+.3f} | above 50-day {r[u].mean() * 100:+.3f} (n{int(u.sum())}) below {r[~u].mean() * 100:+.3f}")
 print("T  trades")
 rep("T1 bid under Asia low, out 13:00", trade(A.l, 8, 13)); rep("T2 bid under Asia low, out 21:00", trade(A.l, 8, 21))
