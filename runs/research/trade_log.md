@@ -263,3 +263,17 @@ Today's lesson: the US-open window cut both ways today — score's 14:40 long ke
 ## 2026-12-25 (Fri, Christmas — markets closed)
 - No live or demo trades closed today (trade_excursions: 0 trades since 25 Dec).
 - Account: runner pot £402.84, all books −£96.09 (us_close 20:40), entries on. Ledgers: book_eq −£67.66 + daily −£41.62 = −£109.28, gap £13.19 — the usual ≈£5.4 closed-trade gap plus open profit on the three SANTA longs (DAX, FTSE, US500). ignition, wvb, TPS still paused; nothing newly paused. Weekly report was sent Thu 24 Dec.
+
+## 2026-12-28 (Mon)
+- LIVE coil NQ short | 05:35 Asia | +37.8 / +£0.38 (IG trail stop, 94 min) | best +62.4, kept 61% | 2h after: +18.1 more in the short's favour.
+- LIVE coil NQ short | 12:05 EU midday | −50.0 / −£0.50 (IG stop, 50 min) | best +20.5 (41% of loss) → not a winner turned loser | 2h after: −22.6 (price kept rising) → loss was real.
+- LIVE coil NQ long | 15:15 US morning | −50.9 / −£0.51 (IG stop in 3.8 min, entry bar) | best +11.2 → straight to stop | 2h after: +14.0 in the long's favour → stopped on the dip before a rise.
+- LIVE score NQ long | 14:55 US open | +67.5 / +£0.68 (IG stop, trailed, 25 min) | best +108.3, kept 62% | 2h after: −7.3 → exit well timed.
+- DEMO ignition NQ short 06:50 | +98.8 / +£16.80 (IG limit, 5 bars) — best demo trade in weeks (ignition is off live since 28 Nov, doc 285; not in trade_excursions output, read from trades.csv).
+- DEMO coil x3: S 05:35 +£0.32 (kept 54%); L 15:15 −£0.50 (straight to stop in 3.9 min, mirrors live; +17 in its favour after); L 18:35 +£0.20 (kept 42%; +52 more after). Net +£0.02.
+- DEMO range x7: USDJPY S 01:30 −£1.51 (best +13.0 vs loss 9.4 → winner turned loser); NQ S 14:00 +£3.17; US500 L 14:30 +£0.53; FTSE S 14:30 −£1.41 (never meaningfully up); NQ S 15:15 +£1.80; GBPUSD L 17:30 +£0.27; US500 S 18:30 −£0.35 (best +9.1 vs loss 2.6 → small winner turned loser). Net +£2.50; winners kept 93% of their peaks.
+- DEMO score x3 NQ longs (14:50, 19:15, 20:05): +£0.26, +£0.22, +£0.08 — kept 41% of peaks on average; price ran another 40–73 points after each stop.
+- Account: IG balance £395.87 (book_eq pot.acc); runner pot £403.50, all books −£95.18 (us_close 20:40). Ledgers: book_eq −£67.61 + daily −£41.62 = −£109.23, gap £14.05 — the usual ≈£5.4 closed-trade gap plus open profit on the four open daily positions (SANTA DAX, FTSE, US500; CON US500), not yet in any ledger. ignition and wvb paused (manual / drift); TPS live n4 −£9.26/trade, not paused; nothing newly paused. Entries on.
+- Live today +£0.05 on 4 (coil −£0.63 on 3, score +£0.68 on 1); demo +£19.88 on 14. No live winners turned losers.
+
+Today's lesson: coil's 15:15 long was stopped inside 4 minutes on both live and demo and then went its way, while score's 14:55 long caught 108 points — the 14:30–15:30 window again hurts coil and helps score, so the no-entry window test should be engine by engine (coil first). Demo score's trailing stop kept well under half of three rising-market longs.
