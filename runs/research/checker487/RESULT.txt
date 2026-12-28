@@ -1,0 +1,116 @@
+CHECKER 487 - BTC "pays more after negative funding"                       (independent re-computation, own code, 28 Dec 2026)
+
+VERDICT: WEAK.  The numbers reproduce exactly and there is no look-ahead, but the edge rests on a handful of episodes,
+is not statistically distinguishable from zero in 2023-26, has lost its 30-day leg since 2023 and is not shared by ETH.
+Fit to paper-track as a small tilt; not strong enough to use as an entry gate on the crypto paper books.
+
+Plain English for the owner: When Bitcoin's funding has averaged negative for a week, the following days have been better
+than average in both halves of the record, and it is not just "buy after a fall" - but nearly all the profit came from three
+or four spells (March-April 2020, November 2020, July 2021; and spring 2026 in the recent period), the recent-period gain could
+be luck (roughly a 1-in-5 chance at 7 days), and Ethereum does not show it. Worth watching on paper, not worth trading on yet.
+
+All returns are log returns. "Sum log" = simple sum of daily log returns (this is what the claimed +74% / +32% are).
+
+1. REPRODUCTION AND LOOK-AHEAD
+   Signal = mean of the 21 funding stamps from D-6 00:00 to D 16:00 UTC < 0, acted on at the close of D (24:00).
+                       days  signal   next 1d sig/all    next 7d sig/all    next 30d sig/all    book net (0.09%/switch)
+   2020-22  mine       1089   118     +0.66% / +0.07%    +3.50% / +0.46%    +13.37% / +2.26%    +74.3%  t 1.79  (34 switches)
+            claimed                   +0.66% / +0.08%    +3.50% / +0.52%    +13.4%  / +2.4%     +74%
+   2023-26  mine       1430   122     +0.28% / +0.09%    +1.21% / +0.54%    +0.86%  / +1.92%    +31.6%  t 1.42  (26 switches)
+            claimed                   +0.28% / +0.09%    +1.21% / +0.54%    +0.9%   / +1.9%     +32%    t 1.4
+   REPRODUCED. Signal-day figures match to the digit; the 2020-22 all-days figures differ slightly (0.46 v 0.52 at 7d)
+   because I drop the first six days of January 2020, which have no full funding window. Immaterial.
+   Look-ahead: NONE. The last stamp used is D 16:00, settled 8 hours before the close it is acted on. (After getting my own
+   numbers I read the original: it averages calendar-day stamps then rolls 7 days - the same thing.) Including the stamp
+   AT the close (D+1 00:00) would have flattered it: 1d +0.74% / +0.38%, books +82.8% / +42.8%.
+   Signal lagged one extra day:  2020-22: 1d +0.51%, 7d +3.01%, 30d +13.37%, book +57.3% (t 1.44)
+                                 2023-26: 1d +0.24%, 7d +0.95%, 30d +0.75%,  book +27.3% (t 1.20)
+   So it survives a day's delay with roughly 15-25% of the edge lost.
+   Compounded (not summed) the books are +110% and +37%.
+
+2. REAL OR A FEW EPISODES?
+   Episodes (runs of consecutive signal days): 17 in 2020-22, 13 in 2023-26. Merging runs less than a week apart: 12 and 11.
+   2020-22 gross book +77.3%: winners 11/17. Top episode (20-30 Jul 2021) +33.1% = 43%; top 3 (Jul 2021, 13-25 Mar 2020,
+     28 Mar-7 Apr 2020) = 89%; without them +8.8%. On merged episodes the top 3 (Mar-Apr 2020 +35.5%, Jun-Jul 2021 +34.6%,
+     Nov 2020 +12.4%) are 107% of the total - everything else nets to -5.2%.
+     FTX (10-22 Nov 2022) LOST 5.8%. All of 2022 lost: 42 signal days, 9 episodes, book -11.0%.
+   2023-26 gross book +33.9%: winners 9/13. Top 3 (Apr-May 2025 +8.0%, Sep 2024 +7.9%, Mar 2026 +7.8%) = 70%; without them +10.1%.
+     Merged: Feb-Apr 2026 +17.4% is 51% alone, top 3 = 98%, the rest nets to +0.6%.
+     77 of the 122 recent signal days are in 2026 (6 episodes); 2023 had 6 signal days, 2024 had 20, 2025 had 19.
+   By year, book gross: 2020 +53.7%, 2021 +34.6%, 2022 -11.0%, 2023 -1.7%, 2024 +8.9%, 2025 +10.6%, 2026 +16.2%.
+   t-statistics, signal v non-signal days, clustered by month (naive in brackets):
+     2020-22: 1d 1.92 (1.70), 7d 1.91 (3.41), 30d 2.30 (5.76)      episode-clustered: 1.98, 1.97, 2.02
+     2023-26: 1d 1.30 (0.91), 7d 0.76 (1.18), 30d -0.37 (-0.83)    episode-clustered: 1.41, 0.83, -0.31
+     full:    1d 2.17,        7d 1.90,        30d 1.53
+   Bootstrap, signal-minus-all, resampling whole months, 10,000 draws, 95% range (share of draws at or below zero):
+     2020-22: 1d +0.59%  [-0.12%, +1.11%]  (4.8%)      7d +3.03%  [-0.25%, +6.02%]  (3.6%)
+     2023-26: 1d +0.19%  [-0.14%, +0.45%]  (11.6%)     7d +0.68%  [-1.11%, +2.64%]  (21.8%)
+     full:    1d +0.38%  [+0.01%, +0.72%]  (2.1%)      7d +1.83%  [-0.04%, +3.79%]  (2.8%)
+   Resampling episodes instead gives the same picture (2023-26: 1d [-0.12%, +0.41%], 7d [-0.71%, +2.44%], 16% at or below zero).
+   Counting each merged episode once: 7d episode mean +3.93% v +0.46% (t 2.2) in 2020-22; +1.83% v +0.54% (t 0.9) in 2023-26.
+   Reading: borderline over the whole record, carried by 2020-21; 2023-26 alone is the right sign but not distinguishable from zero.
+
+3. IS IT JUST "BUY AFTER A BIG FALL"?  No.
+   Signal days are not big-fall days: BTC's own 7-day return on signal days averages -2.2% (2020-22) and +0.9% (2023-26);
+   only 17/118 and 7/122 signal days are among the equally many worst 7-day-return days. Funding goes negative after the fall, once
+   price has flattened (30-day own return on signal days: -12.5% in 2020-22, -0.9% in 2023-26).
+                                              2020-22  1d / 7d / 30d            2023-26  1d / 7d / 30d
+   funding signal                             +0.66% / +3.50% / +13.37%        +0.28% / +1.21% / +0.86%
+   control: worst 7-day-return days, same N   +0.54% / +1.35% / +0.96%         -0.02% / +1.09% / -1.28%
+   control with no hindsight (trailing 365d)  +0.08% / +0.74% / +0.98%         -0.01% / +0.66% / -1.51%
+   big fall AND funding negative              +0.73% / +7.47% / +12.49% (17)   -1.13% / -0.97% / -1.83% (7 days)
+   big fall, funding NOT negative             +0.51% / +0.32% / -0.98% (101)   +0.05% / +1.21% / -1.25% (115)
+   funding negative, NOT big fall             +0.64% / +2.83% / +13.52% (101)  +0.36% / +1.35% / +1.03% (115)
+   Book long while the control is on: +57.1% / -9.8% (hindsight version), +3.4% / -9.6% (no hindsight) v funding +74.3% / +31.6%.
+   Regression with both flags and own 7-day return (month-clustered): funding coefficient 2020-22 1d +0.67% (t 2.0), 7d +3.55% (t 2.1);
+   2023-26 1d +0.20% (t 1.3), 7d +0.77% (t 0.8). The control adds nothing reliable. Funding carries information the price fall does not -
+   in 2020-22 clearly, in 2023-26 only in sign. Within big-fall days funding-negative was far better in 2020-22 (March 2020) and
+   worse in 2023-26 (7 days only - no weight).
+
+4. ROBUSTNESS   (signal / all; month-clustered t; book net at 0.09% per switch)
+   BTC, threshold 0:        2020-22                                         2023-26
+     3d   1d +0.53% (1.4)  7d +3.41% (2.0)  30d +11.3%  book +63.6%    1d +0.28% (0.8)  7d +1.27% (0.9)  30d +2.5%  book +32.6%
+     7d   1d +0.66% (1.9)  7d +3.50% (1.9)  30d +13.4%  book +74.3%    1d +0.28% (1.3)  7d +1.21% (0.8)  30d +0.9%  book +31.6%
+     14d  1d +0.46% (1.5)  7d +4.00% (2.6)  30d +15.2%  book +50.5%    1d +0.27% (1.2)  7d +0.54% (0.0)  30d +0.9%  book +28.0%
+     30d  1d +0.74% (3.7)  7d +5.29% (3.9)  30d +19.6%  book +65.3%    1d +0.30% (1.3)  7d +1.38% (0.7)  30d +0.0%  book +28.7%
+     (30-day window = 3 episodes in 2020-22 and 2 in 2023-26; those t-values mean little.)
+   Stable across windows at 1 day; 2023-26 always positive at 1d (+0.27 to +0.30% v +0.09%) but never significant; the 30-day
+   outperformance of 2020-22 is absent in 2023-26 in every window.
+   BTC, threshold = below 10th percentile of the trailing 365 days (7d window): 2020-22 1d +0.52% v -0.12% (2021-22 only, first year
+   is warm-up), 7d +0.25% v -0.78%, book +45.1%; 2023-26 1d +0.32%, 7d +1.34%, book +49.5% (t 1.7) - but with one extra day's lag
+   these books fall to +20.5% and +20.3%. The relative threshold is no better and is more delay-sensitive.
+   ETH (present; same span): NOT the same.
+     7d, <0:  2020-22 1d +0.68% v +0.20% (t 1.0), 7d +0.86% v +1.38%, 30d -2.90% v +5.94%; book +86.6%, +46.2% lagged a day
+              2023-26 1d +0.18% v +0.02% (t 0.6), 7d +1.32% v +0.09% (t 1.2), 30d -0.36% v +0.09%; book +18.6%, +0.7% lagged a day
+     14d and 30d windows on ETH are flat to negative (30d: books -18.1% and +7.9%).
+   Other coins with funding files, 7d <0 (signal on far more often, 15-57% of days): LINK and ADA agree, SOL only since 2023,
+   XRP, LTC, DOGE, AVAX, BNB do not. No general "negative funding pays" effect across crypto.
+
+5. AS A FILTER ON A 7-DAY HOLD ENTERED DAILY   (0.18% round trip per entry)
+   Per trade, net:          all entries        signal entries     signal lagged 1d   non-signal entries
+     2020-22                +0.28%  hit 52%    +3.32%  hit 55%    +2.83%             -0.09%
+     2023-26                +0.36%  hit 50%    +1.03%  hit 58%    +0.77%             +0.29%
+     worst single trade     -63.6% / -32.3%    -12.9% / -11.6%
+   Book of overlapping 1/7 tranches (sum log; drawdown converted to a true percentage):
+                               total     a year   time in market   per day in market   worst drawdown   yearly return / drawdown
+     2020-22 always enter      +43.0%    +14.4%   100%             +0.040%             -79%             0.09
+             signal only       +55.9%    +18.8%   10.8%            +0.474%             -14%             1.20
+     2023-26 always enter      +90.1%    +23.0%   100%             +0.063%             -58%             0.27
+             signal only       +18.0%    +4.6%    8.5%             +0.148%             -11%             0.41
+             signal, lagged    +13.4%    +3.4%    8.5%             +0.109%             -12%             0.27
+     (plain buy and hold 2023-26: +127.9% sum log, drawdown -53%.)
+   Per day in the market the signal earned about 12 times the always-in rate in 2020-22 and 2.3 times in 2023-26, with a fifth
+   of the drawdown. But as an entry GATE it leaves the book out of the market 91% of the time: in 2023-26 it kept +18% and gave up
+   +72%. The non-signal days were not bad days in 2023-26 (+0.29% per trade v +0.36% overall), so gating does not avoid losses,
+   it just trades rarely. The recent per-day advantage is inside the noise (section 2).
+
+6. VERDICT: WEAK as a timing filter for the crypto paper books.
+   For: exact reproduction; no look-ahead; survives a one-day delay; right sign at 1 day in both periods for every window (3, 7, 14, 30 days);
+        genuinely different from "buy the dip"; low drawdown while on.
+   Against: 3 episodes are 89-107% of the 2020-22 profit and 70-98% of 2023-26; 2022 (9 episodes incl. FTX) lost 11%;
+        2023-26 ranges straddle zero at 1 and 7 days; 30-day effect gone since 2023; ETH and most other coins do not confirm;
+        only about 4 episodes a year, so paper evidence will accumulate slowly.
+   If used at all: paper only, BTC only, 7-day window, threshold 0, as a size tilt on days the book would trade anyway - not a gate.
+
+Files: common.py, s1_reproduce.py, s2_episodes.py, s3_control.py, s4_robust.py, s5_filter.py and the matching .out files
+(each script runs in seconds).

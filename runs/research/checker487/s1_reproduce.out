@@ -1,0 +1,22 @@
+funding stamps 7578 2020-01-01 00:00:00 2026-11-30 16:00:00 hours [0, 8, 16]
+stamps not on 8h grid: 0  dup: 0
+
+=== variant: incl (uses stamp AT the close, D+1 00:00)
+2020-22  days 1090 sig 116 (10.6%) | 1d sig +0.74% all +0.07% | 7d sig +3.75% all +0.47% | 30d sig +14.06% all +2.28% | book net sumlog +82.8% (compound +128.9%) gross +86.1% switches 36 t 1.84
+2023-26  days 1430 sig 118 (8.3%) | 1d sig +0.38% all +0.09% | 7d sig +1.46% all +0.54% | 30d sig +1.53% all +1.92% | book net sumlog +42.8% (compound +53.4%) gross +45.1% switches 26 t 1.89
+full     days 2520 sig 234 (9.3%) | 1d sig +0.56% all +0.08% | 7d sig +2.59% all +0.51% | 30d sig +7.74% all +2.07% | book net sumlog +125.6% (compound +251.2%) gross +131.2% switches 62 t 2.50
+
+=== variant: strict (last stamp D 16:00)
+2020-22  days 1089 sig 118 (10.8%) | 1d sig +0.66% all +0.07% | 7d sig +3.50% all +0.46% | 30d sig +13.37% all +2.26% | book net sumlog +74.3% (compound +110.2%) gross +77.3% switches 34 t 1.79
+2023-26  days 1430 sig 122 (8.5%) | 1d sig +0.28% all +0.09% | 7d sig +1.21% all +0.54% | 30d sig +0.86% all +1.92% | book net sumlog +31.6% (compound +37.2%) gross +33.9% switches 26 t 1.42
+full     days 2519 sig 240 (9.5%) | 1d sig +0.46% all +0.08% | 7d sig +2.34% all +0.50% | 30d sig +7.01% all +2.07% | book net sumlog +105.9% (compound +188.3%) gross +111.3% switches 60 t 2.25
+
+=== variant: strict + 1 extra day lag
+2020-22  days 1088 sig 118 (10.8%) | 1d sig +0.51% all +0.07% | 7d sig +3.01% all +0.46% | 30d sig +13.37% all +2.24% | book net sumlog +57.3% (compound +77.3%) gross +60.3% switches 34 t 1.44
+2023-26  days 1430 sig 122 (8.5%) | 1d sig +0.24% all +0.09% | 7d sig +0.95% all +0.54% | 30d sig +0.75% all +1.92% | book net sumlog +27.3% (compound +31.4%) gross +29.6% switches 26 t 1.20
+full     days 2518 sig 240 (9.5%) | 1d sig +0.37% all +0.08% | 7d sig +1.96% all +0.50% | 30d sig +6.96% all +2.06% | book net sumlog +84.5% (compound +132.9%) gross +89.9% switches 60 t 1.85
+
+=== variant: incl + 1 extra day lag
+2020-22  days 1089 sig 116 (10.7%) | 1d sig +0.54% all +0.07% | 7d sig +3.17% all +0.46% | 30d sig +13.82% all +2.26% | book net sumlog +59.6% (compound +81.6%) gross +62.9% switches 36 t 1.51
+2023-26  days 1430 sig 118 (8.3%) | 1d sig +0.26% all +0.09% | 7d sig +1.19% all +0.54% | 30d sig +1.17% all +1.92% | book net sumlog +28.3% (compound +32.7%) gross +30.6% switches 26 t 1.29
+full     days 2519 sig 234 (9.3%) | 1d sig +0.40% all +0.08% | 7d sig +2.17% all +0.50% | 30d sig +7.44% all +2.07% | book net sumlog +87.9% (compound +140.9%) gross +93.5% switches 62 t 1.94

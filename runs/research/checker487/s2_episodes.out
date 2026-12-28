@@ -1,0 +1,129 @@
+
+##### EPISODES (strict runs of consecutive signal days) #####
+
+2020-22: episodes 17, signal days 118, median length 7, episodes with gain 11/17, mean pnl/episode +4.55%, median +1.68%
+  gross book pnl (sum of next-day log returns while on) +77.3%; top1 43%, top3 89% of net total; without top3 +8.8%; without top1 +44.3%
+  7d-forward from FIRST day of each episode: mean +3.77%, median +3.98%, hit 59%; 30d from first day: mean +8.08%, median +8.67%
+         start         end   n    pnl1 f7_first f30_first f7_mean  minfund
+ep                                                                        
+0   2020-03-13  2020-03-25  13  +18.9%   +10.7%    +21.3%   +8.7%  -4.79bp
+1   2020-03-28  2020-04-07  11  +16.6%    +9.5%    +22.0%   +5.3%  -1.82bp
+2   2020-04-16  2020-04-26  11   +9.0%    +5.2%    +27.8%  +12.0%  -0.77bp
+3   2020-09-19  2020-09-25   7   -3.2%    -3.2%     +5.9%   +0.6%  -0.41bp
+4   2020-11-01  2020-11-05   5  +12.4%   +11.7%    +31.0%   +9.5%  -0.77bp
+5   2021-06-23  2021-07-03  11   +4.7%    +4.0%     -0.1%   +0.0%  -0.91bp
+6   2021-07-08  2021-07-14   7   -3.1%    -3.1%    +30.4%   -6.1%  -0.51bp
+7   2021-07-20  2021-07-30  11  +33.1%   +28.1%    +45.1%  +11.8%  -1.39bp
+8   2022-02-01  2022-02-01   1   -4.8%   +12.9%     +9.3%  +12.9%  -0.00bp
+9   2022-02-24  2022-02-25   2   +2.0%   +10.2%    +15.0%   +5.0%  -0.13bp
+10  2022-02-28  2022-02-28   1   +2.9%   -12.8%     +8.7%  -12.8%  -0.13bp
+11  2022-04-18  2022-04-18   1   +1.7%    -0.9%    -35.1%   -0.9%  -0.08bp
+12  2022-04-23  2022-04-30   8   -2.5%    -4.7%    -30.4%   -4.1%  -0.39bp
+13  2022-05-12  2022-05-12   1   +0.9%    +4.3%     -2.1%   +4.3%  -0.00bp
+14  2022-06-17  2022-06-20   4   +1.2%    +3.7%     +1.6%   +4.8%  -0.05bp
+15  2022-08-24  2022-09-03  11   -6.6%    -6.4%    -10.2%   -1.2%  -0.28bp
+16  2022-11-10  2022-11-22  13   -5.8%    -5.3%     -2.7%   -1.2%  -1.72bp
+
+2023-26: episodes 13, signal days 122, median length 9, episodes with gain 9/13, mean pnl/episode +2.61%, median +2.56%
+  gross book pnl (sum of next-day log returns while on) +33.9%; top1 24%, top3 70% of net total; without top3 +10.1%; without top1 +25.9%
+  7d-forward from FIRST day of each episode: mean +2.12%, median +0.84%, hit 62%; 30d from first day: mean +4.50%, median +5.38%
+         start         end   n   pnl1 f7_first f30_first f7_mean  minfund
+ep                                                                       
+17  2023-08-25  2023-08-25   1  -0.2%    -1.0%     +0.7%   -1.0%  -0.01bp
+18  2023-09-19  2023-09-22   4  -2.4%    -3.7%     +5.4%   -0.9%  -0.09bp
+19  2023-10-20  2023-10-20   1  +0.8%   +13.3%    +23.0%  +13.3%  -0.00bp
+20  2024-08-16  2024-08-26  11  +0.9%    +8.4%     +0.4%   -0.7%  -0.20bp
+21  2024-09-09  2024-09-17   9  +7.9%    +2.0%     +6.1%   +6.0%  -0.37bp
+22  2025-04-28  2025-05-08  11  +8.0%    -0.3%    +12.6%   +5.4%  -0.25bp
+23  2025-10-16  2025-10-23   8  +2.6%    +1.7%    -12.4%   +2.9%  -0.23bp
+24  2026-02-06  2026-02-16  11  -4.5%    -2.5%     -6.8%   -1.8%  -0.49bp
+25  2026-02-28  2026-03-04   5  +5.7%    +0.4%     -0.3%   -0.2%  -0.02bp
+26  2026-03-08  2026-03-24  17  +7.8%    +9.9%     +8.6%   -1.1%  -0.35bp
+27  2026-03-27  2026-04-04   9  +3.9%    +0.8%    +16.9%   +4.8%  -0.17bp
+28  2026-04-13  2026-05-12  30  +6.4%    +1.9%     +6.4%   +1.0%  -0.54bp
+29  2026-06-15  2026-06-19   5  -3.1%    -3.5%     -2.4%   -4.9%  -0.05bp
+
+##### EPISODES (runs merged when gap <= 7 days) #####
+
+2020-22: episodes 12, signal days 118, median length 8, episodes with gain 7/12, mean pnl/episode +6.45%, median +1.06%
+  gross book pnl (sum of next-day log returns while on) +77.3%; top1 46%, top3 107% of net total; without top3 -5.2%; without top1 +41.9%
+  7d-forward from FIRST day of each episode: mean +3.92%, median +4.16%, hit 67%; 30d from first day: mean +5.13%, median +3.74%
+         start         end   n    pnl1 f7_first f30_first f7_mean  minfund
+ep                                                                        
+0   2020-03-13  2020-04-07  24  +35.5%   +10.7%    +21.3%   +7.2%  -4.79bp
+1   2020-04-16  2020-04-26  11   +9.0%    +5.2%    +27.8%  +12.0%  -0.77bp
+2   2020-09-19  2020-09-25   7   -3.2%    -3.2%     +5.9%   +0.6%  -0.41bp
+3   2020-11-01  2020-11-05   5  +12.4%   +11.7%    +31.0%   +9.5%  -0.77bp
+4   2021-06-23  2021-07-30  29  +34.6%    +4.0%     -0.1%   +3.0%  -1.39bp
+5   2022-02-01  2022-02-01   1   -4.8%   +12.9%     +9.3%  +12.9%  -0.00bp
+6   2022-02-24  2022-02-28   3   +4.9%   +10.2%    +15.0%   -0.9%  -0.13bp
+7   2022-04-18  2022-04-30   9   -0.8%    -0.9%    -35.1%   -3.8%  -0.39bp
+8   2022-05-12  2022-05-12   1   +0.9%    +4.3%     -2.1%   +4.3%  -0.00bp
+9   2022-06-17  2022-06-20   4   +1.2%    +3.7%     +1.6%   +4.8%  -0.05bp
+10  2022-08-24  2022-09-03  11   -6.6%    -6.4%    -10.2%   -1.2%  -0.28bp
+11  2022-11-10  2022-11-22  13   -5.8%    -5.3%     -2.7%   -1.2%  -1.72bp
+
+2023-26: episodes 11, signal days 122, median length 9, episodes with gain 7/11, mean pnl/episode +3.09%, median +0.91%
+  gross book pnl (sum of next-day log returns while on) +33.9%; top1 51%, top3 98% of net total; without top3 +0.6%; without top1 +16.6%
+  7d-forward from FIRST day of each episode: mean +1.53%, median +0.43%, hit 55%; 30d from first day: mean +2.99%, median +0.72%
+         start         end   n    pnl1 f7_first f30_first f7_mean  minfund
+ep                                                                        
+12  2023-08-25  2023-08-25   1   -0.2%    -1.0%     +0.7%   -1.0%  -0.01bp
+13  2023-09-19  2023-09-22   4   -2.4%    -3.7%     +5.4%   -0.9%  -0.09bp
+14  2023-10-20  2023-10-20   1   +0.8%   +13.3%    +23.0%  +13.3%  -0.00bp
+15  2024-08-16  2024-08-26  11   +0.9%    +8.4%     +0.4%   -0.7%  -0.20bp
+16  2024-09-09  2024-09-17   9   +7.9%    +2.0%     +6.1%   +6.0%  -0.37bp
+17  2025-04-28  2025-05-08  11   +8.0%    -0.3%    +12.6%   +5.4%  -0.25bp
+18  2025-10-16  2025-10-23   8   +2.6%    +1.7%    -12.4%   +2.9%  -0.23bp
+19  2026-02-06  2026-02-16  11   -4.5%    -2.5%     -6.8%   -1.8%  -0.49bp
+20  2026-02-28  2026-04-04  31  +17.4%    +0.4%     -0.3%   +0.7%  -0.35bp
+21  2026-04-13  2026-05-12  30   +6.4%    +1.9%     +6.4%   +1.0%  -0.54bp
+22  2026-06-15  2026-06-19   5   -3.1%    -3.5%     -2.4%   -4.9%  -0.05bp
+
+##### BY YEAR #####
+2020: days 359 sig  47 eps  5 | 1d sig +1.14% all +0.36% | 7d sig +7.56% all +2.76% | book gross +53.7%
+2021: days 365 sig  29 eps  3 | 1d sig +1.19% all +0.13% | 7d sig +3.01% all +0.56% | book gross +34.6%
+2022: days 365 sig  42 eps  9 | 1d sig -0.26% all -0.29% | 7d sig -0.71% all -1.89% | book gross -11.0%
+2023: days 365 sig   6 eps  3 | 1d sig -0.29% all +0.27% | 7d sig +1.45% all +1.85% | book gross -1.7%
+2024: days 366 sig  20 eps  2 | 1d sig +0.44% all +0.21% | 7d sig +2.32% all +1.53% | book gross +8.9%
+2025: days 365 sig  19 eps  2 | 1d sig +0.56% all -0.02% | 7d sig +4.36% all -0.13% | book gross +10.6%
+2026: days 334 sig  77 eps  6 | 1d sig +0.21% all -0.12% | 7d sig +0.13% all -1.26% | book gross +16.2%
+
+##### CLUSTERED t-stats: regress fwd return on signal dummy; SE clustered by month / by merged episode #####
+2020-22   1d  sig-minus-nonsig +0.66%  t naive  1.70 | month-clustered  1.92 (36 months) | quarter-clustered  1.97 | episode-clustered  1.98
+2020-22   7d  sig-minus-nonsig +3.40%  t naive  3.41 | month-clustered  1.91 (36 months) | quarter-clustered  2.00 | episode-clustered  1.97
+2020-22  30d  sig-minus-nonsig +12.46%  t naive  5.76 | month-clustered  2.30 (36 months) | quarter-clustered  2.26 | episode-clustered  2.02
+2023-26   1d  sig-minus-nonsig +0.21%  t naive  0.91 | month-clustered  1.30 (47 months) | quarter-clustered  1.78 | episode-clustered  1.41
+2023-26   7d  sig-minus-nonsig +0.74%  t naive  1.18 | month-clustered  0.76 (47 months) | quarter-clustered  0.85 | episode-clustered  0.83
+2023-26  30d  sig-minus-nonsig -1.15%  t naive -0.83 | month-clustered -0.37 (47 months) | quarter-clustered -0.32 | episode-clustered -0.31
+full      1d  sig-minus-nonsig +0.42%  t naive  1.97 | month-clustered  2.17 (83 months) | quarter-clustered  2.29 | episode-clustered  2.22
+full      7d  sig-minus-nonsig +2.02%  t naive  3.56 | month-clustered  1.90 (83 months) | quarter-clustered  1.97 | episode-clustered  1.99
+full     30d  sig-minus-nonsig +5.47%  t naive  4.38 | month-clustered  1.53 (83 months) | quarter-clustered  1.45 | episode-clustered  1.31
+
+##### BOOTSTRAP signal-minus-all (mean fwd log return), 10000 draws, 2.5-97.5% #####
+2020-22  1d month blocks  : diff +0.59%  95% range [-0.12%, +1.11%]  share of draws <=0: 4.8%
+2020-22  1d quarter blocks: diff +0.59%  95% range [-0.07%, +1.08%]  share of draws <=0: 3.8%
+2020-22  7d month blocks  : diff +3.03%  95% range [-0.25%, +6.02%]  share of draws <=0: 3.6%
+2020-22  7d quarter blocks: diff +3.03%  95% range [+0.16%, +5.86%]  share of draws <=0: 1.9%
+2023-26  1d month blocks  : diff +0.19%  95% range [-0.14%, +0.45%]  share of draws <=0: 11.6%
+2023-26  1d quarter blocks: diff +0.19%  95% range [-0.04%, +0.41%]  share of draws <=0: 4.9%
+2023-26  7d month blocks  : diff +0.68%  95% range [-1.11%, +2.64%]  share of draws <=0: 21.8%
+2023-26  7d quarter blocks: diff +0.68%  95% range [-0.78%, +2.97%]  share of draws <=0: 15.8%
+full     1d month blocks  : diff +0.38%  95% range [+0.01%, +0.72%]  share of draws <=0: 2.1%
+full     1d quarter blocks: diff +0.38%  95% range [+0.06%, +0.74%]  share of draws <=0: 1.1%
+full     7d month blocks  : diff +1.83%  95% range [-0.04%, +3.79%]  share of draws <=0: 2.8%
+full     7d quarter blocks: diff +1.83%  95% range [+0.16%, +3.88%]  share of draws <=0: 1.6%
+
+Episode bootstrap (resample merged episodes; all-days mean fixed):
+2020-22  1d: 12 episodes, diff +0.59% range [-0.18%, +1.08%] share<=0 6.0%
+2020-22  7d: 12 episodes, diff +3.03% range [-0.09%, +5.97%] share<=0 2.8%
+2023-26  1d: 11 episodes, diff +0.19% range [-0.12%, +0.41%] share<=0 10.1%
+2023-26  7d: 11 episodes, diff +0.68% range [-0.71%, +2.44%] share<=0 16.3%
+full     1d: 23 episodes, diff +0.38% range [+0.01%, +0.71%] share<=0 2.4%
+full     7d: 23 episodes, diff +1.83% range [+0.13%, +3.76%] share<=0 1.6%
+
+Equal weight per merged episode (each episode counts once): mean of episode-mean fwd return minus all-days mean
+2020-22 1d: 12 eps, mean +0.20% v all +0.07%, median ep +0.57%, hit 58%, t 0.26
+2020-22 7d: 12 eps, mean +3.93% v all +0.46%, median ep +3.68%, hit 67%, t 2.17
+2023-26 1d: 11 eps, mean +0.17% v all +0.09%, median ep +0.21%, hit 64%, t 0.46
+2023-26 7d: 11 eps, mean +1.83% v all +0.54%, median ep +0.73%, hit 55%, t 0.87
