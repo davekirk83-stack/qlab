@@ -1,0 +1,28 @@
+
+=== C1 (unseen coins) per coin: TRAIN n/net | TEST n/net | TEST excess | TRAIN excess ===
+ETHUSDT     9/   -71.8 |  21/   -61.4 |    -43.8 |   -224.2
+SOLUSDT     7/ -1041.7 |  24/   497.7 |    415.5 |  -1331.1
+BNBUSDT     9/   290.5 |  21/   140.7 |    125.9 |     74.6
+XRPUSDT    13/    19.9 |  20/   210.8 |    159.9 |   -126.5
+DOGEUSDT   11/    65.8 |  27/   208.4 |    190.6 |   -538.0
+LINKUSDT    9/  -150.3 |  23/   419.2 |    390.9 |   -174.0
+ADAUSDT    10/  -308.8 |  18/   303.8 |    321.6 |   -448.5
+LTCUSDT     9/  -154.1 |  25/  -198.7 |   -144.6 |   -258.2
+AVAXUSDT    7/  -290.0 |  25/  -141.1 |   -128.0 |   -559.6
+C1 pooled TRAIN n=84 net=-145.2 | TEST n=204 net=147.4 hit=0.46 | halves 98:410.2 / 106:-95.6 | coins positive in TEST 6/9
+C1 N1 money=False  N2 specific=False (mean TEST excess 143.1, TRAIN excess -398.4)  N3 t (week-clustered)=-0.13
+
+=== C2 (unseen coins) per coin: TRAIN n/net | TEST n/net | TEST excess | TRAIN excess ===
+ETHUSDT     6/   -60.5 |  10/   -86.0 |    -14.6 |    180.9
+SOLUSDT     4/  1701.6 |  13/   311.6 |    482.8 |   2080.0
+BNBUSDT     7/   658.9 |  16/    26.1 |    129.9 |    963.8
+XRPUSDT     2/  -345.5 |  17/  -314.3 |   -174.3 |   -110.1
+DOGEUSDT    0/     nan |  12/  -122.8 |    -16.0 |      nan
+LINKUSDT    3/  -590.6 |  12/  -225.2 |   -107.9 |   -477.8
+ADAUSDT     4/   517.8 |  14/   438.2 |    509.5 |    746.6
+LTCUSDT     3/   278.2 |  16/   124.1 |    159.0 |    471.2
+AVAXUSDT    8/  -203.4 |  14/  -186.8 |   -110.9 |    155.2
+C2 pooled TRAIN n=37 net=266.8 | TEST n=124 net=-3.3 hit=0.57 | halves 42:-444.3 / 82:222.6 | coins positive in TEST 4/9
+C2 N1 money=False  N2 specific=True (mean TEST excess 95.3, TRAIN excess 501.2)  N3 t (week-clustered)=-0.41
+BTC (info) C1: TRAIN {'n': 16, 'net': np.float64(-7.14928613535281), 'gross': np.float64(37.35071386464722), 'hit': np.float64(0.375), 't': np.float64(-0.02387410497951606)}  TEST {'n': 19, 'net': np.float64(269.9313887734934), 'gross': np.float64(314.4313887734934), 'hit': np.float64(0.42105263157894735), 't': np.float64(1.4411804971278084)}
+BTC (info) C2: TRAIN {'n': 7, 'net': np.float64(275.8816972655201), 'gross': np.float64(320.38169726552), 'hit': np.float64(0.42857142857142855), 't': np.float64(0.7464463949969268)}  TEST {'n': 15, 'net': np.float64(373.29288255555485), 'gross': np.float64(417.79288255555485), 'hit': np.float64(0.4666666666666667), 't': np.float64(1.4668993179099195)}

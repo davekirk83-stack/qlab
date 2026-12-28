@@ -1,0 +1,18 @@
+=== BTC, all rules and horizons (net bp per trade) ===
+R1 H= 1 TRAIN n= 17 net=  -139.1 gross=  -115.6 (all-days gross   -16.8) | TEST n= 21 net=   -15.3 gross=     8.2 hit=0.48 t=-0.28 (all-days    -6.9; random pct 62) | halves 9:-66.9 / 12:23.5
+R1 H= 7 TRAIN n= 16 net=   -81.9 gross=   -37.4 (all-days gross  -121.7) | TEST n= 19 net=  -358.9 gross=  -314.4 hit=0.42 t=-1.92 (all-days   -45.2; random pct 3) | halves 9:-643.1 / 10:-103.2
+R1 H=30 TRAIN n= 11 net=  -305.3 gross=  -180.3 (all-days gross  -532.5) | TEST n= 15 net=  -126.6 gross=    -1.6 hit=0.47 t=-0.29 (all-days  -233.1; random pct 70) | halves 7:-889.7 / 8:541.2
+R2 H= 1 TRAIN n=  8 net=    -3.8 gross=    19.7 (all-days gross    16.8) | TEST n= 20 net=  -175.3 gross=  -151.8 hit=0.35 t=-1.88 (all-days     6.9; random pct 0) | halves 4:21.8 / 16:-224.5
+R2 H= 7 TRAIN n=  7 net=  -364.9 gross=  -320.4 (all-days gross   121.7) | TEST n= 15 net=  -462.3 gross=  -417.8 hit=0.47 t=-1.82 (all-days    45.2; random pct 0) | halves 4:291.6 / 11:-736.4
+R2 H=30 TRAIN n=  5 net=  -124.8 gross=     0.2 (all-days gross   532.5) | TEST n= 10 net=  -451.8 gross=  -326.8 hit=0.50 t=-0.98 (all-days   233.1; random pct 13) | halves 3:210.4 / 7:-735.6
+R3 H= 1 TRAIN n= 25 net=  -108.4 gross=   -84.9 (all-days gross   -16.8) | TEST n= 41 net=    54.7 gross=    78.2 hit=0.46 t=1.02 (all-days    -6.9; random pct 98) | halves 13:-67.5 / 28:111.5
+R3 H= 7 TRAIN n= 21 net=   -25.2 gross=    19.3 (all-days gross  -121.7) | TEST n= 34 net=   -17.9 gross=    26.6 hit=0.47 t=-0.11 (all-days   -45.2; random pct 75) | halves 13:-562.3 / 21:319.2
+R3 H=30 TRAIN n= 13 net=  -253.6 gross=  -128.6 (all-days gross  -532.5) | TEST n= 21 net=  -108.9 gross=    16.1 hit=0.48 t=-0.33 (all-days  -233.1; random pct 80) | halves 10:-791.7 / 11:511.9
+
+=== PRIMARY (H=7) verdict inputs ===
+R1: M1 money=False  (TEST n=19 net=-358.9bp, halves -643.1/-103.2)  M2 specific=False (random pct 3, TRAIN excess 84.4bp)  M4 t=-1.92
+R2: M1 money=False  (TEST n=15 net=-462.3bp, halves 291.6/-736.4)  M2 specific=False (random pct 0, TRAIN excess -442.1bp)  M4 t=-1.82
+
+=== M3: unseen coins, same rules, H=7, TEST net bp per trade ===
+R1 ETHUSDT:21/-28 SOLUSDT:24/-587 BNBUSDT:21/-230 XRPUSDT:20/-300 DOGEUSDT:27/-297 LINKUSDT:23/-508 ADAUSDT:18/-393 LTCUSDT:25/110 AVAXUSDT:25/52 | pooled n=204 mean=-236.4
+R2 ETHUSDT:10/-3 SOLUSDT:13/-401 BNBUSDT:16/-115 XRPUSDT:17/225 DOGEUSDT:12/34 LINKUSDT:12/136 ADAUSDT:14/-527 LTCUSDT:16/-213 AVAXUSDT:14/98 | pooled n=124 mean=-85.7

@@ -76,7 +76,7 @@ def allday_mean(sym, sign, H, lo, hi):
     p, s = signals(sym); v = []
     for e in p.index:
         if e < lo or e > hi: continue
-        x = e + pd.Timedelta(days=H)
+        x = e + pd.Timedelta(days=H - 1)   # hold covers H days: entry-day open to close of day e+H-1 (same as trades())
         if x in p.index and len(p.loc[e:x]) == H: v.append(sign * (p.close[x] / p.open[e] - 1) * 1e4)
     return np.array(v)
 
