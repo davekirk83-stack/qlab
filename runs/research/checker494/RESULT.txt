@@ -1,0 +1,99 @@
+CHECKER 494 - standard multi-timeframe market-structure entry (4h bias, 15m pullback + change of character), 28 Dec 2026
+=====================================================================================================================
+
+VERDICT: CONFIRMED. The mechanical version of the standard structure entry does not make money on this data.
+Plain English for the owner: the coding is fair and I get the same answer with my own code. Before costs the
+trigger wins exactly as often as a coin flip would at the same stop and target (33% at 2:1, 49% at 1:1, 25% at
+3:1), so there is nothing there for the costs to eat - it is "no edge", not "an edge smaller than the cost".
+What this does NOT test is a human reading structure with discretion; it tests the rule as written, in 388 variants.
+
+Own code (lib.py), written from the rule text before reading src/research/mtf_structure_basic.py.
+
+1. REPRODUCTION (BTC 15m, Jan 2020 - 28 Dec 2026, longs, 2R target)
+                    trades  target hit  mean R gross  mean R net   to 2023    2024-26   month-clustered t (net)
+   E1 mine           1035     32.1%       -0.019        -0.247     -167.7R    -87.7R      -5.7
+   E1 owner's        1019     33%                       -0.254     -161.2R    -97.8R      -5.7
+   E2 mine           1006     32.8%       -0.005        -0.107      -83.3R    -23.9R      -2.5
+   E2 owner's        1001     33%                       -0.120      -85.2R    -35.1R      -2.6
+   Yes, reproduced. (I also ran the owner's script unchanged: it prints exactly the numbers quoted to me.)
+   Also reproduced: target = 4h swing high E2 -0.148R (owner -0.17); against the 4h bias E2 -0.092R (owner -0.09);
+   ETH -0.072, SOL -0.081, XRP -0.063, LINK -0.105 (owner -0.07, -0.08, -0.08, -0.13).
+   Small differences come from three things, none of which matters:
+   (a) the owner's 15m swing level at bar k already counts a swing whose second right-hand bar IS bar k (one bar
+       early; it cannot fire on that bar by construction, it only hides the older level for one bar);
+   (b) the owner's loop stops 700 bars before the end and starts at bar 500;
+   (c) his "win" = R>0, mine = target hit.
+
+2. IS THE CODING FAIR?  Yes. I found no error that would hide an edge.
+   - Stale swings: the levels are the most recent 5-bar swings, always recent. Not stale.
+   - Wrong swing high: in 14-15% of trades the swing high broken was formed BEFORE the pullback started (a sharp
+     V with no lower high yet). Those trades were slightly BETTER (E2 gross +0.057R, n=143) than the true
+     lower-high ones (-0.015R, n=863). Requiring the high to be inside the pullback: E2 907 trades, 32.5%,
+     gross -0.006R, net -0.105R. No change. The level was never at/below the pullback low.
+   - Entry bar: E1 enters at the confirming close, exits checked from the next bar. E2 fills on a later bar at the
+     level; 15 of 1006 were stopped on the fill bar (correctly counted as losses). Allowing a target on the fill
+     bar changes nothing (no cases).
+   - Stop and target in the same bar: counted as a stop (conservative), 15m bars with a 0.4%+ stop make this rare.
+   - 4h bias lag: swings usable only after 2 later 4h bars close - correct, no look-ahead, and not the cause:
+     a no-lag bias (4h close above its 50 EMA) gives E2 -0.104R net, daily swings -0.111R, no bias at all -0.118R.
+   - Costs: 0.14% on market entry and on stop/time exits only; resting bid and resting target free. Fair, if
+     anything generous.
+   10 example trades with timestamps and prices are in s1_out.txt (spread across 2020-2026: 4 targets, 6 stops).
+   Full trade lists: trades_E1_2R.csv, trades_E2_2R.csv.
+
+3. ROBUSTNESS OF THE IDEA (BTC; every version run long and mirror short, E1 and E2; net of 0.14% costs)
+   One change at a time from the base, E2 long (E2 is the kinder entry) - mean R net / target-hit rate:
+     base 15m, 5-bar, 4h swings, 2R   -0.107 / 32.8%      target 1R                       -0.099 / 48.8%
+     swing 3 bars                     -0.097 / 33.7%      target 3R                       -0.089 / 25.0%
+     swing 9 bars                     -0.092 / 32.4%      target = 4h swing high          -0.148 / 29.0%
+     entry timeframe 5 min            -0.108 / 33.9%      stop 1 ATR(14) under the low    -0.128 / 31.3%
+     entry timeframe 1 hour           -0.174 / 28.8%      pullback into lower half of 4h  -0.140 / 31.7%
+     bias = daily swings              -0.111 / 32.9%      13:00-21:00 UTC only            -0.109 / 32.2%
+     bias = 4h close > 50 EMA         -0.104 / 33.3%      mirror shorts (base)            -0.141 / 32.2%
+     no bias filter                   -0.118 / 32.2%      against the 4h bias             -0.092 / 33.1%
+   E1 (market at the close) is worse everywhere: -0.15R to -0.30R.
+   HONEST COUNT: 388 versions run (64 one-at-a-time + a 324-cell grid of swing 3/5/9 x entry 5m/15m/1h x bias
+   4h/daily/EMA x target 1R/2R/3R x E1/E2 x long/short; 36 cells overlap, so 352 distinct).
+     positive net:                         16 of 388 (all 16 are LONGS on the 1-HOUR entry timeframe)
+     positive net in both halves:          10
+     both halves AND month-clustered t>2:   0   (best net t = +1.79)
+   The best cell: 1h entries, 9-bar swings, daily bias, E2, 2R: 146 trades, 41% hit, +0.235R net, both halves
+   positive, t +1.79. It is the best of 388 and it fails on unseen data - the same rule on the other four coins:
+   ETH +0.015R, SOL -0.075R, XRP -0.114R, LINK +0.097R; pooled 418 trades, 33.3% hit, -0.013R net. On BTC its
+   mirror short makes -0.017R. So it is BTC's 2020-26 rise plus luck in a small sample, not the trigger.
+   Other coins, base rule (15m, E2 long): ETH -0.072, SOL -0.081, XRP -0.063, LINK -0.105; shorts -0.119, +0.006,
+   -0.005, -0.152. All E1 negative (-0.09 to -0.23).
+
+4. GROSS OF COSTS - "no edge", not "an edge smaller than the cost"
+              trades  target hit (95% +/-)  break-even gross  break-even net  mean R gross (95% +/-)  cost/trade
+     E1 1R     1269     48.8% (2.8)             50.0%            59.7%          -0.022 (0.055)          0.207R
+     E1 2R     1035     32.1% (2.8)             33.3%            40.6%          -0.019 (0.085)          0.228R
+     E1 3R      896     24.4% (2.8)             25.0%            30.7%          +0.019 (0.113)          0.237R
+     E2 1R     1196     48.8% (2.8)             50.0%            53.5%          -0.022 (0.057)          0.077R
+     E2 2R     1006     32.8% (2.9)             33.3%            36.5%          -0.005 (0.087)          0.102R
+     E2 3R      905     25.0% (2.8)             25.0%            27.7%          +0.023 (0.113)          0.112R
+   Every gross win rate sits on (a touch under) the coin-flip line. Across all 388 versions the gross
+   month-clustered t-values average -0.03 with a spread of 0.91 (7 above +2, 5 below -2) - that is what pure noise
+   looks like. Limit of the statement: with ~1000 trades I cannot rule out a gross edge smaller than about
+   +/-0.09R; the E2 cost is 0.10R and the E1 cost 0.23R, so even the top of that range does not clear costs on E1
+   and barely touches break-even on E2.
+
+5. AGAINST RANDOM ENTRIES (gross R, 2R target, same stop distance in %)
+     E2 actual                                                        -0.005R, 32.8% hit
+     E1 actual                                                        -0.019R, 32.1% hit
+     same entry bars, same distance, coin-flip long/short             -0.008R (E1 bars), -0.018R (E2 bars)
+     random bar while the 4h bias is bullish, long, same year         +0.047R / +0.041R, 34.2% hit
+     random bar any time, coin-flip direction                         +0.001R, 32.7% hit
+   The structure trigger is NOT better than random. It beat only 8% (E1) and 12% (E2) of 40 random long
+   portfolios drawn inside the same bullish-bias periods - i.e. slightly worse than just buying at a random
+   moment while the 4h trend is up, though that gap is within noise. The small positive for random longs in
+   bullish periods is BTC's drift over 2020-26, and it is far below the cost.
+
+6. VERDICT (one line): CONFIRMED - the mechanical standard structure entry does not make money on BTC, ETH, SOL,
+   XRP or LINK 2020-26; gross it is a coin flip, net it loses the costs (about -0.1R a trade with a resting bid,
+   -0.25R at market).
+
+Files: lib.py (engine), s1_base.py -> s1_out.txt (reproduction, diagnostics, 10 examples), s2_grid.py A|B15|B60|B5
+-> s2*_out.txt + grid_*.csv (robustness), s3_random.py -> s3_out.txt (gross, random, other coins, best cell on
+unseen coins), owner_script_out.txt (the owner's script run unchanged). Every script runs in under 30 seconds.
+Not done: no test of discretionary structure reading, order blocks (E3), liquidity sweeps or partial exits.

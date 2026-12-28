@@ -1,0 +1,70 @@
+=== Q4 GROSS v break-even, BTC 15m, 4h swing bias, longs ===
+E1 1R: n=1269 win 48.8% (+/-2.8) | gross break-even 50.0% | net break-even 59.7% | gross mean -0.022R (95% +/-0.055) | cost 0.207R a trade | net -0.230R
+E1 2R: n=1035 win 32.1% (+/-2.8) | gross break-even 33.3% | net break-even 40.6% | gross mean -0.019R (95% +/-0.085) | cost 0.228R a trade | net -0.247R
+E1 3R: n=896 win 24.4% (+/-2.8) | gross break-even 25.0% | net break-even 30.7% | gross mean +0.019R (95% +/-0.113) | cost 0.237R a trade | net -0.218R
+E2 1R: n=1196 win 48.8% (+/-2.8) | gross break-even 50.0% | net break-even 53.5% | gross mean -0.022R (95% +/-0.057) | cost 0.077R a trade | net -0.099R
+E2 2R: n=1006 win 32.8% (+/-2.9) | gross break-even 33.3% | net break-even 36.5% | gross mean -0.005R (95% +/-0.087) | cost 0.102R a trade | net -0.107R
+E2 3R: n=905 win 25.0% (+/-2.8) | gross break-even 25.0% | net break-even 27.7% | gross mean +0.023R (95% +/-0.113) | cost 0.112R a trade | net -0.089R
+
+=== Q5 RANDOM COMPARISON (gross R, 2R target, same % stop distance) ===
+E1: actual gross -0.019R win 32.1% | at the SAME entry bars from the bar close with the same % distance: long -0.019R, short +0.003R, coin-flip direction -0.008R
+   random bar in bullish-bias time, long, same year + same stop %: mean +0.047R, win 34.2%; 40 random portfolios of 1035 trades range -0.042..+0.136 (sd 0.036); actual beats 8% of them
+   random bar any time, coin-flip direction:                         mean +0.001R, win 32.7%; range -0.099..+0.054 (sd 0.033); actual beats 25% of them
+E2: actual gross -0.005R win 32.8% | at the SAME entry bars from the bar close with the same % distance: long -0.002R, short -0.035R, coin-flip direction -0.018R
+   random bar in bullish-bias time, long, same year + same stop %: mean +0.041R, win 34.3%; 40 random portfolios of 1006 trades range -0.034..+0.167 (sd 0.040); actual beats 12% of them
+   random bar any time, coin-flip direction:                         mean +0.001R, win 32.9%; range -0.097..+0.134 (sd 0.051); actual beats 50% of them
+time 3.9610843658447266
+
+=== OTHER COINS (15m from 5m), E2 2R and E1 2R, long and mirror short ===
+ETHUSDT E2 long (2020-01-01..2026-11-30)       n= 1171 win= 33.6% Rg=+0.011 Rn=-0.072 halves net   -61.2/  -23.0R t=-1.75 (gross t=+0.28) timeouts=0%
+ETHUSDT E2 short (2020-01-01..2026-11-30)      n= 1028 win= 32.3% Rg=-0.031 Rn=-0.119 halves net   -86.1/  -36.6R t=-3.13 (gross t=-0.84) timeouts=0%
+ETHUSDT E1 long (2020-01-01..2026-11-30)       n= 1176 win= 32.6% Rg=-0.020 Rn=-0.203 halves net  -149.3/  -89.1R t=-4.45 (gross t=-0.43) timeouts=0%
+ETHUSDT E1 short (2020-01-01..2026-11-30)      n= 1019 win= 32.6% Rg=-0.022 Rn=-0.210 halves net  -132.3/  -81.5R t=-5.11 (gross t=-0.54) timeouts=0%
+SOLUSDT E2 long (2020-09-14..2026-11-30)       n= 1028 win= 32.7% Rg=-0.019 Rn=-0.081 halves net   -36.3/  -47.2R t=-1.92 (gross t=-0.47) timeouts=0%
+SOLUSDT E2 short (2020-09-14..2026-11-30)      n=  962 win= 35.7% Rg=+0.070 Rn=+0.006 halves net   +28.5/  -23.1R t=+0.12 (gross t=+1.46) timeouts=0%
+SOLUSDT E1 long (2020-09-14..2026-11-30)       n= 1000 win= 31.7% Rg=-0.049 Rn=-0.185 halves net   -99.2/  -85.8R t=-4.18 (gross t=-1.12) timeouts=0%
+SOLUSDT E1 short (2020-09-14..2026-11-30)      n=  950 win= 35.2% Rg=+0.055 Rn=-0.087 halves net   -11.6/  -71.0R t=-1.75 (gross t=+1.12) timeouts=0%
+XRPUSDT E2 long (2020-01-06..2026-11-30)       n=  986 win= 33.8% Rg=+0.013 Rn=-0.063 halves net   -46.1/  -16.4R t=-1.26 (gross t=+0.28) timeouts=0%
+XRPUSDT E2 short (2020-01-06..2026-11-30)      n= 1057 win= 35.7% Rg=+0.074 Rn=-0.005 halves net   -22.0/  +16.2R t=-0.14 (gross t=+1.92) timeouts=0%
+XRPUSDT E1 long (2020-01-06..2026-11-30)       n=  979 win= 33.0% Rg=-0.008 Rn=-0.175 halves net  -127.3/  -43.8R t=-3.70 (gross t=-0.17) timeouts=0%
+XRPUSDT E1 short (2020-01-06..2026-11-30)      n= 1048 win= 35.8% Rg=+0.082 Rn=-0.090 halves net   -88.3/   -5.9R t=-2.21 (gross t=+2.07) timeouts=1%
+LINKUSDT E2 long (2020-01-17..2026-11-30)      n= 1172 win= 31.9% Rg=-0.041 Rn=-0.105 halves net   -66.5/  -56.6R t=-2.45 (gross t=-1.00) timeouts=0%
+LINKUSDT E2 short (2020-01-17..2026-11-30)     n= 1094 win= 30.6% Rg=-0.081 Rn=-0.152 halves net   -67.6/  -98.4R t=-3.72 (gross t=-2.08) timeouts=0%
+LINKUSDT E1 long (2020-01-17..2026-11-30)      n= 1175 win= 32.3% Rg=-0.028 Rn=-0.166 halves net  -103.5/  -91.1R t=-4.18 (gross t=-0.74) timeouts=0%
+LINKUSDT E1 short (2020-01-17..2026-11-30)     n= 1099 win= 30.6% Rg=-0.082 Rn=-0.229 halves net  -126.8/ -124.4R t=-5.16 (gross t=-1.95) timeouts=0%
+
+=== BEST GRID CELL (1h entry, 9-bar swings, daily bias, longs) on the other coins = unseen data ===
+BTCUSDT 1h sw9 biasD E2 2R long                n=  146 win= 41.1% Rg=+0.283 Rn=+0.235 halves net   +13.9/  +20.3R t=+1.79 (gross t=+2.19) timeouts=5%
+BTCUSDT 1h sw9 biasD E2 2R short               n=  121 win= 31.4% Rg=+0.045 Rn=-0.017 halves net    +7.4/   -9.4R t=-0.13 (gross t=+0.36) timeouts=7%
+BTCUSDT 1h sw9 biasD E1 3R long                n=  152 win= 27.6% Rg=+0.350 Rn=+0.236 halves net   +21.9/  +14.0R t=+1.49 (gross t=+2.19) timeouts=16%
+BTCUSDT 1h sw9 biasD E1 3R short               n=  137 win= 15.3% Rg=-0.070 Rn=-0.205 halves net    -5.0/  -23.1R t=-1.68 (gross t=-0.60) timeouts=18%
+BTCUSDT 1h sw9 biasD E2 3R long                n=  134 win= 26.9% Rg=+0.286 Rn=+0.231 halves net   +15.3/  +15.7R t=+1.31 (gross t=+1.64) timeouts=13%
+BTCUSDT 1h sw9 biasD E2 3R short               n=  117 win= 18.8% Rg=+0.006 Rn=-0.068 halves net    -5.7/   -2.2R t=-0.47 (gross t=+0.04) timeouts=14%
+ETHUSDT 1h sw9 biasD E2 2R long                n=  141 win= 34.0% Rg=+0.051 Rn=+0.015 halves net    -3.2/   +5.3R t=+0.13 (gross t=+0.47) timeouts=2%
+ETHUSDT 1h sw9 biasD E2 2R short               n=   94 win= 25.5% Rg=-0.110 Rn=-0.159 halves net    -5.1/   -9.8R t=-0.98 (gross t=-0.69) timeouts=10%
+ETHUSDT 1h sw9 biasD E1 3R long                n=  136 win= 19.1% Rg=-0.076 Rn=-0.169 halves net    -4.9/  -18.1R t=-1.35 (gross t=-0.62) timeouts=10%
+ETHUSDT 1h sw9 biasD E1 3R short               n=  100 win= 12.0% Rg=-0.268 Rn=-0.375 halves net   -20.8/  -16.6R t=-2.51 (gross t=-1.84) timeouts=17%
+ETHUSDT 1h sw9 biasD E2 3R long                n=  127 win= 21.3% Rg=+0.002 Rn=-0.040 halves net    +0.9/   -6.0R t=-0.28 (gross t=+0.02) timeouts=9%
+ETHUSDT 1h sw9 biasD E2 3R short               n=   89 win= 12.4% Rg=-0.219 Rn=-0.275 halves net   -14.3/  -10.2R t=-1.66 (gross t=-1.35) timeouts=17%
+SOLUSDT 1h sw9 biasD E2 2R long                n=   94 win= 30.9% Rg=-0.043 Rn=-0.075 halves net    -1.2/   -5.8R t=-0.64 (gross t=-0.37) timeouts=3%
+SOLUSDT 1h sw9 biasD E2 2R short               n=   65 win= 36.9% Rg=+0.147 Rn=+0.117 halves net    -3.8/  +11.4R t=+0.59 (gross t=+0.74) timeouts=2%
+SOLUSDT 1h sw9 biasD E1 3R long                n=   85 win= 18.8% Rg=-0.173 Rn=-0.255 halves net    -6.8/  -14.9R t=-1.65 (gross t=-1.14) timeouts=5%
+SOLUSDT 1h sw9 biasD E1 3R short               n=   72 win= 26.4% Rg=+0.283 Rn=+0.209 halves net    -4.9/  +20.0R t=+1.09 (gross t=+1.44) timeouts=10%
+SOLUSDT 1h sw9 biasD E2 3R long                n=   88 win= 22.7% Rg=+0.005 Rn=-0.030 halves net    +2.5/   -5.1R t=-0.20 (gross t=+0.04) timeouts=7%
+SOLUSDT 1h sw9 biasD E2 3R short               n=   61 win= 24.6% Rg=+0.250 Rn=+0.214 halves net    -0.1/  +13.2R t=+0.90 (gross t=+1.05) timeouts=11%
+XRPUSDT 1h sw9 biasD E2 2R long                n=   87 win= 29.9% Rg=-0.071 Rn=-0.114 halves net    +4.1/  -14.0R t=-0.78 (gross t=-0.49) timeouts=3%
+XRPUSDT 1h sw9 biasD E2 2R short               n=  101 win= 36.6% Rg=+0.213 Rn=+0.173 halves net    +9.9/   +7.5R t=+1.14 (gross t=+1.42) timeouts=7%
+XRPUSDT 1h sw9 biasD E1 3R long                n=   95 win= 16.8% Rg=-0.163 Rn=-0.265 halves net    -4.4/  -20.8R t=-1.89 (gross t=-1.19) timeouts=13%
+XRPUSDT 1h sw9 biasD E1 3R short               n=  106 win= 23.6% Rg=+0.256 Rn=+0.158 halves net    +7.1/   +9.7R t=+0.92 (gross t=+1.50) timeouts=16%
+XRPUSDT 1h sw9 biasD E2 3R long                n=   84 win= 20.2% Rg=-0.063 Rn=-0.111 halves net    +2.1/  -11.5R t=-0.61 (gross t=-0.35) timeouts=8%
+XRPUSDT 1h sw9 biasD E2 3R short               n=  100 win= 26.0% Rg=+0.289 Rn=+0.244 halves net   +13.4/  +11.0R t=+1.22 (gross t=+1.46) timeouts=11%
+LINKUSDT 1h sw9 biasD E2 2R long               n=   96 win= 37.5% Rg=+0.125 Rn=+0.097 halves net   +11.7/   -2.4R t=+0.59 (gross t=+0.77) timeouts=0%
+LINKUSDT 1h sw9 biasD E2 2R short              n=   98 win= 28.6% Rg=-0.072 Rn=-0.107 halves net   -13.8/   +3.3R t=-0.80 (gross t=-0.55) timeouts=5%
+LINKUSDT 1h sw9 biasD E1 3R long               n=  107 win= 25.2% Rg=+0.086 Rn=+0.003 halves net   +13.1/  -12.8R t=+0.02 (gross t=+0.54) timeouts=5%
+LINKUSDT 1h sw9 biasD E1 3R short              n=   97 win= 17.5% Rg=-0.064 Rn=-0.152 halves net   -10.0/   -4.7R t=-1.10 (gross t=-0.47) timeouts=12%
+LINKUSDT 1h sw9 biasD E2 3R long               n=   93 win= 22.6% Rg=+0.011 Rn=-0.024 halves net    +3.8/   -6.0R t=-0.14 (gross t=+0.06) timeouts=5%
+LINKUSDT 1h sw9 biasD E2 3R short              n=   92 win= 18.5% Rg=-0.046 Rn=-0.085 halves net    -9.0/   +1.2R t=-0.51 (gross t=-0.28) timeouts=11%
+4 other coins pooled, long, E2 2R              n=  418 win= 33.3% Rg=+0.022 Rn=-0.013 halves net   +11.4/  -16.9R t=-0.17 (gross t=+0.28) timeouts=2%
+4 other coins pooled, long, E1 3R              n=  423 win= 20.1% Rg=-0.074 Rn=-0.164 halves net    -3.0/  -66.6R t=-1.89 (gross t=-0.86) timeouts=8%
+4 other coins pooled, long, E2 3R              n=  392 win= 21.7% Rg=-0.009 Rn=-0.049 halves net    +9.3/  -28.6R t=-0.51 (gross t=-0.10) timeouts=8%
+time 10.285629272460938

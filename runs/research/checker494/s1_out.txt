@@ -1,0 +1,39 @@
+bars 244983 2020-01-01 00:00:00 2026-12-28 11:45:00
+BTC E1 2R sh_mode=latest                       n= 1035 win= 32.1% Rg=-0.019 Rn=-0.247 halves net  -167.7/  -87.7R t=-5.65 (gross t=-0.43) timeouts=1% {'nsig': 1096, 'nskip_risk': 61, 'ncancel': 0, 'nexp': 0, 'nskip_tgt': 0}
+BTC E1 2R sh_mode=above                        n= 1035 win= 32.1% Rg=-0.019 Rn=-0.247 halves net  -167.7/  -87.7R t=-5.65 (gross t=-0.43) timeouts=1% {'nsig': 1094, 'nskip_risk': 59, 'ncancel': 0, 'nexp': 0, 'nskip_tgt': 0}
+BTC E1 2R sh_mode=inpb                         n=  948 win= 31.6% Rg=-0.025 Rn=-0.246 halves net  -150.3/  -83.3R t=-5.71 (gross t=-0.59) timeouts=2% {'nsig': 1001, 'nskip_risk': 53, 'ncancel': 0, 'nexp': 0, 'nskip_tgt': 0}
+BTC E2 2R sh_mode=latest                       n= 1006 win= 32.8% Rg=-0.005 Rn=-0.107 halves net   -83.3/  -23.9R t=-2.45 (gross t=-0.12) timeouts=1% {'nsig': 1217, 'nskip_risk': 101, 'ncancel': 0, 'nexp': 110, 'nskip_tgt': 0}
+BTC E2 2R sh_mode=above                        n= 1006 win= 32.8% Rg=-0.005 Rn=-0.107 halves net   -83.3/  -23.9R t=-2.45 (gross t=-0.12) timeouts=1% {'nsig': 1214, 'nskip_risk': 98, 'ncancel': 0, 'nexp': 110, 'nskip_tgt': 0}
+BTC E2 2R sh_mode=inpb                         n=  907 win= 32.5% Rg=-0.006 Rn=-0.105 halves net   -66.9/  -27.9R t=-2.42 (gross t=-0.15) timeouts=1% {'nsig': 1088, 'nskip_risk': 77, 'ncancel': 0, 'nexp': 104, 'nskip_tgt': 0}
+time 1.1858112812042236
+
+E1: swing high formed BEFORE pullback start: 15% of trades; level at/below the pullback low: 0.0%
+   lower high inside pullback     n=879 win=31.6% Rg=-0.033 Rn=-0.257
+   old high (before pullback)     n=156 win=34.6% Rg=+0.060 Rn=-0.187
+   risk% quartiles [0.0057, 0.0077, 0.0113, 0.0172, 0.0236]
+   exit types (0 stop,1 target,2 time): {0: 690, 1: 332, 2: 13}  stopped on the entry bar: 0
+   bars signal->entry median 0.0  bars held median 33.0
+   by year net R: {2020: {'count': 150, 'sum': -8.29, 'mean': -0.06}, 2021: {'count': 159, 'sum': -64.35, 'mean': -0.4}, 2022: {'count': 123, 'sum': -28.78, 'mean': -0.23}, 2023: {'count': 149, 'sum': -66.24, 'mean': -0.44}, 2024: {'count': 177, 'sum': -25.94, 'mean': -0.15}, 2025: {'count': 137, 'sum': -21.06, 'mean': -0.15}, 2026: {'count': 140, 'sum': -40.69, 'mean': -0.29}}
+
+E2: swing high formed BEFORE pullback start: 14% of trades; level at/below the pullback low: 0.0%
+   lower high inside pullback     n=863 win=32.4% Rg=-0.015 Rn=-0.116
+   old high (before pullback)     n=143 win=35.0% Rg=+0.057 Rn=-0.052
+   risk% quartiles [0.0053, 0.0069, 0.0097, 0.0148, 0.0212]
+   exit types (0 stop,1 target,2 time): {0: 669, 1: 330, 2: 7}  stopped on the entry bar: 15
+   bars signal->entry median 1.0  bars held median 25.0
+   by year net R: {2020: {'count': 154, 'sum': 5.81, 'mean': 0.04}, 2021: {'count': 165, 'sum': -19.77, 'mean': -0.12}, 2022: {'count': 120, 'sum': -15.03, 'mean': -0.13}, 2023: {'count': 138, 'sum': -54.33, 'mean': -0.39}, 2024: {'count': 164, 'sum': -8.89, 'mean': -0.05}, 2025: {'count': 140, 'sum': -5.81, 'mean': -0.04}, 2026: {'count': 125, 'sum': -9.21, 'mean': -0.07}}
+
+BTC E2 2R, fill-bar target allowed            n= 1006 win= 32.8% Rg=-0.005 Rn=-0.107 halves net   -83.3/  -23.9R t=-2.45 (gross t=-0.12) timeouts=1%
+
+10 EXAMPLE TRADES (E2, 2R target). Times are UTC bar OPEN times; a bar closes 15 min later.
+pullback starts 2020-01-07 13:15:00 (low breaks prior swing low) | pullback low 7723.71 | swing high used: bar 2020-01-07 14:30:00 high 7884.59 (inside pullback) | confirm bar 2020-01-07 16:30:00 close 7903.01 | bid filled 2020-01-07 17:00:00 at 7884.59 | stop 7715.99 risk 2.14% | target 8221.80 | exit 2020-01-08 00:00:00 at 8221.80 TARGET | R gross +2.00 net +2.00
+pullback starts 2020-10-22 21:45:00 (low breaks prior swing low) | pullback low 12831.13 | swing high used: bar 2020-10-23 01:30:00 high 12942.67 (inside pullback) | confirm bar 2020-10-23 02:30:00 close 12975.53 | bid filled 2020-10-23 04:00:00 at 12942.67 | stop 12818.30 risk 0.96% | target 13191.41 | exit 2020-10-23 16:15:00 at 12818.30 STOP | R gross -1.00 net -1.14
+pullback starts 2021-06-03 07:45:00 (low breaks prior swing low) | pullback low 38518.96 | swing high used: bar 2021-06-03 08:15:00 high 38897.00 (inside pullback) | confirm bar 2021-06-03 09:00:00 close 39087.58 | bid filled 2021-06-03 11:15:00 at 38897.00 | stop 38480.44 risk 1.07% | target 39730.12 | exit 2021-06-03 13:30:00 at 38480.44 STOP | R gross -1.00 net -1.13
+pullback starts 2022-02-16 04:30:00 (low breaks prior swing low) | pullback low 43700.01 | swing high used: bar 2022-02-16 06:15:00 high 44191.77 (inside pullback) | confirm bar 2022-02-16 08:00:00 close 44207.60 | bid filled 2022-02-16 08:30:00 at 44191.77 | stop 43656.31 risk 1.21% | target 45262.69 | exit 2022-02-16 13:45:00 at 43656.31 STOP | R gross -1.00 net -1.11
+pullback starts 2023-01-14 03:00:00 (low breaks prior swing low) | pullback low 20777.37 | swing high used: bar 2023-01-14 06:45:00 high 20973.63 (inside pullback) | confirm bar 2023-01-14 08:30:00 close 21014.98 | bid filled 2023-01-14 08:45:00 at 20973.63 | stop 20756.59 risk 1.03% | target 21407.70 | exit 2023-01-14 09:15:00 at 20756.59 STOP | R gross -1.00 net -1.13
+pullback starts 2023-11-18 04:00:00 (low breaks prior swing low) | pullback low 36178.58 | swing high used: bar 2023-11-18 04:15:00 high 36426.51 (inside pullback) | confirm bar 2023-11-18 08:30:00 close 36475.72 | bid filled 2023-11-18 09:00:00 at 36426.51 | stop 36142.40 risk 0.78% | target 36994.73 | exit 2023-11-19 20:00:00 at 36994.73 TARGET | R gross +2.00 net +2.00
+pullback starts 2024-07-30 00:30:00 (low breaks prior swing low) | pullback low 65958.57 | swing high used: bar 2024-07-30 03:15:00 high 66680.00 (inside pullback) | confirm bar 2024-07-30 04:15:00 close 66762.00 | bid filled 2024-07-30 04:30:00 at 66680.00 | stop 65892.61 risk 1.18% | target 68254.78 | exit 2024-07-30 14:45:00 at 65892.61 STOP | R gross -1.00 net -1.12
+pullback starts 2025-04-22 10:15:00 (low breaks prior swing low) | pullback low 88241.33 | swing high used: bar 2025-04-22 09:45:00 high 88600.00 (BEFORE pullback) | confirm bar 2025-04-22 11:15:00 close 88632.81 | bid filled 2025-04-22 11:30:00 at 88600.00 | stop 88153.09 risk 0.50% | target 89493.82 | exit 2025-04-22 13:00:00 at 89493.82 TARGET | R gross +2.00 net +2.00
+pullback starts 2026-02-09 14:15:00 (low breaks prior swing low) | pullback low 68400.92 | swing high used: bar 2026-02-09 13:00:00 high 69299.99 (BEFORE pullback) | confirm bar 2026-02-09 15:00:00 close 69483.18 | bid filled 2026-02-09 15:15:00 at 69299.99 | stop 68332.52 risk 1.40% | target 71234.93 | exit 2026-02-10 14:30:00 at 68332.52 STOP | R gross -1.00 net -1.10
+pullback starts 2026-12-20 03:15:00 (low breaks prior swing low) | pullback low 46287.80 | swing high used: bar 2026-12-20 04:15:00 high 46530.00 (inside pullback) | confirm bar 2026-12-20 06:00:00 close 46654.48 | bid filled 2026-12-20 06:45:00 at 46530.00 | stop 46241.51 risk 0.62% | target 47106.98 | exit 2026-12-20 13:00:00 at 47106.98 TARGET | R gross +2.00 net +2.00
+time 1.3672618865966797
