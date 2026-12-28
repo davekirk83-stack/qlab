@@ -1,0 +1,38 @@
+TRAIL4H: 669 trades, total +224.6R; without best 5 +43.8R; without best 10 -83.6R; without best 20 -225.3R; best 5 = +180.8R = 80% of total; best 10 = 137%; trades >= +5R: 41, >= +10R: 25
+   to 2023: n 378 total +166.0R, without best 5 +1.1R, without best 10 -89.1R
+   2024-26: n 291 total +58.6R, without best 5 -77.6R, without best 10 -130.5R
+        n    win       R  mean   best   BTC_%
+et                                           
+2020   88  31.82  135.06  1.53  38.06  302.78
+2021  103  17.48   -2.90 -0.03  23.56   60.74
+2022   90  14.44  -17.69 -0.20  12.14  -64.30
+2023   97  17.53   51.55  0.53  37.91  155.94
+2024  108  22.22   49.98  0.46  30.48  120.24
+2025   94  24.47    0.19  0.00  16.47   -6.41
+2026   89  17.98    8.45  0.09  40.55  -45.15
+months: 84; positive 33 = 39%; negative 51; median month -2.29R; best +52.9R worst -14.1R; best 5 months = +217.5R
+quarters positive 14 of 28
+/home/claude/qlab/runs/research/checker495/s5_conc_size.py:22: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  xt = t.xt.values; last_hi = t.et.values[0]; longest = np.timedelta64(0); hi = -1e9; cur_start = t.et.values[0]; span = None
+longest run of consecutive losers: 19; worst fall -40.4R (bottom 2022-06-22); longest time under water 525 days (2021-08-10 to 2023-01-18); now -21.6R from the high, last high 2026-09-23
+win rate 20.8%: over 669 trades a run of losers this long is normal - simulated longest run median 22, 95th pct 33
+bootstrap by month, whole period: actual +225R; 5%..50%..95% +29..+219..+438R; chance total <= 0: 2.7%
+bootstrap by month, to 2023: actual +166R; 5%..50%..95% +19..+162..+328R; chance total <= 0: 2.9%
+bootstrap by month, 2024-26: actual +59R; 5%..50%..95% -64..+53..+202R; chance total <= 0: 24.4%
+bootstrap by month, 2021-26 (without 2020): actual +90R; 5%..50%..95% -69..+86..+265R; chance total <= 0: 19.3%
+bootstrap by month of the EXCESS over the matched random-long average (+0.147R a trade): actual +126R; 5%..95% -72..+338R; chance <= 0: 15.8%
+real entry, EVERY signal traded (overlap allowed): n=1621 win=20.4% mean=+0.275R (gross +0.438) tot= +445.7 halves  +295.7/ +150.0 dd= -99.5 t=+1.48 best=+40.6 top5=+187.6  v independent random long at bullish bars +0.361R
+
+=== HONEST SIZE ===
+trades a year 96; time in market 34%; median hold 11h, mean 31h; winners mean hold 4.1 days
+mean net % of position per trade +0.165% (median -0.87%); mean winner +5.31%, mean loser -1.18%; sum +111% over 7.0 years = +15.8%/yr on a 1x position held only during trades
+1%-risk sizing: position = 1%/stop distance -> median 1.05x the pot, mean 1.11x, max 2.47x (stop 0.4%); 53% of trades need more than 1x (leverage)
+at 1% risk: simple +32.1% a year (+225% total); compounded pot x5.04 = +26.0% a year; worst drawdown -34.3% of the pot (compounded), -40.4% simple
+   to 2023: +41.5% a year simple, worst drawdown -40.4%
+   2024-26: +19.6% a year simple, worst drawdown -35.7%
+   2021-26: +15.0% a year simple, worst drawdown -40.4%
+funding (Binance perp rate actually printed while each trade was open): mean 0.052% of position per trade = 0.047R a trade; total 31.5R of the +224.6R -> net of funding +0.289R a trade, total +193.1R (halves +143.0/+50.2)
+   average funding over the whole period 11.6% a year of notional; a CFD/spread-bet overnight charge is typically higher than this
+   exit cost 0.07%: +0.414R a trade, total +277R, halves +192/+85
+   exit cost 0.14%: +0.336R a trade, total +225R, halves +166/+59
+   exit cost 0.28%: +0.180R a trade, total +121R, halves +114/+7

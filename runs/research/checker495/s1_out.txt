@@ -1,0 +1,51 @@
+bars 244983 2020-01-01 00:00:00 2026-12-28 11:45:00
+--- fixed targets (skip fill-bar stops, as the rule text) ---
+target 1R (7-day limit)                      n=1181 win=49.4% mean=-0.085R (gross -0.009) tot= -100.9 halves   -62.7/  -38.2 dd=-103.3 t=-3.02 best= +1.7 top5=  +6.8 
+target 2R (7-day limit)                      n= 991 win=34.0% mean=-0.091R (gross +0.010) tot=  -89.7 halves   -72.9/  -16.8 dd=-111.4 t=-2.04 best= +2.0 top5= +10.0 
+target 3R (7-day limit)                      n= 892 win=26.7% mean=-0.073R (gross +0.038) tot=  -65.4 halves   -66.3/   +0.9 dd=-112.0 t=-1.33 best= +3.0 top5= +15.0 
+target 5R (7-day limit)                      n= 770 win=19.0% mean=-0.095R (gross +0.030) tot=  -72.8 halves   -43.8/  -28.9 dd=-121.7 t=-1.20 best= +5.0 top5= +25.0 
+target 8R (7-day limit)                      n= 678 win=16.2% mean=-0.017R (gross +0.118) tot=  -11.3 halves   +23.7/  -35.1 dd= -92.7 t=-0.15 best= +8.0 top5= +40.0 
+target 1R (30-day limit)                     n=1181 win=49.4% mean=-0.085R (gross -0.009) tot= -100.9 halves   -62.7/  -38.2 dd=-103.3 t=-3.02 best= +1.7 top5=  +6.8 
+target 2R (30-day limit)                     n= 987 win=33.6% mean=-0.091R (gross +0.009) tot=  -90.1 halves   -75.9/  -14.1 dd=-110.4 t=-2.03 best= +2.0 top5= +10.0 
+target 3R (30-day limit)                     n= 869 win=26.2% mean=-0.060R (gross +0.049) tot=  -52.5 halves   -62.4/  +10.0 dd=-107.5 t=-1.05 best= +3.0 top5= +15.0 
+target 5R (30-day limit)                     n= 732 win=17.2% mean=-0.091R (gross +0.032) tot=  -67.0 halves   -49.3/  -17.7 dd=-103.8 t=-1.06 best= +5.0 top5= +25.0 
+target 8R (30-day limit)                     n= 580 win=13.1% mean=+0.023R (gross +0.152) tot=  +13.3 halves   +58.4/  -45.1 dd= -87.9 t=+0.17 best= +8.0 top5= +40.0 
+--- claimed exits ---
+TRAIL4H                                      n= 669 win=20.8% mean=+0.336R (gross +0.491) tot= +224.6 halves  +166.0/  +58.6 dd= -40.4 t=+1.80 best=+40.6 top5=+180.8 
+   counts {'nsig': np.int32(810), 'nexp': np.int32(62), 'nfillstop': np.int32(5), 'ncancel': np.int32(0), 'nskip_risk': np.int32(74)}
+TRAIL4H only swing lows new after 1R         n= 664 win=19.7% mean=+0.327R (gross +0.482) tot= +217.1 halves  +156.1/  +61.0 dd= -45.5 t=+1.72 best=+40.6 top5=+180.8 
+TRAIL4H fill-bar stops COUNTED as losses     n= 674 win=20.6% mean=+0.325R (gross +0.480) tot= +218.9 halves  +162.6/  +56.3 dd= -40.4 t=+1.75 best=+40.6 top5=+180.8 
+BE+RUN                                       n= 796 win=16.0% mean=+0.204R (gross +0.361) tot= +162.8 halves  +100.9/  +61.9 dd= -50.5 t=+1.53 best=+40.6 top5=+182.7 
+BE+RUN new-only                              n= 795 win=14.5% mean=+0.196R (gross +0.352) tot= +155.5 halves   +99.8/  +55.7 dd= -50.5 t=+1.46 best=+40.6 top5=+182.7 
+TIME7                                        n= 596 win=13.4% mean=+0.288R (gross +0.444) tot= +171.6 halves  +153.5/  +18.1 dd= -66.8 t=+1.32 best=+48.5 top5=+193.9 
+TRAIL15 (arm 1R)                             n=1146 win=37.3% mean=-0.068R (gross +0.087) tot=  -77.4 halves   -55.2/  -22.2 dd=-119.8 t=-1.38 best=+16.1 top5= +59.1 
+TRAIL15 (immediate)                          n=1435 win=25.7% mean=-0.063R (gross +0.096) tot=  -91.1 halves   -66.1/  -25.0 dd=-122.2 t=-1.71 best=+16.1 top5= +57.3 
+THIRDS                                       n= 796 win=49.7% mean=+0.005R (gross +0.124) tot=   +4.1 halves    -8.6/  +12.8 dd= -53.8 t=+0.08 best=+14.9 top5= +67.6 
+--- bias ---
+TRAIL4H no clear bias                        n= 989 win=21.0% mean=+0.214R (gross +0.367) tot= +211.9 halves  +140.9/  +71.0 dd= -91.3 t=+1.60 best=+40.9 top5=+174.6 
+TRAIL4H against bias (bear)                  n= 784 win=21.2% mean=+0.135R (gross +0.278) tot= +105.9 halves  +170.5/  -64.6 dd=-113.9 t=+0.76 best=+51.9 top5=+207.6 
+TRAIL4H no bias filter                       n=1459 win=22.5% mean=+0.050R (gross +0.183) tot=  +73.6 halves  +126.4/  -52.8 dd=-108.0 t=+0.51 best=+51.2 top5=+192.5 
+fixed stop only, 30d (for run length)        n= 391 win= 7.9% mean=+0.932R (gross +1.090) tot= +364.5 halves  +317.0/  +47.5 dd= -69.2 t=+1.79 best=+121.5 top5=+378.5 
+   best point before the stop/30d: median 0.96R mean 4.47R; reach 1R 49% 2R 34% 3R 24% 5R 17% 8R 12% (coin flip 11%) 20R 5.1% (coin flip 4.8%)
+exit types TRAIL4H (0 stop,2 time,3 end of data): {0: 669} median bars held 44.0 mean 125.08221225710015
+risk% quantiles [0.0054, 0.0069, 0.0095, 0.0145, 0.0204]
+top 10 trades:
+                     et                  xt     entry         stop   riskpct         Rn       pct  bars
+633 2026-08-19 09:00:00 2026-08-23 05:15:00  64395.78  64101.83400  0.004565  40.554140  0.185117   368
+46  2020-07-21 01:15:00 2020-08-02 04:45:00   9178.17   9132.04881  0.005025  38.063661  0.191274  1165
+283 2023-01-10 05:15:00 2023-01-18 16:00:00  17210.29  17110.87200  0.005777  37.913330  0.219012   810
+355 2023-10-19 07:00:00 2023-10-27 17:15:00  28262.23  28102.34952  0.005657  33.824109  0.191344   808
+390 2024-02-06 13:30:00 2024-02-17 10:30:00  42895.73  42615.34200  0.006537  30.481275  0.199241  1043
+85  2020-12-14 14:00:00 2020-12-21 10:30:00  19147.00  19009.94103  0.007158  28.364552  0.203040   657
+87  2020-12-24 05:00:00 2021-01-04 07:30:00  23022.83  22680.71658  0.014860  26.794548  0.398160  1061
+393 2024-02-26 13:45:00 2024-03-03 07:30:00  51246.00  50850.53856  0.007717  25.710369  0.198405   550
+140 2021-07-22 14:30:00 2021-07-30 08:45:00  31986.49  31676.29200  0.009698  23.562464  0.228504   744
+477 2024-11-08 00:45:00 2024-11-17 02:15:00  76020.00  75418.50600  0.007912  22.976391  0.181796   869
+--- other coins, TRAIL4H with the bias ---
+ETHUSDT                                      n= 732 win=19.8% mean=+0.060R (gross +0.183) tot=  +43.9 halves   +67.9/  -24.0 dd= -67.2 t=+0.42 best=+57.6 top5=+150.6
+SOLUSDT                                      n= 663 win=17.3% mean=+0.178R (gross +0.276) tot= +118.3 halves  +124.3/   -6.0 dd= -48.6 t=+1.22 best=+48.5 top5=+156.1
+XRPUSDT                                      n= 649 win=21.1% mean=+0.284R (gross +0.404) tot= +184.1 halves   +45.6/ +138.5 dd= -63.6 t=+1.26 best=+72.6 top5=+273.1
+LINKUSDT                                     n= 750 win=20.4% mean=-0.083R (gross +0.015) tot=  -62.4 halves   -30.5/  -31.9 dd=-147.8 t=-0.85 best=+21.7 top5= +90.8
+POOLED 5 coins                               n=3463 win=19.9% mean=+0.147R (gross +0.265) tot= +508.6 halves  +373.4/ +135.3 dd=-154.0 t=+1.39 best=+72.6 top5=+305.7
+POOLED 4 alts                                n=2794 win=19.7% mean=+0.102R (gross +0.211) tot= +284.0 halves  +207.3/  +76.7 dd=-155.5 t=+0.98 best=+72.6 top5=+305.7
+time 3.294435977935791

@@ -1,0 +1,113 @@
+CHECKER 495 - "let the profit run" after the standard structure entry (BTC 15m, 4h swing-low trail), 28 Dec 2026
+==================================================================================================================
+
+VERDICT: WEAK.  The numbers reproduce and there is no look-ahead, but the +0.31R is mostly what ANY long with this
+exit earned on BTC in 2020-26, and the part that is left over for the entry is not reliable.
+
+Plain English for the owner: the result is real arithmetic, not a coding error - but it is mainly "being long a
+coin that went up 6.7x, with a small stop and a wide trail". Random long entries with the identical exit made
+about +0.15R a trade (positive in 94% of 1,000 random portfolios); the same idea short LOSES (-0.16R); and on the
+four other coins the entry does no better than random. On BTC the entry beat random by roughly +0.19R a trade, at
+the 90th-98th percentile depending on how the random set is built - suggestive, not proven - and 80% of the whole
+profit is five trades. The exit rule on its own is NOT an edge either (random shorts with the mirrored exit lose
+-0.13R): it is a sensible way to hold a rising market with small risk, and it pays only in the years BTC rises.
+
+Own code: eng.c (exit + entry engine), lib495.py; loading/resampling/swing detection reused from checker494/lib.py.
+Owner's scripts read only after my numbers were in. Costs as specified (bid free, 0.14% on every stop/time exit).
+
+1. REPRODUCTION (BTC, Jan 2020 - 28 Dec 2026)                                     [s1_out.txt]
+                    trades  won    mean R net  total    to 2023 / 2024-26   worst fall  month t  best   top 5
+   TRAIL4H mine       669   20.8%   +0.336    +224.6R   +166.0 / +58.6       -40.4R     +1.80   +40.6  +180.8 (80% of total)
+   TRAIL4H claimed    664   21%     +0.31     +207R     +153   / +53         -36R       +1.7    +41    +176
+   BE+RUN  mine       796   16.0%   +0.204    +162.8R   +100.9 / +61.9       -50.5R     +1.53   +40.6  +182.7 (112%)
+   BE+RUN  claimed                  +0.17     +133R     +81    / +52
+   TIME7   mine       596   13.4%   +0.288    +171.6R   +153.5 / +18.1       -66.8R     +1.32   +48.5  +193.9 (113%)
+   TIME7   claimed                  +0.28
+   TRAIL15 mine      1146   37.3%   -0.068    -77.4R    -55.2  / -22.2       -119.8R    -1.38   +16.1  +59.1
+   TRAIL15 claimed                  -0.10
+   THIRDS  mine       796   49.7%   +0.005    +4.1R     -8.6   / +12.8   (claimed -0.02)
+   Fixed targets: 1R -0.085, 2R -0.091, 3R -0.06, 5R -0.09, 8R +0.02 (claimed -0.11/-0.10/-0.08/-0.09/0.00). Yes.
+   Fat tail: best point before the original stop: median 0.96R, mean 4.5R; 12% reach 8R (coin flip 11%), 5.1% reach
+   20R (4.8%) - i.e. the runs are almost exactly as fat as a coin flip's; the mean is carried by a handful.
+   No clear bias +0.214R (claimed +0.18); against the bias +0.135R, 2024-26 -64.6R (claimed +0.16, negative: yes).
+   Other coins: ETH +0.060, SOL +0.178, XRP +0.284, LINK -0.083 (claimed +0.06/+0.14/+0.35/-0.11). Reproduced.
+   My 5 extra trades / slightly higher mean come from the trail reading (mine: any known 4h swing low once 1R up;
+   "only swing lows that became known after 1R" gives 664 trades, +0.327R, +217R). Counting the 5 fill-bar stops as
+   losses instead of skipping them: 674 trades, +0.325R. Neither matters.
+   LOOK-AHEAD CHECK [s2_out.txt]: clean. (i) Truncation test: every value the engine reads at a bar (4h trail level,
+   bias, 15m swing levels) recomputed on data cut off at that bar - 480 values at 60 random bars, 0 mismatches.
+   (ii) Independent pure-python re-simulation of all 669 trades with 4h swings built a different way: identical to
+   1e-13R; 462 stop raises, every one used a swing low whose 4h bar started >= 12h before (2 later bars closed); a
+   raise at a 15m close only takes effect from the next bar; stop checked at the open first (0 gap exits in the data).
+   The owner's shift(3) on 4h bars is the same timing. One optimism to note: the bid is assumed filled on a touch.
+
+2. THE CONTROL (same exit, same costs, stop distances drawn from the real trades, 1,000 portfolios each) [s3_out.txt, s3b_out.txt]
+   One at a time, 669 trades per portfolio:
+     (a) random bars while 4h bias bullish      random mean +0.147R (5%..95%: -0.01..+0.31), 94% of portfolios > 0.  REAL at percentile 97
+     (b) random bars any time                   random mean +0.093R (-0.10..+0.29), 78% > 0.                          REAL at percentile 98
+     (c) real entry bars shifted +/- 1-5 days   random mean +0.189R (+0.01..+0.38), 96% > 0.                          REAL at percentile 90
+   2024-26 only (BTC x1.13): real +59R v random +8 / -6 / +24 -> percentile 95 / 95 / 78.
+   BUT the answer depends on how densely the random entries are drawn, because "one at a time" lets each big run be
+   caught only once:
+     fewer random signals (1.25x669 candidates, ~430-550 trades):  random +0.21 / +0.17 / +0.20R -> REAL at percentile 82 / 91 / 86
+     no one-at-a-time rule (every random long simulated alone):     random +0.361R (bullish bars), +0.276R (any bar)
+        v the real entry with every signal traded: +0.275R (1,621 trades)  -> REAL BELOW random (percentile 44 / 68)
+   So the real entry is somewhere between "no better than random" and "top 2-10%". That is not a confirmed edge.
+   BE+RUN: percentile 96 / 97 / 78.   TIME7: 82 / 88 / 64.
+   MIRROR (shorts, bearish bias, stop lowered above each new 4h swing high): 677 trades, 19% won, -0.160R, total -108R
+     (to 2023 -115R, 2024-26 +7R). Random shorts with the mirrored exit: -0.13R (only 6-10% of portfolios > 0); the
+     real mirror is at percentile 35-38 of them - no better than random. BE+RUN mirror -0.177R, TIME7 mirror -0.111R.
+     Chandelier and daily-trail mirrors also negative. Pooled 5 coins short: -0.116R, -390R.
+     => structure + trail does NOT make money where drift does not help.
+   Random longs AGAINST the bias (bearish) still make +0.095R; random shorts WITH a bullish bias lose -0.16R. The sign
+   follows the direction of the trade, not the structure.
+   BUY AND HOLD for scale: BTC 7,181 -> 48,130 = x6.70 (+570%); to 2023 x5.89, 2024-26 x1.13. TRAIL4H is in the market
+   34% of the time (872 days); buy-and-hold pro rata for that time = +92%; TRAIL4H on an unleveraged position made
+   +111% (sum of trade %), +87% compounded. BTC's own log return while a trade was open: +1.39 of the +1.90 total.
+   By year (real, R / BTC year): 2020 +135 / +303%; 2021 -3 / +61%; 2022 -18 / -64%; 2023 +52 / +156%; 2024 +50 / +120%;
+   2025 +0 / -6%; 2026 +8 / -45%. Random longs by year: +0.93, +0.23, -0.28, +1.24, +0.42, -0.25, -0.03R a trade.
+
+3. CONCENTRATION [s5_out.txt]
+   Total +224.6R; without the best 5: +43.8R; without the best 10: -83.6R; without the best 20: -225R.
+   To 2023: +166R, without best 5 +1R. 2024-26: +59R, without best 5 -78R. 25 trades of 669 made >= +10R.
+   Months positive 33 of 84 (39%), median month -2.3R; quarters positive 14 of 28; best 5 months = +217R of the +225R.
+   Longest run of losers 19 (a 21% win rate gives a longest run of ~22 over this many trades, 33 at the unlucky end).
+   Worst fall -40.4R (low June 2022); longest time under water 525 days (Aug 2021 - Jan 2023); currently -21.6R from
+   the last high (23 Sep 2026).
+   Bootstrap by month: whole period +29..+438R (5%..95%), chance <= 0: 2.7%.  2024-26: -64..+202R, chance <= 0: 24%.
+   Without 2020: -69..+265R, chance <= 0: 19%.  The EXCESS over random longs (+0.147R): -72..+338R, chance <= 0: 16%.
+
+4. ROBUSTNESS (BTC long unless stated; mean R net; halves; percentile v its own matched random-long control) [s4_out.txt]
+   4h trail swing 3      +0.108  +47/+38   89      trail from 0.5R       +0.283  +161/+36  92
+   4h trail swing 5      +0.336  +166/+59  96      trail from 2R         +0.318  +144/+61  96
+   4h trail swing 9      +0.363  +148/+64  95      trail immediately     +0.271  +158/+40  95
+   daily swing lows (5)  +0.847  +332/+38  89      chandelier 3xATR 4h   +0.370  +153/+60  85
+   daily swing lows (3)  +0.718  +281/+65  92      ENTRY AT MARKET       +0.094  +81/-16   32
+   bias = 4h close>EMA50 +0.278  +170/+38  82      no bias filter        +0.050  +126/-53  71
+   no clear bias         +0.214  +141/+71  96      against the bias      +0.135  +171/-65  66
+   ETH +0.060 (+68/-24) pct 56;  SOL +0.178 (+124/-6) pct 73;  XRP +0.284 (+46/+139) pct 32;  LINK -0.083 (-31/-32) pct 35
+   Pooled 5 coins +0.147R, +509R (+373/+135), t +1.39; pooled 4 other coins +0.102R, t +0.98.
+   Count: 24 long versions; 23 positive; 18 positive in both halves; month-clustered t >= 2: NONE (best +1.92);
+   9 beat their random control at the 95th percentile - all of them BTC with the resting bid. 7 short versions: 1 positive.
+   Two things to take from this: (1) the exit is robust - almost any wide trail on a BTC long was positive, which is
+   what drift looks like; (2) whatever the entry adds exists only on BTC and only with the free bid fill - at market it
+   is worse than random, and on ETH/SOL/XRP/LINK it is indistinguishable from random.
+
+5. HONEST SIZE IF TRADED [s5_out.txt]
+   96 trades a year; in the market 34% of the time; median hold 11 hours, winners ~4 days.
+   Mean net +0.165% of position per trade (median -0.87%; average winner +5.3%, average loser -1.2%).
+   Risking 1% of the pot per trade: position ~1.05x the pot (up to 2.5x on the tightest stops; 53% of trades need
+   leverage). Result +32% a year simple (+26% compounded) over the 7 years; to 2023 +41%/yr, 2024-26 +20%/yr,
+   2021-26 +15%/yr. Worst drawdown -34% of the pot compounded (-40% simple). Win rate 21%; 19 losers in a row
+   happened and 25-33 in a row should be expected; 61% of months lose; 17 months under water at one point.
+   Not in those figures: funding. At the Binance perp rate actually printed while each trade was open it costs
+   0.047R a trade (-31R of the +225R -> +0.289R); a CFD overnight charge would be more. Exit cost doubled to 0.28%:
+   +0.180R, 2024-26 falls to +7R.
+
+6. ONE LINE: WEAK - positive (+0.34R a trade), reproduced, no look-ahead, but mostly BTC drift harvested by a wide trail
+   (random longs +0.15R, shorts -0.16R); the entry's extra is BTC-only, bid-fill-only, rests on five trades, and sits
+   at the 90th-98th percentile of random at best (below random if every signal is traded). The exit rule alone is not
+   an edge: it is a low-risk way of being long, worth having only alongside a reason to expect the market to rise.
+
+Files: eng.c, lib495.py, s1_repro.py, s2_lookahead.py, s3_control.py, s3b_density.py, s4_robust.py, s5_conc_size.py
+(each runs in under 30 seconds), their *_out.txt, robust.csv, trades_TRAIL4H*.csv.

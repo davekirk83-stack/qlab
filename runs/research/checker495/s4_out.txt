@@ -1,0 +1,46 @@
+=== BTC, one change at a time from TRAIL4H (bid entry, bullish 4h swing bias, arm 1R, 5-bar 4h swing lows, 30 days) ===
+BASE TRAIL4H                                 n= 669 win=20.8% mean=+0.336R (gross +0.491) tot= +224.6 halves  +166.0/  +58.6 dd= -40.4 t=+1.80 best=+40.6 top5=+180.8 | random-long control +0.147R, real at pctile 96
+4h trail swing length 3                      n= 787 win=23.1% mean=+0.108R (gross +0.264) tot=  +84.7 halves   +46.5/  +38.1 dd= -84.3 t=+0.79 best=+41.5 top5=+164.9 | random-long control +0.029R, real at pctile 89
+4h trail swing length 9                      n= 583 win=19.0% mean=+0.363R (gross +0.519) tot= +211.5 halves  +147.5/  +64.0 dd= -47.1 t=+1.60 best=+68.6 top5=+211.6 | random-long control +0.181R, real at pctile 95
+trail starts at 0.5R                         n= 697 win=20.9% mean=+0.283R (gross +0.440) tot= +197.2 halves  +161.2/  +36.0 dd= -47.2 t=+1.59 best=+40.6 top5=+180.8 | random-long control +0.142R, real at pctile 92
+trail starts at 2R                           n= 645 win=19.7% mean=+0.318R (gross +0.472) tot= +205.0 halves  +143.7/  +61.3 dd= -44.8 t=+1.72 best=+40.6 top5=+180.8 | random-long control +0.156R, real at pctile 96
+trail starts immediately                     n= 731 win=19.6% mean=+0.271R (gross +0.428) tot= +197.8 halves  +157.5/  +40.3 dd= -46.4 t=+1.62 best=+40.6 top5=+180.8 | random-long control +0.125R, real at pctile 95
+trail on DAILY swing lows (5-bar)            n= 436 win=13.3% mean=+0.847R (gross +1.004) tot= +369.3 halves  +331.6/  +37.8 dd= -60.4 t=+1.90 best=+121.5 top5=+373.1 | random-long control +0.559R, real at pctile 89
+trail on daily swing lows (3-bar)            n= 482 win=15.8% mean=+0.718R (gross +0.875) tot= +345.9 halves  +280.5/  +65.4 dd= -43.9 t=+1.92 best=+121.5 top5=+329.4 | random-long control +0.461R, real at pctile 92
+chandelier 3xATR(14) 4h from highest close   n= 575 win=18.1% mean=+0.370R (gross +0.524) tot= +212.6 halves  +153.0/  +59.7 dd= -39.0 t=+1.64 best=+58.0 top5=+214.4 | random-long control +0.221R, real at pctile 85
+chandelier, starts immediately               n= 575 win=18.1% mean=+0.371R (gross +0.524) tot= +213.1 halves  +153.3/  +59.7 dd= -39.0 t=+1.64 best=+58.0 top5=+214.4 | random-long control +0.251R, real at pctile 83
+entry at MARKET (0.14% in)                   n= 691 win=20.5% mean=+0.094R (gross +0.369) tot=  +64.8 halves   +80.9/  -16.1 dd= -68.5 t=+0.58 best=+33.8 top5=+154.6 | random-long control +0.136R, real at pctile 32
+fill-bar stops counted as losses             n= 674 win=20.6% mean=+0.325R (gross +0.480) tot= +218.9 halves  +162.6/  +56.3 dd= -40.4 t=+1.75 best=+40.6 top5=+180.8 | random-long control +0.143R, real at pctile 96
+only swing lows new after 1R                 n= 664 win=19.7% mean=+0.327R (gross +0.482) tot= +217.1 halves  +156.1/  +61.0 dd= -45.5 t=+1.72 best=+40.6 top5=+180.8 | random-long control +0.133R, real at pctile 98
+BE+RUN                                       n= 796 win=16.0% mean=+0.204R (gross +0.361) tot= +162.8 halves  +100.9/  +61.9 dd= -50.5 t=+1.53 best=+40.6 top5=+182.7 | random-long control +0.075R, real at pctile 96
+no 30-day limit                              n= 669 win=20.8% mean=+0.336R (gross +0.491) tot= +224.6 halves  +166.0/  +58.6 dd= -40.4 t=+1.80 best=+40.6 top5=+180.8 | random-long control +0.155R, real at pctile 96
+10-day limit                                 n= 673 win=20.7% mean=+0.340R (gross +0.495) tot= +228.7 halves  +168.5/  +60.2 dd= -40.4 t=+1.79 best=+40.6 top5=+184.6 | random-long control +0.168R, real at pctile 97
+--- bias variants ---
+bias = 4h close above 50-bar EMA             n= 749 win=21.2% mean=+0.278R (gross +0.444) tot= +207.9 halves  +170.1/  +37.8 dd= -74.8 t=+1.69 best=+38.4 top5=+173.7 | random-long control +0.195R, real at pctile 82
+no clear bias                                n= 989 win=21.0% mean=+0.214R (gross +0.367) tot= +211.9 halves  +140.9/  +71.0 dd= -91.3 t=+1.60 best=+40.9 top5=+174.6 | random-long control +0.084R, real at pctile 96
+against the bias (bearish)                   n= 784 win=21.2% mean=+0.135R (gross +0.278) tot= +105.9 halves  +170.5/  -64.6 dd=-113.9 t=+0.76 best=+51.9 top5=+207.6 | random-long control +0.104R, real at pctile 66
+no bias filter at all                        n=1459 win=22.5% mean=+0.050R (gross +0.183) tot=  +73.6 halves  +126.4/  -52.8 dd=-108.0 t=+0.51 best=+51.2 top5=+192.5 | random-long control +0.023R, real at pctile 71
+--- mirror shorts ---
+MIRROR shorts, bearish bias, mirrored 4h trail n= 677 win=19.4% mean=-0.160R (gross +0.002) tot= -108.3 halves  -115.1/   +6.8 dd=-163.8 t=-1.41 best=+45.5 top5=+128.2 | random-long control -0.123R, real at pctile 33
+MIRROR shorts, chandelier                    n= 591 win=15.2% mean=-0.149R (gross +0.014) tot=  -88.1 halves  -114.4/  +26.3 dd=-173.4 t=-0.99 best=+46.1 top5=+142.6 | random-long control -0.192R, real at pctile 67
+MIRROR shorts, daily swing trail             n= 467 win=10.1% mean=-0.125R (gross +0.048) tot=  -58.2 halves  -110.0/  +51.9 dd=-170.8 t=-0.51 best=+65.4 top5=+191.2 | random-long control -0.178R, real at pctile 67
+--- other coins (TRAIL4H base) and their mirrors ---
+ETHUSDT long                                 n= 732 win=19.8% mean=+0.060R (gross +0.183) tot=  +43.9 halves   +67.9/  -24.0 dd= -67.2 t=+0.42 best=+57.6 top5=+150.6 | random-long control +0.047R, real at pctile 56
+ETHUSDT mirror short                         n= 683 win=17.6% mean=-0.125R (gross +0.006) tot=  -85.6 halves   -61.9/  -23.7 dd=-119.8 t=-0.97 best=+42.7 top5=+114.2 | random-long control -0.132R, real at pctile 58
+      ETHUSDT buy and hold x12.92; to 2023 x17.72; 2024-26 x0.73
+SOLUSDT long                                 n= 663 win=17.3% mean=+0.178R (gross +0.276) tot= +118.3 halves  +124.3/   -6.0 dd= -48.6 t=+1.22 best=+48.5 top5=+156.1 | random-long control +0.116R, real at pctile 73
+SOLUSDT mirror short                         n= 618 win=20.9% mean=-0.077R (gross +0.020) tot=  -47.3 halves   +59.9/ -107.3 dd=-144.1 t=-0.61 best=+27.6 top5= +96.0 | random-long control -0.114R, real at pctile 71
+      SOLUSDT buy and hold x21.72; to 2023 x30.48; 2024-26 x0.71
+XRPUSDT long                                 n= 649 win=21.1% mean=+0.284R (gross +0.404) tot= +184.1 halves   +45.6/ +138.5 dd= -63.6 t=+1.26 best=+72.6 top5=+273.1 | random-long control +0.391R, real at pctile 32
+XRPUSDT mirror short                         n= 644 win=22.0% mean=+0.026R (gross +0.149) tot=  +16.7 halves   -16.4/  +33.1 dd= -46.9 t=+0.26 best=+21.3 top5= +89.1 | random-long control -0.034R, real at pctile 78
+      XRPUSDT buy and hold x4.79; to 2023 x3.13; 2024-26 x1.53
+LINKUSDT long                                n= 750 win=20.4% mean=-0.083R (gross +0.015) tot=  -62.4 halves   -30.5/  -31.9 dd=-147.8 t=-0.85 best=+21.7 top5= +90.8 | random-long control -0.049R, real at pctile 35
+LINKUSDT mirror short                        n= 727 win=18.2% mean=-0.228R (gross -0.126) tot= -165.4 halves   -92.1/  -73.3 dd=-193.9 t=-2.42 best=+25.1 top5= +97.4 | random-long control -0.132R, real at pctile 4
+      LINKUSDT buy and hold x3.25; to 2023 x5.28; 2024-26 x0.62
+POOLED 5 coins long                          n=3463 win=19.9% mean=+0.147R (gross +0.265) tot= +508.6 halves  +373.4/ +135.3 dd=-154.0 t=+1.39 best=+72.6 top5=+305.7
+POOLED 4 alts long                           n=2794 win=19.7% mean=+0.102R (gross +0.211) tot= +284.0 halves  +207.3/  +76.7 dd=-155.5 t=+0.98 best=+72.6 top5=+305.7
+POOLED 5 coins mirror short                  n=3349 win=19.5% mean=-0.116R (gross +0.007) tot= -390.0 halves  -225.6/ -164.4 dd=-477.3 t=-1.62 best=+45.5 top5=+167.5
+
+HONEST COUNT (long versions, excl. pooled): 24 run; positive net 23; positive in both halves 18; month-clustered t>=2: 0 (best t +1.92); beat the matched random-long control at >=95th percentile: 9; >=90th: 12
+MIRROR short versions: 7 run; positive net 1; both halves 0
+time 13.412598133087158

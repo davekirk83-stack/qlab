@@ -1,0 +1,24 @@
+truncation test: 480 values at 60 random bars, mismatches 0 3.2227773666381836
+independent re-sim of 669 trades: max |R difference| vs C engine 2.88e-13; stop raises 462; smallest gap between swing-bar START and the 15m close that used it: 0 days 12:00:00 (must be >= 12h); exits filled at a gap open: 0
+
+example: filled 2020-01-06 01:00:00 at 7373.96, stop 7310.68; exit 2020-01-09 10:15:00 at 7862.13 R net +7.54
+   2020-01-07 00:00:00  stop 7310.68 -> 7457.97  (4h swing-low bar started 2020-01-06 12:00:00)
+   2020-01-08 04:00:00  stop 7457.97 -> 7715.99  (4h swing-low bar started 2020-01-07 16:00:00)
+   2020-01-09 08:00:00  stop 7715.99 -> 7862.13  (4h swing-low bar started 2020-01-08 20:00:00)
+
+example: filled 2020-01-12 02:45:00 at 8089.97, stop 7952.04; exit 2020-01-19 11:15:00 at 8797.57 R net +5.04
+   2020-01-14 00:45:00  stop 7952.04 -> 8047.83  (4h swing-low bar started 2020-01-13 12:00:00)
+   2020-01-15 16:00:00  stop 8047.83 -> 8555.44  (4h swing-low bar started 2020-01-15 04:00:00)
+   2020-01-16 12:00:00  stop 8555.44 -> 8577.41  (4h swing-low bar started 2020-01-16 00:00:00)
+   2020-01-18 16:00:00  stop 8577.41 -> 8797.57  (4h swing-low bar started 2020-01-18 04:00:00)
+
+example: filled 2020-04-24 18:15:00 at 7519.99, stop 7418.25; exit 2020-05-04 01:30:00 at 8703.29 R net +11.51
+   2020-04-25 16:00:00  stop 7418.25 -> 7423.64  (4h swing-low bar started 2020-04-25 00:00:00)
+   2020-04-26 04:00:00  stop 7423.64 -> 7469.06  (4h swing-low bar started 2020-04-25 16:00:00)
+   2020-04-27 00:00:00  stop 7469.06 -> 7472.52  (4h swing-low bar started 2020-04-26 12:00:00)
+   2020-04-28 00:00:00  stop 7472.52 -> 7598.39  (4h swing-low bar started 2020-04-27 12:00:00)
+   2020-04-28 16:00:00  stop 7598.39 -> 7651.46  (4h swing-low bar started 2020-04-28 04:00:00)
+   2020-05-01 04:00:00  stop 7651.46 -> 8392.60  (4h swing-low bar started 2020-04-30 16:00:00)
+   2020-05-02 04:00:00  stop 8392.60 -> 8646.65  (4h swing-low bar started 2020-05-01 16:00:00)
+   2020-05-04 00:00:00  stop 8646.65 -> 8703.29  (4h swing-low bar started 2020-05-03 12:00:00)
+time 3.362720012664795
