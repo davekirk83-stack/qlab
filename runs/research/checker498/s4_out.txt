@@ -1,0 +1,82 @@
+OVERLAP (all levers, ten coins; trade = filled order, key = coin + UTC day of signal)
+  PDH 1241 / R1 927: same coin+day 721 = 58% of PDH, 78% of R1; same bar 32%
+  PDH 1241 / RET 1136: same coin+day 1008 = 81% of PDH, 89% of RET; same bar 0%
+  R1 927 / RET 1136: same coin+day 635 = 69% of R1, 56% of RET; same bar 10%
+  distinct coin-days with any trade 1554; in all three 614
+  R1 trades entered while a PDH trade is open on that coin: 67%
+  RET trades entered while a PDH trade is open on that coin: 92%
+  monthly R correlation PDH-R1: +0.92
+  monthly R correlation PDH-RET: +0.98
+  monthly R correlation R1-RET: +0.90
+
+=== COMBINED BOOK: owner mechanics (resting order filled on a touch, free entry) ===
+  trades 1380 = 207 a year (ten coins); won 24.1%; net +0.415R; total +573R; median -1.05R; avg stop 2.41%; net % of position per trade +0.865% (median -1.83%)
+  which signal got the trade: {'PDH': 996, 'R1': 301, 'RET': 83} | net R by signal: {'PDH': 0.39, 'R1': 0.46, 'RET': 0.53}
+  by year: 2020 +0.54 (183, +98R) | 2021 +1.00 (234, +234R) | 2022 -0.49 (143, -70R) | 2023 +0.64 (214, +137R) | 2024 +0.41 (250, +103R) | 2025 -0.16 (204, -33R) | 2026 +0.69 (152, +104R)
+  2020-23: n=  774 win=23.9% net=+0.515R tot= +398.9R | 2024-26: n=  606 win=24.3% net=+0.288R tot= +174.3R | 2024-26 %/trade +0.282
+  main: n=  529 win=28.4% net=+0.780R tot= +412.8R | 2024-26 n=  241 win=27.8% net=+0.660R tot= +159.2R
+  unseen: n=  851 win=21.4% net=+0.188R tot= +160.3R | 2024-26 n=  365 win=21.9% net=+0.041R tot=  +15.1R
+  worst drawdown -114R (from 2021-09-07 to 2023-01-16)
+  longest losing run 25 trades
+  months positive 37% (30 of 81); median month -1.1R; worst month -27R; best +148R; losing months in a row max 9
+  without best 5: +290R (+0.211) | best 10: +139R (+0.101) | best 20: -63R (-0.046) | best trade +85R; top 1% = +507R
+  2024-26 (+174R) without best 5: +25R | best 10: -68R | best 20: -175R
+  bootstrap by month: total 5-95% +141..+1063R, chance <=0 1.1% | 2024-26: -114..+522R, chance <=0 18.9%
+  across coins (monthly R): mean pairwise correlation +0.16 (min -0.14, max +0.64); months when >=7 of the coins that traded lost: 20 of 81; months when >=70% of active coins lost: 50; when >=70% won: 9
+  weekly R mean pairwise correlation +0.11; worst week -15R, worst month -27R
+  by coin: ADA +0.20(126) AVAX +0.24(108) BNB +0.32(175) BTC +0.95(154) DOGE +1.56(99) ETH +0.54(155) LINK +0.05(160) LTC -0.59(183) SOL +0.60(121) XRP +1.11(99)
+  by coin 2024-26: ADA -0.11(58) AVAX -0.36(52) BNB -0.04(80) BTC +0.88(68) DOGE +1.52(47) ETH +0.57(70) LINK +0.24(54) LTC -0.55(74) SOL +0.30(64) XRP +1.03(39)
+
+=== COMBINED BOOK: resting order must be traded through by 0.05% ===
+  trades 1370 = 206 a year (ten coins); won 23.0%; net +0.355R; total +487R; median -1.05R; avg stop 2.43%; net % of position per trade +0.764% (median -1.85%)
+  which signal got the trade: {'PDH': 981, 'R1': 300, 'RET': 89} | net R by signal: {'PDH': 0.37, 'R1': 0.43, 'RET': -0.06}
+  by year: 2020 +0.52 (181, +95R) | 2021 +0.99 (233, +230R) | 2022 -0.56 (142, -79R) | 2023 +0.60 (211, +127R) | 2024 +0.31 (249, +78R) | 2025 -0.20 (203, -40R) | 2026 +0.50 (151, +76R)
+  2020-23: n=  767 win=22.9% net=+0.486R tot= +372.7R | 2024-26: n=  603 win=23.1% net=+0.189R tot= +114.2R | 2024-26 %/trade +0.164
+  main: n=  524 win=26.9% net=+0.663R tot= +347.4R | 2024-26 n=  238 win=26.5% net=+0.462R tot= +110.0R
+  unseen: n=  846 win=20.6% net=+0.165R tot= +139.5R | 2024-26 n=  365 win=20.8% net=+0.012R tot=   +4.2R
+  worst drawdown -126R (from 2021-09-07 to 2023-01-16)
+  longest losing run 28 trades
+  months positive 35% (28 of 81); median month -1.6R; worst month -27R; best +136R; losing months in a row max 12
+  without best 5: +208R (+0.152) | best 10: +57R (+0.042) | best 20: -136R (-0.101) | best trade +85R; top 1% = +500R
+  2024-26 (+114R) without best 5: -35R | best 10: -114R | best 20: -211R
+  bootstrap by month: total 5-95% +69..+951R, chance <=0 2.4% | 2024-26: -146..+427R, chance <=0 27.2%
+  across coins (monthly R): mean pairwise correlation +0.15 (min -0.18, max +0.65); months when >=7 of the coins that traded lost: 20 of 81; months when >=70% of active coins lost: 51; when >=70% won: 9
+  weekly R mean pairwise correlation +0.10; worst week -15R, worst month -27R
+  by coin: ADA +0.18(126) AVAX +0.23(108) BNB +0.28(175) BTC +0.79(150) DOGE +1.49(98) ETH +0.50(155) LINK +0.05(157) LTC -0.61(182) SOL +0.51(120) XRP +0.91(99)
+  by coin 2024-26: ADA -0.14(58) AVAX -0.39(52) BNB -0.11(81) BTC +0.57(65) DOGE +1.52(47) ETH +0.56(70) LINK +0.21(53) LTC -0.55(74) SOL +0.20(64) XRP +0.54(39)
+
+=== COMBINED BOOK: market at next open, 0.14% each way ===
+  trades 1378 = 207 a year (ten coins); won 23.2%; net +0.354R; total +488R; median -1.10R; avg stop 2.41%; net % of position per trade +0.736% (median -1.97%)
+  which signal got the trade: {'PDH': 994, 'R1': 301, 'RET': 83} | net R by signal: {'PDH': 0.35, 'R1': 0.33, 'RET': 0.45}
+  by year: 2020 +0.48 (183, +87R) | 2021 +1.01 (232, +235R) | 2022 -0.55 (143, -79R) | 2023 +0.56 (214, +119R) | 2024 +0.34 (250, +85R) | 2025 -0.24 (204, -48R) | 2026 +0.58 (152, +89R)
+  2020-23: n=  772 win=23.2% net=+0.469R tot= +362.2R | 2024-26: n=  606 win=23.3% net=+0.207R tot= +125.6R | 2024-26 %/trade +0.146
+  main: n=  529 win=27.0% net=+0.717R tot= +379.2R | 2024-26 n=  241 win=26.1% net=+0.571R tot= +137.5R
+  unseen: n=  849 win=20.8% net=+0.128R tot= +108.6R | 2024-26 n=  365 win=21.4% net=-0.033R tot=  -11.9R
+  worst drawdown -128R (from 2021-09-07 to 2023-01-16)
+  longest losing run 33 trades
+  months positive 32% (26 of 81); median month -1.3R; worst month -29R; best +145R; losing months in a row max 12
+  without best 5: +204R (+0.149) | best 10: +54R (+0.039) | best 20: -150R (-0.110) | best trade +86R; top 1% = +506R
+  2024-26 (+126R) without best 5: -23R | best 10: -115R | best 20: -221R
+  bootstrap by month: total 5-95% +51..+970R, chance <=0 3.1% | 2024-26: -160..+471R, chance <=0 27.4%
+  across coins (monthly R): mean pairwise correlation +0.16 (min -0.16, max +0.63); months when >=7 of the coins that traded lost: 21 of 81; months when >=70% of active coins lost: 52; when >=70% won: 6
+  weekly R mean pairwise correlation +0.10; worst week -16R, worst month -29R
+  by coin: ADA +0.14(126) AVAX +0.19(108) BNB +0.23(175) BTC +0.84(154) DOGE +1.50(99) ETH +0.49(155) LINK -0.01(160) LTC -0.65(181) SOL +0.54(121) XRP +1.09(99)
+  by coin 2024-26: ADA -0.17(58) AVAX -0.42(52) BNB -0.15(80) BTC +0.75(68) DOGE +1.46(47) ETH +0.48(70) LINK +0.18(54) LTC -0.63(74) SOL +0.23(64) XRP +0.96(39)
+
+=== COMBINED BOOK: owner mechanics + VOL as well ===
+  trades 1238 = 186 a year (ten coins); won 24.3%; net +0.459R; total +568R; median -1.05R; avg stop 2.44%; net % of position per trade +0.979% (median -1.85%)
+  which signal got the trade: {'PDH': 862, 'R1': 283, 'RET': 93} | net R by signal: {'PDH': 0.53, 'R1': 0.28, 'RET': 0.35}
+  by year: 2020 +0.58 (163, +95R) | 2021 +1.13 (213, +242R) | 2022 -0.46 (120, -55R) | 2023 +0.75 (191, +143R) | 2024 +0.46 (223, +102R) | 2025 -0.30 (186, -56R) | 2026 +0.68 (142, +97R)
+  2020-23: n=  687 win=24.6% net=+0.618R tot= +424.9R | 2024-26: n=  551 win=24.0% net=+0.260R tot= +143.3R | 2024-26 %/trade +0.223
+  main: n=  473 win=29.4% net=+0.878R tot= +415.3R | 2024-26 n=  216 win=29.2% net=+0.680R tot= +146.9R
+  unseen: n=  765 win=21.2% net=+0.200R tot= +152.9R | 2024-26 n=  335 win=20.6% net=-0.011R tot=   -3.6R
+  worst drawdown -118R (from 2024-12-05 to 2026-08-05)
+  longest losing run 25 trades
+  months positive 35% (28 of 81); median month -1.8R; worst month -23R; best +150R; losing months in a row max 11
+  without best 5: +278R (+0.225) | best 10: +128R (+0.104) | best 20: -69R (-0.056) | best trade +85R; top 1% = +489R
+  2024-26 (+143R) without best 5: -6R | best 10: -90R | best 20: -195R
+  bootstrap by month: total 5-95% +138..+1063R, chance <=0 1.2% | 2024-26: -136..+481R, chance <=0 24.4%
+  across coins (monthly R): mean pairwise correlation +0.17 (min -0.10, max +0.70); months when >=7 of the coins that traded lost: 15 of 81; months when >=70% of active coins lost: 48; when >=70% won: 8
+  weekly R mean pairwise correlation +0.12; worst week -12R, worst month -23R
+  by coin: ADA +0.23(102) AVAX +0.43(93) BNB +0.33(161) BTC +1.08(136) DOGE +1.66(93) ETH +0.51(142) LINK -0.12(154) LTC -0.62(162) SOL +0.69(106) XRP +1.39(89)
+  by coin 2024-26: ADA -0.16(46) AVAX -0.31(48) BNB -0.03(76) BTC +1.03(61) DOGE +1.51(45) ETH +0.43(62) LINK -0.15(55) LTC -0.60(65) SOL +0.28(57) XRP +1.15(36)

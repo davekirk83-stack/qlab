@@ -1,0 +1,80 @@
+SIDE long   portfolios 1000   (percentile = share of random portfolios the real result beats; net R per filled trade)
+
+=== PDH PICKED (long) ===
+  REAL main 4    n= 2301 net +0.355R tot   +817R | 2024-26 n=1013 net +0.094R tot   +95R
+     control [same filters, same year           ] avg +0.075R (5-95% -0.080..+0.246; n~2181) real pctile  99.7 | 2024-26 avg -0.021R (-0.225..+0.220) real pctile  81.5 | excess total +654R, 2024-26 +116R
+     control [+VOL>=1.5 on the random bar       ] avg +0.086R (5-95% -0.069..+0.255; n~2174) real pctile  99.1 | 2024-26 avg -0.037R (-0.232..+0.199) real pctile  85.0 | excess total +630R, 2024-26 +131R
+     control [SAME DAYS as the signals (biased) ] avg +0.785R (5-95% +0.567..+1.036; n~1523) real pctile   0.0 | 2024-26 avg +0.700R (+0.381..+1.049) real pctile   0.2 | excess total -377R, 2024-26 -360R
+  REAL unseen 6  n= 3399 net +0.152R tot   +518R | 2024-26 n=1453 net +0.033R tot   +47R
+     control [same filters, same year           ] avg -0.034R (5-95% -0.166..+0.097; n~3184) real pctile  98.5 | 2024-26 avg -0.136R (-0.301..+0.039) real pctile  94.4 | excess total +629R, 2024-26 +234R
+     control [+VOL>=1.5 on the random bar       ] avg -0.022R (5-95% -0.140..+0.104; n~3158) real pctile  98.1 | 2024-26 avg -0.124R (-0.277..+0.048) real pctile  93.4 | excess total +587R, 2024-26 +217R
+     control [SAME DAYS as the signals (biased) ] avg +0.587R (5-95% +0.396..+0.794; n~2212) real pctile   0.0 | 2024-26 avg +0.442R (+0.209..+0.713) real pctile   0.2 | excess total -780R, 2024-26 -369R
+  REAL ten       n= 5700 net +0.234R tot  +1335R | 2024-26 n=2466 net +0.058R tot  +143R
+     control [same filters, same year           ] avg +0.010R (5-95% -0.091..+0.113; n~5365) real pctile 100.0 | 2024-26 avg -0.089R (-0.222..+0.049) real pctile  96.1 | excess total +1282R, 2024-26 +350R
+     control [+VOL>=1.5 on the random bar       ] avg +0.022R (5-95% -0.070..+0.123; n~5332) real pctile  99.9 | 2024-26 avg -0.088R (-0.219..+0.037) real pctile  96.9 | excess total +1217R, 2024-26 +348R
+     control [SAME DAYS as the signals (biased) ] avg +0.667R (5-95% +0.523..+0.827; n~3735) real pctile   0.0 | 2024-26 avg +0.547R (+0.355..+0.757) real pctile   0.0 | excess total -1157R, 2024-26 -729R
+  per coin pctile vs first control (all / 2024-26): BTC 93/33 ETH 99/83 SOL 62/23 XRP 91/89 ADA 100/90 AVAX 88/83 BNB 18/72 DOGE 80/96 LINK 98/27 LTC 68/14
+
+=== R1 PICKED (long) ===
+  REAL main 4    n= 1946 net +0.295R tot   +574R | 2024-26 n= 925 net +0.193R tot  +179R
+     control [same filters, same year           ] avg +0.093R (5-95% +0.003..+0.181; n~1804) real pctile 100.0 | 2024-26 avg +0.009R (-0.095..+0.123) real pctile  99.4 | excess total +407R, 2024-26 +172R
+     control [SAME DAYS as the signals (biased) ] avg +0.642R (5-95% +0.530..+0.758; n~1304) real pctile   0.0 | 2024-26 avg +0.499R (+0.354..+0.659) real pctile   0.0 | excess total -262R, 2024-26 -126R
+  REAL unseen 6  n= 2841 net +0.194R tot   +552R | 2024-26 n=1352 net +0.072R tot   +97R
+     control [same filters, same year           ] avg +0.012R (5-95% -0.053..+0.081; n~2727) real pctile 100.0 | 2024-26 avg -0.059R (-0.144..+0.026) real pctile  99.2 | excess total +518R, 2024-26 +173R
+     control [SAME DAYS as the signals (biased) ] avg +0.485R (5-95% +0.395..+0.577; n~1950) real pctile   0.0 | 2024-26 avg +0.369R (+0.267..+0.479) real pctile   0.0 | excess total -394R, 2024-26 -242R
+  REAL ten       n= 4787 net +0.235R tot  +1126R | 2024-26 n=2277 net +0.121R tot  +276R
+     control [same filters, same year           ] avg +0.044R (5-95% -0.008..+0.100; n~4531) real pctile 100.0 | 2024-26 avg -0.032R (-0.098..+0.032) real pctile 100.0 | excess total +925R, 2024-26 +345R
+     control [SAME DAYS as the signals (biased) ] avg +0.548R (5-95% +0.474..+0.622; n~3254) real pctile   0.0 | 2024-26 avg +0.420R (+0.338..+0.514) real pctile   0.0 | excess total -656R, 2024-26 -368R
+  per coin pctile vs first control (all / 2024-26): BTC 98/87 ETH 100/98 SOL 89/92 XRP 89/84 ADA 100/76 AVAX 69/78 BNB 96/90 DOGE 94/94 LINK 99/84 LTC 85/72
+
+=== RET PICKED (long) ===
+  REAL main 4    n= 1463 net +0.572R tot   +837R | 2024-26 n= 647 net +0.513R tot  +332R
+     control [same filters, same year           ] avg +0.082R (5-95% -0.169..+0.344; n~1426) real pctile  99.7 | 2024-26 avg -0.025R (-0.344..+0.348) real pctile  98.4 | excess total +720R, 2024-26 +349R
+     control [+VOL>=1.5 on the random bar       ] avg +0.106R (5-95% -0.147..+0.383; n~1420) real pctile  99.3 | 2024-26 avg -0.039R (-0.358..+0.358) real pctile  98.7 | excess total +687R, 2024-26 +357R
+     control [SAME DAYS as the signals (biased) ] avg +0.901R (5-95% +0.550..+1.321; n~958) real pctile   6.2 | 2024-26 avg +0.819R (+0.318..+1.376) real pctile  17.4 | excess total -26R, 2024-26 -7R
+  REAL unseen 6  n= 2265 net +0.304R tot   +688R | 2024-26 n= 942 net +0.058R tot   +55R
+     control [same filters, same year           ] avg -0.052R (5-95% -0.242..+0.161; n~2186) real pctile  99.6 | 2024-26 avg -0.149R (-0.384..+0.132) real pctile  89.9 | excess total +803R, 2024-26 +192R
+     control [+VOL>=1.5 on the random bar       ] avg -0.031R (5-95% -0.218..+0.179; n~2169) real pctile  99.2 | 2024-26 avg -0.140R (-0.373..+0.119) real pctile  89.9 | excess total +756R, 2024-26 +183R
+     control [SAME DAYS as the signals (biased) ] avg +0.656R (5-95% +0.365..+0.998; n~1469) real pctile   2.4 | 2024-26 avg +0.374R (+0.040..+0.729) real pctile   6.4 | excess total -275R, 2024-26 -175R
+  REAL ten       n= 3728 net +0.409R tot  +1525R | 2024-26 n=1589 net +0.244R tot  +387R
+     control [same filters, same year           ] avg +0.001R (5-95% -0.153..+0.164; n~3612) real pctile 100.0 | 2024-26 avg -0.099R (-0.288..+0.127) real pctile  99.5 | excess total +1523R, 2024-26 +541R
+     control [+VOL>=1.5 on the random bar       ] avg +0.023R (5-95% -0.136..+0.189; n~3588) real pctile  99.9 | 2024-26 avg -0.099R (-0.299..+0.114) real pctile  99.7 | excess total +1443R, 2024-26 +541R
+     control [SAME DAYS as the signals (biased) ] avg +0.753R (5-95% +0.517..+1.009; n~2427) real pctile   0.3 | 2024-26 avg +0.552R (+0.264..+0.884) real pctile   3.6 | excess total -300R, 2024-26 -182R
+  per coin pctile vs first control (all / 2024-26): BTC 93/75 ETH 94/26 SOL 94/76 XRP 95/100 ADA 97/98 AVAX 69/21 BNB 54/39 DOGE 97/90 LINK 88/44 LTC 85/51
+
+=== PDH ALL-LEVERS (long) ===
+  REAL main 4    n=  479 net +0.803R tot   +385R | 2024-26 n= 211 net +0.706R tot  +149R
+     control [same filters, same year           ] avg +0.438R (5-95% +0.214..+0.684; n~489) real pctile  99.3 | 2024-26 avg +0.299R (+0.022..+0.607) real pctile  98.1 | excess total +171R, 2024-26 +85R
+     control [SAME DAYS as the signals (biased) ] avg +1.032R (5-95% +0.755..+1.313; n~338) real pctile   9.2 | 2024-26 avg +0.933R (+0.567..+1.328) real pctile  16.6 | excess total +36R, 2024-26 +9R
+  REAL unseen 6  n=  762 net +0.219R tot   +167R | 2024-26 n= 318 net +0.080R tot   +25R
+     control [same filters, same year           ] avg +0.114R (5-95% -0.054..+0.304; n~736) real pctile  81.9 | 2024-26 avg -0.084R (-0.271..+0.126) real pctile  90.9 | excess total +83R, 2024-26 +51R
+     control [SAME DAYS as the signals (biased) ] avg +0.522R (5-95% +0.293..+0.731; n~527) real pctile   1.4 | 2024-26 avg +0.187R (-0.030..+0.432) real pctile  22.8 | excess total -108R, 2024-26 -15R
+  REAL ten       n= 1241 net +0.444R tot   +551R | 2024-26 n= 529 net +0.330R tot  +174R
+     control [same filters, same year           ] avg +0.243R (5-95% +0.105..+0.384; n~1225) real pctile  99.2 | 2024-26 avg +0.075R (-0.085..+0.248) real pctile  99.4 | excess total +254R, 2024-26 +136R
+     control [SAME DAYS as the signals (biased) ] avg +0.721R (5-95% +0.545..+0.885; n~865) real pctile   0.6 | 2024-26 avg +0.490R (+0.299..+0.705) real pctile   9.4 | excess total -72R, 2024-26 -6R
+  per coin pctile vs first control (all / 2024-26): BTC 98/98 ETH 84/76 SOL 92/93 XRP 74/65 ADA 72/58 AVAX 80/65 BNB 42/70 DOGE 96/100 LINK 46/33 LTC 1/14
+
+=== R1 ALL-LEVERS (long) ===
+  REAL main 4    n=  375 net +0.636R tot   +239R | 2024-26 n= 185 net +0.436R tot   +81R
+     control [same filters, same year           ] avg +0.388R (5-95% +0.161..+0.642; n~373) real pctile  94.6 | 2024-26 avg +0.251R (-0.018..+0.534) real pctile  86.3 | excess total +94R, 2024-26 +37R
+     control [SAME DAYS as the signals (biased) ] avg +1.018R (5-95% +0.745..+1.325; n~264) real pctile   0.6 | 2024-26 avg +0.686R (+0.351..+1.043) real pctile  10.9 | excess total -30R, 2024-26 -7R
+  REAL unseen 6  n=  552 net +0.161R tot    +89R | 2024-26 n= 264 net -0.189R tot   -50R
+     control [same filters, same year           ] avg +0.101R (5-95% -0.073..+0.295; n~536) real pctile  70.1 | 2024-26 avg -0.055R (-0.250..+0.155) real pctile  13.2 | excess total +35R, 2024-26 -36R
+     control [SAME DAYS as the signals (biased) ] avg +0.430R (5-95% +0.200..+0.639; n~384) real pctile   2.2 | 2024-26 avg +0.158R (-0.051..+0.375) real pctile   0.1 | excess total -76R, 2024-26 -78R
+  REAL ten       n=  927 net +0.354R tot   +328R | 2024-26 n= 449 net +0.069R tot   +31R
+     control [same filters, same year           ] avg +0.219R (5-95% +0.077..+0.360; n~909) real pctile  94.0 | 2024-26 avg +0.072R (-0.099..+0.245) real pctile  47.5 | excess total +130R, 2024-26 +1R
+     control [SAME DAYS as the signals (biased) ] avg +0.669R (5-95% +0.478..+0.845; n~649) real pctile   0.0 | 2024-26 avg +0.377R (+0.196..+0.567) real pctile   0.3 | excess total -106R, 2024-26 -84R
+  per coin pctile vs first control (all / 2024-26): BTC 98/98 ETH 54/57 SOL 85/49 XRP 69/53 ADA 66/22 AVAX 12/58 BNB 56/14 DOGE 94/68 LINK 41/36 LTC 7/10
+
+=== RET ALL-LEVERS (long) ===
+  REAL main 4    n=  426 net +0.704R tot   +300R | 2024-26 n= 199 net +0.466R tot   +93R
+     control [same filters, same year           ] avg +0.433R (5-95% +0.173..+0.690; n~441) real pctile  95.3 | 2024-26 avg +0.293R (-0.027..+0.617) real pctile  82.6 | excess total +110R, 2024-26 +34R
+     control [SAME DAYS as the signals (biased) ] avg +0.897R (5-95% +0.616..+1.205; n~304) real pctile  13.6 | 2024-26 avg +0.770R (+0.390..+1.149) real pctile   9.6 | excess total +28R, 2024-26 -14R
+  REAL unseen 6  n=  710 net +0.201R tot   +143R | 2024-26 n= 295 net +0.150R tot   +44R
+     control [same filters, same year           ] avg +0.112R (5-95% -0.068..+0.307; n~693) real pctile  77.2 | 2024-26 avg -0.079R (-0.278..+0.128) real pctile  97.1 | excess total +65R, 2024-26 +68R
+     control [SAME DAYS as the signals (biased) ] avg +0.486R (5-95% +0.259..+0.703; n~495) real pctile   2.3 | 2024-26 avg +0.155R (-0.067..+0.404) real pctile  52.2 | excess total -97R, 2024-26 +12R
+  REAL ten       n= 1136 net +0.389R tot   +442R | 2024-26 n= 494 net +0.277R tot  +137R
+     control [same filters, same year           ] avg +0.236R (5-95% +0.090..+0.398; n~1133) real pctile  94.3 | 2024-26 avg +0.072R (-0.096..+0.251) real pctile  96.5 | excess total +175R, 2024-26 +102R
+     control [SAME DAYS as the signals (biased) ] avg +0.641R (5-95% +0.455..+0.817; n~798) real pctile   1.2 | 2024-26 avg +0.401R (+0.210..+0.604) real pctile  15.4 | excess total -69R, 2024-26 -2R
+  per coin pctile vs first control (all / 2024-26): BTC 90/56 ETH 98/92 SOL 84/77 XRP 47/40 ADA 71/63 AVAX 19/62 BNB 56/63 DOGE 96/98 LINK 71/80 LTC 1/19
+done 46 s
