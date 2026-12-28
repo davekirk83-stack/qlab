@@ -12,6 +12,9 @@ PART 2 BID ON CONFIRMATION. Confirmation = price trades through the level and a 
  Stop: DK v2 = half a step under the sweep low; cluster book = 1% under the sweep low. Exits as each book (DK v2: third off +1.5%, rest +3%; cluster: +3%), 7 days.
  Reported with the share of confirmations where the bid fills, and what the UNFILLED confirmations did (move to +3% without us = the cost of waiting).
  M  (reference) buy at market on the confirmation close, same stop and exits.
+ADDED 28 Dec before its own run (DK 08:11: "I do in my own trading but it's not something we do herein"; record: his confirmation is on the 4-hour chart, and
+ doc 270 tested a 4h-close + MACD add at market and dropped it): H1 = confirmation on a 4-HOUR close back above the level, then a resting bid at the level (24h).
+ H2 = his way: the base ladder as now, plus an extra half-size resting bid at the level after a 4-hour close back above it (stop unchanged); shown per unit of budget.
 PASS (either part): total and total/worst-fall above that book's base in BOTH halves. Results are % of one full budget, so a version that fills less often is not flattered."""
 import warnings; warnings.filterwarnings("ignore")
 import sys, io, contextlib; sys.path.insert(0, "src")
@@ -51,7 +54,7 @@ def v2(mode):
     for j, lvl, step in setups():
         if j <= busy: continue
         rungs = [lvl * (1 - step * r) for r in range(4)]; stop = rungs[-1] * (1 - step); ii = np.searchsorted(cpi, j + 1); nc = cpi[ii] if ii < len(cpi) else 10 ** 9
-        qty = cost = pnl = 0.0; part = False; done = [False] * 4; k1 = None; res = None; kend = min(N - 1, j + 96 * 7); live = True; k = j
+        qty = cost = pnl = 0.0; part = False; done = [False] * 4; k1 = None; res = None; kend = min(N - 1, j + 96 * 7); live = True; k = j; addk = None; added = False
         for k in range(j, kend + 1):
             for r in range(4):
                 if live and not done[r] and k <= j + 192 and L[k] <= rungs[r]: done[r] = True; qty += w[r]; cost += w[r] * rungs[r]; k1 = k1 if k1 is not None else k
@@ -64,20 +67,24 @@ def v2(mode):
             if mode == "X1" and k == k1 and C[k] < rungs[0]: res = pnl + qty * (C[k] * MK - avg); break
             if mode == "X2" and k == k1 and C[k] < rungs[0]: live = False
             if mode == "X3" and C[k] < rungs[0] * (1 - 2 * step): res = pnl + qty * (C[k] * MK - avg); break
+            if mode == "H2":
+                if addk is not None and not added and k > addk and k <= addk + 96 and L[k] <= rungs[0]: qty += 0.5; cost += 0.5 * rungs[0]; added = True; avg = cost / qty
+                if addk is None and k > k1 and C[k] > rungs[0] and U[k].hour % 4 == 3 and U[k].minute == 45: addk = k
             if not part and k > k1 and H[k] >= avg * 1.015: q = qty / 3; pnl += q * avg * 0.015; qty -= q; cost = avg * qty; part = True
             if k > k1 and H[k] >= avg * 1.03: res = pnl + qty * avg * 0.03; break
         if qty <= 0 and res is None: continue
         if res is None: res = pnl + qty * (C[kend] * MK - cost / qty)
-        out.append((U[j], res / lvl * 100)); busy = max(k, j + 96)
+        out.append((U[j], res / lvl * 100)); busy = max(k, j + 96); ADDS.append(added)
     return S_(out)
-def v2_confirm(mode):
+ADDS = []
+def v2_confirm(mode, h4=False):
     out = []; busy = -1; nconf = nfill = 0; missed = []
     for j, lvl, step in setups():
         if j <= busy: continue
         ii = np.searchsorted(cpi, j + 1); nc = cpi[ii] if ii < len(cpi) else 10 ** 9; lo = np.inf; kc = None
         for k in range(j, min(N - 1, j + 192) + 1):
             lo = min(lo, L[k])
-            if lo <= lvl and C[k] > lvl and L[k] <= lvl * 1.0 or (lo <= lvl and C[k] > lvl): kc = k; break
+            if lo <= lvl and C[k] > lvl and (not h4 or (U[k].hour % 4 == 3 and U[k].minute == 45)): kc = k; break
         if kc is None: continue
         nconf += 1; stop = lo * (1 - 0.5 * step); mid = (lvl + lo) / 2; kend = min(N - 1, kc + 96 * 7)
         if mode == "M": r, ke = manage(kc + 1, 1.0, C[kc] / MK, stop, kend, nc); out.append((U[j], r / lvl * 100)); busy = max(ke, j + 96); continue
@@ -104,8 +111,10 @@ print("PART 2a bid on confirmation, DK v2 levels (% of a ladder; full size on th
 line("base (four resting bids, no waiting)", v2("base"))
 for nm, m in (("M  market on the confirmation close", "M"), ("R1 bid at the level (retest)", "R1"), ("R2 half at level, half midway", "R2"), ("R3 bid midway to the sweep low", "R3")):
     r = v2_confirm(m)
-    if m == "M": line(nm, r)
+    if m == "M": line(nm, r[0])
     else: line(nm, r[0], f"| confirmations {r[1]}, bid filled {r[2] / r[1]:.0%}, unfilled that ran +3% without us {r[3]:.0%}")
+r = v2_confirm("R1", h4=True); line("H1 4h-close confirmation, bid at level", r[0], f"| confirmations {r[1]}, bid filled {r[2] / r[1]:.0%}, unfilled that ran +3% without us {r[3]:.0%}")
+ADDS.clear(); r = v2("H2"); line("H2 base ladder + half-size add bid (raw)", r, f"| add filled on {np.mean(ADDS):.0%} of campaigns")
 # ---------------- cluster book
 with contextlib.redirect_stdout(io.StringIO()): import liq_book as LB
 H2, L2, C2, O2, N2 = LB.H, LB.L, LB.C, LB.O, LB.N; U2 = pd.DatetimeIndex(LB.IX).tz_localize("UTC"); E = LB.events(cpi=True)
