@@ -1,0 +1,111 @@
+building signals and outcomes for 10 coins ...
+
+PER SETUP: card as written (market entry, card stop, RUN) -> version chosen on 2020-23 (4 coins) -> how that version did where it was NOT chosen
+ 01 opening range
+    as written : 2020-23 n 2905 -0.097R tot   -283 | 2024-26 n 2081 -0.107R tot   -222
+    chosen     : TREND, card stop, MAKER, RUN
+                 2020-23 n 1754 +0.261R tot   +457 | TEST 2024-26 n 1178 +0.224R tot   +264 win 14% | UNSEEN COINS all n 4568 +0.160R tot   +729 / 2024-26 n 1873 +0.074R tot   +138  <== CANDIDATE
+ 02 round number
+    as written : 2020-23 n 1003 +0.214R tot   +215 | 2024-26 n  741 -0.173R tot   -128
+    chosen     : VOL, card stop, MAKER, RUN
+                 2020-23 n  714 +0.576R tot   +411 | TEST 2024-26 n  542 +0.027R tot    +14 win 13% | UNSEEN COINS all n 1915 +0.332R tot   +636 / 2024-26 n  789 +0.160R tot   +126  <== CANDIDATE
+ 03 VWAP reclaim
+    as written : 2020-23 n 2212 +0.122R tot   +271 | 2024-26 n 1713 -0.004R tot     -7
+    chosen     : no filter, card stop, MAKER, RUN
+                 2020-23 n 2209 +0.226R tot   +498 | TEST 2024-26 n 1712 +0.118R tot   +201 win 23% | UNSEEN COINS all n 5864 +0.059R tot   +344 / 2024-26 n 2551 -0.053R tot   -136  
+ 04 prior-day high
+    as written : 2020-23 n 1590 +0.285R tot   +453 | 2024-26 n 1191 -0.132R tot   -158
+    chosen     : VOL, card stop, MAKER, RUN
+                 2020-23 n 1343 +0.571R tot   +767 | TEST 2024-26 n  996 +0.117R tot   +116 win 14% | UNSEEN COINS all n 3444 +0.157R tot   +540 / 2024-26 n 1424 +0.053R tot    +75  <== CANDIDATE
+ 05 pivot R1
+    as written : 2020-23 n 1051 +0.366R tot   +385 | 2024-26 n  909 +0.134R tot   +121
+    chosen     : no filter, card stop, MAKER, RUN
+                 2020-23 n 1049 +0.436R tot   +457 | TEST 2024-26 n  905 +0.223R tot   +202 win 27% | UNSEEN COINS all n 2846 +0.212R tot   +604 / 2024-26 n 1315 +0.088R tot   +116  <== CANDIDATE
+ 06 breakout retest
+    as written : 2020-23 n 1282 +0.140R tot   +180 | 2024-26 n  964 -0.128R tot   -123
+    chosen     : VOL, card stop, MAKER, RUN
+                 2020-23 n  755 +0.773R tot   +584 | TEST 2024-26 n  599 +0.404R tot   +242 win 12% | UNSEEN COINS all n 2014 +0.333R tot   +671 / 2024-26 n  836 +0.236R tot   +198  <== CANDIDATE
+ 07 failed breakout
+    as written : 2020-23 n 1231 -0.177R tot   -218 | 2024-26 n  992 -0.195R tot   -194
+    chosen     : BIAS + TREND, card stop, MAKER, RUN
+                 2020-23 n  171 +0.472R tot    +81 | TEST 2024-26 n  155 -0.489R tot    -76 win 12% | UNSEEN COINS all n  582 +0.158R tot    +92 / 2024-26 n  256 -0.291R tot    -74  
+ 08 volume climax
+    as written : 2020-23 n  532 +0.263R tot   +140 | 2024-26 n  457 -0.532R tot   -243
+    chosen     : TREND, card stop, MAKER, RUN
+                 2020-23 n  275 +0.756R tot   +208 | TEST 2024-26 n  206 -0.337R tot    -69 win 21% | UNSEEN COINS all n  614 +0.022R tot    +13 / 2024-26 n  275 -0.129R tot    -36  
+ 09 NR7 hour
+    as written : 2020-23 n 4918 -0.029R tot   -145 | 2024-26 n 3753 -0.306R tot  -1149
+    chosen     : TREND, card stop, MAKER, RUN
+                 2020-23 n 3645 +0.262R tot   +955 | TEST 2024-26 n 2877 -0.053R tot   -152 win 15% | UNSEEN COINS all n10319 -0.086R tot   -886 / 2024-26 n 4537 -0.145R tot   -659  
+ 11 Bollinger squeeze
+    as written : 2020-23 n 2589 -0.098R tot   -253 | 2024-26 n 1794 -0.303R tot   -544
+    chosen     : TREND, card stop, MAKER, RUN
+                 2020-23 n 1401 +0.624R tot   +874 | TEST 2024-26 n 1047 +0.034R tot    +36 win 10% | UNSEEN COINS all n 3999 -0.081R tot   -323 / 2024-26 n 1749 -0.211R tot   -368  
+ 12 bull flag
+    as written : 2020-23 n  376 +0.389R tot   +146 | 2024-26 n  154 +0.012R tot     +2
+    chosen     : TREND, card stop, MAKER, RUN
+                 2020-23 n  204 +0.861R tot   +176 | TEST 2024-26 n   72 +0.126R tot     +9 win 22% | UNSEEN COINS all n  445 +0.222R tot    +99 / 2024-26 n  149 -0.033R tot     -5  
+ 13 VWAP stretch (short)
+    as written : 2020-23 n 1404 -0.359R tot   -504 | 2024-26 n  659 -0.228R tot   -150
+    chosen     : TREND + VOL, WIDE stop, MAKER, RUN
+                 2020-23 n  209 -0.050R tot    -10 | TEST 2024-26 n  168 -0.035R tot     -6 win 35% | UNSEEN COINS all n  684 -0.081R tot    -55 / 2024-26 n  309 -0.139R tot    -43  
+ 14 head and shoulders
+    as written : 2020-23 n 1095 -0.131R tot   -144 | 2024-26 n  642 -0.296R tot   -190
+    chosen     : BIAS + TREND, WIDE stop, MAKER, RUN
+                 2020-23 n  159 +0.297R tot    +47 | TEST 2024-26 n  131 -0.374R tot    -49 win 23% | UNSEEN COINS all n  478 -0.028R tot    -13 / 2024-26 n  217 -0.061R tot    -13  
+ 15 ascending triangle
+    as written : 2020-23 n 2688 +0.046R tot   +122 | 2024-26 n 2094 -0.067R tot   -141
+    chosen     : VOL, card stop, MAKER, RUN
+                 2020-23 n 1151 +0.597R tot   +688 | TEST 2024-26 n  948 +0.207R tot   +196 win 21% | UNSEEN COINS all n 2803 +0.267R tot   +747 / 2024-26 n 1225 +0.191R tot   +234  <== CANDIDATE
+ 16 inside bar 1h
+    as written : 2020-23 n 3233 +0.051R tot   +163 | 2024-26 n 2605 -0.217R tot   -564
+    chosen     : no filter, card stop, MAKER, RUN
+                 2020-23 n 3233 +0.165R tot   +534 | TEST 2024-26 n 2612 -0.078R tot   -203 win 19% | UNSEEN COINS all n 8816 -0.009R tot    -78 / 2024-26 n 3803 -0.073R tot   -278  
+ 17 US open range
+    as written : 2020-23 n 2016 +0.043R tot    +87 | 2024-26 n 1740 -0.035R tot    -60
+    chosen     : TREND, WIDE stop, MAKER, RUN
+                 2020-23 n 1015 +0.433R tot   +440 | TEST 2024-26 n  941 +0.228R tot   +215 win 27% | UNSEEN COINS all n 2774 +0.104R tot   +289 / 2024-26 n 1318 +0.020R tot    +27  <== CANDIDATE
+ 18 support turns resistance
+    as written : 2020-23 n 1142 -0.282R tot   -322 | 2024-26 n  909 -0.112R tot   -102
+    chosen     : TREND + VOL, card stop, MAKER, RUN
+                 2020-23 n  326 +0.367R tot   +120 | TEST 2024-26 n  348 +0.229R tot    +80 win 13% | UNSEEN COINS all n 1005 -0.109R tot   -110 / 2024-26 n  514 -0.080R tot    -41  
+ 19 higher-low pullback
+    as written : 2020-23 n 3845 -0.186R tot   -716 | 2024-26 n 2640 -0.309R tot   -816
+    chosen     : BIAS + TREND, card stop, MAKER, RUN
+                 2020-23 n  788 +0.611R tot   +482 | TEST 2024-26 n  518 +0.360R tot   +186 win 13% | UNSEEN COINS all n 1987 +0.430R tot   +854 / 2024-26 n  773 -0.240R tot   -185  
+ 20 swing-high break, ATR stop
+    as written : 2020-23 n 5568 +0.009R tot    +53 | 2024-26 n 4419 -0.307R tot  -1356
+    chosen     : no filter, card stop, MAKER, RUN
+                 2020-23 n 5576 +0.182R tot  +1014 | TEST 2024-26 n 4415 -0.091R tot   -400 win 16% | UNSEEN COINS all n15751 -0.022R tot   -339 / 2024-26 n 6942 -0.128R tot   -886  
+
+WHAT EACH LEVER DOES ON AVERAGE across the 19 setups, all ten coins (change in net R a trade against the card as written with the RUN exit; whole period / 2024-26; setups helped)
+  BIAS   +0.060R / +0.057R   helped 14 of 19 whole period, 11 in 2024-26
+  TREND  +0.121R / +0.043R   helped 19 of 19 whole period, 14 in 2024-26
+  VOL    +0.107R / +0.113R   helped 16 of 19 whole period, 16 in 2024-26
+  SESS   +0.028R / -0.003R   helped 13 of 19 whole period, 12 in 2024-26
+  WIDE   +0.121R / +0.158R   helped 19 of 19 whole period, 19 in 2024-26
+  MAKER  +0.143R / +0.164R   helped 18 of 19 whole period, 19 in 2024-26
+  RUN    +0.145R / +0.062R   helped 16 of 19 whole period, 15 in 2024-26
+
+ALL LEVERS ON TOGETHER, no picking (BIAS + TREND, WIDE stop, MAKER, RUN), every setup, all ten coins
+  01 opening range               n 2668 +0.166R tot   +442 win 25% | 2020-23   +367 | 2024-26    +75 (+0.068R) | month-t +1.6
+  02 round number                n  803 +0.392R tot   +315 win 20% | 2020-23   +171 | 2024-26   +143 (+0.426R) | month-t +1.7
+  03 VWAP reclaim                n 1926 +0.300R tot   +579 win 24% | 2020-23   +476 | 2024-26   +103 (+0.124R) | month-t +2.0
+  04 prior-day high              n 1263 +0.522R tot   +659 win 22% | 2020-23   +481 | 2024-26   +178 (+0.331R) | month-t +2.2
+  05 pivot R1                    n  932 +0.418R tot   +390 win 30% | 2020-23   +353 | 2024-26    +37 (+0.082R) | month-t +2.0
+  06 breakout retest             n 1122 +0.449R tot   +504 win 22% | 2020-23   +351 | 2024-26   +153 (+0.321R) | month-t +2.0
+  07 failed breakout             n  896 -0.028R tot    -25 win 27% | 2020-23    +76 | 2024-26   -101 (-0.236R) | month-t -0.3
+  08 volume climax               n  351 +0.251R tot    +88 win 30% | 2020-23   +123 | 2024-26    -35 (-0.229R) | month-t +1.1
+  09 NR7 hour                    n 5304 +0.126R tot   +668 win 24% | 2020-23   +685 | 2024-26    -17 (-0.007R) | month-t +1.7
+  11 Bollinger squeeze           n 2250 +0.138R tot   +310 win 24% | 2020-23   +327 | 2024-26    -17 (-0.016R) | month-t +1.2
+  12 bull flag                   n  257 +0.600R tot   +154 win 23% | 2020-23   +112 | 2024-26    +42 (+0.536R) | month-t +1.8
+  13 VWAP stretch (short)        n  890 -0.071R tot    -63 win 29% | 2020-23     +9 | 2024-26    -73 (-0.184R) | month-t -0.8
+  14 head and shoulders          n  768 -0.020R tot    -15 win 27% | 2020-23    +47 | 2024-26    -62 (-0.179R) | month-t -0.1
+  15 ascending triangle          n 2014 +0.432R tot   +871 win 24% | 2020-23   +678 | 2024-26   +193 (+0.218R) | month-t +2.6
+  16 inside bar 1h               n 4498 +0.161R tot   +724 win 25% | 2020-23   +621 | 2024-26   +104 (+0.051R) | month-t +1.8
+  17 US open range               n 1841 +0.196R tot   +361 win 25% | 2020-23   +244 | 2024-26   +118 (+0.129R) | month-t +1.4
+  18 support turns resistance    n  932 +0.061R tot    +56 win 24% | 2020-23    +38 | 2024-26    +18 (+0.039R) | month-t +0.4
+  19 higher-low pullback         n 2610 +0.304R tot   +794 win 22% | 2020-23   +626 | 2024-26   +168 (+0.152R) | month-t +2.1
+  20 swing-high break, ATR stop  n 3762 +0.232R tot   +872 win 22% | 2020-23   +762 | 2024-26   +111 (+0.069R) | month-t +2.0
+
+candidates: [('01 opening range', 'TREND, card stop, MAKER, RUN'), ('02 round number', 'VOL, card stop, MAKER, RUN'), ('04 prior-day high', 'VOL, card stop, MAKER, RUN'), ('05 pivot R1', 'no filter, card stop, MAKER, RUN'), ('06 breakout retest', 'VOL, card stop, MAKER, RUN'), ('15 ascending triangle', 'VOL, card stop, MAKER, RUN'), ('17 US open range', 'TREND, WIDE stop, MAKER, RUN')]
