@@ -1,0 +1,107 @@
+CHECKER 490 - toxicity filter on the two BTC liquidation paper books                      28 Dec 2026
+=====================================================================================================
+VERDICT: WEAK.
+Plain English: the filter is worth keeping on the LADDER book (it turns a roughly break-even book into a slightly
+positive one, and that part holds up), but the big improvement claimed for the SINGLE book is not real - the "without"
+and "with" runs were made on two different input files - and with the filter neither book is yet proven to make money.
+
+Own code: core.py (levels, taps, trades), analyse.py (all tests) -> numbers.txt. variants.py and owner_engine_compare.py
+were written AFTER my numbers, only to explain differences. Units: % of one full budget. Data: BTCUSDT_15m_taker, 244,983 bars.
+
+1. REPRODUCTION
+                                   n     mean    total   halves        fall   by year 20..26
+ LADDER no filter   claimed      1391  -0.030    -42   +0.03/-0.09    -90    neg 24,25,26
+                    mine         1371  -0.010    -14   +0.01/-0.03    -76    +12 -6 -8 +37 -14 -27 -8
+                    owner engine,
+                    filter OFF   1362  +0.005     +7   +0.02/-0.01    -66    +6 +2 -3 +33 -3 -20 -6
+ LADDER filter      claimed      1278  +0.050    +63   +0.04/+0.06    -38.5  +7 +19 -3 +28 +15 +1 -3
+                    mine         1286  +0.032    +41   +0.02/+0.05    -49    +12 +10 -14 +35 +4 -4 -2
+                    owner engine 1278  +0.050    +63   +0.04/+0.06    -38.5  (exact match)
+ SINGLE no filter   claimed      2717  +0.082   +224   +0.17/-0.01   -146
+                    mine         2577  +0.084   +217   +0.14/+0.03    -97    (half of holding off at +1%)
+                    owner engine,
+                    filter OFF   2624  +0.144   +379   +0.24/+0.05   -113    +146 +177 . +55 +39 -60 +21
+ SINGLE filter      claimed      2074  +0.192   +399   +0.31/+0.08    -89    2025 -45, 2026 +16
+                    mine         2039  +0.119   +242   +0.19/+0.05    -77    2025 -52, 2026 +14
+                    owner engine 2074  +0.192   +399   (exact match)
+ -> The WITH-filter figures reproduce exactly on the owner's engine. The WITHOUT-filter figures do NOT: the same engine
+    on the same file with the filter switched off gives ladder +7 (not -42) and single +379 (not +224).
+    Cause: runs/research/liq_review_490/out.txt was produced 11:50; data_long/btc_1m.parquet was rewritten 11:56 (it now
+    holds the 15-min taker bars with delta); out_with_toxicity.txt was produced 11:56. src/liq_book.events() applies the
+    filter ALWAYS (there is no switch), so the 11:50 "no filter" run can only have been filter-free because the old file
+    had no usable taker flow. The two columns therefore compare different data, not filter on/off.
+ -> Like-for-like filter effect:  LADDER  +56 (owner engine) / +55 (mine)        - claimed +105
+                                  SINGLE  +20 (owner engine) / +25 (mine)        - claimed +175
+    Share of taps removed: 20% (all taps), 21% (gated) - in line with the claimed 8-24%.
+    "Those taps lose heavily": ladder campaigns removed (n 224) average -0.24% - yes. Single trades removed (n 538)
+    average -0.05% - no, that is ordinary.
+ Why my single total is lower than the owner engine's (+242 v +399), found by changing one thing at a time (variants.py):
+    (a) the owner's second bid (-1%) can still fill AFTER the +1% half-exit: about +60 to +80;
+    (b) when one bar touches several levels the owner keeps an arbitrary one (first in level order, often a LOWER level),
+        I keep the highest (the one actually hit first): about +60 to +110;  (c) levels never expire in the owner's
+        engine (rule text says 30 days): about +20. With (a)+(b)+(c) my code gives +434 with filter / +452 without.
+    Under those choices the single-book filter effect is -18 to -3, i.e. nothing.
+
+2. LOOK-AHEAD
+ Code check: the filter reads RANK/SIGN/COOL at bar j-1 only, built from closed bars; no future data. Clean.
+ (src/revx_liq_ladder.py uses the bar 15 minutes before the tap - also clean.)
+ Stale state:            LADDER mine    LADDER owner engine    SINGLE mine    SINGLE owner engine
+   j-1 (as claimed)        +41 / -49       +63 / -38.5           +170           +399
+   j-2                      +4 / -62       +30 / -53             +172           +415
+   j-4                      +1 / -62       +31 / -49             +169           +385
+   no filter               -14 / -76        +7 / -66             +145           +379
+ (SINGLE "mine" in sections 2 and 4 is my first-pass exit rule - half of the BUDGET off at +1%: +145 without / +170
+  with the filter. Section 1 shows the half-of-HOLDING version that matches the owner's rule: +217 / +242. Same +25.)
+ -> Half to all of the ladder benefit goes if the runner's flow reading is even one bar (15 min) old.
+
+3. WHAT THE REMOVED TAPS MAKE (mine)
+ LADDER campaigns removed from the unfiltered book: n 224, mean -0.243, total -54.5; by year -7 -9 -3 +3 -11 -21 -7.
+   Negative in 6 of 7 years, heaviest in 2024-25. Mar-2020 + May-2021 + all of 2022 give only about half of the loss on
+   the wider set of all 986 flagged taps (-26 of -47). So broad, not a few famous crash days - but thin: 36% of flagged
+   taps lose v 34% of the rest, and without their 10 worst days the flagged taps are +34.
+ SINGLE gated trades removed: n 538, mean -0.047, total -25; by year +6 -12 . +6 -35 +8 +2. One year (2024) carries it;
+   24% lose v 25% of the rest; 27 of 54 months negative. No real difference from ordinary taps.
+ Month-block bootstrap of filtered minus unfiltered total (10,000 draws):
+   LADDER all years  +55  (5%..95%: +16..+96)   chance it is <= 0: 0.9%
+   LADDER 2024-26    +47  (+25..+70)            chance <= 0: 0.0%
+   SINGLE all years  +25  (-69..+117)           chance <= 0: 33%
+   SINGLE 2024-26    +25  (-45..+95)            chance <= 0: 28%
+
+4. ROBUSTNESS (mine; unfiltered = ladder -14 / fall -76, single +145 / fall -85)
+ rank / window      LADDER total (fall)    SINGLE total (fall)
+ 0.7 /  8             +6 (-53)               +92 (-77)
+ 0.7 / 12             -8 (-63)              +140 (-75)
+ 0.7 / 16            +23 (-59)              +173 (-64)
+ 0.8 /  8            +15 (-52)              +137 (-83)
+ 0.8 / 12            +41 (-49)              +170 (-73)     <- the chosen setting
+ 0.8 / 16            +21 (-68)              +185 (-80)
+ 0.9 /  8             +6 (-71)              +133 (-83)
+ 0.9 / 12            +31 (-53)              +208 (-81)
+ 0.9 / 16            +43 (-57)              +191 (-82)
+ no "not cooling"    +34 (-48)              +186 (-69)     cooling condition adds little
+ MIRROR (toxic buying) -25 (-80)            +143 (-85)     only 29 taps qualify (0.6%) - too few to be a real placebo
+ RANDOM filter, same number removed, 1,000 draws:
+   LADDER: random average -9 (5..95%: -48..+30); real +41 is beaten by 1.4% of draws; fall beaten by 2.2%.
+   SINGLE: random average +114 (+50..+179); real +170 is beaten by 7.3% of draws; fall beaten by 22%.
+ -> Ladder: 8 of 9 settings beat no-filter, the chosen one is near the top (some pick-the-best in it). Single: 5 of 9
+    beat no-filter; not distinguishable from luck.
+
+5. HONEST SIZE, WITH THE FILTER
+ LADDER: +0.03% (mine) to +0.05% (owner engine) a campaign; 186 campaigns a year; +6% to +9% a year on ONE ladder
+   budget; worst year 2022 -14 (mine) / 2022 and 2026 -3 (owner). Up to 5 ladders are open at once, so on the money
+   actually needed it is about +1% to +2% a year. Naive t 0.7; month bootstrap gives a 26% chance the true total is
+   <= 0, and 2024-26 on its own is -2. Wins 65% at +1.06, losses 35% at -1.87. Not good enough to matter yet.
+ SINGLE (gated): +0.08% to +0.12% a trade on my rules (+0.19% owner engine, flattered by (a),(b) above); 294 trades a
+   year; +25 to +35 a year in units of ONE trade budget. But up to 10 trades are open at once (6 at the 95th
+   percentile), so on a pot that can fund them it is about +4% to +6% a year. Worst year 2025 -50; worst day
+   10 Oct 2025 -33 (a third of a trade budget x many open trades). Day-clustered t 1.3; second half +0.04 to +0.05 a
+   trade; 2024-26 total +17 with a 42% chance of <= 0. Positive but unproven, and the profit is 2020-21.
+
+ Side claims: 20/30/30/20 with the filter is worse - CONFIRMED (mine -11 v +41, fall -73 v -49; owner +39 v +63).
+ Merging clusters within 1.5% / 24h roughly halves the worst day (-33 -> -18) and does not improve total / worst fall
+ (2.1 v 2.3) - CONFIRMED.
+
+6. ONE LINE
+ WEAK - keep the filter on the ladder paper book (real, modest, needs a fresh flow reading every 15 minutes); do not
+ expect it to help the single book; correct the doc: like-for-like the filter adds about +55 to the ladder and about
+ +20 to the single, not +105 and +175.

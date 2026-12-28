@@ -1,0 +1,89 @@
+taps 4834; flagged by filter (j-1) 986 = 20.4%; gated taps 2577, flagged among gated 538
+
+== 1. REPRODUCTION ==
+LADDER lad no filter               n  1371 mean -0.010 tot   -14.2 halves +0.01/-0.03 fall   -76.0 | 20:+12 21:-6 22:-8 23:+37 24:-14 25:-27 26:-8
+LADDER lad filter                  n  1286 mean +0.032 tot   +40.8 halves +0.02/+0.05 fall   -48.6 | 20:+12 21:+10 22:-14 23:+35 24:+4 25:-4 26:-2
+LADDER lad_strict no filter        n  1371 mean -0.015 tot   -21.2 halves +0.01/-0.04 fall   -81.2 | 20:+10 21:-6 22:-8 23:+37 24:-14 25:-32 26:-8
+LADDER lad_strict filter           n  1286 mean +0.026 tot   +33.7 halves +0.02/+0.04 fall   -48.6 | 20:+10 21:+10 22:-14 23:+35 24:+4 25:-9 26:-2
+SINGLE sgl no filter               n  2577 mean +0.056 tot  +145.2 halves +0.08/+0.03 fall   -84.5 | 20:+55 21:+62 23:+36 24:+23 25:-41 26:+11
+SINGLE sgl filter                  n  2039 mean +0.084 tot  +170.3 halves +0.12/+0.04 fall   -72.9 | 20:+49 21:+74 23:+30 24:+58 25:-50 26:+9
+SINGLE sgl_held no filter          n  2577 mean +0.084 tot  +217.2 halves +0.14/+0.03 fall   -97.0 | 20:+95 21:+102 23:+43 24:+15 25:-55 26:+18
+SINGLE sgl_held filter             n  2039 mean +0.119 tot  +242.4 halves +0.19/+0.05 fall   -77.1 | 20:+80 21:+102 23:+44 24:+55 25:-52 26:+14
+SINGLE sgl_fb no filter            n  2577 mean +0.095 tot  +245.2 halves +0.13/+0.07 fall   -81.3 | 20:+52 21:+119 23:+40 24:+41 25:-16 26:+10
+SINGLE sgl_fb filter               n  2039 mean +0.123 tot  +251.4 halves +0.16/+0.08 fall   -67.7 | 20:+47 21:+112 23:+33 24:+75 25:-23 26:+7
+SINGLE sgl_b48 no filter           n  2577 mean +0.056 tot  +144.1 halves +0.08/+0.03 fall   -82.6 | 20:+55 21:+62 23:+35 24:+23 25:-40 26:+10
+SINGLE sgl_b48 filter              n  2039 mean +0.084 tot  +170.5 halves +0.12/+0.04 fall   -71.0 | 20:+49 21:+74 23:+30 24:+58 25:-49 26:+8
+exit reasons ladder (filtered): {'tp': np.int64(813), 'stop': np.int64(424), 'time': np.int64(49)}
+exit reasons single (filtered): {'tp1all': np.int64(1053), 'stop': np.int64(401), 'tp2': np.int64(332), 'time': np.int64(253)}
+
+== 2. LOOK-AHEAD: filter state taken later-runner style ==
+LADDER filter at j-1 (rm 986)      n  1286 mean +0.032 tot   +40.8 halves +0.02/+0.05 fall   -48.6 | 20:+12 21:+10 22:-14 23:+35 24:+4 25:-4 26:-2
+SINGLE filter at j-1 (rm 538)      n  2039 mean +0.084 tot  +170.3 halves +0.12/+0.04 fall   -72.9 | 20:+49 21:+74 23:+30 24:+58 25:-50 26:+9
+LADDER filter at j-2 (rm 777)      n  1303 mean +0.003 tot    +4.3 halves -0.02/+0.02 fall   -62.0 | 20:+10 21:-10 22:-9 23:+33 24:-5 25:-19 26:+3
+SINGLE filter at j-2 (rm 439)      n  2138 mean +0.080 tot  +171.5 halves +0.13/+0.03 fall   -67.9 | 20:+55 21:+80 23:+39 24:+33 25:-40 26:+4
+LADDER filter at j-4 (rm 629)      n  1315 mean +0.001 tot    +1.2 halves +0.01/-0.00 fall   -61.6 | 20:+16 21:-12 22:-5 23:+34 24:-2 25:-23 26:-7
+SINGLE filter at j-4 (rm 356)      n  2221 mean +0.076 tot  +168.7 halves +0.14/+0.02 fall   -81.5 | 20:+33 21:+92 23:+57 24:+25 25:-33 26:-5
+LADDER filter at j (CHEAT, for scale) n  1189 mean +0.021 tot   +25.4 halves +0.01/+0.03 fall   -46.0 | 20:+12 21:+14 22:-19 23:+33 24:+6 25:-4 26:-16
+SINGLE filter at j (CHEAT, for scale) n  1747 mean +0.133 tot  +232.2 halves +0.19/+0.08 fall   -70.0 | 20:+54 21:+74 23:+36 24:+96 25:-42 26:+14
+
+== 3. THE FILTERED-OUT TAPS ON THEIR OWN ==
+LADDER flagged taps, own 24h rule  n   558 mean -0.072 tot   -40.0 halves -0.02/-0.12 fall   -66.2 | 20:+7 21:+8 22:-20 23:-3 24:-17 25:-16 26:+0
+LADDER unfiltered campaigns flagged n   224 mean -0.243 tot   -54.5 halves -0.21/-0.28 fall   -54.5 | 20:-7 21:-9 22:-3 23:+3 24:-11 25:-21 26:-7
+LADDER all flagged taps (no 24h)   n   986 mean -0.047 tot   -46.5 halves -0.00/-0.09 fall   -79.4 | 20:-15 21:+29 22:-10 23:-13 24:-20 25:-19 26:-1
+LADDER all unflagged taps (no 24h) n  3848 mean +0.036 tot  +139.7 halves +0.05/+0.02 fall  -126.2 | 20:+114 21:+94 22:-96 23:+70 24:+6 25:-29 26:-19
+SINGLE flagged gated taps          n   538 mean -0.047 tot   -25.2 halves -0.04/-0.06 fall   -65.7 | 20:+6 21:-12 23:+6 24:-35 25:+8 26:+2
+SINGLE flagged UNgated taps        n   448 mean -0.135 tot   -60.4 halves -0.14/-0.13 fall   -67.7 | 20:-21 21:+6 22:-13 23:-1 24:+16 25:-20 26:-28
+SINGLE unflagged UNgated taps      n  1809 mean -0.024 tot   -43.7 halves -0.06/+0.01 fall  -110.6 | 20:+19 21:-4 22:-77 23:+19 24:-5 25:+20 26:-16
+SINGLE gated flagged: total -25.2 over 349 days / 54 months; worst 5 days: 2024-01-03 -11.0, 2024-09-30 -11.0, 2023-06-05 -11.0, 2021-12-28 -10.5, 2024-07-04 -7.9
+   worst 5 days = -51.2; worst 10 = -87.7; total without worst 10 days +62.5; losing months 27/54; share of flagged trades that lose 24% vs unflagged 25%
+   from Mar-2020 + May-2021 + all 2022: -7.0 of -25.2
+LADDER flagged (no 24h): total -46.5 over 647 days / 84 months; worst 5 days: 2022-05-09 -10.8, 2020-03-08 -10.8, 2024-07-04 -8.7, 2026-05-26 -8.7, 2025-04-06 -8.7
+   worst 5 days = -47.7; worst 10 = -80.2; total without worst 10 days +33.7; losing months 40/84; share of flagged trades that lose 36% vs unflagged 34%
+   from Mar-2020 + May-2021 + all 2022: -25.8 of -46.5
+
+Month-block bootstrap, filtered minus unfiltered total (10,000 draws):
+  LADDER all years: diff +54.9, 5/50/95% +15.9/+54.1/+95.6, P(diff<=0) 0.009 || filtered book itself +40.8, 90% range -68.1..+144.5, P(total<=0) 0.262
+  LADDER 2024-26: diff +46.7, 5/50/95% +24.9/+46.3/+70.0, P(diff<=0) 0.000 || filtered book itself -2.3, 90% range -74.4..+66.7, P(total<=0) 0.530
+  SINGLE all years: diff +25.2, 5/50/95% -68.7/+24.3/+117.0, P(diff<=0) 0.331 || filtered book itself +170.3, 90% range -76.6..+421.9, P(total<=0) 0.135
+  SINGLE 2024-26: diff +24.7, 5/50/95% -44.6/+24.4/+95.1, P(diff<=0) 0.276 || filtered book itself +17.2, 90% range -149.9..+176.9, P(total<=0) 0.423
+
+== 4. ROBUSTNESS ==
+rank>=0.7 window  8: removed 29.0% | LADDER n 1229 mean +0.005 tot +6.4 fall -52.6 | SINGLE n 1804 mean +0.051 tot +92.2 fall -77.0
+rank>=0.7 window 12: removed 28.1% | LADDER n 1247 mean -0.006 tot -7.6 fall -62.6 | SINGLE n 1840 mean +0.076 tot +139.7 fall -74.6
+rank>=0.7 window 16: removed 28.4% | LADDER n 1223 mean +0.019 tot +23.0 fall -59.2 | SINGLE n 1815 mean +0.096 tot +173.4 fall -64.3
+rank>=0.8 window  8: removed 20.9% | LADDER n 1265 mean +0.012 tot +15.2 fall -51.6 | SINGLE n 2027 mean +0.068 tot +137.4 fall -83.1
+rank>=0.8 window 12: removed 20.4% | LADDER n 1286 mean +0.032 tot +40.8 fall -48.6 | SINGLE n 2039 mean +0.084 tot +170.3 fall -72.9
+rank>=0.8 window 16: removed 20.1% | LADDER n 1276 mean +0.016 tot +20.7 fall -67.6 | SINGLE n 2034 mean +0.091 tot +185.3 fall -80.2
+rank>=0.9 window  8: removed 12.5% | LADDER n 1313 mean +0.004 tot +5.8 fall -70.7 | SINGLE n 2258 mean +0.059 tot +133.4 fall -83.3
+rank>=0.9 window 12: removed 11.8% | LADDER n 1320 mean +0.024 tot +31.4 fall -53.1 | SINGLE n 2275 mean +0.091 tot +208.0 fall -81.0
+rank>=0.9 window 16: removed 11.2% | LADDER n 1320 mean +0.032 tot +42.5 fall -56.9 | SINGLE n 2284 mean +0.083 tot +190.6 fall -82.3
+no not-cooling condition: removed 27.0% | LADDER n 1237 mean +0.027 tot +34.0 fall -48.0 | SINGLE n 1863 mean +0.100 tot +186.0 fall -69.2
+    the removed taps themselves: ladder mean -0.033 (n 1305), single gated mean -0.057 (n 714)
+MIRROR toxic buying (placebo): removed 0.6% | LADDER n 1366 mean -0.018 tot -25.2 fall -79.9 | SINGLE n 2566 mean +0.056 tot +142.9 fall -84.5
+    the removed taps themselves: ladder mean -0.170 (n 29), single gated mean +0.210 (n 11)
+mirror, no cooling cond: removed 1.1% | LADDER n 1359 mean -0.013 tot -18.3 fall -73.2 | SINGLE n 2554 mean +0.059 tot +149.7 fall -84.5
+    the removed taps themselves: ladder mean -0.203 (n 54), single gated mean -0.199 (n 23)
+RANDOM filter 1000 draws, LADDER (remove 986 taps): total mean -8.9, 5..95% -47.8..+29.7, max +63.0; real filter +40.8 -> beaten by 0.014 of draws; fall: random median -69.3, real -48.6, beaten by 0.022
+RANDOM filter 1000 draws, SINGLE (remove 538 gated taps): total mean +114.1, 5..95% +50.0..+179.2, max +244.8; real filter +170.3 -> beaten by 0.073; fall: random median -79.8, real -72.9, beaten by 0.217
+
+== 5. SIZE ==
+LADDER filtered: mean +0.032%/campaign, 186 campaigns/yr, +5.9%/yr of ONE ladder budget (sum of campaign results), worst year 2022 -14.2, avg hold 1.71d
+   max ladders open at once 5; so with capital for 5 budgets the yearly return on committed capital is +1.18%/yr
+   t-stat of mean (naive) 0.70; win rate 65%; avg win +1.06 avg loss -1.87
+SINGLE filtered: mean +0.084%/trade, 294 trades/yr, sum +24.6%/yr in units of ONE trade budget, worst year 2025 -49.6
+   max trades open at once 10, average open 0.65; p95/p99 of concurrent count at entry: 6/8
+   if the pot is split into 3 trade budgets (ignoring trades beyond the cap is NOT modelled): about +8.2%/yr on the pot
+   if the pot is split into 5 trade budgets (ignoring trades beyond the cap is NOT modelled): about +4.9%/yr on the pot
+   if the pot is split into 10 trade budgets (ignoring trades beyond the cap is NOT modelled): about +2.5%/yr on the pot
+   if the pot is split into 10 trade budgets (ignoring trades beyond the cap is NOT modelled): about +2.5%/yr on the pot
+   naive t 2.02; win rate 75%
+   worst day 2025-10-10 -32.9; day-clustered t-stat 1.29 over 845 days
+
+== EXTRA: claims on reweighting and cluster merge ==
+LADDER 20/30/30/20 filter          n  1286 mean -0.008 tot   -10.8 halves -0.00/-0.01 fall   -72.7 | 20:+20 21:+7 22:-32 23:+24 24:+4 25:-25 26:-9
+LADDER 20/30/30/20 no filter       n  1371 mean -0.049 tot   -66.9 halves -0.01/-0.09 fall  -113.9 | 20:+24 21:-9 22:-28 23:+29 24:-17 25:-50 26:-16
+SINGLE merged 1.5% no filter       n  1122 mean +0.034 tot   +38.2 halves +0.06/+0.01 fall   -63.5 | 20:+36 21:-23 23:+38 24:+16 25:-36 26:+8
+    worst day 2025-10-10 -18.3; total/|fall| 0.60
+SINGLE merged 1.5% filter          n  1001 mean +0.087 tot   +87.0 halves +0.16/+0.02 fall   -41.2 | 20:+43 21:+15 23:+25 24:+19 25:-23 26:+8
+    worst day 2025-10-10 -18.3; total/|fall| 2.11
+    (unmerged filtered total/|fall| 2.34)
