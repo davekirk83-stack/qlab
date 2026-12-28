@@ -1,5 +1,11 @@
-16:07:55 job eu_close; daily sub-book £502.15, open positions 7
-16:07:56 switch_account: error.switch.accountId-must-be-different
-16:07:56 DAX: market EDITS_ONLY — skipped
-16:07:57 FTSE: market EDITS_ONLY — skipped
-16:07:57 done; book £502.15, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TPSS', 'US500', 0.08)]
+16:07:27 job eu_close; daily sub-book £502.15, open positions 7
+16:07:29 switch_account: error.switch.accountId-must-be-different
+16:07:31 DAX: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-23
+16:07:31 S3 DAX: RSI2 97.5 IBS 0.94 uptrend sigma 0.0103 -> no entry
+16:07:31 TT DAX: no entry
+16:07:31 FTSE: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+16:07:31 S3 FTSE: RSI2 74.3 IBS 0.69 uptrend sigma 0.0078 -> no entry
+16:07:31 TT FTSE: down Monday -> ENTRY
+16:07:31 TT FTSE: above its 200-day - weak-market version only on this market (doc 411), no entry
+16:07:32 CAC: IG daily bars unavailable (error.public-api.exceeded-account-historical-data-allowance) — Yahoo ends 2026-12-24
+16:07:32 done; book £502.15, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TPSS', 'US500', 0.08)]
