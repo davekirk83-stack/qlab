@@ -1,0 +1,150 @@
+======================================================================================================================================================
+A. PAPER-BOOK RULES AS DESCRIBED (daily close for flush test, unfilled ladder blocks, CPI = bar before only)
+
+[1] headline
+  10/20/30/40  n=272 mean=+0.162 halves=+0.146/+0.179 total= +44.1 worstfall=-12.5 | 4-rung n=46 mean=-1.23 sum=-56.4; 1-3 rung sum=+100.5
+  20/30/30/20  n=269 mean=+0.281 halves=+0.327/+0.236 total= +75.7 worstfall=-14.3 | 4-rung n=46 mean=-1.73 sum=-79.5; 1-3 rung sum=+155.1
+  25x4         n=266 mean=+0.302 halves=+0.389/+0.216 total= +80.4 worstfall=-13.8 | 4-rung n=46 mean=-1.62 sum=-74.5; 1-3 rung sum=+154.9
+  40/30/20/10  n=262 mean=+0.391 halves=+0.580/+0.201 total=+102.3 worstfall=-15.1 | 4-rung n=46 mean=-2.13 sum=-97.9; 1-3 rung sum=+200.2
+  50/50/0/0    n=263 mean=+0.427 halves=+0.654/+0.202 total=+112.4 worstfall=-18.3 | 4-rung n=48 mean=-2.66 sum=-127.7; 1-3 rung sum=+240.0
+
+[2] is it edge or just more money at work?
+  weights      avgfill ret/unit filled tot/worstfall worst camp  worst yr  last12m | by year 2021..2026
+  10/20/30/40    36.9%          +0.439          3.54      -5.61      -1.6     +4.0 |  +18.9   -1.4  +10.3  +14.1   -1.6   +3.8
+  20/30/30/20    49.5%          +0.568          5.31      -7.05      -1.8     +3.6 |  +33.9   +4.9  +17.4  +18.1   -1.8   +3.1
+  25x4           51.1%          +0.591          5.84      -7.05      -1.7     +3.1 |  +37.7   +6.2  +18.9  +16.9   -1.7   +2.5
+  40/30/20/10    64.6%          +0.605          6.79      -8.48      -4.1     +3.1 |  +51.5  +10.8  +27.9  +14.0   -4.1   +2.1
+  50/50/0/0      77.6%          +0.551          6.14      -9.92      -9.7     +1.7 |  +60.0  +10.6  +34.0  +17.0   -9.7   +0.5
+  size-matched: base scaled up to the same average money filled (k = fill ratio):
+    20/30/30/20  k=1.33: total +75.7 v scaled base +58.4; worst fall -14.3 v scaled base -16.5
+    25x4         k=1.35: total +80.4 v scaled base +59.7; worst fall -13.8 v scaled base -16.9
+    40/30/20/10  k=1.68: total +102.3 v scaled base +74.2; worst fall -15.1 v scaled base -21.0
+    50/50/0/0    k=2.03: total +112.4 v scaled base +89.5; worst fall -18.3 v scaled base -25.3
+  month-block bootstrap, alternative minus base (4000 draws):
+    20/30/30/20  total diff mean +31.9 [5%,95%] [+16.4,+47.8] P(>0)=100% | total/worst-fall diff median +1.39 [+0.37,+3.59] P(>0)=99%
+    25x4         total diff mean +36.1 [5%,95%] [+18.8,+53.7] P(>0)=100% | total/worst-fall diff median +1.70 [+0.46,+4.31] P(>0)=99%
+    40/30/20/10  total diff mean +58.0 [5%,95%] [+23.5,+92.6] P(>0)=100% | total/worst-fall diff median +1.68 [-0.15,+4.84] P(>0)=94%
+    50/50/0/0    total diff mean +68.0 [5%,95%] [+22.4,+112.1] P(>0)=99% | total/worst-fall diff median +1.46 [-0.65,+5.05] P(>0)=87%
+    20/30/30/20 minus SIZE-MATCHED base (x1.33): total diff mean +17.1 [5%,95%] [+5.6,+28.2] P(>0)=99% | total/worst-fall diff median +1.37 [+0.35,+3.58] P(>0)=99%
+
+[3] stop fragility: 4-rung campaigns and losing runs
+  10/20/30/40  4-rung n=46 mean=-1.23 median=-2.04 p10=-3.41 worst=-5.61 win=28% sum=-56.4 | stopped n=57 mean=-1.78 worst=-5.61 sum=-101.6 | worst losing run: 2 in a row, -9.2 | losers n=67 win%=75%
+  20/30/30/20  4-rung n=46 mean=-1.73 median=-2.52 p10=-4.19 worst=-7.05 win=28% sum=-79.5 | stopped n=58 mean=-2.27 worst=-7.05 sum=-131.8 | worst losing run: 2 in a row, -11.6 | losers n=67 win%=75%
+  25x4         4-rung n=46 mean=-1.62 median=-2.52 p10=-4.19 worst=-7.05 win=30% sum=-74.5 | stopped n=58 mean=-2.29 worst=-7.05 sum=-132.6 | worst losing run: 2 in a row, -11.6 | losers n=68 win%=74%
+  40/30/20/10  4-rung n=46 mean=-2.13 median=-3.00 p10=-5.17 worst=-8.48 win=28% sum=-97.9 | stopped n=59 mean=-2.90 worst=-8.48 sum=-171.0 | worst losing run: 2 in a row, -13.9 | losers n=70 win%=73%
+  50/50/0/0    4-rung n=48 mean=-2.66 median=-3.48 p10=-5.77 worst=-9.92 win=27% sum=-127.7 | stopped n=61 mean=-3.48 worst=-9.92 sum=-212.4 | worst losing run: 2 in a row, -16.2 | losers n=74 win%=72%
+  stop distance (steps below rung 4): total / worst fall / total:worstfall
+   stop 0.5: 10/20/30/40 +50.0/-10.0/5.0 | 20/30/30/20 +84.8/-12.6/6.7 | 25x4 +87.1/-12.1/7.2 | 40/30/20/10 +108.8/-15.4/7.1 | 50/50/0/0 +123.5/-19.5/6.3
+   stop 1.0: 10/20/30/40 +44.1/-12.5/3.5 | 20/30/30/20 +75.7/-14.3/5.3 | 25x4 +80.4/-13.8/5.8 | 40/30/20/10 +102.3/-15.1/6.8 | 50/50/0/0 +112.4/-18.3/6.1
+   stop 1.5: 10/20/30/40 +42.4/-14.2/3.0 | 20/30/30/20 +73.1/-17.9/4.1 | 25x4 +77.9/-17.4/4.5 | 40/30/20/10 +99.8/-18.7/5.3 | 50/50/0/0 +112.4/-21.0/5.4
+   stop 2.0: 10/20/30/40 +55.3/-9.8/5.6 | 20/30/30/20 +80.0/-11.2/7.1 | 25x4 +85.5/-11.3/7.6 | 40/30/20/10 +111.9/-17.4/6.4 | 50/50/0/0 +124.6/-23.4/5.3
+
+[4] look-ahead and execution checks (mean per campaign / total / worst fall)
+  as is                                                          +0.162/+44/-12.5 | +0.281/+76/-14.3 | +0.302/+80/-13.8 | +0.391/+102/-15.1 | +0.427/+112/-18.3   rank by total/worstfall: 40/30/20/10 > 50/50/0/0 > 25x4 > 20/30/30/20 > 10/20/30/40
+  1-bar delay on every fill and exit (next open)                 +0.187/+49/-13.0 | +0.289/+76/-14.7 | +0.279/+72/-14.5 | +0.365/+94/-17.6 | +0.319/+81/-17.8   rank by total/worstfall: 40/30/20/10 > 20/30/30/20 > 25x4 > 50/50/0/0 > 10/20/30/40
+  no target on a bar with a new fill                             +0.162/+44/-12.5 | +0.281/+76/-14.3 | +0.302/+80/-13.8 | +0.391/+102/-15.1 | +0.427/+112/-18.3   rank by total/worstfall: 40/30/20/10 > 50/50/0/0 > 25x4 > 20/30/30/20 > 10/20/30/40
+  bid must be traded through by 0.05%                            +0.152/+41/-12.5 | +0.269/+71/-14.3 | +0.289/+76/-13.8 | +0.374/+96/-17.1 | +0.404/+104/-23.9   rank by total/worstfall: 40/30/20/10 > 25x4 > 20/30/30/20 > 50/50/0/0 > 10/20/30/40
+  CPI: flat window as live book (-30m..+2h)                      +0.150/+41/-13.2 | +0.273/+73/-15.4 | +0.293/+78/-14.9 | +0.382/+100/-16.6 | +0.418/+110/-19.1   rank by total/worstfall: 40/30/20/10 > 50/50/0/0 > 25x4 > 20/30/30/20 > 10/20/30/40
+  CPI: script quirk (anything held/filled after release is dumped) +0.156/+43/-13.2 | +0.267/+72/-15.4 | +0.287/+77/-14.9 | +0.371/+97/-16.6 | +0.403/+106/-20.5   rank by total/worstfall: 40/30/20/10 > 50/50/0/0 > 25x4 > 20/30/30/20 > 10/20/30/40
+  PEEK daily context uses the incomplete day (deliberate)        +0.039/+11/-13.5 | +0.109/+31/-14.4 | +0.113/+32/-14.4 | +0.122/+34/-22.0 | +0.155/+43/-31.3   rank by total/worstfall: 25x4 > 20/30/30/20 > 40/30/20/10 > 50/50/0/0 > 10/20/30/40
+  PEEK level includes current bar (deliberate)                   +0.161/+43/-12.5 | +0.257/+69/-14.3 | +0.278/+73/-13.8 | +0.347/+90/-15.1 | +0.356/+93/-20.4   rank by total/worstfall: 40/30/20/10 > 25x4 > 20/30/30/20 > 50/50/0/0 > 10/20/30/40
+  bids placed late (base weights; 20/30/30/20):
+   0h late: base n=272 mean=+0.162 total=+44.1 fall=-12.5 | 20/30/30/20 mean=+0.281 total=+75.7 fall=-14.3
+   1h late: base n=270 mean=+0.167 total=+45.2 fall=-12.4 | 20/30/30/20 mean=+0.282 total=+75.2 fall=-14.2
+   2h late: base n=265 mean=+0.175 total=+46.4 fall=-11.5 | 20/30/30/20 mean=+0.287 total=+75.2 fall=-12.5
+   4h late: base n=259 mean=+0.160 total=+41.4 fall=-10.4 | 20/30/30/20 mean=+0.269 total=+69.1 fall=-11.0
+
+[5] sessions (base weights), month-clustered bootstrap
+  10/20/30/40:
+    set 07:00 n=189 mean=+0.126 halves=+0.113/+0.139 total=+23.9 per unit filled=+0.351 4-rung=17%
+    set 13:00 n=83 mean=+0.244 halves=+0.216/+0.270 total=+20.2 per unit filled=+0.622 4-rung=17%
+    13:00 minus 07:00: diff +0.117 [5%,95%] [-0.173,+0.397] P(>0)=74%
+    first fill Asia     n=52 mean=+0.105 halves=+0.148/+0.062 total=+5.5 win=81% | v rest: diff -0.071 [5%,95%] [-0.507,+0.332] P(>0)=41%
+    first fill London   n=54 mean=+0.244 halves=+0.269/+0.218 total=+13.1 win=78% | v rest: diff +0.102 [5%,95%] [-0.234,+0.407] P(>0)=72%
+    first fill NewYork  n=144 mean=+0.216 halves=+0.286/+0.146 total=+31.1 win=74% | v rest: diff +0.115 [5%,95%] [-0.118,+0.359] P(>0)=79%
+    first fill late     n=22 mean=-0.256 halves=-0.701/+0.189 total=-5.6 win=68% | v rest: diff -0.455 [5%,95%] [-1.024,+0.056] P(>0)=7%
+    13:00 v 07:00 by year: 2021:+0.49v+0.10 2022:-0.47v+0.15 2023:+0.29v+0.23 2024:+0.22v+0.28 2025:+0.01v-0.08 2026:+0.64v-0.21
+  20/30/30/20:
+    set 07:00 n=188 mean=+0.249 halves=+0.335/+0.163 total=+46.7 per unit filled=+0.515 4-rung=17%
+    set 13:00 n=81 mean=+0.357 halves=+0.310/+0.403 total=+28.9 per unit filled=+0.682 4-rung=17%
+    13:00 minus 07:00: diff +0.108 [5%,95%] [-0.271,+0.467] P(>0)=69%
+    first fill Asia     n=53 mean=+0.244 halves=+0.419/+0.075 total=+12.9 win=79% | v rest: diff -0.047 [5%,95%] [-0.596,+0.495] P(>0)=46%
+    first fill London   n=54 mean=+0.376 halves=+0.515/+0.238 total=+20.3 win=78% | v rest: diff +0.119 [5%,95%] [-0.319,+0.515] P(>0)=69%
+    first fill NewYork  n=142 mean=+0.342 halves=+0.457/+0.227 total=+48.6 win=74% | v rest: diff +0.129 [5%,95%] [-0.159,+0.433] P(>0)=76%
+    first fill late     n=20 mean=-0.309 halves=-0.557/-0.061 total=-6.2 win=65% | v rest: diff -0.638 [5%,95%] [-1.350,+0.044] P(>0)=6%
+    13:00 v 07:00 by year: 2021:+0.65v+0.29 2022:-0.63v+0.42 2023:+0.37v+0.43 2024:+0.41v+0.34 2025:+0.07v-0.12 2026:+0.87v-0.33
+======================================================================================================================================================
+B. SCRIPT-ALIGNED (what dk_v2_review.py computes)
+
+[1] headline
+  10/20/30/40  n=283 mean=+0.187 halves=+0.242/+0.133 total= +53.0 worstfall= -8.3 | 4-rung n=40 mean=-1.10 sum=-44.0; 1-3 rung sum=+96.9
+  20/30/30/20  n=280 mean=+0.330 halves=+0.461/+0.200 total= +92.5 worstfall= -8.6 | 4-rung n=40 mean=-1.56 sum=-62.4; 1-3 rung sum=+154.9
+  25x4         n=275 mean=+0.324 halves=+0.445/+0.205 total= +89.2 worstfall=-10.8 | 4-rung n=41 mean=-1.54 sum=-63.2; 1-3 rung sum=+152.4
+  40/30/20/10  n=274 mean=+0.467 halves=+0.721/+0.213 total=+128.0 worstfall=-12.7 | 4-rung n=41 mean=-1.99 sum=-81.4; 1-3 rung sum=+209.4
+  50/50/0/0    n=273 mean=+0.538 halves=+0.837/+0.241 total=+146.9 worstfall=-14.3 | 4-rung n=42 mean=-2.52 sum=-105.8; 1-3 rung sum=+252.7
+
+[2] is it edge or just more money at work?
+  weights      avgfill ret/unit filled tot/worstfall worst camp  worst yr  last12m | by year 2021..2026
+  10/20/30/40    33.1%          +0.565          6.36      -5.61      -2.6     +2.3 |  +22.1   +8.8   +5.6  +17.0   -2.6   +2.0
+  20/30/30/20    45.5%          +0.727         10.75      -7.05      -1.4     +3.9 |  +37.5  +19.2  +13.2  +20.7   -1.4   +3.4
+  25x4           48.0%          +0.676          8.22      -7.05      -0.5     +3.8 |  +32.4  +20.6  +15.2  +18.4   -0.5   +3.2
+  40/30/20/10    61.9%          +0.754         10.09      -8.48      +0.9     +4.1 |  +54.2  +29.5  +24.7  +15.5   +0.9   +3.1
+  50/50/0/0      74.7%          +0.720         10.29      -9.92      -0.3     +3.0 |  +60.3  +34.4  +32.6  +18.2   -0.3   +1.8
+  size-matched: base scaled up to the same average money filled (k = fill ratio):
+    20/30/30/20  k=1.36: total +92.5 v scaled base +71.9; worst fall -8.6 v scaled base -11.3
+    25x4         k=1.41: total +89.2 v scaled base +74.6; worst fall -10.8 v scaled base -11.7
+    40/30/20/10  k=1.81: total +128.0 v scaled base +95.8; worst fall -12.7 v scaled base -15.1
+    50/50/0/0    k=2.18: total +146.9 v scaled base +115.3; worst fall -14.3 v scaled base -18.1
+  month-block bootstrap, alternative minus base (4000 draws):
+    20/30/30/20  total diff mean +39.4 [5%,95%] [+26.6,+52.7] P(>0)=100% | total/worst-fall diff median +2.69 [+1.25,+5.03] P(>0)=100%
+    25x4         total diff mean +36.0 [5%,95%] [+18.4,+52.8] P(>0)=100% | total/worst-fall diff median +1.80 [-1.67,+5.32] P(>0)=84%
+    40/30/20/10  total diff mean +75.2 [5%,95%] [+43.8,+106.5] P(>0)=100% | total/worst-fall diff median +3.24 [-0.31,+7.97] P(>0)=94%
+    50/50/0/0    total diff mean +94.0 [5%,95%] [+52.4,+134.8] P(>0)=100% | total/worst-fall diff median +3.07 [-0.39,+7.77] P(>0)=93%
+    20/30/30/20 minus SIZE-MATCHED base (x1.36): total diff mean +20.6 [5%,95%] [+11.5,+29.4] P(>0)=100% | total/worst-fall diff median +2.73 [+1.28,+5.32] P(>0)=100%
+
+[3] stop fragility: 4-rung campaigns and losing runs
+  10/20/30/40  4-rung n=40 mean=-1.10 median=-1.77 p10=-3.19 worst=-5.61 win=28% sum=-44.0 | stopped n=53 mean=-1.62 worst=-5.61 sum=-85.7 | worst losing run: 2 in a row, -5.6 | losers n=65 win%=77%
+  20/30/30/20  4-rung n=40 mean=-1.56 median=-2.23 p10=-3.98 worst=-7.05 win=28% sum=-62.4 | stopped n=53 mean=-2.12 worst=-7.05 sum=-112.6 | worst losing run: 1 in a row, -7.0 | losers n=65 win%=77%
+  25x4         4-rung n=41 mean=-1.54 median=-2.34 p10=-4.06 worst=-7.05 win=29% sum=-63.2 | stopped n=55 mean=-2.19 worst=-7.05 sum=-120.2 | worst losing run: 2 in a row, -10.8 | losers n=66 win%=76%
+  40/30/20/10  4-rung n=41 mean=-1.99 median=-2.78 p10=-4.75 worst=-8.48 win=29% sum=-81.4 | stopped n=55 mean=-2.74 worst=-8.48 sum=-150.7 | worst losing run: 2 in a row, -12.7 | losers n=66 win%=76%
+  50/50/0/0    4-rung n=42 mean=-2.52 median=-3.35 p10=-5.53 worst=-9.92 win=29% sum=-105.8 | stopped n=56 mean=-3.35 worst=-9.92 sum=-187.6 | worst losing run: 2 in a row, -14.3 | losers n=69 win%=75%
+  stop distance (steps below rung 4): total / worst fall / total:worstfall
+   stop 0.5: 10/20/30/40 +52.2/-9.4/5.5 | 20/30/30/20 +92.2/-10.2/9.1 | 25x4 +87.1/-10.3/8.4 | 40/30/20/10 +122.9/-13.5/9.1 | 50/50/0/0 +145.8/-16.4/8.9
+   stop 1.0: 10/20/30/40 +53.0/-8.3/6.4 | 20/30/30/20 +92.5/-8.6/10.7 | 25x4 +89.2/-10.8/8.2 | 40/30/20/10 +128.0/-12.7/10.1 | 50/50/0/0 +146.9/-14.3/10.3
+   stop 1.5: 10/20/30/40 +57.5/-8.7/6.6 | 20/30/30/20 +97.4/-9.8/10.0 | 25x4 +93.4/-9.1/10.3 | 40/30/20/10 +132.5/-11.3/11.7 | 50/50/0/0 +147.9/-15.4/9.6
+   stop 2.0: 10/20/30/40 +78.0/-8.9/8.7 | 20/30/30/20 +113.3/-11.1/10.2 | 25x4 +104.3/-11.3/9.2 | 40/30/20/10 +146.5/-13.7/10.7 | 50/50/0/0 +160.3/-19.1/8.4
+
+[4] look-ahead and execution checks (mean per campaign / total / worst fall)
+  as is                                                          +0.187/+53/-8.3 | +0.330/+93/-8.6 | +0.324/+89/-10.8 | +0.467/+128/-12.7 | +0.538/+147/-14.3   rank by total/worstfall: 20/30/30/20 > 50/50/0/0 > 40/30/20/10 > 25x4 > 10/20/30/40
+  1-bar delay on every fill and exit (next open)                 +0.220/+61/-8.3 | +0.346/+95/-8.9 | +0.320/+87/-11.5 | +0.436/+118/-12.9 | +0.523/+139/-14.5   rank by total/worstfall: 20/30/30/20 > 50/50/0/0 > 40/30/20/10 > 25x4 > 10/20/30/40
+  no target on a bar with a new fill                             +0.184/+52/-8.3 | +0.330/+93/-8.6 | +0.324/+89/-10.8 | +0.467/+128/-12.7 | +0.538/+147/-14.3   rank by total/worstfall: 20/30/30/20 > 50/50/0/0 > 40/30/20/10 > 25x4 > 10/20/30/40
+  bid must be traded through by 0.05%                            +0.170/+48/-9.4 | +0.307/+85/-9.9 | +0.300/+81/-10.8 | +0.436/+118/-13.1 | +0.499/+134/-15.9   rank by total/worstfall: 40/30/20/10 > 20/30/30/20 > 50/50/0/0 > 25x4 > 10/20/30/40
+  CPI: flat window as live book (-30m..+2h)                      +0.187/+53/-8.3 | +0.332/+93/-8.6 | +0.323/+89/-10.8 | +0.471/+129/-12.7 | +0.545/+148/-14.3   rank by total/worstfall: 20/30/30/20 > 50/50/0/0 > 40/30/20/10 > 25x4 > 10/20/30/40
+  CPI: script quirk (anything held/filled after release is dumped) +0.187/+53/-8.3 | +0.330/+93/-8.6 | +0.324/+89/-10.8 | +0.467/+128/-12.7 | +0.538/+147/-14.3   rank by total/worstfall: 20/30/30/20 > 50/50/0/0 > 40/30/20/10 > 25x4 > 10/20/30/40
+  PEEK daily context uses the incomplete day (deliberate)        +0.155/+41/-10.4 | +0.267/+70/-10.9 | +0.259/+67/-11.1 | +0.334/+86/-13.0 | +0.442/+113/-14.7   rank by total/worstfall: 50/50/0/0 > 40/30/20/10 > 20/30/30/20 > 25x4 > 10/20/30/40
+  PEEK level includes current bar (deliberate)                   +0.177/+50/-8.8 | +0.281/+78/-9.9 | +0.285/+78/-10.8 | +0.412/+112/-12.7 | +0.475/+129/-14.7   rank by total/worstfall: 40/30/20/10 > 50/50/0/0 > 20/30/30/20 > 25x4 > 10/20/30/40
+  bids placed late (base weights; 20/30/30/20):
+   0h late: base n=283 mean=+0.187 total=+53.0 fall=-8.3 | 20/30/30/20 mean=+0.330 total=+92.5 fall=-8.6
+   1h late: base n=280 mean=+0.179 total=+50.2 fall=-8.3 | 20/30/30/20 mean=+0.320 total=+88.8 fall=-8.6
+   2h late: base n=273 mean=+0.192 total=+52.3 fall=-9.0 | 20/30/30/20 mean=+0.334 total=+90.2 fall=-9.3
+   4h late: base n=267 mean=+0.164 total=+43.8 fall=-11.3 | 20/30/30/20 mean=+0.297 total=+79.1 fall=-13.0
+
+[5] sessions (base weights), month-clustered bootstrap
+  10/20/30/40:
+    set 07:00 n=200 mean=+0.149 halves=+0.215/+0.083 total=+29.8 per unit filled=+0.448 4-rung=14%
+    set 13:00 n=83 mean=+0.279 halves=+0.320/+0.239 total=+23.1 per unit filled=+0.851 4-rung=13%
+    13:00 minus 07:00: diff +0.130 [5%,95%] [-0.121,+0.347] P(>0)=82%
+    first fill Asia     n=56 mean=+0.189 halves=+0.129/+0.249 total=+10.6 win=82% | v rest: diff +0.002 [5%,95%] [-0.375,+0.340] P(>0)=51%
+    first fill London   n=56 mean=+0.370 halves=+0.498/+0.241 total=+20.7 win=82% | v rest: diff +0.228 [5%,95%] [-0.053,+0.518] P(>0)=91%
+    first fill NewYork  n=149 mean=+0.139 halves=+0.220/+0.060 total=+20.7 win=74% | v rest: diff -0.101 [5%,95%] [-0.357,+0.163] P(>0)=26%
+    first fill late     n=22 mean=+0.042 halves=+0.022/+0.063 total=+0.9 win=73% | v rest: diff -0.157 [5%,95%] [-0.608,+0.264] P(>0)=29%
+    13:00 v 07:00 by year: 2021:+0.53v+0.18 2022:+0.02v+0.30 2023:+0.09v+0.15 2024:+0.53v+0.24 2025:-0.03v-0.08 2026:+0.26v-0.03
+  20/30/30/20:
+    set 07:00 n=197 mean=+0.279 halves=+0.440/+0.121 total=+55.0 per unit filled=+0.610 4-rung=15%
+    set 13:00 n=83 mean=+0.452 halves=+0.531/+0.374 total=+37.5 per unit filled=+1.011 4-rung=13%
+    13:00 minus 07:00: diff +0.172 [5%,95%] [-0.162,+0.467] P(>0)=81%
+    first fill Asia     n=55 mean=+0.354 halves=+0.343/+0.365 total=+19.5 win=82% | v rest: diff +0.030 [5%,95%] [-0.445,+0.454] P(>0)=55%
+    first fill London   n=56 mean=+0.533 halves=+0.793/+0.274 total=+29.9 win=82% | v rest: diff +0.254 [5%,95%] [-0.089,+0.608] P(>0)=88%
+    first fill NewYork  n=149 mean=+0.281 halves=+0.415/+0.149 total=+41.9 win=74% | v rest: diff -0.106 [5%,95%] [-0.433,+0.226] P(>0)=30%
+    first fill late     n=20 mean=+0.066 halves=+0.425/-0.294 total=+1.3 win=70% | v rest: diff -0.285 [5%,95%] [-0.910,+0.307] P(>0)=23%
+    13:00 v 07:00 by year: 2021:+0.80v+0.37 2022:+0.19v+0.59 2023:+0.21v+0.35 2024:+0.63v+0.31 2025:+0.06v-0.07 2026:+0.45v-0.06

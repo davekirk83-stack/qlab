@@ -1,0 +1,82 @@
+CHECKER 488 - DK v2 longs (BTC), rung weights.   Independent simulator: sim.py (written from the rule text; no import of dk_v2_review/improve).
+Scripts: sim.py (engine + headline, 4s), analysis.py (all tables, ~50s) -> analysis_out.txt, decomp.py (what explains the gap, 5s).
+
+VERDICT: CONFIRMED (direction and size of the gain) - but the claimed worst-fall figures are NOT what the paper book's own rule gives.
+Moving from 10/20/30/40 to 20/30/30/20 is a real improvement, not just more money at work: more profit per pound actually deployed, better
+profit-to-worst-fall ratio, holds in both halves, in 4 of 6 years (2021-24; 2025-26 are level with base), under a 1-bar delay, and in 99% of month-resampled histories.
+But on the rule the paper book really runs, the worst fall is about -14 (not -8.6) and base is about -12.5 (not -8.3).
+
+Plain English for the owner: "Shift the paper ladder to 20/30/30/20 - it earns roughly 70% more for about 15% more depth of worst losing
+spell, because the 40% you now keep for the fourth rung only gets used in the campaigns that mostly lose; expect the worst spell to be around
+-14% of a ladder budget and the worst single campaign about -7%, not the -8.6 quoted, and note the last two years earn little on any weighting."
+
+1. REPRODUCTION
+ B = script-aligned (my engine set to do what dk_v2_review.py actually does)  -> matches the claim to rounding
+   weights       n    mean   halves         total  worst fall   (claim)
+   10/20/30/40  283  +0.187  +0.242/+0.133  +53.0   -8.3        280 +0.187 +0.242/+0.132 +52.4 -8.3
+   20/30/30/20  280  +0.330  +0.461/+0.200  +92.5   -8.6        +0.330 +0.461/+0.199 +91.3 -8.6
+   25x4         275  +0.324  +0.445/+0.205  +89.2  -10.8        +0.325 +88.4 -10.8
+   40/30/20/10  274  +0.467  +0.721/+0.213 +128.0  -12.7        +0.464 +0.720/+0.209 +125.7 -12.7
+   50/50/0/0    273  +0.538  +0.837/+0.241 +146.9  -14.3        +0.532 +143.8 -14.3
+   4-rung campaigns, base: 40, -1.10 each, -44.0; 1-3 rungs +96.9.  (n differs by 3: the script drops the final 8 days.)
+ A = the rule as described to me, which is also what the live paper book (src/revx_dkv2.py) does
+   10/20/30/40  272  +0.162  +0.146/+0.179  +44.1  -12.5     4-rung: 46, -1.23 each, -56.4; 1-3 rungs +100.5
+   20/30/30/20  269  +0.281  +0.327/+0.236  +75.7  -14.3
+   25x4         266  +0.302  +0.389/+0.216  +80.4  -13.8
+   40/30/20/10  262  +0.391  +0.580/+0.201 +102.3  -15.1
+   50/50/0/0    263  +0.427  +0.654/+0.202 +112.4  -18.3
+ WHY A AND B DIFFER (decomp.py): one thing. The review script tests the "deep flush" on the last 15-MINUTE close (C[j-1] <= 85% of 20-day high);
+ the rule text and the paper book test it on the last completed DAILY close. Switching only that in A: base +54.6 / fall -7.5; 20/30/30/20 +90.8 / -8.8.
+ Switching only that in B: base +40.8 / -13.3; 20/30/30/20 +74.8 / -15.8. The daily-close version takes the Apr-Jun 2022 (Luna) run of stops: A's worst
+ fall is 23 Apr - 27 Jun 2022. Other differences are small: the script lets a new ladder be set while an unfilled one is still out (paper book blocks);
+ the script dumps anything filled after the next CPI release at that bar's close (paper book: flat from 30 min before to 2h after; text: bar before only);
+ the script starts its daily history in 2021 (200-day mean on >=120 days); the paper book buys equal dollars per weight, the test equal coin.
+ None is look-ahead. Either move the paper book's flush test to the 15-min close (it tests better, but the gain is one episode, 2022) or quote A's numbers.
+
+2. EDGE OR JUST MORE MONEY?  (A, paper-book rule; B in brackets)
+   weights      avg budget   return per unit  total /      worst     worst   last    by year 2021 / 22 / 23 / 24 / 25 / 26
+                filled       filled           worst fall   campaign  year    12m
+   10/20/30/40  37% (33%)    +0.44 (+0.57)    3.5 (6.4)    -5.6      -1.6    +4.0    +18.9  -1.4 +10.3 +14.1 -1.6 +3.8
+   20/30/30/20  50% (46%)    +0.57 (+0.73)    5.3 (10.7)   -7.1      -1.8    +3.6    +33.9  +4.9 +17.4 +18.1 -1.8 +3.1
+   25x4         51% (48%)    +0.59 (+0.68)    5.8 (8.2)    -7.1      -1.7    +3.1    +37.7  +6.2 +18.9 +16.9 -1.7 +2.5
+   40/30/20/10  65% (62%)    +0.61 (+0.75)    6.8 (10.1)   -8.5      -4.1    +3.1    +51.5 +10.8 +27.9 +14.0 -4.1 +2.1
+   50/50/0/0    78% (75%)    +0.55 (+0.72)    6.1 (10.3)   -9.9      -9.7    +1.7    +60.0 +10.6 +34.0 +17.0 -9.7 +0.5
+ - About 1.33x more money is filled with 20/30/30/20. Base simply scaled up 1.33x would make +58.4 with a worst fall of -16.5; 20/30/30/20 makes +75.7
+   with -14.3. So roughly half the extra profit is more money at work and half is genuinely better placement (rung-4 money is the worst money).
+ - Month-block bootstrap (4000 draws), 20/30/30/20 minus base: total +31.9 [5%-95%: +16.4, +47.8], P(>0) 100%; total/worst-fall +1.39 [+0.37, +3.59],
+   P(>0) 99%. Against size-matched base: total +17.1 [+5.6, +28.2], P 99%. (B: total +39.4 [+26.6, +52.7]; ratio +2.69 [+1.25, +5.03].)
+ - 40/30/20/10 has the best ratio under A but it is not proven better than 20/30/30/20: ratio gain over base P(>0) 94%, CI includes zero, worst
+   campaign -8.5, 2025 -4.1. 50/50/0/0: P 87%, 2025 -9.7, last 12m +0.5, and falls apart on a 1-bar delay. 25x4 and 20/30/30/20 are indistinguishable.
+ - Weak spots for every weighting: 2025 is negative, 2026 small; the last 12 months are no better than base (+3.6 v +4.0 under A). The gain is mostly 2021-24.
+
+3. STOP FRAGILITY (A)
+   weights      4-rung campaigns: n, mean, median, worst 10%, worst, win%, sum      all stops: n, mean, sum     worst losing run
+   10/20/30/40  46  -1.23  -2.04  -3.41  -5.61  28%   -56.4                           57  -1.78  -101.6          2 in a row, -9.2
+   20/30/30/20  46  -1.73  -2.52  -4.19  -7.05  28%   -79.5                           58  -2.27  -131.8          2 in a row, -11.6
+   25x4         46  -1.62  -2.52  -4.19  -7.05  30%   -74.5                           58  -2.29  -132.6          2 in a row, -11.6
+   40/30/20/10  46  -2.13  -3.00  -5.17  -8.48  28%   -97.9                           59  -2.90  -171.0          2 in a row, -13.9
+   50/50/0/0    48  -2.66  -3.48  -5.77  -9.92  27%  -127.7                           61  -3.48  -212.4          2 in a row, -16.2
+ Full-ladder stop costs 2.0 steps (base), 2.5 (20/30/30/20 and 25x4), 3.0 (40/30/20/10), 3.5 (50/50) of budget; at the 3% step cap that is
+ -6.1 / -7.6 / -9.1 / -10.6%. Losses are only ever 2 in a row (75% of campaigns win), but two full stops back to back is the worst case and it scales
+ with the weighting. Stop distance 0.5 / 1 / 1.5 / 2 steps: 20/30/30/20 total:fall 6.7 / 5.3 / 4.1 / 7.1, base 5.0 / 3.5 / 3.0 / 5.6 - the stop distance
+ is noisy (not monotonic) but 20/30/30/20 beats base at every distance, as do 25x4 and 40/30/20/10. Not fragile to the stop; do not tune the stop.
+
+4. LOOK-AHEAD / EXECUTION
+ No look-ahead found. Daily ATR, trend and 20-day high are shifted one day; the level uses the 96 bars before the decision bar; the trigger close is the
+ bar before. Deliberately peeking (incomplete day, or current bar in the level) makes results WORSE, so nothing is leaking in. Mismatches with the
+ description are listed in section 1 (flush test on the 15-min close is the one that matters).
+ 1-bar delay on every fill and exit (next bar's open), mean/total/fall (A): base +0.187/+49/-13.0; 20/30/30/20 +0.289/+76/-14.7; 25x4 +0.279/+72/-14.5;
+ 40/30/20/10 +0.365/+94/-17.6; 50/50 +0.319/+81/-17.8. Base stays last on total:fall in every test (delay, trade-through by 0.05%, no target on a
+ fill bar, three CPI treatments, both specs). Order among the alternatives is not stable: 50/50 drops from 2nd to 4th. 20/30/30/20 is the steady one.
+ Bids placed late, base (A): 0h +0.162, 1h +0.167, 2h +0.175, 4h +0.160 (B: +0.187, +0.179, +0.192, +0.164 = the claim). Confirmed: little cost.
+
+5. 07:00 v 13:00 AND SESSION OF FIRST FILL - NOISE
+ A: 07:00 n189 +0.126, 13:00 n83 +0.244; difference +0.117, month-clustered 5%-95% [-0.17, +0.40], P(>0) 74%. B: +0.149 v +0.279 (claim +0.151 v
+ +0.274), difference +0.130 [-0.12, +0.35], P 82%. By year under A, 13:00 minus 07:00 flips sign: 2021 +, 2022 strongly -, 2023 ~0, 2024 ~0, 2025 ~0,
+ 2026 +. Not established; no reason to drop 07:00 (it makes more than half the profit).
+ First fill (A, base): Asia n52 +0.105; London n54 +0.244; New York n144 +0.216; late n22 -0.256. No session differs from the rest at 90%
+ except "late 21-24" looking worse (P 7%, 22 campaigns, and it is +0.04 under B) - too thin to act on. London "best" in B (+0.370) is P 91%, not in A.
+
+6. CONFIRMED - 20/30/30/20 (or 25x4, same thing statistically) improves on 10/20/30/40 on profit per unit deployed and on profit-to-worst-fall.
+ Restate the expectation with the paper book's rule: mean about +0.28 per campaign, worst fall about -14, worst campaign about -7. Do not go
+ further front-weighted on this evidence. Separately decide whether the paper book's flush test should use the 15-min close like the backtest.

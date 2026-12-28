@@ -5,7 +5,7 @@ Rules, exactly as the backtest:
   WHEN   at 07:00 and 13:00 UTC: level = lowest low of the previous 24h x 0.997 ("just under the obvious low"); only if the last close is
          within 3% above it; only in a deep flush (last daily close <= 85% of the 20-day high) or an uptrend (last daily close above the
          50- and 200-day means). One campaign at a time.
-  LADDER 4 resting bids at level x (1 - step x r), r = 0..3, weights 10/20/30/40%; step = 0.3 x the 14-day ATR% (clipped 0.6%-3%);
+  LADDER 4 resting bids at level x (1 - step x r), r = 0..3, weights 20/30/30/20% (10/20/30/40 until 28 Dec 2026; doc 488); step = 0.3 x the 14-day ATR% (clipped 0.6%-3%);
          bids live 48h; maker (no fee).
   EXITS  a third off at +1.5% over the average fill (not on the first fill bar); the rest at +3%; stop one step under the deepest rung
          (taker 0.09% + 0.05% slip); flat before a US CPI release; 7-day limit.
@@ -16,7 +16,7 @@ import numpy as np, pandas as pd
 import revx_liq as X
 if os.environ.get("REVX_DKV2_LIVE_ENABLED"): sys.exit("revx_dkv2 is paper only")
 ROOT = X.ROOT; OUT = f"{ROOT}/runs/revx_dkv2_dry"; USD = 50.0 * X.USD_PER_GBP; TAKER, SLIP = 0.0009, 0.0005
-W = (0.1, 0.2, 0.3, 0.4)
+W = (0.2, 0.3, 0.3, 0.2)   # doc 488 / checker 488 (28 Dec 2026): was 10/20/30/40. Campaigns up to 22 Dec 2026 in trades.csv used the old weights.
 
 def daily():
     r = json.load(urllib.request.urlopen("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=400", timeout=30))
