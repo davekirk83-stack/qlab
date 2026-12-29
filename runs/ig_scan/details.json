@@ -4389,5 +4389,65 @@
    "value": 50.0
   },
   "rollover": null
+ },
+ "CS.D.USDBRL.TODAY.IP": {
+  "asof": "2026-12-29 17:13",
+  "status": "TRADEABLE",
+  "name": "EMFX USD/BRL",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.3
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 65.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.EURSEK.TODAY.IP": {
+  "asof": "2026-12-29 17:13",
+  "status": "TRADEABLE",
+  "name": "EUR/SEK",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.2
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 220.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
  }
 }
