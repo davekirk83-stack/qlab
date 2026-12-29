@@ -163,7 +163,15 @@ class IG:
     def __init__(self, dry):
         from trading_ig import IGService
         u, p, key = (os.environ[x].strip() for x in ("IG_USERNAME", "IG_PASSWORD", "IG_API_KEY"))
-        self.ig = IGService(u, p, key, acc_type="live" if LIVE else "demo", return_dataframe=False); __import__("ig_net").guard(self.ig.session); self.ig.create_session(); self.dry = dry   # doc 356: time limit on every IG call
+        self.ig = IGService(u, p, key, acc_type="live" if LIVE else "demo", return_dataframe=False); __import__("ig_net").guard(self.ig.session); self.dry = dry   # doc 356: time limit on every IG call
+        # 29 Dec (readiness check): the 08:05 eu_open died at login on IG's firewall (HTTP 403 "request denied for security purposes"), as on
+        # 25 Dec - one refused login cost the whole slot. Logging in sends no order, so retry it: 4 tries, 20/40/60 s apart.
+        import time
+        for i in range(4):
+            try: self.ig.create_session(); break
+            except Exception as e:
+                if i == 3: raise
+                log(f"IG login failed ({type(e).__name__}: {str(e)[:60]}) - retry {i + 1} of 3 in {20 * (i + 1)} s"); time.sleep(20 * (i + 1))
         sb = [a for a in self.ig.fetch_accounts()["accounts"] if a["accountType"] == "SPREADBET"]
         if not sb: raise RuntimeError("no SPREADBET account")
         try: self.ig.switch_account(sb[0]["accountId"], True)
