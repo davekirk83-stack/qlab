@@ -1,0 +1,39 @@
+A. ORDER FLOW, eight coins, 597 of 598 hourly up-breaks matched
+  ALL                           598 | WIN  54% | REAL  33% FALSE  48% | 4d +0.13 | 2020-23 WIN  54% 2024-26  54%
+
+AGGRESSIVE BUYING share of the break hour's volume
+  under 50% buying               82 | WIN  54% | REAL  28% FALSE  49% | 4d +0.20 | 2020-23 WIN  58% 2024-26  47%
+  50-54%                        174 | WIN  53% | REAL  37% FALSE  41% | 4d +0.15 | 2020-23 WIN  52% 2024-26  55%
+  54-58%                        198 | WIN  53% | REAL  30% FALSE  51% | 4d +0.09 | 2020-23 WIN  57% 2024-26  48%
+  58-62%                         91 | WIN  56% | REAL  37% FALSE  54% | 4d +0.18 | 2020-23 WIN  43% 2024-26  68%
+  over 62%                       52 | WIN  52% | REAL  25% FALSE  48% | 4d -0.01 | 2020-23 WIN  52% 2024-26  52%
+
+AGGRESSIVE BUYING share over the 4 hours before the break hour
+  under 48%                     106 | WIN  54% | REAL  30% FALSE  50% | 4d +0.11 | 2020-23 WIN  46% 2024-26  62%
+  48-50%                         96 | WIN  50% | REAL  26% FALSE  49% | 4d +0.13 | 2020-23 WIN  57% 2024-26  34%
+  50-52%                        129 | WIN  57% | REAL  30% FALSE  53% | 4d +0.08 | 2020-23 WIN  64% 2024-26  47%
+  over 52%                      266 | WIN  53% | REAL  37% FALSE  44% | 4d +0.16 | 2020-23 WIN  49% 2024-26  58%
+
+AGGRESSIVE BUYING share over the 24 hours before
+  under 48%                      58 | WIN  52% | REAL  24% FALSE  41% | 4d +0.08 | 2020-23 WIN  48% 2024-26  55%
+  48-49.5%                      102 | WIN  50% | REAL  33% FALSE  52% | 4d +0.05 | 2020-23 WIN  51% 2024-26  49%
+  49.5-51%                      190 | WIN  53% | REAL  31% FALSE  53% | 4d +0.14 | 2020-23 WIN  50% 2024-26  57%
+  over 51%                      247 | WIN  56% | REAL  36% FALSE  44% | 4d +0.16 | 2020-23 WIN  59% 2024-26  52%
+
+NUMBER OF TRADES in the break hour against the usual for that hour
+  under usual                    75 | WIN  48% | REAL  24% FALSE  56% | 4d -0.10 | 2020-23 WIN  42% 2024-26  54%
+  1-1.5x                         89 | WIN  46% | REAL  28% FALSE  53% | 4d +0.01 | 2020-23 WIN  50% 2024-26  40%
+  1.5-2.5x                      164 | WIN  52% | REAL  29% FALSE  51% | 4d +0.13 | 2020-23 WIN  52% 2024-26  53%
+  2.5-4x                        124 | WIN  58% | REAL  31% FALSE  44% | 4d +0.12 | 2020-23 WIN  55% 2024-26  62%
+  over 4x                       145 | WIN  59% | REAL  46% FALSE  39% | 4d +0.31 | 2020-23 WIN  60% 2024-26  56%
+
+B. ALL FEATURES TOGETHER (scored only on the period the model did not see)
+  all markets, at the break hour               1130 events | AUC fit 2020-23, scored 2024-26: 0.49; fit 2024-26, scored 2020-23: 0.50 | model's top third WIN 56% (4d +0.08), middle 53%, bottom third 57% (4d +0.16)
+  all markets, plus 'next hour held'           1130 events | AUC fit 2020-23, scored 2024-26: 0.55; fit 2024-26, scored 2020-23: 0.55 | model's top third WIN 60% (4d +0.11), middle 57%, bottom third 50% (4d +0.12)
+  coins, at the break hour, with order flow     596 events | AUC fit 2020-23, scored 2024-26: 0.53; fit 2024-26, scored 2020-23: 0.50 | model's top third WIN 57% (4d +0.15), middle 47%, bottom third 56% (4d +0.13)
+  index, at the break hour                      351 events | AUC fit 2020-23, scored 2024-26: 0.54; fit 2024-26, scored 2020-23: 0.57 | model's top third WIN 63% (4d +0.10), middle 53%, bottom third 50% (4d +0.01)
+  metals/oil, at the break hour                 182 events | AUC fit 2020-23, scored 2024-26: 0.54; fit 2024-26, scored 2020-23: 0.52 | model's top third WIN 65% (4d +0.06), middle 62%, bottom third 56% (4d +0.22)
+
+C. RETEST. Of 1139 hourly up-breaks, 1069 (94%) came back to within 0.05 of the top inside 24 hours: 91% of those within the hour, 97% within 4 hours.
+   The 70 that never came back (6%): WIN 91%, 4-day move +0.61 range-heights each = 36% of the whole 4-day gain of all 1139 breaks.
+   Buying the close of the retest hour instead of the break: WIN 52%, 4-day +0.08, entry +0.03 beyond the top; the break close itself on the same 1069: WIN 53%, 4-day +0.07, entry +0.04.
