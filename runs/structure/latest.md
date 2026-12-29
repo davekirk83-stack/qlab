@@ -1,4 +1,4 @@
-# Structure scanner, 2026-12-29 11:37 UTC
+# Structure scanner, 2026-12-29 11:46 UTC
 
 Where each market is against its range, its trend lines and its big historical levels. A reading aid; no orders. Method: project doc 505.
 
@@ -6,10 +6,10 @@ Where each market is against its range, its trend lines and its big historical l
 |---|---|---|---|---|---|---|
 | BTC | 48,513 | Ranging | 40,833 to 51,100, at 75%: in the middle | 48,807 daily EMA 20 | 45,000 round number | above 0 of 8 |
 | ETH | 1,556 | Ranging | 1,305 to 1,590, at 88%: at the top extreme | 1,626 last week's high | 1,538 last month's low; daily EMA 20 | above 1 of 8 |
-| US Tech 100 | 26,203 | Mixed | no range | 26,219 weekly swing high (Feb 2026); 2025 high; weekly swing high (Nov 2025) | 25,834 weekly swing high (Dec 2025) | above 2 of 8 |
-| US 500 | 7,298 | Mixed | no range | 7,363 daily EMA 200; daily EMA 20 | 7,295 weekly swing low (Aug 2026) | above 3 of 8 |
-| Gold | 3,657 | Ranging | 3,426 to 3,891, at 50%: in the middle | 3,713 daily EMA 20 | 3,641 last week's low | above 2 of 8 |
-| US crude | 81.01 | Ranging | 75.54 to 83.32, at 70%: in the middle | 81.83 daily EMA 20 | 80.74 2025 high; weekly swing high (Jan 2025) | above 2 of 8 |
+| US Tech 100 | 28,105 | Ranging | 25,028 to 28,342, at 93%: at the top extreme | 28,228 weekly swing low (Jun 2026); daily EMA 100 | 28,098 weekly EMA 21 | above 7 of 8 |
+| US 500 | 7,472 | Ranging | 6,898 to 7,440, at 106%: deviation above the range (not yet accepted) | 7,500 last week's high; round number; weekly swing low (Sep 2026) | 7,436 weekly EMA 21; daily EMA 100 | above 8 of 8 |
+| Gold | 3,607 | Ranging | 3,454 to 3,894, at 35%: in the middle | 3,686 daily EMA 20 | 3,582 last week's low | above 2 of 8 |
+| US crude | 79.97 | Ranging | 75.57 to 85.08, at 46%: in the middle | 80.00 round number; last week's low | 79.07 last month's low | above 2 of 8 |
 
 ## BTC: 48,513  (4-hour bars to 29 Dec 04:00 UTC, Binance)
 **RANGING** between **40,833** and **51,100** (21.2% wide, 13.9 ATR) for 23 days. Top held 4 times, bottom 2 times; spiked above 0 times and below 0 times without breaking.
@@ -45,64 +45,66 @@ Daily EMA 50 is below the EMA 200.
 | 1,866 | +19.9% | daily EMA 100 | 1,446 | -7.1% | last week's low |
 | 1,919 | +23.3% | weekly EMA 21 | 1,385 | -11.0% | 2025 low; weekly swing low (Apr 2025) |
 
-## US Tech 100: 26,203  (4-hour bars to 26 Nov 20:00 UTC, Dukascopy file)
-**MIXED** on the 4-hour swings (no established range). Last range 26,265 to 28,837 broke down on 20 Nov; its bottom is the level to hold on a retest.
-Last swing high 27,019 (lower than the one before, 27,756); last swing low 24,970 (higher, was 24,912). A close above 27,019 or below 24,970 decides it.
+## US Tech 100: 28,105  (4-hour bars to 29 Dec 08:00 UTC, Yahoo futures)
+**RANGING** between **25,028** and **28,342** (11.8% wide, 20.0 ATR) for 33 days. Top held 3 times, bottom 2 times; spiked above 1 times and below 0 times without breaking.
+Price is at **93%** of the range: **AT THE TOP EXTREME**.
+Middle 26,685; most-traded price 26,536; lower quarter 25,856, upper quarter 27,514. Broken only by three 4-hour closes in a row above 28,674 or below 24,696.
 
-**Trend lines** (price above 2 of 8): daily EMA 20 27,259 (falling, price -3.9%); daily EMA 50 28,300 (falling, price -7.4%); daily EMA 100 28,637 (falling, price -8.5%); daily EMA 200 28,036 (falling, price -6.5%); weekly EMA 21 28,318 (falling, price -7.5%); weekly EMA 50 27,460 (falling, price -4.6%); 200-week average 20,917 (rising, price +25.3%); 300-week average 18,463 (rising, price +41.9%).
-Daily EMA 50 is above the EMA 200.
-
-| Levels above | | | Levels below | | |
-|---|---|---|---|---|---|
-| 26,219 | +0.1% | weekly swing high (Feb 2026); 2025 high; weekly swing high (Nov 2025) | 25,834 | -1.4% | weekly swing high (Dec 2025) |
-| 27,063 | +3.3% | weekly swing low (Aug 2026) | 25,284 | -3.5% | 2026 open |
-| 27,259 | +4.0% | daily EMA 20 | 25,000 | -4.6% | round number |
-| 27,460 | +4.8% | weekly EMA 50 | 24,912 | -4.9% | last week's low |
-| 28,036 | +7.0% | daily EMA 200; last month's low | 24,150 | -7.8% | weekly swing low (Feb 2026) |
-
-## US 500: 7,298  (4-hour bars to 27 Nov 16:00 UTC, Dukascopy file)
-**MIXED** on the 4-hour swings (no established range). Last range 7,288 to 7,716 broke down on 20 Nov; its bottom is the level to hold on a retest.
-Last swing high 7,296 (lower than the one before, 7,422); last swing low 6,969 (higher, was 6,882). A close above 7,296 or below 6,969 decides it.
-
-**Trend lines** (price above 3 of 8): daily EMA 20 7,368 (falling, price -1.0%); daily EMA 50 7,505 (falling, price -2.8%); daily EMA 100 7,519 (falling, price -2.9%); daily EMA 200 7,363 (falling, price -0.9%); weekly EMA 21 7,479 (falling, price -2.4%); weekly EMA 50 7,254 (falling, price +0.6%); 200-week average 5,809 (rising, price +25.6%); 300-week average 5,275 (rising, price +38.4%).
-Daily EMA 50 is above the EMA 200.
-
-| Levels above | | | Levels below | | |
-|---|---|---|---|---|---|
-| 7,363 | +0.9% | daily EMA 200; daily EMA 20 | 7,295 | -0.0% | weekly swing low (Aug 2026) |
-| 7,479 | +2.5% | weekly EMA 21; round number | 7,254 | -0.6% | weekly EMA 50 |
-| 7,505 | +2.8% | daily EMA 50; weekly swing low (Sep 2026); daily EMA 100; last month's low | 7,224 | -1.0% | weekly swing low (Jun 2026) |
-| 7,592 | +4.0% | last week's high | 7,000 | -4.1% | round number; weekly swing high (Feb 2026) |
-| 7,620 | +4.4% | weekly swing high (Jun 2026) | 6,945 | -4.8% | 2025 high |
-
-## Gold: 3,657  (4-hour bars to 18 Dec 20:00 UTC, Dukascopy file)
-**RANGING** between **3,426** and **3,891** (12.7% wide, 16.3 ATR) for 31 days. Top held 3 times, bottom 2 times; spiked above 0 times and below 0 times without breaking.
-Price is at **50%** of the range: **in the middle: no-trade zone**.
-Middle 3,659; most-traded price 3,652; lower quarter 3,542, upper quarter 3,775. Broken only by three 4-hour closes in a row above 3,937 or below 3,380.
-
-**Trend lines** (price above 2 of 8): daily EMA 20 3,713 (falling, price -1.5%); daily EMA 50 3,853 (falling, price -5.1%); daily EMA 100 4,013 (falling, price -8.9%); daily EMA 200 4,121 (falling, price -11.3%); weekly EMA 21 4,002 (falling, price -8.6%); weekly EMA 50 4,111 (falling, price -11.0%); 200-week average 3,075 (rising, price +18.9%); 300-week average 2,653 (rising, price +37.9%).
+**Trend lines** (price above 7 of 8): daily EMA 20 27,432 (rising, price +2.5%); daily EMA 50 27,771 (rising, price +1.2%); daily EMA 100 28,229 (falling, price -0.4%); daily EMA 200 27,941 (rising, price +0.6%); weekly EMA 21 28,098 (rising, price +0.0%); weekly EMA 50 27,564 (rising, price +2.0%); 200-week average 21,399 (rising, price +31.3%); 300-week average 18,776 (rising, price +49.7%).
 Daily EMA 50 is below the EMA 200.
 
 | Levels above | | | Levels below | | |
 |---|---|---|---|---|---|
-| 3,713 | +1.5% | daily EMA 20 | 3,641 | -0.4% | last week's low |
-| 3,831 | +4.8% | last week's high | 3,500 | -4.3% | weekly swing high (Apr 2025); round number |
-| 3,853 | +5.3% | daily EMA 50 | 3,451 | -5.6% | weekly swing high (Jun 2025) |
-| 3,886 | +6.3% | weekly swing low (Nov 2025) | 3,439 | -6.0% | weekly swing high (Jul 2025) |
-| 3,942 | +7.8% | weekly swing low (Jul 2026) | 3,426 | -6.3% | 2026 low so far; last month's low; weekly swing low (Nov 2026) |
+| 28,228 | +0.4% | weekly swing low (Jun 2026); daily EMA 100 | 28,098 | -0.0% | weekly EMA 21 |
+| 28,390 | +1.0% | last week's high | 27,941 | -0.6% | daily EMA 200 |
+| 28,764 | +2.3% | weekly swing low (Sep 2026) | 27,771 | -1.2% | daily EMA 50 |
+| 28,969 | +3.1% | last month's high | 27,564 | -1.9% | weekly EMA 50; last week's low |
+| 30,000 | +6.7% | round number | 27,432 | -2.4% | daily EMA 20 |
 
-## US crude: 81.01  (4-hour bars to 18 Dec 20:00 UTC, Dukascopy file)
-**RANGING** between **75.54** and **83.32** (9.6% wide, 9.0 ATR) for 9 days. Top held 3 times, bottom 2 times; spiked above 0 times and below 0 times without breaking.
-Price is at **70%** of the range: **in the middle: no-trade zone**.
-Middle 79.43; most-traded price 76.98; lower quarter 77.49, upper quarter 81.38. Broken only by three 4-hour closes in a row above 84.10 or below 74.77.
+## US 500: 7,472  (4-hour bars to 29 Dec 08:00 UTC, Yahoo futures)
+**RANGING** between **6,898** and **7,440** (7.3% wide, 24.8 ATR) for 40 days. Top held 4 times, bottom 4 times; spiked above 1 times and below 0 times without breaking.
+Price is at **106%** of the range: **DEVIATION ABOVE the range (not yet accepted)**.
+Middle 7,169; most-traded price 7,259; lower quarter 7,034, upper quarter 7,305. Broken only by three 4-hour closes in a row above 7,495 or below 6,844.
 
-**Trend lines** (price above 2 of 8): daily EMA 20 81.83 (falling, price -1.0%); daily EMA 50 85.67 (falling, price -5.4%); daily EMA 100 86.99 (falling, price -6.9%); daily EMA 200 84.93 (falling, price -4.6%); weekly EMA 21 87.20 (falling, price -7.1%); weekly EMA 50 83.93 (falling, price -3.5%); 200-week average 75.60 (rising, price +7.1%); 300-week average 78.27 (rising, price +3.5%).
+**Trend lines** (price above 8 of 8): daily EMA 20 7,320 (rising, price +2.1%); daily EMA 50 7,394 (rising, price +1.0%); daily EMA 100 7,456 (falling, price +0.2%); daily EMA 200 7,364 (rising, price +1.5%); weekly EMA 21 7,436 (rising, price +0.5%); weekly EMA 50 7,287 (rising, price +2.5%); 200-week average 5,914 (rising, price +26.3%); 300-week average 5,347 (rising, price +39.7%).
 Daily EMA 50 is above the EMA 200.
 
 | Levels above | | | Levels below | | |
 |---|---|---|---|---|---|
-| 81.83 | +1.0% | daily EMA 20 | 80.74 | -0.3% | 2025 high; weekly swing high (Jan 2025) |
-| 83.93 | +3.6% | weekly EMA 50 | 80.00 | -1.2% | round number; weekly swing high (Aug 2024) |
-| 84.50 | +4.3% | weekly swing high (Jul 2024) | 78.90 | -2.6% | weekly swing high (Feb 2024); weekly swing low (Apr 2026); last month's low |
-| 84.83 | +4.7% | last week's high; daily EMA 200; round number | 78.27 | -3.4% | 300-week average; weekly swing high (Oct 2024) |
-| 85.67 | +5.8% | daily EMA 50 | 77.58 | -4.2% | weekly swing high (Jun 2025) |
+| 7,500 | +0.4% | last week's high; round number; weekly swing low (Sep 2026) | 7,436 | -0.5% | weekly EMA 21; daily EMA 100 |
+| 7,632 | +2.2% | weekly swing high (Jun 2026) | 7,394 | -1.0% | daily EMA 50 |
+| 7,746 | +3.7% | last month's high | 7,344 | -1.7% | last week's low; daily EMA 200 |
+| 7,838 | +4.9% | weekly swing high (Aug 2026) | 7,320 | -2.0% | daily EMA 20; weekly swing low (Aug 2026) |
+| 7,898 | +5.7% | 2026 high so far; all-time high (Oct 2026); weekly swing high (Oct 2026) | 7,287 | -2.5% | weekly EMA 50 |
+
+## Gold: 3,607  (4-hour bars to 29 Dec 08:00 UTC, Yahoo futures)
+**RANGING** between **3,454** and **3,894** (12.2% wide, 18.4 ATR) for 41 days. Top held 4 times, bottom 2 times; spiked above 0 times and below 0 times without breaking.
+Price is at **35%** of the range: **in the middle: no-trade zone**.
+Middle 3,674; most-traded price 3,654; lower quarter 3,564, upper quarter 3,784. Broken only by three 4-hour closes in a row above 3,938 or below 3,410.
+
+**Trend lines** (price above 2 of 8): daily EMA 20 3,686 (falling, price -2.1%); daily EMA 50 3,820 (falling, price -5.6%); daily EMA 100 3,987 (falling, price -9.5%); daily EMA 200 4,116 (falling, price -12.4%); weekly EMA 21 3,951 (falling, price -8.7%); weekly EMA 50 4,093 (falling, price -11.9%); 200-week average 3,109 (rising, price +16.0%); 300-week average 2,677 (rising, price +34.8%).
+Daily EMA 50 is below the EMA 200.
+
+| Levels above | | | Levels below | | |
+|---|---|---|---|---|---|
+| 3,686 | +2.2% | daily EMA 20 | 3,582 | -0.7% | last week's low |
+| 3,708 | +2.8% | last week's high | 3,534 | -2.0% | weekly swing high (Aug 2025) |
+| 3,820 | +5.9% | daily EMA 50 | 3,500 | -3.0% | round number; weekly swing high (Apr 2025) |
+| 3,901 | +8.2% | weekly swing low (Nov 2025) | 3,476 | -3.6% | weekly swing high (Jun 2025) |
+| 3,951 | +9.5% | weekly EMA 21; weekly swing low (Jul 2026) | 3,425 | -5.0% | 2026 low so far; last month's low; weekly swing low (Nov 2026) |
+
+## US crude: 79.97  (4-hour bars to 29 Dec 08:00 UTC, Yahoo futures)
+**RANGING** between **75.57** and **85.08** (11.9% wide, 10.3 ATR) for 22 days. Top held 3 times, bottom 2 times; spiked above 0 times and below 0 times without breaking.
+Price is at **46%** of the range: **in the middle: no-trade zone**.
+Middle 80.33; most-traded price 81.89; lower quarter 77.95, upper quarter 82.70. Broken only by three 4-hour closes in a row above 86.03 or below 74.62.
+
+**Trend lines** (price above 2 of 8): daily EMA 20 81.71 (falling, price -2.1%); daily EMA 50 85.07 (falling, price -6.0%); daily EMA 100 86.71 (falling, price -7.8%); daily EMA 200 84.98 (falling, price -5.9%); weekly EMA 21 86.33 (falling, price -7.4%); weekly EMA 50 83.93 (falling, price -4.7%); 200-week average 75.75 (rising, price +5.6%); 300-week average 78.53 (rising, price +1.8%).
+Daily EMA 50 is above the EMA 200.
+
+| Levels above | | | Levels below | | |
+|---|---|---|---|---|---|
+| 80.00 | +0.0% | round number; last week's low | 79.07 | -1.1% | last month's low |
+| 80.56 | +0.7% | weekly swing low (Apr 2026); 2025 high; weekly swing high (Jan 2025) | 78.40 | -2.0% | weekly swing high (Jun 2025); weekly swing high (Oct 2024); 300-week average |
+| 81.71 | +2.2% | daily EMA 20 | 75.75 | -5.3% | 200-week average |
+| 83.93 | +5.0% | weekly EMA 50 | 75.00 | -6.2% | round number |
+| 84.52 | +5.7% | weekly swing high (Jul 2024) | 72.28 | -9.6% | weekly swing high (Apr 2025); weekly swing low (Jun 2024) |

@@ -1,4 +1,4 @@
-# Bond month-end paper ledger, prices to 2026-12-28
+# Bond month-end paper ledger, prices to 2026-12-29
 
 Paper only. Long the US 10-year T-note for the last 3 sessions of each month; 3.5bp cost. Counted from January 2027.
 

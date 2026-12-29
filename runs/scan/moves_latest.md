@@ -1,8 +1,8 @@
-# Big-move scanner, 2026-12-29 04:32 UTC
+# Big-move scanner, 2026-12-29 11:46 UTC
 
 Where a large move over the next three months is more likely than usual. It does not say which way unless a line below says so. Odds are from 2006-26 on today's share list (companies that failed are missing, so falls are understated). Data only. Not a recommendation.
 
-## Shares: 603 scanned, prices to 2026-12-28
+## Shares: 603 scanned, prices to 2026-12-29
 
 The average share rises 20% or more in three months about 11% of the time and falls 20% or more about 5%.
 
@@ -44,7 +44,7 @@ More often a rebound than a further fall: 21% rose 20%+ (15.5% for equally volat
 |---|---|---|---|---|---|
 | LEN | 2026-12-21 | 63.96 | -26% | -38% | -24% |
 
-### Laggard (weakest tenth over 12 months, below its 200-day average): 43 shares
+### Laggard (weakest tenth over 12 months, below its 200-day average): 44 shares
 About a quarter more likely to fall 20%+ than equally volatile shares: 10% against 8% on this list, probably 13-15% in truth once failed companies are counted. 18% rose 20%+.
 
 | Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
@@ -68,17 +68,17 @@ About a quarter more likely to fall 20%+ than equally volatile shares: 10% again
 | MKC | 2026-12-28 | 48.18 | -2% | -27% | -1% |
 | KKR | 2026-12-28 | 93.94 | -2% | -28% | -3% |
 | APTV | 2026-12-28 | 37.73 | -1% | -51% | -27% |
+| PRU.L | 2026-12-29 | 964 | -1% | -16% | -5% |
 | ALB | 2026-12-28 | 82.61 | +0% | -44% | -37% |
 | FSLR | 2026-12-28 | 150 | +0% | -45% | -26% |
+| FRES.L | 2026-12-29 | 2,299 | +0% | -33% | -20% |
 | ROL | 2026-12-28 | 38.71 | +1% | -35% | -8% |
 | BKNG | 2026-12-28 | 151.6 | +1% | -30% | -11% |
 | LII | 2026-12-28 | 356.1 | +2% | -28% | -18% |
 | XYL | 2026-12-28 | 98.36 | +3% | -28% | -10% |
+| STJ.L | 2026-12-29 | 1,109 | +3% | -20% | -3% |
 | INTU | 2026-12-28 | 279.9 | +3% | -58% | -15% |
-| STJ.L | 2026-12-24 | 1,102 | +3% | -20% | -4% |
 | TRMB | 2026-12-28 | 57.77 | +4% | -28% | -1% |
-| PODD | 2026-12-28 | 143.9 | +4% | -50% | -8% |
-| BSX | 2026-12-28 | 47.04 | +4% | -51% | -5% |
 
 _Tested and dropped (no better than equally volatile shares): thrust off the low, base breakout, 200-day crosses up or down, failed breakout, momentum leaders._
 
