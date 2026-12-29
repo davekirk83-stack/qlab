@@ -1,4 +1,4 @@
-# Big-move scanner, 2026-12-29 11:46 UTC
+# Big-move scanner, 2026-12-29 12:10 UTC
 
 Where a large move over the next three months is more likely than usual. It does not say which way unless a line below says so. Odds are from 2006-26 on today's share list (companies that failed are missing, so falls are understated). Data only. Not a recommendation.
 
@@ -67,16 +67,16 @@ About a quarter more likely to fall 20%+ than equally volatile shares: 10% again
 | BA | 2026-12-28 | 161.7 | -3% | -26% | -20% |
 | MKC | 2026-12-28 | 48.18 | -2% | -27% | -1% |
 | KKR | 2026-12-28 | 93.94 | -2% | -28% | -3% |
+| PRU.L | 2026-12-29 | 962.4 | -1% | -16% | -5% |
 | APTV | 2026-12-28 | 37.73 | -1% | -51% | -27% |
-| PRU.L | 2026-12-29 | 964 | -1% | -16% | -5% |
+| FRES.L | 2026-12-29 | 2,294 | -0% | -33% | -20% |
 | ALB | 2026-12-28 | 82.61 | +0% | -44% | -37% |
 | FSLR | 2026-12-28 | 150 | +0% | -45% | -26% |
-| FRES.L | 2026-12-29 | 2,299 | +0% | -33% | -20% |
 | ROL | 2026-12-28 | 38.71 | +1% | -35% | -8% |
 | BKNG | 2026-12-28 | 151.6 | +1% | -30% | -11% |
 | LII | 2026-12-28 | 356.1 | +2% | -28% | -18% |
 | XYL | 2026-12-28 | 98.36 | +3% | -28% | -10% |
-| STJ.L | 2026-12-29 | 1,109 | +3% | -20% | -3% |
+| STJ.L | 2026-12-29 | 1,108 | +3% | -20% | -3% |
 | INTU | 2026-12-28 | 279.9 | +3% | -58% | -15% |
 | TRMB | 2026-12-28 | 57.77 | +4% | -28% | -1% |
 
