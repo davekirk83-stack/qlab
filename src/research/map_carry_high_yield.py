@@ -50,3 +50,22 @@ print("    by year, net %: " + ", ".join(f"{y} {z.sum() * 100:+.0f}" for y, z in
 print("\n    Currencies IG is known to quote as spread bets from our own scan: USD/MXN, USD/ZAR, USD/TRY (others to be confirmed).")
 for k in ("MX", "ZA", "TR"):
     if k in cols: z = net[k].where(g0[k] > 0.03); print(f"    {ALL[k]} when its gap is above 3 points: net {z.mean() * 1200:+.1f}% a year (2010-26 {z[z.index >= '2010'].mean() * 1200:+.1f}%, 2018-26 {z[z.index >= '2018'].mean() * 1200:+.1f}%), worst fall {dd(z):.0f}%, by year " + " ".join(f"{str(y)[2:]}:{q.sum() * 100:+.0f}" for y, q in z[z.index >= '2014'].groupby(z[z.index >= '2014'].index.year)))
+# ---- (5) added after reading (1)-(4): the dollar itself is the leak (every currency lost to the dollar 2010-26), so measure carry with the dollar taken out.
+print("\n(5) DOLLAR-NEUTRAL: long the high-yielders, short the low-yielders (equal weight each side; net of the assumed financing on BOTH sides and 10bp/2bp turnover)")
+def ls(longmask, nshort=3, sw=None):
+    out = []; prev = None
+    for t in ret.index:
+        g = g0.loc[t, cols].dropna(); g = g[ret.loc[t, g.index].notna()]
+        if len(g) < 8: out.append(np.nan); continue
+        lo = list(g.nsmallest(nshort).index); hi = [k for k in longmask(g) if k not in lo]
+        if not hi or (sw is not None and not bool(sw.get(t, False))): out.append(0.0); prev = None; continue
+        w = {**{k: 1 / len(hi) for k in hi}, **{k: -1 / len(lo) for k in lo}}; x = sum(w[k] * ret.loc[t, k] for k in w) - sum(abs(w[k]) * fin[k] for k in w)
+        to = sum(abs(w.get(k, 0) - (prev or {}).get(k, 0)) for k in set(w) | set(prev or {})); x -= to * 0.0006; prev = w; out.append(x)
+    return pd.Series(out, index=ret.index)
+both = ((calm == True) & (own == True))
+for lab, z in (("top 3 by rate gap v bottom 3", ls(lambda g: list(g.nlargest(3).index))), ("every gap above 6 points v bottom 3", ls(lambda g: list(g[g > 0.06].index))), ("every gap above 3 points v bottom 3", ls(lambda g: list(g[g > 0.03].index))),
+               ("top 3 v bottom 3, risk-on months only", ls(lambda g: list(g.nlargest(3).index), sw=both)), ("gap above 6 v bottom 3, risk-on months only", ls(lambda g: list(g[g > 0.06].index), sw=both))):
+    m_ = z.dropna(); t_ = lambda a: a.mean() / a.std() * len(a) ** .5 if a.std() > 0 else 0
+    print(f"  {lab:44s} {m_.mean() * 1200:+5.1f}% a year (t {t_(m_):+.1f}) | 2000-09 {m_[m_.index < '2010'].mean() * 1200:+5.1f}% | 2010-17 {m_[(m_.index >= '2010') & (m_.index < '2018')].mean() * 1200:+5.1f}% | 2018-26 {m_[m_.index >= '2018'].mean() * 1200:+5.1f}% (t {t_(m_[m_.index >= '2018']):+.1f}) | worst fall {dd(m_):.0f}% | worst month {m_.min() * 100:+.1f}% | in the market {(m_ != 0).mean():.0%}")
+    if lab.startswith("top 3 by"): print("      by year: " + ", ".join(f"{str(y)[2:]}:{q.sum() * 100:+.0f}" for y, q in m_.groupby(m_.index.year)))
+t = ret.index[-1]; g = g0.loc[t, cols].dropna(); print("  now: highest gaps " + ", ".join(f"{ALL[k]} {v * 100:+.1f}" for k, v in g.nlargest(4).items()) + "; lowest " + ", ".join(f"{ALL[k]} {v * 100:+.1f}" for k, v in g.nsmallest(4).items()))
