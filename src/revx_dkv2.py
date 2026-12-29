@@ -31,6 +31,36 @@ def context(D, day):
     deep = c <= D.h.rolling(20).max().iloc[-1] * 0.85
     return atrp, bool(up), bool(deep)
 
+def klines(iv, pages):
+    out = []; end = None
+    for _ in range(pages):
+        r = json.load(urllib.request.urlopen(f"https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval={iv}&limit=1000" + (f"&endTime={end}" if end else ""), timeout=30))
+        if not r: break
+        out = r + out; end = r[0][0] - 1
+    d = pd.DataFrame(out).iloc[:, :6]; d.columns = ["t", "open", "high", "low", "close", "vol"]; d.index = pd.to_datetime(d.t, unit="ms", utc=True); return d[["open", "high", "low", "close", "vol"]].astype(float)
+
+def monitor(t, lvl):
+    """Doc 520/521 MONITOR MODE: logged at placement, changes nothing. Zone of the first rung in the 4-hour structure on four bar alignments (0/1/2/3h),
+    whether the last 24 hours were unusually quiet, and the fall over the last 4 hours. Checker 520 asked for exactly this; judged later on the log."""
+    row = dict(placed=str(t), lvl=round(lvl, 1))
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import structure_scanner as S
+        h = klines("1h", 6); h = h[h.index + pd.Timedelta("1h") <= t]
+        for off in range(4):
+            d4 = h.resample("4h", offset=f"{off}h").agg({"open": "first", "high": "max", "low": "min", "close": "last", "vol": "sum"}).dropna(); d4 = d4[d4.index + pd.Timedelta("4h") <= t]
+            cl, cur, _ = S.walk(d4); zone, pos = "no range", ""
+            if cur: pos = round((lvl - cur["RL"]) / (cur["RH"] - cur["RL"]), 3); zone = "below the low" if pos < 0 else "bottom fifth" if pos < 0.2 else "lower middle" if pos < 0.5 else "upper half"
+            elif cl: zone = f"no range, last broke {'up' if cl[-1]['exit'] > 0 else 'down'} {(len(d4) - 1 - cl[-1]['end']) / 6:.0f}d ago"
+            row[f"zone{off}"] = zone; row[f"pos{off}"] = pos
+            if off == 0 and cur: row["range_low"], row["range_high"] = round(cur["RL"]), round(cur["RH"])
+        q = klines("15m", 10); q = q[q.index + pd.Timedelta("15min") <= t]; rv = np.log(q.close).diff().rolling(96).std(); cur_rv = rv.iloc[-1]; past = rv.iloc[-8641:-1].dropna()
+        row["quiet_pct"] = round(float((past < cur_rv).mean()) * 100, 1); row["quiet_flag"] = bool(row["quiet_pct"] < 15); row["fall4h_pct"] = round((q.high.iloc[-16:].max() / lvl - 1) * 100, 2)
+    except Exception as e: row["error"] = str(e)[:120]
+    try:
+        f = f"{OUT}/monitor.csv"; pd.concat([pd.read_csv(f), pd.DataFrame([row])]).to_csv(f, index=False) if os.path.exists(f) else pd.DataFrame([row]).to_csv(f, index=False)
+    except Exception as e: X.log("DKv2 monitor write failed:", str(e)[:100])
+    return row
+
 def ledger(row):
     f = f"{OUT}/trades.csv"; new = not os.path.exists(f)
     pd.DataFrame([row]).to_csv(f, mode="a", header=new, index=False)
@@ -73,6 +103,7 @@ def run():
             step = float(np.clip(0.3 * atrp, 0.006, 0.03)); rungs = [lvl * (1 - step * r) for r in range(4)]
             st["camp"] = dict(placed=str(t), lvl=lvl, rungs=rungs, stop=rungs[-1] * (1 - step), fill=[False] * 4, q=0.0, cost=0.0, pnl=0.0, part=False, ctx="uptrend" if up else "deep flush")
             X.log(f"DKv2 LADDER at {t:%Y-%m-%d %H:%M}: {', '.join(f'{r:,.0f}' for r in rungs)}; stop {rungs[-1]*(1-step):,.0f} ({st['camp']['ctx']})")
+            m = monitor(t, rungs[0]); X.log(f"DKv2 monitor (no effect on the book): zone {m.get('zone0')}, other grids {m.get('zone1')} / {m.get('zone2')} / {m.get('zone3')}; quiet percentile {m.get('quiet_pct')}; {m.get('error', '')}")
             for i, r in enumerate(rungs):                                   # the start bar itself can fill (as in the backtest)
                 if b.low <= r: st["camp"]["fill"][i] = True; q = USD * W[i] / r; st["camp"]["q"] += q; st["camp"]["cost"] += q * r; st["camp"]["first_fill"] = str(t)
     st["last_bar"] = str(rx.index[-1]); json.dump(st, open(f, "w"), indent=1, default=str)
