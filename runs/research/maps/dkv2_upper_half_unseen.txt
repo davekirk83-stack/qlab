@@ -1,0 +1,48 @@
+BTC 277 campaigns
+ETH 322 campaigns
+SOL 389 campaigns
+XRP 324 campaigns
+BNB 302 campaigns
+DOGE 354 campaigns
+ADA 389 campaigns
+LINK 398 campaigns
+AVAX 392 campaigns
+LTC 327 campaigns
+
+PER COIN (upper half of a live range | everything else)
+  BTC   upper half   51 | -0.127 each | total    -6.5 | won 65%  ||  rest  226 | +0.433 each | total   +97.8 | won 79%  ||  upper half worse   (found here)
+  ETH   upper half   28 | -0.127 each | total    -3.6 | won 71%  ||  rest  294 | +0.231 each | total   +67.9 | won 82%  ||  upper half worse
+  SOL   upper half   33 | +0.292 each | total    +9.6 | won 79%  ||  rest  356 | -0.066 each | total   -23.6 | won 77%  ||  not worse
+  XRP   upper half   44 | +0.107 each | total    +4.7 | won 70%  ||  rest  280 | +0.022 each | total    +6.2 | won 75%  ||  not worse
+  BNB   upper half   88 | -0.045 each | total    -4.0 | won 68%  ||  rest  214 | -0.025 each | total    -5.4 | won 74%  ||  upper half worse
+  DOGE  upper half   34 | +0.275 each | total    +9.3 | won 85%  ||  rest  320 | -0.010 each | total    -3.1 | won 77%  ||  not worse
+  ADA   upper half   53 | -0.185 each | total    -9.8 | won 75%  ||  rest  336 | +0.107 each | total   +35.9 | won 79%  ||  upper half worse
+  LINK  upper half   51 | -0.006 each | total    -0.3 | won 76%  ||  rest  347 | +0.153 each | total   +53.1 | won 80%  ||  upper half worse
+  AVAX  upper half   53 | -0.733 each | total   -38.8 | won 70%  ||  rest  339 | +0.035 each | total   +11.8 | won 80%  ||  upper half worse
+  LTC   upper half   38 | -0.387 each | total   -14.7 | won 68%  ||  rest  289 | +0.221 each | total   +63.9 | won 82%  ||  upper half worse
+
+POOLED, nine unseen coins: 3197 campaigns, halves split at Dec 2023
+  all          upper half  422 | -0.112 each | total   -47.5 | won 73%  ||  rest 2775 | +0.074 each | total  +206.5 | won 79%
+  first half   upper half  173 | +0.065 each | total   +11.3 | won 77%  ||  rest 1424 | +0.158 each | total  +225.6 | won 81%
+  second half  upper half  249 | -0.236 each | total   -58.8 | won 70%  ||  rest 1351 | -0.014 each | total   -19.1 | won 76%
+
+  by zone, pooled unseen:
+    no data                             2 | +1.489 each | total    +3.0 | won 100% | first half +1.489 second half +nan
+    no range: broke DOWN <10d ago     457 | +0.124 each | total   +56.7 | won 79% | first half +0.251 second half -0.016
+    no range: broke UP <10d ago       361 | +0.330 each | total  +119.0 | won 82% | first half +0.457 second half +0.200
+    no range: broke down longer ago   398 | +0.035 each | total   +13.8 | won 79% | first half +0.296 second half -0.209
+    no range: broke up longer ago     506 | +0.088 each | total   +44.7 | won 81% | first half +0.206 second half -0.030
+    range: below the low              206 | -0.146 each | total   -30.1 | won 76% | first half -0.316 second half +0.011
+    range: bottom fifth               342 | -0.080 each | total   -27.4 | won 77% | first half -0.032 second half -0.143
+    range: lower middle               503 | +0.053 each | total   +26.9 | won 75% | first half +0.030 second half +0.079
+    range: upper half                 422 | -0.112 each | total   -47.5 | won 73% | first half +0.065 second half -0.236
+
+MARKS: (1) below the rest in both halves: True  (2) removing them raises the total: True (their total -47.5)  (3) coins pointing the same way: 6 of 9 (need 6)
+PASS: True
+
+EXAMPLES, upper-half campaigns (worst three, best two):
+    LTC 26 Jan 2025 13:00  first rung 121.006  rungs filled 4  result -7.09
+    LINK 01 Feb 2025 13:00  first rung 24.4135  rungs filled 4  result -7.01
+    AVAX 26 Mar 2024 13:00  first rung 57.0284  rungs filled 3  result -6.78
+    LINK 22 Jan 2024 13:00  first rung 14.9051  rungs filled 4  result +2.79
+    SOL 21 Feb 2023 13:00  first rung 24.8243  rungs filled 4  result +2.80
