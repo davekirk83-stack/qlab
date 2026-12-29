@@ -1,0 +1,32 @@
+rows 758 clean 758
+== F1 hold 1
+ALL        n=123 gross=     0.6 net=   -23.8 win= 48.0% t=-0.76
+H1         n= 57 gross=   -36.0 net=   -60.3 win= 43.9% t=-1.14
+H2         n= 59 gross=    40.9 net=    16.6 win= 50.8% t= 0.44
+H3         n=  7 gross=   -41.1 net=   -67.6 win= 57.1% t=-0.48
+long       n= 52 gross=    89.0 net=    64.9 win= 53.8% t= 1.49
+short      n= 71 gross=   -64.1 net=   -88.8 win= 43.7% t=-2.08
+== F3 hold 3
+ALL        n= 92 gross=   107.8 net=    75.8 win= 54.3% t= 1.28
+H1         n= 44 gross=    26.1 net=    -5.1 win= 50.0% t=-0.06
+H2         n= 43 gross=   170.8 net=   137.7 win= 58.1% t= 1.82
+H3         n=  5 gross=   285.3 net=   253.9 win= 60.0% t= 0.55
+long       n= 45 gross=    79.2 net=    47.7 win= 48.9% t= 0.56
+short      n= 47 gross=   135.3 net=   102.6 win= 59.6% t= 1.24
+== C hold 3
+ALL        n= 17 gross=    -6.2 net=   -39.8 win= 52.9% t=-0.28
+H1         n=  6 gross=   399.4 net=   366.4 win= 83.3% t= 1.79
+H2         n= 10 gross=  -242.9 net=  -277.3 win= 40.0% t=-1.56
+H3         n=  1 gross=   -72.5 net=  -101.5 win=  0.0% t=  nan
+long       n= 17 gross=    -6.2 net=   -39.8 win= 52.9% t=-0.28
+short n=0
+== benchmark gross
+hold 1 n 756 mean 5.9
+hold 3 n 754 mean 16.7
+== F3 signals no one-position, gross vs benchmark
+h 1 bm 5.9 | long n=114 gross=   15.9 excess=   10.0 | short n=119 gross=  -45.8 excess=  -39.9
+h 2 bm 11.3 | long n=114 gross=   22.3 excess=   11.0 | short n=119 gross=  -20.8 excess=   -9.5
+h 3 bm 16.7 | long n=114 gross=   40.1 excess=   23.4 | short n=119 gross=   13.9 excess=   30.6
+h 4 bm 22.3 | long n=114 gross=   79.9 excess=   57.6 | short n=119 gross=   -1.8 excess=   20.5
+h 5 bm 28.2 | long n=114 gross=   98.7 excess=   70.5 | short n=119 gross=   -2.2 excess=   26.0
+h 7 bm 40.2 | long n=114 gross=  159.1 excess=  118.9 | short n=119 gross=   88.0 excess=  128.3
