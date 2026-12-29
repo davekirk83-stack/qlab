@@ -1,204 +1,28 @@
-"""
-FUNDING CARRY — forward paper tracker.
-
-MANDATE: research and paper trading only. No live order, brokerage or exchange
-account, credential, authentication, or committed capital of any size, on any
-signal, under any circumstance. This file reads a public API and writes JSON.
-
-WHAT IT DOES
-------------
-Each month it records, IN ADVANCE, the coins the rule selects, then measures the
-funding those coins actually paid over the following month. Selection uses only
-the previous 30 days, so there is no lookahead — and because the pick is written
-down before the month starts, it cannot be revised afterwards.
-
-THE RULE (fixed at registration, 2026-10-14)
-    universe   top 40 perps by open-interest notional on Hyperliquid
-    exclude    any coin without a liquid spot market to hedge against
-               (checked against Binance and Coinbase; XMR currently excluded)
-    rank       mean funding over the previous 30 days
-    select     top 12 with positive trailing funding
-    hold       one month, delta-neutral (short perp, long spot)
-    cost       20bp per rebalance (two legs, 10bp round trip each)
-
-WHY 12 AND NOT 5
-    N=5 showed a higher backtested CAGR (+11.4% vs +8.5%) but the backtest covers
-    13 months with no crisis, so the apparent precision of the top of the ranking
-    is not trustworthy. 12 is the more diversified choice and costs ~3pp of a
-    number I do not believe anyway.
-
-KILL CRITERION (pre-registered, not amendable mid-run)
-    minimum evidence   12 completed months
-    fail               mean monthly funding <= 0 net of costs
-    early kill         any month worse than -5%, or two consecutive negative
-                       months, or the hedge becoming unavailable for >3 of the 12
-    not evidence       a good month; the first six months; the absence of a crisis
-"""
-import os, json, time, datetime as dt
-import numpy as np, pandas as pd
-import requests
-
-API = "https://api.hyperliquid.xyz/info"
-STATE = "/home/claude/qlab/runs/paper/carry.json"
-H = 3600 * 1000
-N_SELECT = 12
-UNIVERSE_SIZE = 40
-COST_PER_REBALANCE = 0.0020
-
-REGISTERED = {
-    "registered_on": "2026-10-14",
-    "rule": "top 12 hedgeable perps by previous-30-day mean funding, held one month, "
-            "delta-neutral, 20bp rebalance cost",
-    "minimum_evidence_months": 12,
-    "fail": "mean monthly funding <= 0 net of costs over 12 months",
-    "early_kill": ["any month worse than -5%",
-                   "two consecutive negative months",
-                   "hedge unavailable for more than 3 of the 12 selections"],
-    "not_evidence": ["a good month", "the first six months",
-                     "the absence of a crisis in the sample"],
-    "backtest_for_reference": {
-        "months": 13, "cagr": 0.0854, "maxdd": 0.0, "sharpe": 5.09,
-        "caveat": "Sharpe 5 and zero drawdown is what carry looks like before its "
-                  "tail risk appears. Treat as a warning, not an expectation.",
-    },
-}
-
-
-def post(body, tries=4):
-    for _ in range(tries):
-        try:
-            r = requests.post(API, json=body, timeout=45)
-            if r.status_code == 200:
-                return r.json()
-        except Exception:
-            pass
-        time.sleep(1)
-    return None
-
-
-def universe():
-    meta = post({"type": "metaAndAssetCtxs"})
-    if not meta:
-        return []
-    out = []
-    for u, c in zip(meta[0]["universe"], meta[1]):
-        try:
-            out.append((float(c.get("openInterest", 0)) * float(c.get("markPx", 0)),
-                        u["name"]))
-        except Exception:
-            pass
-    out.sort(reverse=True)
-    return [n for _, n in out[:UNIVERSE_SIZE]]
-
-
-def hedgeable():
-    spot = set()
-    try:
-        d = requests.get("https://data-api.binance.vision/api/v3/exchangeInfo",
-                         timeout=40).json()
-        spot |= {s["baseAsset"] for s in d["symbols"]
-                 if s["status"] == "TRADING" and s["quoteAsset"] in ("USDT", "USDC")}
-    except Exception:
-        pass
-    try:
-        d = requests.get("https://api.exchange.coinbase.com/products", timeout=40).json()
-        spot |= {p["base_currency"] for p in d if p.get("status") == "online"}
-    except Exception:
-        pass
-    return spot
-
-
-def funding_window(coin, start_ms, end_ms):
-    out, cur = [], start_ms
-    for _ in range(40):
-        d = post({"type": "fundingHistory", "coin": coin,
-                  "startTime": cur, "endTime": end_ms})
-        if not d:
-            break
-        out += d
-        nt = d[-1]["time"] + 1
-        if nt <= cur or len(d) < 500:
-            break
-        cur = nt
-    return [float(x["fundingRate"]) for x in out]
-
-
-def load():
-    if os.path.exists(STATE):
-        return json.load(open(STATE))
-    os.makedirs(os.path.dirname(STATE), exist_ok=True)
-    return dict(registered=REGISTERED, started=str(dt.date.today()), months=[])
-
-
-def step():
-    s = load()
-    now = int(time.time() * 1000)
-    this_month = dt.date.today().strftime("%Y-%m")
-
-    # 1. settle any month that has now completed
-    for m in s["months"]:
-        if m.get("realised") is not None or m["month"] >= this_month:
-            continue
-        rates = []
-        for c in m["picks"]:
-            f = funding_window(c, m["start_ms"], m["end_ms"])
-            if f:
-                rates.append(float(np.prod([1 + x for x in f]) - 1))
-        if rates:
-            m["realised"] = float(np.mean(rates) - COST_PER_REBALANCE)
-            m["coins_settled"] = len(rates)
-
-    # 2. make this month's selection if not already made
-    if not any(m["month"] == this_month for m in s["months"]):
-        uni = universe()
-        spot = hedgeable()
-        look_start = now - 30 * 24 * H
-        scores = {}
-        for c in uni:
-            base = c[1:] if c.startswith("k") else c
-            if base not in spot:
-                continue
-            f = funding_window(c, look_start, now)
-            if len(f) > 400:
-                scores[c] = float(np.mean(f)) * 24 * 365 * 100
-        picks = [c for c, v in sorted(scores.items(), key=lambda x: -x[1])
-                 if v > 0][:N_SELECT]
-        first = dt.date.today().replace(day=1)
-        nxt = (first + dt.timedelta(days=32)).replace(day=1)
-        s["months"].append(dict(
-            month=this_month, decided_on=str(dt.date.today()),
-            picks=picks,
-            trailing_ann_pct={c: round(scores[c], 1) for c in picks},
-            start_ms=int(time.mktime(dt.date.today().timetuple()) * 1000),
-            end_ms=int(time.mktime(nxt.timetuple()) * 1000),
-            realised=None))
-
-    json.dump(s, open(STATE, "w"), indent=1)
-    return s
-
-
-def report(s):
-    print("=" * 80)
-    print("  FUNDING CARRY — forward paper tracker")
-    print("=" * 80)
-    print("  Research only. No order, no account, no capital.\n")
-    done = [m for m in s["months"] if m.get("realised") is not None]
-    print(f"  {'month':9s} {'decided':11s} {'realised':>10}  selections")
-    for m in s["months"]:
-        r = f"{m['realised']*100:+9.2f}%" if m.get("realised") is not None else "   pending"
-        print(f"  {m['month']:9s} {m['decided_on']:11s} {r}  "
-              f"{', '.join(m['picks'][:8])}{'...' if len(m['picks'])>8 else ''}")
-    print(f"\n  completed months: {len(done)}/12 "
-          f"({len(done)/12*100:.0f}% of the pre-registered minimum)")
-    if done:
-        r = np.array([m["realised"] for m in done])
-        print(f"  mean monthly {r.mean()*100:+.2f}%  "
-              f"(~{((1+r.mean())**12-1)*100:+.1f}% annualised)  "
-              f"worst {r.min()*100:+.2f}%  positive {float((r>0).mean())*100:.0f}%")
-    if len(done) < 12:
-        print("  -> NO VERDICT. Below the minimum evidence threshold.")
-
-
-if __name__ == "__main__":
-    s = step()
-    report(s)
+"""Doc 516 - PAPER ledger for the currency carry book on IG-dealable pairs (no orders anywhere; public BIS / FRED data only).
+Independent check 516: "goes to paper, unproven". Expect +2 to +4% a year with falls of 10-13%, not the +5.4% / -6% of the judged years.
+RULE (frozen 29 Dec 2026, src/research/carry_ig_build.py): each month-end rank 20 currencies by policy-rate gap to the dollar; long the top 2 (gap above 3
+points), short the bottom 2, equal weight, 1 unit each side; held only when VIX at that month-end is below its 12-month average AND the always-held book's
+running total is above its 10-month average. Costs as case A (1.3% / 0.8% a year financing on every leg, half IG spread on weight changed).
+LOGGED BESIDE IT (checker's list): the always-held book; the switched book without Turkey. Counted from January 2027.
+STILL TO ADD BY HAND each month: IG's actual overnight financing per leg (the number that decides it)."""
+import os, sys, io, urllib.request, pandas as pd, numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "research")); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
+try:
+    v = pd.read_csv(io.StringIO(urllib.request.urlopen("https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS", timeout=30).read().decode()), index_col=0, parse_dates=True)
+    if len(v) > 5000: v.to_csv("data_macro/VIXCLS.csv")
+except Exception as e: print("VIX refresh failed, using the stored file:", str(e)[:80])
+import carry_ig_build as B
+F = B.json.load(open("runs/research/maps/carry_ig_frozen.json")); N, mg, tk = F["N"], F["mingap"], F["turkey"]
+z, con = B.book(N, mg, tk); zs, on = B.switched(z); z2, _ = B.book(N, mg, False); z2s, _ = B.switched(z2)
+last_fx = B.fx.dropna(how="all").index[-1]; full = B.ret.index[B.ret.index <= last_fx + pd.Timedelta(days=3)]          # months whose month-end has passed
+L = pd.DataFrame(dict(book=zs, always_held=z, no_turkey=z2s, switch_on=on)).loc[lambda d: (d.index >= "2027-01-01") & d.index.isin(full)]
+os.makedirs("runs/carry_paper", exist_ok=True); L.to_csv("runs/carry_paper/ledger.csv", float_format="%.5f")
+t = B.ret.index[-1]; g = B.gap[B.cols].iloc[-1].dropna(); hi = [k for k in g.nlargest(N).index if g[k] > mg]; lo = list(g.nsmallest(N).index)
+idx = z[z.index.isin(full)].fillna(0).cumsum(); vv = B.v.dropna(); calm_now = bool(vv.iloc[-1] < vv.rolling(12).mean().iloc[-1]); own_now = bool(idx.iloc[-1] > idx.rolling(10).mean().iloc[-1])
+o = [f"# Currency carry paper book (data to {last_fx:%d %b %Y})", "", "Paper only, no orders. Long the two highest-yielding currencies IG deals, short the two lowest, held only in calm, rising conditions (doc 516; independent check: goes to paper, unproven).",
+     "Counted from January 2027. Fair expectation: +2 to +4% a year, falls of 10-13%. One unit long and one unit short per unit of capital.", "",
+     f"**Book on the latest rates:** long {', '.join(f'{B.ALL[k]} ({g[k] * 100:+.1f})' for k in hi) or 'nothing'}; short {', '.join(f'{B.ALL[k]} ({g[k] * 100:+.1f})' for k in lo)}.",
+     f"**Switch on the latest data:** {'ON' if calm_now and own_now else 'OFF'} (VIX {'below' if calm_now else 'above'} its 12-month average; always-held book {'above' if own_now else 'below'} its 10-month average). The state at the true month-end is the one that counts.", "",
+     f"**Since January 2027:** {len(L)} months; book {L.book.sum() * 100:+.1f}%, always-held {L.always_held.sum() * 100:+.1f}%, without Turkey {L.no_turkey.sum() * 100:+.1f}%." if len(L) else "**Since January 2027:** no completed month yet.", "",
+     "| Month | Switch | Book | Always held | Without Turkey |", "|---|---|---|---|---|"] + [f"| {i:%b %Y} | {'on' if r.switch_on else 'off'} | {r.book * 100:+.1f}% | {r.always_held * 100:+.1f}% | {r.no_turkey * 100:+.1f}% |" for i, r in L.iterrows()]
+open("runs/carry_paper/latest.md", "w").write("\n".join(o) + "\n"); print("\n".join(o))
