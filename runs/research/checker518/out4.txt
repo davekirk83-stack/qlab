@@ -1,0 +1,35 @@
+=== CHECK 4: is it the body, or something simpler? (QQQ non-doji days, n 2601) ===
+correlations of body share with: bodyz +0.78, bodybp +0.66, rr +0.27, riskbp +0.37, gapwith +0.01, cposs +0.12, vr +0.03, vix -0.00, ag +0.03
+  bp     all      body alone: +3.910 (t +3.34) | with the rest: body -3.065 (t -0.79), bodyz +13.069 (t +2.05), lrr -8.412 (t -2.73), gapwith +5.790 (t +2.13), cposs -5.568 (t -2.11), ag -3.410 (t -1.13), lvr +2.072 (t +1.14), vix +1.989 (t +0.55) | R2 0.0112
+  bp     2016-22  body alone: +4.597 (t +3.09) | with the rest: body -3.177 (t -0.68), bodyz +14.707 (t +1.92), lrr -9.382 (t -2.43), gapwith +6.685 (t +2.33), cposs -6.052 (t -2.03), ag +0.113 (t +0.03), lvr +0.044 (t +0.02), vix -0.814 (t -0.27) | R2 0.0150
+  bp     2023-26  body alone: +2.843 (t +1.49) | with the rest: body -3.402 (t -0.49), bodyz +11.573 (t +1.04), lrr -6.695 (t -1.33), gapwith +3.470 (t +0.59), cposs -4.368 (t -0.87), ag -10.527 (t -1.44), lvr +6.704 (t +1.68), vix +8.052 (t +0.68) | R2 0.0236
+  R      all      body alone: +0.162 (t +2.84) | with the rest: body +0.091 (t +0.79), bodyz +0.191 (t +1.37), lrr -0.176 (t -1.60), gapwith +0.188 (t +2.17), cposs -0.196 (t -2.18), ag -0.131 (t -1.77), lvr +0.028 (t +0.36), vix +0.107 (t +1.19) | R2 0.0071
+  R      2016-22  body alone: +0.209 (t +3.12) | with the rest: body +0.109 (t +0.82), bodyz +0.243 (t +1.49), lrr -0.196 (t -1.39), gapwith +0.219 (t +2.35), cposs -0.211 (t -2.07), ag -0.040 (t -0.55), lvr -0.069 (t -0.77), vix +0.060 (t +0.83) | R2 0.0114
+  R      2023-26  body alone: +0.081 (t +0.78) | with the rest: body +0.040 (t +0.17), bodyz +0.142 (t +0.52), lrr -0.129 (t -0.74), gapwith +0.112 (t +0.61), cposs -0.162 (t -0.94), ag -0.337 (t -1.67), lvr +0.241 (t +1.47), vix +0.205 (t +0.66) | R2 0.0100
+  holdbp all      body alone: +9.061 (t +4.51) | with the rest: body -0.447 (t -0.09), bodyz +16.928 (t +2.27), lrr -8.288 (t -1.89), gapwith +9.661 (t +2.47), cposs -8.703 (t -2.20), ag -6.460 (t -1.51), lvr +0.587 (t +0.20), vix +4.657 (t +1.02) | R2 0.0142
+  holdbp 2016-22  body alone: +9.076 (t +3.63) | with the rest: body -3.491 (t -0.66), bodyz +22.438 (t +2.66), lrr -13.303 (t -2.48), gapwith +8.954 (t +1.87), cposs -5.271 (t -1.07), ag -0.727 (t -0.13), lvr -0.371 (t -0.11), vix +2.387 (t +0.52) | R2 0.0157
+  holdbp 2023-26  body alone: +9.133 (t +2.70) | with the rest: body +6.480 (t +0.67), bodyz +5.231 (t +0.35), lrr +1.737 (t +0.22), gapwith +9.701 (t +1.36), cposs -13.833 (t -2.12), ag -16.349 (t -1.92), lvr +3.963 (t +0.71), vix +7.090 (t +0.54) | R2 0.0251
+  (coefficients are the change in the result for a one-standard-deviation change of the feature)
+
+  two-way: body rule inside thirds of other things (bp after cost: taken / skipped, n skipped)
+    candle size v 14-day avg   low: +1.60 / -2.05 (n 315) | mid: +9.31 / -3.66 (n 220) | high: +0.38 / -9.84 (n 120)
+    body SIZE v usual range    low: +5.62 / -3.99 (n 617) | mid: +2.08 / -2.81 (n 35) | high: +4.70 / -25.12 (n 3)
+    volume v usual             low: +3.41 / +0.79 (n 234) | mid: +1.23 / -7.73 (n 214) | high: +6.40 / -5.63 (n 207)
+    VIX                        low: +2.11 / -1.17 (n 225) | mid: +6.26 / -5.79 (n 214) | high: +2.71 / -5.24 (n 216)
+    gap size                   low: -0.13 / +1.27 (n 219) | mid: +4.64 / -3.82 (n 239) | high: +6.51 / -10.15 (n 197)
+    candle with the gap        yes: +5.63 / -4.10 (n 305) | no: +1.96 / -3.95 (n 350)
+    candle closed beyond yesterday's close, trade side yes: +3.55 / -4.00 (n 324) | no: +3.92 / -4.05 (n 331)
+
+  simpler rules skipping the same share of days (25%): result of taken / skipped in bp, [2023-26 taken / skipped]
+    body share (the rule)                  +3.69 / -4.02 (t +3.22) [+2.01 / -4.32]  R: +0.157 / -0.144
+    body size v usual first-candle range   +3.81 / -4.37 (t +3.69) [+1.58 / -3.15]  R: +0.171 / -0.185
+    body size in bp                        +2.94 / -1.77 (t +2.13) [+0.46 / +0.36]  R: +0.133 / -0.072
+    candle range v usual (skip smallest)   +2.15 / +0.56 (t +0.68) [+1.25 / -2.16]  R: +0.094 / +0.043
+    volume v usual (skip lowest)           +2.26 / +0.24 (t +0.78) [+1.34 / -2.93]  R: +0.077 / +0.093
+    candle agrees with gap                 +3.21 / +0.46 (t +1.06) [+1.32 / -0.34]  n taken 1224
+    candle closed beyond yesterday's close +1.90 / +1.55 (t +0.14) [+1.08 / -0.41]  n taken 1489
+
+  entry position: stop distance as share of candle range by body bucket: <30% 0.60 (risk 17bp, stopped 85%), 30-60 0.75 (risk 24bp, stopped 76%), 60-85 0.87 (risk 31bp, stopped 69%), >85 0.96 (risk 36bp, stopped 56%)
+  bp on body + stop distance: body +4.622 (t +3.15), stop distance -1.903 (t -0.65)
+  no stop, gross: rest-of-day move in candle direction, bp (t): <30% -7.5 (-1.8), 30-60 +3.7 (+1.0), 60-85 +10.0 (+2.8), >85 +17.4 (+2.5)
+  skipped days, no stop gross bp by year: 2016:+8, 2017:-10, 2018:-24, 2019:-3, 2020:+8, 2021:-2, 2022:-34, 2023:+2, 2024:-7, 2025:-20, 2026:-6

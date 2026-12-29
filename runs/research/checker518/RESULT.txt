@@ -1,0 +1,404 @@
+CHECKER 518 - the opening-range trade on the Nasdaq and the first-candle BODY rule (TAKE30)
+Own code throughout (common.py, run1/4/5/6/7.py in this folder). Raw output of every run is appended below the summary.
+
+VERDICT TABLE
+ 1. Reproduction of the QQQ trade and the body buckets ............ CONFIRMED   (day-by-day match with the owner's file, corr 1.0000)
+ 2. Look-ahead .................................................... CONFIRMED clean (body uses 09:30-09:34 bars only; nothing later in the rule)
+ 3. Is the split real or one lucky cut among nine? ................ WEAK
+      3a finer buckets (deciles) .................................. WEAK        (bottom three deciles lose, top decile best, the middle is not ordered; 2023-26 ragged)
+      3b taken minus skipped ...................................... WEAK        (+7.7bp t 3.2 whole sample; 2023-26 +6.3bp t 1.65; in R t 2.1 / 0.85)
+      3c allowance for 31 buckets looked at ....................... WEAK        (family-wise p 0.064 in bp; 0.69 in R)
+      3d placebo candles .......................................... CONFIRMED   (pre-market, yesterday's, tomorrow's candle do nothing - they point the other way)
+      3e threshold 20-50% ......................................... CONFIRMED   (not a knife-edge; skipped days lose at every cut)
+      3f doji threshold / 10R target .............................. CONFIRMED   (split survives both)
+ 4. Specific to the body SHARE? ................................... NOT CONFIRMED (it is the SIZE of the first five minutes' net move; body share adds nothing once that is in)
+ 5. Unseen markets ................................................ NOT CONFIRMED outside the Nasdaq; CONFIRMED on a second Nasdaq price source (not independent)
+ 6. Economics on IG ............................................... WEAK        (2023-26: about +13% a year, worst fall -25%, all of it from 2025; one chance in five it was below zero)
+    Overlap with the noise-momentum book .......................... about half the same bet (daily corr +0.45, 2023-26 +0.53); nothing left over after allowing for it
+ 7. Owner's reading ............................................... FAIR on size and on "not proven"; TOO GENEROUS on "one clean split / a real tell"; silent on the overlap
+    Recommendation ................................................ paper log only (no demo money, no live); it cannot prove itself in under about 4-5 years
+
+NUMBERS
+
+1. REPRODUCTION (QQQ, Alpaca 1-minute, 2016-01-04 to 2026-11-27, 0.87bp a side)
+   mine: 2,614 non-doji days, +0.081R, +1.70bp; 2023-26 +0.44bp (939).  owner: 2,592-2,605, +0.08R, +1.7bp, +0.4bp (938).
+   body 5-30%: 658 days -0.148R -4.09bp (2016-22 -3.95bp, 2023-26 -4.32bp) | 30-60%: +0.097R +2.60bp | 60-85%: +0.162R +2.94bp | over 85%: 232 days +0.382R +10.27bp (both periods up)
+   TAKE30: 1,956 trades, +3.65bp, +0.158R, sum +71.4%, monthly t 2.3, to 2022 +4.57bp, 2023-26 +2.01bp (706), 8 of 11 years up.   All as the owner reports.
+   Against the owner's day file: 2,591 common days, results correlate 1.0000, direction and body identical; 4 days differ and all 4 are half days.
+   Small things found, none change the result:
+   - Half days (21 in the sample): the owner's code exits at 15:59 in after-hours trading, not at the 12:59 close. Mine exits 12:59.
+   - The note "cost is 0.07R a trade" is cost / average risk; the average of cost/risk is 0.10R on QQQ (0.064R on the index at 2.5 points).
+   - Daylight saving handled correctly (the 09:30 New York minute has 36-42x the volume of 09:29 in every month). Two days lack a first bar and are dropped.
+   - Stop needing a trade THROUGH rather than a touch: TAKE30 +3.81bp, skipped -3.99bp. 1bp extra slippage on every stop: TAKE30 +2.94bp.
+   - Gross of cost: all +3.44bp, TAKE30 +5.39bp, skipped -2.35bp. At twice the cost TAKE30 is +1.91bp (2023-26 +0.27bp).
+
+2. LOOK-AHEAD
+   Body = |09:34 close - 09:30 open| / (high - low of the five bars 09:30-09:34). Entry is the 09:35 bar's open. Nothing else in TAKE30 uses later data
+   (the map's other features all use the prior day or the same five bars). Two practical caveats, not look-ahead:
+   - it assumes the decision and the fill happen in the same instant at 09:35:00;
+   - IG's candle is not QQQ's candle. On the Dukascopy US Tech 100 CFD the take/skip flag agrees with QQQ's on 96.2% of days; the 61 days where they disagree lost 7bp (too few to read).
+
+3. REAL OR LUCKY?
+   a) Deciles of body (bp a trade, whole sample): -7.2, -1.9, -2.0, +1.2, +3.8, +5.3, -1.7, +7.2, +1.4, +11.0. The low end loses and the top wins, the middle is not ordered
+      (0.60-0.68 loses, 0.75-0.84 is +1.4). 2023-26: -4.0, -5.1, -3.8, -0.4, +3.6, +6.5, -5.8, +5.5, -0.8, +8.2 (rank order of deciles +0.55 in bp, +0.35 in R).
+   b) Taken minus skipped: +7.73bp, t 3.24, month-bootstrap 95% range +2.5 to +12.7bp. In R: +0.306, t 2.11 (gross of cost +0.230R, t 1.58).
+      2016-22: +8.5bp t 2.8.  2023-26: +6.3bp t 1.65 (bootstrap one-sided p 0.053); in R +0.22, t 0.85.
+      TAKE30 against zero: daily t 2.2 whole sample; 2023-26 +2.01bp t 0.74 (monthly t 0.8). The unfiltered trade 2023-26: t 0.2.
+   c) 31 buckets across the map's features (size, body, gap, gap agreement, volume, VIX, trend x side, weekday). Shuffling results against the days 3,000 times:
+      in bp the under-30% bucket (t -3.24) is the largest of all and a largest-of-31 that big turns up by chance 6.4% of the time (Bonferroni 0.038);
+      in R - the unit the owner's map is written in - it is t -2.08, not even the largest (volume over 1.5x is -2.67), and chance gives that 69% of the time.
+      The over-85% bucket alone: t +1.8 to +2.2, nothing after the allowance. As one trend test per feature (seven features), body is the only one that stands out, p about 0.02.
+   d) Placebos filtering the same trade: pre-market candle 09:25-09:30 taken +0.2 / skipped +5.8bp (t -1.5); yesterday's first candle +1.1 / +3.4 (t -0.7); tomorrow's +0.5 / +5.1 (t -1.4).
+      None helps, which is right - but note that differences of 5bp arise from nothing. The same trade started from later candles with its own body split:
+      09:35-09:40 +2.1bp (t 1.0), 09:45 +0.3, 10:00 -2.5, 10:30 -0.3, 11:30 +3.3 (t 2.4), 13:30 +1.4. So it is a property of the opening candle, not of candles in general.
+   e) Threshold: taken / skipped bp at 20% +2.85 / -5.45; 25% +3.17 / -4.51; 30% +3.65 / -4.09; 35% +3.94 / -3.41; 40% +4.89 / -3.74; 50% +4.37 / -1.16.
+      2023-26 taken: +0.72, +1.36, +2.01, +2.49, +3.58, +2.79. 30% was not cherry-picked; 40% would have looked better.
+   f) Doji cut at 0 / 5 / 10 / 15%: the skipped bucket is -4.4 / -4.1 / -3.5 / -2.6bp. With the published 10R target (hit 58 times): TAKE30 +3.26bp, skipped -4.38bp,
+      difference t 3.4 - but TAKE30 in 2023-26 falls to +0.63bp with the target.
+   By year, TAKE30 / skipped (sum of bp): 2016 +813/+104, 2017 -100/-301, 2018 +2418/-708, 2019 +273/+147, 2020 +867/-849, 2021 +674/-364, 2022 +772/+290,
+      2023 -160/-276, 2024 +333/+265, 2025 +1324/-322, 2026 -77/-674. Skipped days lost in 7 of 11 years. Longs and shorts alike (+4.2 / +3.1bp taken).
+
+4. BODY, OR SOMETHING SIMPLER?
+   Body share correlates 0.78 with the plain SIZE of the candle's open-to-close move measured against the usual first-candle range.
+   Put both in one regression (with candle size, gap agreement, close v yesterday's close, gap size, volume, VIX): body share -3.1bp per sd (t -0.8), body size +13.1bp (t 2.1).
+   A rule that skips the same quarter of days by body SIZE gives +3.81 / -4.37bp (t 3.7) - as good as the body-share rule (+3.69 / -4.02, t 3.2).
+   It is NOT: candle range (skip smallest: +2.2 / +0.6, t 0.7), volume (t 0.8), gap agreement (+3.2 / +0.5, t 1.1), close beyond yesterday's close (t 0.1), VIX.
+   The body rule holds inside each third of volume and VIX and with or against the gap; it fails when the overnight gap is small (taken -0.1, skipped +1.3bp).
+   Plain reading: when the first five minutes went nowhere, their direction tells nothing (rest of day in the candle's direction, no stop, gross: -7.5bp, t -1.8);
+   when they moved decisively the day tends to follow (60-85%: +10.0bp t 2.8; over 85%: +17.4bp t 2.5). That is opening momentum, not a candle shape.
+
+5. UNSEEN MARKETS (taken / skipped, bp a trade after cost; difference)
+   SPY 0.5bp a side:            all -0.10 | +0.26 / -1.15 | +1.4bp (t 0.9) | 2023-26 difference -1.5bp      (owner: -0.13, +0.23, -1.15 - reproduced)
+   IWM 1.5bp a side:            all -2.19 | -2.18 / -2.22 |  0.0bp (t 0.0) | 2023-26 difference -5.2bp      (owner: -2.11, -2.08, -2.18 - reproduced)
+   TQQQ:                        +10.86 / -12.21 - the same bet as QQQ, no evidence.
+   Dukascopy US Tech 100 CFD, 2.5 pts, 2020-26, 1,653 days: all +1.50 | +3.33 / -4.56 | +7.9bp (t 2.4) | 2020-22 +3.56 / -4.83 | 2023-26 +3.17 / -4.36
+      Same days and same market as QQQ (direction agrees 99.9%, results correlate 0.99): it shows the finding is not an artefact of the QQQ tape and holds on
+      CFD-style prices with a points spread. It is NOT new evidence.
+   Dukascopy US 500 (0.7 pts):   all -0.56 | -0.12 / -1.93 | +1.8bp (t 0.8) | 2023-26 -0.6bp
+   Dukascopy Wall Street (4):    all -1.45 | -0.93 / -2.99 | +2.1bp (t 0.8) | 2023-26 +3.6bp
+   Dukascopy Russell (1.5 pts = 7.5bp, heavy): all -7.59 | -8.33 / -5.52 | -2.8bp (t -0.8)
+   DAX 09:00 Berlin (3 pts):     all +0.63 | +2.03 / -3.48 | +5.5bp (t 2.3; in R +0.59, t 3.4) | to 2022 +1.0bp, 2023-26 +8.6bp
+   FTSE 08:00 London (1.5 pts):  all -0.45 | -1.15 / +1.56 | -2.7bp (t -1.1)
+   Seven markets other than the Nasdaq: skipped worse than taken in 5 of 7, average difference +0.8bp (gross R: 3 of 7, +0.03R). 2023-26: 3 of 7, average 0.0bp.
+   Only the DAX shows it clearly. "The fuller the body the better" does not travel at all: the over-85% bucket loses on Wall Street (-9.4bp), Russell (-9.5), DAX (-2.8), FTSE (-7.4).
+   SPY and IWM are not independent of QQQ either (SPY results correlate 0.62 with QQQ's, same direction 80% of days).
+
+6. ECONOMICS ON IG US TECH 100
+   Stop distance on the index: 48 points on average 2020-26 (29bp); by year 39, 40, 59, 38, 44, 58 and 96 points in 2026. 2.5 points is 0.064R. 7% of taken days have a stop under 20 points.
+   Risk 1% of the pot a trade, exposure capped at 5x, compounding: average exposure 3.8x, the cap binds on 32-39% of trades, about 190 trades a year.
+     QQQ prices, 0.87bp a side:   2016-22 +33.0% a year, worst fall -27.5%, Sharpe 1.1 | 2023-26 +12.7% a year, worst fall -25.0%, Sharpe 0.5
+        by year: 2016 +37%, 2017 -11%, 2018 +105%, 2019 +11%, 2020 +47%, 2021 +36%, 2022 +21%, 2023 -3%, 2024 +3%, 2025 +60%, 2026 -2%.  2023-26 is one year.
+        month-bootstrap of 2023-26: 5th percentile -10% a year, median +12%, 95th +45%; below zero one time in five.
+        1bp of slippage on each stop: 2023-26 +6.9% a year; 2bp: +1.4%. Unfiltered trade 2023-26: +1.3% a year, worst fall -37%.
+     Index CFD, 2.5 pts (the table's "2016-22" row is 2020-22 there): 2020-22 +33.5%, fall -25.4% | 2023-26 +20.7%, fall -23.7% (cheaper because 2.5 pts is under 1bp at today's level);
+        with 1bp stop slippage +14.3%. One day lost 3.0% (gap through the stop) against the planned 1%.
+   Overlap with intraday momentum:
+     TAKE30's daily result correlates 0.66 with simply holding the candle's direction to the close.
+     No long daily series of the live noise-momentum book exists in runs/ (ig_demo/noise_trades.csv has 3 trades), so I rebuilt the book's rule on QQQ from
+     src/engine/strategies/noise_momo.py's description (band + VWAP stop, 1x; my rebuild correlates 0.73 with the repo's own NOISEBAND US Tech 100 trade list, Nov 2025-Nov 2026).
+     Daily correlation TAKE30 v noise book: +0.45 (2016-22 +0.40, 2023-26 +0.53); v the repo's own list +0.44. Both trade on 60% of TAKE30 days, same side on 72% of those.
+     TAKE30 makes +15.8bp on days the noise book also trades and -14.4bp on days it stays out (2023-26: +13.3 / -13.9).
+     Regressed on the noise book's same-day result: beta 0.64, left over +1.2bp a trade (t 0.9); 2023-26 left over -1.3bp (t -0.7).
+     In TAKE30's ten worst months the noise book lost too (-257bp a month against its usual +73bp). It adds risk on the same days, not a new source of return.
+
+7. RECOMMENDATION AND THE OWNER'S READING
+   What stands: the trade and every number reproduce; no look-ahead; on the Nasdaq, days whose first five minutes went nowhere have lost in both periods, on two price
+   sources, at every threshold from 20% to 50%, with or without the target. What does not: it is borderline after allowing for the search (6% in bp, nothing in R);
+   it is not the candle's shape but the strength of the opening move; outside the Nasdaq only the DAX shows it; after publication the filtered trade is +2bp with t 0.7 and
+   is all 2025; and about half of it is the bet the noise-momentum book already holds, with nothing left over once that is allowed for.
+   The owner's reading is fair on the size (2-4bp), on SPY/IWM and on "not yet proven". It is too generous in calling it one clean split and a real tell, and it leaves out the overlap.
+   Paper log only - no demo money and nothing live. A paper line costs nothing, but be clear what it can show: at 63 skipped and 190 taken days a year the
+   taken-minus-skipped difference has a standard error of about 9bp a year against an effect of 6-8bp, so it needs 4-5 years to reach t 2. One year can only catch a gross failure.
+   Log beside it, every day: (1) the unfiltered trade; (2) the skipped days as if traded - the test is taken minus skipped, not TAKE30 on its own; (3) the body share from IG's own
+   candle AND from QQQ, and whether they agree; (4) the body SIZE against the 14-day usual first-candle range (the simpler rule); (5) the noise-momentum book's same-day side and
+   result, so the leftover can be measured; (6) stop distance in points, the spread actually quoted at 09:35, and slippage on every stop (1bp of it halves the 2023-26 return);
+   (7) the DAX 09:00 version on paper, as the only other market where the split showed.
+
+APPENDIX - RAW OUTPUT
+days in matrix 2742 2016-01-04 2026-11-27
+session bars per day: min 247, days<380: 25, days with a missing 09:30-09:35 bar: 2
+half-day check (vol 12:55-13:00 / 13:05-13:30) on listed days median 1.7 v other days 0.18; unlisted days with ratio>5: []
+DST check: median vol(09:30)/vol(09:29) by month: {1: 37.0, 2: 42.0, 3: 39.0, 4: 38.0, 5: 39.0, 6: 38.0, 7: 39.0, 8: 41.0, 9: 40.0, 10: 38.0, 11: 37.0, 12: 36.0}
+
+=== CHECK 1: QQQ reproduction (own code, half days exit 12:59, cost 0.87bp a side) ===
+all trades (c != o)               2710 | +0.061R  +1.41bp won 24% | 2016-22 +0.060R  +2.06bp (n 1735) | 2023-26 +0.063R  +0.25bp (n 975) | monthly t +1.2
+non-doji (body >= 5%)             2614 | +0.081R  +1.70bp won 24% | 2016-22 +0.085R  +2.41bp (n 1675) | 2023-26 +0.073R  +0.44bp (n 939) | monthly t +1.4
+  as owner's map (drop first 14)   2601 | +0.081R  +1.75bp won 24% | 2016-22 +0.086R  +2.49bp (n 1662) | 2023-26 +0.073R  +0.44bp (n 939) | monthly t +1.4
+  avg risk 25.5bp, cost 0.104R; stopped 74%; half days in sample 21
+  by year sum R: 2016:+44, 2017:-60, 2018:+49, 2019:+68, 2020:+13, 2021:+16, 2022:+12, 2023:-6, 2024:+13, 2025:+86, 2026:-24
+  body 5-30% (skipped)           658 | -0.148R  -4.09bp won 14% | 2016-22 -0.177R  -3.95bp (n 425) | 2023-26 -0.095R  -4.32bp (n 233) | monthly t -2.3
+  30-60%                         919 | +0.097R  +2.60bp won 23% | 2016-22 +0.075R  +2.91bp (n 603) | 2023-26 +0.138R  +2.00bp (n 316) | monthly t +1.1
+  60-85%                         805 | +0.162R  +2.94bp won 29% | 2016-22 +0.209R  +4.35bp (n 514) | 2023-26 +0.080R  +0.44bp (n 291) | monthly t +1.2
+  >85%                           232 | +0.382R +10.27bp won 40% | 2016-22 +0.490R +12.96bp (n 133) | 2023-26 +0.238R  +6.64bp (n 99) | monthly t +2.0
+  TAKE30                        1956 | +0.158R  +3.65bp won 28% | 2016-22 +0.174R  +4.57bp (n 1250) | 2023-26 +0.128R  +2.01bp (n 706) | monthly t +2.3
+  TAKE60                        1037 | +0.211R  +4.58bp won 32% | 2016-22 +0.266R  +6.12bp (n 647) | 2023-26 +0.120R  +2.02bp (n 390) | monthly t +2.2
+  TAKE30 sum 71.4%, years up 8/11
+  v owner's csv: common days 2591 (mine 2614, owner 2592); corr R 1.0000; |R diff|>0.01 on 4 days (of which half days 4); body max diff 0.0000; sd mismatches 0
+  variant strict stop (trade through, not touch): all +0.092R +1.85bp | <30% -0.131R -3.99bp | TAKE30 +0.167R +3.81bp
+  with 1bp extra slippage on every stop: all +0.96bp, TAKE30 +2.94bp, skipped -4.94bp
+  no-stop version (hold candle direction 09:35 to close, after cost): all +2.40bp | <30% -8.64bp | 30-60 +2.17bp | 60-85 +7.88bp | >85 +15.63bp
+
+=== CHECK 3a: deciles of body (non-doji days), by period ===
+ dec  body range     n  | all R     bp   | 2016-22 R   bp   | 2023-26 R   bp   | hold-no-stop bp
+  0  0.05-0.16   262 | -0.267  -7.20 | -0.498  -8.81 | +0.199  -3.96 | -10.93
+  1  0.16-0.26   261 | -0.031  -1.94 | +0.140  -0.15 | -0.336  -5.12 |  -3.59
+  2  0.26-0.34   261 | -0.236  -1.95 | -0.344  -0.96 | -0.037  -3.77 | -11.31
+  3  0.35-0.43   263 | +0.110  +1.15 | +0.063  +1.93 | +0.202  -0.42 |  +4.63
+  4  0.43-0.51   260 | +0.108  +3.78 | +0.176  +3.87 | -0.011  +3.61 |  +8.30
+  5  0.52-0.60   261 | +0.286  +5.28 | +0.292  +4.67 | +0.273  +6.45 |  +9.08
+  6  0.60-0.68   262 | +0.126  -1.72 | +0.276  +0.56 | -0.142  -5.78 |  -1.91
+  7  0.68-0.75   261 | +0.194  +7.22 | +0.204  +8.01 | +0.173  +5.54 | +13.44
+  8  0.75-0.84   261 | +0.126  +1.40 | +0.130  +3.04 | +0.120  -0.84 | +17.40
+  9  0.84-1.00   262 | +0.390 +11.02 | +0.463 +12.96 | +0.284  +8.21 | +16.35
+  all: decile-mean rank corr with decile R +0.87, bp +0.82; day-level Spearman body v R +0.386 (t +21.4), body v bp -0.112 (t -5.8)
+  2016-22: decile-mean rank corr with decile R +0.71, bp +0.82; day-level Spearman body v R +0.366 (t +16.1), body v bp -0.093 (t -3.8)
+  2023-26: decile-mean rank corr with decile R +0.35, bp +0.55; day-level Spearman body v R +0.428 (t +14.5), body v bp -0.153 (t -4.8)
+
+=== CHECK 3b: TAKE30 minus skipped ===
+  all      R : taken-skipped +0.306, Welch t +2.11; month-bootstrap 95% CI [+0.020, +0.595], one-sided p 0.016
+  all      bp: taken-skipped +7.734, Welch t +3.24; month-bootstrap 95% CI [+2.518, +12.686], one-sided p 0.001
+  2016-22  R : taken-skipped +0.351, Welch t +2.04; month-bootstrap 95% CI [-0.011, +0.675], one-sided p 0.027
+  2016-22  bp: taken-skipped +8.527, Welch t +2.80; month-bootstrap 95% CI [+2.582, +14.610], one-sided p 0.005
+  2023-26  R : taken-skipped +0.223, Welch t +0.85; month-bootstrap 95% CI [-0.370, +0.723], one-sided p 0.183
+  2023-26  bp: taken-skipped +6.336, Welch t +1.65; month-bootstrap 95% CI [-1.220, +14.375], one-sided p 0.053
+  TAKE30 all           mean +3.65bp, daily t +2.23, R mean +0.158 t +2.76, monthly t +2.27
+  TAKE30 2016-22       mean +4.57bp, daily t +2.23, R mean +0.174 t +2.50, monthly t +2.21
+  TAKE30 2023-26       mean +2.01bp, daily t +0.74, R mean +0.128 t +1.30, monthly t +0.80
+  unfiltered all       mean +1.70bp, daily t +1.31, R mean +0.081 t +1.48, monthly t +1.38
+  unfiltered 2023-26   mean +0.44bp, daily t +0.20, R mean +0.073 t +0.76, monthly t +0.24
+
+=== CHECK 3c: multiple comparisons (permutation of results against the nine features' buckets) ===
+  R: 31 buckets. largest |t| bucket-v-rest: vr#3 -2.67*, body#3 +2.18*, body#0 -2.08*, vr#2 +1.99*, ag#0 -1.33*, ag#1 +1.27*   (* = same sign both periods)
+     body#0: t -2.08; family-wise p (max |t| over all buckets under shuffling) 0.690; requiring same sign in both periods 0.675; Bonferroni x31 of normal p: 1.000
+     body#3: t +2.18; family-wise p (max |t| over all buckets under shuffling) 0.614; requiring same sign in both periods 0.599; Bonferroni x31 of normal p: 0.916
+  bp: 31 buckets. largest |t| bucket-v-rest: body#0 -3.24*, ag#0 -2.22*, vr#2 +2.17*, body#3 +1.82*, vix#2 -1.37*, vr#3 -1.35*   (* = same sign both periods)
+     body#0: t -3.24; family-wise p (max |t| over all buckets under shuffling) 0.064; requiring same sign in both periods 0.063; Bonferroni x31 of normal p: 0.038
+     body#3: t +1.82; family-wise p (max |t| over all buckets under shuffling) 0.878; requiring same sign in both periods 0.863; Bonferroni x31 of normal p: 1.000
+  R: correlation of result (raw) with each feature (ranked): rr -0.010, body +0.058, ag -0.000, vr -0.004, vix +0.012, gapwith +0.013, up50 -0.015 | family-wise p for body 0.0187
+  bp: correlation of result (raw) with each feature (ranked): rr -0.004, body +0.058, ag +0.020, vr +0.015, vix +0.004, gapwith +0.021, up50 -0.028 | family-wise p for body 0.0230
+
+=== CHECK 3d: placebo - body of a different candle used to filter the SAME 09:35 trade (>=30% taken v <30% skipped) ===
+  the real one: 09:30-09:35 today    taken  1956 +0.158R  +3.65bp | skipped  658 -0.148R  -4.09bp | diff R +0.306 (t +2.11) bp +7.73 (t +3.24) | Spearman v R +0.386
+  09:25-09:30 pre-market candle      taken  1694 +0.022R  +0.19bp | skipped  619 +0.187R  +5.84bp | diff R -0.165 (t -1.21) bp -5.65 (t -1.54) | Spearman v R -0.033
+  yesterday's first candle           taken  1884 +0.059R  +1.06bp | skipped  729 +0.139R  +3.41bp | diff R -0.080 (t -0.65) bp -2.35 (t -0.74) | Spearman v R -0.003
+  tomorrow's first candle            taken  1892 +0.054R  +0.46bp | skipped  721 +0.152R  +5.09bp | diff R -0.099 (t -0.77) bp -4.63 (t -1.41) | Spearman v R -0.003
+  09:35-09:40 (inside the trade)     taken  1912 +0.178R  +3.34bp | skipped  702 -0.184R  -2.77bp | diff R +0.362 (t +3.50) bp +6.12 (t +2.27) | Spearman v R +0.040
+  10:00-10:05 (inside the trade)     taken  1809 +0.091R  +1.99bp | skipped  805 +0.057R  +1.06bp | diff R +0.033 (t +0.30) bp +0.92 (t +0.34) | Spearman v R +0.018
+  11:00-11:05 (inside the trade)     taken  1834 +0.129R  +2.64bp | skipped  779 -0.040R  -0.59bp | diff R +0.169 (t +1.52) bp +3.23 (t +1.20) | Spearman v R +0.002
+  The same trade launched from other candles, own body split (after cost; exit at close):
+    candle 09:35-09:40: all -0.056R -1.32bp | taken +0.030R -0.82bp | skipped -0.327R -2.89bp | diff R +0.357 (t +2.65), bp +2.07 (t +1.00) | >85%: +1.78bp
+    candle 09:45-09:50: all +0.029R +1.05bp | taken +0.049R +1.12bp | skipped -0.026R +0.86bp | diff R +0.076 (t +0.43), bp +0.26 (t +0.11) | >85%: -0.70bp
+    candle 10:00-10:05: all -0.025R -0.33bp | taken -0.034R -1.01bp | skipped -0.002R +1.48bp | diff R -0.032 (t -0.20), bp -2.49 (t -1.12) | >85%: -2.26bp
+    candle 10:30-10:35: all -0.116R -0.93bp | taken -0.097R -1.00bp | skipped -0.170R -0.71bp | diff R +0.072 (t +0.44), bp -0.29 (t -0.15) | >85%: -1.50bp
+    candle 11:30-11:35: all -0.174R -0.78bp | taken -0.038R +0.12bp | skipped -0.542R -3.19bp | diff R +0.504 (t +3.20), bp +3.31 (t +2.35) | >85%: +1.28bp
+    candle 13:30-13:35: all -0.283R -0.81bp | taken -0.235R -0.47bp | skipped -0.424R -1.82bp | diff R +0.189 (t +0.93), bp +1.35 (t +1.07) | >85%: +5.49bp
+
+=== CHECK 3e: threshold sensitivity (take body >= x; non-doji days) ===
+  >= 0.10: taken 2484 +0.101R +2.13bp sum +52.9% mt +1.7 | skipped  130 -0.306R -6.49bp | 2016-22 taken +2.72 skip -3.44 | 2023-26 taken +1.08 skip -12.04
+  >= 0.20: taken 2253 +0.126R +2.85bp sum +64.1% mt +2.0 | skipped  361 -0.201R -5.45bp | 2016-22 taken +4.07 skip -7.40 | 2023-26 taken +0.72 skip -1.47
+  >= 0.25: taken 2113 +0.131R +3.17bp sum +67.1% mt +2.1 | skipped  501 -0.130R -4.51bp | 2016-22 taken +4.21 skip -4.94 | 2023-26 taken +1.36 skip -3.67
+  >= 0.30: taken 1956 +0.158R +3.65bp sum +71.4% mt +2.3 | skipped  658 -0.148R -4.09bp | 2016-22 taken +4.57 skip -3.95 | 2023-26 taken +2.01 skip -4.32
+  >= 0.35: taken 1819 +0.188R +3.94bp sum +71.6% mt +2.5 | skipped  795 -0.166R -3.41bp | 2016-22 taken +4.77 skip -2.84 | 2023-26 taken +2.49 skip -4.49
+  >= 0.40: taken 1649 +0.227R +4.89bp sum +80.6% mt +2.8 | skipped  965 -0.169R -3.74bp | 2016-22 taken +5.64 skip -2.97 | 2023-26 taken +3.58 skip -5.19
+  >= 0.50: taken 1353 +0.219R +4.37bp sum +59.1% mt +2.5 | skipped 1261 -0.068R -1.16bp | 2016-22 taken +5.28 skip -0.59 | 2023-26 taken +2.79 skip -2.22
+  >= 0.60: taken 1037 +0.211R +4.58bp sum +47.5% mt +2.2 | skipped 1577 -0.005R -0.19bp | 2016-22 taken +6.12 skip +0.07 | 2023-26 taken +2.02 skip -0.68
+  >= 0.70: taken  704 +0.221R +5.73bp sum +40.4% mt +2.2 | skipped 1910 +0.029R +0.22bp | 2016-22 taken +6.68 skip +0.99 | 2023-26 taken +4.35 skip -1.27
+
+=== CHECK 3f: doji threshold and the published 10R target ===
+  doji < 0.00: all 2710 +0.061R +1.41bp | skipped (doji..30%) 754 -0.190R -4.41bp | 2023-26 skipped -4.36bp
+  doji < 0.05: all 2614 +0.081R +1.70bp | skipped (doji..30%) 658 -0.148R -4.09bp | 2023-26 skipped -4.32bp
+  doji < 0.10: all 2484 +0.101R +2.13bp | skipped (doji..30%) 528 -0.109R -3.49bp | 2023-26 skipped -2.43bp
+  doji < 0.15: all 2379 +0.121R +2.54bp | skipped (doji..30%) 423 -0.051R -2.59bp | 2023-26 skipped -3.69bp
+  with 10R target: targets hit 58 of 2614; all +0.055R +1.33bp | TAKE30 +0.149R +3.26bp (2023-26 +0.63) | skipped -0.223R -4.38bp (2023-26 -4.94) | diff R +0.372 t +3.32; bp +7.64 t +3.39
+  costs: gross (no cost) all +3.44bp, TAKE30 +5.39bp, skipped -2.35bp; at 2x cost TAKE30 +1.91bp (2023-26 +0.27bp)
+  by year TAKE30 bp sum / skipped bp sum: 2016: +813/+104, 2017: -100/-301, 2018: +2418/-708, 2019: +273/+147, 2020: +867/-849, 2021: +674/-364, 2022: +772/+290, 2023: -160/-276, 2024: +333/+265, 2025: +1324/-322, 2026: -77/-674
+  long v short: TAKE30 long +4.20bp (n 1002), short +3.07bp (n 954); skipped long -4.02bp, short -4.15bp
+=== CHECK 4: is it the body, or something simpler? (QQQ non-doji days, n 2601) ===
+correlations of body share with: bodyz +0.78, bodybp +0.66, rr +0.27, riskbp +0.37, gapwith +0.01, cposs +0.12, vr +0.03, vix -0.00, ag +0.03
+  bp     all      body alone: +3.910 (t +3.34) | with the rest: body -3.065 (t -0.79), bodyz +13.069 (t +2.05), lrr -8.412 (t -2.73), gapwith +5.790 (t +2.13), cposs -5.568 (t -2.11), ag -3.410 (t -1.13), lvr +2.072 (t +1.14), vix +1.989 (t +0.55) | R2 0.0112
+  bp     2016-22  body alone: +4.597 (t +3.09) | with the rest: body -3.177 (t -0.68), bodyz +14.707 (t +1.92), lrr -9.382 (t -2.43), gapwith +6.685 (t +2.33), cposs -6.052 (t -2.03), ag +0.113 (t +0.03), lvr +0.044 (t +0.02), vix -0.814 (t -0.27) | R2 0.0150
+  bp     2023-26  body alone: +2.843 (t +1.49) | with the rest: body -3.402 (t -0.49), bodyz +11.573 (t +1.04), lrr -6.695 (t -1.33), gapwith +3.470 (t +0.59), cposs -4.368 (t -0.87), ag -10.527 (t -1.44), lvr +6.704 (t +1.68), vix +8.052 (t +0.68) | R2 0.0236
+  R      all      body alone: +0.162 (t +2.84) | with the rest: body +0.091 (t +0.79), bodyz +0.191 (t +1.37), lrr -0.176 (t -1.60), gapwith +0.188 (t +2.17), cposs -0.196 (t -2.18), ag -0.131 (t -1.77), lvr +0.028 (t +0.36), vix +0.107 (t +1.19) | R2 0.0071
+  R      2016-22  body alone: +0.209 (t +3.12) | with the rest: body +0.109 (t +0.82), bodyz +0.243 (t +1.49), lrr -0.196 (t -1.39), gapwith +0.219 (t +2.35), cposs -0.211 (t -2.07), ag -0.040 (t -0.55), lvr -0.069 (t -0.77), vix +0.060 (t +0.83) | R2 0.0114
+  R      2023-26  body alone: +0.081 (t +0.78) | with the rest: body +0.040 (t +0.17), bodyz +0.142 (t +0.52), lrr -0.129 (t -0.74), gapwith +0.112 (t +0.61), cposs -0.162 (t -0.94), ag -0.337 (t -1.67), lvr +0.241 (t +1.47), vix +0.205 (t +0.66) | R2 0.0100
+  holdbp all      body alone: +9.061 (t +4.51) | with the rest: body -0.447 (t -0.09), bodyz +16.928 (t +2.27), lrr -8.288 (t -1.89), gapwith +9.661 (t +2.47), cposs -8.703 (t -2.20), ag -6.460 (t -1.51), lvr +0.587 (t +0.20), vix +4.657 (t +1.02) | R2 0.0142
+  holdbp 2016-22  body alone: +9.076 (t +3.63) | with the rest: body -3.491 (t -0.66), bodyz +22.438 (t +2.66), lrr -13.303 (t -2.48), gapwith +8.954 (t +1.87), cposs -5.271 (t -1.07), ag -0.727 (t -0.13), lvr -0.371 (t -0.11), vix +2.387 (t +0.52) | R2 0.0157
+  holdbp 2023-26  body alone: +9.133 (t +2.70) | with the rest: body +6.480 (t +0.67), bodyz +5.231 (t +0.35), lrr +1.737 (t +0.22), gapwith +9.701 (t +1.36), cposs -13.833 (t -2.12), ag -16.349 (t -1.92), lvr +3.963 (t +0.71), vix +7.090 (t +0.54) | R2 0.0251
+  (coefficients are the change in the result for a one-standard-deviation change of the feature)
+
+  two-way: body rule inside thirds of other things (bp after cost: taken / skipped, n skipped)
+    candle size v 14-day avg   low: +1.60 / -2.05 (n 315) | mid: +9.31 / -3.66 (n 220) | high: +0.38 / -9.84 (n 120)
+    body SIZE v usual range    low: +5.62 / -3.99 (n 617) | mid: +2.08 / -2.81 (n 35) | high: +4.70 / -25.12 (n 3)
+    volume v usual             low: +3.41 / +0.79 (n 234) | mid: +1.23 / -7.73 (n 214) | high: +6.40 / -5.63 (n 207)
+    VIX                        low: +2.11 / -1.17 (n 225) | mid: +6.26 / -5.79 (n 214) | high: +2.71 / -5.24 (n 216)
+    gap size                   low: -0.13 / +1.27 (n 219) | mid: +4.64 / -3.82 (n 239) | high: +6.51 / -10.15 (n 197)
+    candle with the gap        yes: +5.63 / -4.10 (n 305) | no: +1.96 / -3.95 (n 350)
+    candle closed beyond yesterday's close, trade side yes: +3.55 / -4.00 (n 324) | no: +3.92 / -4.05 (n 331)
+
+  simpler rules skipping the same share of days (25%): result of taken / skipped in bp, [2023-26 taken / skipped]
+    body share (the rule)                  +3.69 / -4.02 (t +3.22) [+2.01 / -4.32]  R: +0.157 / -0.144
+    body size v usual first-candle range   +3.81 / -4.37 (t +3.69) [+1.58 / -3.15]  R: +0.171 / -0.185
+    body size in bp                        +2.94 / -1.77 (t +2.13) [+0.46 / +0.36]  R: +0.133 / -0.072
+    candle range v usual (skip smallest)   +2.15 / +0.56 (t +0.68) [+1.25 / -2.16]  R: +0.094 / +0.043
+    volume v usual (skip lowest)           +2.26 / +0.24 (t +0.78) [+1.34 / -2.93]  R: +0.077 / +0.093
+    candle agrees with gap                 +3.21 / +0.46 (t +1.06) [+1.32 / -0.34]  n taken 1224
+    candle closed beyond yesterday's close +1.90 / +1.55 (t +0.14) [+1.08 / -0.41]  n taken 1489
+
+  entry position: stop distance as share of candle range by body bucket: <30% 0.60 (risk 17bp, stopped 85%), 30-60 0.75 (risk 24bp, stopped 76%), 60-85 0.87 (risk 31bp, stopped 69%), >85 0.96 (risk 36bp, stopped 56%)
+  bp on body + stop distance: body +4.622 (t +3.15), stop distance -1.903 (t -0.65)
+  no stop, gross: rest-of-day move in candle direction, bp (t): <30% -7.5 (-1.8), 30-60 +3.7 (+1.0), 60-85 +10.0 (+2.8), >85 +17.4 (+2.5)
+  skipped days, no stop gross bp by year: 2016:+8, 2017:-10, 2018:-24, 2019:-3, 2020:+8, 2021:-2, 2022:-34, 2023:+2, 2024:-7, 2025:-20, 2026:-6
+=== CHECK 5: markets it was not found on ===
+
+SPY (Alpaca)  2016-01-04 to 2026-11-27  cost 0.5bp a side  avg stop distance 15.8bp
+  every non-doji day   2633 |  -0.10bp -0.019R won 20% | to 2022  +0.47bp +0.014R | 2023-26  -1.12bp -0.078R (n 951) | mt -0.1
+  skipped (5-30%)       678 |  -1.15bp -0.176R won 13% | to 2022  -1.75bp -0.260R | 2023-26  -0.02bp -0.021R (n 236) | mt -1.0
+  TAKE30               1955 |  +0.26bp +0.036R won 22% | to 2022  +1.27bp +0.112R | 2023-26  -1.49bp -0.097R (n 715) | mt +0.3
+  body > 85%            228 |  +2.44bp +0.133R won 28% | to 2022  +0.93bp +0.038R | 2023-26  +4.50bp +0.262R (n 96) | mt +0.7
+  taken minus skipped: +1.41bp (t +0.85), +0.212R (t +1.54);  no-stop gross move in candle direction: taken +3.96bp, skipped -0.54bp
+
+IWM (Alpaca)  2016-01-05 to 2026-11-27  cost 1.5bp a side  avg stop distance 31.5bp
+  every non-doji day   2609 |  -2.19bp -0.047R won 24% | to 2022  -0.86bp -0.002R | 2023-26  -4.59bp -0.129R (n 932) | mt -1.6
+  skipped (5-30%)       684 |  -2.22bp -0.125R won 18% | to 2022  -3.01bp -0.178R | 2023-26  -0.75bp -0.026R (n 240) | mt -0.9
+  TAKE30               1925 |  -2.18bp -0.019R won 27% | to 2022  -0.08bp +0.062R | 2023-26  -5.92bp -0.164R (n 692) | mt -1.4
+  body > 85%            288 |  -2.69bp -0.070R won 33% | to 2022  -3.70bp -0.092R | 2023-26  -0.36bp -0.021R (n 87) | mt -0.6
+  taken minus skipped: +0.03bp (t +0.01), +0.105R (t +0.79);  no-stop gross move in candle direction: taken +2.17bp, skipped +1.11bp
+
+TQQQ (Alpaca)  2016-01-04 to 2026-11-27  cost 2.6bp a side  avg stop distance 76.8bp
+  every non-doji day   2620 |  +5.01bp +0.069R won 24% | to 2022  +6.97bp +0.068R | 2023-26  +1.49bp +0.071R (n 935) | mt +1.3
+  skipped (5-30%)       664 | -12.21bp -0.244R won 14% | to 2022 -11.59bp -0.323R | 2023-26 -13.45bp -0.088R (n 223) | mt -2.1
+  TAKE30               1956 | +10.86bp +0.175R won 28% | to 2022 +13.55bp +0.206R | 2023-26  +6.17bp +0.121R (n 712) | mt +2.3
+  body > 85%            232 | +45.21bp +0.538R won 41% | to 2022 +54.57bp +0.667R | 2023-26 +32.42bp +0.360R (n 98) | mt +3.1
+  taken minus skipped: +23.07bp (t +3.07), +0.419R (t +3.28);  no-stop gross move in candle direction: taken +22.48bp, skipped -17.46bp
+
+--- Dukascopy index CFDs (bid prices; cost in points round trip) ---
+
+[USATECHIDXUSD] weekdays with any bar 1773, usable sessions 1724 ; median 1-min range bp: minute before open 4.6, open minute 15.9, +1 14.4; spread 2.5 pts = 1.63bp round trip on average
+
+USATECHIDXUSD  2020-01-02 to 2026-11-25  cost 2.5 pts round trip  avg stop distance 29.0bp = 47.7 pts
+  every non-doji day   1653 |  +1.50bp +0.080R won 25% | to 2022  +1.61bp +0.065R | 2023-26  +1.43bp +0.092R (n 938) | mt +0.9
+  skipped (5-30%)       383 |  -4.56bp -0.221R won 14% | to 2022  -4.83bp -0.333R | 2023-26  -4.36bp -0.135R (n 217) | mt -1.8
+  TAKE30               1270 |  +3.33bp +0.171R won 28% | to 2022  +3.56bp +0.185R | 2023-26  +3.17bp +0.161R (n 721) | mt +1.6
+  body > 85%            170 |  +5.84bp +0.237R won 41% | to 2022  +2.95bp +0.217R | 2023-26  +7.49bp +0.248R (n 108) | mt +1.1
+  taken minus skipped: +7.90bp (t +2.40), +0.393R (t +2.20);  no-stop gross move in candle direction: taken +5.70bp, skipped -8.44bp
+  v QQQ same days (n 1622): direction agrees 99.9%; body corr 0.99; TAKE30 flag agrees 96.2%; result corr bp 0.99
+    CFD trade, filtered by QQQ's body: taken      1240 |  +3.52bp +0.176R won 28% | to 2022  +3.68bp +0.182R | 2023-26  +3.40bp +0.171R (n 704) | mt +1.6
+    CFD trade, filtered by QQQ's body: skipped     382 |  -4.25bp -0.165R won 14% | to 2022  -4.40bp -0.271R | 2023-26  -4.14bp -0.085R (n 218) | mt -1.6
+    both say take                                 1224 |  +3.73bp +0.190R won 29% | to 2022  +3.86bp +0.196R | 2023-26  +3.62bp +0.186R (n 696) | mt +1.7
+    both say skip                                  337 |  -4.11bp -0.144R won 14% | to 2022  -5.01bp -0.304R | 2023-26  -3.43bp -0.025R (n 193) | mt -1.6
+    they disagree                                   61 |  -7.05bp -0.481R won 13% | to 2022  -2.27bp -0.243R | 2023-26 -11.10bp -0.683R (n 33) | mt -1.1
+    QQQ itself over the same span (2020-26): all +1.09bp, TAKE30 +3.00bp, skipped -4.72bp (n 1655)
+
+[USA500IDXUSD] weekdays with any bar 1771, usable sessions 1720 ; median 1-min range bp: minute before open 3.9, open minute 9.7, +1 8.1; spread 0.7 pts = 1.52bp round trip on average
+
+USA500IDXUSD  2020-01-02 to 2026-11-27  cost 0.7 pts round trip  avg stop distance 17.5bp = 8.2 pts
+  every non-doji day   1655 |  -0.56bp -0.029R won 20% | to 2022  +0.18bp +0.040R | 2023-26  -1.13bp -0.081R (n 940) | mt -0.5
+  skipped (5-30%)       408 |  -1.93bp -0.091R won 12% | to 2022  -3.67bp -0.045R | 2023-26  -0.70bp -0.124R (n 239) | mt -1.2
+  TAKE30               1247 |  -0.12bp -0.008R won 22% | to 2022  +1.37bp +0.066R | 2023-26  -1.28bp -0.067R (n 701) | mt -0.1
+  body > 85%            162 |  +0.58bp -0.011R won 28% | to 2022  -0.61bp -0.133R | 2023-26  +1.34bp +0.067R (n 99) | mt +0.2
+  taken minus skipped: +1.82bp (t +0.81), +0.083R (t +0.38);  no-stop gross move in candle direction: taken +3.72bp, skipped -2.79bp
+
+[USA30IDXUSD] weekdays with any bar 1759, usable sessions 1711 ; median 1-min range bp: minute before open 6.0, open minute 13.1, +1 11.2; spread 4.0 pts = 1.12bp round trip on average
+
+USA30IDXUSD  2020-01-02 to 2026-11-27  cost 4.0 pts round trip  avg stop distance 21.9bp = 80.1 pts
+  every non-doji day   1637 |  -1.45bp -0.056R won 23% | to 2022  -2.24bp -0.067R | 2023-26  -0.81bp -0.046R (n 910) | mt -1.2
+  skipped (5-30%)       411 |  -2.99bp -0.143R won 14% | to 2022  -2.35bp -0.088R | 2023-26  -3.56bp -0.193R (n 217) | mt -1.6
+  TAKE30               1226 |  -0.93bp -0.026R won 26% | to 2022  -2.20bp -0.060R | 2023-26  +0.05bp -0.001R (n 693) | mt -0.6
+  body > 85%            157 |  -9.35bp -0.213R won 31% | to 2022  -8.18bp -0.167R | 2023-26 -10.15bp -0.245R (n 93) | mt -2.5
+  taken minus skipped: +2.06bp (t +0.84), +0.117R (t +0.70);  no-stop gross move in candle direction: taken -1.25bp, skipped -3.60bp
+
+[USSC2000IDXUSD] weekdays with any bar 1767, usable sessions 1718 ; median 1-min range bp: minute before open 7.9, open minute 21.3, +1 18.8; spread 1.5 pts = 7.47bp round trip on average
+
+USSC2000IDXUSD  2020-01-02 to 2026-11-27  cost 1.5 pts round trip  avg stop distance 36.9bp = 7.4 pts
+  every non-doji day   1638 |  -7.59bp -0.225R won 24% | to 2022  -6.66bp -0.143R | 2023-26  -8.33bp -0.290R (n 919) | mt -4.0
+  skipped (5-30%)       427 |  -5.52bp -0.268R won 20% | to 2022  -6.88bp -0.260R | 2023-26  -4.38bp -0.274R (n 233) | mt -2.0
+  TAKE30               1211 |  -8.33bp -0.210R won 26% | to 2022  -6.58bp -0.099R | 2023-26  -9.67bp -0.296R (n 686) | mt -3.6
+  body > 85%            187 |  -9.50bp -0.115R won 31% | to 2022 -13.02bp -0.119R | 2023-26  -5.95bp -0.110R (n 93) | mt -1.5
+  taken minus skipped: -2.81bp (t -0.76), +0.057R (t +0.35);  no-stop gross move in candle direction: taken -0.69bp, skipped +1.14bp
+
+[DEUIDXEUR] weekdays with any bar 1765, usable sessions 1758 ; median 1-min range bp: minute before open 5.5, open minute 14.2, +1 9.1; spread 3.0 pts = 1.81bp round trip on average
+
+DEUIDXEUR  2020-01-02 to 2026-11-26  cost 3.0 pts round trip  avg stop distance 20.0bp = 34.0 pts
+  every non-doji day   1678 |  +0.63bp +0.013R won 21% | to 2022  +1.43bp +0.175R | 2023-26  +0.03bp -0.108R (n 959) | mt +0.5
+  skipped (5-30%)       425 |  -3.48bp -0.425R won 11% | to 2022  +0.64bp -0.002R | 2023-26  -6.29bp -0.712R (n 253) | mt -2.1
+  TAKE30               1253 |  +2.03bp +0.162R won 25% | to 2022  +1.67bp +0.230R | 2023-26  +2.30bp +0.109R (n 706) | mt +1.2
+  body > 85%            150 |  -2.81bp -0.129R won 31% | to 2022  -6.43bp -0.187R | 2023-26  +0.62bp -0.075R (n 77) | mt -0.5
+  taken minus skipped: +5.51bp (t +2.31), +0.586R (t +3.36);  no-stop gross move in candle direction: taken +4.14bp, skipped -2.18bp
+
+[GBRIDXGBP] weekdays with any bar 1764, usable sessions 1736 ; median 1-min range bp: minute before open 6.8, open minute 14.7, +1 8.7; spread 1.5 pts = 1.94bp round trip on average
+
+GBRIDXGBP  2020-01-02 to 2026-11-27  cost 1.5 pts round trip  avg stop distance 19.7bp = 15.2 pts
+  every non-doji day   1652 |  -0.45bp -0.112R won 22% | to 2022  +0.19bp -0.024R | 2023-26  -0.94bp -0.180R (n 931) | mt -0.4
+  skipped (5-30%)       427 |  +1.56bp -0.036R won 20% | to 2022  +5.01bp +0.254R | 2023-26  -1.31bp -0.278R (n 233) | mt +0.8
+  TAKE30               1225 |  -1.15bp -0.138R won 23% | to 2022  -1.58bp -0.127R | 2023-26  -0.82bp -0.147R (n 698) | mt -0.8
+  body > 85%            167 |  -7.35bp -0.250R won 28% | to 2022  -9.51bp -0.160R | 2023-26  -5.72bp -0.318R (n 95) | mt -1.5
+  taken minus skipped: -2.71bp (t -1.10), -0.102R (t -0.60);  no-stop gross move in candle direction: taken +2.10bp, skipped +4.91bp
+
+--- summary: taken minus skipped, by market ---
+  SPY              all  -0.10bp | TAKE30  +0.26 | skipped  -1.15 | diff  +1.41bp (t +0.85) +0.212R (t +1.54) | diff to 2022  +3.02bp, 2023-26  -1.47bp | >85%:  +2.44bp
+  IWM              all  -2.19bp | TAKE30  -2.18 | skipped  -2.22 | diff  +0.03bp (t +0.01) +0.105R (t +0.79) | diff to 2022  +2.92bp, 2023-26  -5.17bp | >85%:  -2.69bp
+  TQQQ             all  +5.01bp | TAKE30 +10.86 | skipped -12.21 | diff +23.07bp (t +3.07) +0.419R (t +3.28) | diff to 2022 +25.13bp, 2023-26 +19.62bp | >85%: +45.21bp
+  USATECHIDXUSD    all  +1.50bp | TAKE30  +3.33 | skipped  -4.56 | diff  +7.90bp (t +2.40) +0.393R (t +2.20) | diff to 2022  +8.39bp, 2023-26  +7.52bp | >85%:  +5.84bp
+  USA500IDXUSD     all  -0.56bp | TAKE30  -0.12 | skipped  -1.93 | diff  +1.82bp (t +0.81) +0.083R (t +0.38) | diff to 2022  +5.04bp, 2023-26  -0.57bp | >85%:  +0.58bp
+  USA30IDXUSD      all  -1.45bp | TAKE30  -0.93 | skipped  -2.99 | diff  +2.06bp (t +0.84) +0.117R (t +0.70) | diff to 2022  +0.15bp, 2023-26  +3.61bp | >85%:  -9.35bp
+  USSC2000IDXUSD   all  -7.59bp | TAKE30  -8.33 | skipped  -5.52 | diff  -2.81bp (t -0.76) +0.057R (t +0.35) | diff to 2022  +0.30bp, 2023-26  -5.28bp | >85%:  -9.50bp
+  DEUIDXEUR        all  +0.63bp | TAKE30  +2.03 | skipped  -3.48 | diff  +5.51bp (t +2.31) +0.586R (t +3.36) | diff to 2022  +1.03bp, 2023-26  +8.59bp | >85%:  -2.81bp
+  GBRIDXGBP        all  -0.45bp | TAKE30  -1.15 | skipped  +1.56 | diff  -2.71bp (t -1.10) -0.102R (t -0.60) | diff to 2022  -6.59bp, 2023-26  +0.49bp | >85%:  -7.35bp
+  pooled SPY+IWM (US, same days as QQQ): taken -0.95bp, skipped -1.68bp, diff +0.73bp (day-clustered t +0.21); R diff +0.159 (t +1.44); body deciles pooled bp: -2.3 -0.6 -0.8 -3.9 +1.8
+  pooled Dukascopy US 500/Wall St/Russell: taken -3.09bp, skipped -3.51bp, diff +0.42bp (day-clustered t +0.21); R diff +0.088 (t +0.67); body deciles pooled bp: -1.8 -3.1 -4.5 -3.0 -3.5
+  pooled DAX+FTSE (the only non-US, most independent): taken +0.46bp, skipped -0.95bp, diff +1.41bp (day-clustered t +1.01); R diff +0.243 (t +1.94); body deciles pooled bp: -2.3 +0.7 +1.1 +1.9 -0.9
+  SPY v QQQ same day: result corr 0.62, same direction 80%, body corr 0.41, skip flag agrees 70%
+  IWM v QQQ same day: result corr 0.27, same direction 61%, body corr 0.11, skip flag agrees 64%
+=== CHECK 6: economics on IG US Tech 100 ===
+stop distance, Dukascopy US Tech 100 CFD, points (mean / median) by year: 2020: 39/34, 2021: 40/37, 2022: 59/54, 2023: 38/36, 2024: 44/39, 2025: 58/52, 2026: 96/90
+  as bp of price (QQQ, TAKE30) by year: 2016: 20, 2017: 15, 2018: 29, 2019: 21, 2020: 40, 2021: 28, 2022: 47, 2023: 28, 2024: 23, 2025: 26, 2026: 35
+  2.5 pts round trip as a share of the stop: CFD TAKE30 mean 0.064R; share of TAKE30 days with stop under 20 pts: 7%
+
+ QQQ prices, 0.87bp a side: risk 1% of pot a trade, exposure capped at 5x, compounding
+  TAKE30 2016-22                                 +33.0% a year | worst fall -27.5% | Sharpe +1.11 | worst day -1.1% | worst month -9.2% | losing years 1/7 | trades/yr 188 | avg exposure 3.8x, cap binds 39%
+  TAKE30 2023-26                                 +12.7% a year | worst fall -25.0% | Sharpe +0.53 | worst day -1.1% | worst month -10.7% | losing years 2/4 | trades/yr 189 | avg exposure 3.8x, cap binds 32%
+  unfiltered (every non-doji day) 2016-22        +17.9% a year | worst fall -37.2% | Sharpe +0.66 | worst day -1.1% | worst month -12.0% | losing years 1/7 | trades/yr 252 | avg exposure 4.0x, cap binds 47%
+  unfiltered (every non-doji day) 2023-26         +1.3% a year | worst fall -37.4% | Sharpe +0.20 | worst day -1.1% | worst month -12.4% | losing years 2/4 | trades/yr 252 | avg exposure 4.0x, cap binds 42%
+  skipped days only 2016-22                      -11.3% a year | worst fall -60.1% | Sharpe -0.82 | worst day -1.1% | worst month -7.7% | losing years 5/7 | trades/yr 64 | avg exposure 4.5x, cap binds 70%
+  skipped days only 2023-26                      -10.1% a year | worst fall -36.9% | Sharpe -0.67 | worst day -1.1% | worst month -6.2% | losing years 3/4 | trades/yr 63 | avg exposure 4.6x, cap binds 70%
+  TAKE30 with 1bp slippage on each stop:   2016-22 +26.3% a year (fall -31.8%) ; 2023-26 +6.9% a year (fall -27.8%)
+  TAKE30 with 2bp slippage on each stop:   2016-22 +19.9% a year (fall -37.5%) ; 2023-26 +1.4% a year (fall -32.6%)
+
+ Dukascopy US Tech 100 CFD, 2.5 pts round trip (2020-26 only): risk 1% of pot a trade, exposure capped at 5x, compounding
+  TAKE30 2016-22                                 +33.5% a year | worst fall -25.4% | Sharpe +1.08 | worst day -1.1% | worst month -9.2% | losing years 0/3 | trades/yr 197 | avg exposure 3.1x, cap binds 17%
+  TAKE30 2023-26                                 +20.7% a year | worst fall -23.7% | Sharpe +0.75 | worst day -3.0% | worst month -8.8% | losing years 1/4 | trades/yr 197 | avg exposure 3.8x, cap binds 32%
+  unfiltered (every non-doji day) 2016-22        +15.5% a year | worst fall -29.6% | Sharpe +0.59 | worst day -1.1% | worst month -11.1% | losing years 0/3 | trades/yr 252 | avg exposure 3.4x, cap binds 25%
+  unfiltered (every non-doji day) 2023-26        +10.8% a year | worst fall -30.1% | Sharpe +0.46 | worst day -3.0% | worst month -12.7% | losing years 2/4 | trades/yr 252 | avg exposure 4.0x, cap binds 40%
+  skipped days only 2016-22                      -13.5% a year | worst fall -35.5% | Sharpe -1.02 | worst day -1.1% | worst month -7.0% | losing years 3/3 | trades/yr 55 | avg exposure 4.3x, cap binds 54%
+  skipped days only 2023-26                       -8.2% a year | worst fall -31.6% | Sharpe -0.55 | worst day -1.1% | worst month -5.2% | losing years 3/4 | trades/yr 55 | avg exposure 4.6x, cap binds 70%
+  TAKE30 with 1bp slippage on each stop:   2016-22 +27.7% a year (fall -27.2%) ; 2023-26 +14.3% a year (fall -26.9%)
+  TAKE30 with 2bp slippage on each stop:   2016-22 +22.1% a year (fall -28.9%) ; 2023-26 +8.2% a year (fall -31.9%)
+
+  by year, TAKE30 on QQQ prices at 1%% risk / 5x cap: 2016: +37%, 2017: -11%, 2018: +105%, 2019: +11%, 2020: +47%, 2021: +36%, 2022: +21%, 2023: -3%, 2024: +3%, 2025: +60%, 2026: -2%
+  by year, unfiltered:                               2016: +43%, 2017: -24%, 2018: +53%, 2019: +21%, 2020: +13%, 2021: +20%, 2022: +9%, 2023: -13%, 2024: +10%, 2025: +42%, 2026: -23%
+  TAKE30 2016-22: month-bootstrap of the annual return: 5th pct +13%, median +34%, 95th +57%; chance below zero 0%
+  TAKE30 2023-26: month-bootstrap of the annual return: 5th pct -10%, median +12%, 95th +45%; chance below zero 20%
+
+=== overlap with intraday momentum ===
+  TAKE30 daily result v the day's own direction: corr with (candle direction x rest-of-day move) 0.66; with |open-to-close move| 0.55; share of TAKE30 profit made on days the candle direction = the day's open-to-close direction: 63% of days are such, they make +23.4bp v -29.2bp on the others
+  own rebuild of the noise-momentum book on QQQ (band + VWAP stop, 1x, same cost): active 1601 of 2742 days, +5.98bp a traded day, +8.8% a year at 1x, monthly t +4.0; 2023-26 +10.4% a year
+  all days 2016-26 daily corr TAKE30 v noise-momentum: +0.45 (unfiltered trade +0.45); both trade on 1171 days = 60% of TAKE30 days, corr on those +0.54, same first direction 72%
+  2016-22          daily corr TAKE30 v noise-momentum: +0.40 (unfiltered trade +0.41); both trade on 758 days = 61% of TAKE30 days, corr on those +0.50, same first direction 72%
+  2023-26          daily corr TAKE30 v noise-momentum: +0.53 (unfiltered trade +0.53); both trade on 413 days = 58% of TAKE30 days, corr on those +0.62, same first direction 72%
+  TAKE30 result on days the noise book also trades: +15.75bp (n 1171); on days it does not: -14.40bp (n 785).  2023-26: +13.30bp / -13.90bp
+  TAKE30 regressed on the noise book's same-day result: beta +0.64 (t +6.5), what is left over +1.22bp a trade (t +0.93)
+     2023-26 only: beta +0.75 (t +3.6), left over -1.33bp a trade (t -0.68)
+  monthly corr +0.39; worst 10 TAKE30 months: noise book made -257bp on average in them (its average month +73bp)
+  repo's own noise-band trade list for US Tech 100 (2025-11-04 to 2026-11-06, 229 trades): daily corr with TAKE30 +0.44; with my rebuild +0.73; both trade on 93 of 180 TAKE30 days
+=== supplement: gross (no cost) taken-minus-skipped, to strip the cost-in-R mechanics ===
+  QQQ             gross: taken  +5.39bp +0.243R | skipped  -2.35bp +0.013R | diff  +7.73bp (t +3.24) +0.230R (t +1.58)
+  SPY             gross: taken  +1.26bp +0.118R | skipped  -0.15bp -0.023R | diff  +1.41bp (t +0.85) +0.140R (t +1.02)
+  IWM             gross: taken  +0.82bp +0.097R | skipped  +0.78bp +0.102R | diff  +0.03bp (t +0.01) -0.006R (t -0.04)
+  USA500IDXUSD    gross: taken  +1.41bp +0.098R | skipped  -0.44bp +0.112R | diff  +1.85bp (t +0.83) -0.015R (t -0.07)
+  USA30IDXUSD     gross: taken  +0.19bp +0.032R | skipped  -1.86bp -0.029R | diff  +2.05bp (t +0.84) +0.060R (t +0.36)
+  USSC2000IDXUSD  gross: taken  -0.86bp +0.015R | skipped  +1.96bp +0.172R | diff  -2.81bp (t -0.77) -0.156R (t -0.96)
+  DEUIDXEUR       gross: taken  +3.83bp +0.269R | skipped  -1.67bp -0.189R | diff  +5.50bp (t +2.31) +0.459R (t +2.65)
+  GBRIDXGBP       gross: taken  +0.78bp -0.019R | skipped  +3.51bp +0.233R | diff  -2.74bp (t -1.11) -0.252R (t -1.53)
+  seven markets other than the Nasdaq, simple average of market diffs: bp +0.76, R +0.033; markets with skipped worse than taken: bp 5/7, R 3/7
+  2023-26 only: bp +0.03; markets positive 3/7
+  body over 85% v the rest, markets other than Nasdaq: bp diff by market SPY +2.8, IWM -0.6, USA500 +1.2, USA30I -8.8, USSC20 -2.1, DEUIDX -3.7, GBRIDX -7.7

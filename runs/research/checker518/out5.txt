@@ -1,0 +1,101 @@
+=== CHECK 5: markets it was not found on ===
+
+SPY (Alpaca)  2016-01-04 to 2026-11-27  cost 0.5bp a side  avg stop distance 15.8bp
+  every non-doji day   2633 |  -0.10bp -0.019R won 20% | to 2022  +0.47bp +0.014R | 2023-26  -1.12bp -0.078R (n 951) | mt -0.1
+  skipped (5-30%)       678 |  -1.15bp -0.176R won 13% | to 2022  -1.75bp -0.260R | 2023-26  -0.02bp -0.021R (n 236) | mt -1.0
+  TAKE30               1955 |  +0.26bp +0.036R won 22% | to 2022  +1.27bp +0.112R | 2023-26  -1.49bp -0.097R (n 715) | mt +0.3
+  body > 85%            228 |  +2.44bp +0.133R won 28% | to 2022  +0.93bp +0.038R | 2023-26  +4.50bp +0.262R (n 96) | mt +0.7
+  taken minus skipped: +1.41bp (t +0.85), +0.212R (t +1.54);  no-stop gross move in candle direction: taken +3.96bp, skipped -0.54bp
+
+IWM (Alpaca)  2016-01-05 to 2026-11-27  cost 1.5bp a side  avg stop distance 31.5bp
+  every non-doji day   2609 |  -2.19bp -0.047R won 24% | to 2022  -0.86bp -0.002R | 2023-26  -4.59bp -0.129R (n 932) | mt -1.6
+  skipped (5-30%)       684 |  -2.22bp -0.125R won 18% | to 2022  -3.01bp -0.178R | 2023-26  -0.75bp -0.026R (n 240) | mt -0.9
+  TAKE30               1925 |  -2.18bp -0.019R won 27% | to 2022  -0.08bp +0.062R | 2023-26  -5.92bp -0.164R (n 692) | mt -1.4
+  body > 85%            288 |  -2.69bp -0.070R won 33% | to 2022  -3.70bp -0.092R | 2023-26  -0.36bp -0.021R (n 87) | mt -0.6
+  taken minus skipped: +0.03bp (t +0.01), +0.105R (t +0.79);  no-stop gross move in candle direction: taken +2.17bp, skipped +1.11bp
+
+TQQQ (Alpaca)  2016-01-04 to 2026-11-27  cost 2.6bp a side  avg stop distance 76.8bp
+  every non-doji day   2620 |  +5.01bp +0.069R won 24% | to 2022  +6.97bp +0.068R | 2023-26  +1.49bp +0.071R (n 935) | mt +1.3
+  skipped (5-30%)       664 | -12.21bp -0.244R won 14% | to 2022 -11.59bp -0.323R | 2023-26 -13.45bp -0.088R (n 223) | mt -2.1
+  TAKE30               1956 | +10.86bp +0.175R won 28% | to 2022 +13.55bp +0.206R | 2023-26  +6.17bp +0.121R (n 712) | mt +2.3
+  body > 85%            232 | +45.21bp +0.538R won 41% | to 2022 +54.57bp +0.667R | 2023-26 +32.42bp +0.360R (n 98) | mt +3.1
+  taken minus skipped: +23.07bp (t +3.07), +0.419R (t +3.28);  no-stop gross move in candle direction: taken +22.48bp, skipped -17.46bp
+
+--- Dukascopy index CFDs (bid prices; cost in points round trip) ---
+
+[USATECHIDXUSD] weekdays with any bar 1773, usable sessions 1724 ; median 1-min range bp: minute before open 4.6, open minute 15.9, +1 14.4; spread 2.5 pts = 1.63bp round trip on average
+
+USATECHIDXUSD  2020-01-02 to 2026-11-25  cost 2.5 pts round trip  avg stop distance 29.0bp = 47.7 pts
+  every non-doji day   1653 |  +1.50bp +0.080R won 25% | to 2022  +1.61bp +0.065R | 2023-26  +1.43bp +0.092R (n 938) | mt +0.9
+  skipped (5-30%)       383 |  -4.56bp -0.221R won 14% | to 2022  -4.83bp -0.333R | 2023-26  -4.36bp -0.135R (n 217) | mt -1.8
+  TAKE30               1270 |  +3.33bp +0.171R won 28% | to 2022  +3.56bp +0.185R | 2023-26  +3.17bp +0.161R (n 721) | mt +1.6
+  body > 85%            170 |  +5.84bp +0.237R won 41% | to 2022  +2.95bp +0.217R | 2023-26  +7.49bp +0.248R (n 108) | mt +1.1
+  taken minus skipped: +7.90bp (t +2.40), +0.393R (t +2.20);  no-stop gross move in candle direction: taken +5.70bp, skipped -8.44bp
+  v QQQ same days (n 1622): direction agrees 99.9%; body corr 0.99; TAKE30 flag agrees 96.2%; result corr bp 0.99
+    CFD trade, filtered by QQQ's body: taken      1240 |  +3.52bp +0.176R won 28% | to 2022  +3.68bp +0.182R | 2023-26  +3.40bp +0.171R (n 704) | mt +1.6
+    CFD trade, filtered by QQQ's body: skipped     382 |  -4.25bp -0.165R won 14% | to 2022  -4.40bp -0.271R | 2023-26  -4.14bp -0.085R (n 218) | mt -1.6
+    both say take                                 1224 |  +3.73bp +0.190R won 29% | to 2022  +3.86bp +0.196R | 2023-26  +3.62bp +0.186R (n 696) | mt +1.7
+    both say skip                                  337 |  -4.11bp -0.144R won 14% | to 2022  -5.01bp -0.304R | 2023-26  -3.43bp -0.025R (n 193) | mt -1.6
+    they disagree                                   61 |  -7.05bp -0.481R won 13% | to 2022  -2.27bp -0.243R | 2023-26 -11.10bp -0.683R (n 33) | mt -1.1
+    QQQ itself over the same span (2020-26): all +1.09bp, TAKE30 +3.00bp, skipped -4.72bp (n 1655)
+
+[USA500IDXUSD] weekdays with any bar 1771, usable sessions 1720 ; median 1-min range bp: minute before open 3.9, open minute 9.7, +1 8.1; spread 0.7 pts = 1.52bp round trip on average
+
+USA500IDXUSD  2020-01-02 to 2026-11-27  cost 0.7 pts round trip  avg stop distance 17.5bp = 8.2 pts
+  every non-doji day   1655 |  -0.56bp -0.029R won 20% | to 2022  +0.18bp +0.040R | 2023-26  -1.13bp -0.081R (n 940) | mt -0.5
+  skipped (5-30%)       408 |  -1.93bp -0.091R won 12% | to 2022  -3.67bp -0.045R | 2023-26  -0.70bp -0.124R (n 239) | mt -1.2
+  TAKE30               1247 |  -0.12bp -0.008R won 22% | to 2022  +1.37bp +0.066R | 2023-26  -1.28bp -0.067R (n 701) | mt -0.1
+  body > 85%            162 |  +0.58bp -0.011R won 28% | to 2022  -0.61bp -0.133R | 2023-26  +1.34bp +0.067R (n 99) | mt +0.2
+  taken minus skipped: +1.82bp (t +0.81), +0.083R (t +0.38);  no-stop gross move in candle direction: taken +3.72bp, skipped -2.79bp
+
+[USA30IDXUSD] weekdays with any bar 1759, usable sessions 1711 ; median 1-min range bp: minute before open 6.0, open minute 13.1, +1 11.2; spread 4.0 pts = 1.12bp round trip on average
+
+USA30IDXUSD  2020-01-02 to 2026-11-27  cost 4.0 pts round trip  avg stop distance 21.9bp = 80.1 pts
+  every non-doji day   1637 |  -1.45bp -0.056R won 23% | to 2022  -2.24bp -0.067R | 2023-26  -0.81bp -0.046R (n 910) | mt -1.2
+  skipped (5-30%)       411 |  -2.99bp -0.143R won 14% | to 2022  -2.35bp -0.088R | 2023-26  -3.56bp -0.193R (n 217) | mt -1.6
+  TAKE30               1226 |  -0.93bp -0.026R won 26% | to 2022  -2.20bp -0.060R | 2023-26  +0.05bp -0.001R (n 693) | mt -0.6
+  body > 85%            157 |  -9.35bp -0.213R won 31% | to 2022  -8.18bp -0.167R | 2023-26 -10.15bp -0.245R (n 93) | mt -2.5
+  taken minus skipped: +2.06bp (t +0.84), +0.117R (t +0.70);  no-stop gross move in candle direction: taken -1.25bp, skipped -3.60bp
+
+[USSC2000IDXUSD] weekdays with any bar 1767, usable sessions 1718 ; median 1-min range bp: minute before open 7.9, open minute 21.3, +1 18.8; spread 1.5 pts = 7.47bp round trip on average
+
+USSC2000IDXUSD  2020-01-02 to 2026-11-27  cost 1.5 pts round trip  avg stop distance 36.9bp = 7.4 pts
+  every non-doji day   1638 |  -7.59bp -0.225R won 24% | to 2022  -6.66bp -0.143R | 2023-26  -8.33bp -0.290R (n 919) | mt -4.0
+  skipped (5-30%)       427 |  -5.52bp -0.268R won 20% | to 2022  -6.88bp -0.260R | 2023-26  -4.38bp -0.274R (n 233) | mt -2.0
+  TAKE30               1211 |  -8.33bp -0.210R won 26% | to 2022  -6.58bp -0.099R | 2023-26  -9.67bp -0.296R (n 686) | mt -3.6
+  body > 85%            187 |  -9.50bp -0.115R won 31% | to 2022 -13.02bp -0.119R | 2023-26  -5.95bp -0.110R (n 93) | mt -1.5
+  taken minus skipped: -2.81bp (t -0.76), +0.057R (t +0.35);  no-stop gross move in candle direction: taken -0.69bp, skipped +1.14bp
+
+[DEUIDXEUR] weekdays with any bar 1765, usable sessions 1758 ; median 1-min range bp: minute before open 5.5, open minute 14.2, +1 9.1; spread 3.0 pts = 1.81bp round trip on average
+
+DEUIDXEUR  2020-01-02 to 2026-11-26  cost 3.0 pts round trip  avg stop distance 20.0bp = 34.0 pts
+  every non-doji day   1678 |  +0.63bp +0.013R won 21% | to 2022  +1.43bp +0.175R | 2023-26  +0.03bp -0.108R (n 959) | mt +0.5
+  skipped (5-30%)       425 |  -3.48bp -0.425R won 11% | to 2022  +0.64bp -0.002R | 2023-26  -6.29bp -0.712R (n 253) | mt -2.1
+  TAKE30               1253 |  +2.03bp +0.162R won 25% | to 2022  +1.67bp +0.230R | 2023-26  +2.30bp +0.109R (n 706) | mt +1.2
+  body > 85%            150 |  -2.81bp -0.129R won 31% | to 2022  -6.43bp -0.187R | 2023-26  +0.62bp -0.075R (n 77) | mt -0.5
+  taken minus skipped: +5.51bp (t +2.31), +0.586R (t +3.36);  no-stop gross move in candle direction: taken +4.14bp, skipped -2.18bp
+
+[GBRIDXGBP] weekdays with any bar 1764, usable sessions 1736 ; median 1-min range bp: minute before open 6.8, open minute 14.7, +1 8.7; spread 1.5 pts = 1.94bp round trip on average
+
+GBRIDXGBP  2020-01-02 to 2026-11-27  cost 1.5 pts round trip  avg stop distance 19.7bp = 15.2 pts
+  every non-doji day   1652 |  -0.45bp -0.112R won 22% | to 2022  +0.19bp -0.024R | 2023-26  -0.94bp -0.180R (n 931) | mt -0.4
+  skipped (5-30%)       427 |  +1.56bp -0.036R won 20% | to 2022  +5.01bp +0.254R | 2023-26  -1.31bp -0.278R (n 233) | mt +0.8
+  TAKE30               1225 |  -1.15bp -0.138R won 23% | to 2022  -1.58bp -0.127R | 2023-26  -0.82bp -0.147R (n 698) | mt -0.8
+  body > 85%            167 |  -7.35bp -0.250R won 28% | to 2022  -9.51bp -0.160R | 2023-26  -5.72bp -0.318R (n 95) | mt -1.5
+  taken minus skipped: -2.71bp (t -1.10), -0.102R (t -0.60);  no-stop gross move in candle direction: taken +2.10bp, skipped +4.91bp
+
+--- summary: taken minus skipped, by market ---
+  SPY              all  -0.10bp | TAKE30  +0.26 | skipped  -1.15 | diff  +1.41bp (t +0.85) +0.212R (t +1.54) | diff to 2022  +3.02bp, 2023-26  -1.47bp | >85%:  +2.44bp
+  IWM              all  -2.19bp | TAKE30  -2.18 | skipped  -2.22 | diff  +0.03bp (t +0.01) +0.105R (t +0.79) | diff to 2022  +2.92bp, 2023-26  -5.17bp | >85%:  -2.69bp
+  TQQQ             all  +5.01bp | TAKE30 +10.86 | skipped -12.21 | diff +23.07bp (t +3.07) +0.419R (t +3.28) | diff to 2022 +25.13bp, 2023-26 +19.62bp | >85%: +45.21bp
+  USATECHIDXUSD    all  +1.50bp | TAKE30  +3.33 | skipped  -4.56 | diff  +7.90bp (t +2.40) +0.393R (t +2.20) | diff to 2022  +8.39bp, 2023-26  +7.52bp | >85%:  +5.84bp
+  USA500IDXUSD     all  -0.56bp | TAKE30  -0.12 | skipped  -1.93 | diff  +1.82bp (t +0.81) +0.083R (t +0.38) | diff to 2022  +5.04bp, 2023-26  -0.57bp | >85%:  +0.58bp
+  USA30IDXUSD      all  -1.45bp | TAKE30  -0.93 | skipped  -2.99 | diff  +2.06bp (t +0.84) +0.117R (t +0.70) | diff to 2022  +0.15bp, 2023-26  +3.61bp | >85%:  -9.35bp
+  USSC2000IDXUSD   all  -7.59bp | TAKE30  -8.33 | skipped  -5.52 | diff  -2.81bp (t -0.76) +0.057R (t +0.35) | diff to 2022  +0.30bp, 2023-26  -5.28bp | >85%:  -9.50bp
+  DEUIDXEUR        all  +0.63bp | TAKE30  +2.03 | skipped  -3.48 | diff  +5.51bp (t +2.31) +0.586R (t +3.36) | diff to 2022  +1.03bp, 2023-26  +8.59bp | >85%:  -2.81bp
+  GBRIDXGBP        all  -0.45bp | TAKE30  -1.15 | skipped  +1.56 | diff  -2.71bp (t -1.10) -0.102R (t -0.60) | diff to 2022  -6.59bp, 2023-26  +0.49bp | >85%:  -7.35bp
+  pooled SPY+IWM (US, same days as QQQ): taken -0.95bp, skipped -1.68bp, diff +0.73bp (day-clustered t +0.21); R diff +0.159 (t +1.44); body deciles pooled bp: -2.3 -0.6 -0.8 -3.9 +1.8
+  pooled Dukascopy US 500/Wall St/Russell: taken -3.09bp, skipped -3.51bp, diff +0.42bp (day-clustered t +0.21); R diff +0.088 (t +0.67); body deciles pooled bp: -1.8 -3.1 -4.5 -3.0 -3.5
+  pooled DAX+FTSE (the only non-US, most independent): taken +0.46bp, skipped -0.95bp, diff +1.41bp (day-clustered t +1.01); R diff +0.243 (t +1.94); body deciles pooled bp: -2.3 +0.7 +1.1 +1.9 -0.9
+  SPY v QQQ same day: result corr 0.62, same direction 80%, body corr 0.41, skip flag agrees 70%
+  IWM v QQQ same day: result corr 0.27, same direction 61%, body corr 0.11, skip flag agrees 64%

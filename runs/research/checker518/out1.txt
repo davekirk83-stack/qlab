@@ -1,0 +1,98 @@
+days in matrix 2742 2016-01-04 2026-11-27
+session bars per day: min 247, days<380: 25, days with a missing 09:30-09:35 bar: 2
+half-day check (vol 12:55-13:00 / 13:05-13:30) on listed days median 1.7 v other days 0.18; unlisted days with ratio>5: []
+DST check: median vol(09:30)/vol(09:29) by month: {1: 37.0, 2: 42.0, 3: 39.0, 4: 38.0, 5: 39.0, 6: 38.0, 7: 39.0, 8: 41.0, 9: 40.0, 10: 38.0, 11: 37.0, 12: 36.0}
+
+=== CHECK 1: QQQ reproduction (own code, half days exit 12:59, cost 0.87bp a side) ===
+all trades (c != o)               2710 | +0.061R  +1.41bp won 24% | 2016-22 +0.060R  +2.06bp (n 1735) | 2023-26 +0.063R  +0.25bp (n 975) | monthly t +1.2
+non-doji (body >= 5%)             2614 | +0.081R  +1.70bp won 24% | 2016-22 +0.085R  +2.41bp (n 1675) | 2023-26 +0.073R  +0.44bp (n 939) | monthly t +1.4
+  as owner's map (drop first 14)   2601 | +0.081R  +1.75bp won 24% | 2016-22 +0.086R  +2.49bp (n 1662) | 2023-26 +0.073R  +0.44bp (n 939) | monthly t +1.4
+  avg risk 25.5bp, cost 0.104R; stopped 74%; half days in sample 21
+  by year sum R: 2016:+44, 2017:-60, 2018:+49, 2019:+68, 2020:+13, 2021:+16, 2022:+12, 2023:-6, 2024:+13, 2025:+86, 2026:-24
+  body 5-30% (skipped)           658 | -0.148R  -4.09bp won 14% | 2016-22 -0.177R  -3.95bp (n 425) | 2023-26 -0.095R  -4.32bp (n 233) | monthly t -2.3
+  30-60%                         919 | +0.097R  +2.60bp won 23% | 2016-22 +0.075R  +2.91bp (n 603) | 2023-26 +0.138R  +2.00bp (n 316) | monthly t +1.1
+  60-85%                         805 | +0.162R  +2.94bp won 29% | 2016-22 +0.209R  +4.35bp (n 514) | 2023-26 +0.080R  +0.44bp (n 291) | monthly t +1.2
+  >85%                           232 | +0.382R +10.27bp won 40% | 2016-22 +0.490R +12.96bp (n 133) | 2023-26 +0.238R  +6.64bp (n 99) | monthly t +2.0
+  TAKE30                        1956 | +0.158R  +3.65bp won 28% | 2016-22 +0.174R  +4.57bp (n 1250) | 2023-26 +0.128R  +2.01bp (n 706) | monthly t +2.3
+  TAKE60                        1037 | +0.211R  +4.58bp won 32% | 2016-22 +0.266R  +6.12bp (n 647) | 2023-26 +0.120R  +2.02bp (n 390) | monthly t +2.2
+  TAKE30 sum 71.4%, years up 8/11
+  v owner's csv: common days 2591 (mine 2614, owner 2592); corr R 1.0000; |R diff|>0.01 on 4 days (of which half days 4); body max diff 0.0000; sd mismatches 0
+  variant strict stop (trade through, not touch): all +0.092R +1.85bp | <30% -0.131R -3.99bp | TAKE30 +0.167R +3.81bp
+  with 1bp extra slippage on every stop: all +0.96bp, TAKE30 +2.94bp, skipped -4.94bp
+  no-stop version (hold candle direction 09:35 to close, after cost): all +2.40bp | <30% -8.64bp | 30-60 +2.17bp | 60-85 +7.88bp | >85 +15.63bp
+
+=== CHECK 3a: deciles of body (non-doji days), by period ===
+ dec  body range     n  | all R     bp   | 2016-22 R   bp   | 2023-26 R   bp   | hold-no-stop bp
+  0  0.05-0.16   262 | -0.267  -7.20 | -0.498  -8.81 | +0.199  -3.96 | -10.93
+  1  0.16-0.26   261 | -0.031  -1.94 | +0.140  -0.15 | -0.336  -5.12 |  -3.59
+  2  0.26-0.34   261 | -0.236  -1.95 | -0.344  -0.96 | -0.037  -3.77 | -11.31
+  3  0.35-0.43   263 | +0.110  +1.15 | +0.063  +1.93 | +0.202  -0.42 |  +4.63
+  4  0.43-0.51   260 | +0.108  +3.78 | +0.176  +3.87 | -0.011  +3.61 |  +8.30
+  5  0.52-0.60   261 | +0.286  +5.28 | +0.292  +4.67 | +0.273  +6.45 |  +9.08
+  6  0.60-0.68   262 | +0.126  -1.72 | +0.276  +0.56 | -0.142  -5.78 |  -1.91
+  7  0.68-0.75   261 | +0.194  +7.22 | +0.204  +8.01 | +0.173  +5.54 | +13.44
+  8  0.75-0.84   261 | +0.126  +1.40 | +0.130  +3.04 | +0.120  -0.84 | +17.40
+  9  0.84-1.00   262 | +0.390 +11.02 | +0.463 +12.96 | +0.284  +8.21 | +16.35
+  all: decile-mean rank corr with decile R +0.87, bp +0.82; day-level Spearman body v R +0.386 (t +21.4), body v bp -0.112 (t -5.8)
+  2016-22: decile-mean rank corr with decile R +0.71, bp +0.82; day-level Spearman body v R +0.366 (t +16.1), body v bp -0.093 (t -3.8)
+  2023-26: decile-mean rank corr with decile R +0.35, bp +0.55; day-level Spearman body v R +0.428 (t +14.5), body v bp -0.153 (t -4.8)
+
+=== CHECK 3b: TAKE30 minus skipped ===
+  all      R : taken-skipped +0.306, Welch t +2.11; month-bootstrap 95% CI [+0.020, +0.595], one-sided p 0.016
+  all      bp: taken-skipped +7.734, Welch t +3.24; month-bootstrap 95% CI [+2.518, +12.686], one-sided p 0.001
+  2016-22  R : taken-skipped +0.351, Welch t +2.04; month-bootstrap 95% CI [-0.011, +0.675], one-sided p 0.027
+  2016-22  bp: taken-skipped +8.527, Welch t +2.80; month-bootstrap 95% CI [+2.582, +14.610], one-sided p 0.005
+  2023-26  R : taken-skipped +0.223, Welch t +0.85; month-bootstrap 95% CI [-0.370, +0.723], one-sided p 0.183
+  2023-26  bp: taken-skipped +6.336, Welch t +1.65; month-bootstrap 95% CI [-1.220, +14.375], one-sided p 0.053
+  TAKE30 all           mean +3.65bp, daily t +2.23, R mean +0.158 t +2.76, monthly t +2.27
+  TAKE30 2016-22       mean +4.57bp, daily t +2.23, R mean +0.174 t +2.50, monthly t +2.21
+  TAKE30 2023-26       mean +2.01bp, daily t +0.74, R mean +0.128 t +1.30, monthly t +0.80
+  unfiltered all       mean +1.70bp, daily t +1.31, R mean +0.081 t +1.48, monthly t +1.38
+  unfiltered 2023-26   mean +0.44bp, daily t +0.20, R mean +0.073 t +0.76, monthly t +0.24
+
+=== CHECK 3c: multiple comparisons (permutation of results against the nine features' buckets) ===
+  R: 31 buckets. largest |t| bucket-v-rest: vr#3 -2.67*, body#3 +2.18*, body#0 -2.08*, vr#2 +1.99*, ag#0 -1.33*, ag#1 +1.27*   (* = same sign both periods)
+     body#0: t -2.08; family-wise p (max |t| over all buckets under shuffling) 0.690; requiring same sign in both periods 0.675; Bonferroni x31 of normal p: 1.000
+     body#3: t +2.18; family-wise p (max |t| over all buckets under shuffling) 0.614; requiring same sign in both periods 0.599; Bonferroni x31 of normal p: 0.916
+  bp: 31 buckets. largest |t| bucket-v-rest: body#0 -3.24*, ag#0 -2.22*, vr#2 +2.17*, body#3 +1.82*, vix#2 -1.37*, vr#3 -1.35*   (* = same sign both periods)
+     body#0: t -3.24; family-wise p (max |t| over all buckets under shuffling) 0.064; requiring same sign in both periods 0.063; Bonferroni x31 of normal p: 0.038
+     body#3: t +1.82; family-wise p (max |t| over all buckets under shuffling) 0.878; requiring same sign in both periods 0.863; Bonferroni x31 of normal p: 1.000
+  R: correlation of result (raw) with each feature (ranked): rr -0.010, body +0.058, ag -0.000, vr -0.004, vix +0.012, gapwith +0.013, up50 -0.015 | family-wise p for body 0.0187
+  bp: correlation of result (raw) with each feature (ranked): rr -0.004, body +0.058, ag +0.020, vr +0.015, vix +0.004, gapwith +0.021, up50 -0.028 | family-wise p for body 0.0230
+
+=== CHECK 3d: placebo - body of a different candle used to filter the SAME 09:35 trade (>=30% taken v <30% skipped) ===
+  the real one: 09:30-09:35 today    taken  1956 +0.158R  +3.65bp | skipped  658 -0.148R  -4.09bp | diff R +0.306 (t +2.11) bp +7.73 (t +3.24) | Spearman v R +0.386
+  09:25-09:30 pre-market candle      taken  1694 +0.022R  +0.19bp | skipped  619 +0.187R  +5.84bp | diff R -0.165 (t -1.21) bp -5.65 (t -1.54) | Spearman v R -0.033
+  yesterday's first candle           taken  1884 +0.059R  +1.06bp | skipped  729 +0.139R  +3.41bp | diff R -0.080 (t -0.65) bp -2.35 (t -0.74) | Spearman v R -0.003
+  tomorrow's first candle            taken  1892 +0.054R  +0.46bp | skipped  721 +0.152R  +5.09bp | diff R -0.099 (t -0.77) bp -4.63 (t -1.41) | Spearman v R -0.003
+  09:35-09:40 (inside the trade)     taken  1912 +0.178R  +3.34bp | skipped  702 -0.184R  -2.77bp | diff R +0.362 (t +3.50) bp +6.12 (t +2.27) | Spearman v R +0.040
+  10:00-10:05 (inside the trade)     taken  1809 +0.091R  +1.99bp | skipped  805 +0.057R  +1.06bp | diff R +0.033 (t +0.30) bp +0.92 (t +0.34) | Spearman v R +0.018
+  11:00-11:05 (inside the trade)     taken  1834 +0.129R  +2.64bp | skipped  779 -0.040R  -0.59bp | diff R +0.169 (t +1.52) bp +3.23 (t +1.20) | Spearman v R +0.002
+  The same trade launched from other candles, own body split (after cost; exit at close):
+    candle 09:35-09:40: all -0.056R -1.32bp | taken +0.030R -0.82bp | skipped -0.327R -2.89bp | diff R +0.357 (t +2.65), bp +2.07 (t +1.00) | >85%: +1.78bp
+    candle 09:45-09:50: all +0.029R +1.05bp | taken +0.049R +1.12bp | skipped -0.026R +0.86bp | diff R +0.076 (t +0.43), bp +0.26 (t +0.11) | >85%: -0.70bp
+    candle 10:00-10:05: all -0.025R -0.33bp | taken -0.034R -1.01bp | skipped -0.002R +1.48bp | diff R -0.032 (t -0.20), bp -2.49 (t -1.12) | >85%: -2.26bp
+    candle 10:30-10:35: all -0.116R -0.93bp | taken -0.097R -1.00bp | skipped -0.170R -0.71bp | diff R +0.072 (t +0.44), bp -0.29 (t -0.15) | >85%: -1.50bp
+    candle 11:30-11:35: all -0.174R -0.78bp | taken -0.038R +0.12bp | skipped -0.542R -3.19bp | diff R +0.504 (t +3.20), bp +3.31 (t +2.35) | >85%: +1.28bp
+    candle 13:30-13:35: all -0.283R -0.81bp | taken -0.235R -0.47bp | skipped -0.424R -1.82bp | diff R +0.189 (t +0.93), bp +1.35 (t +1.07) | >85%: +5.49bp
+
+=== CHECK 3e: threshold sensitivity (take body >= x; non-doji days) ===
+  >= 0.10: taken 2484 +0.101R +2.13bp sum +52.9% mt +1.7 | skipped  130 -0.306R -6.49bp | 2016-22 taken +2.72 skip -3.44 | 2023-26 taken +1.08 skip -12.04
+  >= 0.20: taken 2253 +0.126R +2.85bp sum +64.1% mt +2.0 | skipped  361 -0.201R -5.45bp | 2016-22 taken +4.07 skip -7.40 | 2023-26 taken +0.72 skip -1.47
+  >= 0.25: taken 2113 +0.131R +3.17bp sum +67.1% mt +2.1 | skipped  501 -0.130R -4.51bp | 2016-22 taken +4.21 skip -4.94 | 2023-26 taken +1.36 skip -3.67
+  >= 0.30: taken 1956 +0.158R +3.65bp sum +71.4% mt +2.3 | skipped  658 -0.148R -4.09bp | 2016-22 taken +4.57 skip -3.95 | 2023-26 taken +2.01 skip -4.32
+  >= 0.35: taken 1819 +0.188R +3.94bp sum +71.6% mt +2.5 | skipped  795 -0.166R -3.41bp | 2016-22 taken +4.77 skip -2.84 | 2023-26 taken +2.49 skip -4.49
+  >= 0.40: taken 1649 +0.227R +4.89bp sum +80.6% mt +2.8 | skipped  965 -0.169R -3.74bp | 2016-22 taken +5.64 skip -2.97 | 2023-26 taken +3.58 skip -5.19
+  >= 0.50: taken 1353 +0.219R +4.37bp sum +59.1% mt +2.5 | skipped 1261 -0.068R -1.16bp | 2016-22 taken +5.28 skip -0.59 | 2023-26 taken +2.79 skip -2.22
+  >= 0.60: taken 1037 +0.211R +4.58bp sum +47.5% mt +2.2 | skipped 1577 -0.005R -0.19bp | 2016-22 taken +6.12 skip +0.07 | 2023-26 taken +2.02 skip -0.68
+  >= 0.70: taken  704 +0.221R +5.73bp sum +40.4% mt +2.2 | skipped 1910 +0.029R +0.22bp | 2016-22 taken +6.68 skip +0.99 | 2023-26 taken +4.35 skip -1.27
+
+=== CHECK 3f: doji threshold and the published 10R target ===
+  doji < 0.00: all 2710 +0.061R +1.41bp | skipped (doji..30%) 754 -0.190R -4.41bp | 2023-26 skipped -4.36bp
+  doji < 0.05: all 2614 +0.081R +1.70bp | skipped (doji..30%) 658 -0.148R -4.09bp | 2023-26 skipped -4.32bp
+  doji < 0.10: all 2484 +0.101R +2.13bp | skipped (doji..30%) 528 -0.109R -3.49bp | 2023-26 skipped -2.43bp
+  doji < 0.15: all 2379 +0.121R +2.54bp | skipped (doji..30%) 423 -0.051R -2.59bp | 2023-26 skipped -3.69bp
+  with 10R target: targets hit 58 of 2614; all +0.055R +1.33bp | TAKE30 +0.149R +3.26bp (2023-26 +0.63) | skipped -0.223R -4.38bp (2023-26 -4.94) | diff R +0.372 t +3.32; bp +7.64 t +3.39
+  costs: gross (no cost) all +3.44bp, TAKE30 +5.39bp, skipped -2.35bp; at 2x cost TAKE30 +1.91bp (2023-26 +0.27bp)
+  by year TAKE30 bp sum / skipped bp sum: 2016: +813/+104, 2017: -100/-301, 2018: +2418/-708, 2019: +273/+147, 2020: +867/-849, 2021: +674/-364, 2022: +772/+290, 2023: -160/-276, 2024: +333/+265, 2025: +1324/-322, 2026: -77/-674
+  long v short: TAKE30 long +4.20bp (n 1002), short +3.07bp (n 954); skipped long -4.02bp, short -4.15bp

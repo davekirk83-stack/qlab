@@ -1,0 +1,41 @@
+=== CHECK 6: economics on IG US Tech 100 ===
+stop distance, Dukascopy US Tech 100 CFD, points (mean / median) by year: 2020: 39/34, 2021: 40/37, 2022: 59/54, 2023: 38/36, 2024: 44/39, 2025: 58/52, 2026: 96/90
+  as bp of price (QQQ, TAKE30) by year: 2016: 20, 2017: 15, 2018: 29, 2019: 21, 2020: 40, 2021: 28, 2022: 47, 2023: 28, 2024: 23, 2025: 26, 2026: 35
+  2.5 pts round trip as a share of the stop: CFD TAKE30 mean 0.064R; share of TAKE30 days with stop under 20 pts: 7%
+
+ QQQ prices, 0.87bp a side: risk 1% of pot a trade, exposure capped at 5x, compounding
+  TAKE30 2016-22                                 +33.0% a year | worst fall -27.5% | Sharpe +1.11 | worst day -1.1% | worst month -9.2% | losing years 1/7 | trades/yr 188 | avg exposure 3.8x, cap binds 39%
+  TAKE30 2023-26                                 +12.7% a year | worst fall -25.0% | Sharpe +0.53 | worst day -1.1% | worst month -10.7% | losing years 2/4 | trades/yr 189 | avg exposure 3.8x, cap binds 32%
+  unfiltered (every non-doji day) 2016-22        +17.9% a year | worst fall -37.2% | Sharpe +0.66 | worst day -1.1% | worst month -12.0% | losing years 1/7 | trades/yr 252 | avg exposure 4.0x, cap binds 47%
+  unfiltered (every non-doji day) 2023-26         +1.3% a year | worst fall -37.4% | Sharpe +0.20 | worst day -1.1% | worst month -12.4% | losing years 2/4 | trades/yr 252 | avg exposure 4.0x, cap binds 42%
+  skipped days only 2016-22                      -11.3% a year | worst fall -60.1% | Sharpe -0.82 | worst day -1.1% | worst month -7.7% | losing years 5/7 | trades/yr 64 | avg exposure 4.5x, cap binds 70%
+  skipped days only 2023-26                      -10.1% a year | worst fall -36.9% | Sharpe -0.67 | worst day -1.1% | worst month -6.2% | losing years 3/4 | trades/yr 63 | avg exposure 4.6x, cap binds 70%
+  TAKE30 with 1bp slippage on each stop:   2016-22 +26.3% a year (fall -31.8%) ; 2023-26 +6.9% a year (fall -27.8%)
+  TAKE30 with 2bp slippage on each stop:   2016-22 +19.9% a year (fall -37.5%) ; 2023-26 +1.4% a year (fall -32.6%)
+
+ Dukascopy US Tech 100 CFD, 2.5 pts round trip (2020-26 only): risk 1% of pot a trade, exposure capped at 5x, compounding
+  TAKE30 2016-22                                 +33.5% a year | worst fall -25.4% | Sharpe +1.08 | worst day -1.1% | worst month -9.2% | losing years 0/3 | trades/yr 197 | avg exposure 3.1x, cap binds 17%
+  TAKE30 2023-26                                 +20.7% a year | worst fall -23.7% | Sharpe +0.75 | worst day -3.0% | worst month -8.8% | losing years 1/4 | trades/yr 197 | avg exposure 3.8x, cap binds 32%
+  unfiltered (every non-doji day) 2016-22        +15.5% a year | worst fall -29.6% | Sharpe +0.59 | worst day -1.1% | worst month -11.1% | losing years 0/3 | trades/yr 252 | avg exposure 3.4x, cap binds 25%
+  unfiltered (every non-doji day) 2023-26        +10.8% a year | worst fall -30.1% | Sharpe +0.46 | worst day -3.0% | worst month -12.7% | losing years 2/4 | trades/yr 252 | avg exposure 4.0x, cap binds 40%
+  skipped days only 2016-22                      -13.5% a year | worst fall -35.5% | Sharpe -1.02 | worst day -1.1% | worst month -7.0% | losing years 3/3 | trades/yr 55 | avg exposure 4.3x, cap binds 54%
+  skipped days only 2023-26                       -8.2% a year | worst fall -31.6% | Sharpe -0.55 | worst day -1.1% | worst month -5.2% | losing years 3/4 | trades/yr 55 | avg exposure 4.6x, cap binds 70%
+  TAKE30 with 1bp slippage on each stop:   2016-22 +27.7% a year (fall -27.2%) ; 2023-26 +14.3% a year (fall -26.9%)
+  TAKE30 with 2bp slippage on each stop:   2016-22 +22.1% a year (fall -28.9%) ; 2023-26 +8.2% a year (fall -31.9%)
+
+  by year, TAKE30 on QQQ prices at 1%% risk / 5x cap: 2016: +37%, 2017: -11%, 2018: +105%, 2019: +11%, 2020: +47%, 2021: +36%, 2022: +21%, 2023: -3%, 2024: +3%, 2025: +60%, 2026: -2%
+  by year, unfiltered:                               2016: +43%, 2017: -24%, 2018: +53%, 2019: +21%, 2020: +13%, 2021: +20%, 2022: +9%, 2023: -13%, 2024: +10%, 2025: +42%, 2026: -23%
+  TAKE30 2016-22: month-bootstrap of the annual return: 5th pct +13%, median +34%, 95th +57%; chance below zero 0%
+  TAKE30 2023-26: month-bootstrap of the annual return: 5th pct -10%, median +12%, 95th +45%; chance below zero 20%
+
+=== overlap with intraday momentum ===
+  TAKE30 daily result v the day's own direction: corr with (candle direction x rest-of-day move) 0.66; with |open-to-close move| 0.55; share of TAKE30 profit made on days the candle direction = the day's open-to-close direction: 63% of days are such, they make +23.4bp v -29.2bp on the others
+  own rebuild of the noise-momentum book on QQQ (band + VWAP stop, 1x, same cost): active 1601 of 2742 days, +5.98bp a traded day, +8.8% a year at 1x, monthly t +4.0; 2023-26 +10.4% a year
+  all days 2016-26 daily corr TAKE30 v noise-momentum: +0.45 (unfiltered trade +0.45); both trade on 1171 days = 60% of TAKE30 days, corr on those +0.54, same first direction 72%
+  2016-22          daily corr TAKE30 v noise-momentum: +0.40 (unfiltered trade +0.41); both trade on 758 days = 61% of TAKE30 days, corr on those +0.50, same first direction 72%
+  2023-26          daily corr TAKE30 v noise-momentum: +0.53 (unfiltered trade +0.53); both trade on 413 days = 58% of TAKE30 days, corr on those +0.62, same first direction 72%
+  TAKE30 result on days the noise book also trades: +15.75bp (n 1171); on days it does not: -14.40bp (n 785).  2023-26: +13.30bp / -13.90bp
+  TAKE30 regressed on the noise book's same-day result: beta +0.64 (t +6.5), what is left over +1.22bp a trade (t +0.93)
+     2023-26 only: beta +0.75 (t +3.6), left over -1.33bp a trade (t -0.68)
+  monthly corr +0.39; worst 10 TAKE30 months: noise book made -257bp on average in them (its average month +73bp)
+  repo's own noise-band trade list for US Tech 100 (2025-11-04 to 2026-11-06, 229 trades): daily corr with TAKE30 +0.44; with my rebuild +0.73; both trade on 93 of 180 TAKE30 days
