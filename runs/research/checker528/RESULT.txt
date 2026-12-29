@@ -1,0 +1,148 @@
+CHECKER 528 - Score book 1 -> 2 minimum lots (0.01 -> 0.02 a point, config score_lots = 2) - independent check, 29 Dec 2026
+=====================================================================================================================
+DECISION: DO NOT APPROVE NOW. Score stays at 1 lot (score_lots absent).
+  Why, in one line: the fills are fine and no account rule is broken at 2 lots, but there is no evidence of an edge to
+  double. The 33 live trades are the rule's own backtest having a hot fortnight (backtest on the same days: +12.4 points a
+  trade; live +17.1), all of the profit came in the first four days of an 8% rally, and the demo taking the same rule on
+  the same days made a third as much. With an edge near the backtest's +0.3 points, 2 lots adds about 1 to 3 pounds a year
+  and raises the chance of losing the whole 20.69 pounds within a year from about 1 in 5 to about 1 in 2.
+WHAT IS APPROVED INSTEAD
+  A. The AMENDED patch (amended_score_lots.patch; lines at the end) may be merged now with both keys ABSENT. Inert (tested).
+  B. score_lots = 2 may be switched on later with no further check once ALL of these hold:
+     G1. at least 100 closed live Score trades OPENED ON OR AFTER 30 Dec 2026, all at 1 lot (about 6 weeks);
+     G2. those new trades average +8.0 points a trade or better (first 100: pts column sums to +800 or more). If not, one
+         more look at 200 new trades: +6.0 a trade or better. If that fails too, a new check is needed.
+         (False pass if the true edge is +0.3: about 9% at the first look. Pass if live's +17 is real: about 94%.)
+     G3. fills on the new trades: entry slip, side x (entry - signal close), averages +1.5 points or less (today +0.20), and
+         stop fills average 2.0 points or less beyond the rebuilt stop (c1b.py; today +0.92);
+     G4. Score is not in drift pause and its loss limit has not been reached;
+     G5. config on the switch day: "score_lots": 2 AND "score_lots_floor_gbp": (Score's closed live result that day minus 7.50).
+         The book then trades 2 lots only while its closed result is at or above that floor, and drops back to 1 lot below
+         it, so the doubled stake can give back at most 7.50 pounds plus one trade; the 15 pound limit is untouched.
+         The "_approved.score" text (it says "IG minimum stake (1p a point)") is rewritten and DK is told in plain words.
+  C. More than 2 lots: not approved. Ceiling in code: 2.
+
+VERDICT TABLE
+  1  Fill audit reproduces; "slippage is not the leak on Coil or Score"     CONFIRMED (Score exits can be assessed: also fine)
+  2  33 live trades as evidence of an edge                                  NOT CONFIRMED (t 1.8; one fortnight; matches backtest luck)
+     Live and demo are two samples                                          REFUTED as independent (same days; 13 shared trades agree)
+  3  "Most the book can lose is the same pounds DK accepted"                REFUTED as written (20.69 from today, not 15; reached
+                                                                            about twice as fast; chance of paying it 2-3 times higher)
+  4a 2% risk per trade at 0.02                                              CONFIRMED (worst stop 5.34 pounds = 1.3%); no guard in code: WEAK
+  4b 5x exposure cap                                                        CONFIRMED (cut or refused on under 0.4% of days)
+  4c -4% day stop                                                           CONFIRMED for Score alone (worst day -3.1%); blocks entries only
+  4d Floor                                                                  CONFIRMED (102.6 pounds away; the give-back is 20% of it)
+  5  Patch: inert when absent, live only, ceiling, demo stays 1 lot         CONFIRMED at IG's 0.01 minimum; 3 faults (below)
+  6  Alternatives                                                           1 lot now; 2 lots only through gate B
+
+1. FILL AUDIT (c1.py, c1b.py; runs/ig_live/*_trades.csv, 15-29 Dec)
+  Score: 33 trades, +566.6 points, +5.69 pounds, 72.7% won, win +39.7 / loss -42.9; up 6 of 10 days; most trades in a day 6;
+         worst day -100 points. Entry slip +0.20 a trade (median 0.0, sd 6.3, 15 of 33 adverse), spread 1.27. All as claimed.
+  Coil:  43 trades, -295.1 points, -2.94 pounds, 48.8% won; entry slip +0.33; stop fills 0.56 beyond the stop (worst 2.7).
+         Slippage cost: Coil 38p in total, Score entries 7p. Noise: 10 trades, -0.27.
+  Score EXITS (new): every exit is an IG stop. I rebuilt the stop the engine had on IG from its rules (stop from the signal
+         close, breakeven at +25, 1 ATR trail, rejected updates) and the logged 5-minute bars: all 33 exits land within 4.4
+         points of the rebuilt stop. Average fill 0.92 points beyond it (initial stops 0.68, breakeven/trail 1.00).
+         Round trip about 1.1 points against about 1.2 charged in the backtest. Unlike noise momentum, cost matches the model.
+  Day by day: 15 Dec +152, 16 +204, 17 +128, 18 +129, 21 -14, 22 -100, 23 +30, 24 -32, 28 +101, 29 -31.
+
+2. WHAT 33 TRADES SAY (c2.py, c3.py)
+  Mean +17.17 points, sd 55.4, t 1.78. Bootstrap 95% interval -0.8 to +36.0 (by trade and by whole days alike); chance the
+  true mean is zero or less about 3%. Consecutive trades unrelated (+0.05); consecutive days related (+0.44, 10 days).
+  If the true edge is the backtest's +0.3: chance of +17.2 or better over 33 trades = 4.0%. In the backtest itself 3.7% of
+  all 33-trade runs were this good (4.5% in 2024-26), and the 100 trades AFTER such runs averaged -3.4.
+  Concentration: 15-18 Dec = 16 trades, +612 points (+38 a trade) while the index rose 25,674 -> 27,834 (+8.4%);
+  21-29 Dec = 17 trades, -45.5 points (-2.7 a trade). Four trades made 497 of the 567 points. Longs +493, shorts +74.
+  Same days in the live-faithful backtest (Dukascopy, 15-24 Dec): 34 trades, +420 (+12.4 a trade) against live 29 trades,
+  +496. So live did what the backtest did; it did not beat it. That backtest lost 654 points on 1-14 Dec, 519 in August,
+  370 in September, and made 708 in October and 1,211 in November. 2020-25: +0.30 a trade, t 0.52, sd 46 (reproduced).
+  Live against demo: from 15 Dec live took 33 trades and demo 31; only 13 are the same bar and side. On those 13 the two
+  agree (live +131, demo +114; correlation 0.96; demo entries 1.7 points worse). The gap is the other trades: 20 live-only
+  made +435, 18 demo-only made +48. Reasons: each feed's own tick volume and delta decide the trigger (only 18 of 33 live
+  signal bars were demo signal bars), one position at a time, demo's day stop skipped 11 signals, demo blocks 10:00-10:29
+  New York since 26 Dec. So it is one sample, and the difference is which bars fired, not better fills. The proposal's
+  "demo 33 trades +1.15" is 7-24 Dec; demo now stands at 39 trades, +1.89. All distinct trades pooled: 59, +10.9, t 1.6.
+
+3. THE LOSS LIMIT (c3.py, c6.py, ptest/t3.py)
+  live_lost() sums the CLOSED Score entries in runs/ig_live/book_eq.json since the start (+5.69 today, 33 entries) and is
+  checked before each new entry: no entry once it is at -15 or below. Open positions are not counted or closed.
+  So from today the book can give back 5.69 + 15 = 20.69 pounds at either size, plus the last trade: typical stop 45-107
+  points = 0.9-2.1 pounds at 2 lots; worst backtest trade -333 points = 6.66 (3.33 at 1 lot). Worst case from today:
+  about 27 pounds at 2 lots, 24 at 1 lot. Stop distance max(45, 1.5 ATR): live mean 60, max 107; backtest max 267.
+  Chance the book loses the whole 20.69 and stops (2024-26 backtest trades in blocks, 900 trades a year):
+      true edge          1 lot: 3m / 6m / 12m        2 lots: 3m / 6m / 12m
+      0.0                1% / 8% / 21%               20% / 37% / 53%
+      +0.3 (backtest)    1% / 6% / 17%               18% / 33% / 48%
+      +1.4 (hold-out)    0% / 3% / 7%                12% / 21% / 29%
+      -1.0               2% / 14% / 38%              28% / 51% / 71%
+  At 2 lots the limit sits inside the book's normal swings: August plus September 2026 in the backtest (-889 points) is
+  17.8 pounds at 2 lots. Expected gain a year: edge +0.3 -> 2.7 (1 lot) / 5.4 (2 lots); +1.4 -> 12.6 / 25.2.
+  "2 lots only while in profit" variants were tried too: at zero edge still 34-38% stopped within a year against 21%.
+  DEFECT D1 (already there, not caused by the patch): the book log keeps only its last 500 entries, all books together
+  (118 now, about 8-9 a day: full around early March). After that live_lost() forgets the oldest trades: tested, 480 more
+  entries by other books turn +5.69 into +0.59. A slow loss would then never reach the limit. Coil's limit reads the same log.
+
+4. ACCOUNT RULES AT 2 LOTS (c3.py, c4.py; pot 401.70, account 395.38)
+  2% rule = 8.03 pounds = 402 points at 0.02. No stop distance and no loss in 7,705 backtest trades exceeds it (largest stop
+  267 points = 5.34 pounds). But the engine has no 2% check of its own; at a smaller pot or wilder market nothing would stop it.
+  Exposure: one lot = 279 pounds = 0.69x the pot. Score 0.02 + Coil + noise = 2.78x of the 5x (2.08x today). Against the
+  daily books' replayed positions (median 0.35x, 99th percentile 2.06x, max 4.49x): Score 0.02 is cut to 0.01 or refused on
+  0.1-0.4% of days; while Score holds 0.02 another book's 0.01 entry is refused on 0.14-0.38% of days (0.14% at 1 lot), and
+  Score is in a trade only 21% of its window. No real crowding. Margin 27.90 pounds.
+  Day stop (4% = 16.1 pounds): live worst day -100 points = -2.00 at 2 lots. Backtest: up to 11 trades and 8 losers a day;
+  worst day -616 points = -12.32 at 2 lots (-3.1%), no day at -4% from Score alone, 2 days of 509 beyond -2%. With Coil and
+  noise losing the same day it could pass 4%; the day stop only blocks new entries (checker 527), each open trade keeps its IG stop.
+  Floor: books stop near 292.8, 102.6 below today.
+
+5. THE PATCH (ptest/t.py on copies; nothing in src touched)
+  Key absent: orders and state identical to today, live and demo. score_lots 2 on live: 0.02, same stop and target levels.
+  Demo stays 0.01. Values 3, 15, 2.9 -> 0.02 (ceiling works); 0, negative, text, null, 1.5 -> 0.01.
+  Nothing else assumes the minimum stake: find_new, close(), exit_levels, book(), the trade file, book equity and the
+  drift pause all use the stored size (full open / stop update / IG stop / 3h close / timed-out order all tested at 0.02).
+  cap() cuts 0.02 to 0.01 or refuses correctly.
+  Faults: F1 not inert if IG's minimum ever has three decimals: round() turns 0.005 into 0.01 and 0.015 into 0.01 (then
+             refused) with the key ABSENT. Fixed by rounding only above one lot.
+          F2 no 2% risk check at the larger stake (see 4).
+          F3 it sizes up with no limit on what the larger stake may give back (see 3), and would still size up if the
+             book's loss limit were missing from the config.
+
+6. ALTERNATIVES
+  Stay at 1 lot until the gate, then 2 with a floor      APPROVED (B above).
+  1 lot for N more trades, then 2 whatever they show     NOT APPROVED: 60 or 100 trades cannot tell +0.3 from +5 (one
+                                                         trade's spread is 55 points); same risk as going now, a few weeks later.
+  2 lots now with a tighter give-back                    NOT APPROVED NOW: caps the pounds but adds no expected gain without an edge.
+  2 lots now as proposed                                 NOT APPROVED.
+
+EXACT REPLACEMENT LINES (src/ig_score_engine.py; tested as ptest/amended_engine.py; full diff in amended_score_lots.patch)
+ after the line  COLS = [...]  add:
+    SCORE_LOTS_MAX = 2   # checker528: ceiling on config score_lots; raising it needs a new independent check
+ in open(), replace  size = mk["min"]  (the proposal's 6 lines) with the lines below, and DELETE the later line
+ "stopd = max(STOP_MIN, STOP_ATR * atr); tgtd = TGT_ATR * atr" (it moves up):
+        stopd = max(STOP_MIN, STOP_ATR * atr); tgtd = TGT_ATR * atr
+        size = mk["min"]; lots = 1   # doc 528 + checker528: config "score_lots" = whole multiples of IG's minimum stake, LIVE only; absent = 1 = exactly as before
+        try:
+            if LIVE and self.loss_limit and self.beq:
+                import live_limits as _L
+                lots = max(1, min(SCORE_LOTS_MAX, int(_L.C.get("score_lots", 1)))); fl = _L.C.get("score_lots_floor_gbp")
+                pot = self.beq.pot.pot if self.beq.pot is not None and "acc" in self.beq.pot.s else self.beq.eq
+                # above one lot ONLY while this book's closed live result is at or above the floor in pounds (no floor set = one lot), and only if the stop loss fits the 2% rule
+                if lots > 1 and (fl is None or self.live_lost() < float(fl) or stopd * mk["min"] * lots > _L.intraday_risk(pot) * pot): lots = 1
+        except Exception: lots = 1
+        if lots > 1: size = round(mk["min"] * lots, 2)
+ in live_lost(), replace the two lines "try: return float(sum(... "score"))" / "except Exception: return 0.0" with (fixes D1):
+        try:
+            if os.path.exists(TRADES):   # checker528: the book's own complete trade file - the shared book log keeps only its last 500 entries
+                with open(TRADES) as f: return float(sum(float(x["gbp"]) for x in csv.DictReader(f) if str(x.get("gbp", "nan")).strip().lower() not in ("", "nan", "none")))
+            return float(sum(float(x[2]) for x in self.beq.s.get("log", []) if str(x[1]).lower() == "score"))
+        except Exception: return 0.0
+ Tested: keys absent -> identical to today at every minimum stake tried; score_lots 2 without a floor -> 0.01; with floor 0 ->
+ 0.02 while the result is 0 or better, 0.01 below; floor 8 with the result at 5.69 -> 0.01; stop over 2% of the pot (ATR 268
+ at pot 401.7, 201 at pot 300) -> 0.01; no loss limit in config -> 0.01; live_lost on the real files +5.69 both ways, and
+ still +5.69 after the log rolls over (old code +0.59).
+
+LIMITS OF THIS CHECK
+  Ten trading days of live data. The backtest is Dukascopy data, patchy in Aug-Dec 2026. The stop rebuild assumes the logged
+  bars are what the engine saw. D1 also affects Coil's limit; I did not write that fix. No MCP or web tools used, nothing
+  dispatched, nothing outside runs/research/checker528/ changed, no cache files left.
+Files: c1.py c1b.py (check 1), c2.py (2), c3a.py c3.py (2-4, backtest list bt_faithful_v0.csv), c4.py (4), c6.py (6),
+       ptest/ (patch tests: t.py, t3.py, orig/prop/amended engine copies, config copies), amended_score_lots.patch.

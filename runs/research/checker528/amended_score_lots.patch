@@ -1,0 +1,44 @@
+--- orig_engine.py	2026-12-29 22:55:22.966939987 +0000
++++ amended_engine.py	2026-12-29 22:55:43.506913123 +0000
+@@ -27,6 +27,7 @@
+ STATE = f"{OUT}/score_state.json"; TRADES = f"{OUT}/score_trades.csv"; SIGS = f"{OUT}/score_signals.csv"
+ TZ = "America/New_York"; W = 2000; MAXB = 6000; TRG_MIN = 60.0; CAP = 36; BE_PTS = 25.0; STOP_MIN = 45.0; STOP_ATR = 1.5; TGT_ATR = 9.0
+ COLS = ["open", "high", "low", "close", "vol", "delta", "spread"]
++SCORE_LOTS_MAX = 2   # checker528: ceiling on config score_lots; raising it needs a new independent check
+ 
+ 
+ def utcnow(): return dt.datetime.now(dt.timezone.utc)
+@@ -107,7 +108,10 @@
+     def live_lost(self):
+         """Live only: this book's own closed result in pounds (from the live book log). 0 on demo or when no limit is set."""
+         if not self.loss_limit or not self.beq: return 0.0
+-        try: return float(sum(float(x[2]) for x in self.beq.s.get("log", []) if str(x[1]).lower() == "score"))
++        try:
++            if os.path.exists(TRADES):   # checker528: the book's own complete trade file - the shared book log keeps only its last 500 entries, so old trades would drop out of the sum
++                with open(TRADES) as f: return float(sum(float(x["gbp"]) for x in csv.DictReader(f) if str(x.get("gbp", "nan")).strip().lower() not in ("", "nan", "none")))
++            return float(sum(float(x[2]) for x in self.beq.s.get("log", []) if str(x[1]).lower() == "score"))
+         except Exception: return 0.0
+ 
+     def find_new(self, before, side, size):
+@@ -127,10 +131,19 @@
+ 
+     def open(self, side, r, ts):
+         mk = self.eng.mkt[self.name]; close = float(self.buf.close.iloc[-1]); spr = float(self.buf.spread.iloc[-1]); atr = float(r.atr)
+-        size = mk["min"]
++        stopd = max(STOP_MIN, STOP_ATR * atr); tgtd = TGT_ATR * atr
++        size = mk["min"]; lots = 1   # doc 528 + checker528: config "score_lots" = whole multiples of IG's minimum stake, LIVE only; absent = 1 = exactly as before
++        try:
++            if LIVE and self.loss_limit and self.beq:
++                import live_limits as _L
++                lots = max(1, min(SCORE_LOTS_MAX, int(_L.C.get("score_lots", 1)))); fl = _L.C.get("score_lots_floor_gbp")
++                pot = self.beq.pot.pot if self.beq.pot is not None and "acc" in self.beq.pot.s else self.beq.eq
++                # above one lot ONLY while this book's closed live result is at or above the floor in pounds (no floor set = one lot), and only if the stop loss fits the 2% rule
++                if lots > 1 and (fl is None or self.live_lost() < float(fl) or stopd * mk["min"] * lots > _L.intraday_risk(pot) * pot): lots = 1
++        except Exception: lots = 1
++        if lots > 1: size = round(mk["min"] * lots, 2)
+         if self.beq: size = self.beq.cap(size, close, self.notional_fn() if self.notional_fn else 0.0, mk["min"])
+         if size <= 0: log("skipped, 5x exposure cap"); return
+-        stopd = max(STOP_MIN, STOP_ATR * atr); tgtd = TGT_ATR * atr
+         if self.dry: px = close; deal = "dry"
+         else:
+             stop_l = round(close - side * stopd, 1); lim_l = round(close + side * tgtd, 1)

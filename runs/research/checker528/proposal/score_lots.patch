@@ -1,0 +1,16 @@
+--- a/src/ig_score_engine.py
++++ b/src/ig_score_engine.py
+@@ -127,7 +127,12 @@
+ 
+     def open(self, side, r, ts):
+         mk = self.eng.mkt[self.name]; close = float(self.buf.close.iloc[-1]); spr = float(self.buf.spread.iloc[-1]); atr = float(r.atr)
+-        size = mk["min"]
++        lots = 1   # doc 528: "score_lots" in config/live_pot.json = whole multiples of IG's minimum stake; absent = 1 = as before; ceiling 2
++        try:
++            if LIVE:
++                import live_limits as _L; lots = int(_L.C.get("score_lots", 1))
++        except Exception: lots = 1
++        size = round(mk["min"] * max(1, min(2, lots)), 2)
+         if self.beq: size = self.beq.cap(size, close, self.notional_fn() if self.notional_fn else 0.0, mk["min"])
+         if size <= 0: log("skipped, 5x exposure cap"); return
+         stopd = max(STOP_MIN, STOP_ATR * atr); tgtd = TGT_ATR * atr
