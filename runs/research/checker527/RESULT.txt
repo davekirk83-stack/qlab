@@ -1,0 +1,157 @@
+CHECKER 527 - noise momentum stake 0.01 -> 0.02 a point (noise_x = 1.5) - independent check, 29 Dec 2026
+=====================================================================================================
+DECISION: DO NOT APPROVE AS PROPOSED. Stay at 0.01 a point (noise_x absent) for now.
+  Why, in one line: the backtest is reproduced, but the only live evidence says the fills cost about 4 times what the
+  backtest charges, and the whole edge is thin enough that this decides it. Doubling the stake before that is settled
+  doubles a book whose live edge is unknown. The patch itself also needs three fixes before it may ever be switched on.
+WHAT IS APPROVED INSTEAD
+  A. The AMENDED patch (exact lines at the end) may be merged now, with noise_x ABSENT. It is inert (tested).
+  B. noise_x = 1.5 may be switched on later, with no further check, once ALL of these hold:
+     G1. at least 30 closed live noise trades (10 today; about 6-7 more weeks at the December rate);
+     G2. the measured round-trip fill cost over all of them averages 8.0 points or less (about 3bp). Measure as in
+         c2b.py: side x (entry fill - close of the 5-min decision bar) + side x (close of the exit decision bar - exit fill),
+         from runs/ig_live/noise_trades.csv and bars_NQ_*.csv. Today: 10.1 points over the 9 measurable trades;
+     G3. noise is not in drift pause, and book_loss_limits_gbp.noise = 30 is in config/live_pot.json with the loss-limit
+         lines below in the engine (noise takes no new entries once its own closed live result reaches -30 pounds).
+  C. noise_x 2.0 (0.03 a point): NOT approved at this pot under any of the above. Ceiling in code: 1.5.
+
+VERDICT TABLE
+  1  Backtest figures reproduce                          CONFIRMED (returns); WEAK (worst-fall figures are the 2023-26 ones)
+  2  Backtest matches what the live engine does          NOT CONFIRMED (rule matches; live fill cost ~4x the model's)
+  3a 2% risk per trade at 0.02                           REFUTED as written (2.10% of pot); cap needed, cap is harmless: CONFIRMED
+  3b -4% day stop protects an open position              REFUTED (blocks new entries only); realistic worst day at 0.02 about -3% to -6%
+  3c 5x exposure cap leaves room for 0.02                CONFIRMED (cut or refused on under 1% of days)
+  3d Floor risk from the two books' joint history        CONFIRMED small on the replayed history; WEAK as a forecast (see 3d)
+  4  Patch inert by default / reads config correctly     CONFIRMED. Patch safe to switch on as written: NOT CONFIRMED (3 faults)
+  5  Alternatives                                        1.0 approved (no change); 1.5 only after gate B; 2.0 not approved
+
+1. BACKTEST (own implementation, sim.py; QQQ 1-minute, 0.87bp round trip; account 395.38)
+  Calibration: mine 10.98% a year, Sharpe 1.24, worst fall -10.0% (repo: 10.95%, 1.25, -9.9%); daily correlation with the
+  repo's series 0.998. Proposal's basis (VWAP, NO brake, no stop), repo series:
+            2016-26: a year         worst day        worst fall       worst year   | 2023-26: a year      worst fall
+    0.7x    +7.6% = +30 pounds     -4.3% = -17      -7.0% = -28      0.0% (2016)  | +8.7% = +34         -6.1% = -24
+    1.4x   +15.4% = +61            -8.7% = -34     -13.7% = -54     -0.2%         | +17.7% = +70       -11.9% = -47
+    2.1x   +23.3% = +92           -13.0% = -51     -20.2% = -80     -0.6%         | +27.2% = +107      -17.5% = -69
+  The proposal's "+16.2% / worst fall -11.9%" at 1.4x and "+25.6% / -17.5%" at 2.1x: the returns are a little high for
+  2016-26 and both worst falls are the 2023-26 figures. Over 2016-26 the worst falls are -13.7% and -20.2%.
+  Live form (5-minute bars, TWAP, brake after a 3% day, 1.5% disaster stop - what the engine really runs):
+    0.7x  +9.2% = +36 | worst day -1.5% = -6  | worst fall -6.0% = -24  | worst year +0.6% (2019) | 2023-26 +8.8%
+    1.4x +18.8% = +74 | worst day -3.1% = -12 | worst fall -11.8% = -47 | worst year +1.1%        | 2023-26 +18.1%
+    2.1x +28.9% = +114| worst day -4.6% = -18 | worst fall -17.3% = -68 | worst year +1.4%        | 2023-26 +27.7%
+  The brake was chosen on this same history (doc 290), so the no-brake rows are the cautious ones.
+
+2. BACKTEST AGAINST LIVE
+  Rule: the engine's own decide() replayed on the IG 5-minute bars the live runner logged (c2b.py), 1-29 Dec: 6 of the 10
+  live trades match on entry and exit bar exactly. The other 4 (1, 3, 4, 16 Dec) are band near-misses caused by different
+  bar history behind the 14-day average (16 Dec live log: close 26,277.6 against a band of 26,279.6). Not a code fault,
+  but those 4 lost 480 points and cannot be verified from the logged bars.
+  FILLS (the finding that decides this): live fill against the mid close of the decision bar, 9 measurable trades:
+    entries cost 1.6 points on average, exits 8.5; ROUND TRIP 10.1 points = about 3.7bp (6 exactly matched trades: 13.7
+    points = 5.1bp). Demo, 3 trades: 15.8 points. The backtest charges 0.87bp = 2.35 points. 12 of 18 fills went against
+    the book; t about 2.4 against zero cost. All fills sit inside the next bar's range, orders went 1-5 seconds after
+    the bar (18-19 seconds on 9 Dec), so this is real execution, not a data mismatch. config/live_pot.json already notes
+    the same thing for the score book ("slippage 4-11 pts against 1.3 assumed").
+    A one-minute delay costs only 0.5bp a trade in the backtest, so delay alone does not explain it.
+  What that cost does (QQQ live form, 219 trades a year, gross edge 6.7bp a trade, break-even about 6.5bp):
+    round trip   1x a year   Sharpe   worst fall 1x   at 0.01/pt (pounds/yr)   at 0.02/pt    worst fall at 1.4x
+    0.87bp       +13.2%      1.63     -8.5%           +35                      +69           -11.8% = -47
+    3.0bp         +8.1%      1.03     -11.7%          +22                      +45           -16.1% = -64
+    3.7bp         +6.4%      0.8      -13%            +17                      +35           about -18% = -71
+    5.1bp         +3.2%      0.44     -16.6%          +9                       +18           -22.4% = -89
+  Index instead of QQQ (Dukascopy US Tech 100 1-minute, 2020-Nov 2026, same days, same 0.87bp): +9.9% a year, Sharpe 1.38,
+  2025 was a losing year (-3.3%); QQQ on the same days +12.0%, Sharpe 1.70. Daily correlation 0.94. With 1bp a side more:
+  +5.6%, Sharpe 0.82, 2025 -7.1%.
+  Live result: 10 trades, -27 points, -0.27 pounds. Ten trades prove nothing either way about the edge (one trade's
+  spread is about 150 points; the expected edge is about 16). They DO say something about cost. Implication: the claimed
+  +64-70 pounds a year at 0.02 is the best case; on the measured cost it is about +18 to +35, with a standalone worst
+  fall of 64-89 pounds against 103 to the floor. Size up after the cost is known, not before.
+
+3. THE ACCOUNT'S RULES
+  (a) Pot today = 401.70 (500 - 1.42 withdrawn - 96.88 lost), not 395.38. At 0.02 the 1.5% stop is 421.5 points = 8.43
+      pounds = 2.10% of the pot: over the 2% rule. It must be capped: stop distance = min(1.5% of price, 2% of pot / stake)
+      = 401.7 points (1.43%) today. Effect on the backtest: none. Stop hit before the band/TWAP stop: 2 of 2,375 trades at
+      1.5% and the same 2 at 1.43% (no brake: 13 and 14 of 2,487); return 13.23% against 13.25%. Even 1.0%: 31 hits, 12.9%.
+  (b) day_ok() is called only before a NEW entry (step(), and it then refreshes the whole-account figure including open
+      profit and loss). Nothing closes an open noise position when the day passes -4%: it runs to its band/TWAP check
+      (every 30 minutes), its disaster stop or the close. Backtest at 0.02: worst day -12.3 pounds (-3.1%), 7 days worse
+      than -2% in 11 years, none at -4%; without the brake -22.9 pounds (-5.8%). Up to 5 trades a day, up to 5 losers
+      (once); 3 or more losers on 63 of 2,728 days. Theoretical worst: down just under 4%, then one more full stop = -6.1%
+      (0.01: -5.1%; 0.03: -7.2%), before any loss on the other books that day. The stop on IG is not guaranteed.
+  (c) Daily books' open positions in the live-pot replay 2019-26: median 0.35x the pot, 95th percentile 1.41x, max 4.49x.
+      0.02 needs 1.40x: short of room on 0.1% of days from the daily books alone, 0.6% with coil and score also open
+      (0.03: 0.2% and 3.8%). When short, cap() cuts 0.02 to 0.01 or skips. (Existing oddity: cap() rounds room/price.)
+  (d) Floor: entries stop when the account's trading loss passes 40% of 498.58 = 199.43, i.e. account about 292.8:
+      102.6 pounds (25.9%) below today, not 95. (The intraday book's own floor is 300 on its 433.5: further away.)
+      Noise against daily books 2019-26: daily correlation +0.02, monthly -0.20. Daily replay earns +122 a year, own worst
+      fall -58. Combined worst fall 2019-26: -54 (0.01), -63 (0.02), -72 (0.03) at backtest cost; -55 / -66 / -77 at 5.1bp.
+      Chance of a 95 or 103 pound fall within a year (20-day block bootstrap): under 0.3% at 0.01 and 0.02 on every cost.
+      BUT that rests on the daily replay's profit, and it leaves out coil, score, spike and open-position swings; the
+      real account lost 97 pounds in 7 weeks, none of it visible in this history. If neither book has an edge:
+      5.8% (0.01), 8.8% (0.02), 14.5% (0.03) within a year; 17% / 23% / 31% within two. 0.02 adds about half again to
+      the floor risk in the bad case and nothing measurable in the good case.
+
+4. THE PATCH
+  Inert when noise_x is absent: CONFIRMED (identical stakes at every equity tested, live and demo).
+  Reads config on live (live_limits.C) and NOISE_X on demo: CONFIRMED. A non-numeric value falls back to 1.0.
+  Faults:
+   F1 No ceiling. noise_x = 15 (a typo) gives 0.23 a point; cap() would cut it to 0.07 = 4.9x the account in one trade.
+   F2 It sizes on the INTRADAY BOOK equity (433.5), which daily-book losses never reduce, not the account pot (401.7).
+      0.02 would be held until the intraday book alone falls below 374.7, so at the account floor (293) the stake could
+      still be 0.02 = 1.9x; and 0.03 would arrive at book equity 562 with the account near 530 (1.6x, over the target).
+   F3 The disaster stop is not capped (3a).
+  Stakes at 28,100 as the patch is written (noise_x 1.5): equity 300 -> 0.01; 395 -> 0.02; 433 -> 0.02; 560 -> 0.02;
+   800 -> 0.04; 1,000 -> 0.05.  At 1.0: 0.01, 0.01, 0.01, 0.01, 0.02, 0.03.  At 2.0: 0.02, 0.02, 0.03, 0.03, 0.05, 0.07.
+  Nothing else assumes the minimum stake: close(), sync(), book() and the trade log all use the stored size; book equity
+  takes pounds. Drift pause (engine_record) is a t-test on pounds a trade, so mixed 0.01 and 0.02 trades weight the
+  later ones double: acceptable, but it is one more reason to finish the 30 trades at one size first.
+  Demo: NOISE_X is not set in ig-demo.yml, so the demo stays at 0.01. Demo fills say little about live fills: not a condition.
+  Approval text: config says noise is live "at minimum stake" (DK 30 Nov). When the stake does go up, that line must be
+  rewritten and DK told in plain words; "You decide" (29 Dec) plus the 22 Nov delegation covers size, but he should see it.
+
+5. ALTERNATIVES
+  1.0 (no change; 0.02 arrives by itself near 562 of equity)  APPROVED - the right setting until gate B is met.
+  1.5 (0.02 now)                                              NOT NOW. Extra expected gain 9 to 35 pounds a year; extra
+                                                              worst day about 6 pounds, extra worst fall 23 to 45.
+  2.0 (0.03 from about 420)                                   NOT APPROVED. One stop = 3.15% of the pot, a -4.7% day in the
+                                                              backtest (-8.7% without the brake), standalone worst fall
+                                                              68 pounds at backtest cost and about the whole distance to
+                                                              the floor at measured cost; still 0.02 at equity 300.
+  Worth more than the stake change: find out why exits fill 8-10 points worse than the bar close (and the 18-second
+  orders on 9 Dec). Halving that cost is worth more to this book than doubling its size.
+
+EXACT REPLACEMENT LINES (src/ig_noise_engine.py; tested on a copy in ptest/amended_engine.py, see ptest/t2.py)
+ after "DISASTER = 0.015" add:
+    NOISE_X_MAX = 1.5   # checker527: ceiling on config noise_x; raising it needs a new independent check
+ in open(), replace the line  size = max(mk["min"], int(eq / px * 100) / 100)  (the proposal's 4 lines) with:
+        nx, risk, base = 1.0, 0.02, eq   # doc 527 + checker527: noise_x = target notional as a multiple of equity; absent or 1.0 = exactly as before
+        try:
+            if LIVE:
+                import live_limits as _L
+                nx = float(_L.C.get("noise_x", 1.0))
+                if self.beq is not None and self.beq.pot is not None and "acc" in self.beq.pot.s:
+                    risk = float(_L.intraday_risk(self.beq.pot.pot))
+                    if nx > 1.0: base = min(eq, float(self.beq.pot.pot))   # above the minimum: size from the SMALLER of the intraday book equity and the whole-account pot
+            else: nx = float(os.environ.get("NOISE_X", "1.0"))
+        except Exception: nx, risk, base = 1.0, 0.02, eq
+        nx = min(max(nx, 1.0), NOISE_X_MAX) if nx == nx else 1.0   # never below today's size, never above the checked ceiling (a typo cannot size up)
+        size = max(mk["min"], int(base * nx / px * 100) / 100)
+ in open(), replace the line  stop = px * (1 - side * DISASTER)  with:
+        dist = px * DISASTER
+        if size > mk["min"]: dist = min(dist, risk * base / size)   # above the minimum stake the disaster-stop loss must fit risk_per_trade (2% of the pot)
+        stop = px - side * dist
+ Result at noise_x 1.5, price 28,100, book equity 433.5, pot 401.7: 0.02 a point, stop 401.7 points = 8.03 pounds = 2.00%;
+ back to 0.01 when the smaller of book equity and pot is under 374.7; 0.03 only from 562. With noise_x absent: unchanged.
+ Loss limit (needed for G3; same pattern as ig_coil_engine.py; NOT run by me, written from the coil engine's lines):
+  in __init__, after self.st.setdefault("pos", None):
+        self.loss_limit = 0.0
+        if LIVE: self.loss_limit = float(L.C.get("book_loss_limits_gbp", {}).get("noise", 0) or 0)
+  in step(), directly before  self.open(...):
+            if self.loss_limit and self.beq and sum(float(r[2]) for r in self.beq.s.get("log", []) if str(r[1]).lower() == "noise") <= -self.loss_limit: log("skipped, noise live loss limit reached (DK restarts it)"); return
+  config/live_pot.json: "book_loss_limits_gbp": { ..., "noise": 30 }
+
+LIMITS OF THIS CHECK
+  The fill-cost finding is 9 live trades in a volatile month (t about 2.4): strong enough to stop a size increase, not
+  strong enough to say the edge is gone. The 4 unmatched live trades could not be verified. Dukascopy covers 1,565 of
+  about 1,720 sessions. Daily-book results are booked on the closing day and at the replay's growing pot. I changed
+  nothing outside runs/research/checker527/ and dispatched nothing.
+Files: sim.py (rule), c1/c1b (check 1), c2a-c2d (check 2), c3/c3e (check 3), ptest/ (patch tests), days_*/trades_*.csv.

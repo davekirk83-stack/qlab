@@ -1,0 +1,14 @@
+--- a/src/ig_noise_engine.py
++++ b/src/ig_noise_engine.py
+@@ -131,7 +131,10 @@
+     def open(self, side, info, day):
+         mk = self.eng.mkt[self.name]; px = info["close"]
+         eq = self.beq.eq if self.beq else 500.0
+-        size = max(mk["min"], int(eq / px * 100) / 100)
++        try:
++            import live_limits as _L; nx = float(_L.C.get("noise_x", 1.0)) if LIVE else float(os.environ.get("NOISE_X", "1.0"))   # doc 527: target notional as a multiple of book equity; 1.0 = as before
++        except Exception: nx = 1.0
++        size = max(mk["min"], int(eq * nx / px * 100) / 100)
+         if self.beq: size = self.beq.cap(size, px, self.notional_fn() if self.notional_fn else 0.0, mk["min"])
+         if size <= 0: log("skipped, 5x exposure cap"); return
+         stop = px * (1 - side * DISASTER)
