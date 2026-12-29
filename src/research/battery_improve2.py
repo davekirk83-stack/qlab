@@ -31,7 +31,7 @@ import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, hashlib
 from numba import njit
 exec(open("src/research/crypto_jargon_battery.py").read().split("COINS = (")[0])
-exec("CST = 0.0014\n@njit(cache=True)\ndef sim_all" + open("src/research/battery_improve.py").read().split("def sim_all")[1].split("MAIN = (")[0])
+exec(("CST = 0.0014\n@njit\ndef sim_all" + open("src/research/battery_improve.py").read().split("def sim_all")[1].split("MAIN = (")[0]).replace("@njit(cache=True)", "@njit"))
 MAIN = ("BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT"); UNSEEN = ("ADAUSDT", "AVAXUSDT", "BNBUSDT", "DOGEUSDT", "LINKUSDT", "LTCUSDT"); mid = np.datetime64("2024-01-01")
 def build(sym):
     d = load(sym); P, S = signals(d); O, H, L, C, U, N = (P[k] for k in ("O", "H", "L", "C", "U", "N")); V = d.vol.values; day = U.normalize(); cs, hs, ls, vs = pd.Series(C), pd.Series(H), pd.Series(L), pd.Series(V)
