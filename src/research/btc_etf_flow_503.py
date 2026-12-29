@@ -15,7 +15,9 @@ RULES (fixed now, no tuning):
  PASS (money question): net mean >0 in BOTH halves, n>=40. Evidence question reported separately (t, vs all-days drift).
 """
 import json, numpy as np, pandas as pd
-d = json.load(open('data_etf/etf_flows_tftc.json'))['days']
+import os,sys
+SRC=os.environ.get('ETF_SRC','data_etf/etf_flows_tftc.json')
+d = json.load(open(SRC))['days']
 df = pd.DataFrame(d)[['date','netFlowUsd','btcCloseUsd']].dropna()
 df['date'] = pd.to_datetime(df['date']); df = df.set_index('date')
 f = df.netFlowUsd/1e6; px = df.btcCloseUsd.astype(float)
@@ -39,10 +41,10 @@ def run(name, cond_long, cond_short, hold):
     return t
 def rep(name,t):
     if t.empty: print(name,'no trades'); return
-    h1=t[t.sig<='2025-06-30']; h2=t[t.sig>'2025-06-30']
+    h1=t[t.sig<='2025-06-30']; h2=t[(t.sig>'2025-06-30')&(t.sig<='2026-10-22')]; h3=t[t.sig>'2026-10-22']
     def s(x): return f"n {len(x):3d} gross {x.gross.mean():+7.1f} net {x.net.mean():+7.1f}bp win {100*(x.net>0).mean():3.0f}%" if len(x) else 'n 0'
     tt=t.net.mean()/(t.net.std()/np.sqrt(len(t))) if len(t)>2 else float('nan')
-    print(f"{name}: ALL {s(t)} t {tt:.2f} | H1 {s(h1)} | H2 {s(h2)}")
+    print(f"{name}: ALL {s(t)} t {tt:.2f} | H1 {s(h1)} | H2 {s(h2)} | H3(unseen, after 22 Oct 2026) {s(h3)}")
     for sd_,lab in ((1,'long legs'),(-1,'short legs')):
         x=t[t.side==sd_]
         if len(x): print(f"    {lab}: {s(x)}")
@@ -57,7 +59,7 @@ if __name__=='__main__':
     out['F1']=run('F1',lambda v:v>=1,lambda v:v<=-1,1); rep('F1 follow hold1',out['F1'])
     out['F3']=run('F3',lambda v:v>=1,lambda v:v<=-1,3); rep('F3 follow hold3',out['F3'])
     out['C']=run('C',lambda v:v<=-2,lambda v:False,3); rep('C capitulation long hold3',out['C'])
-    for k,v in out.items(): v.to_csv(f'runs/research/etf513/{k}.csv',index=False)
+    for k,v in out.items(): v.to_csv(f'runs/research/etf513/{k}'+os.environ.get('ETF_TAG','')+'.csv',index=False)
     # descriptive: same-day (T-1 mark -> T mark) return vs flow, and next-day return vs flow, correlation
     r_same=px.pct_change(); r_next=px.pct_change().shift(-1)
     print('corr flow vs same-day ret',round(f.corr(r_same),3),' vs next-day ret',round(f.corr(r_next),3),' vs day+2',round(f.corr(px.pct_change().shift(-2)),3))
