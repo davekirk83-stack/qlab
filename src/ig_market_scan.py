@@ -7,7 +7,8 @@ Output runs/ig_scan/quotes_<date>.csv (ts, term, epic, name, type, expiry, statu
 import os, sys, csv, json, time, datetime as dt
 OUT = "runs/ig_scan"; os.makedirs(OUT, exist_ok=True)
 assert os.environ.get("IG_MODE") == "demo", "demo only"
-TERMS = ["AUD/CAD", "NZD/CAD", "AUD/NZD", "EUR/CHF", "EUR/GBP", "EUR/USD", "GBP/USD", "USD/JPY", "AUD/USD", "USD/CAD", "USD/CHF", "NZD/USD", "USD/NOK", "USD/SEK", "USD/MXN", "USD/ZAR", "USD/TRY",
+TERMS = ["AUD/CAD", "NZD/CAD", "AUD/NZD", "EUR/CHF", "EUR/GBP", "EUR/USD", "GBP/USD", "USD/JPY", "AUD/USD", "USD/CAD", "USD/CHF", "NZD/USD", "USD/NOK", "USD/SEK", "USD/MXN", "USD/ZAR", "USD/TRY", "EUR/TRY", "USD/HUF", "EUR/HUF", "USD/PLN", "EUR/PLN", "USD/CZK", "EUR/CZK", "USD/SGD", "USD/CNH", "USD/INR", "USD/BRL", "USD/ILS", "USD/THB", "USD/KRW", "USD/IDR", "USD/CLP", "USD/COP", "GBP/ZAR", "MXN/JPY", "ZAR/JPY", "EUR/NOK", "EUR/SEK",   # doc 510: which high-yield pairs IG quotes
+        
          "Spot Gold", "Spot Silver", "Platinum", "Palladium", "Copper", "Aluminium", "Oil - US Crude", "Oil - Brent Crude", "Natural Gas", "Heating Oil", "Gasoline", "London Gas Oil",
          "Corn", "Wheat", "Soybean", "Soyabean Oil", "Soyabean Meal", "Oats", "Rough Rice", "Coffee", "Cocoa", "Sugar", "Cotton", "Orange Juice", "Lumber", "Live Cattle", "Lean Hogs", "Feeder Cattle", "Milk", "Carbon Emissions"]
 def connect():
