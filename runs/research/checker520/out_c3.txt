@@ -1,0 +1,197 @@
+
+==============================================================================================================
+UPPER HALF OF A LIVE RANGE (nine unseen coins)
+==============================================================================================================
+
+(a) FILL tag: n  422 | flagged -0.112 (total  -47.5) rest +0.074 | diff -0.187 t(week clusters) -1.55
+    week block bootstrap (292 weeks): 95% interval of diff -0.419 to +0.044; share of draws with diff >= 0: 5.9%
+    plain Welch t (campaigns treated as independent): -1.66
+    INSIDE the same week (week fixed effects: flagged v other coins' campaigns that week): diff -0.383 t -3.37
+    halves: first  n  173 | flagged +0.065 (total  +11.3) rest +0.158 | diff -0.093 t(week clusters) -0.56
+            second n  249 | flagged -0.236 (total  -58.8) rest -0.014 | diff -0.222 t(week clusters) -1.34
+    won 73% v 79%; median +0.500 v +0.500; stopped-out share (r < -3) 13.0% v 12.3%; without the 5 worst and 5 best flagged: -0.066
+(b) leave one coin out:
+    without ETH   n  394 | flagged -0.111 (total  -43.9) rest +0.056 | diff -0.167 t(week clusters) -1.32
+    without SOL   n  389 | flagged -0.147 (total  -57.1) rest +0.095 | diff -0.242 t(week clusters) -1.86
+    without XRP   n  378 | flagged -0.138 (total  -52.2) rest +0.080 | diff -0.218 t(week clusters) -1.65
+    without BNB   n  334 | flagged -0.130 (total  -43.5) rest +0.083 | diff -0.213 t(week clusters) -1.52
+    without DOGE  n  388 | flagged -0.146 (total  -56.8) rest +0.085 | diff -0.232 t(week clusters) -1.88
+    without ADA   n  369 | flagged -0.102 (total  -37.7) rest +0.070 | diff -0.172 t(week clusters) -1.50
+    without LINK  n  371 | flagged -0.127 (total  -47.2) rest +0.063 | diff -0.190 t(week clusters) -1.54
+    without AVAX  n  369 | flagged -0.023 (total   -8.6) rest +0.080 | diff -0.103 t(week clusters) -0.84
+    without LTC   n  384 | flagged -0.085 (total  -32.7) rest +0.057 | diff -0.143 t(week clusters) -1.09
+    without AVAX+LTC n  331 | flagged +0.018 (total   +6.1) rest +0.061 | diff -0.043 t(week clusters) -0.32
+    per coin: ETH -0.13 v +0.23 | SOL +0.29 v -0.07 | XRP +0.11 v +0.02 | BNB -0.04 v -0.03 | DOGE +0.27 v -0.01 | ADA -0.18 v +0.11 | LINK -0.01 v +0.15 | AVAX -0.73 v +0.03 | LTC -0.39 v +0.22
+(c) by year (flagged n, mean | rest mean | total flagged):
+    2021  n  82 +0.336 | rest +0.237 | total  +27.6 | coins worse 3
+    2022  n  26 -1.171 | rest +0.034 | total  -30.5 | coins worse 7
+    2023  n  68 +0.274 | rest +0.241 | total  +18.6 | coins worse 3
+    2024  n 119 -0.079 | rest +0.022 | total   -9.5 | coins worse 5
+    2025  n 104 -0.363 | rest +0.030 | total  -37.7 | coins worse 5
+    2026  n  23 -0.698 | rest -0.137 | total  -16.1 | coins worse 5
+
+(a) PLACEMENT tag: n  406 | flagged -0.122 (total  -49.3) rest +0.075 | diff -0.196 t(week clusters) -1.56
+    week block bootstrap (292 weeks): 95% interval of diff -0.440 to +0.043; share of draws with diff >= 0: 5.8%
+    plain Welch t (campaigns treated as independent): -1.70
+    INSIDE the same week (week fixed effects: flagged v other coins' campaigns that week): diff -0.398 t -3.39
+    halves: first  n  168 | flagged +0.058 (total   +9.8) rest +0.159 | diff -0.101 t(week clusters) -0.59
+            second n  238 | flagged -0.248 (total  -59.1) rest -0.014 | diff -0.235 t(week clusters) -1.34
+    won 73% v 79%; median +0.500 v +0.500; stopped-out share (r < -3) 13.5% v 12.3%; without the 5 worst and 5 best flagged: -0.073
+(b) leave one coin out:
+    without ETH   n  379 | flagged -0.119 (total  -45.3) rest +0.056 | diff -0.176 t(week clusters) -1.33
+    without SOL   n  377 | flagged -0.154 (total  -58.0) rest +0.095 | diff -0.249 t(week clusters) -1.85
+    without XRP   n  363 | flagged -0.141 (total  -51.3) rest +0.079 | diff -0.221 t(week clusters) -1.61
+    without BNB   n  319 | flagged -0.151 (total  -48.2) rest +0.084 | diff -0.235 t(week clusters) -1.59
+    without DOGE  n  372 | flagged -0.158 (total  -58.7) rest +0.086 | diff -0.243 t(week clusters) -1.90
+    without ADA   n  355 | flagged -0.106 (total  -37.7) rest +0.070 | diff -0.176 t(week clusters) -1.48
+    without LINK  n  357 | flagged -0.128 (total  -45.8) rest +0.062 | diff -0.191 t(week clusters) -1.48
+    without AVAX  n  356 | flagged -0.044 (total  -15.6) rest +0.082 | diff -0.126 t(week clusters) -1.00
+    without LTC   n  370 | flagged -0.092 (total  -34.1) rest +0.058 | diff -0.150 t(week clusters) -1.11
+    without AVAX+LTC n  320 | flagged -0.001 (total   -0.4) rest +0.064 | diff -0.065 t(week clusters) -0.48
+    per coin: ETH -0.15 v +0.23 | SOL +0.30 v -0.06 | XRP +0.05 v +0.03 | BNB -0.01 v -0.04 | DOGE +0.27 v -0.01 | ADA -0.23 v +0.11 | LINK -0.07 v +0.16 | AVAX -0.67 v +0.02 | LTC -0.42 v +0.22
+(c) by year (flagged n, mean | rest mean | total flagged):
+    2021  n  82 +0.336 | rest +0.237 | total  +27.6 | coins worse 3
+    2022  n  25 -1.111 | rest +0.028 | total  -27.8 | coins worse 7
+    2023  n  64 +0.225 | rest +0.249 | total  +14.4 | coins worse 4
+    2024  n 111 -0.073 | rest +0.019 | total   -8.1 | coins worse 5
+    2025  n 102 -0.401 | rest +0.036 | total  -40.9 | coins worse 5
+    2026  n  22 -0.665 | rest -0.141 | total  -14.6 | coins worse 4
+
+(d) PLACEBO, placement tag. Actual diff -0.196, flagged total -49.3 (406 campaigns)
+    slid 30-300 days (each coin its own offset), 500 draws: placebo diff mean -0.040 sd 0.104, flagged n mean 419; placebo as low as actual 5.8%, as high 94.2%
+    slid 30-300 days (same offset for all coins), 500 draws: placebo diff mean -0.038 sd 0.114, flagged n mean 421; placebo as low as actual 8.2%, as high 91.8%
+    tagged by ANOTHER market's state at the same slot (own first-rung position is replaced by that market's):
+      by BTC's state:   n  475 | flagged -0.241 (total -114.5) rest +0.100 | diff -0.342 t(week clusters) -1.66
+      by each of the 8 other alts (72 pairs pooled): flagged -0.017 rest +0.058 diff -0.076
+      by HOW MANY of the other 8 alts are in the zone at that slot: 0 n1673 +0.107 | 1 n710 -0.001 | 2-3 n659 -0.004 | 4+ n155 -0.111
+      2x2 own tag v BTC tag: own Y BTC Y: n127 -0.185 | own Y BTC N: n279 -0.092 | own N BTC Y: n348 -0.261 | own N BTC N: n2443 +0.123
+      regression r ~ own + BTC's + share of other alts in zone: own -0.139 (t -1.23), BTC -0.324 (t -1.42), others +0.033 (t +0.08)
+
+(e) 4-hour grid offset and (f) scanner v1
+    +0h     fill  n  422 | flagged -0.112 (total  -47.5) rest +0.074 | diff -0.187 t(week clusters) -1.55 | halves diff -0.093/-0.222 | coins lower 6/9 | BTC: -0.127 (n 51) v +0.433
+    +0h     place n  406 | flagged -0.122 (total  -49.3) rest +0.075 | diff -0.196 t(week clusters) -1.56 | halves diff -0.101/-0.235 | coins lower 5/9 | BTC: -0.127 (n 51) v +0.433
+    +1h     fill  n  400 | flagged -0.050 (total  -19.9) rest +0.064 | diff -0.114 t(week clusters) -0.96 | halves diff +0.006/-0.178 | coins lower 5/9 | BTC: -0.069 (n 48) v +0.413
+    +1h     place n  387 | flagged -0.045 (total  -17.3) rest +0.063 | diff -0.107 t(week clusters) -0.90 | halves diff +0.026/-0.190 | coins lower 7/9 | BTC: -0.069 (n 48) v +0.413
+    +2h     fill  n  386 | flagged -0.031 (total  -11.9) rest +0.061 | diff -0.092 t(week clusters) -0.80 | halves diff -0.118/-0.041 | coins lower 5/9 | BTC: -0.060 (n 44) v +0.403
+    +2h     place n  368 | flagged -0.042 (total  -15.4) rest +0.062 | diff -0.103 t(week clusters) -0.86 | halves diff -0.104/-0.073 | coins lower 5/9 | BTC: -0.031 (n 44) v +0.398
+    +3h     fill  n  388 | flagged -0.100 (total  -38.7) rest +0.070 | diff -0.170 t(week clusters) -1.39 | halves diff -0.154/-0.158 | coins lower 5/9 | BTC: +0.024 (n 50) v +0.397
+    +3h     place n  371 | flagged -0.103 (total  -38.2) rest +0.070 | diff -0.173 t(week clusters) -1.35 | halves diff -0.163/-0.158 | coins lower 6/9 | BTC: +0.024 (n 50) v +0.397
+    v1 +0h  fill  n  565 | flagged +0.047 (total  +26.6) rest +0.050 | diff -0.003 t(week clusters) -0.03 | halves diff +0.059/-0.070 | coins lower 6/9 | BTC: +0.060 (n 66) v +0.414
+    v1 +0h  place n  552 | flagged +0.044 (total  +24.5) rest +0.051 | diff -0.007 t(week clusters) -0.06 | halves diff +0.050/-0.068 | coins lower 6/9 | BTC: +0.057 (n 67) v +0.417
+    all four grids agree (placement): n  291 | flagged +0.006 (total   +1.6) rest +0.054 | diff -0.049 t(week clusters) -0.36
+    any of the four grids:            n  475 | flagged -0.097 (total  -46.3) rest +0.075 | diff -0.173 t(week clusters) -1.50
+    none of the four: n 2722 mean +0.075
+
+(e2) sensitivity to the cut (range live and position >= cut; rest = everything else)
+    cut 0.3 fill  n  732 | flagged -0.033 (total  -23.9) rest +0.074 | diff -0.107 t(week clusters) -1.13 | halves diff -0.082/-0.106 | coins lower 6/9
+    cut 0.3 place n  705 | flagged -0.019 (total  -13.6) rest +0.069 | diff -0.088 t(week clusters) -0.93 | halves diff -0.036/-0.111 | coins lower 6/9
+    cut 0.4 fill  n  582 | flagged -0.055 (total  -32.1) rest +0.073 | diff -0.128 t(week clusters) -1.15 | halves diff -0.040/-0.167 | coins lower 7/9
+    cut 0.4 place n  561 | flagged -0.052 (total  -28.9) rest +0.071 | diff -0.123 t(week clusters) -1.07 | halves diff -0.013/-0.180 | coins lower 6/9
+    cut 0.5 fill  n  422 | flagged -0.112 (total  -47.5) rest +0.074 | diff -0.187 t(week clusters) -1.55 | halves diff -0.093/-0.222 | coins lower 6/9
+    cut 0.5 place n  406 | flagged -0.122 (total  -49.3) rest +0.075 | diff -0.196 t(week clusters) -1.56 | halves diff -0.101/-0.235 | coins lower 5/9
+    cut 0.6 fill  n  276 | flagged -0.087 (total  -23.9) rest +0.063 | diff -0.149 t(week clusters) -1.07 | halves diff +0.018/-0.201 | coins lower 6/9
+    cut 0.6 place n  269 | flagged -0.107 (total  -28.8) rest +0.064 | diff -0.171 t(week clusters) -1.18 | halves diff -0.006/-0.223 | coins lower 6/9
+    cut 0.7 fill  n  173 | flagged -0.023 (total   -4.0) rest +0.054 | diff -0.077 t(week clusters) -0.47 | halves diff +0.176/-0.140 | coins lower 4/9
+    cut 0.7 place n  171 | flagged -0.031 (total   -5.2) rest +0.054 | diff -0.085 t(week clusters) -0.49 | halves diff +0.176/-0.155 | coins lower 4/9
+    cut 0.8 fill  n   86 | flagged +0.059 (total   +5.1) rest +0.049 | diff +0.009 t(week clusters) +0.04 | halves diff +0.373/-0.105 | coins lower 4/9
+    cut 0.8 place n   87 | flagged +0.032 (total   +2.8) rest +0.050 | diff -0.018 t(week clusters) -0.07 | halves diff +0.373/-0.142 | coins lower 4/9
+    by position band, placement tag (range live): (-9.0, 0.0] n216 -0.136 | (0.0, 0.2] n329 -0.084 | (0.2, 0.35] n255 +0.197 | (0.35, 0.5] n231 -0.022 | (0.5, 0.65] n188 -0.234 | (0.65, 0.8] n131 -0.062 | (0.8, 9.0] n87 +0.032
+    ANY range live v none (placement): n 1437 | flagged -0.043 (total  -61.4) rest +0.125 | diff -0.168 t(week clusters) -2.00
+
+==============================================================================================================
+CHECK 6: NO RANGE LIVE, LAST RANGE BROKE UP UNDER 10 DAYS AGO (nine unseen coins)
+==============================================================================================================
+
+(a) FILL tag: n  361 | flagged +0.330 (total +119.0) rest +0.014 | diff +0.315 t(week clusters) +2.50
+    week block bootstrap (292 weeks): 95% interval of diff +0.071 to +0.545; share of draws with diff >= 0: 99.4%
+    plain Welch t (campaigns treated as independent): +3.10
+    INSIDE the same week (week fixed effects: flagged v other coins' campaigns that week): diff +0.133 t +1.17
+    halves: first  n  182 | flagged +0.457 (total  +83.2) rest +0.109 | diff +0.349 t(week clusters) +1.92
+            second n  179 | flagged +0.200 (total  +35.7) rest -0.080 | diff +0.280 t(week clusters) +1.56
+    won 82% v 77%; median +0.500 v +0.500; stopped-out share (r < -3) 7.8% v 13.0%; without the 5 worst and 5 best flagged: +0.387
+(b) leave one coin out:
+    without ETH   n  320 | flagged +0.294 (total  +94.0) rest +0.000 | diff +0.293 t(week clusters) +2.12
+    without SOL   n  307 | flagged +0.357 (total +109.5) rest +0.025 | diff +0.331 t(week clusters) +2.48
+    without XRP   n  336 | flagged +0.330 (total +110.8) rest +0.015 | diff +0.315 t(week clusters) +2.44
+    without BNB   n  310 | flagged +0.371 (total +115.0) rest +0.021 | diff +0.350 t(week clusters) +2.55
+    without DOGE  n  319 | flagged +0.333 (total +106.2) rest +0.018 | diff +0.315 t(week clusters) +2.39
+    without ADA   n  341 | flagged +0.297 (total +101.4) rest +0.013 | diff +0.284 t(week clusters) +2.28
+    without LINK  n  324 | flagged +0.297 (total  +96.2) rest +0.004 | diff +0.293 t(week clusters) +2.16
+    without AVAX  n  306 | flagged +0.381 (total +116.6) rest +0.028 | diff +0.353 t(week clusters) +2.99
+    without LTC   n  325 | flagged +0.313 (total +101.8) rest +0.003 | diff +0.310 t(week clusters) +2.41
+    without AVAX+LTC n  270 | flagged +0.368 (total  +99.4) rest +0.017 | diff +0.351 t(week clusters) +2.91
+    per coin: ETH +0.61 v +0.14 | SOL +0.17 v -0.07 | XRP +0.33 v +0.01 | BNB +0.08 v -0.05 | DOGE +0.30 v -0.02 | ADA +0.88 v +0.02 | LINK +0.61 v +0.08 | AVAX +0.04 v -0.09 | LTC +0.48 v +0.11
+(c) by year (flagged n, mean | rest mean | total flagged):
+    2021  n  81 +0.576 | rest +0.197 | total  +46.7 | coins worse 1
+    2022  n  31 +0.706 | rest -0.064 | total  +21.9 | coins worse 1
+    2023  n  73 +0.244 | rest +0.246 | total  +17.8 | coins worse 4
+    2024  n  81 +0.034 | rest -0.004 | total   +2.7 | coins worse 5
+    2025  n  52 +0.151 | rest -0.052 | total   +7.9 | coins worse 2
+    2026  n  43 +0.513 | rest -0.254 | total  +22.0 | coins worse 1
+
+(a) PLACEMENT tag: n  385 | flagged +0.260 (total +100.1) rest +0.021 | diff +0.239 t(week clusters) +1.86
+    week block bootstrap (292 weeks): 95% interval of diff -0.012 to +0.474; share of draws with diff >= 0: 96.9%
+    plain Welch t (campaigns treated as independent): +2.37
+    INSIDE the same week (week fixed effects: flagged v other coins' campaigns that week): diff +0.039 t +0.34
+    halves: first  n  196 | flagged +0.443 (total  +86.7) rest +0.107 | diff +0.335 t(week clusters) +1.94
+            second n  189 | flagged +0.071 (total  +13.3) rest -0.065 | diff +0.135 t(week clusters) +0.71
+    won 80% v 78%; median +0.500 v +0.500; stopped-out share (r < -3) 8.1% v 13.0%; without the 5 worst and 5 best flagged: +0.315
+(b) leave one coin out:
+    without ETH   n  341 | flagged +0.224 (total  +76.3) rest +0.007 | diff +0.216 t(week clusters) +1.53
+    without SOL   n  326 | flagged +0.270 (total  +87.9) rest +0.034 | diff +0.235 t(week clusters) +1.73
+    without XRP   n  357 | flagged +0.282 (total +100.8) rest +0.019 | diff +0.263 t(week clusters) +2.04
+    without BNB   n  330 | flagged +0.294 (total  +97.2) rest +0.028 | diff +0.267 t(week clusters) +1.89
+    without DOGE  n  341 | flagged +0.269 (total  +91.6) rest +0.024 | diff +0.244 t(week clusters) +1.89
+    without ADA   n  364 | flagged +0.233 (total  +84.8) rest +0.020 | diff +0.213 t(week clusters) +1.66
+    without LINK  n  347 | flagged +0.222 (total  +77.1) rest +0.012 | diff +0.210 t(week clusters) +1.52
+    without AVAX  n  326 | flagged +0.317 (total +103.4) rest +0.033 | diff +0.284 t(week clusters) +2.28
+    without LTC   n  348 | flagged +0.235 (total  +81.7) rest +0.011 | diff +0.224 t(week clusters) +1.68
+    without AVAX+LTC n  289 | flagged +0.294 (total  +85.0) rest +0.024 | diff +0.271 t(week clusters) +2.07
+    per coin: ETH +0.54 v +0.15 | SOL +0.21 v -0.08 | XRP -0.02 v +0.04 | BNB +0.05 v -0.05 | DOGE +0.19 v -0.01 | ADA +0.73 v +0.03 | LINK +0.61 v +0.08 | AVAX -0.06 v -0.07 | LTC +0.50 v +0.11
+(c) by year (flagged n, mean | rest mean | total flagged):
+    2021  n  82 +0.549 | rest +0.201 | total  +45.0 | coins worse 2
+    2022  n  33 +0.738 | rest -0.069 | total  +24.3 | coins worse 1
+    2023  n  84 +0.244 | rest +0.246 | total  +20.5 | coins worse 3
+    2024  n  84 -0.052 | rest +0.010 | total   -4.3 | coins worse 6
+    2025  n  57 -0.149 | rest -0.024 | total   -8.5 | coins worse 4
+    2026  n  45 +0.512 | rest -0.259 | total  +23.0 | coins worse 1
+
+(d) PLACEBO, placement tag. Actual diff +0.239, flagged total +100.1 (385 campaigns)
+    slid 30-300 days (each coin its own offset), 500 draws: placebo diff mean -0.015 sd 0.108, flagged n mean 385; placebo as low as actual 99.0%, as high 1.0%
+    slid 30-300 days (same offset for all coins), 500 draws: placebo diff mean -0.017 sd 0.132, flagged n mean 387; placebo as low as actual 98.0%, as high 2.0%
+    tagged by ANOTHER market's state at the same slot (own first-rung position is replaced by that market's):
+      by BTC's state:   n  350 | flagged +0.118 (total  +41.4) rest +0.041 | diff +0.077 t(week clusters) +0.42
+      by each of the 8 other alts (72 pairs pooled): flagged +0.204 rest +0.030 diff +0.174
+      by HOW MANY of the other 8 alts are in the zone at that slot: 0 n1847 -0.033 | 1 n637 +0.071 | 2-3 n483 +0.276 | 4+ n230 +0.184
+      2x2 own tag v BTC tag: own Y BTC Y: n104 +0.161 | own Y BTC N: n281 +0.297 | own N BTC Y: n246 +0.100 | own N BTC N: n2566 +0.013
+      regression r ~ own + BTC's + share of other alts in zone: own +0.150 (t +1.38), BTC -0.067 (t -0.36), others +0.508 (t +1.71)
+
+(e) 4-hour grid offset and (f) scanner v1
+    +0h     fill  n  361 | flagged +0.330 (total +119.0) rest +0.014 | diff +0.315 t(week clusters) +2.50 | halves diff +0.349/+0.280 | coins lower 0/9 | BTC: +0.283 (n 46) v +0.339
+    +0h     place n  385 | flagged +0.260 (total +100.1) rest +0.021 | diff +0.239 t(week clusters) +1.86 | halves diff +0.335/+0.135 | coins lower 1/9 | BTC: +0.278 (n 45) v +0.340
+    +1h     fill  n  368 | flagged +0.282 (total +103.7) rest +0.020 | diff +0.262 t(week clusters) +2.09 | halves diff +0.373/+0.149 | coins lower 1/9 | BTC: +0.242 (n 43) v +0.346
+    +1h     place n  382 | flagged +0.242 (total  +92.5) rest +0.024 | diff +0.218 t(week clusters) +1.72 | halves diff +0.356/+0.078 | coins lower 2/9 | BTC: +0.181 (n 41) v +0.356
+    +2h     fill  n  365 | flagged +0.297 (total +108.2) rest +0.018 | diff +0.279 t(week clusters) +2.02 | halves diff +0.405/+0.136 | coins lower 0/9 | BTC: +0.265 (n 44) v +0.342
+    +2h     place n  390 | flagged +0.238 (total  +93.0) rest +0.024 | diff +0.215 t(week clusters) +1.60 | halves diff +0.397/+0.016 | coins lower 1/9 | BTC: +0.183 (n 43) v +0.357
+    +3h     fill  n  362 | flagged +0.298 (total +107.7) rest +0.018 | diff +0.280 t(week clusters) +2.25 | halves diff +0.364/+0.203 | coins lower 0/9 | BTC: +0.218 (n 45) v +0.351
+    +3h     place n  383 | flagged +0.215 (total  +82.3) rest +0.027 | diff +0.188 t(week clusters) +1.48 | halves diff +0.344/+0.045 | coins lower 2/9 | BTC: +0.167 (n 44) v +0.360
+    v1 +0h  fill  n  293 | flagged +0.217 (total  +63.7) rest +0.033 | diff +0.185 t(week clusters) +1.10 | halves diff +0.253/+0.122 | coins lower 3/9 | BTC: +0.287 (n 45) v +0.338
+    v1 +0h  place n  306 | flagged +0.197 (total  +60.1) rest +0.034 | diff +0.162 t(week clusters) +0.99 | halves diff +0.230/+0.097 | coins lower 4/9 | BTC: +0.263 (n 46) v +0.343
+    all four grids agree (placement): n  326 | flagged +0.228 (total  +74.4) rest +0.029 | diff +0.199 t(week clusters) +1.44
+    any of the four grids:            n  456 | flagged +0.248 (total +113.3) rest +0.017 | diff +0.232 t(week clusters) +1.89
+    none of the four: n 2741 mean +0.017
+
+(6e) window since the up-break (placement tag), days:
+      0-3    after UP-break n  112 +0.382 (halves +0.636/+0.110) || after DOWN-break n  143 +0.090
+      3-6    after UP-break n  113 +0.138 (halves +0.163/+0.121) || after DOWN-break n  157 -0.043
+      6-10   after UP-break n  160 +0.260 (halves +0.460/-0.010) || after DOWN-break n  171 +0.307
+     10-15   after UP-break n  140 +0.014 (halves -0.101/+0.150) || after DOWN-break n  154 -0.183
+     15-25   after UP-break n  194 +0.187 (halves +0.177/+0.198) || after DOWN-break n  156 +0.174
+     25-60   after UP-break n  174 +0.082 (halves +0.488/-0.199) || after DOWN-break n   81 +0.067
+     60-9999 after UP-break n    1 +1.938 (halves +1.938/+nan) || after DOWN-break n    2 -0.107
+    up-break under  5 days: n  189 | flagged +0.310 (total  +58.5) rest +0.033 | diff +0.276 t(week clusters) +1.73
+    up-break under 10 days: n  385 | flagged +0.260 (total +100.1) rest +0.021 | diff +0.239 t(week clusters) +1.86
+    up-break under 15 days: n  525 | flagged +0.194 (total +102.0) rest +0.021 | diff +0.173 t(week clusters) +1.60
+    up-break under 20 days: n  638 | flagged +0.166 (total +106.1) rest +0.021 | diff +0.146 t(week clusters) +1.42
+    ANY break under 10 days (up or down): n  856 | flagged +0.185 (total +158.7) rest +0.000 | diff +0.185 t(week clusters) +2.23
+    BTC (found-on coin), placement: below the low n14 +0.296 | bottom fifth n25 +0.983 | lower middle n28 +0.538 | upper half n51 -0.127 | broke DOWN <10d ago n29 +0.153 | broke down longer ago n31 +0.457 | broke UP <10d ago n45 +0.278 | broke up longer ago n54 +0.424

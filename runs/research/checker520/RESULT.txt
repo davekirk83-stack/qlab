@@ -1,0 +1,133 @@
+CHECKER 520 - DK v2 longs: "skip campaigns whose first rung sits in the upper half of a live 4-hour range" (docs 519, 520).  29 Dec 2026.
+Own loader, own campaign simulation, own tagging; only structure_scanner.walk borrowed; the book's engine used for the baseline only.
+Scripts c1-c6 and raw outputs out_c1..out_c6.txt are in this folder (run c1 first: it rebuilds the working cache, which has been deleted).
+r = % of one ladder's budget per campaign. "t" = t-value with campaigns grouped by calendar week (292 weeks), unless stated.
+
+VERDICTS
+1. Reproduction                     CONFIRMED      All 3,474 campaigns identical to the book's engine (to 1e-15) and all zone tags identical to the owner's file.
+2. Look-ahead                       Scanner CLEAN (CONFIRMED). The RULE as registered is not usable: the tag is read at the first fill, the book decides at placement.
+                                                   Re-tagged at placement the pooled numbers hold (406 at -0.122 v +0.075) but registered mark 3 FAILS: 5 of 9 coins, not 6.
+3. Is it real                       WEAK           Not significant (diff -0.196, t -1.56; placebo as good 6-8%). AVAX + LTC are all of it. Depends on the 4-hour grid
+                                                   (-0.20, -0.11, -0.10, -0.17). Nothing with scanner v1. No dose-response. One real point in its favour: inside the same week it holds.
+4. Proxy for something simpler      NOT A PROXY, but BEATEN by simpler measures. Low 24-hour volatility / a slow drift into the bid loses twice as much, in both halves.
+                                                   BTC's own range position does better than the coin's own on the alts.
+5. Effect on the book as traded     WEAK           BTC+ETH: +155.7 -> +162.1 inside the simulation (deleting rows says +166.2); worst fall unchanged (-22.2).
+                                                   BTC alone gets WORSE (+91.3 -> +90.2). All ten: +250 -> +283 on the owner's grid, +245 to +262 on the other three.
+6. Dips after a recent up-break     WEAK, but the better of the two statements on the alts. +0.260 v +0.021 at placement (t +1.86; placebo 1-2%; 8 of 9 coins;
+                                                   every leave-one-out). Fades in 2024-25, is a market-phase effect not the coin's own, and is NOT true on BTC.
+7. Recommendation                   (b) MONITOR MODE ONLY. Log the tag, change nothing. Owner's reading: fair on the letter, too generous on substance.
+
+1. REPRODUCTION (out_c1.txt)
+   BTC 277, ETH 322, SOL 389, XRP 324, BNB 302, DOGE 354, ADA 389, LINK 398, AVAX 392, LTC 327. My simulation v the engine: same starts, first fills,
+   rungs filled; largest difference in r 0.0. My tags v the owner's file: 0 mismatches in 3,474.
+   BTC upper half 51 at -0.127 v 226 at +0.433. Nine unseen: 422 at -0.112 (total -47.5) v 2,775 at +0.074 (+206.5); halves +0.065 v +0.158 and -0.236 v -0.014;
+   6 of 9 coins. Zone table as the owner's. All exact.
+   Small print: "upper half" also takes a first rung ABOVE the range top (4 campaigns, +0.69 each). Immaterial.
+
+2. LOOK-AHEAD (out_c2.txt)
+   Scanner: 389 campaigns (121 of them within 8 hours of a range being detected or broken), data cut at the tag time, part-built 4-hour bar dropped,
+   scanner re-run from scratch, for both the fill time and the placement time: 778 tags, 0 mismatches. The range state uses nothing from after the tag.
+   The rule: the first fill comes a median 5.8 hours after placement (a tenth take over 31 hours). The book cannot know the fill-time tag when it places.
+   Tagged at placement (07:00 or 13:00 UTC, first rung price known, last completed 4-hour bar):
+     upper half 406 (all 406 are also upper half at the fill; 16 more only become upper half after placement, and those made +0.12 each)
+     406 at -0.122 (total -49.3) v 2,791 at +0.075. First half +0.058 v +0.159, second half -0.248 v -0.014. Marks 1 and 2 still met.
+     Coins with upper half below their own rest: 5 of 9 (ETH ADA LINK AVAX LTC). BNB flips (-0.013 v -0.038). MARK 3 IS NOT MET.
+   A range that is live at placement has ended before the fill in 15 of 1,437 cases (1%); a new range appears between placement and fill in 51. Minor.
+
+3. IS IT REAL (out_c3.txt, out_c3b.txt, out_c6.txt) - nine unseen coins, placement tag unless stated
+   (a) Upper half minus rest -0.196, t -1.56 (fill tag -0.187, t -1.55). Week bootstrap 95% interval -0.44 to +0.04. Treating campaigns as independent: t -1.70.
+       The flagged campaigns' own mean, -0.122, is not distinguishable from zero (standard error 0.13). Win rate 73% v 79%; stop-outs 13.5% v 12.3%.
+       First half diff -0.10 (t -0.6), second half -0.24 (t -1.3). On BTC itself: diff -0.56, t -2.6 on 51 campaigns.
+   (b) Leave one coin out: diff between -0.13 and -0.25 each time, but without AVAX -0.126 (t -1.0), without LTC -0.150,
+       WITHOUT AVAX AND LTC: flagged -0.001 v rest +0.064 (t -0.5). Seven coins show nothing; two carry it.
+   (c) By year, flagged v rest: 2021 +0.34 v +0.24 | 2022 -1.11 v +0.03 (25 campaigns) | 2023 +0.23 v +0.25 | 2024 -0.07 v +0.02 | 2025 -0.40 v +0.04 | 2026 -0.67 v -0.14.
+       Worse in 4 of 6 years, level in one, better in one. 2022 and 2025 together are -69; the other four years net +19.
+   (d) Placebo. Each coin's range state slid 30-300 days, 500 draws: a slide does as well as the real tag 5.8% of the time (same slide for all coins: 8.2%).
+       Own structure or market timing? Both, and the market part is at least as big:
+         own upper half, BTC not        279 at -0.092          own not, BTC in ITS upper half   348 at -0.261
+         both                           127 at -0.185          neither                        2,443 at +0.123
+       Alts tagged ONLY by BTC's position in BTC's range: 475 at -0.241 v +0.100 (t -1.66; slide placebo 1.0%; both halves; lower in 9 of 9 coins;
+       -0.26 to -0.34 on all four grids). Tagged by another alt's state: -0.076. So the BTC finding does carry to the alts, but mostly through BTC's
+       own state, not through each coin's.
+       In the tag's favour: against other campaigns in the SAME WEEK, upper-half campaigns are -0.40 worse (t -3.4); this holds leaving out any coin
+       (t -2.8 to -3.6), in both halves, on all four grids and with scanner v1 (t -2.4). Same day: -0.14 (t -1.0). Five weeks carry 42% of it.
+       So within a given week the first dip from high in a range does worse than the later, lower ones. That is real information, but it is not what was registered,
+       and it does not make the flagged campaigns clear losers (they happen in better-than-average weeks).
+   (e) The cut: 0.4 -0.12 | 0.5 -0.20 | 0.6 -0.17 | 0.7 -0.09 | 0.8 -0.02. By band: 0.35-0.5 -0.02, 0.5-0.65 -0.23, 0.65-0.8 -0.06, above 0.8 +0.03.
+       Higher in the range is NOT worse: the loss sits just above the middle. 0.5 is the best cut tried.
+       The 4-hour grid (bars starting 00:00 UTC is a default, not a fact):
+         grid   flagged n   flagged   rest     diff     t      coins lower   BTC upper half
+         +0h      406       -0.122   +0.075   -0.196  -1.56      5 of 9        -0.127
+         +1h      387       -0.045   +0.063   -0.107  -0.90      7 of 9        -0.069
+         +2h      368       -0.042   +0.062   -0.103  -0.86      5 of 9        -0.031
+         +3h      371       -0.103   +0.070   -0.173  -1.35      6 of 9        +0.024
+       The owner's grid is again the best of the four (as in checker 517), for the alts and for the BTC discovery itself.
+       The 291 campaigns that ALL four grids call upper half made +0.006; the loss is in the 115 the grids disagree on (-0.44 each). A bad sign.
+   (f) Scanner v1 settings: 552 flagged at +0.044 v +0.051. No effect at all.
+   Also: "any range live" v "no range" on the alts is the statistically firmer split: -0.043 v +0.125, t -2.0, slide placebo under 1%, same sign on all
+       four grids and v1. But it is all first half (-0.27; second half -0.07) and absent on BTC (+0.32 v +0.34). Not a rule either.
+
+4. PROXY (out_c4.txt) - placement-time measures only
+   Flagged campaigns are nearer the 20-day high (-11% v -21%), mostly on the book's up-trend branch (84% v 35%) and come with BTC in its own upper half
+   31% of the time (v 13%). Regressing r on the tag plus each measure: tag stays between -0.14 and -0.22 (t -1.1 to -1.8). With all eleven: -0.166 (t -1.3).
+   So it is not standing in for trend, distance from the high, volatility or the size of the fall. It is simply weak, with or without them.
+   The only measure that takes a bite out of it is BTC's own range position (tag falls to -0.136, t -1.1).
+   Simpler filters removing the same 406 campaigns (12.7%):
+     upper-half tag                        -0.122 each, total  -49   halves +0.06 / -0.25
+     lowest realised volatility, prior 24h -0.259        total -105   halves -0.16 / -0.33      (17% overlap with the tag)
+     smallest fall into the bid, prior 4h  -0.261        total -106   halves -0.15 / -0.34      (18% overlap)
+     lowest 14-day ATR                     -0.210        total  -85   halves -0.15 / -0.25
+     BTC in its own upper half (475)       -0.241        total -115   halves -0.14 / -0.37
+   Cut fixed on the first half only and applied to the second: low 24-hour volatility 292 at -0.385 (total -112) v rest +0.026, lower in 8 of 9 coins;
+   small 4-hour fall 299 at -0.241 v -0.005, 6 of 9. These are my own after-the-fact comparisons (doc 509 already mapped speed), not registered tests,
+   but each is simpler, measurable by the book at placement, and does more than the range tag. Distance from the 20-day high, daily trend, BTC trend: nothing.
+
+5. THE BOOK AS IT WOULD TRADE (out_c5.txt) - curve ordered by exit time; "inside" = skip decided at placement in the simulation, slot left free
+   Yes, the list changes. All ten coins: 457 ladders skipped; 113 NEW campaigns take the freed slots (total +0.6) and they push out 25 campaigns the
+   book would otherwise have had (total +24.2). The gain inside the simulation is a bit under 60% of what deleting rows shows.
+                              base            delete rows       skip inside, +0h    inside +1h / +2h / +3h
+     BTC + ETH   total       +155.7            +166.2             +162.1            +158.9 / +158.6 / +153.7
+                 worst fall   -22.2             -22.2              -22.2             -22.2 (all)
+                 halves    +115.0 / +40.7   +109.2 / +57.0     +107.0 / +55.1
+     BTC only    total        +91.3             +97.8              +90.2             +87.6 / +84.3 / +80.6      worst fall -8.6 -> -7.6
+     ETH only    total        +64.3             +68.4              +71.9             +71.3 / +74.3 / +73.1      worst fall -17.2 unchanged
+     All ten     total       +250.4            +306.2             +282.5            +248.9 / +245.1 / +262.1
+                 worst fall  -173.6            -123.2             -134.0            -146.6 / -153.5 / -142.3
+                 halves    +293.0 / -42.6   +283.4 / +22.8     +274.4 / +8.1
+     Nine unseen total       +159.0            +208.4             +192.3            +161.3 / +160.9 / +181.6
+   On the paper book's two coins the rule is worth +6 on +156 (4%), gives up 8 in the first half to gain 14 in the second, and does not touch the
+   worst fall. On BTC, where it was found, it LOSES a little once the freed slots are filled, on every grid. ETH gains 7-10 on every grid.
+   On all ten it trims the worst fall by a quarter on the owner's grid, less on the others; the total gain is +32 on the owner's grid and -5 to +12 on the others.
+   Per coin inside the simulation (+0h): better ETH, ADA (+24), AVAX (+26), LTC (+13); worse BTC, SOL (-11), XRP, DOGE (-19), LINK; BNB level.
+
+6. DIPS AFTER A RECENT UP-BREAK (out_c3.txt second block, out_c3b.txt, out_c6.txt) - no range live, last range broke up under 10 days ago
+   Fill tag (owner's): 361 at +0.330 v +0.014, t +2.50, both halves (+0.35 / +0.28), 9 of 9 coins, t +2.0 to +2.5 on all four grids. Reproduced.
+   Placement tag: 385 at +0.260 v +0.021, t +1.86; own mean against zero t +2.2; week bootstrap 97% above zero; slide placebo 1.0% (common slide 2.0%).
+     Leave one coin out: +0.21 to +0.28 every time (without AVAX and LTC +0.27, t +2.1). 8 of 9 coins higher. Other grids +0.22, +0.21, +0.19 (t 1.5-1.7).
+     Scanner v1: +0.16 (t +1.0). After controlling for the eleven measures: +0.196 (t +1.5).
+   Weak points: at placement the second half is thin (flagged +0.071, diff +0.135; other grids +0.02 to +0.08). By year: 2021 +0.55, 2022 +0.74, 2023 +0.24
+     (rest +0.25), 2024 -0.05, 2025 -0.15, 2026 +0.51. The window is not sharp: 0-3 days +0.38, 3-6 +0.14, 6-10 +0.26, 10-15 +0.01, 15-25 +0.19;
+     6-10 days after a DOWN-break is +0.31. Inside the same week it is nothing (+0.04, t +0.3): it marks good weeks for all coins, not this coin's break.
+     Campaigns do best when 2-3 other alts have also just broken up (+0.28). And on BTC itself: 45 at +0.278 v rest +0.340. Not true there.
+   So: on the alts it is the sturdier of the two statements (every coin, every leave-one-out, placebo 1-2% against 6-8%) and it does agree with docs 511-514.
+   But it is a description of a market phase that paid in 2021-22 and 2026, not a tested rule, and it leans on the fill-time tag for its best numbers.
+   "DK v2 pays when buying dips shortly after an up-break" is too strong; "on the alts DK v2 has made its money outside live ranges, most of all in the
+   days after up-breaks" is what the record supports (no range +0.125, range live -0.043).
+
+7. RECOMMENDATION: (b) MONITOR MODE ONLY
+   Why not (a): at placement the registered marks are not met (5 of 9 coins); the difference is not significant however it is cut; two coins carry it;
+     two of three other grids halve it; the campaigns all grids agree on show nothing; v1 shows nothing; there is no dose-response; and on BTC+ETH,
+     as traded, it is worth 4% with no change to the worst fall, and negative on BTC. A paper book costs nothing to leave alone, and skipping the
+     campaigns would destroy the only evidence that could settle it.
+   Why not (c): same sign on every grid and in 4 of 6 years; holds inside the week (t -3.4); BTC's own range position carries to all nine alts. There is
+     something here about buying the first dip from high in a range. It is not yet a rule.
+   Log for every ladder at placement, traded or not: zone and position on all four grids (0/1/2/3h), range top/bottom/age, days since last break and its
+     direction, BTC's zone and position at the same time, realised volatility of the prior 24 hours, fall over the prior 4 hours, distance under the
+     20-day high, entry branch; then the fill-time zone, rungs filled and result. Keep a shadow total "with skip, decided at placement, slot freed".
+   If it is ever registered again: tag at placement; require the mark on at least 3 of the 4 grids; judge with week-grouped significance, and without AVAX.
+   Worth a registered test of their own (found here after the fact, so leads only): (i) no ladder when the prior 24 hours were unusually quiet;
+     (ii) alts stand aside when BTC sits in the upper half of its own range (inside the simulation: nine unseen +159 -> +286, but BTC+ETH only +4).
+   Owner's reading. "Marks met, the last one exactly, paper-only" is accurate for the test as registered, and the doubts listed (AVAX, the negative
+     bottom-of-range zones on the alts) were the right ones. It is too generous in three ways: the registered tag is one the book cannot use, and on the
+     usable tag the test fails; the marks had no significance bar, and week-grouped the result is t -1.6; and the +47.5 on the nine coins comes from
+     deleting rows on the best of four equally valid grids: as traded it is +33 on that grid, +2, +2 and +23 on the other three.

@@ -1,0 +1,30 @@
+BTC done 76 0
+ETH done 156 0
+SOL done 234 0
+XRP done 314 0
+BNB done 390 0
+DOGE done 468 0
+ADA done 546 0
+LINK done 626 0
+AVAX done 700 0
+LTC done 778 0
+
+(a) truncate-and-recompute: 778 tags on 389 campaigns (fill and placement), 121 within 8h of a detection or break: 0 mismatches
+
+(b) nine unseen coins: upper half at FILL 422, at PLACEMENT 406, both 406, fill only 16, placement only 0; any zone differs 99 of 3197
+    hours from placement to first fill: median 5.8, 75% 13.0, 90% 31.5, max 48; filled in the placement bar 5%
+    fill only (tag appeared after placement)                n  16 mean +0.117 total +1.9
+    placement only (range gone or price moved zone by fill) n   0 mean +nan total +0.0
+    both                                                    n 406 mean -0.122 total -49.3
+    placement-only became at fill: 
+    fill-only was at placement: no range: broke up longer ago 7, no range: broke UP <10d ago 3, no range: broke down longer ago 3, no range: broke DOWN <10d ago 3
+
+(c) range live at placement 1437; of those the range had ENDED by the first fill 15 (1.0%); a range was detected between placement and fill 51
+    ended-before-fill campaigns: mean +0.045 total +0.7 | broke: no range: broke DOWN <10d ago 14, no range: broke UP <10d ago 1
+    fill: 'upper half' includes first rung ABOVE the range high in 4 of 422 (mean +0.685); inside 0.5-1.0: 418 at -0.120
+    placement: 'upper half' includes first rung ABOVE the range high in 4 of 406 (mean +0.685); inside 0.5-1.0: 402 at -0.130
+
+MARKS re-scored with the PLACEMENT tag:
+  (1) below the rest in both halves: first +0.058 v +0.159; second -0.248 v -0.014
+  (2) their total -49.3
+  (3) coins with upper half below own rest: 5 of 9 (ETH ADA LINK AVAX LTC)

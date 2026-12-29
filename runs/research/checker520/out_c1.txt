@@ -1,0 +1,62 @@
+BTC   campaigns engine 277 mine 277 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 8.88e-16, zone mismatches 0 | 2s
+ETH   campaigns engine 322 mine 322 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 4.44e-16, zone mismatches 0 | 2s
+SOL   campaigns engine 389 mine 389 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 8.88e-16, zone mismatches 0 | 2s
+XRP   campaigns engine 324 mine 324 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 8.88e-16, zone mismatches 0 | 2s
+BNB   campaigns engine 302 mine 302 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 4.44e-16, zone mismatches 0 | 2s
+DOGE  campaigns engine 354 mine 354 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 8.88e-16, zone mismatches 0 | 2s
+ADA   campaigns engine 389 mine 389 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 4.44e-16, zone mismatches 0 | 2s
+LINK  campaigns engine 398 mine 398 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 8.88e-16, zone mismatches 0 | 2s
+AVAX  campaigns engine 392 mine 392 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 8.88e-16, zone mismatches 0 | 2s
+LTC   campaigns engine 327 mine 327 | identical starts/first fills/rungs: True | max |r diff| v engine 0.00e+00 | v owner file: unmatched rows 0, max |r diff| 8.88e-16, zone mismatches 0 | 2s
+
+== FILL-time tag (owner's)
+  BTC   upper half    51 | -0.127 each | total    -6.5 | won 65% || rest   226 | +0.433 each | total   +97.8 | won 79% || worse
+  ETH   upper half    28 | -0.127 each | total    -3.6 | won 71% || rest   294 | +0.231 each | total   +67.9 | won 82% || worse
+  SOL   upper half    33 | +0.292 each | total    +9.6 | won 79% || rest   356 | -0.066 each | total   -23.6 | won 77% || NOT worse
+  XRP   upper half    44 | +0.107 each | total    +4.7 | won 70% || rest   280 | +0.022 each | total    +6.2 | won 75% || NOT worse
+  BNB   upper half    88 | -0.045 each | total    -4.0 | won 68% || rest   214 | -0.025 each | total    -5.4 | won 74% || worse
+  DOGE  upper half    34 | +0.275 each | total    +9.3 | won 85% || rest   320 | -0.010 each | total    -3.1 | won 77% || NOT worse
+  ADA   upper half    53 | -0.185 each | total    -9.8 | won 75% || rest   336 | +0.107 each | total   +35.9 | won 79% || worse
+  LINK  upper half    51 | -0.006 each | total    -0.3 | won 76% || rest   347 | +0.153 each | total   +53.1 | won 80% || worse
+  AVAX  upper half    53 | -0.733 each | total   -38.8 | won 70% || rest   339 | +0.035 each | total   +11.8 | won 80% || worse
+  LTC   upper half    38 | -0.387 each | total   -14.7 | won 68% || rest   289 | +0.221 each | total   +63.9 | won 82% || worse
+  nine unseen coins, split at 28 Dec 2023
+   all          upper half   422 | -0.112 each | total   -47.5 | won 73% || rest  2775 | +0.074 each | total  +206.5 | won 79%
+   first half   upper half   173 | +0.065 each | total   +11.3 | won 77% || rest  1424 | +0.158 each | total  +225.6 | won 81%
+   second half  upper half   249 | -0.236 each | total   -58.8 | won 70% || rest  1351 | -0.014 each | total   -19.1 | won 76%
+     range: below the low               206 | -0.146 each | total   -30.1 | won 76% | first half -0.316 second half +0.011
+     range: bottom fifth                342 | -0.080 each | total   -27.4 | won 77% | first half -0.032 second half -0.143
+     range: lower middle                503 | +0.053 each | total   +26.9 | won 75% | first half +0.030 second half +0.079
+     range: upper half                  422 | -0.112 each | total   -47.5 | won 73% | first half +0.065 second half -0.236
+     no range: broke DOWN <10d ago      457 | +0.124 each | total   +56.7 | won 79% | first half +0.251 second half -0.016
+     no range: broke down longer ago    398 | +0.035 each | total   +13.8 | won 79% | first half +0.296 second half -0.209
+     no range: broke UP <10d ago        361 | +0.330 each | total  +119.0 | won 82% | first half +0.457 second half +0.200
+     no range: broke up longer ago      506 | +0.088 each | total   +44.7 | won 81% | first half +0.206 second half -0.030
+     no data                              2 | +1.489 each | total    +3.0 | won 100% | first half +1.489 second half +nan
+   BTC by zone: below the low n14 +0.296 | bottom fifth n25 +0.983 | lower middle n29 +0.562 | upper half n51 -0.127 | broke DOWN <10d ago n28 +0.141 | broke down longer ago n30 +0.431 | broke UP <10d ago n46 +0.283 | broke up longer ago n54 +0.424
+
+== PLACEMENT-time tag
+  BTC   upper half    51 | -0.127 each | total    -6.5 | won 65% || rest   226 | +0.433 each | total   +97.8 | won 79% || worse
+  ETH   upper half    27 | -0.150 each | total    -4.1 | won 70% || rest   295 | +0.232 each | total   +68.4 | won 82% || worse
+  SOL   upper half    29 | +0.299 each | total    +8.7 | won 79% || rest   360 | -0.063 each | total   -22.7 | won 77% || NOT worse
+  XRP   upper half    43 | +0.045 each | total    +2.0 | won 70% || rest   281 | +0.032 each | total    +9.0 | won 75% || NOT worse
+  BNB   upper half    87 | -0.013 each | total    -1.1 | won 69% || rest   215 | -0.038 each | total    -8.2 | won 73% || NOT worse
+  DOGE  upper half    34 | +0.275 each | total    +9.3 | won 85% || rest   320 | -0.010 each | total    -3.1 | won 77% || NOT worse
+  ADA   upper half    51 | -0.229 each | total   -11.7 | won 75% || rest   338 | +0.112 each | total   +37.8 | won 79% || worse
+  LINK  upper half    49 | -0.071 each | total    -3.5 | won 76% || rest   349 | +0.161 each | total   +56.2 | won 81% || worse
+  AVAX  upper half    50 | -0.675 each | total   -33.7 | won 72% || rest   342 | +0.019 each | total    +6.6 | won 79% || worse
+  LTC   upper half    36 | -0.424 each | total   -15.3 | won 69% || rest   291 | +0.221 each | total   +64.4 | won 82% || worse
+  nine unseen coins, split at 28 Dec 2023
+   all          upper half   406 | -0.122 each | total   -49.3 | won 73% || rest  2791 | +0.075 each | total  +208.4 | won 79%
+   first half   upper half   168 | +0.058 each | total    +9.8 | won 77% || rest  1429 | +0.159 each | total  +227.1 | won 81%
+   second half  upper half   238 | -0.248 each | total   -59.1 | won 71% || rest  1362 | -0.014 each | total   -18.8 | won 76%
+     range: below the low               216 | -0.136 each | total   -29.4 | won 76% | first half -0.236 second half -0.043
+     range: bottom fifth                329 | -0.084 each | total   -27.8 | won 77% | first half -0.026 second half -0.163
+     range: lower middle                486 | +0.093 each | total   +45.1 | won 77% | first half +0.080 second half +0.107
+     range: upper half                  406 | -0.122 each | total   -49.3 | won 73% | first half +0.058 second half -0.248
+     no range: broke DOWN <10d ago      471 | +0.124 each | total   +58.6 | won 79% | first half +0.218 second half +0.024
+     no range: broke down longer ago    393 | +0.011 each | total    +4.3 | won 78% | first half +0.241 second half -0.208
+     no range: broke UP <10d ago        385 | +0.260 each | total  +100.1 | won 80% | first half +0.443 second half +0.071
+     no range: broke up longer ago      509 | +0.107 each | total   +54.4 | won 81% | first half +0.188 second half +0.028
+     no data                              2 | +1.489 each | total    +3.0 | won 100% | first half +1.489 second half +nan
+   BTC by zone: below the low n14 +0.296 | bottom fifth n25 +0.983 | lower middle n28 +0.538 | upper half n51 -0.127 | broke DOWN <10d ago n29 +0.153 | broke down longer ago n31 +0.457 | broke UP <10d ago n45 +0.278 | broke up longer ago n54 +0.424

@@ -1,0 +1,98 @@
+BTC done
+ETH done
+SOL done
+XRP done
+BNB done
+DOGE done
+ADA done
+LINK done
+AVAX done
+LTC done
+
+== BTC + ETH (the paper book's main coins); halves split at 29 Jul 2023; curve ordered by exit time
+  A base                                                         n  599 total  +155.7 mean +0.260 worst fall  -22.2 | first half  +115.0 (fall -22.2) second half   +40.7 (fall -13.9)
+  B delete rows, fill tag (owner)                                n  520 total  +165.7 mean +0.319 worst fall  -22.2 | first half  +108.7 (fall -22.2) second half   +57.0 (fall -13.9)
+  C delete rows, placement tag                                   n  521 total  +166.2 mean +0.319 worst fall  -22.2 | first half  +109.2 (fall -22.2) second half   +57.0 (fall -13.9)
+  D skip INSIDE sim at placement, grid +0h                       n  541 total  +162.1 mean +0.300 worst fall  -22.2 | first half  +107.0 (fall -22.2) second half   +55.1 (fall -13.9)
+  E cancel INSIDE sim at would-be fill (fill tag)                n  539 total  +159.1 mean +0.295 worst fall  -22.2 | first half  +106.5 (fall -22.2) second half   +52.6 (fall -13.9)
+  F (information) skip when BTC is in the upper half of ITS range n  532 total  +159.5 mean +0.300 worst fall  -22.2 | first half  +111.3 (fall -22.2) second half   +48.2 (fall -13.9)
+  D skip INSIDE sim at placement, grid +1h                       n  544 total  +158.9 mean +0.292 worst fall  -22.2 | first half  +104.3 (fall -22.2) second half   +54.6 (fall -13.9)
+  D skip INSIDE sim at placement, grid +2h                       n  548 total  +158.6 mean +0.289 worst fall  -22.2 | first half  +100.5 (fall -22.2) second half   +58.0 (fall -13.9)
+  D skip INSIDE sim at placement, grid +3h                       n  543 total  +153.7 mean +0.283 worst fall  -22.2 | first half  +101.1 (fall -22.2) second half   +52.6 (fall -13.9)
+
+== BTC only; halves split at 25 Jun 2023; curve ordered by exit time
+  A base                                                         n  277 total   +91.3 mean +0.330 worst fall   -8.6 | first half   +63.7 (fall  -7.6) second half   +27.7 (fall  -8.6)
+  B delete rows, fill tag (owner)                                n  226 total   +97.8 mean +0.433 worst fall   -7.6 | first half   +62.1 (fall  -7.6) second half   +35.7 (fall  -5.5)
+  C delete rows, placement tag                                   n  226 total   +97.8 mean +0.433 worst fall   -7.6 | first half   +62.6 (fall  -7.6) second half   +35.2 (fall  -5.5)
+  D skip INSIDE sim at placement, grid +0h                       n  241 total   +90.2 mean +0.374 worst fall   -7.6 | first half   +58.7 (fall  -7.6) second half   +31.6 (fall  -6.7)
+  E cancel INSIDE sim at would-be fill (fill tag)                n  240 total   +87.8 mean +0.366 worst fall   -7.6 | first half   +58.2 (fall  -7.6) second half   +29.6 (fall  -6.7)
+  F (information) skip when BTC is in the upper half of ITS range n  241 total   +90.2 mean +0.374 worst fall   -7.6 | first half   +58.7 (fall  -7.6) second half   +31.6 (fall  -6.7)
+  D skip INSIDE sim at placement, grid +1h                       n  245 total   +87.6 mean +0.358 worst fall   -7.6 | first half   +56.5 (fall  -7.6) second half   +31.1 (fall  -6.7)
+  D skip INSIDE sim at placement, grid +2h                       n  246 total   +84.3 mean +0.343 worst fall   -7.6 | first half   +51.0 (fall  -7.6) second half   +33.3 (fall  -7.3)
+  D skip INSIDE sim at placement, grid +3h                       n  242 total   +80.6 mean +0.333 worst fall   -7.6 | first half   +51.0 (fall  -7.6) second half   +29.6 (fall  -6.7)
+
+== ETH only; halves split at 14 Nov 2023; curve ordered by exit time
+  A base                                                         n  322 total   +64.3 mean +0.200 worst fall  -17.2 | first half   +50.6 (fall -17.2) second half   +13.7 (fall -13.6)
+  B delete rows, fill tag (owner)                                n  294 total   +67.9 mean +0.231 worst fall  -17.2 | first half   +46.3 (fall -17.2) second half   +21.6 (fall -13.6)
+  C delete rows, placement tag                                   n  295 total   +68.4 mean +0.232 worst fall  -17.2 | first half   +46.3 (fall -17.2) second half   +22.1 (fall -13.6)
+  D skip INSIDE sim at placement, grid +0h                       n  300 total   +71.9 mean +0.240 worst fall  -17.2 | first half   +48.1 (fall -17.2) second half   +23.7 (fall -13.6)
+  E cancel INSIDE sim at would-be fill (fill tag)                n  299 total   +71.4 mean +0.239 worst fall  -17.2 | first half   +48.1 (fall -17.2) second half   +23.2 (fall -13.6)
+  F (information) skip when BTC is in the upper half of ITS range n  291 total   +69.3 mean +0.238 worst fall  -17.2 | first half   +52.4 (fall -17.2) second half   +16.9 (fall -13.6)
+  D skip INSIDE sim at placement, grid +1h                       n  299 total   +71.3 mean +0.239 worst fall  -17.2 | first half   +47.6 (fall -17.2) second half   +23.7 (fall -13.6)
+  D skip INSIDE sim at placement, grid +2h                       n  302 total   +74.3 mean +0.246 worst fall  -17.2 | first half   +49.3 (fall -17.2) second half   +25.0 (fall -13.6)
+  D skip INSIDE sim at placement, grid +3h                       n  301 total   +73.1 mean +0.243 worst fall  -17.2 | first half   +49.9 (fall -17.2) second half   +23.2 (fall -13.6)
+
+== ALL TEN; halves split at 20 Dec 2023; curve ordered by exit time
+  A base                                                         n 3474 total  +250.4 mean +0.072 worst fall -173.6 | first half  +293.0 (fall -77.7) second half   -42.6 (fall -173.6)
+  B delete rows, fill tag (owner)                                n 3001 total  +304.3 mean +0.101 worst fall -125.1 | first half  +281.4 (fall -75.5) second half   +22.9 (fall -125.1)
+  C delete rows, placement tag                                   n 3017 total  +306.2 mean +0.101 worst fall -123.2 | first half  +283.4 (fall -78.2) second half   +22.8 (fall -123.2)
+  D skip INSIDE sim at placement, grid +0h                       n 3105 total  +282.5 mean +0.091 worst fall -134.0 | first half  +274.4 (fall -78.2) second half    +8.1 (fall -134.0)
+  E cancel INSIDE sim at would-be fill (fill tag)                n 3090 total  +271.1 mean +0.088 worst fall -142.5 | first half  +269.5 (fall -78.8) second half    +1.6 (fall -142.5)
+  F (information) skip when BTC is in the upper half of ITS range n 3074 total  +376.4 mean +0.122 worst fall -140.9 | first half  +344.2 (fall -77.7) second half   +32.3 (fall -140.9)
+  D skip INSIDE sim at placement, grid +1h                       n 3128 total  +248.9 mean +0.080 worst fall -146.6 | first half  +256.0 (fall -78.2) second half    -7.1 (fall -146.6)
+  D skip INSIDE sim at placement, grid +2h                       n 3144 total  +245.1 mean +0.078 worst fall -153.5 | first half  +271.6 (fall -78.2) second half   -26.4 (fall -153.5)
+  D skip INSIDE sim at placement, grid +3h                       n 3142 total  +262.1 mean +0.083 worst fall -142.3 | first half  +276.8 (fall -73.2) second half   -14.7 (fall -142.3)
+
+== NINE UNSEEN; halves split at 28 Dec 2023; curve ordered by exit time
+  A base                                                         n 3197 total  +159.0 mean +0.050 worst fall -173.9 | first half  +236.9 (fall -76.1) second half   -77.9 (fall -173.9)
+  B delete rows, fill tag (owner)                                n 2775 total  +206.5 mean +0.074 worst fall -127.4 | first half  +225.6 (fall -73.9) second half   -19.1 (fall -127.4)
+  C delete rows, placement tag                                   n 2791 total  +208.4 mean +0.075 worst fall -125.1 | first half  +227.1 (fall -76.6) second half   -18.8 (fall -125.1)
+  D skip INSIDE sim at placement, grid +0h                       n 2864 total  +192.3 mean +0.067 worst fall -135.3 | first half  +223.3 (fall -76.6) second half   -31.0 (fall -135.3)
+  E cancel INSIDE sim at would-be fill (fill tag)                n 2850 total  +183.3 mean +0.064 worst fall -141.9 | first half  +219.0 (fall -77.2) second half   -35.6 (fall -141.9)
+  F (information) skip when BTC is in the upper half of ITS range n 2833 total  +286.2 mean +0.101 worst fall -145.8 | first half  +286.7 (fall -76.1) second half    -0.5 (fall -145.8)
+  D skip INSIDE sim at placement, grid +1h                       n 2883 total  +161.3 mean +0.056 worst fall -147.9 | first half  +207.6 (fall -76.6) second half   -46.3 (fall -147.9)
+  D skip INSIDE sim at placement, grid +2h                       n 2898 total  +160.9 mean +0.056 worst fall -158.4 | first half  +228.7 (fall -76.6) second half   -67.8 (fall -158.4)
+  D skip INSIDE sim at placement, grid +3h                       n 2900 total  +181.6 mean +0.063 worst fall -141.7 | first half  +233.5 (fall -71.6) second half   -51.9 (fall -141.7)
+
+== per coin: total (worst fall)
+                                                                           BTC            ETH            SOL            XRP            BNB           DOGE            ADA           LINK           AVAX            LTC
+  A base                                                           +91.3( -8.6)   +64.3(-17.2)   -14.0(-39.8)   +10.9(-21.7)    -9.3(-30.2)    +6.2(-35.8)   +26.1(-28.5)   +52.8(-29.7)   -27.1(-68.1)   +49.1(-36.8)
+  B delete rows, fill tag (owner)                                  +97.8( -7.6)   +67.9(-17.2)   -23.6(-45.7)    +6.2(-18.3)    -5.4(-18.5)    -3.1(-36.4)   +35.9(-20.8)   +53.1(-25.2)   +11.8(-42.9)   +63.9(-24.4)
+  C delete rows, placement tag                                     +97.8( -7.6)   +68.4(-17.2)   -22.7(-44.8)    +9.0(-18.3)    -8.2(-21.3)    -3.1(-36.4)   +37.8(-20.8)   +56.2(-23.2)    +6.6(-45.4)   +64.4(-24.4)
+  D skip INSIDE sim at placement, grid +0h                         +90.2( -7.6)   +71.9(-17.2)   -25.0(-48.4)    +7.7(-19.6)    -9.2(-18.4)   -12.8(-35.8)   +49.9(-20.8)   +48.4(-30.8)    -0.8(-44.9)   +62.2(-24.4)
+  E cancel INSIDE sim at would-be fill (fill tag)                  +87.8( -7.6)   +71.4(-17.2)   -25.5(-48.8)    +5.0(-19.6)    -6.8(-17.7)   -12.8(-35.8)   +48.0(-20.8)   +45.2(-32.8)    +1.0(-42.9)   +57.9(-24.4)
+  F (information) skip when BTC is in the upper half of ITS range   +90.2( -7.6)   +69.3(-17.2)    -9.3(-40.1)   +26.0(-23.0)    -8.0(-21.6)   +28.4(-32.2)   +45.4(-22.9)   +73.7(-33.7)   -12.4(-42.5)   +73.2(-24.4)
+  D skip INSIDE sim at placement, grid +1h                         +87.6( -7.6)   +71.3(-17.2)   -29.8(-52.9)    +4.1(-27.5)    -7.5(-17.8)   -17.7(-35.8)   +40.1(-23.9)   +39.0(-30.6)    +8.8(-44.1)   +52.9(-25.0)
+  D skip INSIDE sim at placement, grid +2h                         +84.3( -7.6)   +74.3(-17.2)   -30.8(-53.0)    +4.4(-22.5)    -9.6(-24.3)   -10.2(-35.8)   +34.0(-29.8)   +41.7(-30.3)    +2.1(-49.9)   +55.1(-24.4)
+  D skip INSIDE sim at placement, grid +3h                         +80.6( -7.6)   +73.1(-17.2)   -23.7(-48.2)    +8.0(-20.0)    -9.8(-22.4)   -13.3(-35.8)   +39.5(-23.9)   +40.6(-32.3)   +10.9(-42.0)   +56.3(-25.0)
+
+== does the campaign list change when the skip is applied inside the simulation (placement tag, grid +0h)?
+   coin  skipped  NEW campaigns that take the freed slot (n, total)  kept campaigns displaced by those (n, total)
+   BTC      51     20   +3.8                                          5  +11.4
+   ETH      27      7   +1.3                                          2   -2.2
+   SOL      29     11   -2.4                                          0   +0.0
+   XRP      43      9   -0.5                                          1   +0.8
+   BNB      87     13   -2.4                                          3   -1.4
+   DOGE     34      8   -5.7                                          2   +3.9
+   ADA      51     17  +13.6                                          3   +1.5
+   LINK     49     14   -0.2                                          7   +7.7
+   AVAX     50      8   -6.9                                          1   +0.5
+   LTC      36      6   -0.2                                          1   +2.0
+   all ten: skipped 457, new 113 totalling +0.6 (mean +0.005), displaced 25 totalling +24.2
+   nine unseen: skipped 406, new 93 totalling -3.3 (mean -0.035), displaced 20 totalling +12.8
+
+== by year, BTC + ETH: base total -> with skip (inside sim)
+   2021 +77.4 -> +65.5 | 2022 +18.7 -> +17.4 | 2023 +30.0 -> +36.8 | 2024 +26.4 -> +24.4 | 2025 +13.3 -> +27.5 | 2026 -10.1 -> -9.6
+
+== by year, ALL TEN: base total -> with skip (inside sim)
+   2021 +179.0 -> +152.7 | 2022 +7.7 -> +27.3 | 2023 +130.9 -> +116.7 | 2024 +21.3 -> +30.5 | 2025 -23.5 -> +15.3 | 2026 -65.2 -> -60.1

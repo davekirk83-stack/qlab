@@ -1,0 +1,80 @@
+What the flagged campaigns look like (mean, flagged v rest):
+  upper half: first rung v 20-day high -0.111 v -0.208 | daily EMA50 > EMA200 +0.729 v +0.513 | book's own up-trend flag +0.835 v +0.349 | fall into the bid, prior 4h +0.031 v +0.035 | realised vol, prior 24h +0.037 v +0.042 | 14-day ATR % +0.068 v +0.081 | coin 20-day return +0.090 v -0.005 | last price above first rung +0.017 v +0.017 | BTC EMA50 > EMA200 +0.828 v +0.642 | BTC 20-day return +0.069 v -0.014 | BTC itself in upper half of a range +0.313 v +0.125
+  up-break <10d: first rung v 20-day high -0.116 v -0.206 | daily EMA50 > EMA200 +0.636 v +0.528 | book's own up-trend flag +0.813 v +0.355 | fall into the bid, prior 4h +0.038 v +0.034 | realised vol, prior 24h +0.047 v +0.041 | 14-day ATR % +0.068 v +0.081 | coin 20-day return +0.257 v -0.027 | last price above first rung +0.018 v +0.017 | BTC EMA50 > EMA200 +0.790 v +0.648 | BTC 20-day return +0.104 v -0.018 | BTC itself in upper half of a range +0.153 v +0.148
+
+UPPER HALF: alone -0.196 (t -1.56), week-clustered
+   + first rung v 20-day high           tag -0.154 (t -1.23) | measure -0.045 per sd/flag (t -0.69)
+   + daily EMA50 > EMA200               tag -0.190 (t -1.55) | measure -0.030 per sd/flag (t -0.27)
+   + book's own up-trend flag           tag -0.222 (t -1.78) | measure +0.053 per sd/flag (t +0.47)
+   + fall into the bid, prior 4h        tag -0.165 (t -1.34) | measure +0.142 per sd/flag (t +2.63)
+   + realised vol, prior 24h            tag -0.167 (t -1.35) | measure +0.107 per sd/flag (t +1.76)
+   + 14-day ATR %                       tag -0.164 (t -1.30) | measure +0.096 per sd/flag (t +1.10)
+   + coin 20-day return                 tag -0.209 (t -1.70) | measure +0.041 per sd/flag (t +0.86)
+   + last price above first rung        tag -0.195 (t -1.56) | measure +0.015 per sd/flag (t +0.33)
+   + BTC EMA50 > EMA200                 tag -0.204 (t -1.67) | measure +0.044 per sd/flag (t +0.32)
+   + BTC 20-day return                  tag -0.217 (t -1.81) | measure +0.035 per sd/flag (t +0.59)
+   + BTC itself in upper half of a range tag -0.136 (t -1.08) | measure -0.319 per sd/flag (t -1.53)
+   + ALL eleven: tag -0.166 (t -1.34); measures with |t| > 1.5: fall into the bid, prior 4h +0.156 (t +1.69), BTC itself in upper half of a range -0.365 (t -1.76)
+
+UP-BREAK <10d: alone +0.239 (t +1.86), week-clustered
+   + first rung v 20-day high           tag +0.318 (t +2.48) | measure -0.090 per sd/flag (t -1.41)
+   + daily EMA50 > EMA200               tag +0.245 (t +1.90) | measure -0.059 per sd/flag (t -0.53)
+   + book's own up-trend flag           tag +0.261 (t +2.12) | measure -0.049 per sd/flag (t -0.45)
+   + fall into the bid, prior 4h        tag +0.209 (t +1.62) | measure +0.141 per sd/flag (t +2.62)
+   + realised vol, prior 24h            tag +0.208 (t +1.58) | measure +0.105 per sd/flag (t +1.72)
+   + 14-day ATR %                       tag +0.273 (t +2.16) | measure +0.111 per sd/flag (t +1.28)
+   + coin 20-day return                 tag +0.229 (t +1.79) | measure +0.011 per sd/flag (t +0.21)
+   + last price above first rung        tag +0.237 (t +1.84) | measure +0.012 per sd/flag (t +0.26)
+   + BTC EMA50 > EMA200                 tag +0.238 (t +1.86) | measure +0.009 per sd/flag (t +0.06)
+   + BTC 20-day return                  tag +0.241 (t +1.83) | measure -0.002 per sd/flag (t -0.03)
+   + BTC itself in upper half of a range tag +0.241 (t +1.85) | measure -0.343 per sd/flag (t -1.67)
+   + ALL eleven: tag +0.196 (t +1.54); measures with |t| > 1.5: fall into the bid, prior 4h +0.152 (t +1.65), BTC itself in upper half of a range -0.371 (t -1.82)
+
+ANY RANGE LIVE: alone -0.168 (t -2.00), week-clustered
+   + first rung v 20-day high           tag -0.157 (t -1.87) | measure -0.053 per sd/flag (t -0.84)
+   + daily EMA50 > EMA200               tag -0.166 (t -1.99) | measure -0.040 per sd/flag (t -0.36)
+   + book's own up-trend flag           tag -0.168 (t -2.00) | measure +0.004 per sd/flag (t +0.04)
+   + fall into the bid, prior 4h        tag -0.143 (t -1.73) | measure +0.140 per sd/flag (t +2.57)
+   + realised vol, prior 24h            tag -0.141 (t -1.73) | measure +0.103 per sd/flag (t +1.70)
+   + 14-day ATR %                       tag -0.153 (t -1.83) | measure +0.097 per sd/flag (t +1.11)
+   + coin 20-day return                 tag -0.164 (t -1.93) | measure +0.027 per sd/flag (t +0.55)
+   + last price above first rung        tag -0.167 (t -1.99) | measure +0.012 per sd/flag (t +0.27)
+   + BTC EMA50 > EMA200                 tag -0.169 (t -2.02) | measure +0.030 per sd/flag (t +0.21)
+   + BTC 20-day return                  tag -0.170 (t -2.06) | measure +0.025 per sd/flag (t +0.42)
+   + BTC itself in upper half of a range tag -0.137 (t -1.67) | measure -0.316 per sd/flag (t -1.53)
+   + ALL eleven: tag -0.119 (t -1.48); measures with |t| > 1.5: fall into the bid, prior 4h +0.157 (t +1.69), BTC itself in upper half of a range -0.362 (t -1.76)
+
+Both tags + all: upper half -0.121 (t -0.94), up-break +0.161 (t +1.21)
+Both tags only: upper half -0.167 (t -1.29), up-break +0.215 (t +1.62)
+
+The book's two entry branches (deep flush 15%+ under the 20-day high / up-trend):
+  deep flush       n 2227 mean +0.060 | upper half n  98 -0.086 v rest +0.066 | up-break n 125 +0.393 v rest +0.040 | range live -0.030 v none +0.130
+  up-trend branch  n  970 mean +0.027 | upper half n 308 -0.133 v rest +0.102 | up-break n 260 +0.196 v rest -0.034 | range live -0.070 v none +0.114
+
+Simple filters removing the same share as the tag (12.7%), from whichever tail loses more (whole-sample cut, which flatters them). Removed mean / total / halves:
+  upper half tag                       n  406 -0.122 /  -49.3 / +0.058 -0.248
+  first rung v 20-day high (high)      n  406 +0.042 /  +17.2 / +0.211 -0.082 | share also upper-half 36%
+  daily EMA50 > EMA200 = 0             n 1468 +0.076 / +111.1 / +0.125 +0.012 | share also upper-half 7%
+  daily EMA50 > EMA200 = 1             n 1729 +0.028 /  +47.9 / +0.173 -0.089 | share also upper-half 17%
+  book's own up-trend flag = 0         n 1885 +0.048 /  +90.9 / +0.137 -0.055 | share also upper-half 4%
+  book's own up-trend flag = 1         n 1312 +0.052 /  +68.1 / +0.168 -0.041 | share also upper-half 26%
+  fall into the bid, prior 4h (low)    n  406 -0.261 / -106.0 / -0.145 -0.338 | share also upper-half 18%
+  realised vol, prior 24h (low)        n  406 -0.259 / -105.1 / -0.159 -0.328 | share also upper-half 17%
+  14-day ATR % (low)                   n  406 -0.210 /  -85.3 / -0.145 -0.250 | share also upper-half 23%
+  coin 20-day return (high)            n  406 +0.161 /  +65.5 / +0.368 -0.041 | share also upper-half 13%
+  last price above first rung (low)    n  406 -0.022 /   -8.8 / +0.113 -0.115 | share also upper-half 14%
+  BTC EMA50 > EMA200 = 0               n 1070 +0.033 /  +35.5 / +0.076 -0.066 | share also upper-half 7%
+  BTC EMA50 > EMA200 = 1               n 2127 +0.058 / +123.5 / +0.212 -0.044 | share also upper-half 16%
+  BTC 20-day return (low)              n  406 +0.151 /  +61.5 / +0.331 -0.198 | share also upper-half 3%
+  BTC itself in upper half of a range = 0 n 2722 +0.100 / +273.6 / +0.205 +0.000 | share also upper-half 10%
+  BTC itself in upper half of a range = 1 n  475 -0.241 / -114.5 / -0.137 -0.373 | share also upper-half 27%
+
+Distance of first rung under the 20-day high, bands (all campaigns | flagged upper half | not):
+  (-1.0, -0.25]    n  802 +0.142 | upper n  21 +0.107 | not +0.143
+  (-0.25, -0.15]   n 1425 +0.013 | upper n  77 -0.138 | not +0.022
+  (-0.15, -0.1]    n  300 -0.086 | upper n  75 -0.685 | not +0.114
+  (-0.1, -0.06]    n  378 +0.140 | upper n 131 +0.135 | not +0.143
+  (-0.06, -0.03]   n  266 +0.004 | upper n  89 -0.032 | not +0.022
+  (-0.03, 1.0]     n   26 -0.069 | upper n  13 -0.340 | not +0.202
+
+BTC state at the slot (alts' campaigns): no range: broke DOWN <10d ago n395 -0.120 | no range: broke UP <10d ago n350 +0.118 | no range: broke down longer ago n344 +0.122 | no range: broke up longer ago n511 +0.086 | range: below the low n193 +0.191 | range: bottom fifth n309 +0.362 | range: lower middle n620 +0.072 | range: upper half n475 -0.241
