@@ -23,6 +23,7 @@ ROOT = os.environ.get("QLAB_ROOT", os.path.dirname(os.path.dirname(os.path.abspa
 MARKETS = {"BTC": ("binance", "BTCUSDT"), "ETH": ("binance", "ETHUSDT"), "US Tech 100": ("fut", "NQ=F", "USATECHIDXUSD"), "US 500": ("fut", "ES=F", "USA500IDXUSD"),
            "Gold": ("fut", "GC=F", "XAUUSD"), "US crude": ("fut", "CL=F", "LIGHTCMDUSD")}
 WINS = (240, 180, 120, 90, 60, 45, 30); PIV = 5
+MIN_SW, MAX_SLOPE, MIN_AGE, MAX_OUT, MIN_W, MAX_W = 3, 0.30, 48, 0.03, 2.5, 14.0     # v2 (doc 507a): top-bottom-top-bottom (two rotations), 8+ days, flatter, tighter. v1 was 2, 0.45, 36, 0.05, 2.5, 16: it called 55-69% of all time a range; v2 30-46%
 
 def binance(sym, interval, start="2019-06-01"):
     rows = []; s = int(pd.Timestamp(start, tz="UTC").timestamp() * 1000)
@@ -81,15 +82,15 @@ def find_range(H, L, C, A, shi, sli, i):
         for RH in hp[:2]:
             for RL in lp[:2]:
                 w = RH - RL
-                if w <= 0 or not (2.5 * A[i] <= w <= 16 * A[i]): continue
+                if w <= 0 or not (MIN_W * A[i] <= w <= MAX_W * A[i]): continue
                 z = 0.2 * w; top = hi[(H[hi] >= RH - z) & (H[hi] <= RH + 0.02 * w)]; bot = lo[(L[lo] <= RL + z) & (L[lo] >= RL - 0.02 * w)]
                 if len(top) < 2 or len(bot) < 2: continue
                 seq = sorted([(k, 1) for k in top] + [(k, -1) for k in bot]); sw = sum(1 for x, y in zip(seq[:-1], seq[1:]) if x[1] != y[1])
-                if sw < 2: continue
+                if sw < MIN_SW: continue
                 s0 = seq[0][0]; c = C[s0:i + 1]
-                if not (RL <= C[i] <= RH) or ((c > RH + 0.1 * w) | (c < RL - 0.1 * w)).mean() > 0.05 or i - s0 < 36: continue
+                if not (RL <= C[i] <= RH) or ((c > RH + 0.1 * w) | (c < RL - 0.1 * w)).mean() > MAX_OUT or i - s0 < MIN_AGE: continue
                 x = np.arange(len(c)); slope = np.polyfit(x, c, 1)[0] * len(c)
-                if abs(slope) > 0.45 * w: continue
+                if abs(slope) > MAX_SLOPE * w: continue
                 return dict(RH=float(RH), RL=float(RL), s0=int(s0), det=int(i), top=len(top), bot=len(bot))
     return None
 
@@ -170,8 +171,13 @@ def read(name):
             if L[max(i - 6, 0):i + 1].min() < RL: rec = " **Reclaim: traded below the bottom in the last day and has closed back inside.**"
         o.append(f"**RANGING** between **{fmt(RL)}** and **{fmt(RH)}** ({w / px * 100:.1f}% wide, {w / X['A'][i]:.1f} ATR) for {days} days. Top held {cur['top']} times, bottom {cur['bot']} times; spiked above {cur['dev_up']} times and below {cur['dev_dn']} times without breaking.")
         o.append(f"Price is at **{pos:.0f}%** of the range: **{where}**.{rec}")
+        e5 = dd.close.ewm(span=50, adjust=False).mean().iloc[-1]; e2 = dd.close.ewm(span=200, adjust=False).mean().iloc[-1]; upt = e5 > e2; side = "bottom" if upt else "top"; held = cur["bot"] if upt else cur["top"]
+        atx = (pos <= 20) if upt else (pos >= 80); swept = (L[max(i - 6, 0):i + 1].min() < RL) if upt else (H[max(i - 6, 0):i + 1].max() > RH); inside = RL <= px <= RH
+        setup = "PRESENT: swept and back inside at a fresh, trend-side edge" if (swept and inside and held <= 3) else "forming: price is at the trend-side extreme, no sweep yet" if (atx and held <= 3) else "not present"
+        o.append(f"Map flags (doc 507): the daily trend ({'EMA 50 above EMA 200' if upt else 'EMA 50 below EMA 200'}) supports {'BUYING THE BOTTOM' if upt else 'SELLING THE TOP'} only. That edge ({fmt(RL if upt else RH)}) has held {held} times ({'fresh' if held <= 3 else 'worn'}). Sweep in the last day: {'yes' if swept else 'no'}. Set-up: **{setup}**.")
+        head_setup = setup.split(":")[0]
         o.append(f"Middle {fmt(mid)}; most-traded price {fmt(pc)}; lower quarter {fmt(RL + 0.25 * w)}, upper quarter {fmt(RL + 0.75 * w)}. Broken only by three 4-hour closes in a row above {fmt(RH + 0.1 * w)} or below {fmt(RL - 0.1 * w)}.")
-        head = dict(state="Ranging", where=f"{fmt(RL)} to {fmt(RH)}, at {pos:.0f}%: {where.split(':')[0].lower()}")
+        head = dict(state="Ranging", where=f"{fmt(RL)} to {fmt(RH)}, at {pos:.0f}%: {where.split(':')[0].lower()}; trend side = {side}, set-up {head_setup}")
     else:
         sh = X["shi"][X["shi"] + PIV <= i][-2:]; sl = X["sli"][X["sli"] + PIV <= i][-2:]; st = "mixed"
         if len(sh) == 2 and len(sl) == 2:
