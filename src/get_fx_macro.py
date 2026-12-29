@@ -9,7 +9,7 @@ def get(url, t=60):
         r = subprocess.run(["curl", "-sL", "--max-time", str(t), "-A", "Mozilla/5.0", "-H", "Accept: text/csv,application/zip,*/*", url], capture_output=True)
         return r.stdout if r.returncode == 0 and len(r.stdout) > 200 else None
     except Exception as e: print("err", url, e, flush=True); return None
-KEEP = ("US", "GB", "JP", "DE", "XM", "AU", "CA", "CH", "NZ", "NO", "SE")
+KEEP = ("US", "GB", "JP", "DE", "XM", "AU", "CA", "CH", "NZ", "NO", "SE", "MX", "ZA", "TR", "BR", "HU", "PL", "CZ", "IN", "KR", "SG", "CN", "IL", "CL", "CO", "ID", "TH")   # doc 504: high-yield and emerging currencies added
 import csv, gzip
 for ds in ("WS_CBPOL", "WS_XRU", "WS_EER"):
     raw = get(f"https://data.bis.org/static/bulk/{ds}_csv_flat.zip", 300)
