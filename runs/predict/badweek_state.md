@@ -3,8 +3,8 @@ Flag on = dip trades entered this week have paid several times the usual (Turnar
 
 | asof       | market      | week_ended   |   week_pct | bad_week   | below_200day   |   last_day_pct |
 |:-----------|:------------|:-------------|-----------:|:-----------|:---------------|---------------:|
-| 2026-12-24 | US 500      | 2026-12-18   |       3.33 | False      | False          |           0.71 |
-| 2026-12-24 | US Tech 100 | 2026-12-18   |       5.75 | False      | True           |           0.5  |
-| 2026-12-24 | Wall Street | 2026-12-18   |       1.19 | False      | True           |           0.86 |
-| 2026-12-23 | Germany 40  | 2026-12-18   |       0.59 | False      | False          |           1.41 |
+| 2026-12-28 | US 500      | 2026-12-25   |       1.78 | False      | False          |          -0.16 |
+| 2026-12-28 | US Tech 100 | 2026-12-25   |       0.64 | False      | True           |          -0.28 |
+| 2026-12-28 | Wall Street | 2026-12-25   |       1.95 | False      | True           |          -0.11 |
+| 2026-12-28 | Germany 40  | 2026-12-25   |       3.3  | False      | False          |           0.57 |
 | 2026-12-24 | FTSE 100    | 2026-12-18   |      -0.98 | False      | False          |           0.28 |
