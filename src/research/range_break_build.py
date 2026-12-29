@@ -75,7 +75,7 @@ def control(P, SET, T, sk, xk, n=300, seed=7):
     for _ in range(n):
         rs = []
         for r in T.itertuples():
-            X = P[r.mkt][1]; j = int(rng.integers(200, X["N"] - 200)); e = X["C"][j]      # corrected 29 Dec: a buy at ANY time in that market's record. The first version drew within 15 days either side of the real entry, which let the control buy BEFORE the break and collect the break itself; stop = e - (r.e - r.stop) / r.e * e
+            X = P[r.mkt][1]; j = int(rng.integers(200, X["N"] - 200)); e = X["C"][j]; stop = e - (r.e - r.stop) / r.e * e   # corrected 29 Dec: a buy at ANY time in that market's record (the first version drew within 15 days either side of the real entry, so the control could buy BEFORE the break and collect it)
             o = one(X, j, e, 1, r.w / r.e * e, stop, xk)
             if o is None: continue
             c, f = COST[SET[r.mkt]]; days = (X["t"][o[1]] - X["t"][j]).total_seconds() / 86400; rs.append((o[0] / e - 2 * c - f * days) * e / o[2])
