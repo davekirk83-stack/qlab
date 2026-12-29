@@ -1,0 +1,104 @@
+CHECKER 517 - EMA cross book tagged by 4-hour range state (doc 517).  29 Dec 2026.
+Own loader, own trade simulation, own tagging; only structure_scanner.walk borrowed. Scripts c0-c6 and their outputs are in this folder.
+
+VERDICTS
+1. Reproduction                          CONFIRMED      1,710 trades, identical to the owner's file to 15 decimal places; all 1,710 range tags match. Live 670 at -0.225, none 1,040 at -0.005.
+2. Look-ahead in the tag                 CONFIRMED CLEAN  248 entries recomputed from data cut off at the entry time: 0 mismatches. No hindsight fields used.
+3. Real, or proxy / chance               WEAK           Not a proxy for anything simpler (confirmed). But the size depends on where the 4-hour bars happen to start:
+                                                        owner's grid diff -0.220 (t -2.1); the three other grids -0.111, -0.052, -0.127 (t -1.1, -0.5, -1.2).
+4. Dose-response                         WEAK           Width: yes, clean and on every grid (narrow ranges are where the loss is). Position: not monotone. Age of range, time since break: nothing.
+5. Other variants / a profitable one     Split: CONFIRMED in direction for all six. Profitable variant: NOT CONFIRMED - none is positive in both periods and 3 of 4 markets.
+6. Applying it on demo                   REAL OBSTACLES, all solvable: engine holds only ~125 four-hour bars (misses 15% of live ranges); scanner lacks Wall Street and Germany 40; scanner reads Yahoo futures, not IG.
+7. Range ladder, no difference           CONFIRMED      -0.0050% v -0.0048% a ladder, t -0.10.
+8. Skip signals on demo while range live Acceptable as a logged demo experiment, not as a proven fix. Owner's reading: right direction, too generous on size.
+                                                        Expect roughly -0.17 live v -0.04 none (a gain of about 0.05 ATR a trade for the book), not "loss to break-even".
+
+1. REPRODUCTION
+   All 1,710: -0.091 ATR, total -156.4. Live 670: -0.225, total -150.8, 2020-22 -0.285, 2023-26 -0.190, markets NQ -26, US500 -38, Wall St -40, DAX -47.
+   None 1,040: -0.005, total -5.5, 2020-22 -0.002, 2023-26 -0.008. Narrow (<6 ATR) 191: -0.542. Far edge 95: -0.468. Exact.
+   Applying the skip inside the simulation (so a skipped trade no longer blocks the market) gives 1,041 trades, -0.003, total -2.6: the map and the rule agree.
+   Before costs: live -0.143, none +0.076; costs are 0.08 ATR a trade in both. 48 clock hours instead of 48 bars: no change (-0.228 / -0.014).
+   Two things the owner's table hides:
+   (a) "2023-26 -0.190" is two different stretches: 2023-Oct 2025 live -0.317 / none -0.037; Nov 2025-Nov 2026 live +0.101 / none +0.079.
+       In the latest 13 months (also the year the rule was built on) the filter made no difference.
+   (b) "-0.47 at the far edge" is longs AND shorts together (pos is mirrored for shorts). Longs buying the top: 62 trades, -0.32. Shorts selling the bottom: 33 trades, -0.74.
+
+2. LOOK-AHEAD: CLEAN
+   For 248 entries (65 random per market less overlaps, including the 20 per market nearest a detection or a break; 59 within one 4h bar of one) I cut the hourly data
+   at the entry time, dropped any part-built 4h bar, re-ran walk and compared live / position / width with the full-run tag: 0 mismatches.
+   The 4h bar used is complete 0 to 71 hours before entry (median 1 hour), never after. Range top and bottom are fixed at detection; the top/bot touch counts that
+   walk() updates during a range's life (the checker-515 problem) are not used anywhere in the tag. Position uses the last completed 4h close; width uses that bar's trailing ATR.
+   The break bar itself is counted as "no range", which is right: the break is known when that bar closes.
+
+3. REAL OR PROXY / CHANCE
+   (a) Significance, owner's grid: diff -0.220, Welch t -2.13. Bootstrap by calendar month (83 months, four markets together): 95% interval -0.44 to +0.01,
+       3% of draws show no difference. By quarter: -0.41 to -0.03. Month by month, live is worse in only 43 of 78 months (55%): a few bad stretches carry it.
+   (b) By market (live / none): NQ -0.17 / -0.02, US500 -0.25 / -0.09, Wall St -0.21 / +0.02, DAX -0.26 / +0.08. All four the same way.
+       By year, live total: 2020 +13, 2021 -64, 2022 -20, 2023 -54, 2024 -41, 2025 +8, 2026 +7. None: -8, +4, +3, +5, -18, -5, +13.
+       Live is worse in 5 of 7 years; the whole effect is 2021-2024. Longs: -0.20 / -0.10. Shorts: -0.25 / +0.10 (most of the gap is on the short side).
+   (c) Simpler filters at the same share removed (39%), cut on whichever side loses more, whole-sample quantiles (which flatters them). Removed-trades mean / total:
+       range live -0.225 / -151 | 20-day high-low width in ATR (wide) -0.217 / -145 but 2020-22 only -0.109 | daily EMA50 far from EMA200 -0.194 / -131 |
+       20-day efficiency ratio (high) -0.184 / -123 | 4h ADX (high) -0.081 | 1h ADX (high) -0.132 | ATR percentile (low) -0.109 | distance from 200-EMA -0.080 | squeeze depth -0.094.
+       None of these overlaps with "range live" more than chance (23-50% against 39%), and the range tag still splits trades inside each one
+       (e.g. inside trades kept by the 20-day width filter: live -0.18, none +0.15). Regression on all 19 measures plus the tag: tag coefficient -0.32, t -2.4.
+       So it is NOT standing in for low ADX, low volatility, a flat daily trend or closeness to the 200-EMA. The scanner sees something those do not.
+       Note the best simple measures say the opposite of "quiet market": the book loses when the last 20 days were WIDE and the daily trend is extended.
+   (d) Placebo, range state slid 30-300 trading days: owner's grid, placebo removes as much loss in 5 of 2,000 (same slide in all markets) and 8 of 2,000 (independent).
+   (e) THE WEAK POINT. The scanner's 4-hour bars start at 00:00 UTC by default. Starting them 1, 2 or 3 hours later is just as valid. Same trades, same scanner:
+         grid     live n   live     none     diff    t      placebo as good
+         +0h      670     -0.225   -0.005   -0.220  -2.13   3 in 1,000
+         +1h      640     -0.161   -0.050   -0.111  -1.07   92 in 1,000
+         +2h      636     -0.124   -0.072   -0.052  -0.50   247 in 1,000
+         +3h      637     -0.171   -0.044   -0.127  -1.22   60 in 1,000
+       The four grids give the same tag on 89% of trades; the other 11% (183 trades) move the answer that much. The owner's grid is the best of the four.
+       Average of the four: live -0.170, none -0.043, diff -0.128. Trades all four grids call live: 554 at -0.195; none of the four: 973 at -0.048 (t -1.33).
+       On every grid the sign is the same and the no-range trades still lose a little; on no other grid is "no range" break-even.
+       Other settings, owner's grid: scanner v1 (looser) -0.119 / -0.019; stricter than v2 -0.158 / -0.065; weekday-only bars (the scanner's own loader) -0.197 / -0.025;
+       tag one 4h bar late -0.194 / -0.028; one day late -0.178 / -0.045; costs doubled -0.279 / -0.059.
+       Each market tagged with ANOTHER market's range state mostly loses the effect (DAX trades by NQ's state: -0.01 / -0.09), so it is the market's own range that matters.
+
+4. DOSE-RESPONSE
+   Width (owner's grid): under 4.5 ATR -0.66 (75) | 4.5-6 -0.47 (116) | 6-8 -0.20 (152) | 8-10 -0.06 (107) | over 10 -0.05 (220). Clean, and both periods.
+   Narrow (<6 ATR) on each grid: -0.542 (191), -0.440 (179), -0.508 (181), -0.364 (186); all four markets negative on all four grids; placebo as bad 0-1 in 1,000 on each.
+   Wide live ranges (6 ATR and over) on each grid: -0.099, -0.053, +0.028, -0.092: no different from no range at all.
+   So the part that survives everything is: a NARROW 4-hour range is live (11% of trades, 68 to 103 ATR of the 156 lost). "Any range live" is mostly that plus noise.
+   Caveats: 6 ATR was not a pre-stated hypothesis (other cuts agree: <5 -0.48, <7 -0.39, <8 -0.35 averaged over grids), and Nov 2025-Nov 2026 goes the other way
+   (24 narrow trades, +0.52; positive on 3 of 4 grids). By year: 2021 -0.97, 2022 -1.22, 2023 -0.73, 2024 -0.64, 2025 +0.01, 2026 +0.29.
+   Position (0 = own edge, 1 = far edge): 0.2-0.35 -0.08 (60) | 0.35-0.5 -0.47 (128) | 0.5-0.65 +0.10 (194) | 0.65-0.8 -0.35 (181) | 0.8-1.0 -0.47 (87). Not monotone.
+   Far edge is bad on all grids (-0.44 to -0.53) but the middle bucket is just as bad as the far edge: no clear "buying the top" story. Rank correlation with result -0.10.
+   Days since detection: 0-1 -0.42 | 1-3 -0.18 | 3-7 -0.26 | 7-15 -0.30 | over 15 -0.04. No pattern beyond "very old ranges are harmless".
+   No range, days since the last break: 2-5 +0.05 | 5-10 -0.02 | 10-20 0.00 | 20-40 +0.12 | over 40 -0.27. Broke the trade's way -0.04, against +0.06. Nothing. No "just after a break" edge.
+
+5. VARIANTS (live / none, tagged; then the no-range set by period and market)
+   BASE  -0.225 / -0.005 (t -2.1) | T2 -0.165 / +0.010 (t -2.1) | T4 -0.214 / -0.044 (t -1.4) | NOEXT -0.192 / -0.009 (t -1.6) | FRESH -0.164 / -0.015 (t -1.3) | CASH -0.230 / -0.036 (t -1.4).
+   Same direction in all six. No-range set: T2 +0.010 overall but 2020-22 +0.087, 2023-26 -0.058: FAILS. FRESH 2020-22 -0.052, 2023-26 +0.017: FAILS. BASE, T4, NOEXT, CASH negative.
+   No variant is positive after costs in both periods; none has 3 of 4 markets positive with both periods positive. Best case (T2) 95% interval -0.10 to +0.12 a trade.
+   Nothing here is a profitable rule. The filter turns a clear loser into something indistinguishable from zero (BASE filtered: 95% interval -0.14 to +0.15), at best.
+   Worst fall: unfiltered -224 ATR, filtered -63 ATR.
+
+6. APPLYING IT ON DEMO
+   - Data length: the EMA cross engine keeps 6,000 five-minute bars = 500 hours = about 125 four-hour bars. Range state from only the last N 4h bars v full history
+     (240 sampled entries): 125 bars 85% agree (misses 37 live ranges, never invents one); 250 bars 95%; 500 bars 99%; 1,000 bars (about 8 months) 100%.
+     The engine's own bars are not enough. It needs a separate 4-hour history of at least 500, better 1,000 bars per market.
+   - Markets: the scanner's list has US Tech 100 and US 500 (plus BTC, ETH, gold, crude). Wall Street and Germany 40 must be added; Dukascopy files exist for both
+     (USA30IDXUSD, DEUIDXEUR) but the scanner's first-choice source is Yahoo futures, and a Yahoo symbol for the DAX with near-24-hour hours is not a given.
+   - Source mismatch: the map used Dukascopy index bars; the scanner reads Yahoo futures; the engine trades IG prices. Merely starting the 4h bars an hour later flips 5-6% of tags
+     and halves the measured effect, so expect the live tag to differ from the backtest's on a similar share of signals. Only live / not-live and width in ATR are needed, not exact levels.
+   - Timing: the state must come from the last COMPLETED 4h bar at the signal hour's close, computed hourly inside the job, not read from the once-a-day scanner page.
+   - The demo book has taken 2 trades so far (both stopped, 9 and 10 Dec). About 250 signals a year in the backtest, about 97 of them with a range live, 28 with a narrow one.
+
+7. RANGE LADDER (owner's csv, 19,684 ladders)
+   Live 6,356: -0.0050% | none 13,328: -0.0048% | diff -0.0003%, t -0.10; month bootstrap 95% -0.005% to +0.004%. Won 71% v 70%. Exit mix identical (mid 75% / 74%, break 6% / 7%).
+   By market it scatters both ways (FTSE better inside a range, NQ and US500 worse) and both periods are flat. "No transfer" is right: the scanner's range state tells the ladder nothing,
+   which is itself worth noting, since a ladder is supposed to be a range trade.
+
+8. RECOMMENDATION
+   - Demo only: fine to switch on, as an experiment. It costs nothing, the direction is the same in every market, variant, grid and scanner setting, and the tag is honest.
+   - Do not record it as "takes the book to break-even". Honest expectation: live trades about -0.17, the rest about -0.04; the book stays a small loser. In the latest 13 months it did nothing.
+   - Better first version, same effort: record range state AND width; the evidence is in narrow ranges (under about 6 ATR), not in ranges as such.
+   - The demo engine must keep logging the signals it skips, or the filter can never be judged. For every signal, taken or skipped: time, market, side, ATR, range live y/n,
+     range top and bottom, width in ATR, position in range, days since detection, days since last break, and the paper outcome of the skipped trade on the book's own exit rule
+     (stop 1.5 / target 3 / 48 hours, IG prices). Also log the tag from a second 4h grid (+2h) to see how often the two disagree.
+   - Judge after about 100 live-range signals (roughly a year): skipped trades should average clearly below the taken ones; if skipped trades are not worse by about 0.1 ATR, drop it.
+   - Owner's reading: fair on honesty (stated before the map, no profit claimed, no-transfer admitted for the ladder), too generous on size. "Nearly all of the loss is taken while a range
+     is live" is true on one of four equally valid 4-hour grids; on the others a third to a half of the loss sits outside ranges.

@@ -1,0 +1,31 @@
+=== grids: unanimous trades, and narrow / wide by grid ===
+  live in all 4 grids -0.195 (n554) v live in none -0.048 (n973): diff -0.148, Welch t -1.33
+  grid +0h: narrow (<6 ATR) n 191 -0.542 sum -103.4 [20-22 -0.816, 23-Oct25 -0.592, Nov25+ +0.518; mkts neg 4/4] | wide n 479 -0.099 | everything else (wide + none) n 1519 -0.035 sum -52.9 | t narrow v rest -3.43 | placebo as bad: 0/1000
+  grid +1h: narrow (<6 ATR) n 179 -0.440 sum -78.8 [20-22 -0.716, 23-Oct25 -0.439, Nov25+ +0.480; mkts neg 4/4] | wide n 461 -0.053 | everything else (wide + none) n 1531 -0.051 sum -77.6 | t narrow v rest -2.51 | placebo as bad: 1/1000
+  grid +2h: narrow (<6 ATR) n 181 -0.508 sum -91.9 [20-22 -0.782, 23-Oct25 -0.414, Nov25+ -0.047; mkts neg 4/4] | wide n 455 +0.028 | everything else (wide + none) n 1529 -0.042 sum -64.5 | t narrow v rest -3.06 | placebo as bad: 0/1000
+  grid +3h: narrow (<6 ATR) n 186 -0.364 sum -67.7 [20-22 -0.694, 23-Oct25 -0.251, Nov25+ +0.394; mkts neg 4/4] | wide n 451 -0.092 | everything else (wide + none) n 1524 -0.058 sum -88.7 | t narrow v rest -1.97 | placebo as bad: 1/1000
+  width cut tried at other values, owner's grid (live and narrower than X): <4: n38 -1.15, <5: n115 -0.49, <6: n191 -0.54, <7: n265 -0.46, <8: n343 -0.39, <10: n450 -0.31
+  same, average of 4 grids: <4: -0.99, <5: -0.48, <6: -0.46, <7: -0.39, <8: -0.35, <10: -0.25
+
+=== 6. how much 4-hour history does the range state need? (state recomputed from only the last N 4h bars before each sampled entry) ===
+  last  125 4h bars (~21 trading days): agrees with full history 203/240 (85%); says live when full says none 0; misses a live range 37
+  last  250 4h bars (~42 trading days): agrees with full history 229/240 (95%); says live when full says none 0; misses a live range 11
+  last  500 4h bars (~83 trading days): agrees with full history 237/240 (99%); says live when full says none 0; misses a live range 3
+  last 1000 4h bars (~167 trading days): agrees with full history 240/240 (100%); says live when full says none 0; misses a live range 0
+  last 2000 4h bars (~333 trading days): agrees with full history 240/240 (100%); says live when full says none 0; misses a live range 0
+  the demo engine itself holds 6,000 five-minute bars = 500 hours = about 125 four-hour bars
+
+=== 7. range ladder (owner's csv) ===
+  19684 ladders; live n 6356 -0.0050% (sd 0.158) | none n 13328 -0.0048% | diff -0.0003%, Welch t -0.10; won 71% v 70%
+  month-cluster bootstrap of the difference: 95% -0.0049% to +0.0042%
+    FTSE    live n  1673 +0.0010% | none n  2316 -0.0105%
+    GBPUSD  live n  1238 +0.0025% | none n  2695 +0.0005%
+    NQ      live n  1176 -0.0142% | none n  2655 -0.0039%
+    US500   live n  1027 -0.0115% | none n  2898 -0.0038%
+    USDJPY  live n  1242 -0.0065% | none n  2764 -0.0069%
+    side -1 live -0.0067% | none -0.0042%
+    side +1 live -0.0032% | none -0.0053%
+    2020-22 live -0.0055% | none -0.0045%
+    2023-26 live -0.0046% | none -0.0050%
+    by exit: {(False, 'break'): -0.259, (False, 'cap'): -0.316, (False, 'mid'): 0.054, (False, 'regime'): -0.141, (True, 'break'): -0.286, (True, 'mid'): 0.051, (True, 'regime'): -0.13} ; exit mix live {'mid': 0.746, 'regime': 0.192, 'break': 0.063} none {'mid': 0.74, 'regime': 0.194, 'break': 0.066, 'cap': 0.0}
+    typical |result| per ladder 0.089% ; cost-free comparison not possible from the csv (columns: mkt,side,t,r,why,live,pos,wid,trend,since,brk,ym)

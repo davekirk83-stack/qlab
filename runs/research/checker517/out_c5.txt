@@ -1,0 +1,68 @@
+=== 5. each variant, tagged (map) and with the filter applied in the simulation ===
+BASE
+  all                                n 1710 | -0.091 sum  -156.4 | 20-22 -0.098 (-72) | 23-26 -0.086 (-84) [23-Oct25 -0.153, Nov25+ +0.090] | NQ -32 US500 -62 WALLST -35 DAX -27
+  range live                         n  670 | -0.225 sum  -150.8 | 20-22 -0.285 (-71) | 23-26 -0.190 (-80) [23-Oct25 -0.317, Nov25+ +0.101] | NQ -26 US500 -38 WALLST -40 DAX -47
+  no range (tag)                     n 1040 | -0.005 sum    -5.5 | 20-22 -0.002 (-1) | 23-26 -0.008 (-5) [23-Oct25 -0.037, Nov25+ +0.079] | NQ -7 US500 -24 WALLST +4 DAX +20
+  filter applied in the sim          n 1041 | -0.003 sum    -2.6 | 20-22 +0.004 (+2) | 23-26 -0.008 (-5) [23-Oct25 -0.037, Nov25+ +0.079] | NQ -7 US500 -24 WALLST +4 DAX +23
+      diff -0.220, Welch t -2.13
+T2
+  all                                n 1788 | -0.059 sum  -105.0 | 20-22 -0.022 (-17) | 23-26 -0.086 (-88) [23-Oct25 -0.130, Nov25+ +0.028] | NQ -3 US500 -19 WALLST -55 DAX -28
+  range live                         n  698 | -0.165 sum  -115.4 | 20-22 -0.234 (-61) | 23-26 -0.125 (-54) [23-Oct25 -0.234, Nov25+ +0.126] | NQ +0 US500 -28 WALLST -57 DAX -31
+  no range (tag)                     n 1090 | +0.010 sum   +10.4 | 20-22 +0.087 (+44) | 23-26 -0.058 (-34) [23-Oct25 -0.057, Nov25+ -0.060] | NQ -3 US500 +9 WALLST +1 DAX +3
+  filter applied in the sim          n 1091 | +0.011 sum   +12.3 | 20-22 +0.091 (+46) | 23-26 -0.058 (-34) [23-Oct25 -0.057, Nov25+ -0.060] | NQ -3 US500 +9 WALLST +1 DAX +5
+      diff -0.175, Welch t -2.09
+T4
+  all                                n 1659 | -0.111 sum  -183.9 | 20-22 -0.111 (-79) | 23-26 -0.111 (-105) [23-Oct25 -0.238, Nov25+ +0.224] | NQ +10 US500 -60 WALLST -96 DAX -38
+  range live                         n  653 | -0.214 sum  -139.7 | 20-22 -0.278 (-67) | 23-26 -0.176 (-72) [23-Oct25 -0.371, Nov25+ +0.276] | NQ +1 US500 -40 WALLST -55 DAX -45
+  no range (tag)                     n 1006 | -0.044 sum   -44.3 | 20-22 -0.024 (-11) | 23-26 -0.061 (-33) [23-Oct25 -0.143, Nov25+ +0.177] | NQ +9 US500 -20 WALLST -40 DAX +7
+  filter applied in the sim          n 1007 | -0.040 sum   -40.4 | 20-22 -0.015 (-7) | 23-26 -0.061 (-33) [23-Oct25 -0.143, Nov25+ +0.177] | NQ +9 US500 -20 WALLST -40 DAX +11
+      diff -0.170, Welch t -1.43
+NOEXT
+  all                                n 1465 | -0.080 sum  -117.2 | 20-22 -0.099 (-63) | 23-26 -0.065 (-54) [23-Oct25 -0.146, Nov25+ +0.148] | NQ -32 US500 -46 WALLST -25 DAX -14
+  range live                         n  569 | -0.192 sum  -109.0 | 20-22 -0.279 (-61) | 23-26 -0.138 (-48) [23-Oct25 -0.337, Nov25+ +0.331] | NQ -13 US500 -20 WALLST -37 DAX -39
+  no range (tag)                     n  896 | -0.009 sum    -8.2 | 20-22 -0.006 (-2) | 23-26 -0.012 (-6) [23-Oct25 -0.013, Nov25+ -0.010] | NQ -19 US500 -26 WALLST +12 DAX +25
+  filter applied in the sim          n  897 | -0.006 sum    -5.3 | 20-22 +0.001 (+0) | 23-26 -0.012 (-6) [23-Oct25 -0.013, Nov25+ -0.010] | NQ -19 US500 -26 WALLST +12 DAX +28
+      diff -0.182, Welch t -1.63
+FRESH
+  all                                n 1465 | -0.074 sum  -107.7 | 20-22 -0.082 (-50) | 23-26 -0.067 (-57) [23-Oct25 -0.134, Nov25+ +0.108] | NQ -31 US500 -55 WALLST +9 DAX -31
+  range live                         n  578 | -0.164 sum   -94.8 | 20-22 -0.139 (-29) | 23-26 -0.178 (-65) [23-Oct25 -0.303, Nov25+ +0.121] | NQ -15 US500 -31 WALLST -14 DAX -34
+  no range (tag)                     n  887 | -0.015 sum   -12.9 | 20-22 -0.052 (-21) | 23-26 +0.017 (+8) [23-Oct25 -0.011, Nov25+ +0.096] | NQ -16 US500 -23 WALLST +23 DAX +4
+  filter applied in the sim          n  888 | -0.011 sum   -10.0 | 20-22 -0.045 (-18) | 23-26 +0.017 (+8) [23-Oct25 -0.011, Nov25+ +0.096] | NQ -16 US500 -23 WALLST +23 DAX +6
+      diff -0.150, Welch t -1.34
+CASH
+  all                                n  929 | -0.112 sum  -104.3 | 20-22 -0.075 (-30) | 23-26 -0.140 (-74) [23-Oct25 -0.252, Nov25+ +0.198] | NQ +0 US500 -85 WALLST +11 DAX -30
+  range live                         n  366 | -0.230 sum   -84.1 | 20-22 -0.172 (-23) | 23-26 -0.263 (-61) [23-Oct25 -0.375, Nov25+ +0.042] | NQ -3 US500 -34 WALLST -21 DAX -26
+  no range (tag)                     n  563 | -0.036 sum   -20.2 | 20-22 -0.028 (-7) | 23-26 -0.043 (-13) [23-Oct25 -0.159, Nov25+ +0.343] | NQ +3 US500 -51 WALLST +32 DAX -4
+  filter applied in the sim          n  563 | -0.036 sum   -20.2 | 20-22 -0.028 (-7) | 23-26 -0.043 (-13) [23-Oct25 -0.159, Nov25+ +0.343] | NQ +3 US500 -51 WALLST +32 DAX -4
+      diff -0.194, Welch t -1.39
+
+=== no-range mean and t against zero, by variant (month-cluster bootstrap 95%) ===
+  BASE   filtered: -0.003 a trade, 95% -0.141 to +0.146; share of draws above zero 0.49; by year {2020: -8.0, 2021: 7.0, 2022: 3.0, 2023: 5.0, 2024: -18.0, 2025: -5.0, 2026: 13.0}
+  T2     filtered: +0.011 a trade, 95% -0.103 to +0.118; share of draws above zero 0.58; by year {2020: 24.0, 2021: -0.0, 2022: 23.0, 2023: -1.0, 2024: -20.0, 2025: -9.0, 2026: -4.0}
+  T4     filtered: -0.040 a trade, 95% -0.197 to +0.125; share of draws above zero 0.31; by year {2020: -25.0, 2021: 1.0, 2022: 17.0, 2023: -35.0, 2024: -24.0, 2025: 2.0, 2026: 23.0}
+  NOEXT  filtered: -0.006 a trade, 95% -0.152 to +0.146; share of draws above zero 0.47; by year {2020: -11.0, 2021: 12.0, 2022: -0.0, 2023: 9.0, 2024: -17.0, 2025: -1.0, 2026: 4.0}
+  FRESH  filtered: -0.011 a trade, 95% -0.152 to +0.129; share of draws above zero 0.43; by year {2020: -25.0, 2021: -10.0, 2022: 17.0, 2023: 4.0, 2024: -3.0, 2025: -7.0, 2026: 14.0}
+  CASH   filtered: -0.036 a trade, 95% -0.236 to +0.179; share of draws above zero 0.37; by year {2020: 21.0, 2021: -4.0, 2022: -24.0, 2023: -4.0, 2024: -18.0, 2025: -9.0, 2026: 18.0}
+
+=== robustness of the BASE split ===
+  as the owner ran it                                  live n 670 -0.225 sum  -150.8 [20-22 -0.285 | 23-26 -0.190] | none n 1040 -0.005 sum   -5.5 [20-22 -0.002 | 23-26 -0.008] | mkts live<none 4/4
+  4-hour bars started 1h later                         live n 640 -0.161 sum  -103.1 [20-22 -0.201 | 23-26 -0.137] | none n 1070 -0.050 sum  -53.2 [20-22 -0.048 | 23-26 -0.051] | mkts live<none 3/4
+  4-hour bars started 2h later                         live n 636 -0.124 sum   -78.9 [20-22 -0.158 | 23-26 -0.105] | none n 1074 -0.072 sum  -77.4 [20-22 -0.071 | 23-26 -0.073] | mkts live<none 2/4
+  4-hour bars started 3h later                         live n 637 -0.171 sum  -109.0 [20-22 -0.205 | 23-26 -0.151] | none n 1073 -0.044 sum  -47.4 [20-22 -0.047 | 23-26 -0.042] | mkts live<none 3/4
+  4-hour bars from weekdays only (scanner's own loader) live n 660 -0.197 sum  -129.9 [20-22 -0.216 | 23-26 -0.184] | none n 1050 -0.025 sum  -26.5 [20-22 -0.033 | 23-26 -0.019] | mkts live<none 4/4
+  tag delayed by one more 4h bar                       live n 655 -0.194 sum  -127.0 [20-22 -0.259 | 23-26 -0.155] | none n 1055 -0.028 sum  -29.4 [20-22 -0.018 | 23-26 -0.036] | mkts live<none 4/4
+  tag delayed by one day (6 bars)                      live n 602 -0.178 sum  -107.0 [20-22 -0.218 | 23-26 -0.154] | none n 1108 -0.045 sum  -49.4 [20-22 -0.046 | 23-26 -0.043] | mkts live<none 4/4
+  exit after 48 clock hours (as the engine) not 48 bars live n 668 -0.228 sum  -152.3 [20-22 -0.274 | 23-26 -0.201] | none n 1035 -0.014 sum  -14.7 [20-22 -0.001 | 23-26 -0.026] | mkts live<none 4/4
+  costs doubled                                        live n 670 -0.279 sum  -187.2 [20-22 -0.341 | 23-26 -0.243] | none n 1040 -0.059 sum  -61.2 [20-22 -0.055 | 23-26 -0.062] | mkts live<none 4/4
+  no costs (spread 0; financing kept)                  live n 670 -0.171 sum  -114.4 [20-22 -0.229 | 23-26 -0.136] | none n 1040 +0.048 sum  +50.1 [20-22 +0.051 | 23-26 +0.046] | mkts live<none 4/4
+  scanner v1 settings (looser ranges)                  live n 1242 -0.119 sum  -147.4 [20-22 -0.122 | 23-26 -0.116] | none n  468 -0.019 sum   -9.0 [20-22 -0.026 | 23-26 -0.015] | mkts live<none 3/4
+  stricter than v2 (slope .22, age 60, out .02, max 12) live n 485 -0.158 sum   -76.5 [20-22 -0.243 | 23-26 -0.113] | none n 1225 -0.065 sum  -79.9 [20-22 -0.056 | 23-26 -0.073] | mkts live<none 4/4
+  cross-tag (trades of row market, range state of column market): live mean / none mean
+    NQ NQ: -0.17 / -0.02 | US500: -0.19 / -0.03 | WALLST: -0.24 / +0.01 | DAX: -0.05 / -0.09
+    US500 NQ: -0.24 / -0.10 | US500: -0.25 / -0.09 | WALLST: -0.18 / -0.13 | DAX: -0.09 / -0.19
+    WALLST NQ: -0.11 / -0.06 | US500: +0.01 / -0.12 | WALLST: -0.21 / +0.02 | DAX: +0.02 / -0.13
+    DAX NQ: -0.01 / -0.09 | US500: -0.07 / -0.06 | WALLST: -0.09 / -0.05 | DAX: -0.26 / +0.08
+
+  BASE with the filter applied in the simulation: 1041 trades (the tag alone leaves 1040; 1 extra trades become possible because a skipped trade no longer blocks the market)
+  filtered BASE by year: {2020: {'size': 188, 'sum': -8.3}, 2021: {'size': 143, 'sum': 7.3}, 2022: {'size': 152, 'sum': 2.9}, 2023: {'size': 138, 'sum': 5.0}, 2024: {'size': 169, 'sum': -17.6}, 2025: {'size': 121, 'sum': -5.0}, 2026: {'size': 130, 'sum': 13.1}}
+  filtered BASE worst fall -63.2 ATR; unfiltered worst fall -224.3 ATR

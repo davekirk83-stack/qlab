@@ -1,0 +1,15 @@
+grid +0h: live n 670 -0.225 (sum -150.8) | none -0.005 (sum -5.5) | diff -0.220 Welch t -2.13 | month-bootstrap share diff>=0 0.035 | placebo (same offset all markets) removing as much: 3/1000 | narrow<6: n 191 -0.542 | far edge: n 95 -0.468 | live 20-22 -0.285 23-Oct25 -0.317 Nov25+ +0.101
+grid +1h: live n 640 -0.161 (sum -103.1) | none -0.050 (sum -53.2) | diff -0.111 Welch t -1.07 | month-bootstrap share diff>=0 0.175 | placebo (same offset all markets) removing as much: 92/1000 | narrow<6: n 179 -0.440 | far edge: n 108 -0.442 | live 20-22 -0.201 23-Oct25 -0.230 Nov25+ +0.082
+grid +2h: live n 636 -0.124 (sum -78.9) | none -0.072 (sum -77.4) | diff -0.052 Welch t -0.50 | month-bootstrap share diff>=0 0.313 | placebo (same offset all markets) removing as much: 247/1000 | narrow<6: n 181 -0.508 | far edge: n 93 -0.449 | live 20-22 -0.158 23-Oct25 -0.181 Nov25+ +0.077
+grid +3h: live n 637 -0.171 (sum -109.0) | none -0.044 (sum -47.4) | diff -0.127 Welch t -1.22 | month-bootstrap share diff>=0 0.139 | placebo (same offset all markets) removing as much: 60/1000 | narrow<6: n 186 -0.364 | far edge: n 96 -0.525 | live 20-22 -0.205 23-Oct25 -0.261 Nov25+ +0.103
+
+agreement of the four grids on the same 1,710 trades (number of grids calling a range live):
+  live in 0 of 4 grids: n  973 | -0.048 | sum   -46.5 | 20-22 -0.025 | 23-26 -0.068
+  live in 1 of 4 grids: n   64 | +0.069 | sum    +4.4 | 20-22 -0.289 | 23-26 +0.243
+  live in 2 of 4 grids: n   54 | -0.085 | sum    -4.6 | 20-22 -0.283 | 23-26 +0.278
+  live in 3 of 4 grids: n   65 | -0.021 | sum    -1.3 | 20-22 -0.017 | 23-26 -0.023
+  live in 4 of 4 grids: n  554 | -0.195 | sum  -108.3 | 20-22 -0.224 | 23-26 -0.179
+  tag identical in all four grids: 89% of trades; pairwise agreement with the owner's grid: +1h 94%, +2h 94%, +3h 95%
+  average of the four grids: live -0.170, none -0.043, diff -0.128
+  majority rule (live in 2+ grids): n 673 -0.170 sum -114.2 | rest n 1037 -0.041 sum -42.2
+  any grid live: n 737 -0.149 sum -109.8 | rest n 973 -0.048 sum -46.5
