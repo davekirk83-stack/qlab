@@ -1,0 +1,108 @@
+  built USATECHIDXUSD: stretch 2.3x, cost a side after stretch 0.023%
+  built USA500IDXUSD: stretch 3.2x, cost a side after stretch 0.032%
+  built USA30IDXUSD: stretch 3.3x, cost a side after stretch 0.033%
+  built USSC2000IDXUSD: stretch 2.1x, cost a side after stretch 0.021%
+  built DEUIDXEUR: stretch 3.0x, cost a side after stretch 0.030%
+  built GBRIDXGBP: stretch 3.6x, cost a side after stretch 0.036%
+  built XAUUSD: stretch 3.0x, cost a side after stretch 0.030%
+  built XAGUSD: stretch 1.5x, cost a side after stretch 0.045%
+  built LIGHTCMDUSD: stretch 1.3x, cost a side after stretch 0.038%
+  built BRENTCMDUSD: stretch 1.4x, cost a side after stretch 0.042%
+  built EURUSD: stretch 6.6x, cost a side after stretch 0.033%
+  built GBPUSD: stretch 5.9x, cost a side after stretch 0.030%
+  built USDJPY: stretch 6.1x, cost a side after stretch 0.030%
+  built AUDUSD: stretch 4.6x, cost a side after stretch 0.023%
+
+columns: all 14 markets 2020-23 | 2024-26 | indices | metals and oil | FX   (trades, net R a trade after spread and financing)
+CONTROL random long, same trend state           2137 -0.03R |  1802 -0.11R |  1854 -0.10R |  1068 +0.07R |  1017 -0.14R
+CONTROL random short, same trend state          1652 -0.18R |  1040 -0.30R |   982 -0.29R |   811 -0.17R |   899 -0.21R
+
+01 opening range
+  BASE                                           692 -0.12R |   434 -0.18R |     0   n/a |   470 -0.07R |   656 -0.20R 
+  a in play (first-hour volume 1.5x)             105 +0.05R |    74 -0.49R |     0   n/a |    78 -0.22R |   101 -0.13R 
+  c with the first hour's direction              517 -0.05R |   328 -0.20R |     0   n/a |   346 -0.11R |   499 -0.11R 
+
+03 VWAP reclaim
+  BASE                                           552 -0.06R |   456 +0.08R |     0   n/a |   441 +0.14R |   567 -0.10R 
+  a 16+ bars under first                         407 -0.09R |   325 -0.22R |     0   n/a |   329 -0.14R |   403 -0.15R 
+  b next bar holds                               405 -0.13R |   331 +0.06R |     0   n/a |   338 +0.02R |   398 -0.11R 
+
+04 prior-day high
+  BASE                                           397 -0.06R |   314 -0.09R |     0   n/a |   341 -0.14R |   370 -0.02R 
+  a hold four closes                             236 -0.01R |   187 -0.05R |     0   n/a |   210 -0.11R |   213 +0.05R 
+  b narrow yesterday                             255 -0.00R |   197 -0.13R |     0   n/a |   204 -0.04R |   248 -0.07R 
+
+05 pivot R1
+  BASE                                           300 -0.12R |   233 +0.01R |     0   n/a |   248 -0.05R |   285 -0.08R 
+  a hold four closes                             172 -0.12R |   135 +0.03R |     0   n/a |   145 -0.13R |   162 +0.01R 
+  b narrow yesterday                             223 -0.04R |   165 -0.13R |     0   n/a |   176 -0.03R |   212 -0.11R 
+
+06 breakout retest
+  BASE                                           357 -0.07R |   281 -0.05R |     0   n/a |   312 -0.19R |   326 +0.07R 
+  a retest an hour+ later                        119 -0.16R |    91 +0.07R |     0   n/a |    96 +0.02R |   114 -0.13R 
+  b retest bar closes top half                   252 -0.05R |   212 -0.15R |     0   n/a |   233 -0.20R |   231 +0.00R 
+
+07 failed breakout
+  BASE                                           224 -0.13R |   146 -0.23R |     0   n/a |   138 -0.18R |   232 -0.16R 
+  a fast failure (4 bars)                        177 -0.05R |   116 -0.31R |     0   n/a |   108 -0.16R |   185 -0.15R 
+  b mirror: failed breakdown LONG                246 -0.19R |   232 -0.09R |     0   n/a |   222 -0.04R |   256 -0.22R 
+
+08 volume climax
+  BASE                                           135 +0.02R |   168 -0.20R |   192 -0.44R |    52 +1.13R |    59 -0.10R 
+  a after a 3% fall                               34 +0.14R |    34 -0.58R |    36 -0.37R |    21 +0.18R |    11 -0.47R 
+  b after a 5% fall                               11 +0.16R |    10 -0.38R |    10 -0.17R |     8 -0.01R |     3 -0.06R 
+
+09 NR7 hour
+  BASE                                          2883 -0.13R |  2083 -0.12R |  2079 -0.16R |  1359 +0.02R |  1528 -0.19R 
+  a NR7 + inside bar                             881 -0.04R |   646 -0.18R |   645 -0.23R |   406 +0.08R |   476 -0.07R 
+  b volume contracted before                    2713 -0.12R |  1958 -0.10R |  1961 -0.16R |  1290 +0.03R |  1420 -0.19R 
+
+11 Bollinger squeeze
+  BASE                                          1269 -0.15R |   873 -0.12R |   886 -0.18R |   603 -0.10R |   653 -0.12R 
+  a inside Keltner                               909 -0.17R |   619 -0.19R |   591 -0.22R |   461 -0.14R |   476 -0.16R 
+  b volume + 3-bar momentum                     1011 -0.24R |   646 -0.10R |   668 -0.24R |   477 -0.16R |   512 -0.13R 
+
+12 bull flag
+  BASE                                            68 -0.13R |    46 -0.36R |    35 -0.40R |    45 -0.41R |    34 +0.21R 
+  a volume contracted in flag                     48 +0.00R |    36 -0.65R |    28 -0.40R |    33 -0.30R |    23 -0.10R 
+
+13 VWAP stretch (short)
+  BASE                                           153 -0.12R |    80 -0.11R |     0   n/a |    66 -0.14R |   167 -0.10R 
+  a 5% stretch                                    24 -0.25R |    10 -0.12R |     0   n/a |    13 -0.01R |    21 -0.33R 
+
+14 head and shoulders
+  BASE                                           350 -0.40R |   158 -0.39R |   199 -0.52R |   123 -0.24R |   186 -0.37R 
+  a decisive neckline break                      117 -0.42R |    59 -0.18R |    60 -0.36R |    50 -0.10R |    66 -0.51R 
+
+15 ascending triangle
+  BASE                                          1477 -0.11R |  1237 -0.14R |  1263 -0.11R |   735 -0.06R |   716 -0.21R 
+  a decisive bar                                 670 -0.15R |   543 -0.07R |   573 -0.09R |   332 -0.13R |   308 -0.13R 
+  b volume contracted before                    1109 -0.13R |   927 -0.14R |   984 -0.10R |   541 -0.07R |   511 -0.26R 
+  c new 24h high                                 437 +0.01R |   323 -0.13R |   353 -0.00R |   206 -0.06R |   201 -0.13R 
+
+16 inside bar 1h
+  BASE                                          2548 -0.16R |  1823 -0.19R |  1842 -0.20R |  1209 -0.09R |  1320 -0.21R 
+  a NR7 + inside bar                             881 -0.04R |   646 -0.18R |   645 -0.23R |   406 +0.08R |   476 -0.07R 
+  b volume contracted before                    2149 -0.16R |  1501 -0.17R |  1529 -0.20R |  1019 -0.07R |  1102 -0.20R 
+
+17 US open range
+  BASE                                          1589 -0.08R |  1219 -0.22R |  1306 -0.18R |   756 -0.12R |   746 -0.09R 
+  a pre-open volume 1.5x                         210 -0.09R |   174 -0.32R |   202 -0.45R |    86 -0.22R |    96 +0.36R 
+  b with the day so far                         1232 -0.08R |   932 -0.24R |  1010 -0.18R |   588 -0.14R |   566 -0.10R 
+
+18 support turns resistance
+  BASE                                           290 -0.15R |   186 -0.44R |     0   n/a |   191 -0.24R |   285 -0.28R 
+  a retest an hour+ later                        111 -0.42R |    79 -0.39R |     0   n/a |    76 -0.57R |   114 -0.31R 
+
+19 higher-low pullback
+  BASE                                          1577 -0.06R |  1269 -0.01R |  1319 -0.03R |   772 +0.07R |   755 -0.16R 
+  a third low at rising 20-hour average          735 -0.03R |   654 -0.11R |   702 -0.12R |   339 +0.09R |   348 -0.13R 
+
+20 swing-high break, ATR stop
+  BASE                                          2539 -0.08R |  2047 -0.08R |  2123 -0.11R |  1227 +0.07R |  1236 -0.19R 
+  a new 24h high                                 951 -0.13R |   729 -0.11R |   803 -0.17R |   479 -0.11R |   398 -0.05R 
+  b decisive bar                                1838 -0.05R |  1456 -0.08R |  1537 -0.08R |   907 +0.04R |   850 -0.15R 
+
+TRAVELS:
+
+BY MARKET, base of the setups that travel (net R a trade, trades):

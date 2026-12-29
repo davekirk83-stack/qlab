@@ -1,0 +1,110 @@
+  built USATECHIDXUSD: stretch 2.3x, cost a side after stretch 0.023%
+  built USA500IDXUSD: stretch 3.2x, cost a side after stretch 0.032%
+  built USA30IDXUSD: stretch 3.3x, cost a side after stretch 0.033%
+  built USSC2000IDXUSD: stretch 2.1x, cost a side after stretch 0.021%
+  built DEUIDXEUR: stretch 3.0x, cost a side after stretch 0.030%
+  built GBRIDXGBP: stretch 3.6x, cost a side after stretch 0.036%
+  built XAUUSD: stretch 3.0x, cost a side after stretch 0.030%
+  built XAGUSD: stretch 1.5x, cost a side after stretch 0.045%
+  built LIGHTCMDUSD: stretch 1.3x, cost a side after stretch 0.038%
+  built BRENTCMDUSD: stretch 1.4x, cost a side after stretch 0.042%
+  built EURUSD: stretch 6.6x, cost a side after stretch 0.033%
+  built GBPUSD: stretch 5.9x, cost a side after stretch 0.030%
+  built USDJPY: stretch 6.1x, cost a side after stretch 0.030%
+  built AUDUSD: stretch 4.6x, cost a side after stretch 0.023%
+
+columns: all 14 markets 2020-23 | 2024-26 | indices | metals and oil | FX   (trades, net R a trade after spread and financing)
+CONTROL random long, same trend state           2137 +0.01R |  1802 -0.07R |  1854 -0.09R |  1068 +0.08R |  1017 -0.02R
+CONTROL random short, same trend state          1652 -0.14R |  1040 -0.26R |   982 -0.28R |   811 -0.17R |   899 -0.10R
+
+01 opening range
+  BASE                                          1659 -0.11R |  1144 -0.19R |  1249 -0.20R |   763 -0.09R |   791 -0.10R 
+  a in play (first-hour volume 1.5x)             254 -0.09R |   207 -0.43R |   210 -0.25R |   124 -0.39R |   127 -0.09R 
+  c with the first hour's direction             1222 -0.08R |   839 -0.18R |   942 -0.17R |   517 -0.16R |   602 -0.01R 
+
+03 VWAP reclaim
+  BASE                                          1443 -0.05R |  1204 -0.05R |  1276 -0.12R |   715 +0.03R |   656 -0.00R 
+  a 16+ bars under first                        1066 -0.07R |   869 -0.16R |   927 -0.13R |   537 -0.19R |   471 +0.00R 
+  b next bar holds                              1097 -0.11R |   889 -0.08R |   958 -0.17R |   554 -0.07R |   474 -0.00R 
+
+04 prior-day high
+  BASE                                          1001 -0.05R |   790 -0.09R |   875 -0.13R |   502 -0.10R |   414 +0.12R 
+  a hold four closes                             607 +0.02R |   497 -0.14R |   534 -0.15R |   321 -0.05R |   249 +0.16R 
+  b narrow yesterday                             728 -0.07R |   573 -0.20R |   669 -0.22R |   334 -0.08R |   298 +0.03R 
+
+05 pivot R1
+  BASE                                           766 -0.10R |   610 -0.03R |   671 -0.15R |   381 -0.03R |   324 +0.05R 
+  a hold four closes                             437 +0.04R |   366 +0.04R |   384 -0.06R |   230 +0.06R |   189 +0.23R <== TRAVELS
+  b narrow yesterday                             623 -0.15R |   479 -0.11R |   558 -0.22R |   291 -0.07R |   253 +0.00R 
+
+06 breakout retest
+  BASE                                           913 +0.00R |   725 -0.05R |   805 -0.09R |   462 -0.07R |   371 +0.19R 
+  a retest an hour+ later                        347 -0.11R |   246 +0.06R |   301 -0.13R |   157 +0.15R |   135 -0.04R 
+  b retest bar closes top half                   682 +0.01R |   538 -0.07R |   598 -0.07R |   356 -0.11R |   266 +0.20R 
+
+07 failed breakout
+  BASE                                           527 -0.12R |   333 -0.11R |   321 -0.16R |   256 -0.07R |   283 -0.12R 
+  a fast failure (4 bars)                        398 -0.10R |   251 -0.22R |   233 -0.24R |   195 -0.07R |   221 -0.11R 
+  b mirror: failed breakdown LONG                725 -0.19R |   610 -0.14R |   637 -0.16R |   373 -0.17R |   325 -0.17R 
+
+08 volume climax
+  BASE                                           135 +0.05R |   168 -0.18R |   192 -0.43R |    52 +1.13R |    59 +0.01R 
+  a after a 3% fall                               34 +0.16R |    34 -0.55R |    36 -0.37R |    21 +0.18R |    11 -0.37R 
+  b after a 5% fall                               11 +0.21R |    10 -0.37R |    10 -0.17R |     8 -0.01R |     3 +0.10R 
+
+09 NR7 hour
+  BASE                                          2883 -0.09R |  2083 -0.07R |  2079 -0.16R |  1359 +0.02R |  1528 -0.07R 
+  a NR7 + inside bar                             881 +0.00R |   646 -0.13R |   645 -0.22R |   406 +0.08R |   476 +0.06R 
+  b volume contracted before                    2713 -0.08R |  1958 -0.06R |  1961 -0.15R |  1290 +0.04R |  1420 -0.07R 
+
+11 Bollinger squeeze
+  BASE                                          1269 -0.11R |   873 -0.08R |   886 -0.17R |   603 -0.09R |   653 -0.01R 
+  a inside Keltner                               909 -0.13R |   619 -0.15R |   591 -0.21R |   461 -0.14R |   476 -0.05R 
+  b volume + 3-bar momentum                     1011 -0.20R |   646 -0.05R |   668 -0.23R |   477 -0.16R |   512 -0.01R 
+
+12 bull flag
+  BASE                                            68 -0.08R |    46 -0.33R |    35 -0.39R |    45 -0.41R |    34 +0.33R 
+  a volume contracted in flag                     48 +0.05R |    36 -0.64R |    28 -0.39R |    33 -0.30R |    23 -0.00R 
+
+13 VWAP stretch (short)
+  BASE                                           430 -0.15R |   173 -0.19R |   284 -0.30R |   115 -0.13R |   204 +0.02R 
+  a 5% stretch                                    53 -0.51R |    25 +0.14R |    33 -0.20R |    18 -0.29R |    27 -0.43R 
+
+14 head and shoulders
+  BASE                                           350 -0.37R |   158 -0.35R |   199 -0.52R |   123 -0.23R |   186 -0.29R 
+  a decisive neckline break                      117 -0.40R |    59 -0.14R |    60 -0.36R |    50 -0.10R |    66 -0.45R 
+
+15 ascending triangle
+  BASE                                          1477 -0.08R |  1237 -0.10R |  1263 -0.10R |   735 -0.06R |   716 -0.08R 
+  a decisive bar                                 670 -0.11R |   543 -0.03R |   573 -0.08R |   332 -0.12R |   308 -0.01R 
+  b volume contracted before                    1109 -0.09R |   927 -0.10R |   984 -0.09R |   541 -0.07R |   511 -0.13R 
+  c new 24h high                                 437 +0.05R |   323 -0.10R |   353 +0.01R |   206 -0.05R |   201 -0.02R 
+
+16 inside bar 1h
+  BASE                                          2548 -0.12R |  1823 -0.15R |  1842 -0.19R |  1209 -0.08R |  1320 -0.10R 
+  a NR7 + inside bar                             881 +0.00R |   646 -0.13R |   645 -0.22R |   406 +0.08R |   476 +0.06R 
+  b volume contracted before                    2149 -0.12R |  1501 -0.13R |  1529 -0.19R |  1019 -0.06R |  1102 -0.09R 
+
+17 US open range
+  BASE                                          1589 -0.04R |  1219 -0.18R |  1306 -0.17R |   756 -0.12R |   746 +0.04R 
+  a pre-open volume 1.5x                         210 -0.05R |   174 -0.28R |   202 -0.44R |    86 -0.21R |    96 +0.52R 
+  b with the day so far                         1232 -0.04R |   932 -0.20R |  1010 -0.17R |   588 -0.13R |   566 +0.03R 
+
+18 support turns resistance
+  BASE                                           653 -0.27R |   379 -0.45R |   397 -0.54R |   297 -0.15R |   338 -0.25R 
+  a retest an hour+ later                        272 -0.50R |   151 -0.43R |   181 -0.64R |   105 -0.38R |   137 -0.32R 
+
+19 higher-low pullback
+  BASE                                          1577 -0.02R |  1269 +0.03R |  1319 -0.02R |   772 +0.08R |   755 -0.03R 
+  a third low at rising 20-hour average          735 +0.01R |   654 -0.07R |   702 -0.11R |   339 +0.09R |   348 +0.01R 
+
+20 swing-high break, ATR stop
+  BASE                                          2539 -0.05R |  2047 -0.04R |  2123 -0.10R |  1227 +0.08R |  1236 -0.08R 
+  a new 24h high                                 951 -0.10R |   729 -0.07R |   803 -0.16R |   479 -0.11R |   398 +0.09R 
+  b decisive bar                                1838 -0.02R |  1456 -0.04R |  1537 -0.07R |   907 +0.04R |   850 -0.03R 
+
+TRAVELS:
+  05 pivot R1 / a hold four closes: 803 trades, +0.04R; 2024-26 +0.04R; win 38%
+
+BY MARKET, base of the setups that travel (net R a trade, trades):
+  05 pivot R1: USATECHI -0.10 (121), USA500ID -0.11 (130), USA30IDX -0.13 (114), USSC2000 -0.26 (97), DEUIDXEU +0.08 (97), GBRIDXGB -0.36 (112), XAUUSD +0.33 (96), XAGUSD -0.14 (89), LIGHTCMD -0.20 (102), BRENTCMD -0.09 (94), EURUSD -0.17 (72), GBPUSD -0.22 (74), USDJPY +0.67 (93), AUDUSD -0.22 (85)

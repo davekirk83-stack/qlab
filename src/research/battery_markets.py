@@ -11,7 +11,8 @@ periods and in at least two of the three groups AND beats the control of its dir
 import warnings; warnings.filterwarnings("ignore")
 import glob, sys, numpy as np, pandas as pd
 G = dict(indices=("USATECHIDXUSD", "USA500IDXUSD", "USA30IDXUSD", "USSC2000IDXUSD", "DEUIDXEUR", "GBRIDXGBP"), metals_oil=("XAUUSD", "XAGUSD", "LIGHTCMDUSD", "BRENTCMDUSD"), fx=("EURUSD", "GBPUSD", "USDJPY", "AUDUSD"))
-RAW = {**{m: 0.0001 for m in G["indices"]}, "XAUUSD": 0.0001, "XAGUSD": 0.0003, "LIGHTCMDUSD": 0.0003, "BRENTCMDUSD": 0.0003, **{m: 0.00005 for m in G["fx"]}}; RAWFIN = 0.0002; SC = {}; COSTS = {}
+RAW = {**{m: 0.0001 for m in G["indices"]}, "XAUUSD": 0.0001, "XAGUSD": 0.0003, "LIGHTCMDUSD": 0.0003, "BRENTCMDUSD": 0.0003, **{m: 0.00005 for m in G["fx"]}}; RAWFIN = 0.00018; FXFIN = 0.00005;   # fix after run 1: FX was charged the index financing rate (0.02% a day); IG FX overnight is about a quarter of that
+SC = {}; COSTS = {}
 def LOAD(sym):
     fs = sorted(glob.glob(f"data_dukas/{sym}_*1m.csv.gz")); d = pd.concat([pd.read_csv(f, index_col=0, parse_dates=True) for f in fs]); d = d[~d.index.duplicated()].sort_index(); d = d[(d.index >= "2020-01-01") & (d.index.dayofweek < 5)]
     d = d.resample("15min").agg({"open": "first", "high": "max", "low": "min", "close": "last", "vol": "sum"}).dropna(); d.index = d.index.tz_localize("UTC")
@@ -22,7 +23,8 @@ src = open("src/research/battery_improve2.py").read(); head = src.split('print("
 a = "d = load(sym)"; assert a in head; head = head.replace(a, "d = LOAD(sym)")
 a = 'wide, False, 1)'; assert a in head; head = head.replace(a, 'wide, False, 1, COSTS[sym])')
 a = "out[nm] = dict(K=K, KX=KX,"; assert a in head
-head = head.replace(a, 'q = np.abs(e - wide) / e; ratio = np.maximum(1 + SD * (R + 2 * COSTS[sym] / q) * q, 1e-6); s_ = SC[sym]; rq = np.abs(1 - (wide / e) ** (1 / s_)); R = (SD * (ratio ** (1 / s_) - 1) - 2 * RAW[sym] - RAWFIN * ((tt[KX] - tt[KE]) / np.timedelta64(1, "D"))) / rq; ' + a)
+head = head.replace(a, 'q = np.abs(e - wide) / e; ratio = np.maximum(1 + SD * (R + 2 * COSTS[sym] / q) * q, 1e-6); s_ = SC[sym]; rq = np.abs(1 - (wide / e) ** (1 / s_)); R = (SD * (ratio ** (1 / s_) - 1) - 2 * RAW[sym] - (FXFIN if sym in G["fx"] else RAWFIN) * ((tt[KX] - tt[KE]) / np.timedelta64(1, "D"))) / rq; ' + a)
+head = head.replace('.split("COINS = (")[0])', '.split("COINS = (")[0].replace("b - a < 90", "b - a < 40"))').replace("if b - a < 90: continue", "if b - a < 40: continue")   # fix after run 1: index days have fewer than 90 bars, so the day-based setups had no index trades
 exec(head)
 exec(("@njit\ndef sim_all" + open("src/research/battery_improve.py").read().split("def sim_all")[1].split("MAIN = (")[0]).replace("@njit(cache=True)", "@njit").replace("maker, mode):", "maker, mode, CST):", 1))
 ALL = sum(G.values(), ()); D = {}; ORVD = {}
