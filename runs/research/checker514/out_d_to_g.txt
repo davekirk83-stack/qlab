@@ -1,0 +1,55 @@
+D. SLOW v FAST, same footing (same files, both simulated on 15m bars, same costs, same exit)
+  build slow: n 629 | total +244.1R | mean +0.388R | sum % of position +1597% (mean +2.54%) | worst fall -50.8R / -205% | 2024-26 total +103.9R mean +0.409R sum% +516% | avg stop distance 4.12% of price
+  build fast: n 916 | total +262.5R | mean +0.287R | sum % of position +1025% (mean +1.12%) | worst fall -54.5R / -187% | 2024-26 total +105.8R mean +0.288R sum% +269% | avg stop distance 3.45% of price
+    by year (R, slow | fast): 2020 +71 | +81, 2021 +78 | +80, 2022 -26 | -19, 2023 +18 | +15, 2024 +63 | +45, 2025 +36 | +35, 2026 +5 | +25
+    by year (sum % of position, slow | fast): 2020 +346 | +248, 2021 +755 | +497, 2022 -60 | -82, 2023 +40 | +93, 2024 +451 | +157, 2025 +48 | +106, 2026 +16 | +7
+    month bootstrap, fast minus slow, total R: +18.4 (90% interval -88.3 to +128.5; P(fast>slow) 61%); 2024-26: +1.9 (-73.5 to +74.7; P 52%); monthly correlation slow/fast 0.78
+    month bootstrap, fast minus slow, total pct: -571.9 (90% interval -1187.0 to -7.1; P(fast>slow) 5%); 2024-26: -246.2 (-698.6 to +104.6; P 15%); monthly correlation slow/fast 0.83
+    mean R per trade, fast minus slow: -0.102 (90% interval -0.24 to +0.03)
+    slow total R month-bootstrap 90% interval +108 to +393; P(total<=0) 0.1%
+    fast total R month-bootstrap 90% interval +99 to +441; P(total<=0) 0.2%
+  unseen slow: n 190 | total +54.9R | mean +0.289R | sum % of position +358% (mean +1.88%) | worst fall -24.4R / -146% | 2024-26 total -13.1R mean -0.156R sum% -62% | avg stop distance 4.12% of price
+  unseen fast: n 272 | total +32.2R | mean +0.118R | sum % of position +59% (mean +0.22%) | worst fall -26.7R / -141% | 2024-26 total -13.1R mean -0.106R sum% -102% | avg stop distance 3.47% of price
+    by year (R, slow | fast): 2020 +19 | +7, 2021 +59 | +28, 2022 -13 | +3, 2023 +5 | +9, 2024 -4 | +4, 2025 -3 | -6, 2026 -7 | -10
+    by year (sum % of position, slow | fast): 2020 +2 | -14, 2021 +478 | +179, 2022 -69 | -28, 2023 +13 | +25, 2024 -31 | -8, 2025 -11 | -69, 2026 -20 | -25
+    month bootstrap, fast minus slow, total R: -23.3 (90% interval -76.5 to +24.6; P(fast>slow) 24%); 2024-26: +0.0 (-26.9 to +26.1; P 50%); monthly correlation slow/fast 0.79
+    month bootstrap, fast minus slow, total pct: -301.1 (90% interval -771.0 to +85.9; P(fast>slow) 12%); 2024-26: -39.6 (-154.7 to +80.8; P 30%); monthly correlation slow/fast 0.64
+    mean R per trade, fast minus slow: -0.171 (90% interval -0.46 to +0.07)
+    slow total R month-bootstrap 90% interval -15 to +143; P(total<=0) 10.8%
+    fast total R month-bootstrap 90% interval -41 to +120; P(total<=0) 26.2%
+  fast build trades taken on a range that the slow trade also traded: 85%; fast trades on ranges that never confirmed up (slow never bought): 15%, their mean R -0.73, the others +0.46
+
+F. CONCENTRATION, LOSING RUNS, MONTHS (build markets; then all 24)
+  slow build: total +244.1R; without best 5 +145.2, best 10 +74.6, best 20 -4.1, best 5% of trades -63.0; biggest trade +29.2R; median trade -0.73R; longest losing run 15; months positive 46% (months with no trade 2%); worst month -7.1R; share of markets positive 89%
+  slow build 2024-26: total +103.9R; without best 5 +17.2, best 10 -19.8, best 20 -61.9, best 5% of trades -30.5; biggest trade +29.2R; median trade -0.85R; longest losing run 9; months positive 18% (months with no trade 60%); worst month -6.1R; share of markets positive 72%
+  slow all 24: total +299.0R; without best 5 +182.3, best 10 +103.5, best 20 +5.8, best 5% of trades -114.3; biggest trade +33.8R; median trade -0.82R; longest losing run 20; months positive 48% (months with no trade 1%); worst month -11.4R; share of markets positive 83%
+  slow ten coins: total +233.8R; without best 5 +117.1, best 10 +43.3, best 20 -38.3, best 5% of trades -38.3; biggest trade +33.8R; median trade -1.02R; longest losing run 18; months positive 37% (months with no trade 10%); worst month -8.6R; share of markets positive 90%
+    by market total R (n): ADAUSDT +37 (34), AUSIDXA -10 (36), AVAXUSD +55 (42), BNBUSDT +3 (42), BRENTCM +5 (22), BTCUSDT +16 (46), DEUIDXE +4 (30), DOGEUSD +26 (35), ETHUSDT +21 (49), FRAIDXE +2 (22), GBRIDXG -7 (29), HKGIDXH +14 (17), JPNIDXJ +5 (34), LIGHTCM +3 (25), LINKUSD +31 (40), LTCUSDT -11 (39), SOLUSDT +20 (38), USA30ID +3 (42), USA500I +7 (38), USATECH +6 (33), USSC200 -7 (31), XAGUSD +26 (29), XAUUSD +13 (31), XRPUSDT +35 (35)
+  fast build: total +262.5R; without best 5 +149.2, best 10 +77.3, best 20 -32.3, best 5% of trades -181.7; biggest trade +31.0R; median trade -1.02R; longest losing run 14; months positive 49% (months with no trade 0%); worst month -11.3R; share of markets positive 67%
+  fast build 2024-26: total +105.8R; without best 5 +36.2, best 10 -16.1, best 20 -71.2, best 5% of trades -62.5; biggest trade +17.0R; median trade -1.02R; longest losing run 12; months positive 22% (months with no trade 58%); worst month -9.6R; share of markets positive 67%
+  fast all 24: total +294.6R; without best 5 +165.0, best 10 +87.5, best 20 -31.2, best 5% of trades -270.1; biggest trade +33.3R; median trade -1.03R; longest losing run 17; months positive 47% (months with no trade 0%); worst month -14.1R; share of markets positive 67%
+  fast ten coins: total +174.2R; without best 5 +47.7, best 10 -25.4, best 20 -130.5, best 5% of trades -193.4; biggest trade +33.3R; median trade -1.04R; longest losing run 38; months positive 36% (months with no trade 1%); worst month -11.3R; share of markets positive 60%
+    by market total R (n): ADAUSDT +47 (55), AUSIDXA +2 (44), AVAXUSD +29 (58), BNBUSDT -1 (65), BRENTCM +12 (33), BTCUSDT +24 (66), DEUIDXE -6 (44), DOGEUSD -10 (59), ETHUSDT +40 (70), FRAIDXE -1 (32), GBRIDXG -5 (46), HKGIDXH +5 (29), JPNIDXJ +17 (43), LIGHTCM +15 (39), LINKUSD -5 (62), LTCUSDT -20 (66), SOLUSDT +25 (55), USA30ID +4 (56), USA500I +5 (55), USATECH +20 (36), USSC200 -5 (42), XAGUSD +24 (43), XAUUSD +33 (38), XRPUSDT +45 (52)
+
+E. OVERLAP WITH THE BREAKOUT PAPER BOOK (own implementation of the book's rule, ten coins)
+  book record: 1260 trades (189 a year), won 21%, +0.44R, total +555R; 2024-26 +0.23R (535)   [its own header says about 207 a year, 23% won, +0.35R, +0.21R in 2024-26]
+  slow on ten coins: 400 trades, +0.58R, total +234R (2024-26 +0.44R, n 151)
+     entries within 24h of a book entry on the same coin: 36%; entered while the book already holds that coin: 31%; either: 48%
+     overlapping trades 192: +1.09R (total +209); NOT overlapping 208: +0.12R (total +24; 2024-26 -0.47R, n 76)
+     monthly R correlation with the book +0.59; regression: range-break month = +1.36R + 0.21 x book month (alpha t-stat 1.3)
+     monthly R, annualised mean/sd: book 0.71; range-break 0.82; book + range-break 0.81; book + non-overlapping range-break only 0.70; worst fall in R (monthly): book -131, book + range-break -133
+     2024-26: book +124R (ann. mean/sd 0.36); range-break +66R (0.61); together 0.45; correlation +0.69
+  fast on ten coins: 608 trades, +0.29R, total +174R (2024-26 +0.20R, n 232)
+     entries within 24h of a book entry on the same coin: 34%; entered while the book already holds that coin: 26%; either: 40%
+     overlapping trades 245: +0.68R (total +166); NOT overlapping 363: +0.02R (total +8; 2024-26 -0.34R, n 137)
+     monthly R correlation with the book +0.69; regression: range-break month = +0.38R + 0.23 x book month (alpha t-stat 0.4)
+     monthly R, annualised mean/sd: book 0.71; range-break 0.61; book + range-break 0.73; book + non-overlapping range-break only 0.64; worst fall in R (monthly): book -131, book + range-break -154
+     2024-26: book +124R (ann. mean/sd 0.36); range-break +46R (0.41); together 0.39; correlation +0.78
+
+G. HONEST SIZE ON REVOLUT X SPOT: ten coins, 1% of equity risked a trade, one position per coin, no borrowing (position capped by free cash), 0.14% each side, marked to market daily
+  slow: 400 trades; 2021-26 +26.1% a year, worst drawdown -32.3%; 2024-26 +14.7% a year, worst drawdown -25.0%; 2020 alone +42.5% a year, worst drawdown -17.3%; average share of the account invested 15%; entries cut down for lack of cash 12%; average stop distance 6.5% so a 1% risk is a position of about 18% of the account
+  fast: 608 trades; 2021-26 +21.3% a year, worst drawdown -40.5%; 2024-26 +9.9% a year, worst drawdown -39.8%; 2020 alone +40.7% a year, worst drawdown -23.3%; average share of the account invested 20%; entries cut down for lack of cash 22%; average stop distance 5.2% so a 1% risk is a position of about 22% of the account
+  book (for scale): 1260 trades; 2021-26 +29.3% a year, worst drawdown -67.6%; 2024-26 +18.6% a year, worst drawdown -38.0%; 2020 alone +76.0% a year, worst drawdown -13.1%; average share of the account invested 20%; entries cut down for lack of cash 55%; average stop distance 2.2% so a 1% risk is a position of about 51% of the account
+  for scale, equal-weight buy-and-hold of the ten coins: 2021-26 +24.6% a year, worst drawdown -83.6%; 2024-26 -10.2% a year, worst drawdown -73.2%
+  slow by year: 2020 +42%, 2021 +170%, 2022 -12%, 2023 +12%, 2024 +49%, 2025 +11%, 2026 -10%
+  fast by year: 2020 +41%, 2021 +125%, 2022 -6%, 2023 +13%, 2024 +38%, 2025 +5%, 2026 -9%

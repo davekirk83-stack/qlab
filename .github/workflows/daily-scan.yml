@@ -32,9 +32,10 @@ jobs:
           python src/bond_month_end_paper.py || true   # doc 485: bond month-end paper ledger (no orders)
           python src/breakout_paper.py || true   # doc 498: crypto breakout paper ledger against a random-buy benchmark (no orders)
           python src/structure_scanner.py > /dev/null || true   # docs 504-505: structure scanner page (ranges, trend lines, historical levels; no orders)
+          python src/range_break_paper.py > /dev/null || true   # doc 514: range-break paper ledger with benchmark (no orders)
           python src/move_scan.py || true   # doc 475: big-move scanner (shares and crypto), data only
       - name: Commit
         run: |
           git config user.name "daily-scan"; git config user.email "daily-scan@users.noreply.github.com"
-          git add -f data_daily data_commod data_stocks runs/predict runs/scan runs/cpi_break runs/bond_month_end runs/commod_trend runs/breakout_paper runs/structure runs/research/ibs_vol_ledger.csv; git commit -q -m "daily data + prediction scan $(date -u +%Y-%m-%dT%H:%M)" || true
+          git add -f data_daily data_commod data_stocks runs/predict runs/scan runs/cpi_break runs/bond_month_end runs/commod_trend runs/breakout_paper runs/structure runs/range_break_paper runs/research/ibs_vol_ledger.csv; git commit -q -m "daily data + prediction scan $(date -u +%Y-%m-%dT%H:%M)" || true
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done

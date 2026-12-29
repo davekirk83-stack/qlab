@@ -1,0 +1,29 @@
+CLAIM 1 (4h map, own code)
+ up-breaks all: 685 events, WIN 58.2% (+/-3.7%) | mean ext 0.279
+ lost lows all: 574 events, WIN 49.1% (+/-4.1%)
+  crypto: up 344 events, WIN 57.8% (+/-5.2%) ; lost lows 297 events, WIN 50.2% (+/-5.7%)
+  index: up 226 events, WIN 55.3% (+/-6.5%) ; lost lows 164 events, WIN 47.0% (+/-7.6%)
+  metals/oil: up 115 events, WIN 65.2% (+/-8.7%) ; lost lows 113 events, WIN 49.6% (+/-9.2%)
+  up-breaks 2020-23: 405 events, WIN 57.3% (+/-4.8%)
+  up-breaks 2024-26: 280 events, WIN 59.6% (+/-5.7%)
+  up-breaks by market: min 47% max 74%; markets above 50%: 15/18
+  drift benchmark: random 4h close, same market, same range-height: WIN 50.7% (5-95%: 47.6%-53.9%); real up-break 58.2% beats 100% of 200
+
+CLAIM 2 (confirmation speed, own code; 15m data; one event of each kind per side per two days while the range lives)
+ UP-BREAKS
+   C15   1207 | entry +0.030 beyond | WIN 54.1% (+/-2.8%) | FULL 30% FALSE 47% | 2020-23 54% 2024-26 55%
+   C1H   1139 | entry +0.048 beyond | WIN 55.3% (+/-2.9%) | FULL 31% FALSE 46% | 2020-23 54% 2024-26 57%
+   C4H   1042 | entry +0.084 beyond | WIN 55.6% (+/-3.0%) | FULL 33% FALSE 43% | 2020-23 54% 2024-26 57%
+   SCAN   685 | entry +0.279 beyond | WIN 58.1% (+/-3.8%) | FULL 37% FALSE 35% | 2020-23 57% 2024-26 60%
+ LOST LOWS
+   C15   1127 | entry +0.037 beyond | WIN 51.7% (+/-3.0%) | FULL 22% FALSE 50% | 2020-23 55% 2024-26 48%
+   C1H   1047 | entry +0.055 beyond | WIN 51.2% (+/-3.1%) | FULL 22% FALSE 49% | 2020-23 53% 2024-26 48%
+   C4H    941 | entry +0.089 beyond | WIN 53.4% (+/-3.3%) | FULL 23% FALSE 47% | 2020-23 55% 2024-26 51%
+   SCAN   581 | entry +0.297 beyond | WIN 49.4% (+/-4.1%) | FULL 26% FALSE 40% | 2020-23 50% 2024-26 48%
+  up-breaks crypto: C15 WIN 52% ; C1H WIN 54% ; C4H WIN 53% ; SCAN WIN 58%
+  up-breaks index: C15 WIN 55% ; C1H WIN 55% ; C4H WIN 57% ; SCAN WIN 55%
+  up-breaks metals/oil: C15 WIN 59% ; C1H WIN 61% ; C4H WIN 60% ; SCAN WIN 65%
+
+AUDIT: truncation test of structure_scanner.walk (ranges found using only data to bar n must equal the full-run ranges)
+  72 truncations on 6 markets: 0 mismatches
+  ranges 1273; median life after detection 37 4h bars; share of ranges that end within 3 bars of detection 2.3%; share of all time inside a detected live range 43%

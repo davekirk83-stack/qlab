@@ -1,0 +1,43 @@
+EXTRA 1: daily-trend split against the matched control (market + quarter + trend state). Post-hoc split, not a claim.
+slow15    build uptrend                                n  388 | real +0.585R | control +0.257R | real beats 99.8%
+slow15    build uptrend 2024-26                        n  174 | real +0.443R | control +0.199R | real beats 94.0%
+slow15    build downtrend                              n  241 | real +0.070R | control +0.302R | real beats 4.2%
+slow15    unseen uptrend                               n  109 | real +0.293R | control +0.042R | real beats 88.8%
+slow15    unseen uptrend 2024-26                       n   56 | real -0.348R | control -0.100R | real beats 7.4%
+slow15    unseen downtrend                             n   81 | real +0.283R | control +0.349R | real beats 40.2%
+slow15    ten coins all                                n  400 | real +0.584R | control +0.410R | real beats 90.8%
+slow15    ten coins 2024-26                            n  151 | real +0.436R | control +0.313R | real beats 74.8%
+slow15    ten coins uptrend                            n  210 | real +0.917R | control +0.416R | real beats 99.6%
+slow15    ten coins uptrend 2024-26                    n   77 | real +0.434R | control +0.190R | real beats 85.8%
+slow15    non-crypto all                               n  419 | real +0.156R | control +0.099R | real beats 76.4%
+slow15    non-crypto 2024-26                           n  187 | real +0.133R | control +0.135R | real beats 51.2%
+fast    build uptrend                                n  544 | real +0.377R | control +0.204R | real beats 93.6%
+fast    build uptrend 2024-26                        n  243 | real +0.202R | control +0.097R | real beats 82.4%
+fast    build downtrend                              n  372 | real +0.155R | control +0.318R | real beats 6.8%
+fast    unseen uptrend                               n  151 | real +0.216R | control +0.007R | real beats 86.4%
+fast    unseen uptrend 2024-26                       n   82 | real -0.196R | control -0.197R | real beats 51.0%
+fast    unseen downtrend                             n  121 | real -0.004R | control +0.270R | real beats 11.0%
+fast    ten coins all                                n  608 | real +0.286R | control +0.367R | real beats 24.6%
+fast    ten coins 2024-26                            n  232 | real +0.198R | control +0.295R | real beats 28.2%
+fast    ten coins uptrend                            n  298 | real +0.563R | control +0.366R | real beats 86.4%
+fast    ten coins uptrend 2024-26                    n  110 | real +0.021R | control +0.025R | real beats 51.2%
+fast    non-crypto all                               n  580 | real +0.208R | control +0.069R | real beats 97.0%
+fast    non-crypto 2024-26                           n  259 | real +0.181R | control +0.053R | real beats 86.4%
+
+EXTRA 2: cost stress (extra cost per side added to every trade), mean R build / unseen
+  slow15 crypto: as claimed +0.596 / +0.540; costs doubled +0.534; costs x3 +0.471; average stop distance 6.53%, round-trip cost as a share of 1R 4.3%
+  slow15 index: as claimed +0.033 / +0.103; costs doubled +0.015; costs x3 -0.003; average stop distance 1.56%, round-trip cost as a share of 1R 1.3%
+  slow15 metals/oil: as claimed +0.443 / +nan; costs doubled +0.410; costs x3 +0.377; average stop distance 2.57%, round-trip cost as a share of 1R 2.3%
+  fast crypto: as claimed +0.341 / +0.073; costs doubled +0.267; costs x3 +0.193; average stop distance 5.16%, round-trip cost as a share of 1R 5.4%
+  fast index: as claimed +0.046 / +0.156; costs doubled +0.027; costs x3 +0.008; average stop distance 1.46%, round-trip cost as a share of 1R 1.4%
+  fast metals/oil: as claimed +0.552 / +nan; costs doubled +0.515; costs x3 +0.477; average stop distance 2.26%, round-trip cost as a share of 1R 2.7%
+
+EXTRA 3: months positive, counted over each window's own months
+  slow15 build 2020-23: months positive 46% of 46; worst month -7.1R; total +128.0R
+  slow15 build 2024-26: months positive 43% of 35; worst month -6.1R; total +103.9R
+  slow15 ten coins 2024-26: months positive 23% of 35; worst month -7.3R; total +65.9R
+  slow15 unseen 2024-26: months positive 31% of 35; worst month -3.7R; total -13.1R
+  fast build 2020-23: months positive 46% of 46; worst month -11.3R; total +136.0R
+  fast build 2024-26: months positive 51% of 35; worst month -9.6R; total +105.8R
+  fast ten coins 2024-26: months positive 31% of 35; worst month -11.3R; total +46.0R
+  fast unseen 2024-26: months positive 31% of 35; worst month -4.8R; total -13.1R

@@ -1,0 +1,90 @@
+CHECKER 514 - range-break map, confirmation speed, slow trade, fast trade, timing.  29 Dec 2026.  Own code throughout except structure_scanner.walk.
+VERDICTS
+1. MAP (doc 511)                CONFIRMED      685 up-breaks, 58.2% reach +0.3 before -0.3; lost lows 49%; a random 4h close in the same market scores 50.7%.
+2. CONFIRMATION SPEED (doc 513) CONFIRMED      15m / 1h / 4h first close: 54.1 / 55.3 / 55.6% at 0.03 / 0.05 / 0.08 beyond the edge; slow rule 58.1% at 0.28. Differences are inside the error bars.
+3. SLOW TRADE (doc 512)         WEAK           Numbers reproduce (629 trades, +0.38R, +241R; unseen 190, +0.29R). Against a properly matched random buy it sits at the 90th percentile (build), 79th (unseen), 11th (unseen 2024-26). Not proven.
+4. FAST TRADE (doc 514)         NOT CONFIRMED  Numbers reproduce exactly (916, +0.29R, +262.5R, -54.5R; unseen 272, +0.12R). As an entry it is no better than a random buy in the same quarter and trend: 66th percentile (build), 51st (unseen); on the coins it is BELOW the control (25th).
+5. TIMING (doc 512)             WEAK           Random-buy figures and the decay reproduce; "adds timing value in crypto and metals/oil" is the 93rd / 92nd percentile against any-time buys and only 85th / 75th once quarter and trend are matched.
+
+A. REPRODUCTION (files only, from 15m bars; 18 build markets unless said)
+ 1. Up-breaks 685: WIN 58.2% (+/-3.7). Lost lows 574: 49.1%. Up-breaks crypto 57.8% (344), indices 55.3% (226), metals/oil 65.2% (115). 2020-23 57.3%, 2024-26 59.6%. 15 of 18 markets above 50%.
+    Benchmark the owner did not run: same test from a random 4h close, same market, same range height: 50.7% (5-95%: 47.6-53.9). Real beats 200 of 200. REPRODUCED.
+ 2. Up-breaks: C15 1207 events, +0.030 beyond, WIN 54.1%, false 47% | C1H 1139, +0.048, 55.3%, 46% | C4H 1042, +0.084, 55.6%, 43% | slow 685, +0.279, 58.1%, 35%. REPRODUCED.
+    Error bar on each is about +/-3 points, so "about the same" is fair, and so is "the slow rule is 2-4 points better". Crypto alone: 52 / 54 / 53 against 58 for the slow rule.
+ 3. Slow, 4h simulation: build 629 trades, 40% won, +0.38R, total +241.3R, worst fall -50.8R (owner -46.1R; he had 626 trades from live-fetched data for six markets), 2020-23 +0.37R, 2024-26 +0.40R.
+    Crypto +0.60R (319), indices +0.03R (203), metals/oil +0.43R (107). Unseen six: 190 trades, +0.29R, total +54.8R, 2020-23 +0.64R, 2024-26 -0.16R. Exact. REPRODUCED.
+ 4. Fast, 15m simulation: build 916 trades, 36% won, +0.29R, +0.29 / +0.29 by period, total +262.5R, worst fall -54.5R. Crypto +0.34R, indices +0.05R, metals/oil +0.55R.
+    Unseen: 272 trades, +0.12R, 2020-23 +0.31R, 2024-26 -0.11R. Exact to the trade. REPRODUCED.
+ 5. Any-time random buy, slow stop and exit (500 portfolios): crypto +0.25R, metals/oil +0.14R (owner +0.09), indices -0.08R (owner -0.05). REPRODUCED.
+    Entry delayed after the confirming close (mean R): crypto 0d +0.55, 1d +0.62, 2d +0.32, 4d +0.16, 8d +0.21; metals/oil +0.51, +0.34, +0.30, +0.15, +0.19; indices +0.04, +0.09, +0.07, +0.02, -0.03.
+    So the decay is real in crypto and metals/oil, sets in after day 1-2, and indices show nothing at any delay. REPRODUCED.
+
+B. LOOK-AHEAD AUDIT: CLEAN
+ - walk(): swing points are computed on the whole series but only used when swing bar + 5 <= current bar; ATR is a trailing mean; the break test uses closes up to the current bar only.
+   Truncation test: cut the data at 72 random bars on 6 markets and re-ran walk; every closed range and the live range matched the full run. 0 mismatches.
+ - Range detected using future bars: no. Fast trade entering a range only known later: no; 0 of 1,188 entries fall at or before the detection bar's close. The window (detection close to break-bar close) is honest.
+ - 4h swing-low trail: a swing low is usable only from the bar after its 5th following 4h bar has closed, in both versions. My own swing code gives the same trades. Honest.
+ - Stops are tested before the trail moves, and fill at the stop or the bar's open if worse. Entry on the close of the signal bar.
+ - Small points, no effect on results: (a) 4.5% of fast entries compare with a bar that is not exactly one hour earlier (session gaps in index data). (b) The trail can jump to a swing low
+   confirmed BEFORE entry once 1R up, not only "newly confirmed" ones. (c) The slow map's SCAN event in doc 513 is priced one 15m bar after the confirming close.
+   (d) Rule choice: the fast rule is the best of six on the build set by total R; the slow rule was not the best (S3/X2 made +0.49R). The six unseen markets have now been used twice.
+ - Costs: round trip is 4-5% of 1R in crypto, 1-3% elsewhere. Doubling costs: slow crypto +0.60 -> +0.53R, fast crypto +0.34 -> +0.27R; indices go to about zero either way.
+
+C. PROPER CONTROLS: random buys matched on market + calendar quarter + daily trend state (EMA 50 v 200), same stop distance, same exit, 500 portfolios. Percentile = share of control portfolios the real result beats.
+                                   real      control    percentile
+   SLOW build, whole period       +0.388R    +0.274R      90.0%      (crypto 85%, indices 65%, metals/oil 75%)
+   SLOW build, 2024-26            +0.409R    +0.275R      83.6%
+   SLOW unseen, whole period      +0.289R    +0.173R      78.6%
+   SLOW unseen, 2024-26           -0.156R    +0.030R      11.4%
+   FAST build, whole period       +0.287R    +0.251R      65.8%      (crypto 35%, indices 84%, metals/oil 88%)
+   FAST build, 2024-26            +0.288R    +0.241R      66.2%
+   FAST unseen, whole period      +0.118R    +0.124R      51.4%
+   FAST unseen, 2024-26           -0.106R    -0.050R      34.4%
+   Read: a random buy in the same quarter and trend, run with this stop and trailing exit, already makes +0.25 to +0.27R. Roughly two thirds of the slow trade's R and nearly all of the
+   fast trade's R is the exit plus the kind of quarter breaks happen in. The entry's own contribution: slow about +0.11R a trade, fast about +0.04R. Neither reaches the 95th percentile.
+   Against the owner's looser control (any time in the market's record) the build results look better: slow 97.4%, fast 92.6%; unseen 2024-26 still 34% and 52%.
+   Splits, post-hoc, not claims: both trades beat the control only in a daily UPTREND (slow build 99.8%, fast build 93.6%) and are below it in a downtrend (4%, 7%);
+   the uptrend split did not hold on the unseen markets in 2024-26 (slow 7%, fast 51%). Fast outside crypto beats the control 97% (580 trades, +0.21R v +0.07R); fast on the ten coins 25%.
+
+D. SLOW v FAST, SAME FOOTING (same files, both on 15m bars, same costs and exit; build markets)
+   slow: 629 trades, total +244R, +0.39R a trade, sum +1,597% of position (+2.54% a trade), worst fall -50.8R, 2024-26 +104R.
+   fast: 916 trades, total +262R, +0.29R a trade, sum +1,025% of position (+1.12% a trade), worst fall -54.5R, 2024-26 +106R.
+   By year, R (slow | fast): 2020 +71 | +81, 2021 +78 | +80, 2022 -26 | -19, 2023 +18 | +15, 2024 +63 | +45, 2025 +36 | +35, 2026 +5 | +25. Monthly correlation 0.78: the same trade twice.
+   Bootstrap by month, fast minus slow: total R +18 (90% interval -88 to +129), no difference. Total % of position -572 (-1,187 to -7), slow better, just outside noise.
+   Mean R a trade -0.10 (-0.24 to +0.03). Unseen six: slow +55R / +358%, fast +32R / +59%; 2024-26 both -13R.
+   15% of fast trades are on ranges that never went on to confirm; those average -0.73R, the rest +0.46R. Getting in 0.23 of a range earlier pays for itself in R and no more.
+   Verdict: slow is the better of the two (fewer trades, more money per trade, higher against its control); in R totals the gap is noise.
+
+E. OVERLAP WITH THE BREAKOUT PAPER BOOK (ten coins; book re-coded from its rule: 1,260 trades, 189 a year, 21% won, +0.44R, 2024-26 +0.23R; its header says 207, 23%, +0.35R, +0.21R)
+   slow: 400 trades on the coins. 36% entered within 24h of a book entry on the same coin; 48% within 24h or while the book already holds the coin. Monthly correlation with the book +0.59 (+0.69 in 2024-26).
+         Overlapping trades +1.09R (total +209R). NOT overlapping: 208 trades, +0.12R (total +24R), and -0.47R in 2024-26 (76 trades).
+   fast: 608 trades. 34% within 24h; 40% either. Monthly correlation +0.69 (+0.78). Overlapping +0.68R; NOT overlapping 363 trades +0.02R, -0.34R in 2024-26.
+   Regression on the book's months: slow alpha +1.4R a month (t 1.3), fast +0.4R (t 0.4). Annualised mean/sd of monthly R: book 0.71, book + slow 0.81, book + fast 0.73; worst fall no better.
+   Read: on the ten coins nearly all the range-break profit comes on days the breakout book is already buying. As an addition to that book it adds very little; the fast version adds nothing.
+
+F. CONCENTRATION (build markets)
+   slow: total +244R; without the best 5 trades +145R, best 10 +75R, best 20 -4R. Biggest trade +29R. Median trade -0.73R. Longest losing run 15. Months positive 46% (2024-26: 43%). 16 of 18 markets positive.
+   fast: total +262R; without best 5 +149R, best 10 +77R, best 20 -32R. Biggest +31R. Median trade -1.02R. Longest losing run 14 (38 on the ten coins). Months positive 49% (2024-26: 51%). 12 of 18 markets positive.
+   By market, slow total R: ADA +37, XRP +35, LINK +31, DOGE +26, silver +26, ETH +21, SOL +20, BTC +16, gold +13, US 500 +7, US Tech +6, Brent +5, Germany +4, crude +3, BNB +3, Wall St +3, FTSE -7, Russell -7.
+   Unseen: AVAX +55, Hong Kong +14, Japan +5, France +2, Australia -10, LTC -11. The six indices-plus-FTSE-Russell group is flat; the result is crypto, silver and gold.
+   Twenty trades in 629 (3%) are the whole profit. That is normal for a trailing-exit trade, and it is why six years is still a short record.
+
+G. REVOLUT X SPOT, TEN COINS, 1% RISK A TRADE, ONE POSITION A COIN, NO BORROWING, 0.14% A SIDE, MARKED DAILY
+   slow: 2021-26 +26% a year, worst drawdown -32%; 2024-26 +15% a year, worst drawdown -25%. By year: 2020 +42, 2021 +170, 2022 -12, 2023 +12, 2024 +49, 2025 +11, 2026 -10 (%).
+         A 1% risk is a position of about 18% of the account (stop about 6.5% away); 12% of entries had to be cut for lack of cash; on average 15% of the account is invested.
+   fast: 2021-26 +21% a year, worst drawdown -40%; 2024-26 +10% a year, worst drawdown -40%. By year: +41, +125, -6, +13, +38, +5, -9. Position about 22%; 22% of entries cut.
+   Scale: holding the ten coins equally made +25% a year 2021-26 with an -84% drawdown, and -10% a year 2024-26. 2021 carries it: over 2022-26 the slow trade compounds to about +8% a year.
+   These figures include AVAX and LTC and are in-sample for the other eight coins. They are a record, not a forecast.
+
+H. FOR THE OWNER, ONE SENTENCE EACH
+ 1. True: after a confirmed break up out of a range, price goes on more often than it comes back (58 to 42), and a confirmed loss of the low is a coin flip.
+ 2. True: an hourly or 15-minute close above the range is nearly as reliable as waiting for the slow confirmation (55 against 58), and gets in much nearer the edge, with more false starts.
+ 3. The slow trade made money as described, but a random buy in the same market, quarter and trend, managed with the same stop and trailing exit, makes about two thirds as much; the break entry's own edge is small (about +0.1R) and not proven, and it failed on the unseen markets in 2024-26.
+ 4. The fast trade's numbers are right, but it does no better than that random buy (on the coins, slightly worse); buying earlier gained nothing measurable over buying on the slow confirmation.
+ 5. Buying right at the break does beat buying a few days later in crypto and metals/oil and not in indices, but the advantage over a fair random buy is modest and not beyond chance.
+ PAPER LEDGER: the SLOW trade only. One line is justified because it is cheap, about 90 trades a year on 18 markets, and sits at the 90th percentile; judge it on its excess over the matched random buy
+ (expect about +0.1R a trade, long losing runs, 3% of trades carrying it), not on its raw R. The FAST trade does not earn its own line: it is the same months (correlation 0.78), no excess over the control,
+ and on the ten coins it duplicates the breakout book. If one fast variant is logged at all, make it indices, metals and oil only (97th percentile there, but that is a split chosen after the fact).
+ On the ten coins neither should be counted as new money beside the breakout book: the part that does not overlap it made +0.12R (slow) and +0.02R (fast), negative in 2024-26.
+
+FILES (all in runs/research/checker514/): prep.py, lib.py, a_trades.py, b_maps_audit.py, c_controls.py, d_to_g.py, h_extra.py; outputs out_a_trades.txt, out_b_maps_audit.txt, out_c_controls.txt, out_d_to_g.txt, out_h_extra.txt; cache/ holds bars and trade tables.

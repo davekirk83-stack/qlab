@@ -1,0 +1,138 @@
+
+SLOW15 trade, control MATCHED on market + year-quarter + daily trend state, 500 portfolios
+   build whole period                 n  629 | real +0.388R | control mean +0.274R (5-95%: +0.13 to +0.42) | real beats 90.0% | excess +0.114R
+   build 2024-26                      n  254 | real +0.409R | control mean +0.275R (5-95%: +0.05 to +0.51) | real beats 83.6% | excess +0.134R
+   build 2020-23                      n  375 | real +0.374R | control mean +0.273R (5-95%: +0.08 to +0.47) | real beats 79.2% | excess +0.100R
+   build crypto                       n  319 | real +0.596R | control mean +0.433R (5-95%: +0.19 to +0.67) | real beats 84.6% | excess +0.163R
+   build crypto 2024-26               n  119 | real +0.575R | control mean +0.394R (5-95%: +0.05 to +0.81) | real beats 78.2% | excess +0.181R
+   build index                        n  203 | real +0.033R | control mean -0.006R (5-95%: -0.18 to +0.16) | real beats 65.4% | excess +0.038R
+   build index 2024-26                n   89 | real +0.080R | control mean -0.002R (5-95%: -0.28 to +0.29) | real beats 69.2% | excess +0.082R
+   build metals/oil                   n  107 | real +0.443R | control mean +0.332R (5-95%: +0.04 to +0.68) | real beats 74.6% | excess +0.112R
+   build metals/oil 2024-26           n   46 | real +0.617R | control mean +0.507R (5-95%: +0.04 to +1.06) | real beats 67.2% | excess +0.110R
+   unseen whole period                n  190 | real +0.289R | control mean +0.173R (5-95%: -0.04 to +0.41) | real beats 78.6% | excess +0.116R
+   unseen 2024-26                     n   84 | real -0.156R | control mean +0.030R (5-95%: -0.23 to +0.28) | real beats 11.4% | excess -0.186R
+   unseen 2020-23                     n  106 | real +0.642R | control mean +0.286R (5-95%: -0.02 to +0.66) | real beats 94.4% | excess +0.356R
+   unseen crypto                      n   81 | real +0.540R | control mean +0.318R (5-95%: -0.07 to +0.83) | real beats 79.6% | excess +0.222R
+   unseen crypto 2024-26              n   32 | real -0.080R | control mean +0.012R (5-95%: -0.41 to +0.48) | real beats 37.6% | excess -0.092R
+   unseen index                       n  109 | real +0.103R | control mean +0.065R (5-95%: -0.18 to +0.35) | real beats 60.0% | excess +0.037R
+   unseen index 2024-26               n   52 | real -0.203R | control mean +0.041R (5-95%: -0.25 to +0.37) | real beats 9.2% | excess -0.244R
+   all 24 markets                     n  819 | real +0.365R | control mean +0.251R (5-95%: +0.13 to +0.38) | real beats 92.8% | excess +0.114R
+   all 24 markets 2024-26             n  338 | real +0.269R | control mean +0.214R (5-95%: +0.04 to +0.40) | real beats 73.0% | excess +0.054R
+   build, daily uptrend only          n  388 | real +0.585R | control mean +0.257R (5-95%: +0.07 to +0.46) | real beats 99.8% | excess +0.329R
+   build, daily downtrend only        n  241 | real +0.070R | control mean +0.302R (5-95%: +0.09 to +0.52) | real beats 4.2% | excess -0.232R
+
+SLOW15 trade, control matched on market + year-quarter only, 500 portfolios
+   build whole period                 n  629 | real +0.388R | control mean +0.255R (5-95%: +0.10 to +0.41) | real beats 91.0% | excess +0.133R
+   build 2024-26                      n  254 | real +0.409R | control mean +0.280R (5-95%: +0.05 to +0.52) | real beats 81.6% | excess +0.129R
+   build 2020-23                      n  375 | real +0.374R | control mean +0.238R (5-95%: +0.06 to +0.43) | real beats 84.8% | excess +0.136R
+   build crypto                       n  319 | real +0.596R | control mean +0.425R (5-95%: +0.16 to +0.67) | real beats 82.8% | excess +0.170R
+   build crypto 2024-26               n  119 | real +0.575R | control mean +0.425R (5-95%: +0.06 to +0.87) | real beats 72.6% | excess +0.150R
+   build index                        n  203 | real +0.033R | control mean -0.035R (5-95%: -0.21 to +0.15) | real beats 73.6% | excess +0.068R
+   build index 2024-26                n   89 | real +0.080R | control mean -0.002R (5-95%: -0.27 to +0.30) | real beats 69.2% | excess +0.082R
+   build metals/oil                   n  107 | real +0.443R | control mean +0.297R (5-95%: +0.01 to +0.63) | real beats 77.8% | excess +0.147R
+   build metals/oil 2024-26           n   46 | real +0.617R | control mean +0.450R (5-95%: -0.04 to +0.99) | real beats 70.0% | excess +0.168R
+   unseen whole period                n  190 | real +0.289R | control mean +0.097R (5-95%: -0.14 to +0.37) | real beats 89.4% | excess +0.192R
+   unseen 2024-26                     n   84 | real -0.156R | control mean -0.032R (5-95%: -0.27 to +0.24) | real beats 23.4% | excess -0.124R
+   unseen 2020-23                     n  106 | real +0.642R | control mean +0.198R (5-95%: -0.15 to +0.61) | real beats 96.6% | excess +0.444R
+   unseen crypto                      n   81 | real +0.540R | control mean +0.209R (5-95%: -0.20 to +0.72) | real beats 86.8% | excess +0.331R
+   unseen crypto 2024-26              n   32 | real -0.080R | control mean -0.007R (5-95%: -0.41 to +0.47) | real beats 41.6% | excess -0.073R
+   unseen index                       n  109 | real +0.103R | control mean +0.013R (5-95%: -0.22 to +0.27) | real beats 74.2% | excess +0.090R
+   unseen index 2024-26               n   52 | real -0.203R | control mean -0.047R (5-95%: -0.35 to +0.25) | real beats 21.8% | excess -0.156R
+   all 24 markets                     n  819 | real +0.365R | control mean +0.218R (5-95%: +0.09 to +0.36) | real beats 96.0% | excess +0.147R
+   all 24 markets 2024-26             n  338 | real +0.269R | control mean +0.202R (5-95%: +0.02 to +0.40) | real beats 71.2% | excess +0.066R
+
+SLOW15 trade, control UNMATCHED: any time in the same market's record (the owner's control), 500 portfolios
+   build whole period                 n  629 | real +0.388R | control mean +0.124R (5-95%: -0.04 to +0.32) | real beats 97.4% | excess +0.264R
+   build 2024-26                      n  254 | real +0.409R | control mean +0.088R (5-95%: -0.18 to +0.43) | real beats 94.0% | excess +0.321R
+   build 2020-23                      n  375 | real +0.374R | control mean +0.148R (5-95%: -0.06 to +0.42) | real beats 92.2% | excess +0.226R
+   build crypto                       n  319 | real +0.596R | control mean +0.250R (5-95%: -0.04 to +0.61) | real beats 93.4% | excess +0.346R
+   build crypto 2024-26               n  119 | real +0.575R | control mean +0.217R (5-95%: -0.22 to +0.87) | real beats 87.4% | excess +0.358R
+   build index                        n  203 | real +0.033R | control mean -0.080R (5-95%: -0.26 to +0.12) | real beats 83.6% | excess +0.113R
+   build index 2024-26                n   89 | real +0.080R | control mean -0.100R (5-95%: -0.39 to +0.20) | real beats 83.2% | excess +0.179R
+   build metals/oil                   n  107 | real +0.443R | control mean +0.135R (5-95%: -0.19 to +0.55) | real beats 92.0% | excess +0.309R
+   build metals/oil 2024-26           n   46 | real +0.617R | control mean +0.117R (5-95%: -0.32 to +0.75) | real beats 92.8% | excess +0.501R
+   unseen whole period                n  190 | real +0.289R | control mean -0.037R (5-95%: -0.27 to +0.21) | real beats 96.8% | excess +0.326R
+   unseen 2024-26                     n   84 | real -0.156R | control mean -0.038R (5-95%: -0.38 to +0.42) | real beats 34.4% | excess -0.118R
+   unseen 2020-23                     n  106 | real +0.642R | control mean -0.035R (5-95%: -0.32 to +0.36) | real beats 99.0% | excess +0.677R
+   unseen crypto                      n   81 | real +0.540R | control mean +0.042R (5-95%: -0.36 to +0.60) | real beats 93.0% | excess +0.498R
+   unseen crypto 2024-26              n   32 | real -0.080R | control mean +0.045R (5-95%: -0.55 to +1.14) | real beats 49.6% | excess -0.125R
+   unseen index                       n  109 | real +0.103R | control mean -0.095R (5-95%: -0.34 to +0.18) | real beats 89.4% | excess +0.197R
+   unseen index 2024-26               n   52 | real -0.203R | control mean -0.089R (5-95%: -0.44 to +0.31) | real beats 32.2% | excess -0.114R
+   all 24 markets                     n  819 | real +0.365R | control mean +0.086R (5-95%: -0.06 to +0.26) | real beats 99.0% | excess +0.279R
+   all 24 markets 2024-26             n  338 | real +0.269R | control mean +0.057R (5-95%: -0.16 to +0.33) | real beats 90.6% | excess +0.212R
+
+FAST trade, control MATCHED on market + year-quarter + daily trend state, 500 portfolios
+   build whole period                 n  916 | real +0.287R | control mean +0.251R (5-95%: +0.12 to +0.38) | real beats 65.8% | excess +0.036R
+   build 2024-26                      n  367 | real +0.288R | control mean +0.241R (5-95%: +0.06 to +0.42) | real beats 66.2% | excess +0.047R
+   build 2020-23                      n  549 | real +0.285R | control mean +0.257R (5-95%: +0.09 to +0.44) | real beats 62.6% | excess +0.028R
+   build crypto                       n  484 | real +0.341R | control mean +0.392R (5-95%: +0.18 to +0.60) | real beats 34.8% | excess -0.051R
+   build crypto 2024-26               n  178 | real +0.323R | control mean +0.402R (5-95%: +0.11 to +0.67) | real beats 33.4% | excess -0.080R
+   build index                        n  279 | real +0.046R | control mean -0.036R (5-95%: -0.18 to +0.12) | real beats 83.8% | excess +0.082R
+   build index 2024-26                n  125 | real +0.120R | control mean -0.050R (5-95%: -0.27 to +0.20) | real beats 87.6% | excess +0.169R
+   build metals/oil                   n  153 | real +0.552R | control mean +0.327R (5-95%: +0.06 to +0.66) | real beats 88.4% | excess +0.225R
+   build metals/oil 2024-26           n   64 | real +0.523R | control mean +0.359R (5-95%: -0.06 to +0.88) | real beats 73.8% | excess +0.163R
+   unseen whole period                n  272 | real +0.118R | control mean +0.124R (5-95%: -0.10 to +0.37) | real beats 51.4% | excess -0.006R
+   unseen 2024-26                     n  124 | real -0.106R | control mean -0.050R (5-95%: -0.29 to +0.20) | real beats 34.4% | excess -0.055R
+   unseen 2020-23                     n  148 | real +0.306R | control mean +0.270R (5-95%: -0.10 to +0.71) | real beats 58.0% | excess +0.036R
+   unseen crypto                      n  124 | real +0.073R | control mean +0.273R (5-95%: -0.15 to +0.77) | real beats 26.4% | excess -0.200R
+   unseen crypto 2024-26              n   54 | real -0.213R | control mean -0.060R (5-95%: -0.42 to +0.37) | real beats 31.0% | excess -0.153R
+   unseen index                       n  148 | real +0.156R | control mean -0.001R (5-95%: -0.21 to +0.21) | real beats 87.6% | excess +0.157R
+   unseen index 2024-26               n   70 | real -0.023R | control mean -0.043R (5-95%: -0.37 to +0.28) | real beats 52.8% | excess +0.020R
+   all 24 markets                     n 1188 | real +0.248R | control mean +0.222R (5-95%: +0.11 to +0.34) | real beats 63.0% | excess +0.026R
+   all 24 markets 2024-26             n  491 | real +0.189R | control mean +0.167R (5-95%: +0.02 to +0.32) | real beats 59.6% | excess +0.022R
+   build, daily uptrend only          n  544 | real +0.377R | control mean +0.204R (5-95%: +0.03 to +0.39) | real beats 93.6% | excess +0.172R
+   build, daily downtrend only        n  372 | real +0.155R | control mean +0.318R (5-95%: +0.14 to +0.50) | real beats 6.8% | excess -0.164R
+
+FAST trade, control matched on market + year-quarter only, 500 portfolios
+   build whole period                 n  916 | real +0.287R | control mean +0.199R (5-95%: +0.06 to +0.34) | real beats 84.0% | excess +0.088R
+   build 2024-26                      n  367 | real +0.288R | control mean +0.150R (5-95%: -0.02 to +0.33) | real beats 89.6% | excess +0.138R
+   build 2020-23                      n  549 | real +0.285R | control mean +0.232R (5-95%: +0.05 to +0.42) | real beats 69.0% | excess +0.054R
+   build crypto                       n  484 | real +0.341R | control mean +0.329R (5-95%: +0.10 to +0.54) | real beats 53.6% | excess +0.012R
+   build crypto 2024-26               n  178 | real +0.323R | control mean +0.227R (5-95%: -0.06 to +0.53) | real beats 72.8% | excess +0.096R
+   build index                        n  279 | real +0.046R | control mean -0.053R (5-95%: -0.20 to +0.10) | real beats 86.0% | excess +0.099R
+   build index 2024-26                n  125 | real +0.120R | control mean -0.050R (5-95%: -0.27 to +0.21) | real beats 87.2% | excess +0.170R
+   build metals/oil                   n  153 | real +0.552R | control mean +0.247R (5-95%: -0.03 to +0.53) | real beats 96.4% | excess +0.305R
+   build metals/oil 2024-26           n   64 | real +0.523R | control mean +0.328R (5-95%: -0.10 to +0.82) | real beats 76.8% | excess +0.195R
+   unseen whole period                n  272 | real +0.118R | control mean +0.071R (5-95%: -0.13 to +0.33) | real beats 68.0% | excess +0.047R
+   unseen 2024-26                     n  124 | real -0.106R | control mean -0.097R (5-95%: -0.33 to +0.17) | real beats 51.6% | excess -0.009R
+   unseen 2020-23                     n  148 | real +0.306R | control mean +0.211R (5-95%: -0.11 to +0.65) | real beats 70.4% | excess +0.095R
+   unseen crypto                      n  124 | real +0.073R | control mean +0.188R (5-95%: -0.17 to +0.69) | real beats 36.2% | excess -0.115R
+   unseen crypto 2024-26              n   54 | real -0.213R | control mean -0.118R (5-95%: -0.45 to +0.35) | real beats 43.0% | excess -0.095R
+   unseen index                       n  148 | real +0.156R | control mean -0.028R (5-95%: -0.24 to +0.20) | real beats 91.0% | excess +0.184R
+   unseen index 2024-26               n   70 | real -0.023R | control mean -0.080R (5-95%: -0.39 to +0.25) | real beats 60.4% | excess +0.057R
+   all 24 markets                     n 1188 | real +0.248R | control mean +0.170R (5-95%: +0.06 to +0.29) | real beats 85.4% | excess +0.078R
+   all 24 markets 2024-26             n  491 | real +0.189R | control mean +0.088R (5-95%: -0.06 to +0.25) | real beats 86.0% | excess +0.101R
+
+FAST trade, control UNMATCHED: any time in the same market's record (the owner's control), 500 portfolios
+   build whole period                 n  916 | real +0.287R | control mean +0.117R (5-95%: -0.04 to +0.31) | real beats 92.6% | excess +0.170R
+   build 2024-26                      n  367 | real +0.288R | control mean +0.081R (5-95%: -0.14 to +0.36) | real beats 90.8% | excess +0.207R
+   build 2020-23                      n  549 | real +0.285R | control mean +0.140R (5-95%: -0.06 to +0.40) | real beats 84.6% | excess +0.145R
+   build crypto                       n  484 | real +0.341R | control mean +0.231R (5-95%: -0.02 to +0.57) | real beats 75.4% | excess +0.110R
+   build crypto 2024-26               n  178 | real +0.323R | control mean +0.210R (5-95%: -0.18 to +0.73) | real beats 70.4% | excess +0.112R
+   build index                        n  279 | real +0.046R | control mean -0.088R (5-95%: -0.24 to +0.09) | real beats 91.4% | excess +0.134R
+   build index 2024-26                n  125 | real +0.120R | control mean -0.112R (5-95%: -0.37 to +0.17) | real beats 89.8% | excess +0.232R
+   build metals/oil                   n  153 | real +0.552R | control mean +0.127R (5-95%: -0.18 to +0.48) | real beats 95.8% | excess +0.425R
+   build metals/oil 2024-26           n   64 | real +0.523R | control mean +0.100R (5-95%: -0.33 to +0.62) | real beats 91.6% | excess +0.423R
+   unseen whole period                n  272 | real +0.118R | control mean -0.055R (5-95%: -0.26 to +0.20) | real beats 88.4% | excess +0.174R
+   unseen 2024-26                     n  124 | real -0.106R | control mean -0.084R (5-95%: -0.36 to +0.30) | real beats 52.2% | excess -0.021R
+   unseen 2020-23                     n  148 | real +0.306R | control mean -0.031R (5-95%: -0.29 to +0.34) | real beats 93.8% | excess +0.337R
+   unseen crypto                      n  124 | real +0.073R | control mean -0.003R (5-95%: -0.34 to +0.50) | real beats 69.6% | excess +0.076R
+   unseen crypto 2024-26              n   54 | real -0.213R | control mean -0.049R (5-95%: -0.53 to +0.78) | real beats 37.8% | excess -0.163R
+   unseen index                       n  148 | real +0.156R | control mean -0.099R (5-95%: -0.32 to +0.13) | real beats 96.0% | excess +0.256R
+   unseen index 2024-26               n   70 | real -0.023R | control mean -0.112R (5-95%: -0.43 to +0.23) | real beats 68.6% | excess +0.089R
+   all 24 markets                     n 1188 | real +0.248R | control mean +0.077R (5-95%: -0.05 to +0.23) | real beats 96.2% | excess +0.171R
+   all 24 markets 2024-26             n  491 | real +0.189R | control mean +0.039R (5-95%: -0.14 to +0.27) | real beats 88.0% | excess +0.150R
+
+CLAIM 5 decay: slow-trade events (build markets, all confirmed up-breaks, no one-position rule), entry delayed by d days, same stop fraction and exit; mean R
+d           0.00   0.25   0.50   1.00   2.00   4.00   8.00   16.00
+grp                                                               
+crypto       0.55   0.61   0.72   0.62   0.32   0.16   0.21   0.17
+index        0.04   0.06   0.01   0.09   0.07   0.02  -0.03  -0.29
+metals/oil   0.51   0.43   0.50   0.34   0.30   0.15   0.19   0.25
+  n per cell: {'crypto': 344, 'index': 224, 'metals/oil': 115}
+ 2024-26 only:
+d           0.00   0.25   0.50   1.00   2.00   4.00   8.00   16.00
+grp                                                               
+crypto       0.53   0.57   0.44   0.20   0.02  -0.13   0.24   0.27
+index        0.08   0.08   0.03   0.26   0.18   0.12  -0.08  -0.13
+metals/oil   0.52   0.60   0.66   0.35   0.24   0.17   0.46  -0.00
