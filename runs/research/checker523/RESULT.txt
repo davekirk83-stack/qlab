@@ -1,0 +1,128 @@
+CHECKER 523 - VWAP dip on an up day, crypto spot with resting orders (owner: src/research/vwap_dip_spot.py)
+Independent re-run with own code (eng.py, c1-c4.py). Raw output: out1_reproduce.txt, out2_fills.txt, out2b_5min.txt,
+out3_controls_robust_tail.txt, out4_extra.txt. Judged period = 1 Jan 2024 to 30 Nov 2026 (2.92 years). Binance data only.
+
+VERDICT TABLE
+ 1 Reproduction (build grid, frozen pick, judged)      CONFIRMED      exact, trade for trade (398 of 398, same returns)
+ 2 Look-ahead and timing                               CONFIRMED      clean; one small generosity on 18 exits (3 to 18 of the +181 points)
+ 3 Fill realism on Binance bars                        CONFIRMED      per-trade edge survives every fill stress (+0.38 to +0.47%); totals shrink 10-45%
+   Fill realism on Revolut X itself                    NOT TESTABLE   needs live logging (see 8)
+ 4 Is it the up day, not just any sharp drop?          CONFIRMED over 2024-26 as a whole; NOT CONFIRMED for 2025-26 taken alone
+ 5 Robustness                                          WEAK           2024 and about ten market-wide days carry it; 2025-26 is +0.09% a trade, t 0.4
+ 6 Tail as reported                                    CONFIRMED      worst trade -33%, worst pot day -3.2%
+   Hard resting stop at 6A / 8A as an improvement      REFUTED        costs a quarter to a third of the profit AND makes worst day and worst fall bigger
+ 7 Economics for a small account                       WEAK           +6.2% a year on the pot, nearly all 2024; under water since Oct 2025
+ 8 Paper ledger line (no money)                        YES            owner's reading is FAIR; if anything slightly generous on "made money on unseen years"
+
+1 REPRODUCTION
+ Build 2021-23, all 12 versions match the owner's table to the last digit. Best by monthly t with 300+ trades: up 2%, depth 2.5,
+ stop 12 (t 3.07; the no-stop twin is the same to one decimal). 690 trades, +0.891%, won 74%, 10/10 coins; 2021 +462 (307 trades),
+ 2022 +33, 2023 +120. Control (not-up days) 10,749 trades at -0.031%.
+ Judged 2024-26: 398 trades, +0.454%, won 72%, total +181%, monthly t 1.6; control 11,097 at -0.034%; coins 8/10; by year
+ +158 / +24 / -2; exits VWAP 250 at +1.71%, day end 142 at -1.19%, stop 6 at -12.86%. Worst LTC 10 Oct 2025 -33.44%. All as stated.
+ Warming the indicators on full history instead of the sliced file changes nothing.
+
+2 LOOK-AHEAD AND TIMING
+ Bid: recomputed for 40 random trades from data cut off at the signal bar's close - identical (difference 4e-16). VWAP, A and the
+ day's gain use only bars up to and including the signal bar. Bid is below the signal close in every trade.
+ Exit level is the previous bar's VWAP (my engine uses vw[k-1] and matches trade for trade). No exit is allowed on the fill bar.
+ Fill price: 0 of 398 fills came from a bar opening below the bid, so no free "open" fills.
+ One generosity: in 18 of 250 VWAP exits the bar opened above the resting sell and the owner credits the open at 0% fee. In real
+ trading that is either a marketable (taker) order or a fill at the level. Worth between -3 and -18 of the +181 points. Minor.
+ Note: only 40% of signals have the price above VWAP at the signal; in 60% the coin is already under VWAP on a day still up 2%.
+
+3 FILL REALISM
+ (a) Adverse selection. The fill bar traded on average 0.89% below the bid (median 0.38%, a quarter of fills under 0.17%).
+     It closed ABOVE the entry in 63% of fills, mean +0.26% - no sign in aggregate of being run over on the fill bar.
+     Fills within 0.1% of the bid ("touch" fills): 68 trades, +0.34% a trade, +23 of the +181 - they are not where the money is.
+     5-minute view: fills in the first 5 minutes of the bid's life +0.94% (120), minutes 5-10 +0.39% (142), minutes 10-15 -0.03% (136).
+ (b) Fill only if the bar trades through the bid by 0.1%: 350 trades, +0.447%, total +156, t 1.5.
+     By 0.2%: 308 trades, +0.434%, total +134, t 1.4.   By 0.5%: 195 trades, +0.431%, total +84, t 1.0.
+ (c) Five-minute engine (bid live 15 minutes; sell re-priced every 5 minutes at the 5-minute VWAP, needs 0.05% through):
+     398 trades, +0.410%, total +163, t 1.5; years +148 / +19 / -4. Exit needing 0.10% through: +0.395%, +157.
+     Order live only from minute 5 (slow placement): 375 trades, +0.367%, +138.
+ (d) Exit at market (0.14%) at the close of the first bar closing above VWAP: 386 trades, +0.384%, total +148, t 1.4
+     (years +146 / +6 / -3). So the resting-sell assumption is worth about 0.07% a trade - not what the result rests on.
+ (e) Stress, fill only when Binance trades 0.3% through: 268 trades, +0.470%, total +126, t 1.4 (15m engine);
+     5-minute engine +0.432%, +116; with market exits as well +0.385%, total +101, t 1.2.
+ Reading: the edge per trade does not depend on marginal fills. What stricter fills cost is trade count (a third fewer at 0.3%).
+ NOT testable from Binance bars: queue position on Revolut X; whether Revolut X prints the wick at all (quotes there follow
+ Binance and can be pulled in a fast drop, so a 0.2-0.4% Binance wick may never trade there, or it may wick further by itself);
+ the Revolut X spread at the moment of the dip; partial fills and minimum sizes; the USD/EUR pair against Binance USDT; which
+ VWAP the live order would be priced from (Revolut X volume is not Binance volume); and delay in re-pricing the sell.
+
+4 UP DAY OR JUST ANY SHARP DROP? (2024-26, same bid depth, same exit)
+ ALL days regardless of gain: 12,826 trades, -0.018%.   Days up 0-2%: 2,905 at -0.061%.   Days not up: 11,097 at -0.034%.
+ Plain fact: after any bar that falls 2.5A under VWAP, price is back at VWAP by day end 70% of the time, yet the trade makes
+ -0.018% (held to day end instead: -0.044%). Buying sharp drops under VWAP by itself earns nothing.
+ Random bar under VWAP on a 2%+ up day, no dip needed (30 seeds): +0.014%. So the up day by itself earns nothing either.
+ Both together: +0.454%. Difference against 0-2% days +0.515% a trade (t 3.5); against not-up days +0.488% (t 3.4).
+ By how far the day is up (inside the all-days run): 1-2% -0.05% (632) | 2-4% +0.16% (315) | 4-8% +1.14% (65) | 8%+ +3.50% (15).
+ The money is on days up 4% or more - about 80 trades in three years.
+ By year, up>=2% against 0-2%: 2024 +1.04 v 0.00 (t 5.0) | 2025 +0.14 v -0.20 (t 1.3) | 2026 -0.03 v +0.02 (t -0.3).
+ So: the up-day condition clearly added in 2024, not provably in 2025, and added nothing in 2026.
+
+5 ROBUSTNESS
+ Per year (a trade): 2024 +1.04% (152, won 81%) | 2025 +0.14% (170, won 68%) | 2026 -0.03% (76, won 63%).
+ Per half-year (total): 2024H1 +64 | 2024H2 +94 | 2025H1 +54 | 2025H2 -30 | 2026H1 +8 | 2026H2 -11.
+ 2025-26 alone: 246 trades, +0.091%, total +22, monthly t 0.4; week bootstrap P(mean <= 0) = 0.35.
+ Months: 21 of 35 positive. Top three (Nov 2024 +84, Jan 2025 +44, Feb 2024 +28) = +156; the other 32 months sum to +24.
+ Leave out the best month: 362 trades, +0.267%, total +97, t 1.3. Leave out the best coin (DOGE): +0.401%, total +134, t 1.5.
+ Per coin: XRP +1.04, LINK +1.04, DOGE +0.73, BTC +0.72, ADA +0.53, ETH +0.36, BNB +0.35, SOL +0.27, AVAX -0.16, LTC -0.22.
+ Clustering: 398 trades fall on 173 days and 265 distinct bars. The 48 days with 3+ coins filled hold 242 trades and +213%;
+ the 125 days with one or two coins filled hold 156 trades and -33%. Best 5 days = +108, best 10 days = +166 of the +181.
+ Day-level: mean of daily means is +0.16% (t 0.8); mean daily total +1.04% (t 2.3). It is a market-wide-dip-on-a-strong-day
+ effect; the real sample is a few dozen days, not 398 trades.
+ Week bootstrap, whole period (20,000 draws): mean +0.454%, 5-95% range +0.11 to +0.76, P(mean <= 0) = 0.015.
+ Neighbours on 2024-26 (sensitivity only, not re-selection) - total, monthly t:
+            depth 2.0        depth 2.5        depth 3.0
+  up 1.5%   +140, 0.9        +185, 1.3        +171, 1.7
+  up 2.0%   +151, 1.3        +181, 1.6        +196, 2.5
+  up 3.0%    +91, 1.0        +112, 1.3        +142, 2.5
+ All nine positive, none a cliff. Every version is 2024-heavy; depth 2.0 loses in both 2025 and 2026; depth 3.0 is the only
+ column positive in all three years (2025 +53 to +87) - worth a note for the paper ledger, not a reason to re-freeze.
+
+6 THE TAIL
+ Worst trades: LTC 10 Oct 2025 -33.4% | ETH 10 Mar 2025 -10.7% | ADA 7 Jan 2025 -9.6% | ADA 7 Jun 2024 -9.0%.
+ Worst days, all coins: 10 Oct 2025 -31.6% over 2 trades = -3.2% of the pot at 1/10 a position | 10 Mar 2025 -1.9% of pot |
+ 29 Jul 2024 -1.2% (7 coins) | 18 Dec 2025 -1.2% (5 coins). Worst months: Oct 2025 -2.4% of pot, Dec 2025 -1.6%, Mar 2025 -1.5%.
+ The 12A stop sits on average 9.2% under entry. It did not help: with no stop at all +0.491%, total +195, worst trade -23.9%
+ (on 10 Oct 2025 the close-stop sold LTC near the bottom of the flash crash).
+ Hard resting stop, filled at the stop, taker (sensitivity only):
+   6A (about 4.6% under entry): +0.298%, total +119, t 1.0; 64 stops at -3.97%; worst trade -8.6%; years +135 / +29 / -45;
+       worst day -35% = -3.5% of pot (22 Aug 2026: nine coins stopped on one wick that then recovered); pot worst fall -8.7%.
+   8A: +0.347%, total +138, t 1.2; 32 stops at -5.89%; worst trade -11.4%; worst day -4.0% of pot; pot worst fall -7.6%.
+   10A: +0.383%, total +152, t 1.4.   4A: +0.317%, total +127.
+ A hard stop caps the single-trade loss but gives up 25-35% of the profit and makes the worst day and the worst fall larger,
+ because a broad wick stops every coin at once before the bounce the trade exists to catch. Not an improvement.
+ Honest position: the tail is uncapped in a flash crash. Position size (1/10) is the only real protection.
+
+7 ECONOMICS, SMALL ACCOUNT (10% of the pot per position)
+ 137 trades a year (2024 152, 2025 170, 2026 to end-November 76). Mean hold 3.7 hours, median 2.25 hours.
+ Mean +0.454% a trade, median +1.03% (many small wins, few large losses). Most positions open at once: 8.
+ Pot: +18.1% over 2.92 years = +6.2% a year. By year: 2024 +15.8%, 2025 +2.4%, 2026 -0.2%.
+ With the 0.3%-through fill rule: about +12.6% in total, 4.3% a year; with market exits as well about 3.5% a year.
+ Worst fall -5.2% of the pot, from 3 Oct 2025 to 27 Nov 2026, and not recovered at the end of the data. Worst day -3.2%.
+ Overlap proxy: 20 of 398 entries (5%) came within 6 hours of the low of the previous 24 hours; 15 (4%) made that low
+ themselves. By this proxy the trade seldom coincides with a 24-hour-low dip bid - it buys pullbacks on strong days instead.
+
+8 RECOMMENDATION
+ Paper ledger line: YES, no money. Not a book. The owner's reading is fair. Two things to state more sharply than the owner did:
+  - "Made money on unseen years" is really one year. Outside 2024 it is +0.09% a trade with t 0.4, and the last three
+    half-years read -30, +8, -11. The fade is the weak point, not the fills.
+  - The result is a few dozen market-wide days. On days when only one or two coins fill it lost money (156 trades, -33%).
+ What stands: rules are clean, no look-ahead, the fill assumptions are not what produces the profit on Binance data, and the
+ up-day-plus-dip combination beat both controls over the whole period (t about 3.5).
+ What does not stand: any claim that the edge is alive now, and any hope that a hard stop tidies the tail.
+ To settle Revolut X fill realism the ledger should log, for every signal (filled on Binance or not):
+  1 time, coin, bid price, Binance VWAP and A at the signal, and the same VWAP computed from Revolut X trades;
+  2 Revolut X best bid, best ask and spread at the moment the bid would be placed, and depth within 0.5% under the bid;
+  3 the 1-minute lows of Revolut X and of Binance for each of the next 15 minutes - did Revolut X trade through the bid,
+    by how much, in which minute, and what volume traded at or below the bid there (the queue question);
+  4 whether Binance filled the modelled order and whether Revolut X would have (through by 0%, 0.1%, 0.3%);
+  5 for the exit: the sell level at each re-price, the Revolut X 1-minute high against it, the minute Revolut X traded
+    through it against the minute Binance did, and the spread at that time;
+  6 how many coins signalled in the same bar (the cluster count) and how far the day was up;
+  7 the modelled result on Binance fills and on Revolut-X-fillable trades side by side.
+ Suggested reading after 50 signals: if Revolut X trades through the bid on fewer than about two thirds of the Binance fills,
+ or the Revolut-X-fillable trades average clearly less than the rest, close the line. Also log the depth-3.0 version alongside.

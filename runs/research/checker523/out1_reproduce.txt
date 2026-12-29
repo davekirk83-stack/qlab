@@ -1,0 +1,40 @@
+data span: {'BTC': ('2021-01-01', '2026-11-30 23:45', 207360), 'LTC': ('2021-01-01', '2026-11-30 23:45', 206880)}
+BTC 5m rows 622080 gaps 0 15m rows 207360 expected 207360
+ETH 5m rows 622080 gaps 0 15m rows 207360 expected 207360
+SOL 5m rows 620640 gaps 2 15m rows 206880 expected 207360
+XRP 5m rows 620640 gaps 2 15m rows 206880 expected 207360
+BNB 5m rows 622080 gaps 0 15m rows 207360 expected 207360
+DOGE 5m rows 622080 gaps 0 15m rows 207360 expected 207360
+ADA 5m rows 622080 gaps 0 15m rows 207360 expected 207360
+LINK 5m rows 622080 gaps 0 15m rows 207360 expected 207360
+AVAX 5m rows 622080 gaps 0 15m rows 207360 expected 207360
+LTC 5m rows 620640 gaps 2 15m rows 206880 expected 207360
+
+CHECK 1 - BUILD 2021-23 grid (own code)
+  up 1% depth 1.0 stop  0:  6036 | +0.079% each | won 78% | total    +478% | monthly t +1.4 | vwap 5092, day end 944 | coins up 5/10
+  up 1% depth 1.0 stop 12:  6037 | +0.073% each | won 78% | total    +438% | monthly t +1.3 | vwap 5086, day end 897, stop 54 | coins up 5/10
+  up 1% depth 1.5 stop  0:  3599 | +0.167% each | won 74% | total    +602% | monthly t +1.7 | vwap 2771, day end 828 | coins up 6/10
+  up 1% depth 1.5 stop 12:  3600 | +0.167% each | won 74% | total    +600% | monthly t +1.7 | vwap 2769, day end 794, stop 37 | coins up 5/10
+  up 1% depth 2.5 stop  0:  1404 | +0.462% each | won 70% | total    +649% | monthly t +2.4 | vwap 912, day end 492 | coins up 10/10
+  up 1% depth 2.5 stop 12:  1404 | +0.468% each | won 70% | total    +657% | monthly t +2.5 | vwap 912, day end 477, stop 15 | coins up 10/10
+  up 2% depth 1.0 stop  0:  3037 | +0.254% each | won 80% | total    +770% | monthly t +2.8 | vwap 2556, day end 481 | coins up 10/10
+  up 2% depth 1.0 stop 12:  3037 | +0.250% each | won 80% | total    +759% | monthly t +2.7 | vwap 2556, day end 469, stop 12 | coins up 10/10
+  up 2% depth 1.5 stop  0:  1812 | +0.477% each | won 77% | total    +865% | monthly t +2.8 | vwap 1418, day end 394 | coins up 10/10
+  up 2% depth 1.5 stop 12:  1812 | +0.472% each | won 77% | total    +856% | monthly t +2.8 | vwap 1418, day end 386, stop 8 | coins up 10/10
+  up 2% depth 2.5 stop  0:   690 | +0.892% each | won 74% | total    +616% | monthly t +3.1 | vwap 470, day end 220 | coins up 10/10
+  up 2% depth 2.5 stop 12:   690 | +0.891% each | won 74% | total    +615% | monthly t +3.1 | vwap 470, day end 218, stop 2 | coins up 10/10
+  best by monthly t (>=300 trades): (np.float64(3.073508353034374), 0.02, 2.5, 12)
+  frozen build by year: 2021 +462% (307) | 2022 +33% (198) | 2023 +120% (185)
+  build control not-up: 10749 | -0.031% each | won 67% | total    -334% | monthly t -0.4
+
+JUDGED 2024-26:   398 | +0.454% each | won 72% | total    +181% | monthly t +1.6
+  control not-up: 11097 | -0.034% each | won 66% | total    -376% | monthly t -1.0
+  by coin: BTC +0.715% (15) | ETH +0.357% (35) | SOL +0.269% (39) | XRP +1.041% (40) | BNB +0.346% (21) | DOGE +0.727% (64) | ADA +0.527% (48) | LINK +1.044% (42) | AVAX -0.163% (53) | LTC -0.221% (41)
+  by year: 2024 +158% (152) | 2025 +24% (170) | 2026 -2% (76)
+  by exit: day end: 142 at -1.19% | stop: 6 at -12.86% | vwap: 250 at +1.71%
+  trade-by-trade v owner's csv: {'both': 398, 'left_only': 0, 'right_only': 0} max |r diff| 1.7763568394002505e-15
+  worst: coin                         t          r  why  bars
+ LTC 2025-10-10 15:15:00+00:00 -33.440071 stop    25
+ ETH 2025-03-10 14:00:00+00:00 -10.673211 stop    20
+ ADA 2025-01-07 14:45:00+00:00  -9.572728 stop    24
+  judged with indicators warmed on full history:   398 | +0.454% each | won 72% | total    +181% | monthly t +1.6

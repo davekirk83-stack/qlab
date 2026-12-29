@@ -1,0 +1,88 @@
+base judged:   398 | +0.454% each | won 72% | total    +181% | monthly t +1.6
+
+======== 4 CONTROLS (2024-26, same bid depth 2.5A under VWAP, same exit)
+  ALL days regardless of gain: 12826 | -0.018% each | won 67% | total    -228% | monthly t -0.5 | per year 2024:+0.045(4371) 2025:-0.092(4305) 2026:-0.007(4150)
+  days up 0-2%:                 2905 | -0.061% each | won 65% | total    -177% | monthly t -0.8 | per year 2024:+0.002(1020) 2025:-0.199(1000) 2026:+0.023(885)
+  days not up (<=0):           11097 | -0.034% each | won 66% | total    -376% | monthly t -1.0 | per year 2024:+0.010(3759) 2025:-0.107(3690) 2026:-0.005(3648)
+  days up >=2% (the rule):       398 | +0.454% each | won 72% | total    +181% | monthly t +1.6 | per year 2024:+1.041(152) 2025:+0.144(170) 2026:-0.028(76)
+  inside the ALL-days run, by how far the day was up at the signal (one position per coin):
+    day -99..-2%:  2181 | rule exit +0.044% | got back to VWAP 67% | if simply held to day end +0.118% | by year (rule exit) 2024:+0.096(811) 2025:+0.015(837) 2026:+0.011(533)
+    day -2..+0%:  7540 | rule exit -0.049% | got back to VWAP 73% | if simply held to day end -0.143% | by year (rule exit) 2024:-0.010(2462) 2025:-0.121(2387) 2026:-0.021(2691)
+    day +0..+1%:  2078 | rule exit -0.048% | got back to VWAP 67% | if simply held to day end -0.094% | by year (rule exit) 2024:-0.006(740) 2025:-0.175(657) 2026:+0.029(681)
+    day +1..+2%:   632 | rule exit -0.049% | got back to VWAP 58% | if simply held to day end +0.196% | by year (rule exit) 2024:-0.037(209) 2025:-0.113(254) 2026:+0.033(169)
+    day +2..+4%:   315 | rule exit +0.159% | got back to VWAP 62% | if simply held to day end +0.637% | by year (rule exit) 2024:+0.553(108) 2025:-0.040(144) 2026:-0.063(63)
+    day +4..+8%:    65 | rule exit +1.138% | got back to VWAP 62% | if simply held to day end +1.269% | by year (rule exit) 2024:+1.737(29) 2025:+1.061(25) 2026:-0.264(11)
+    day +8..+999%:    15 | rule exit +3.500% | got back to VWAP 80% | if simply held to day end +2.911% | by year (rule exit) 2024:+3.669(12) 2025:+3.744(1) 2026:+2.365(2)
+  plain fact, all bars that fall 2.5A under VWAP (ALL-days run): back to VWAP by day end 70%, mean with rule exit -0.018%, held to day end -0.044%
+  up>=2% minus 0-2%: +0.515% a trade (Welch t 3.51) | up>=2% minus not-up: +0.488% (t 3.40)
+    2024: up>=2% +1.041 (152) | 0-2% +0.002 (1020) | not up +0.010 (3759) | diff v 0-2% t +4.96, v not-up t +5.14
+    2025: up>=2% +0.144 (170) | 0-2% -0.199 (1000) | not up -0.107 (3690) | diff v 0-2% t +1.26, v not-up t +0.94
+    2026: up>=2% -0.028 (76) | 0-2% +0.023 (885) | not up -0.005 (3648) | diff v 0-2% t -0.26, v not-up t -0.12
+  matched on the size of the one-bar drop needed (signal close to bid, in bar-ranges A):
+    drop 0-1A: up>=2% +0.635% (82) | 0-2% -0.063% (924) | not up -0.035% (6766)
+    drop 1-2A: up>=2% +0.432% (116) | 0-2% -0.105% (1260) | not up -0.030% (3789)
+    drop 2-3A: up>=2% -0.289% (77) | 0-2% -0.086% (519) | not up -0.021% (475)
+    drop 3-99A: up>=2% +0.819% (123) | 0-2% +0.290% (202) | not up -0.243% (67)
+  up>=2% days, buy the close of ANY bar under VWAP (no dip needed, 0 cost entry), same exit:  2661 | +0.018% each | won 88% | total     +48% | monthly t +0.4 | per year 2024:+0.109(1181) 2025:-0.043(989) 2026:-0.077(491)
+  up>=2% days, RANDOM bar under VWAP (5% chance each eligible bar, 30 seeds): mean trades 326, mean r +0.014% (range -0.171..+0.177)
+
+======== 5 ROBUSTNESS (frozen rule, 2024-26)
+  per coin: BTC +0.715% (15, total +11) | ETH +0.357% (35, total +13) | SOL +0.269% (39, total +10) | XRP +1.041% (40, total +42) | BNB +0.346% (21, total +7) | DOGE +0.727% (64, total +47) | ADA +0.527% (48, total +25) | LINK +1.044% (42, total +44) | AVAX -0.163% (53, total -9) | LTC -0.221% (41, total -9)
+  per year: 2024 +1.041% (152, total +158, won 81%) | 2025 +0.144% (170, total +24, won 68%) | 2026 -0.028% (76, total -2, won 63%)
+  per half-year: 2024H1 +64% (70, +0.91) | 2024H2 +94% (82, +1.15) | 2025H1 +54% (96, +0.56) | 2025H2 -30% (74, -0.40) | 2026H1 +8% (40, +0.21) | 2026H2 -11% (36, -0.29)
+  months: 35, positive 21 | best month 2024-11 +84% | worst month 2025-10 -24%
+  leave out the best month:   362 | +0.267% each | won 70% | total     +97% | monthly t +1.3
+  top 3 months: 2024-11 +84, 2025-01 +44, 2024-02 +28 | sum of the other 32 months +24%
+  leave out the best coin (DOGE):   334 | +0.401% each | won 72% | total    +134% | monthly t +1.5
+  leave out 2024 (2025-26 only):   246 | +0.091% each | won 67% | total     +22% | monthly t +0.4
+  neighbours of the frozen version on 2024-26 (sensitivity only):
+    up 1.5% depth 2.0:   974 | +0.144% each | won 71% | total    +140% | monthly t +0.9 | per year 2024:+201 2025:-45 2026:-15
+    up 1.5% depth 2.5:   641 | +0.288% each | won 69% | total    +185% | monthly t +1.3 | per year 2024:+178 2025:+3 2026:+4
+    up 1.5% depth 3.0:   407 | +0.419% each | won 66% | total    +171% | monthly t +1.7 | per year 2024:+101 2025:+59 2026:+11
+    up 2.0% depth 2.0:   592 | +0.256% each | won 72% | total    +151% | monthly t +1.3 | per year 2024:+180 2025:-14 2026:-15
+    up 2.0% depth 2.5:   398 | +0.454% each | won 72% | total    +181% | monthly t +1.6 | per year 2024:+158 2025:+24 2026:-2
+    up 2.0% depth 3.0:   248 | +0.791% each | won 71% | total    +196% | monthly t +2.5 | per year 2024:+102 2025:+87 2026:+7
+    up 3.0% depth 2.0:   244 | +0.372% each | won 71% | total     +91% | monthly t +1.0 | per year 2024:+119 2025:-10 2026:-18
+    up 3.0% depth 2.5:   161 | +0.694% each | won 73% | total    +112% | monthly t +1.3 | per year 2024:+122 2025:+2 2026:-13
+    up 3.0% depth 3.0:    99 | +1.432% each | won 77% | total    +142% | monthly t +2.5 | per year 2024:+86 2025:+53 2026:+3
+  clustering: 398 trades on 173 distinct days, in 265 distinct fill bars; days with 3+ coins filled: 48 (carrying 242 trades, total +214%)
+    day-level: mean of daily totals +1.044%, t over days 2.27 | mean of daily means +0.160%, t 0.83 | days positive 68%
+    best 5 days carry +108% of the +181% total; best 10 days +166%; worst 5 days -84%: 2025-01-20 +30(9), 2024-02-28 +27(12), 2025-01-10 +18(11), 2024-11-12 +18(3), 2024-12-02 +15(8)
+  bootstrap by week (20000 draws, 152 weeks, 103 with trades): mean a trade +0.454%, 5%-95% range +0.113..+0.762, P(mean<=0) = 0.015
+    2025-26 only: mean +0.091%, P(mean<=0) = 0.349
+
+======== 6 TAIL
+  worst 6 trades:
+coin                         t    dayup          r     why  bars
+ LTC 2025-10-10 15:15:00+00:00 3.004053 -33.440071    stop    25
+ ETH 2025-03-10 14:00:00+00:00 3.142116 -10.673211    stop    20
+ ADA 2025-01-07 14:45:00+00:00 3.723015  -9.572728    stop    24
+ ADA 2024-06-07 17:45:00+00:00 3.031625  -9.035702    stop     2
+DOGE 2025-03-10 14:00:00+00:00 2.000000  -8.560248 day end    39
+AVAX 2024-10-01 13:30:00+00:00 2.357656  -7.826109    stop    15
+  worst days, all coins together (sum of trade %; pot at 1/10 each = sum/10):
+                                 sum  size       mean       pot
+t                                                              
+2025-10-10 00:00:00+00:00 -31.574822     2 -15.787411 -3.157482
+2025-03-10 00:00:00+00:00 -19.233458     2  -9.616729 -1.923346
+2024-07-29 00:00:00+00:00 -12.101288     7  -1.728755 -1.210129
+2025-12-18 00:00:00+00:00 -11.947137     5  -2.389427 -1.194714
+2025-01-07 00:00:00+00:00  -9.572728     1  -9.572728 -0.957273
+  worst months (sum of trade %; pot = /10): 2025-10 -24% (pot -2.4%), 2025-12 -16% (pot -1.6%), 2025-03 -15% (pot -1.5%), 2026-08 -9% (pot -0.9%)
+  hard resting stop 4A below entry (stop first when both in a bar):   400 | +0.317% each | won 66% | total    +127% | monthly t +1.2 | stops 97 at -2.83% | worst trade -6.1% | worst day -32% | by year 2024:+127 2025:+38 2026:-38
+  hard resting stop 4A below entry (VWAP first when both in a bar):   400 | +0.317% each | won 66% | total    +127% | monthly t +1.2 | stops 97 at -2.83% | worst trade -6.1% | worst day -32% | by year 2024:+127 2025:+38 2026:-38
+  hard resting stop 6A below entry (stop first when both in a bar):   399 | +0.298% each | won 68% | total    +119% | monthly t +1.0 | stops 64 at -3.97% | worst trade -8.6% | worst day -35% | by year 2024:+135 2025:+29 2026:-45
+  hard resting stop 6A below entry (VWAP first when both in a bar):   399 | +0.298% each | won 68% | total    +119% | monthly t +1.0 | stops 64 at -3.97% | worst trade -8.6% | worst day -35% | by year 2024:+135 2025:+29 2026:-45
+  hard resting stop 8A below entry (stop first when both in a bar):   398 | +0.347% each | won 71% | total    +138% | monthly t +1.2 | stops 32 at -5.89% | worst trade -11.4% | worst day -40% | by year 2024:+140 2025:+43 2026:-45
+  hard resting stop 8A below entry (VWAP first when both in a bar):   398 | +0.347% each | won 71% | total    +138% | monthly t +1.2 | stops 32 at -5.89% | worst trade -11.4% | worst day -40% | by year 2024:+140 2025:+43 2026:-45
+  hard resting stop 10A below entry (stop first when both in a bar):   398 | +0.383% each | won 72% | total    +152% | monthly t +1.4 | stops 21 at -6.86% | worst trade -11.1% | worst day -24% | by year 2024:+134 2025:+43 2026:-25
+  hard resting stop 10A below entry (VWAP first when both in a bar):   398 | +0.383% each | won 72% | total    +152% | monthly t +1.4 | stops 21 at -6.86% | worst trade -11.1% | worst day -24% | by year 2024:+134 2025:+43 2026:-25
+  no stop at all:   398 | +0.491% each | won 72% | total    +195% | monthly t +1.8 | worst trade -23.9%
+  mean stop distance 12A = 9.2% of price (median 7.8%); 6A = 4.6%
+
+======== 7 ECONOMICS (10% of the pot per position, no compounding inside a day)
+  trades a year 137 (2024 152, 2025 170, 2026 to 30 Nov 76) | mean hold 222 min, median 135 min | mean +0.454% a trade, median +1.026%
+  pot: total +18.1% over 2.92 years = +6.2% a year simple (compounded +6.3% a year) | by year 2024:+15.8% 2025:+2.4% 2026:-0.2% | worst fall peak-to-trough -5.2% (compounded -5.1%), from 2025-10-03 to 2026-11-27 | worst day -3.2% (2025-10-10)
+  since the peak of the pot curve (2025-10-03): -5.1%
+  most positions open at once: 8 | time in market per coin about 0.6%
+  entered within 6 hours of the low of the trailing 24h: 20 of 398 (5%) | the fill bar itself made the 24h low: 15 (4%)

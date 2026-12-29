@@ -1,0 +1,32 @@
+base judged:   398 | +0.454% each | won 72% | total    +181% | monthly t +1.6
+
+======== 2 TIMING
+  fills where the next bar OPENED below the bid (would be a taker fill, charged 0% by owner): 0 of 398 | mean r of those None
+  bid below signal close in every trade: True | mean distance signal close -> bid 1.79%, median 1.41% | mean A 0.769% | signal close above VWAP in 40% of trades
+  bid recomputed from data truncated at the signal close, 40 random trades: max relative difference 4.440892098500626e-16
+
+======== 3a ADVERSE SELECTION AT THE FILL (15m fill bar)
+  how far below the bid the fill bar traded: mean 0.89%, median 0.38%, 25th pct 0.17%, 75th 0.80% | in units of A: median 0.57
+  fill bar close v entry: mean +0.26%, median +0.19% | closed below entry 37% of fills | closed above entry 63%
+   traded 0.00-0.05% through the bid:   43 trades | mean r +0.426% | won 72% | total  +18.3%
+   traded 0.05-0.10% through the bid:   25 trades | mean r +0.202% | won 68% | total   +5.1%
+   traded 0.10-0.20% through the bid:   51 trades | mean r +0.448% | won 78% | total  +22.9%
+   traded 0.20-0.30% through the bid:   45 trades | mean r +0.336% | won 67% | total  +15.1%
+   traded 0.30-0.50% through the bid:   70 trades | mean r +0.628% | won 76% | total  +44.0%
+   traded 0.50-1.00% through the bid:   82 trades | mean r -0.056% | won 67% | total   -4.6%
+   traded 1.00-99.00% through the bid:   82 trades | mean r +0.974% | won 74% | total  +79.9%
+
+======== 3b/3e STRICTER FILL RULES (fill at the bid only if the bar trades X through it)
+  through 0.00%:   398 | +0.454% each | won 72% | total    +181% | monthly t +1.6 | by year 2024:+158 2025:+24 2026:-2 | coins up 8/10
+  through 0.05%:   367 | +0.431% each | won 71% | total    +158% | monthly t +1.5 | by year 2024:+132 2025:+24 2026:+2 | coins up 8/10
+  through 0.10%:   350 | +0.447% each | won 71% | total    +156% | monthly t +1.5 | by year 2024:+122 2025:+31 2026:+4 | coins up 8/10
+  through 0.20%:   308 | +0.434% each | won 70% | total    +134% | monthly t +1.4 | by year 2024:+106 2025:+31 2026:-3 | coins up 8/10
+  through 0.30%:   268 | +0.470% each | won 71% | total    +126% | monthly t +1.4 | by year 2024:+96 2025:+35 2026:-5 | coins up 8/10
+  through 0.50%:   195 | +0.431% each | won 69% | total     +84% | monthly t +1.0 | by year 2024:+76 2025:+16 2026:-8 | coins up 8/10
+
+======== 3d EXIT VARIANTS
+  exit at market (taker 0.14%) at the close of the first bar that closes above VWAP:   386 | +0.384% each | won 66% | total    +148% | monthly t +1.4 | by year 2024:+146 2025:+6 2026:-3
+     by exit: day end: 171 at -1.03% | stop: 6 at -12.86% | vwap: 209 at +1.92%
+  market exit AND 0.3% through fill:   262 | +0.385% each | won 65% | total    +101% | monthly t +1.2
+  VWAP exits: 250; of which the exit bar OPENED above the resting sell (owner gives the open, 0% fee): 18; exits on the very next bar after the fill: 63
+
