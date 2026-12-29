@@ -1,0 +1,64 @@
+built BTCUSDT 242343
+built ETHUSDT 242496
+built SOLUSDT 217316
+built XRPUSDT 241503
+built ADAUSDT 239584
+built AVAXUSDT 216932
+built BNBUSDT 238624
+built DOGEUSDT 224124
+built LINKUSDT 240928
+built LTCUSDT 241216
+
+columns: main 2020-23 | main 2024-26 | unseen all | unseen 2024-26   (trades, net R a trade)
+PDH                MINE    270 +0.91R |   216 +0.59R |   777 +0.24R |   322 +0.01R
+                   OWNER 270 +0.91 | 216 +0.59 | 777 +0.25 | 322 +0.01
+RET                MINE    226 +0.92R |   193 +0.49R |   704 +0.19R |   282 +0.12R
+                   OWNER 226 +0.92 | 193 +0.49 | 704 +0.19 | 282 +0.12
+RET_top_firstbar   MINE    141 +1.30R |   126 +0.72R |   459 +0.23R |   190 +0.22R
+                   OWNER 141 +1.30 | 126 +0.72 | 459 +0.23 | 190 +0.22
+RET_top_anybar     MINE    220 +0.95R |   189 +0.45R |   659 +0.18R |   269 -0.01R
+                   OWNER (not run by owner)
+FBD                MINE    182 +0.81R |   167 +0.12R |   549 +0.53R |   264 +0.12R
+                   OWNER 182 +0.81 | 167 +0.12 | 549 +0.54 | 264 +0.12
+RND                MINE    175 +0.52R |   129 +0.78R |   500 +0.17R |   208 +0.07R
+                   OWNER 175 +0.52 | 129 +0.78 | 500 +0.17 | 208 +0.07
+RND_new24          MINE    103 +0.77R |    98 +0.74R |   320 +0.33R |   148 +0.25R
+                   OWNER 103 +0.78 | 98 +0.75 | 320 +0.33 | 148 +0.25
+SWG                MINE    876 +0.37R |   642 +0.20R |  2245 +0.06R |   956 -0.16R
+                   OWNER 876 +0.37 | 642 +0.20 | 2245 +0.06 | 956 -0.16
+SWG_new24          MINE    257 +1.04R |   201 +0.79R |   763 +0.18R |   327 -0.02R
+                   OWNER 257 +1.04 | 201 +0.79 | 763 +0.18 | 327 -0.02
+
+AUDIT VARIANTS (same four columns)
+ 4h swings usable one 4h bar LATER (lag 4)
+   PDH                  279 +0.88R |   217 +0.46R |   730 +0.35R |   305 -0.04R
+   RET                  220 +0.84R |   190 +0.36R |   658 +0.26R |   264 -0.14R
+   RET_top_firstbar     139 +1.16R |   126 +0.65R |   437 +0.24R |   179 +0.01R
+   RET_top_anybar       214 +0.80R |   187 +0.38R |   621 +0.29R |   250 -0.13R
+   FBD                  192 +0.44R |   161 +0.17R |   568 +0.58R |   269 -0.01R
+   RND_new24            108 +0.58R |   103 +0.73R |   322 +0.27R |   144 +0.15R
+   SWG_new24            268 +0.93R |   209 +0.69R |   773 +0.24R |   329 -0.15R
+ daily trend from the day BEFORE yesterday
+   PDH                  255 +0.89R |   203 +0.38R |   696 +0.26R |   280 +0.03R
+   RET                  210 +0.81R |   183 +0.33R |   620 +0.26R |   246 +0.13R
+   RET_top_firstbar     131 +1.07R |   118 +0.48R |   410 +0.25R |   169 +0.22R
+   RET_top_anybar       205 +0.83R |   178 +0.29R |   578 +0.24R |   233 -0.00R
+   FBD                  184 +0.69R |   178 +0.06R |   559 +0.55R |   281 +0.15R
+   RND_new24             97 +0.62R |    90 +0.63R |   294 +0.34R |   133 +0.19R
+   SWG_new24            237 +1.11R |   190 +0.65R |   687 +0.23R |   286 -0.02R
+ enter one 15m bar later (close of next bar)
+   PDH                  269 +0.82R |   212 +0.55R |   772 +0.22R |   314 +0.04R
+   RET                  226 +0.81R |   189 +0.49R |   691 +0.25R |   278 +0.18R
+   RET_top_firstbar     144 +1.03R |   126 +0.67R |   452 +0.21R |   191 +0.19R
+   RET_top_anybar       220 +0.93R |   182 +0.48R |   653 +0.20R |   269 -0.02R
+   FBD                  182 +0.84R |   164 +0.12R |   548 +0.37R |   262 +0.08R
+   RND_new24            102 +0.74R |    98 +0.56R |   315 +0.38R |   146 +0.23R
+   SWG_new24            259 +0.83R |   201 +0.70R |   742 +0.11R |   310 +0.08R
+ extra 0.05% a side slippage
+   PDH                  270 +0.86R |   216 +0.52R |   777 +0.19R |   322 -0.05R
+   RET                  226 +0.86R |   193 +0.43R |   704 +0.14R |   282 +0.05R
+   RET_top_firstbar     141 +1.24R |   126 +0.64R |   459 +0.18R |   190 +0.16R
+   RET_top_anybar       220 +0.90R |   189 +0.38R |   659 +0.12R |   269 -0.07R
+   FBD                  182 +0.76R |   167 +0.05R |   549 +0.49R |   264 +0.06R
+   RND_new24            103 +0.72R |    98 +0.67R |   320 +0.28R |   148 +0.19R
+   SWG_new24            257 +0.98R |   201 +0.72R |   763 +0.13R |   327 -0.09R

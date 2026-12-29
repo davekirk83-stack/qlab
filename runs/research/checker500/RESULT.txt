@@ -1,0 +1,165 @@
+CHECKER 500 - round-2 refinements of the card setups (A 06b, B 07b, C 02a/20a) and the FX lead (D)          29 Dec 2026
+Own engine and own signal code (lib500.py); owner's code read for the rule definitions only. Ten coins 15m 2020 - Nov 2026; ten FX pairs.
+==========================================================================================================================
+VERDICTS
+A. 06 breakout retest, "top half" bar ........ WEAK.  Reproduced, but (1) what was run is NOT the rule as described, and the rule as
+                                               described fails; (2) it is the prior-day-high book thinned out - adding it to that book adds nothing.
+B. Failed breakdown LONG ..................... WEAK.  Reproduced; the only one of the four that is genuinely different trades, but on the
+                                               main coins it does not beat random buying, and since 2024 it adds nothing (2026 negative).
+C. New-24h-high versions (02a, 20a) .......... WEAK.  Both reproduced. 20a is the prior-day-high book under another name (monthly
+                                               correlation +0.96). 02a is small, positive, 93rd percentile - not proven.
+D. FX lead ................................... NOT CONFIRMED.  Owner's 4-pair number reproduces on real prices, but it is USDJPY longs only.
+                                               Ten pairs 2020-26: -0.20R a trade. Out of sample 2012-19: -0.28R over 1,211 trades. 1 year in 15 positive.
+Forward paper ledger: no new line is justified for A, C or D. B is the only defensible new line (different trades) and I would expect about zero from it.
+
+--------------------------------------------------------------------------------------------------------------------------
+1. REPRODUCTION (trades, net R a trade: main 2020-23 | main 2024-26 | unseen all | unseen 2024-26) - ALL REPRODUCED
+                                mine                                             owner
+   PDH book (04 base)           270 +0.91 | 216 +0.59 | 777 +0.24 | 322 +0.01    270 +0.91 | 216 +0.59 | 777 +0.25 | 322 +0.01
+   06 base                      226 +0.92 | 193 +0.49 | 704 +0.19 | 282 +0.12    same
+   A  06b as the owner RAN it   141 +1.30 | 126 +0.72 | 459 +0.23 | 190 +0.22    141 +1.30 | 126 +0.72 | 459 +0.23 | 190 +0.22
+   A  06b as DESCRIBED          220 +0.95 | 189 +0.45 | 659 +0.18 | 269 -0.01    (never run)
+   B  07b failed breakdown long 182 +0.81 | 167 +0.12 | 549 +0.53 | 264 +0.12    182 +0.81 | 167 +0.12 | 549 +0.54 | 264 +0.12
+   02 base                      175 +0.52 | 129 +0.78 | 500 +0.17 | 208 +0.07    same
+   C  02a                       103 +0.77 |  98 +0.74 | 320 +0.33 | 148 +0.25    103 +0.78 |  98 +0.75 | 320 +0.33 | 148 +0.25
+   20 base                      876 +0.37 | 642 +0.20 | 2245 +0.06 | 956 -0.16   same
+   C  20a                       257 +1.04 | 201 +0.79 | 763 +0.18 | 327 -0.02    257 +1.04 | 201 +0.79 | 763 +0.18 | 327 -0.02
+   Trade counts match exactly; R within 0.01 (I charge the exit fee on the exit price, the owner on the entry price).
+
+   THE SUSPECTED FLAW IN A IS REAL AND IT MATTERS.
+   The owner's code finds the FIRST retest bar of the day and then throws the day away if that bar closed in its bottom half.
+   The rule as written ("the first later bar that retests, closes above AND closes in its top half") waits for a later bar instead.
+   Run that way it is 220 +0.95 | 189 +0.45 | 659 +0.18 | 269 -0.01: no better than the base, negative on unseen coins since 2024,
+   and it fails the owner's own IMPROVED test. So the claim is really "skip the day if the first touch is weak". That rule is tradable
+   (no look-ahead), but it is a different sentence, and the result depends entirely on which of the two you mean.
+
+2. RANDOM CONTROL (1,000 random portfolios; same coin, same year, bars where both filters are on; each random trade given the matching
+   real trade's stop size as a multiple of the wide-stop floor; same fee and exit; one position a coin).
+   percentile = share of random portfolios the real result beats.          whole period                    2024-26
+                                       real    control  pctile   |  real    control  pctile
+   A 06b (as run)      main            +1.02   +0.45    95.5     |  +0.72   +0.24    91.7
+                       unseen          +0.23   +0.10    75.9     |  +0.22   -0.14    96.4
+                       all ten         +0.52   +0.23    95.5     |  +0.42   +0.01    98.1
+   A 06b (as described) all ten        +0.39   +0.19    92.8     |  +0.18   +0.00    87.2
+   06 base             all ten         +0.39   +0.20    93.6     |  +0.27   +0.01    95.2
+   B 07b               main            +0.48   +0.40    63.4     |  +0.12   +0.29    32.1   <- below random buying since 2024
+                       unseen          +0.53   +0.11    99.5     |  +0.12   -0.17    95.5
+                       all ten         +0.51   +0.22    98.4     |  +0.12   +0.01    74.5
+   C 02a               main            +0.76   +0.41    84.5     |  +0.74   +0.26    88.2
+                       unseen          +0.33   +0.09    86.6     |  +0.25   -0.12    94.5
+                       all ten         +0.50   +0.21    92.7     |  +0.44   +0.03    97.0
+   C 20a               main            +0.93   +0.44    98.9     |  +0.79   +0.28    96.0
+                       unseen          +0.18   +0.07    77.7     |  -0.02   -0.17    85.0
+                       all ten         +0.46   +0.21    98.8     |  +0.29   +0.00    97.7
+   for reference: PDH book all ten     +0.45   +0.20    97.8     |  +0.24   +0.02    93.6
+                  20 base all ten      +0.16   +0.19    26.8     |  -0.02   +0.02    31.4   (the plain swing-high break is worse than random)
+   Harder control for A and B (random bar AFTER the break on the same kind of day): A all ten 95.7 / 99.1; B all ten 98.1 / 83.8,
+   B main 94.5 / 76.3. So B does beat "buy any time after a breakdown day in an uptrend" on the whole period, not clearly since 2024.
+   Reading: none reaches the 99th percentile on main and unseen coins separately. Each beats random about as much as the plain PDH book
+   does - the same "buy strength in an uptrend and trail it" effect checker 498 found. Random buying itself made +0.2R (the coins' rise).
+   Caveat: random portfolios lose about a fifth of their draws to the one-position rule; the comparison is on net R a trade.
+
+3. LOOK-AHEAD AUDIT - none found in the signals or the filters.
+   - Prior-day levels come from completed UTC days; every condition is on closed 15m bars; ATR ends at the signal bar; "new 24h high"
+     compares the close with the highs of the previous 96 bars; the round level is set from the previous close; the top-half test uses the
+     signal bar's own finished range. Daily trend uses yesterday's close. 4h swings are used only once the two confirming 4h bars have
+     closed (my own implementation gives identical trade counts, so the owner's shift is right).
+   - One trivial leak: a day is skipped if it ends up with fewer than 90 bars (known only at the end of the day). A handful of days.
+   - Fragility, not look-ahead (four columns as above):
+       4h swing known one 4h bar LATER:   A 139 +1.16 | 126 +0.65 | 437 +0.24 | 179 +0.01     B 192 +0.44 | 161 +0.17 | 568 +0.58 | 269 -0.01
+                                          02a 108 +0.58 | 103 +0.73 | 322 +0.27 | 144 +0.15   20a 268 +0.93 | 209 +0.69 | 773 +0.24 | 329 -0.15
+       enter one bar later:               A 144 +1.03 | 126 +0.67 | 452 +0.21 | 191 +0.19     B 182 +0.84 | 164 +0.12 | 548 +0.37 | 262 +0.08
+       extra 0.05% a side slippage:       A +1.24 | +0.64 | +0.18 | +0.16     B +0.76 | +0.05 | +0.49 | +0.06     20a +0.98 | +0.72 | +0.13 | -0.09
+     The unseen-coin 2024-26 figures for A and B go to zero if the 4h swing filter is read four hours later. They are thin.
+
+4. OVERLAP WITH THE PRIOR-DAY-HIGH (PDH) BOOK, all ten coins
+   PDH book alone: 1,263 trades, +0.446R, total +563R; 2024-26 +130R; worst drawdown 131R; longest losing run 52.
+                    same coin+day  entered while a   monthly   COMBINED one-position-a-coin book (PDH + the claim)
+                    as a PDH trade PDH trade is open corr.     trades  net R   total    2024-26  worst DD  losing run   change vs PDH alone
+   A 06b (as run)       77%            90%           +0.72     1,318   +0.421  +555R    +134R    133R      45           -8R whole, +4R 2024-26
+   A 06b (described)    83%            86%           +0.97     1,358   +0.414  +562R    +132R    135R      45           -2R, +2R
+   B 07b                10%             4%           +0.65     1,966   +0.378  +743R    +111R    170R      39           +180R whole, -19R 2024-26
+   C 02a                67%            71%           +0.65     1,324   +0.449  +594R    +140R    136R      53           +31R, +10R
+   C 20a                71%            64%           +0.96     1,461   +0.405  +592R    +174R    130R      57           +28R, +43R (all on main coins; unseen +0R)
+   A adds nothing to a book that already buys the break: nine in ten of its trades arrive while the PDH trade is already open.
+   As a REPLACEMENT for the PDH book A looks neater (726 trades, +378R, 2024-26 +132R, worst drawdown 62R) but see 6.
+   B is different trades and added +180R over the whole period, all of it before 2024; since 2024 it cost 19R and deepened the drawdown.
+
+5. CONCENTRATION (all ten coins unless said)
+                     trades  win   median   total   without best 5 / 10 / 20      months positive (of months with trades)
+   A 06b (as run)     726    23%   -1.11R   +378R   +0.20 / +0.03 / -0.20R        37%
+        main          267    27%            +273R   +0.37 / +0.05 / -0.34R        34%
+        unseen        459    20%            +105R   -0.17 / -0.33 / -0.54R        35%
+   B 07b              898    27%   -1.05R   +460R   +0.23 / +0.10 / -0.10R        34%
+        main          349                   +166R   +0.01 / -0.23 / -0.45R        28%
+        unseen        549                   +293R   +0.15 / -0.01 / -0.19R        35%
+   C 02a              521    21%   -1.11R   +259R   +0.14 / -0.04 / -0.32R        30%
+   C 20a            1,221    21%   -1.11R   +565R   +0.21 / +0.09 / -0.08R        39%   (unseen: -0.14 / -0.29 / -0.48R)
+   By year, net R a trade (trades):   2020        2021        2022        2023        2024        2025        2026
+   A 06b                              +0.83 (97)  +0.82 (130) -0.56 (74)  +0.93 (109) +0.47 (127) +0.06 (104) +0.77 (85)
+   B 07b                              +1.10 (83)  +1.31 (164) -0.11 (72)  +0.75 (148) +0.39 (187) +0.01 (144) -0.25 (100)
+   C 02a                              -0.12 (59)  +1.02 (99)  -0.39 (41)  +0.95 (76)  +1.04 (101) -0.11 (85)  +0.23 (60)
+   C 20a                              +0.66 (161) +0.98 (232) -0.42 (103) +0.63 (197) +0.47 (214) -0.11 (170) +0.48 (144)
+   By coin: A  XRP +1.79, ETH +1.39, DOGE +0.98, ADA +0.83, BTC +0.63, BNB +0.61, SOL +0.52, LINK +0.13, AVAX -0.19, LTC -0.76
+            B  DOGE +2.61, XRP +1.35, ADA +0.84 and the other seven between -0.01 and +0.29 (BTC +0.22, ETH +0.29, SOL +0.23)
+            02a BTC +1.68, DOGE +1.28, BNB +1.25, ADA +1.20, XRP +1.08, SOL +0.39, ETH +0.02, AVAX +0.03, LINK -0.50, LTC -0.78
+            20a DOGE +1.70, BTC +1.16, XRP +1.05, ETH +0.78, SOL +0.77, BNB +0.48, ADA +0.35, AVAX +0.04, LINK -0.04, LTC -0.79
+   All four are lottery-shaped: one trade in four or five wins, the median trade loses the full stake, two months in three lose, and
+   the profit is 10-20 trades out of several hundred. On the unseen coins every one of them is negative without its best five trades,
+   except B (+0.15R). B on the main coins is nothing without its best five (+0.01R).
+
+6. MULTIPLE TESTING (2 passes and 2 near misses out of 34 refinements)
+   - I drew random subsets of each base (same trade counts) 20,000 times. A random thinning of the 06 base meets the owner's IMPROVED
+     rule 8.8% of the time; of the 02 base 9.2%; of the 20 base 2.5%. With 34 tries, about three passes are expected from luck alone.
+     Two were found. A DOES NOT SURVIVE: its pass is what luck delivers, and it only passes under one of two readings of the rule.
+   - B's "improvement" was measured against a losing short, so its test was only "positive in all four samples". Random buying in the
+     same trend state passes that 11.8% of the time. B DOES NOT SURVIVE as a pass; what stands is that it beat random on the unseen coins
+     (99.5th percentile whole period) and not on the main coins (63rd).
+   - 02a: did not pass the owner's rule, 93rd percentile against random. DOES NOT SURVIVE.
+   - 20a: the filter effect itself is real (no random subset of the 20 base matched it in 20,000 draws; main coins 98.9th percentile)
+     but it is not a new finding - it turns a worse-than-random setup into the PDH breakout (correlation +0.96). SURVIVES ONLY AS A DUPLICATE.
+
+7. FOR THE OWNER, ONE SENTENCE EACH
+   A. "Skipping the day when the first retest closes weak made the retest book look better, but the rule as written does not show it,
+      a random thinning does as well one time in eleven, and it adds nothing to the breakout book you already log." No new ledger line;
+      at most add a yes/no column (first retest bar closed in its top half) to the existing PDH paper line.
+   B. "Buying a failed break of yesterday's low in an uptrend is a genuinely separate set of trades that paid well in 2020-23, mostly on
+      DOGE, XRP and ADA, but since 2024 it has made +0.12R, no more than random buying on the four main coins, and 2026 is negative."
+      A forward paper line is defensible because it is the only one that is not the same trade again; expect about zero.
+   C. "Requiring a new 24-hour high is the same idea as the prior-day-high breakout: 20a is that book again, and 02a is a small positive
+      sample that is not distinguishable from luck." No new ledger line.
+   D. "The FX breakout lead is the 2021-24 rise in dollar-yen and nothing else; across ten pairs and fifteen years it loses before costs."
+      No ledger line.
+
+--------------------------------------------------------------------------------------------------------------------------
+D. FX ON REAL PRICES (no stretching). Thresholds in units of each pair's own 14-day average daily range (ADR): retest tolerance 0.05 ADR,
+   stop floor 0.35 ADR, risk allowed 0.075-1.5 ADR, trail buffer 0.025 ADR; stops level -/+ 1 ATR (break) or 0.5 ATR (retest).
+   Costs 0.005% a side + 0.005% a day. Average stop 0.24% of price, so costs are about 0.08R a trade. Shorts are the exact mirror.
+                                                PLAIN BREAK                                   RETEST
+                                                trades  net R    control  pctile              trades  net R    control  pctile
+   owner's 4 pairs 2020-26, longs (his claim)     418   +0.109   -0.029    91.6                 378   +0.172   -0.033    97.3   <- owner: +0.12 (414), +0.19 (371), control -0.02. REPRODUCED.
+     ... without the best 10 trades                     -0.182                                        -0.154
+   owner's 4 pairs 2020-26, shorts                366   -0.176   -0.146    39.9                 340   -0.225   -0.142    20.6
+   all ten pairs 2020-26, longs                 1,113   -0.147   -0.199    82.8               1,021   -0.130   -0.205    91.0
+   all ten pairs 2020-26, shorts                1,025   -0.250   -0.221    29.8                 943   -0.264   -0.220    20.8
+   all ten pairs 2020-26, both                  2,138   -0.196   -0.210    64.7               1,964   -0.194   -0.212    67.5
+   six pairs the owner did not use, 2020-26     1,354   -0.296   -0.283    39.4               1,246   -0.297   -0.286    41.6
+   OUT OF SAMPLE five long pairs 2012-19, longs   576   -0.221   -0.212    47.7                 528   -0.213   -0.209    49.3
+   OUT OF SAMPLE five long pairs 2012-19, shorts  635   -0.329   (skewed)  12.2                 592   -0.379   (skewed)   3.6
+   OUT OF SAMPLE five long pairs 2012-19, both  1,211   -0.278             16.2               1,120   -0.301              8.5
+   everything, before costs                     3,349   -0.132 gross                          3,084   -0.139 gross
+   (the 2012-19 short control is distorted by the January 2015 franc shock; leaving EURCHF out around it changes the real result by 0.002R)
+   By pair, plain break (longs | shorts):  USDJPY +0.48 (129) | -0.52 (68);  EURUSD +0.13 (87) | -0.11 (113);  GBPUSD -0.13 | -0.10;
+     AUDUSD -0.14 | -0.08;  USDCHF -0.21 | -0.16;  AUDCAD -0.32 | -0.37;  AUDNZD -0.11 | -0.26;  EURCHF -0.33 | -0.45;  EURGBP -0.26 | -0.23;
+     NZDCAD -0.31 | -0.31.   The owner's longs without USDJPY: about -0.06R.
+   By year, plain break, all pairs then available: 2012 -0.39, 2013 -0.29, 2014 -0.53, 2015 +0.04, 2016 -0.31, 2017 -0.25, 2018 -0.27,
+     2019 -0.18, 2020 -0.15, 2021 -0.08, 2022 -0.21, 2023 -0.20, 2024 -0.10, 2025 -0.30, 2026 -0.34.  Positive years: 1 of 15 (retest: 0 of 15).
+   Why: the trailing exit itself loses on FX. Random entries with no filter and no costs make about -0.1R on the crosses in BOTH
+   directions (s5_out.txt) - these pairs revert at the scale of a third of a day's range, so "let it run" is the wrong exit for them.
+   The only pair where it paid is the one that trended for three years.
+   Caveats: prices are Dukascopy quotes (one side of the spread), so stop-outs at the 22:00 rollover may be slightly overstated for longs;
+   the 30-day limit is 2,880 bars (30 trading days). Neither can turn -0.2R into a positive.
+
+FILES (all in runs/research/checker500/): lib500.py (engine), s1_repro.py + s1_out.txt (reproduction, audit variants), s2_control.py + s2_out.txt
+(random portfolios), s3_overlap.py + s3_out.txt (overlap, combined books, concentration, multiple testing), s4_fx.py + s4_out.txt (FX),
+s4a_fxdata.py (FX data check), s5_sanity.py + s5_out.txt (engine check on random FX entries). *.pkl are caches and can be deleted.
