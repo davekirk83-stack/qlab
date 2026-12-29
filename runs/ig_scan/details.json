@@ -1350,7 +1350,7 @@
   "rollover": null
  },
  "CS.D.AUDUSD.TODAY.IP": {
-  "asof": "2026-12-28 20:00",
+  "asof": "2026-12-29 13:26",
   "status": "TRADEABLE",
   "name": "AUD/USD",
   "expiry": "DFB",
@@ -3792,8 +3792,8 @@
   "rollover": null
  },
  "CC.D.HO.USS.IP": {
-  "asof": "2026-12-25 01:18",
-  "status": "EDITS_ONLY",
+  "asof": "2026-12-29 13:27",
+  "status": "TRADEABLE",
   "name": "Heating Oil",
   "expiry": "DFB",
   "type": "COMMODITIES",
@@ -3823,8 +3823,8 @@
   "rollover": null
  },
  "CC.D.RB.USS.IP": {
-  "asof": "2026-12-25 01:18",
-  "status": "EDITS_ONLY",
+  "asof": "2026-12-29 13:27",
+  "status": "TRADEABLE",
   "name": "No Lead Gasoline",
   "expiry": "DFB",
   "type": "COMMODITIES",
@@ -3853,8 +3853,8 @@
   "rollover": null
  },
  "CC.D.OJ.USS.IP": {
-  "asof": "2026-12-28 20:00",
-  "status": "EDITS_ONLY",
+  "asof": "2026-12-29 13:27",
+  "status": "TRADEABLE",
   "name": "NY Orange Juice",
   "expiry": "DFB",
   "type": "COMMODITIES",
@@ -3875,6 +3875,514 @@
   "currencies": [
    "GBP",
    "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.EURTRY.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "EUR/TRY",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 7.5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 4100.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 100.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDHUF.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "USD/HUF",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 65.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.EURHUF.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "EUR/HUF",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 65.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDPLN.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "USD/PLN",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 45.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.EURPLN.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "EUR/PLN",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 55.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDCZK.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "USD/CZK",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 45.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.EURCZK.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "EUR/CZK",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 65.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDSGD.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "USD/SGD",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 10.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDCNH.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "USD/CNH",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.2
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 40.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDILS.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "USD/ILS",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.5
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 95.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR",
+   "USD",
+   "ILS"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDTHB.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "USD/THB",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 5.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "THB"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDKRW.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "EMFX USD/KRW",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.1
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 240.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.USDIDR.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "EMFX USD/IDR",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.6
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 250.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "USD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.GBPZAR.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "GBP/ZAR",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.05
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 800.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.MXNJPY.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "MXN/JPY",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 7.5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 3.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 2.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "JPY"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.ZARJPY.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "ZAR/JPY",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 1.0
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 5.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "JPY",
+   "AUD"
+  ],
+  "slippageFactor": {
+   "unit": "pct",
+   "value": 50.0
+  },
+  "rollover": null
+ },
+ "CS.D.EURNOK.TODAY.IP": {
+  "asof": "2026-12-29 13:26",
+  "status": "TRADEABLE",
+  "name": "EUR/NOK",
+  "expiry": "DFB",
+  "type": "CURRENCIES",
+  "valueOfOnePip": null,
+  "onePipMeans": null,
+  "lotSize": 1.0,
+  "marginFactor": 5,
+  "marginFactorUnit": "PERCENTAGE",
+  "minDealSize": {
+   "unit": "POINTS",
+   "value": 0.2
+  },
+  "minNormalStop": {
+   "unit": "POINTS",
+   "value": 65.0
+  },
+  "openingHours": null,
+  "currencies": [
+   "GBP",
+   "EUR",
+   "NOK"
   ],
   "slippageFactor": {
    "unit": "pct",
