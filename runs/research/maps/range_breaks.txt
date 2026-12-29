@@ -1,0 +1,58 @@
+confirmed breaks 1264; average range height 13.1% of price; the confirming close is on average 0.29 of the range beyond the edge
+
+all                      1264 | 1d +0.01 2d +0.04 4d +0.06 8d +0.08 16d +0.14 | WIN 54% | FULL 41% FAIL 48% | retest 58%, edge holds 45%
+broke UP (buy)            684 | 1d +0.04 2d +0.08 4d +0.14 8d +0.23 16d +0.36 | WIN 58% | FULL 48% FAIL 45% | retest 56%, edge holds 51%
+LOST THE LOW (sell)       580 | 1d -0.02 2d +0.00 4d -0.04 8d -0.09 16d -0.10 | WIN 50% | FULL 33% FAIL 53% | retest 60%, edge holds 38%
+with the daily trend      652 | 1d +0.02 2d +0.05 4d +0.11 8d +0.19 16d +0.27 | WIN 57% | FULL 43% FAIL 46% | retest 54%, edge holds 46%
+against the daily trend   612 | 1d +0.00 2d +0.03 4d +0.01 8d -0.03 16d +0.01 | WIN 52% | FULL 39% FAIL 50% | retest 61%, edge holds 43%
+up-break in an uptrend     421 | 1d +0.04 2d +0.07 4d +0.15 8d +0.28 16d +0.41 | WIN 59% | FULL 49% FAIL 43% | retest 52%, edge holds 51%
+up-break in a downtrend    263 | 1d +0.04 2d +0.09 4d +0.14 8d +0.15 16d +0.27 | WIN 57% | FULL 45% FAIL 47% | retest 61%, edge holds 50%
+lost low in a downtrend    231 | 1d -0.01 2d +0.03 4d +0.03 8d +0.03 16d +0.02 | WIN 53% | FULL 32% FAIL 52% | retest 58%, edge holds 38%
+lost low in an uptrend     349 | 1d -0.03 2d -0.02 4d -0.08 8d -0.17 16d -0.19 | WIN 48% | FULL 34% FAIL 53% | retest 61%, edge holds 38%
+
+crypto     all             644 | 1d +0.02 2d +0.06 4d +0.11 8d +0.17 16d +0.34 | WIN 55% | FULL 43% FAIL 45% | retest 57%, edge holds 44%
+           with trend      344 | 1d +0.02 2d +0.05 4d +0.10 8d +0.23 16d +0.40 | WIN 57% | FULL 42% FAIL 46% | retest 55%, edge holds 46%
+           against trend   300 | 1d +0.03 2d +0.07 4d +0.12 8d +0.11 16d +0.26 | WIN 52% | FULL 44% FAIL 44% | retest 58%, edge holds 42%
+           up-breaks       343 | 1d +0.05 2d +0.09 4d +0.18 8d +0.31 16d +0.54 | WIN 58% | FULL 50% FAIL 46% | retest 57%, edge holds 49%
+           lost lows       301 | 1d -0.00 2d +0.03 4d +0.03 8d +0.02 16d +0.10 | WIN 51% | FULL 36% FAIL 45% | retest 56%, edge holds 39%
+
+index      all             390 | 1d -0.01 2d +0.02 4d -0.01 8d -0.03 16d -0.10 | WIN 52% | FULL 39% FAIL 53% | retest 61%, edge holds 47%
+           with trend      196 | 1d +0.04 2d +0.08 4d +0.11 8d +0.16 16d +0.11 | WIN 56% | FULL 43% FAIL 47% | retest 55%, edge holds 47%
+           against trend   194 | 1d -0.06 2d -0.03 4d -0.12 8d -0.21 16d -0.30 | WIN 48% | FULL 35% FAIL 59% | retest 68%, edge holds 47%
+           up-breaks       226 | 1d +0.02 2d +0.05 4d +0.09 8d +0.13 16d +0.12 | WIN 55% | FULL 43% FAIL 45% | retest 56%, edge holds 53%
+           lost lows       164 | 1d -0.06 2d -0.01 4d -0.13 8d -0.25 16d -0.40 | WIN 47% | FULL 32% FAIL 65% | retest 68%, edge holds 40%
+
+metals/oil all             230 | 1d +0.03 2d +0.02 4d +0.05 8d +0.00 16d +0.02 | WIN 57% | FULL 38% FAIL 48% | retest 54%, edge holds 40%
+           with trend      112 | 1d +0.02 2d +0.02 4d +0.14 8d +0.09 16d +0.15 | WIN 58% | FULL 45% FAIL 44% | retest 51%, edge holds 44%
+           against trend   118 | 1d +0.03 2d +0.02 4d -0.03 8d -0.08 16d -0.10 | WIN 57% | FULL 32% FAIL 53% | retest 58%, edge holds 37%
+           up-breaks       115 | 1d +0.05 2d +0.09 4d +0.16 8d +0.16 16d +0.25 | WIN 65% | FULL 50% FAIL 41% | retest 51%, edge holds 49%
+           lost lows       115 | 1d +0.00 2d -0.05 4d -0.06 8d -0.15 16d -0.21 | WIN 50% | FULL 27% FAIL 56% | retest 57%, edge holds 32%
+
+2020-23                   746 | 1d +0.00 2d +0.04 4d +0.07 8d +0.13 16d +0.18 | WIN 54% | FULL 41% FAIL 49% | retest 58%, edge holds 44%
+2024-26                   518 | 1d +0.03 2d +0.05 4d +0.05 8d +0.02 16d +0.10 | WIN 55% | FULL 40% FAIL 47% | retest 57%, edge holds 45%
+range under 15 days       351 | 1d +0.01 2d +0.07 4d +0.08 8d +0.10 16d +0.25 | WIN 56% | FULL 50% FAIL 50% | retest 66%, edge holds 52%
+15-30 days                489 | 1d +0.02 2d +0.03 4d +0.06 8d +0.03 16d +0.07 | WIN 56% | FULL 41% FAIL 53% | retest 57%, edge holds 45%
+over 30 days              424 | 1d -0.00 2d +0.03 4d +0.05 8d +0.13 16d +0.14 | WIN 52% | FULL 33% FAIL 42% | retest 51%, edge holds 36%
+narrow (under 6 ATR)      525 | 1d +0.01 2d +0.05 4d +0.07 8d +0.10 16d +0.24 | WIN 54% | FULL 48% FAIL 49% | retest 59%, edge holds 49%
+6-10 ATR                  488 | 1d +0.01 2d +0.04 4d +0.09 8d +0.11 16d +0.13 | WIN 55% | FULL 42% FAIL 48% | retest 59%, edge holds 44%
+wide (over 10 ATR)        251 | 1d +0.01 2d +0.03 4d -0.01 8d -0.01 16d -0.02 | WIN 54% | FULL 24% FAIL 46% | retest 52%, edge holds 34%
+edge had held 2-3 times   377 | 1d +0.01 2d +0.05 4d +0.07 8d +0.01 16d +0.04 | WIN 57% | FULL 46% FAIL 49% | retest 62%, edge holds 50%
+held 4-6                  548 | 1d +0.02 2d +0.05 4d +0.06 8d +0.07 16d +0.19 | WIN 54% | FULL 42% FAIL 51% | retest 59%, edge holds 44%
+held 7+                   339 | 1d +0.01 2d +0.03 4d +0.07 8d +0.18 16d +0.18 | WIN 53% | FULL 34% FAIL 42% | retest 50%, edge holds 39%
+confirmed early (<0.25 beyond)  661 | 1d +0.02 2d +0.03 4d +0.04 8d +0.02 16d +0.07 | WIN 55% | FULL 36% FAIL 51% | retest 65%, edge holds 39%
+confirmed late (>0.4 beyond)  245 | 1d -0.02 2d +0.06 4d +0.11 8d +0.19 16d +0.25 | WIN 54% | FULL 51% FAIL 44% | retest 44%, edge holds 56%
+
+with the trend, by period and group: crypto 24-26 WIN 58% (130) ; crypto 20-23 WIN 57% (214) ; index 24-26 WIN 49% (95) ; index 20-23 WIN 61% (101) ; metals/oil 24-26 WIN 60% (45) ; metals/oil 20-23 WIN 57% (67)
+with the trend, by market (WIN, n): ADAUSDT 56% (44), BNBUSDT 62% (34), BRENTCMDUSD 60% (25), BTC 67% (46), DEUIDXEUR 44% (27), DOGEUSDT 55% (45), ETH 64% (45), GBRIDXGBP 47% (30), Gold 69% (32), LINKUSDT 52% (40), SOLUSDT 45% (52), US 500 62% (40), US Tech 100 68% (31), US crude 52% (31), USA30IDXUSD 59% (41), USSC2000IDXUSD 48% (27), XAGUSD 50% (24), XRPUSDT 61% (38)
+
+RETEST of the broken edge, with the trend: happens in 54% of breaks; the edge then holds 46% of the time (354); against the trend holds 43%
+
+EXAMPLES (BTC, last 8 confirmed breaks):
+  16 May 2026: range 78,755-82,850 LOST THE LOW at 78,260 (with the daily trend): 2 days +1.7%, 8 days +1.9%, 16 days +8.5% in the break's direction; reached a full range-height; no retest
+  18 May 2026: range 78,084-82,850 LOST THE LOW at 77,074 (with the daily trend): 2 days -0.3%, 8 days +0.4%, 16 days +12.8% in the break's direction; reached a full range-height; retested
+  20 Jul 2026: range 61,307-64,700 BROKE UP at 65,256 (against the daily trend): 2 days +1.3%, 8 days -2.1%, 16 days -0.9% in the break's direction; back to the old middle first; retested
+  19 Aug 2026: range 62,275-65,745 BROKE UP at 68,554 (against the daily trend): 2 days +12.6%, 8 days +17.1%, 16 days +15.9% in the break's direction; reached a full range-height; no retest
+  16 Sep 2026: range 76,888-81,479 LOST THE LOW at 75,824 (against the daily trend): 2 days -2.1%, 8 days -10.7%, 16 days -12.8% in the break's direction; back to the old middle first; retested
+  21 Sep 2026: range 75,546-82,300 BROKE UP at 84,887 (with the daily trend): 2 days +0.9%, 8 days -0.6%, 16 days -1.4% in the break's direction; back to the old middle first; no retest
+  27 Oct 2026: range 80,394-84,352 LOST THE LOW at 79,910 (against the daily trend): 2 days -0.3%, 8 days +1.8%, 16 days +8.7% in the break's direction; reached a full range-height; retested
+  10 Nov 2026: range 74,888-81,971 LOST THE LOW at 73,796 (against the daily trend): 2 days +3.2%, 8 days +14.5%, 16 days +17.9% in the break's direction; reached a full range-height; no retest
