@@ -1,258 +1,81 @@
 munch is not present in the environment. See https://trading-ig.readthedocs.io/en/latest/faq.html#optional-dependencies
-17:08:13 delta-share threshold 0.0500 (percentile-matched on 36204 IG bars); registered 0.05
-17:08:14 history 300 bars to 2026-12-29 17:05:00+00:00
-17:08:14 INPUT CHECK primary: ok - 300 5-min bars, 0 complete weekdays, last 2026-12-29 17:05:00+00:00
-17:08:14 stream user KT5F1 endpoint https://apd.marketdatasystems.com
-17:08:14 streaming IX.D.NASDAQ.CASH.IP
-17:08:14 ls status: CONNECTING
-17:08:15 ls status: CONNECTED:WS-STREAMING
-17:08:15 MARKET IX.D.NASDAQ.CASH.IP subscription error 21 Invalid group
-17:08:15 CHART IX.D.NASDAQ.CASH.IP subscribed
-17:08:15 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27835.7', 'OFR': '27836.7'}
-17:08:15 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27836', 'OFR': '27837'}
-17:08:15 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27835.8', 'OFR': '27836.8'}
-17:08:15 stream subscribed on CHART via KT5F1
-17:08:15 trading session on live spread-bet account (id not logged: public repo)
-17:08:15 LIVE account (hidden), IX.D.NASDAQ.CASH.IP US Tech 100 min size 0.01 GBP/pt, status TRADEABLE
-17:08:17 [range] NQ: using the runner's own 300 IG bars
-17:08:17 [range] NQ: cache 78235 bars offset -224.5 to IG level, REST 300 bars to 2026-12-29 17:05:00+00:00
-17:08:17 [range] NQ: filled 971 missing 5-min bars from own logged IG bars
-17:08:17 [range] INPUT CHECK NQ: ok - 79506 5-min bars, 309 complete weekdays, last 2026-12-29 17:05:00+00:00
-17:08:17 [range] NQ: containment median 0.860 over 26081 15-min bars
-17:08:21 [range] US500: cache 77025 bars offset -31.9 to IG level, REST 300 bars to 2026-12-29 17:05:00+00:00
-17:08:21 [range] US500: filled 829 missing 5-min bars from own logged IG bars
-17:08:21 [range] INPUT CHECK US500: ok - 78152 5-min bars, 296 complete weekdays, last 2026-12-29 17:05:00+00:00
-17:08:21 [range] US500: containment median 0.880 over 25685 15-min bars
-17:08:26 [range] GOLD: cache 36432 bars offset -530.4 to IG level, REST 300 bars to 2026-12-29 17:05:00+00:00
-17:08:26 [range] GOLD: filled 4242 missing 5-min bars from own logged IG bars
-17:08:26 [range] INPUT CHECK GOLD: ok - 40959 5-min bars, 153 complete weekdays, last 2026-12-29 17:05:00+00:00
-17:08:26 [range] GOLD: containment median 0.900 over 12144 15-min bars
-17:08:30 [range] USDJPY: cache 73266 bars offset +504.5 to IG level, REST 300 bars to 2026-12-29 17:05:00+00:00
-17:08:30 [range] USDJPY: filled 4424 missing 5-min bars from own logged IG bars
-17:08:30 [range] INPUT CHECK USDJPY: ok - 77965 5-min bars, 275 complete weekdays, last 2026-12-29 17:05:00+00:00
-17:08:30 [range] USDJPY: containment median 0.900 over 24425 15-min bars
-17:08:30 [range] instruments: {'NQ': 'IX.D.NASDAQ.CASH.IP min 0.01 GBP/pt', 'US500': 'IX.D.SPTRD.DAILY.IP min 0.01 GBP/pt', 'GOLD': 'CS.D.USCGC.TODAY.IP min 0.01 GBP/pt', 'USDJPY': 'CS.D.USDJPY.TODAY.IP min 0.01 GBP/pt'}
-17:08:30 streaming IX.D.SPTRD.DAILY.IP
-17:08:30 streaming CS.D.USCGC.TODAY.IP
-17:08:30 streaming CS.D.USDJPY.TODAY.IP
-17:08:30 [spike] markets: ['NQ', 'US500']
-17:08:30 [wvb] markets: ['NQ', 'US500', 'USDJPY']
-17:08:30 [noise] on NQ - decisions 10:00..15:30 NY every 30 min, flat at 16:00
-17:08:30 CHART IX.D.SPTRD.DAILY.IP subscribed
-17:08:30 [score] on NQ - 6000 own logged bars loaded to 2026-12-29 16:55:00+00:00 | trigger >= 60, cash hours, panel exit
-17:08:30 [coil] on NQ | stop 50, trail arms +47, trails 27.5 
-17:08:30 book 13 rehearsal: book equity £433.51 (risk x0.5), news events loaded 0
-17:08:30 MARKET IX.D.SPTRD.DAILY.IP subscription error 21 Invalid group
-17:08:30 MARKET CS.D.USCGC.TODAY.IP subscription error 21 Invalid group
-17:08:30 MARKET CS.D.USDJPY.TODAY.IP subscription error 21 Invalid group
-17:08:30 CHART CS.D.USCGC.TODAY.IP subscribed
-17:08:30 CHART CS.D.USDJPY.TODAY.IP subscribed
-17:10:01 [coil] OPEN SELL 0.01/pt at 27804.2 (signal close 27799.1, slip -5.1) stop 27854.2; trail arms at 27757.2
-17:10:01 [coil] IG stop -> 27854.2 (best 27804.2)
-17:10:02 [score] OPEN SELL 0.01/pt at 27807.5 (signal close 27799.1, slip -8.4) stop 27852.5 target 27574.5 trigger 72
-17:10:02 bar 17:05 o 27836.2 h 27841.1 l 27798.6 c 27799.1 ticks 1027 delta -68
-17:10:02 manual pause: ignition — doc 285: 2020-25 out-of-sample NQ test shows no edge (≈0 pts/trade after matched costs; all profit from the Oct 2025-Nov 2026 tuning period); taken off live 28 Nov as a risk cut — remove this entry to restore
-17:15:00 [range] NQ 17:00 c 27823.6 ema 27872.9 band 27766.8-27979.0 atr 53.1 regime ON L 0 S 0 orders 0
-17:15:01 bar 17:10 o 27799.3 h 27826.6 l 27799.2 c 27823.6 ticks 2918 delta +20
-17:15:01 [range] GOLD 17:00 c 3557.4 ema 3573.1 band 3557.6-3588.6 atr 7.8 regime off L 0 S 0 orders 0
-17:15:02 [range] USDJPY 17:00 c 16270.3 ema 16270.3 band 16258.9-16281.7 atr 5.7 regime ON L 0 S 0 orders 0
-17:15:11 [range] US500 17:00 c 7392.6 ema 7404.5 band 7387.9-7421.0 atr 8.3 regime ON L 0 S 0 orders 0
-17:20:00 bar 17:15 o 27823.7 h 27837.8 l 27815.6 c 27836.7 ticks 2795 delta -35
-17:25:00 [score] CLOSED (IG stop) -36.8 pts, -0.37 GBP
-17:25:00 bar 17:20 o 27836.2 h 27848.5 l 27831.7 c 27840.7 ticks 2606 delta +18
-17:30:00 [range] US500 17:15 c 7388.9 ema 7403.0 band 7386.6-7419.4 atr 8.2 regime ON L 0 S 0 orders 0
-17:30:01 [range] NQ 17:15 c 27805.9 ema 27866.5 band 27758.7-27974.3 atr 53.9 regime ON L 0 S 0 orders 0
-17:30:02 [noise] 12:30 NY pos 0 -> None {'close': 27805.9, 'ub': 28116.2, 'lb': 27637.0, 'twap': 27878.0, 'sigma': 0.00707}
-17:30:03 [score] OPEN SELL 0.01/pt at 27802.5 (signal close 27805.9, slip +3.4) stop 27847.5 target 27573.3 trigger 75
-17:30:03 bar 17:25 o 27840.5 h 27843.1 l 27803.3 c 27805.9 ticks 2672 delta -120
-17:30:03 [range] GOLD 17:15 c 3555.4 ema 3571.4 band 3556.3-3586.6 atr 7.6 regime off L 0 S 0 orders 0
-17:30:04 [range] USDJPY 17:15 c 16270.0 ema 16270.3 band 16259.1-16281.5 atr 5.6 regime ON L 0 S 0 orders 0
-17:35:00 bar 17:30 o 27805.8 h 27814.9 l 27799.8 c 27812.2 ticks 2747 delta +69
-17:40:00 bar 17:35 o 27811.9 h 27816.6 l 27803.9 c 27809.2 ticks 2590 delta +20
-17:45:00 [range] NQ 17:30 c 27813.3 ema 27861.4 band 27756.4-27966.5 atr 52.5 regime ON L 0 S 0 orders 0
-17:45:01 bar 17:40 o 27809.3 h 27814.1 l 27807.6 c 27813.3 ticks 2502 delta +48
-17:45:01 [range] GOLD 17:30 c 3549.9 ema 3569.4 band 3554.2-3584.5 atr 7.6 regime off L 0 S 0 orders 0
-17:45:02 [range] USDJPY 17:30 c 16273.5 ema 16270.6 band 16259.3-16281.9 atr 5.7 regime ON L 0 S 0 orders 0
-17:45:03 [range] US500 17:30 c 7390.1 ema 7401.8 band 7385.4-7418.2 atr 8.2 regime ON L 0 S 0 orders 0
-17:50:00 bar 17:45 o 27813.1 h 27830.5 l 27808.5 c 27825.9 ticks 2492 delta +46
-17:55:00 bar 17:50 o 27826.4 h 27835.2 l 27823.8 c 27831.4 ticks 2348 delta -8
-18:00:00 [range] NQ 17:45 c 27814.9 ema 27857.0 band 27756.5-27957.5 atr 50.2 regime ON L 0 S 0 orders 0
-18:00:01 [noise] 13:00 NY pos 0 -> None {'close': 27814.9, 'ub': 28114.7, 'lb': 27638.5, 'twap': 27869.3, 'sigma': 0.00702}
-18:00:01 bar 17:55 o 27831.1 h 27832.9 l 27814.4 c 27814.9 ticks 2319 delta -29
-18:00:01 [range] US500 17:45 c 7391.2 ema 7400.8 band 7385.2-7416.3 atr 7.8 regime ON L 0 S 0 orders 0
-18:00:02 [range] GOLD 17:45 c 3549.9 ema 3567.5 band 3552.4-3582.6 atr 7.5 regime off L 0 S 0 orders 0
-18:00:03 [range] USDJPY 17:45 c 16269.0 ema 16270.4 band 16259.1-16281.8 atr 5.7 regime ON L 0 S 0 orders 0
-18:05:00 bar 18:00 o 27814.8 h 27819.5 l 27781.5 c 27795.8 ticks 2776 delta +38
-18:10:00 bar 18:05 o 27795.6 h 27820.4 l 27792.3 c 27812.9 ticks 2735 delta +31
-18:15:00 [range] NQ 18:00 c 27795.0 ema 27851.1 band 27762.6-27939.6 atr 44.2 regime ON L 0 S 0 orders 0
-18:15:01 bar 18:10 o 27813.4 h 27815.7 l 27789.0 c 27795.0 ticks 2496 delta -48
-18:15:01 [range] GOLD 18:00 c 3551.7 ema 3566.0 band 3552.8-3579.2 atr 6.6 regime off L 0 S 0 orders 0
-18:15:02 [range] USDJPY 18:00 c 16273.0 ema 16270.7 band 16259.3-16282.0 atr 5.7 regime ON L 0 S 0 orders 0
-18:15:07 [range] US500 18:00 c 7389.0 ema 7399.6 band 7384.7-7414.6 atr 7.5 regime ON L 0 S 0 orders 0
-18:20:00 bar 18:15 o 27794.9 h 27799.6 l 27781.3 c 27793.1 ticks 2541 delta -35
-18:25:00 bar 18:20 o 27793.3 h 27793.3 l 27779.6 c 27788.7 ticks 2335 delta +1
-18:30:00 [range] GOLD 18:15 c 3551.7 ema 3564.6 band 3552.4-3576.9 atr 6.1 regime off L 0 S 0 orders 0
-18:30:01 [range] NQ 18:15 c 27773.8 ema 27843.7 band 27759.2-27928.3 atr 42.3 regime ON L 0 S 0 orders 0
-18:30:02 [noise] 13:30 NY pos 0 -> None {'close': 27773.8, 'ub': 28166.3, 'lb': 27587.0, 'twap': 27859.9, 'sigma': 0.00887}
-18:30:02 [score] stop -> 27794.5 (BE/trail)
-18:30:02 bar 18:25 o 27788.8 h 27791.1 l 27769.0 c 27773.8 ticks 2613 delta -59
-18:30:02 [range] US500 18:15 c 7385.6 ema 7398.3 band 7384.2-7412.4 atr 7.0 regime ON L 0 S 0 orders 0
-18:30:03 [range] USDJPY 18:15 c 16271.0 ema 16270.7 band 16259.6-16281.8 atr 5.6 regime ON L 0 S 0 orders 0
-18:30:39 [coil] trail ARMED at 27757.2 (+47.0)
-18:30:39 [coil] IG stop -> 27783.5 (best 27755.6)
-18:30:40 [coil] IG stop -> 27782.5 (best 27754.8)
-18:30:41 [coil] IG stop -> 27781.3 (best 27753.8)
-18:30:47 [coil] IG stop -> 27779.4 (best 27751.2)
-18:31:29 [coil] IG stop -> 27778.3 (best 27749.7)
-18:31:30 [coil] IG stop -> 27776.3 (best 27748.8)
-18:31:33 [coil] IG stop -> 27774.8 (best 27747.3)
-18:32:29 [coil] IG stop -> 27773.6 (best 27746.1)
-18:32:29 [coil] IG stop -> 27772.5 (best 27745.0)
-18:33:31 [coil] IG stop -> 27770.0 (best 27742.0)
-18:35:00 [score] stop -> 27767.1 (BE/trail)
-18:35:00 bar 18:30 o 27773.7 h 27774.8 l 27741.6 c 27750.0 ticks 2890 delta +14
-18:35:36 [coil] IG stop -> 27769.0 (best 27741.2)
-18:35:37 [coil] IG stop -> 27767.5 (best 27739.9)
-18:35:38 [coil] IG stop -> 27765.2 (best 27736.7)
-18:35:38 [coil] IG stop -> 27764.2 (best 27736.7)
-18:35:44 [coil] IG stop -> 27762.8 (best 27735.3)
-18:35:45 [coil] IG stop -> 27761.8 (best 27733.2)
-18:35:45 [coil] IG stop -> 27760.7 (best 27733.2)
-18:35:48 [coil] IG stop -> 27758.9 (best 27731.4)
-18:35:53 [coil] IG stop -> 27756.7 (best 27727.8)
-18:35:53 [coil] IG stop -> 27755.3 (best 27727.8)
-18:36:06 [coil] IG stop -> 27753.9 (best 27726.4)
-18:36:16 [coil] IG stop -> 27752.8 (best 27725.3)
-18:36:18 [coil] IG stop -> 27750.7 (best 27722.9)
-18:39:42 [coil] CLOSED (IG trail stop) +53.5 pts, +0.54 GBP; best +81.3, armed True
-18:40:00 bar 18:35 o 27750.1 h 27752.1 l 27722.9 c 27745.5 ticks 2967 delta -17
-18:45:00 [range] NQ 18:30 c 27736.8 ema 27833.6 band 27750.0-27917.1 atr 41.8 regime ON L 0 S 0 orders 0
-18:45:01 [score] stop -> 27748.4 (BE/trail)
-18:45:01 bar 18:40 o 27746.0 h 27756.4 l 27732.7 c 27736.8 ticks 2811 delta -37
-18:45:01 [range] US500 18:30 c 7377.8 ema 7396.4 band 7383.0-7409.7 atr 6.7 regime ON L 0 S 0 orders 0
-18:45:02 [range] GOLD 18:30 c 3547.2 ema 3563.0 band 3550.7-3575.3 atr 6.1 regime off L 0 S 0 orders 0
-18:45:03 [range] USDJPY 18:30 c 16272.2 ema 16270.8 band 16259.8-16281.8 atr 5.5 regime ON L 0 S 0 orders 0
-18:50:00 [score] CLOSED (IG stop) +53.9 pts, +0.54 GBP
-18:50:00 bar 18:45 o 27736.7 h 27760.7 l 27736.5 c 27745.7 ticks 2728 delta +10
-18:55:00 bar 18:50 o 27744.9 h 27764.2 l 27742.5 c 27759.5 ticks 2500 delta +6
-19:00:00 [range] NQ 18:45 c 27761.1 ema 27826.7 band 27747.7-27905.6 atr 39.5 regime ON L 0 S 0 orders 0
-19:00:01 [noise] 14:00 NY pos 0 -> None {'close': 27761.1, 'ub': 28176.3, 'lb': 27577.1, 'twap': 27847.7, 'sigma': 0.00922}
-19:00:01 bar 18:55 o 27759.6 h 27766.8 l 27757.0 c 27761.1 ticks 2469 delta -67
-19:00:01 [range] USDJPY 18:45 c 16272.8 ema 16271.0 band 16260.2-16281.9 atr 5.4 regime ON L 0 S 0 orders 0
-19:00:02 [range] GOLD 18:45 c 3546.4 ema 3561.4 band 3551.1-3571.7 atr 5.1 regime off L 0 S 0 orders 0
-19:00:03 [range] US500 18:45 c 7383.9 ema 7395.2 band 7382.0-7408.3 atr 6.6 regime ON L 0 S 0 orders 0
-19:05:00 [score] OPEN SELL 0.01/pt at 27748.0 (signal close 27748.3, slip +0.3) stop 27793.0 target 27553.8 trigger 82
-19:05:00 bar 19:00 o 27760.7 h 27776.1 l 27748.3 c 27748.3 ticks 2873 delta -87
-19:10:00 bar 19:05 o 27746.9 h 27752.2 l 27736.4 c 27739.5 ticks 2564 delta -16
-19:15:00 [range] NQ 19:00 c 27725.9 ema 27817.1 band 27736.4-27897.7 atr 40.3 regime off L 0 S 0 orders 0
-19:15:01 [score] stop -> 27741.5 (BE/trail)
-19:15:01 bar 19:10 o 27739.2 h 27744.7 l 27719.9 c 27725.9 ticks 2654 delta +10
-19:15:01 [range] GOLD 19:00 c 3544.1 ema 3559.8 band 3549.5-3570.0 atr 5.1 regime off L 0 S 0 orders 0
-19:15:02 [range] US500 19:00 c 7383.7 ema 7394.1 band 7380.9-7407.3 atr 6.6 regime ON L 0 S 0 orders 0
-19:15:10 [range] USDJPY 19:00 c 16271.8 ema 16271.1 band 16260.5-16281.8 atr 5.3 regime ON L 0 S 0 orders 0
-19:20:00 [score] CLOSED (IG stop) +5.2 pts, +0.05 GBP
-19:20:00 bar 19:15 o 27726.0 h 27742.8 l 27724.0 c 27738.1 ticks 2531 delta -3
-19:25:00 bar 19:20 o 27737.9 h 27741.9 l 27713.4 c 27720.3 ticks 2478 delta -58
-19:30:00 [range] NQ 19:15 c 27700.2 ema 27805.9 band 27727.0-27884.8 atr 39.5 regime off L 0 S 0 orders 0
-19:30:01 [noise] 14:30 NY pos 0 -> None {'close': 27700.2, 'ub': 28147.2, 'lb': 27606.1, 'twap': 27836.2, 'sigma': 0.00818}
-19:30:02 [score] OPEN SELL 0.01/pt at 27700.3 (signal close 27700.2, slip -0.1) stop 27745.3 target 27495.0 trigger 61
-19:30:02 bar 19:25 o 27720.2 h 27721.6 l 27694.5 c 27700.2 ticks 2644 delta -50
-19:30:03 [range] US500 19:15 c 7380.9 ema 7392.8 band 7380.2-7405.4 atr 6.3 regime ON L 0 S 0 orders 0
-19:30:04 [range] GOLD 19:15 c 3541.1 ema 3558.0 band 3548.0-3567.9 atr 5.0 regime off L 0 S 0 orders 0
-19:30:05 [range] USDJPY 19:15 c 16272.4 ema 16271.2 band 16261.5-16281.0 atr 4.9 regime ON L 0 S 0 orders 0
-19:35:00 bar 19:30 o 27700.4 h 27715.5 l 27699.2 c 27701.1 ticks 2686 delta +12
-19:40:00 bar 19:35 o 27700.9 h 27715.2 l 27699.9 c 27707.9 ticks 2474 delta -16
-19:45:00 [range] NQ 19:30 c 27733.8 ema 27799.1 band 27720.5-27877.6 atr 39.3 regime off L 0 S 0 orders 0
-19:45:01 bar 19:40 o 27708.1 h 27738.6 l 27705.9 c 27733.8 ticks 2458 delta +60
-19:45:01 [range] GOLD 19:30 c 3540.9 ema 3556.4 band 3546.5-3566.2 atr 4.9 regime off L 0 S 0 orders 0
-19:45:02 [range] US500 19:30 c 7389.2 ema 7392.5 band 7379.1-7405.8 atr 6.7 regime ON L 0 S 0 orders 0
-19:45:03 [range] USDJPY 19:30 c 16273.6 ema 16271.5 band 16262.0-16280.9 atr 4.7 regime ON L 0 S 0 orders 0
-19:50:00 bar 19:45 o 27733.7 h 27742.2 l 27722.7 c 27723.3 ticks 2474 delta -60
-19:55:00 bar 19:50 o 27723.4 h 27738.9 l 27723.3 c 27736.5 ticks 2314 delta +56
-20:00:00 [range] NQ 19:45 c 27717.6 ema 27791.3 band 27712.5-27870.1 atr 39.4 regime off L 0 S 0 orders 0
-20:00:01 [noise] 15:00 NY pos 0 -> None {'close': 27717.6, 'ub': 28173.6, 'lb': 27579.8, 'twap': 27825.7, 'sigma': 0.00913}
-20:00:01 bar 19:55 o 27736.7 h 27736.7 l 27715.1 c 27717.6 ticks 2351 delta -35
-20:00:01 [range] US500 19:45 c 7388.4 ema 7392.1 band 7378.9-7405.3 atr 6.6 regime ON L 0 S 0 orders 0
-20:00:02 [range] GOLD 19:45 c 3542.1 ema 3555.0 band 3545.6-3564.4 atr 4.7 regime off L 0 S 0 orders 0
-20:00:03 [range] USDJPY 19:45 c 16273.9 ema 16271.7 band 16262.6-16280.8 atr 4.6 regime ON L 0 S 0 orders 0
-20:05:00 bar 20:00 o 27717.3 h 27735.5 l 27711.2 c 27728.0 ticks 2669 delta +15
-20:10:00 [score] CLOSED (IG stop) -45.8 pts, -0.46 GBP
-20:10:00 bar 20:05 o 27728.4 h 27749.1 l 27728.1 c 27736.3 ticks 2493 delta +1
-20:15:00 [range] NQ 20:00 c 27731.1 ema 27785.6 band 27707.4-27863.7 atr 39.1 regime off L 0 S 0 orders 0
-20:15:00 bar 20:10 o 27736.7 h 27744.9 l 27731.1 c 27731.1 ticks 2372 delta -42
-20:15:01 [range] GOLD 20:00 c 3542.7 ema 3553.8 band 3544.7-3563.0 atr 4.6 regime off L 0 S 0 orders 0
-20:15:02 [range] US500 20:00 c 7391.6 ema 7392.0 band 7378.8-7405.3 atr 6.6 regime ON L 0 S 0 orders 0
-20:15:02 [range] USDJPY 20:00 c 16274.9 ema 16272.0 band 16263.5-16280.5 atr 4.3 regime ON L 0 S 0 orders 0
-20:20:00 bar 20:15 o 27730.8 h 27754.1 l 27730.8 c 27748.9 ticks 2472 delta +84
-20:25:00 bar 20:20 o 27746.5 h 27754.5 l 27738.6 c 27744.0 ticks 2404 delta -14
-20:30:00 [range] NQ 20:15 c 27749.6 ema 27782.1 band 27704.8-27859.5 atr 38.7 regime off L 0 S 0 orders 0
-20:30:01 [noise] 15:30 NY pos 0 -> None {'close': 27749.6, 'ub': 28174.8, 'lb': 27578.5, 'twap': 27818.5, 'sigma': 0.00917}
-20:30:01 bar 20:25 o 27743.9 h 27759.1 l 27741.4 c 27749.6 ticks 2348 delta +16
-20:30:01 [range] US500 20:15 c 7394.4 ema 7392.3 band 7379.1-7405.4 atr 6.6 regime ON L 0 S 0 orders 0
-20:30:03 [range] GOLD 20:15 c 3543.4 ema 3552.8 band 3544.2-3561.4 atr 4.3 regime off L 0 S 0 orders 0
-20:30:04 [range] USDJPY 20:15 c 16274.9 ema 16272.3 band 16264.2-16280.3 atr 4.0 regime ON L 0 S 0 orders 0
-20:35:00 bar 20:30 o 27749.7 h 27770.0 l 27745.1 c 27763.2 ticks 2598 delta +12
-20:40:00 bar 20:35 o 27763.3 h 27764.3 l 27751.9 c 27751.9 ticks 2562 delta -46
-20:45:00 [range] NQ 20:30 c 27746.6 ema 27778.8 band 27706.9-27850.6 atr 35.9 regime off L 0 S 0 orders 0
-20:45:01 bar 20:40 o 27752.0 h 27759.8 l 27744.5 c 27746.6 ticks 2605 delta -21
-20:45:01 [range] GOLD 20:30 c 3545.3 ema 3552.1 band 3543.5-3560.7 atr 4.3 regime off L 0 S 0 orders 0
-20:45:02 [range] US500 20:30 c 7393.0 ema 7392.3 band 7379.6-7405.1 atr 6.4 regime ON L 0 S 0 orders 0
-20:45:03 [range] USDJPY 20:30 c 16273.9 ema 16272.4 band 16265.1-16279.8 atr 3.7 regime ON L 0 S 0 orders 0
-20:50:01 [score] OPEN SELL 0.01/pt at 27745.3 (signal close 27736.9, slip -8.4) stop 27790.3 target 27563.2 trigger 66
-20:50:01 bar 20:45 o 27746.4 h 27752.1 l 27732.2 c 27736.9 ticks 2644 delta -100
-20:55:00 bar 20:50 o 27737.8 h 27757.5 l 27720.3 c 27723.6 ticks 3098 delta -28
-21:00:00 [range] NQ 20:45 c 27752.6 ema 27776.3 band 27704.5-27848.0 atr 35.9 regime off L 0 S 0 orders 0
-21:00:01 bar 20:55 o 27722.5 h 27764.5 l 27722.5 c 27752.6 ticks 3151 delta -29
-21:00:01 [range] GOLD 20:45 c 3541.8 ema 3551.1 band 3542.5-3559.8 atr 4.3 regime off L 0 S 0 orders 0
-21:00:02 [range] US500 20:45 c 7393.6 ema 7392.5 band 7379.8-7405.1 atr 6.3 regime ON L 0 S 0 orders 0
-21:00:03 [range] USDJPY 20:45 c 16272.1 ema 16272.4 band 16264.9-16279.8 atr 3.7 regime ON L 0 S 0 orders 0
-21:05:00 bar 21:00 o 27752.1 h 27757.9 l 27742.1 c 27746.4 ticks 1948 delta -20
-21:10:00 bar 21:05 o 27746.5 h 27748.2 l 27733.3 c 27741.8 ticks 1554 delta -2
-21:15:00 [range] NQ 21:00 c 27736.2 ema 27772.4 band 27699.6-27845.3 atr 36.4 regime off L 0 S 0 orders 0
-21:15:01 [score] stop -> 27740.5 (BE/trail)
-21:15:01 bar 21:10 o 27742.4 h 27743.3 l 27734.1 c 27736.2 ticks 1030 delta -40
-21:15:02 [range] GOLD 21:00 c 3540.9 ema 3550.2 band 3542.1-3558.2 atr 4.0 regime off L 0 S 0 orders 0
-21:15:04 [range] US500 21:00 c 7391.2 ema 7392.3 band 7379.7-7405.0 atr 6.3 regime ON L 0 S 0 orders 0
-21:15:06 [range] USDJPY 21:00 c 16273.3 ema 16272.5 band 16265.4-16279.5 atr 3.5 regime ON L 0 S 0 orders 0
-21:20:00 bar 21:15 o 27736.1 h 27737.0 l 27721.5 c 27731.4 ticks 1343 delta -55
-21:25:00 [score] CLOSED (IG stop) +4.2 pts, +0.04 GBP
-21:25:00 bar 21:20 o 27731.2 h 27742.0 l 27729.6 c 27738.2 ticks 881 delta -1
-21:30:00 [range] NQ 21:15 c 27730.8 ema 27768.5 band 27696.5-27840.4 atr 36.0 regime off L 0 S 0 orders 0
-21:30:01 bar 21:25 o 27737.9 h 27737.9 l 27730.3 c 27730.8 ticks 827 delta -29
-21:30:01 [range] GOLD 21:15 c 3541.5 ema 3549.3 band 3541.5-3557.2 atr 3.9 regime off L 0 S 0 orders 0
-21:30:02 [range] USDJPY 21:15 c 16274.6 ema 16272.7 band 16266.1-16279.3 atr 3.3 regime ON L 0 S 0 orders 0
-21:30:06 [range] US500 21:15 c 7391.5 ema 7392.3 band 7379.8-7404.7 atr 6.2 regime ON L 0 S 0 orders 0
-21:35:00 bar 21:30 o 27730.9 h 27740.1 l 27729.9 c 27738.1 ticks 416 delta +30
-21:40:00 bar 21:35 o 27737.7 h 27749.8 l 27737.4 c 27747.5 ticks 264 delta +18
-21:45:00 [range] GOLD 21:30 c 3544.2 ema 3548.8 band 3541.2-3556.5 atr 3.8 regime off L 0 S 0 orders 0
-21:45:01 [range] NQ 21:30 c 27744.5 ema 27766.2 band 27696.7-27835.7 atr 34.7 regime off L 0 S 0 orders 0
-21:45:02 bar 21:40 o 27748.2 h 27751.4 l 27742.4 c 27744.5 ticks 285 delta -23
-21:45:02 [range] USDJPY 21:30 c 16273.5 ema 16272.8 band 16266.6-16278.9 atr 3.1 regime ON L 0 S 0 orders 0
-21:45:09 [range] US500 21:30 c 7391.5 ema 7392.2 band 7380.5-7403.9 atr 5.8 regime ON L 0 S 0 orders 0
-21:50:00 bar 21:45 o 27745.1 h 27746.4 l 27738.5 c 27741.6 ticks 770 delta -66
-21:55:00 bar 21:50 o 27740.9 h 27746.2 l 27738.6 c 27743.2 ticks 480 delta -24
-22:00:00 [range] US500 21:45 c 7390.1 ema 7392.0 band 7380.8-7403.1 atr 5.6 regime ON L 0 S 0 orders 0
-22:00:01 [range] USDJPY 21:45 c 16276.5 ema 16273.1 band 16266.8-16279.4 atr 3.2 regime ON L 0 S 0 orders 0
-22:00:02 [range] NQ 21:45 c 27742.3 ema 27763.9 band 27697.6-27830.3 atr 33.2 regime off L 0 S 0 orders 0
-22:00:03 bar 21:55 o 27743.1 h 27747.2 l 27740.5 c 27742.3 ticks 572 delta -14
-22:00:32 [range] GOLD 21:45 c 3542.5 ema 3548.2 band 3540.4-3556.0 atr 3.9 regime off L 0 S 0 orders 0
-22:05:11 bar 22:00 o 27740.4 h 27741.1 l 27734.9 c 27734.9 ticks 24 delta -8
-22:05:11 manual pause: ignition — doc 285: 2020-25 out-of-sample NQ test shows no edge (≈0 pts/trade after matched costs; all profit from the Oct 2025-Nov 2026 tuning period); taken off live 28 Nov as a risk cut — remove this entry to restore
-22:10:18 bar 22:05 o 27736.2 h 27736.6 l 27728.5 c 27733.3 ticks 57 delta -3
-22:15:06 [range] NQ 22:00 c 27736.3 ema 27761.3 band 27700.4-27822.2 atr 30.4 regime ON L 0 S 0 orders 0
-22:15:07 bar 22:10 o 27733.5 h 27736.3 l 27733.4 c 27736.3 ticks 20 delta +0
-22:15:33 [range] US500 22:00 c 7390.2 ema 7391.8 band 7381.9-7401.8 atr 5.0 regime ON L 0 S 0 orders 0
-22:20:04 bar 22:15 o 27735.4 h 27739.7 l 27733.9 c 27737.5 ticks 55 delta +3
-22:25:12 bar 22:20 o 27738.1 h 27739.0 l 27736.3 c 27737.1 ticks 12 delta +4
-22:30:14 [range] NQ 22:15 c 27738.5 ema 27759.1 band 27701.3-27817.0 atr 28.9 regime ON L 0 S 0 orders 0
-22:30:15 bar 22:25 o 27738.8 h 27742.9 l 27737.4 c 27738.5 ticks 34 delta +2
-22:30:33 [range] US500 22:15 c 7390.1 ema 7391.7 band 7382.8-7400.5 atr 4.4 regime ON L 0 S 0 orders 0
-22:35:33 bar 22:30 o 27738.3 h 27738.3 l 27729.9 c 27737.5 ticks 29 delta -7
-22:40:14 bar 22:35 o 27737.8 h 27737.9 l 27735.1 c 27735.5 ticks 11 delta +1
-22:45:00 [range] NQ 22:30 c 27724.8 ema 27755.9 band 27704.0-27807.7 atr 25.9 regime ON L 0 S 0 orders 0
-22:45:01 bar 22:40 o 27732.8 h 27734.1 l 27724.3 c 27724.8 ticks 67 delta -25
-22:45:01 manual pause: ignition — doc 285: 2020-25 out-of-sample NQ test shows no edge (≈0 pts/trade after matched costs; all profit from the Oct 2025-Nov 2026 tuning period); taken off live 28 Nov as a risk cut — remove this entry to restore
-22:45:30 [range] US500 22:30 c 7389.2 ema 7391.4 band 7383.4-7399.4 atr 4.0 regime ON L 0 S 0 orders 0
-22:45:34 [range] USDJPY 22:30 c 16274.0 ema 16273.0 band 16266.4-16279.6 atr 3.3 regime ON L 0 S 0 orders 0
-22:48:13 [range] working orders cancelled; positions left to IG's limit (mid) and stop (break) until the next job
-22:48:13 done; ticks 246021 bars 367
+22:49:38 delta-share threshold 0.0500 (percentile-matched on 36532 IG bars); registered 0.05
+22:49:39 history 300 bars to 2026-12-29 22:45:00+00:00
+22:49:39 INPUT CHECK primary: ok - 300 5-min bars, 0 complete weekdays, last 2026-12-29 22:45:00+00:00
+22:49:39 stream user KT5F1 endpoint https://apd.marketdatasystems.com
+22:49:39 streaming IX.D.NASDAQ.CASH.IP
+22:49:39 ls status: CONNECTING
+22:49:40 ls status: CONNECTED:WS-STREAMING
+22:49:40 MARKET IX.D.NASDAQ.CASH.IP subscription error 21 Invalid group
+22:49:40 CHART IX.D.NASDAQ.CASH.IP subscribed
+22:49:41 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27720', 'OFR': '27725'}
+22:49:41 stream subscribed on CHART via KT5F1
+22:49:41 trading session on live spread-bet account (id not logged: public repo)
+22:49:41 LIVE account (hidden), IX.D.NASDAQ.CASH.IP US Tech 100 min size 0.01 GBP/pt, status TRADEABLE
+22:49:43 [range] NQ: using the runner's own 300 IG bars
+22:49:43 [range] NQ: cache 78235 bars offset -35.5 to IG level, REST 300 bars to 2026-12-29 22:45:00+00:00
+22:49:43 [range] NQ: filled 1039 missing 5-min bars from own logged IG bars
+22:49:43 [range] INPUT CHECK NQ: ok - 79574 5-min bars, 309 complete weekdays, last 2026-12-29 22:45:00+00:00
+22:49:43 [range] NQ: containment median 0.860 over 26081 15-min bars
+22:49:46 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27719.2', 'OFR': '27724.2'}
+22:49:48 [range] US500: cache 77025 bars offset -6.3 to IG level, REST 300 bars to 2026-12-29 22:45:00+00:00
+22:49:48 [range] US500: filled 897 missing 5-min bars from own logged IG bars
+22:49:48 [range] INPUT CHECK US500: ok - 78220 5-min bars, 296 complete weekdays, last 2026-12-29 22:45:00+00:00
+22:49:48 [range] US500: containment median 0.880 over 25685 15-min bars
+22:49:51 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27719.3', 'OFR': '27724.3'}
+22:49:52 [range] GOLD: cache 36432 bars offset -534.1 to IG level, REST 300 bars to 2026-12-29 21:55:00+00:00
+22:49:52 [range] GOLD: filled 4300 missing 5-min bars from own logged IG bars
+22:49:52 [range] INPUT CHECK GOLD: ok - 41017 5-min bars, 153 complete weekdays, last 2026-12-29 21:55:00+00:00
+22:49:52 [range] GOLD: containment median 0.900 over 12144 15-min bars
+22:49:56 [range] USDJPY: cache 73266 bars offset +518.8 to IG level, REST 300 bars to 2026-12-29 22:45:00+00:00
+22:49:56 [range] USDJPY: filled 4491 missing 5-min bars from own logged IG bars
+22:49:56 [range] INPUT CHECK USDJPY: ok - 78032 5-min bars, 275 complete weekdays, last 2026-12-29 22:45:00+00:00
+22:49:56 [range] USDJPY: containment median 0.900 over 24425 15-min bars
+22:49:56 [range] instruments: {'NQ': 'IX.D.NASDAQ.CASH.IP min 0.01 GBP/pt', 'US500': 'IX.D.SPTRD.DAILY.IP min 0.01 GBP/pt', 'GOLD': 'CS.D.USCGC.TODAY.IP min 0.01 GBP/pt', 'USDJPY': 'CS.D.USDJPY.TODAY.IP min 0.01 GBP/pt'}
+22:49:56 streaming IX.D.SPTRD.DAILY.IP
+22:49:56 streaming CS.D.USCGC.TODAY.IP
+22:49:56 streaming CS.D.USDJPY.TODAY.IP
+22:49:56 [spike] markets: ['NQ', 'US500']
+22:49:56 [wvb] markets: ['NQ', 'US500', 'USDJPY']
+22:49:56 [noise] on NQ - decisions 10:00..15:30 NY every 30 min, flat at 16:00
+22:49:56 [score] on NQ - 6000 own logged bars loaded to 2026-12-29 22:40:00+00:00 | trigger >= 60, cash hours, panel exit
+22:49:56 [coil] on NQ | stop 50, trail arms +47, trails 27.5 
+22:49:56 book 13 rehearsal: book equity £433.85 (risk x0.5), news events loaded 0
+22:49:56 CHART IX.D.SPTRD.DAILY.IP subscribed
+22:49:56 MARKET CS.D.USCGC.TODAY.IP subscription error 21 Invalid group
+22:49:56 MARKET IX.D.SPTRD.DAILY.IP subscription error 21 Invalid group
+22:49:56 MARKET CS.D.USDJPY.TODAY.IP subscription error 21 Invalid group
+22:49:56 CHART CS.D.USCGC.TODAY.IP subscribed
+22:49:56 CHART CS.D.USDJPY.TODAY.IP subscribed
+22:50:18 bar 22:45 o 27722.5 h 27722.5 l 27721.4 c 27721.4 ticks 5 delta +0
+22:55:01 bar 22:50 o 27721.2 h 27723.3 l 27715.9 c 27715.9 ticks 43 delta -15
+22:55:01 manual pause: ignition — doc 285: 2020-25 out-of-sample NQ test shows no edge (≈0 pts/trade after matched costs; all profit from the Oct 2025-Nov 2026 tuning period); taken off live 28 Nov as a risk cut — remove this entry to restore
+23:00:01 [range] USDJPY 22:45 c 16273.2 ema 16272.9 band 16266.7-16279.1 atr 3.1 regime ON L 0 S 0 orders 0
+23:00:02 [range] NQ 22:45 c 27719.7 ema 27752.4 band 27705.2-27799.6 atr 23.6 regime ON L 0 S 0 orders 0
+23:00:03 bar 22:55 o 27715.3 h 27721.1 l 27709.2 c 27719.7 ticks 42 delta -4
+23:00:03 [range] US500 22:45 c 7388.2 ema 7391.1 band 7383.9-7398.3 atr 3.6 regime ON L 0 S 0 orders 0
+23:05:00 bar 23:00 o 27738.8 h 27759.3 l 27718.7 c 27752.9 ticks 2190 delta +38
+23:10:00 bar 23:05 o 27752.4 h 27756.5 l 27724.7 c 27725.7 ticks 1795 delta -51
+23:15:00 [range] NQ 23:00 c 27718.0 ema 27749.1 band 27701.0-27797.3 atr 24.1 regime ON L 0 S 0 orders 0
+23:15:01 bar 23:10 o 27726.0 h 27735.9 l 27713.3 c 27718.0 ticks 1562 delta -68
+23:15:02 [range] USDJPY 23:00 c 16274.8 ema 16273.1 band 16266.9-16279.3 atr 3.1 regime ON L 0 S 0 orders 0
+23:15:03 [range] GOLD 23:00 c 3543.5 ema 3547.8 band 3539.9-3555.6 atr 3.9 regime off L 0 S 0 orders 0
+23:15:04 [range] US500 23:00 c 7387.6 ema 7390.8 band 7384.1-7397.5 atr 3.3 regime ON L 0 S 0 orders 0
+23:20:00 bar 23:15 o 27717.9 h 27754.7 l 27717.9 c 27750.5 ticks 1451 delta +27
+23:25:00 bar 23:20 o 27750.3 h 27752.1 l 27737.4 c 27740.6 ticks 1498 delta -20
+23:30:00 [range] NQ 23:15 c 27742.1 ema 27748.5 band 27698.9-27798.0 atr 24.8 regime ON L 0 S 0 orders 0
+23:30:01 bar 23:25 o 27740.8 h 27746.7 l 27739.8 c 27742.1 ticks 933 delta +35
+23:30:01 [range] USDJPY 23:15 c 16274.4 ema 16273.2 band 16267.2-16279.3 atr 3.0 regime ON L 0 S 0 orders 0
+23:30:03 [range] GOLD 23:15 c 3546.2 ema 3547.6 band 3539.8-3555.5 atr 3.9 regime off L 0 S 0 orders 0
+23:30:04 [range] US500 23:15 c 7390.6 ema 7390.8 band 7383.8-7397.7 atr 3.5 regime ON L 0 S 0 orders 0
+23:35:00 bar 23:30 o 27742.3 h 27744.2 l 27729.0 c 27735.6 ticks 1306 delta -14
+23:40:00 bar 23:35 o 27735.7 h 27743.6 l 27734.1 c 27738.5 ticks 892 delta +36
+23:45:00 [range] NQ 23:30 c 27728.6 ema 27746.6 band 27699.5-27793.7 atr 23.6 regime ON L 0 S 0 orders 0
+23:45:01 bar 23:40 o 27738.6 h 27740.6 l 27723.1 c 27728.6 ticks 1145 delta -27
+23:45:02 [range] GOLD 23:30 c 3541.2 ema 3547.0 band 3538.8-3555.2 atr 4.1 regime off L 0 S 0 orders 0
+23:45:03 [range] US500 23:30 c 7387.9 ema 7390.5 band 7384.0-7397.0 atr 3.2 regime ON L 0 S 0 orders 0
+23:45:04 [range] USDJPY 23:30 c 16271.8 ema 16273.1 band 16266.8-16279.3 atr 3.1 regime ON L 0 S 0 orders 0
+23:50:00 bar 23:45 o 27728.4 h 27728.6 l 27715.6 c 27723.6 ticks 1367 delta -13
+23:55:00 bar 23:50 o 27723.7 h 27731.3 l 27720.9 c 27724.3 ticks 1080 delta -4
+23:59:39 [range] working orders cancelled; positions left to IG's limit (mid) and stop (break) until the next job
+23:59:39 done; ticks 30245 bars 313
