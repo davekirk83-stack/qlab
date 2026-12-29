@@ -183,7 +183,25 @@ def status(ig):
         tot += pl; log("open", mk["instrumentName"], mk.get("expiry"), pos["direction"], pos["size"], "@", pos["level"], "now", bid, "/", off, f"P&L £{pl:+.2f}")
     log(f"options open: {len(opt)} legs, running P&L £{tot:+.2f}")
 
+def quotes(ig):
+    """Doc 524: read-only log of IG's real prices for the structure the model points at - the US 500 weekly at-the-money put and the put about 3% lower.
+    One row a run in runs/ig_options/quotes.csv. No orders."""
+    try:
+        u = ig.fetch_market_by_epic(UNDERLYING)["snapshot"]; S = (float(u["bid"]) + float(u["offer"])) / 2; ka = round(S / 50) * 50; kb = round(S * 0.97 / 50) * 50
+        ms = [m for m in search(ig, [f"Weekly US 500 {int(k)} PUT" for k in (ka, kb)]) if str(m.get("epic", "")).startswith("OP.D.SPXWEEK.") and "PUT" in m.get("instrumentName", "").upper()]
+        row = dict(time=str(utcnow()), S=round(S, 1), vix=vix_now())
+        for lab, k in (("atm", ka), ("low", kb)):
+            c = [m for m in ms if strike_of(m["instrumentName"]) == k]
+            if c: m = sorted(c, key=lambda x: str(x.get("expiry")))[0]; row.update({f"{lab}_strike": k, f"{lab}_expiry": m.get("expiry"), f"{lab}_bid": m.get("bid"), f"{lab}_offer": m.get("offer")})
+        import csv; f = f"{OUT}/quotes.csv"; new = not os.path.exists(f); cols = ["time", "S", "vix"] + [f"{l}_{x}" for l in ("atm", "low") for x in ("strike", "expiry", "bid", "offer")]
+        with open(f, "a", newline="") as h:
+            w = csv.DictWriter(h, fieldnames=cols)
+            if new: w.writeheader()
+            w.writerow({k: row.get(k, "") for k in cols})
+        log("quotes logged:", {k: row.get(k) for k in cols[1:]})
+    except Exception as e: log("quotes log failed:", str(e)[:160])
+
 if __name__ == "__main__":
     job = sys.argv[1] if len(sys.argv) > 1 else "scan"; dry = "--dry" in sys.argv
     ig = connect()
-    {"scan": lambda: scan(ig), "nav": lambda: nav(ig), "open": lambda: open_week(ig, dry), "status": lambda: status(ig)}[job]()
+    {"scan": lambda: scan(ig), "nav": lambda: nav(ig), "open": lambda: open_week(ig, dry), "status": lambda: (status(ig), quotes(ig)), "quotes": lambda: quotes(ig)}[job]()
