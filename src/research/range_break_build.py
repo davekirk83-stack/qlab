@@ -8,7 +8,7 @@ BUILD on the 18 mapped markets, choosing only from this grid:
          range and stop to entry, the rest trailed as X2.   30-day limit.
   filter F0 every confirmed up-break | F1 only ranges under 30 days old and not wider than 10 ATR (the map: young and narrow break best)
   Also measured, not part of the choice: only in a daily uptrend; entry on a resting bid at the broken edge instead (retest) for the chosen stop and exit.
-CONTROL for the chosen rule: 300 portfolios of random buys, each within 15 days of a real entry in the same market, same stop distance, same exit.
+CONTROL for the chosen rule: 300 portfolios of random buys at any time in the same market's record, same stop distance, same exit.
 SEPARATE SMALL LINE: lost range low, sold, only in a daily downtrend, crypto only, mirror of the chosen rule.
 COSTS each side: crypto 0.14%; indices and gold 0.01%; silver and oil 0.03%; FX 0.005%; financing 0.018% a day outside crypto (FX 0.005%).
 JUDGE once, rule in FROZEN: AVAX, LTC; France 40, Japan 225, Australia 200, Hong Kong; and ten currency pairs as a third group (said beforehand: currencies
@@ -75,7 +75,7 @@ def control(P, SET, T, sk, xk, n=300, seed=7):
     for _ in range(n):
         rs = []
         for r in T.itertuples():
-            X = P[r.mkt][1]; j = int(np.clip(r.j + rng.integers(-90, 91), 60, X["N"] - 3)); e = X["C"][j]; stop = e - (r.e - r.stop) / r.e * e
+            X = P[r.mkt][1]; j = int(rng.integers(200, X["N"] - 200)); e = X["C"][j]      # corrected 29 Dec: a buy at ANY time in that market's record. The first version drew within 15 days either side of the real entry, which let the control buy BEFORE the break and collect the break itself; stop = e - (r.e - r.stop) / r.e * e
             o = one(X, j, e, 1, r.w / r.e * e, stop, xk)
             if o is None: continue
             c, f = COST[SET[r.mkt]]; days = (X["t"][o[1]] - X["t"][j]).total_seconds() / 86400; rs.append((o[0] / e - 2 * c - f * days) * e / o[2])
@@ -99,6 +99,6 @@ if __name__ == "__main__":
         nf = T[T.grp != "fx"]; print(f"  coins and indices only {summ(nf)}"); print("  by year (coins and indices): " + ", ".join(f"{y} {x.R.sum():+.1f}R ({len(x)})" for y, x in nf.groupby(nf.t.dt.year)))
         for g in ("crypto", "index", "fx"):
             x = T[T.grp == g]
-            if len(x): c = control(P, SET, x, sk, xk); print(f"  control {g}: random buys nearby average {c.mean():+.2f}R; the real {x.R.mean():+.2f}R beats {(c < x.R.mean()).mean():.0%} of them")
+            if len(x): c = control(P, SET, x, sk, xk); print(f"  control {g}: random buys at any time average {c.mean():+.2f}R; the real {x.R.mean():+.2f}R beats {(c < x.R.mean()).mean():.0%} of them")
         print("\nEXAMPLES:"); ex = nf.sort_values("t"); ix = [0, len(ex) // 4, len(ex) // 2, 3 * len(ex) // 4, len(ex) - 2, len(ex) - 1]
         for r in ex.iloc[ix].itertuples(): print(f"  {r.mkt} range {r.RL:.6g}-{r.RH:.6g} broke up; BUY {r.e:.6g} on {r.t:%d %b %Y %H:%M}, stop {r.stop:.6g}; out {r.tx:%d %b %Y} after {r.days:.0f} days: {r.pct:+.1f}% ({r.R:+.2f}R)")
