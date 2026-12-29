@@ -277,3 +277,18 @@ Today's lesson: the US-open window cut both ways today — score's 14:40 long ke
 - Live today +£0.05 on 4 (coil −£0.63 on 3, score +£0.68 on 1); demo +£19.88 on 14. No live winners turned losers.
 
 Today's lesson: coil's 15:15 long was stopped inside 4 minutes on both live and demo and then went its way, while score's 14:55 long caught 108 points — the 14:30–15:30 window again hurts coil and helps score, so the no-entry window test should be engine by engine (coil first). Demo score's trailing stop kept well under half of three rising-market longs.
+
+## 2026-12-29 (Tue)
+- LIVE coil NQ long | 01:50 Asia | +41.5 / +£0.42 (IG trail stop, 99 min) | best +69.6, kept 60% | 2h after: −3.2 → exit well timed.
+- LIVE coil NQ long | 05:15 Asia | −50.1 / −£0.50 (IG stop, 226 min) | best +27.3 (55% of loss) → not a winner turned loser | 2h after: −87.7 → loss was real.
+- LIVE coil NQ short | 13:40 pre-US open | −50.3 / −£0.50 (IG stop, 28 min) | best +0.1 → straight to stop | 2h after: +32.1 in the short's favour → stopped before the move it wanted.
+- LIVE score NQ long | 15:00 US open | −30.7 / −£0.31 (IG stop, 10 min) | best +25.0 (81% of loss) → not a winner turned loser | 2h after: −32.1 → loss was real.
+- LIVE CON US500 long (daily) | entered 28 Dec close | 7,420.1 → 7,392.9 / −£0.27 (1 day).
+- DEMO coil x4: L 01:50 +£0.40 (kept 59%); S 13:40 −£0.50 (straight to stop, mirrors live; +43 in its favour after); S 17:05 +£0.20 (kept 42%; +71 more after); S 18:35 +£0.26 (kept 48%). Net +£0.36.
+- DEMO range x9 (ledger): winners kept 93% of peaks; GBPUSD L 16:00 −£1.69 (never meaningfully up); NQ L 18:15 −£0.84 (regime exit; best +33.7 vs loss 24.7 → winner turned loser); US500 L 15:00 −£0.53 (best +13.8 vs loss 3.4 → winner turned loser). Net +£0.04.
+- DEMO score x3 NQ shorts: 17:10 −£0.39 (straight to stop; price then fell 143 in its favour); 17:30 +£0.51 (kept 66%); 19:05 +£0.06 (kept 19%). Net +£0.18.
+- DEMO wvb x2 longs: GOLD 08:10 −£14.50 (best +4.4); NQ 14:35 −£14.15 (−236 pts, best +0.9, held 285 min). Net −£28.65 — never in profit; wvb rightly stays paused live.
+- Account: runner pot £401.99, all books −£96.59 (us_close 20:40), entries on. Ledgers: book_eq −£67.96 + daily −£41.89 = −£109.85, gap £13.26 — the usual ≈£5.4 closed-trade gap plus open profit on the three SANTA longs (DAX, FTSE, US500). ignition and wvb paused (manual / drift); nothing newly paused (TPS n4 −£9.26/trade, coil n44 −£0.06/trade, not paused).
+- Live today −£1.16 on 5 (coil −£0.58 on 3, score −£0.31 on 1, CON −£0.27); demo −£28.07 on 18. No live winners turned losers.
+
+Today's lesson: the two stops that hit on the entry side of a move (live and demo coil 13:40 short, demo score 17:10 short) both then ran 30–140 points their way — a 50-point NQ stop is inside normal noise right before and after the US open; worth testing a wider stop or a later entry for coil in 13:30–15:30. Demo wvb's −£28.65 on two never-profitable longs confirms the drift pause.
