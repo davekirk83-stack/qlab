@@ -1,0 +1,53 @@
+BTC done
+ETH done
+SOL done
+XRP done
+BNB done
+DOGE done
+ADA done
+LINK done
+AVAX done
+LTC done
+
+== BTC + ETH (halves split Jul 2023)
+  book as it is              n  599 total  +155.7 each +0.260 worst fall  -22.2 | first half  +115.0 | second half   +40.7
+  skip quiet (below 15th pct) <- registered n  554 total  +151.0 each +0.273 worst fall  -22.2 | first half   +94.4 | second half   +56.6
+  skip quiet (below 10th pct)               n  570 total  +159.5 each +0.280 worst fall  -22.2 | first half   +95.6 | second half   +63.9
+  skip quiet (below 25th pct)               n  501 total  +144.7 each +0.289 worst fall  -22.3 | first half   +90.9 | second half   +53.9
+
+== OTHER EIGHT (halves split Jan 2024)
+  book as it is              n 2875 total   +94.7 each +0.033 worst fall -180.7 | first half  +191.6 | second half   -96.9
+  skip quiet (below 15th pct) <- registered n 2540 total  +172.4 each +0.068 worst fall -156.8 | first half  +211.7 | second half   -39.3
+  skip quiet (below 10th pct)               n 2682 total  +127.3 each +0.047 worst fall -164.2 | first half  +195.2 | second half   -67.9
+  skip quiet (below 25th pct)               n 2266 total  +270.5 each +0.119 worst fall -136.8 | first half  +281.4 | second half   -10.9
+
+== BTC (halves split Jun 2023)
+  book as it is              n  277 total   +91.3 each +0.330 worst fall   -8.6 | first half   +63.7 | second half   +27.7
+  skip quiet (below 15th pct) <- registered n  258 total   +74.6 each +0.289 worst fall   -9.2 | first half   +51.5 | second half   +23.1
+  skip quiet (below 10th pct)               n  266 total   +77.8 each +0.292 worst fall   -8.6 | first half   +50.4 | second half   +27.3
+  skip quiet (below 25th pct)               n  230 total   +77.1 each +0.335 worst fall   -9.4 | first half   +53.0 | second half   +24.1
+
+== ETH (halves split Nov 2023)
+  book as it is              n  322 total   +64.3 each +0.200 worst fall  -17.2 | first half   +50.6 | second half   +13.7
+  skip quiet (below 15th pct) <- registered n  296 total   +76.4 each +0.258 worst fall  -17.2 | first half   +43.0 | second half   +33.4
+  skip quiet (below 10th pct)               n  304 total   +81.7 each +0.269 worst fall  -17.2 | first half   +45.2 | second half   +36.5
+  skip quiet (below 25th pct)               n  271 total   +67.7 each +0.250 worst fall  -17.7 | first half   +37.4 | second half   +30.2
+
+== ALL TEN (halves split Dec 2023)
+  book as it is              n 3474 total  +250.4 each +0.072 worst fall -173.6 | first half  +293.0 | second half   -42.6
+  skip quiet (below 15th pct) <- registered n 3094 total  +323.4 each +0.105 worst fall -146.8 | first half  +292.8 | second half   +30.7
+  skip quiet (below 10th pct)               n 3252 total  +286.8 each +0.088 worst fall -153.1 | first half  +277.5 | second half    +9.2
+  skip quiet (below 25th pct)               n 2767 total  +415.3 each +0.150 worst fall -126.4 | first half  +359.0 | second half   +56.3
+
+== per coin, registered rule: total (worst fall), book -> with skip
+  BTC +91(-9) -> +75(-9) | ETH +64(-17) -> +76(-17) | SOL -14(-40) -> +11(-36) | XRP +11(-22) -> +47(-21) | BNB -9(-30) -> +9(-32) | DOGE +6(-36) -> -14(-41) | ADA +26(-28) -> +50(-31) | LINK +53(-30) -> +51(-31) | AVAX -27(-68) -> -22(-50) | LTC +49(-37) -> +40(-37)
+
+MARKS: (1) BTC+ETH higher in both halves and fall no deeper: False (np.False_, np.True_, False)  (2) other eight higher in both halves: True
+PASS: False
+
+Skipped campaigns: 648, each -0.184, total -119.4, won 73%. Worst three and best two:
+    SOL 04 Mar 2021 07:00 result -7.35
+    SOL 19 Jul 2021 07:00 result -7.35
+    AVAX 18 Jan 2024 07:00 result -6.96
+    BTC 17 Nov 2021 07:00 result +2.83
+    BTC 23 Jul 2024 07:00 result +2.85
