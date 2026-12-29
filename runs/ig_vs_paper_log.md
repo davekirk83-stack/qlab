@@ -890,3 +890,16 @@ IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-24 New York
 No new trades.csv rows (ig_demo last = 18 Dec 01:20 UTC fill; ig_live last 27 Nov), so no new fills and no slippage change. ig_demo last_error.txt updated 25 Dec 17:24 UTC (trading_ig ApiExceededException at session creation, Christmas Day, demo runner only); ig_live last_error unchanged (23 Nov). ig_vs_paper.py itself ran without error.
 
 Running tally (from 2026-11-05, through 24 Dec): ig_demo agree 2/120, mean slippage -0.05 pts over 6 fills; ig_live agree 1/103 by script (2/104 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/223 by script (4/224 adjusted). Still below 50% past the 10-signal mark (same condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
+
+## 2026-12-28 (NY day) — checked 2026-12-29 ~09:10 UTC
+`data_nq_cache/nq_5m.csv` still ends 2026-12-24 18:10 UTC (last updated by the 25 Dec paper run; today's 08:35 UTC paper-books push did not add NQ bars). Waited 10 minutes and pulled again: unchanged. So the 28 Dec comparison could not run.
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-28 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-28 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+```
+28 Dec: comparison pending paper bars (re-run on the next check). ig_demo signals.csv has 4 IG signals on 28 Dec UTC (06:50 SELL taken; 10:30 SELL ad_no_regime; 22:35 BUY wide_spread; 23:15 BUY ad_no_coil).
+New ig_demo trades.csv row: signal 2026-12-28 06:50 UTC SELL, signal close 27786.30, IG fill 27784.90, exit 27686.10 ig_limit, +98.80 pts. Fill slippage 1.4 pts against us (demo, not live). ig_live: no new trades (last 27 Nov). ig_demo last_error.txt updated 28 Dec 04:07 UTC (IG 403 "request denied for security purposes" at session creation, demo runner only); ig_live last_error unchanged (23 Nov). ig_vs_paper.py itself ran without error.
+
+Running tally (from 2026-11-05, through 24 Dec; 28 Dec pending paper bars): ig_demo agree 2/120, mean slippage +0.16 pts over 7 fills; ig_live agree 1/103 by script (2/104 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/223 by script (4/224 adjusted). Still below 50% past the 10-signal mark (same condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
