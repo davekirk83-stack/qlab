@@ -1,0 +1,28 @@
+AVAXUSDT: 80 ranges
+LTCUSDT: 79 ranges
+FRAIDXEUR: 50 ranges
+JPNIDXJPY: 63 ranges
+AUSIDXAUD: 59 ranges
+HKGIDXHKD: 49 ranges
+
+JUDGED, frozen fast rule S3 X2:
+  ALL     272 trades | won 31% | +0.12R (+0.22% of position) | total  +32.2R | worst fall -26.7R | 2020-23 +0.31 (148) 2024-26 -0.11 (124) | months up 39% | hold 4.5d
+  crypto  124 trades | won 23% | +0.07R (+0.25% of position) | total   +9.1R | worst fall -22.3R | 2020-23 +0.29 (70) 2024-26 -0.21 (54) | months up 29% | hold 3.0d
+  index   148 trades | won 37% | +0.16R (+0.19% of position) | total  +23.1R | worst fall -11.5R | 2020-23 +0.32 (78) 2024-26 -0.02 (70) | months up 39% | hold 7.7d
+     AUSIDXAUD   44 trades +0.04R, won 36%, total +1.7R
+     AVAXUSDT    58 trades +0.50R, won 26%, total +29.3R
+     FRAIDXEUR   32 trades -0.02R, won 38%, total -0.6R
+     HKGIDXHKD   29 trades +0.18R, won 31%, total +5.1R
+     JPNIDXJPY   43 trades +0.39R, won 42%, total +16.8R
+     LTCUSDT     66 trades -0.31R, won 21%, total -20.2R
+  by year: 2019 -1.2R (2), 2020 +7.3R (32), 2021 +27.9R (45), 2022 +2.7R (30), 2023 +8.6R (39), 2024 +3.8R (41), 2025 -6.5R (42), 2026 -10.4R (41)
+  control crypto: random buys at any time +0.02R; the real +0.07R beats 68% of them
+  control index: random buys at any time -0.09R; the real +0.16R beats 94% of them
+
+EXAMPLES:
+  JPNIDXJPY range 22659-23649; hourly close above it 12 Dec 2019 15:45, BUY 23750, stop 23453; out 31 Dec 2019 00:00 after 18.3 days: -1.6% (-1.31R)
+  LTCUSDT range 160.83-192.06; hourly close above it 03 Sep 2021 11:45, BUY 195.38, stop 186.011; out 07 Sep 2021 14:45 after 4.1 days: -5.1% (-1.06R)
+  AVAXUSDT range 8.875-9.845; hourly close above it 22 Oct 2023 05:45, BUY 9.983, stop 9.692; out 22 Oct 2023 11:30 after 0.2 days: -3.2% (-1.10R)
+  AVAXUSDT range 14.652-25.099; hourly close above it 22 May 2025 12:45, BUY 25.209, stop 22.0749; out 25 May 2025 15:15 after 3.1 days: -12.7% (-1.02R)
+  AUSIDXAUD range 8593.69-8810.76; hourly close above it 16 Oct 2026 03:45, BUY 8819.86, stop 8754.74; out 19 Oct 2026 23:15 after 3.8 days: -0.8% (-1.12R)
+  FRAIDXEUR range 7676.59-7926.91; hourly close above it 29 Oct 2026 08:45, BUY 7953.89, stop 7878.8; out 19 Nov 2026 17:00 after 21.3 days: +0.6% (+0.68R)
