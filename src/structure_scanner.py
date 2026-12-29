@@ -177,7 +177,7 @@ def read(name):
         o.append(f"Map flags (doc 507): the daily trend ({'EMA 50 above EMA 200' if upt else 'EMA 50 below EMA 200'}) supports {'BUYING THE BOTTOM' if upt else 'SELLING THE TOP'} only. That edge ({fmt(RL if upt else RH)}) has held {held} times ({'fresh' if held <= 3 else 'worn'}). Sweep in the last day: {'yes' if swept else 'no'}. Set-up: **{setup}**.")
         head_setup = setup.split(":")[0]
         o.append(f"Middle {fmt(mid)}; most-traded price {fmt(pc)}; lower quarter {fmt(RL + 0.25 * w)}, upper quarter {fmt(RL + 0.75 * w)}. Broken only by three 4-hour closes in a row above {fmt(RH + 0.1 * w)} or below {fmt(RL - 0.1 * w)}.")
-        head = dict(state="Ranging", where=f"{fmt(RL)} to {fmt(RH)}, at {pos:.0f}%: {where.split(':')[0].lower()}; trend side = {side}, set-up {head_setup}")
+        head = dict(state="Ranging", where=f"{fmt(RL)} to {fmt(RH)}, at {pos:.0f}%: {where.split(':')[0].lower()}; trend side = {side}, set-up {head_setup}"); head["raw"] = dict(RL=RL, RH=RH, pos=round(pos, 1), side=side, held=held, setup=head_setup)
     else:
         sh = X["shi"][X["shi"] + PIV <= i][-2:]; sl = X["sli"][X["sli"] + PIV <= i][-2:]; st = "mixed"
         if len(sh) == 2 and len(sl) == 2:
@@ -220,4 +220,9 @@ if __name__ == "__main__":
     o = [f"# Structure scanner, {pd.Timestamp.utcnow():%Y-%m-%d %H:%M} UTC", "", "Where each market is against its range, its trend lines and its big historical levels. A reading aid; no orders. Method: project doc 505.", "",
          "| Market | Price | State | Where | Next level up | Next level down | Trend lines |", "|---|---|---|---|---|---|---|"]
     for n, h in heads: o.append(f"| {n} | {h['px']} | {h['state']} | {h['where']} | {(fmt(h['up'][0]) + ' ' + h['up'][1]) if h['up'] else ''} | {(fmt(h['dn'][0]) + ' ' + h['dn'][1]) if h['dn'] else ''} | {h['ema']} |")
-    os.makedirs(f"{ROOT}/runs/structure", exist_ok=True); open(f"{ROOT}/runs/structure/latest.md", "w").write("\n".join(o) + "\n\n" + "\n\n".join(body) + "\n"); print("\n".join(o) + "\n\n" + "\n\n".join(body))
+    os.makedirs(f"{ROOT}/runs/structure", exist_ok=True); lf = f"{ROOT}/runs/structure/setups.csv"; day = f"{pd.Timestamp.utcnow():%Y-%m-%d}"    # forward log (doc 508): one row a day per ranging market
+    old = open(lf).read() if os.path.exists(lf) else "date,market,price,range_low,range_high,pos_pct,trend_side,edge_held,setup\n"
+    for n, h in heads:
+        if "raw" in h and f"{day},{n}," not in old: r = h["raw"]; old += f"{day},{n},{h['px'].replace(',', '')},{r['RL']:.6g},{r['RH']:.6g},{r['pos']},{r['side']},{r['held']},{r['setup']}\n"
+    open(lf, "w").write(old)
+    open(f"{ROOT}/runs/structure/latest.md", "w").write("\n".join(o) + "\n\n" + "\n\n".join(body) + "\n"); print("\n".join(o) + "\n\n" + "\n\n".join(body))
