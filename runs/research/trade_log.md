@@ -292,3 +292,17 @@ Today's lesson: coil's 15:15 long was stopped inside 4 minutes on both live and 
 - Live today −£1.16 on 5 (coil −£0.58 on 3, score −£0.31 on 1, CON −£0.27); demo −£28.07 on 18. No live winners turned losers.
 
 Today's lesson: the two stops that hit on the entry side of a move (live and demo coil 13:40 short, demo score 17:10 short) both then ran 30–140 points their way — a 50-point NQ stop is inside normal noise right before and after the US open; worth testing a wider stop or a later entry for coil in 13:30–15:30. Demo wvb's −£28.65 on two never-profitable longs confirms the drift pause.
+
+## 2026-12-30 (Wed)
+- LIVE coil NQ long | 01:45 Asia | −50.5 / −£0.51 (IG stop, 130 min) | best +12.7 (25% of loss) → not a winner turned loser | 2h after: +104.2 in the long's favour → stopped before the move it wanted.
+- LIVE coil NQ long | 05:05 Asia | +32.6 / +£0.33 (IG trail stop, 15 min) | best +60.4, kept 54% | 2h after: −10.8 → exit well timed.
+- LIVE coil NQ long | 09:05 Europe | +40.3 / +£0.40 (IG trail stop, 170 min) | best +67.3, kept 60% | 2h after: +24.3 more.
+- LIVE coil NQ long | 12:45 pre-US open | −50.5 / −£0.51 (IG stop, 95 min) | best +7.7 → nearly straight to stop | 2h after: −256.3 → loss was real, stop saved a lot.
+- LIVE coil NQ short | 15:30 US open | +124.8 / +£1.25 (IG trail stop, 3 min, entry bar only) | best +151.9, kept 82% | 2h after: +54.6 more.
+- LIVE score NQ short | 15:30 US open | +113.1 / +£1.13 (IG stop, 15 min) | best +140.4, kept 81% | 2h after: +114.3 more.
+- No daily-book trades closed (SANTA DAX/FTSE/US500 still open).
+- DEMO: no trades closed. Every demo entry was refused by the 5x exposure cap — coil 05:00, 15:25, 15:30, 18:10; score ~10 signals 14:35–19:15; wvb NQ and US500 brackets 14:35. So demo missed the 15:30 shorts live caught. Cause not visible from the logs (no demo position in range/wvb state); the demo cap seems to see open exposure that isn't there, or demo daily-book positions are counting — check in the Saturday review. Also IG historical-data allowance exceeded on the demo key (falls back to 1-min bars) and a 403 at 05:51.
+- Account: runner pot £404.10, all books −£94.40 (us_close 20:40), entries on. Ledgers: book_eq −£65.53 + daily −£41.89 = −£107.42, gap £13.02 — the usual ≈£5.4 closed-trade gap plus open profit on the three SANTA longs. ignition and wvb paused (manual / drift); nothing newly paused (coil n50 −£0.02/trade, score n39 +£0.17/trade, TPS n4 −£9.26/trade).
+- Live today +£2.09 on 6 (coil +£0.96 on 5, score +£1.13 on 1); demo £0 on 0. No live winners turned losers.
+
+Today's lesson: the US-open shorts (coil and score at 15:30) were the day — both kept 80%+ and price ran another 55–115 points after; meanwhile demo was blind all day because its exposure cap refused everything, so the demo record this week understates coil/score. Fix the demo cap reading before trusting demo comparisons.
