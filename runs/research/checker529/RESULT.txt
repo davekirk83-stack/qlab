@@ -14,7 +14,7 @@ THE NUMBERS THAT DECIDE IT (a 395-pound account as it stands today; after spread
   same, with the dealing-time loss taken off   3.2/6.3%   6.2/9.8%  9.1/14.5% 13.6/18.9%
   worst historical start, lowest point         -91        -107      -126      -132     room to the floor: 102.84
   reaches the floor?                            no         YES       YES       YES
-  days a year the day stop shuts new entries   0.9        1.9       2.6       4.6
+  days a year the day stop shuts new entries   0.9        2.0       2.6       4.6
   loss if every open stop is hit at once, max  25% of pot  -        30%       33%      (room to the floor is 25.6%)
 In one line: 3% and 4% do make more in the replay (it is the same trades at bigger stakes, i.e. leverage), about 20 and 40 pounds a year
 on this account after all costs, but both take the account to its floor from the worst historical start and 4% fails every floor test.
@@ -25,7 +25,7 @@ when the US Tech 100 stood at 1,900 and 6,400 against 27,900 now. One IG minimum
 (Wall Street 126%, Germany 40 66%). In his 2019-26 replay at 2% the minimum-lot rule refused 10 entries in eight years, so that replay
 hardly tests the thing the proposal is about. My "today-equivalent" replay (replay529b.py) scales IG's minimum lot by today's price / the
 price then, so a lot is as big against the pot on every date as it is today, sets the account back to 395 each 1 January, and charges
-spread and financing inside the run. There the same rule refuses 1,889 entries at 2%, 470 at 3%, 160 at 4%. That is the account DK has.
+spread and financing inside the run. There the same rule refuses an entry 1,889 times at 2%, 470 at 3%, 160 at 4%. That is the account DK has.
 
 ---------------------------------------------------------------------------------------------------------------------
 1. REPRODUCTION - EXACT
@@ -49,7 +49,7 @@ What it leaves out or gets wrong:
       profit on 400        no costs    after spread + financing        financing alone
       2010-18  2/3/4%   1,223 / 2,625 / 3,666  ->   699 / 1,184 / 1,455   (11.9 / 16.5 / 18.6% a year)   180 / 391 / 548
       2019-26  2/3/4%   1,225 / 2,272 / 3,238  ->   751 / 1,071 / 1,483   (14.1 / 17.7 / 21.4% a year)   265 / 436 / 675
-    Costs take 39-43% of the profit at 2% and 53-60% at 4%. Worst fall after costs: 2010-18 -16.8 / -25.0 / -30.7%; 2019-26 -13.6 / -21.8 / -28.6%.
+    Costs take 39-43% of the profit at 2% and 54-60% at 4%. Worst fall after costs: 2010-18 -16.8 / -25.0 / -30.7%; 2019-26 -13.6 / -21.8 / -28.6%.
  b. Not the real dealing time. It fills at the daily file's open and close. FTSE's "open" in that file is the previous close on 100% of days
     2010-18 and 88% of 2019-26; the S&P and Dow opens 2010-18 are also stale (median gap 7bp and 2bp against 25bp and 17bp since).
     Re-priced at the real minute (Dukascopy 1-minute, 08:05 / 16:10 London, 09:35 / 15:40 New York, Jan 2020 - Nov 2026, c2_tod.py):
@@ -95,7 +95,7 @@ What it leaves out or gets wrong:
                                               12 months            24 months          worst start, lowest point
   proposer's replay + costs, both periods
     2%                                        0.1% (0.1)           0.4% (0.3)         -16.8% = -67    does not reach
-    3%                                        2.8% (2.3)           5.2% (4.0)         -24.6% = -99    misses by 4 pounds
+    3%                                        2.8% (2.3)           5.2% (4.0)         -24.6% = -99    misses by 4 pounds (24m: -100)
     4%                                        8.3% (6.7)          12.6% (10.9)        -30.7% = -124   REACHES
   same, only days with the pot under 800 (2019-26)
     2% / 3% / 4%                              0.0 / 1.6 / 4.9%     0.2 / 3.4 / 7.1%   -47 / -73 / -101
@@ -115,7 +115,7 @@ What it leaves out or gets wrong:
  - It is one stop for the whole account, so on a day-stop day noise momentum, Coil, Score and spike lose their entries too, from the
    moment the account is 4% down until the next UTC day. Days a year: 0.9 at 2%, 2.4-2.8 at 3%, 4.4-4.8 at 4% (today-equivalent).
  - Those are noise momentum's best days. Checker 527's day series: +47 to +58bp on those days against +4.9bp on an average day; they hold
-   4% of its whole 2016-26 profit at 2%, 11% at 3%, 19% at 4%.
+   4% of its whole 2019-26 profit at 2%, 11% at 3%, 19% at 4%.
  - A daily-book day can pass the day stop by a lot: worst day -7.8% at 2%, -9.9% at 3%, -10.4% at 4% (today-equivalent); days of -6% or
    worse: 6 / 16 / 38 in 17 years. Loss if every open stop were hit at once reached 25% / 30% / 33% of the pot; it was above the whole
    distance to the floor on 0 / 14 / 32 days. At today's prices the limits allow about 85 / 113 / 141 pounds (index cap + three gold
