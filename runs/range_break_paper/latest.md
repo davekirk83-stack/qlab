@@ -1,4 +1,4 @@
-# Range-break paper book, 4-hour bars to 2026-12-29 08:00 UTC
+# Range-break paper book, 4-hour bars to 2026-12-30 00:00 UTC
 
 Paper only, no orders. Buys a confirmed break up out of an established range on 14 markets and trails it (doc 514; independent check: weak, unproven).
 Counted from 29 Dec 2026. Expect about one trade a week, four in ten winners, a few trades carrying it. Judge on the excess over the benchmark at 100+ trades.
