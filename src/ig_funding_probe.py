@@ -30,6 +30,8 @@ if mode in ("read", "open", "close"):
     pd.DataFrame([dict(asof=now.isoformat(), epic=x["market"]["epic"], name=x["market"]["instrumentName"], direction=x["position"]["direction"], size=x["position"]["size"], level=x["position"]["level"], opened=x["position"].get("createdDateUTC"), bid=x["market"]["bid"], offer=x["market"]["offer"]) for x in pos]).to_csv("runs/ig_scan/funding_probe_positions.csv", index=False)
     try:
         t = ig.fetch_transaction_history(trans_type="ALL", from_date=(now - dt.timedelta(days=7)).strftime("%Y-%m-%dT00:00:00"), to_date=now.strftime("%Y-%m-%dT%H:%M:%S"), page_size=500)
-        T = pd.DataFrame(t["transactions"] if isinstance(t, dict) else t); names = ("USD/MXN", "USD/CHF", "USD/THB"); T = T[T.astype(str).apply(lambda r: any(n in " ".join(r.values) for n in names), axis=1)] if len(T) else T
+        T = pd.DataFrame(t["transactions"] if isinstance(t, dict) else t)
+        if len(T): O = T[~T.transactionType.astype(str).str.upper().isin(["DEAL", "TRADE"])]; O.to_csv("runs/ig_scan/funding_probe_other_transactions.csv", index=False); log("all transactions:", len(T), "by type:", T.transactionType.value_counts().to_dict(), "| non-deal rows:", len(O)); print(O.to_string()[:3000])   # 30 Dec: funding lines may not carry the market name
+        names = ("USD/MXN", "USD/CHF", "USD/THB"); T = T[T.astype(str).apply(lambda r: any(n in " ".join(r.values) for n in names), axis=1)] if len(T) else T
         T.to_csv("runs/ig_scan/funding_probe_transactions.csv", index=False); log("transactions for the probe markets:", len(T)); print(T.to_string()[:3000])
     except Exception as ex: log("TRANSACTIONS ERROR", str(ex)[:200])
