@@ -1,0 +1,12 @@
+INSERT OR REPLACE INTO pb3_equity (d, equity, open_positions, closed_total) VALUES ('2026-12-30', 1748.9552, 20, 726);
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'XLE', 'S', '2026-12-28 14:30:00+00:00', '2026-12-29 14:45:00+00:00', -0.004835, 'break');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'CPER', 'S', '2026-12-28 20:00:00+00:00', '2026-12-29 16:00:00+00:00', 0.003453, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'CPER', 'L', '2026-12-28 18:00:00+00:00', '2026-12-29 19:45:00+00:00', -0.003811, 'regime');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'GDX', 'L', '2026-12-29 17:30:00+00:00', '2026-12-29 19:15:00+00:00', -0.002501, 'regime');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'XLV', 'S', '2026-12-28 17:45:00+00:00', '2026-12-29 15:15:00+00:00', 0.003376, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'XLV', 'L', '2026-12-28 20:45:00+00:00', '2026-12-29 19:45:00+00:00', 0.004219, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'XLY', 'S', '2026-12-29 14:45:00+00:00', '2026-12-29 18:30:00+00:00', 0.003818, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'FXI', 'L', '2026-12-29 18:15:00+00:00', '2026-12-29 20:00:00+00:00', -0.001310, 'regime');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'EWZ', 'L', '2026-12-28 14:30:00+00:00', '2026-12-29 14:45:00+00:00', 0.000618, 'sold');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'EWZ', 'S', '2026-12-29 14:45:00+00:00', '2026-12-29 15:00:00+00:00', -0.003053, 'regime');
+INSERT INTO pb3_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-30', 'FXE', 'L', '2026-12-29 16:15:00+00:00', '2026-12-29 16:30:00+00:00', -0.002025, 'regime');
