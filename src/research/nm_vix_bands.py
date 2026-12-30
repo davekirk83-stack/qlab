@@ -80,7 +80,8 @@ def main():
         print(f"{sym} CALIBRATION baseline: {e.iloc[-1]**(1/yrs)-1:+.1%}/yr (CAGR) daily-mean x252 {rb.mean()*252:+.1%} Sharpe {rb.mean()/rb.std()*math.sqrt(252):.2f} maxDD {(e/e.cummax()-1).min():.1%} trades {len(Tb)}"
               + ("  [target +13.2%, 1.65, -8.4%]" if sym == "QQQ" else ""), flush=True)
         for mode, (r, T) in res.items():
-            T[["t0", "t1", "ret"]].assign(t0=pd.to_datetime(T.entry_t, utc=True) if "entry_t" in T else T.t1, bp=T.ret * 1e4).to_csv(f"runs/research/nm_vix_bands_trades_{sym}_{mode}.csv", index=False)
+            t0 = pd.to_datetime(T.entry_t, utc=True) if "entry_t" in T else T.t1
+            pd.DataFrame({"t0": t0.values, "t1": T.t1.values, "bp": (T.ret * 1e4).values}).to_csv(f"runs/research/nm_vix_bands_trades_{sym}_{mode}.csv", index=False)
             for pn, (a, b) in PER.items():
                 rr = r[(r.index >= a) & (r.index < b)]; tt = T[(T.t >= a) & (T.t < b)]
                 if len(rr) < 20: continue
