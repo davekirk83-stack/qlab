@@ -1,0 +1,205 @@
+CHECKER 529 - risk per trade on the daily books 2% -> 3% or 4% (index risk cap 8% -> 12% / 16%) - independent check, 30 Dec 2026
+=====================================================================================================================
+DECISION: APPROVE NEITHER. Stay at 2% / 8%. No smaller step (2.5%, or 3% with the cap left at 8%) passes either.
+Nothing in config/, src/ or proposal/ was touched. Nothing committed, pushed or dispatched. No network, no MCP tools.
+
+THE NUMBERS THAT DECIDE IT (a 395-pound account as it stands today; after spread and financing; 17 years 2010-2026)
+                                             2% (today)   2.5%      3%        4%
+  profit in an average year, pounds            +86        +104      +113      +136     (before the dealing-time loss below)
+  extra over 2%, pounds a year                  -         +18       +27       +50      (t 1.6 / 1.8 / 2.1 on 17 years)
+  years it did WORSE than 2%                    -        7 of 17   8 of 17   7 of 17
+  worst year, pounds                           -32        -31       -72       -75
+  chance of reaching the floor in 12 months    1.8%       3.6%      5.5%      8.5%     pass mark: under 5%
+  chance of reaching the floor in 24 months    2.8%       5.3%      8.1%     11.4%     pass mark: under 10%
+  same, with the dealing-time loss taken off   3.2/6.3%   6.2/9.8%  9.1/14.5% 13.6/18.9%
+  worst historical start, lowest point         -91        -107      -126      -132     room to the floor: 102.84
+  reaches the floor?                            no         YES       YES       YES
+  days a year the day stop shuts new entries   0.9        1.9       2.6       4.6
+  loss if every open stop is hit at once, max  25% of pot  -        30%       33%      (room to the floor is 25.6%)
+In one line: 3% and 4% do make more in the replay (it is the same trades at bigger stakes, i.e. leverage), about 20 and 40 pounds a year
+on this account after all costs, but both take the account to its floor from the worst historical start and 4% fails every floor test.
+The gain at 3% is not statistically distinguishable from nothing (t 1.8) and it did worse than 2% in 8 years of 17.
+
+Why my figures differ from the proposer's table: his six replays are reproduced exactly (below), but they start at 400 pounds in 2010 and 2019,
+when the US Tech 100 stood at 1,900 and 6,400 against 27,900 now. One IG minimum lot was then 5% and 16% of the pot; today it is 69%
+(Wall Street 126%, Germany 40 66%). In his 2019-26 replay at 2% the minimum-lot rule refused 10 entries in eight years, so that replay
+hardly tests the thing the proposal is about. My "today-equivalent" replay (replay529b.py) scales IG's minimum lot by today's price / the
+price then, so a lot is as big against the pot on every date as it is today, sets the account back to 395 each 1 January, and charges
+spread and financing inside the run. There the same rule refuses 1,889 entries at 2%, 470 at 3%, 160 at 4%. That is the account DK has.
+
+---------------------------------------------------------------------------------------------------------------------
+1. REPRODUCTION - EXACT
+My own run of each of the six (replay529.py with its extras off) gives the same ledger, orders and daily log row for row. My table from
+the six files matches the proposer's on final pot, % a year, worst year, worst fall and peak exposure:
+  2010-18  2%: 1,623 (+16.9%)  worst year +26   worst fall -14.8% (-252)  peak 4.55x  over 5x 0 days
+           3%: 3,025 (+25.2%)             -39               -20.5% (-562)       4.98x          0
+           4%: 4,066 (+29.4%)             -85               -24.9% (-884)       5.00x          1
+  2019-26  2%: 1,625 (+19.2%)              +2               -13.8% (-223)       3.95x          0
+           3%: 2,672 (+26.8%)             -24               -18.9% (-461)       4.92x          0
+           4%: 3,638 (+31.8%)             -41               -24.1% (-626)       5.37x          2
+One thing differs: "days the day stop blocked entries" (6/26/60 and 2/10/40) are JOB RUNS, two a day. The days are 3/13/30 and 1/5/20.
+
+2. AUDIT OF THE REPLAY TOOL (runs/research/checker470/replay_fix.py)
+It drives the real src/ig_daily_books.py in live mode with the given config, so these are applied as live would at a 400 pot:
+minimum stake 0.01 on all six markets (confirmed from the live ledger), risk by tier, max_risk_at_min_stake with the 2 ATR fallback,
+index_risk_cap, 5x cap at entry, day stop, floor (pot under 300), TPS 2 rungs on gold with its 5% stop, IBS exception, CON/TT minimum only,
+book loss limits, one US index at a time. min_stake_exception has no market entries, so it does nothing. All confirmed by reading and by logs.
+What it leaves out or gets wrong:
+ a. No spread, no overnight financing. Charged inside my runs (IG spread in points, the repo's wider figures; policy rate + 2.5% a year):
+      profit on 400        no costs    after spread + financing        financing alone
+      2010-18  2/3/4%   1,223 / 2,625 / 3,666  ->   699 / 1,184 / 1,455   (11.9 / 16.5 / 18.6% a year)   180 / 391 / 548
+      2019-26  2/3/4%   1,225 / 2,272 / 3,238  ->   751 / 1,071 / 1,483   (14.1 / 17.7 / 21.4% a year)   265 / 436 / 675
+    Costs take 39-43% of the profit at 2% and 53-60% at 4%. Worst fall after costs: 2010-18 -16.8 / -25.0 / -30.7%; 2019-26 -13.6 / -21.8 / -28.6%.
+ b. Not the real dealing time. It fills at the daily file's open and close. FTSE's "open" in that file is the previous close on 100% of days
+    2010-18 and 88% of 2019-26; the S&P and Dow opens 2010-18 are also stale (median gap 7bp and 2bp against 25bp and 17bp since).
+    Re-priced at the real minute (Dukascopy 1-minute, 08:05 / 16:10 London, 09:35 / 15:40 New York, Jan 2020 - Nov 2026, c2_tod.py):
+    about 10bp of the position lost per trade (t -5). On the after-spread profit of that span (894 / 1,375 / 1,944): -184 / -318 / -548,
+    i.e. -21 / -23 / -28%. The part from the open books alone (RSI4, RSI4L; decision fixed the night before, so a pure fill effect) is
+    -75 / -170 / -312 (-8 / -12 / -16%). The rest is the close books, where part of it is the replay knowing the final close 20 minutes early.
+    2019-26 profit after all three costs: about 567-676 / 753-901 / 935-1,171. No minute data before 2020; at the same rates 2010-18 is
+    about 517-630 / 828-1,000 / 904-1,140.
+ c. The 5x cap sees only the daily books. Live counts every position on the account; one intraday US Tech 100 lot is 0.69x the pot.
+ d. Dealer-gamma rule switched off in the replay. On live, when gamma is negative the code halves the stake it counts but not the stake it
+    places (ig_daily_books.py:306-309), and line 323 then skips the trade as "over the risk limit". So live takes NO RSI4 / RSI4L index
+    entry on those days (7-11% of days; 41% of 2022) and the replay takes them all. Fault already in live, not caused by this proposal.
+ e. The day stop at the European jobs is measured with US prices of later that day. Stops fill exactly at the stop, no slippage.
+ f. Book loss limits count from the start of the replay and nobody restarts a book. In the 4% 2010-18 run with costs IBS reached -48
+    in Nov 2012 and never traded again (my today-equivalent runs restart the limits each January).
+
+3. EXPOSURE
+ - The 5x cap IS enforced at entry, in live (ig_daily_books.py:332-333, whole account) and in the replay. Measured straight after every
+   accepted order, the highest was 4.99-5.00x in every run. No entry was made above 5x, so live would not have refused those entries.
+ - 5.37x (2 Aug 2019, 4% run) is the pot falling 10.1% in one day (522 -> 469) with 4.83x already on. Price movement, not an entry.
+ - Entries the 5x cap refused (job runs; one signal can be refused several days running):
+      proposer's replays   2010-18: 0 / 70 / 238     2019-26: 0 / 68 / 275      (2% / 3% / 4%)
+      today-equivalent     2010-18: 9 / 150 / 446    2019-26: 8 / 95 / 318
+      with one intraday US Tech 100 lot always counted, 2019-26: 35 at 2%, 198 at 3%; the 3% gain over 2% drops from 24 to 14 pounds a year.
+ - Days with no room left for one intraday lot (under 0.7x): 0.3-1.0% of days at 2%, 2.8-3.6% at 3%, 4.9-7.1% at 4%.
+
+4. WHERE THE EXTRA PROFIT COMES FROM (proposer's replays; trades matched on book, market, entry date; % of the pot at entry)
+ - Mostly the SAME trades at bigger stakes. 2019-26 at 3%: same trades +64 points, new trades -2, dropped trades -5 (total 145 -> 202).
+   At 4%: same +82, new +32, dropped -18. 2010-18 at 3%: same +68, new +12, dropped -9; at 4%: +104, +33, -28.
+ - New trades: 64 and 87 at 3%, 124 and 154 at 4%. At 3% in 2019-26 they LOST (US Tech 100 23 trades -137 pounds, Germany 40 15 trades -133,
+   FTSE 14 trades +140). At 4%: RSI4L 49 trades +400, RSI4 31 +203 (FTSE 28 trades +348).
+ - Books (2019-26, 2% -> 4%, pounds): RSI4L 262 -> 995, RSI4 294 -> 800, IBS 255 -> 608, TOM 290 -> 526, TPS 28 -> 165. Wall Street loses at
+   every setting (-42 / -14 / -119) and it is the market 4% newly lets in at today's prices.
+ - Broad, not a few trades: best 5 trades are 216 of 2,248 (3%) and 291 of 3,207 (4%). Without 2025: 153 v 114 (3% v 2%), 190 v 114 (4%).
+   Without the best 5: 188 v 135 and 221 v 135. Best 5 months give 24 of 58 points (3%) and 43 of 94 (4%).
+ - It is leverage, not a better trade: monthly return / monthly swing is 0.44 at 2%, 0.41 at 3%, 0.40 at 4%. In 2%'s ten worst months it
+   lost 46%; 3% lost 70%, 4% lost 78%. 2022 and 2026 gained nothing (0 / -3 / -4% and +10 / +10 / +9%).
+
+5. RISK OF RUIN
+ Floor, exact: entries stop when the trading loss passes 0.4 x (500 - 1.42 withdrawn) = 199.43, i.e. account 292.83 (pot 299.15).
+ Account now 395.67, pot 401.99. Room 102.84 pounds = 25.6% of the pot. (src/live_limits.py:74-81, config tier floor 0.4 under 1,000.)
+ Month-block bootstrap of daily % changes, 20,000 paths (second method, 20-day blocks, in brackets); and every historical start date:
+                                              12 months            24 months          worst start, lowest point
+  proposer's replay + costs, both periods
+    2%                                        0.1% (0.1)           0.4% (0.3)         -16.8% = -67    does not reach
+    3%                                        2.8% (2.3)           5.2% (4.0)         -24.6% = -99    misses by 4 pounds
+    4%                                        8.3% (6.7)          12.6% (10.9)        -30.7% = -124   REACHES
+  same, only days with the pot under 800 (2019-26)
+    2% / 3% / 4%                              0.0 / 1.6 / 4.9%     0.2 / 3.4 / 7.1%   -47 / -73 / -101
+  today-equivalent account, 17 years
+    2%                                        1.8% (1.3)           2.8% (2.1)         -22.6% = -91    does not reach
+    2.5%, cap 10%                             3.6% (2.9)           5.3% (4.2)         -26.6% = -107   REACHES
+    3%, cap 8%                                2.6% (2.1)           4.2% (3.2)         -30.2% = -121   REACHES
+    3%                                        5.5% (4.9)           8.1% (7.0)         -31.2% = -126   REACHES
+    4%                                        8.5% (7.1)          11.4% (9.9)         -32.8% = -132   REACHES
+ In the today-equivalent 2022 the 3% and 4% accounts fell 97 and 98 pounds from 395 and the floor shut entries for 3 days (2%: -36).
+ Two things make all of these too kind. (i) They assume the replay's profit is real: with the edge taken out the 12-month figure is
+ 12% / 25% / 33% at 2 / 3 / 4%. (ii) They leave out the intraday books; adding them as zero-mean noise at their December size (4 pounds
+ a day) gives 7% / 12% / 14%. The live daily books so far: 13 closed trades, -41.87 pounds (TPS -37.05 under its old rules, the rest -4.82).
+
+6. INTERACTION WITH THE INTRADAY BOOKS
+ - The day stop only BLOCKS new entries (ig_daily_books.py:311; ig_book.py:39-43 day_ok; live_limits.py:74-81). It closes nothing.
+ - It is one stop for the whole account, so on a day-stop day noise momentum, Coil, Score and spike lose their entries too, from the
+   moment the account is 4% down until the next UTC day. Days a year: 0.9 at 2%, 2.4-2.8 at 3%, 4.4-4.8 at 4% (today-equivalent).
+ - Those are noise momentum's best days. Checker 527's day series: +47 to +58bp on those days against +4.9bp on an average day; they hold
+   4% of its whole 2016-26 profit at 2%, 11% at 3%, 19% at 4%.
+ - A daily-book day can pass the day stop by a lot: worst day -7.8% at 2%, -9.9% at 3%, -10.4% at 4% (today-equivalent); days of -6% or
+   worse: 6 / 16 / 38 in 17 years. Loss if every open stop were hit at once reached 25% / 30% / 33% of the pot; it was above the whole
+   distance to the floor on 0 / 14 / 32 days. At today's prices the limits allow about 85 / 113 / 141 pounds (index cap + three gold
+   trades, which no cap covers + the IBS exception lot of 28, which the index cap does not count).
+
+7. CODE PATHS - every reader of these keys
+  src/live_limits.py:13        RISK = top-level risk_per_trade; IDX_CAP = index_risk_cap
+  src/live_limits.py:37-41     tier(): the risk_tiers row for a pot
+  src/live_limits.py:43-45     intraday_risk(): row["intraday_risk"], falling back to the row's risk_per_trade only if it is missing
+  src/ig_daily_books.py:45     RISK and TPS_RISK = top-level risk_per_trade
+  src/ig_daily_books.py:760    RISK = tier(pot)["risk_per_trade"] at every live run (so the TIER rows set the stakes, not the top line)
+  src/ig_daily_books.py:242    fit(): stake from RISK
+  src/ig_daily_books.py:244-246 max_risk_at_min_stake (top level, not tiered) decides whether a minimum lot is taken; min_stake_exception
+  src/ig_daily_books.py:251    book_min_stake_only (CON, TT): still capped at the minimum lot whatever the risk
+  src/ig_daily_books.py:316-320 book_loss_limits_gbp (CON 20, TT 8): fixed pounds, unchanged
+  src/ig_daily_books.py:322-323 tier tps_min_stake; the skip message
+  src/ig_daily_books.py:336, 373 index_risk_cap
+  src/ig_daily_books.py:432-444 IBS: max_risk_at_min_stake, ibs_exception (markets, max_risk_frac, 40-pound loss limit)
+  src/ig_daily_books.py:656    TPS ladder from TPS_RISK (627, 636, 647, 674, 711 are demo-only books)
+  src/ig_book.py:19            R_IGN = top-level risk_per_trade, but line 51 uses intraday_risk() on live, so it is never used there
+  src/ig_runner.py:73-75, 396 and src/ig_spike_engine.py:89   intraday_risk() only
+  src/ig_coil_engine.py:84, src/ig_score_engine.py:73         book_loss_limits_gbp only; noise, overnight, coil, score read the engine list only
+  src/research/pot_share_grid.py:23, replay_pot.py:17         research only. Workflows: comments only. No tests or asserts on these values.
+ Verdict: nothing breaks, nothing is double-applied, and the intraday books are not touched (all three files keep intraday_risk 0.02).
+ But "nothing else changes" is not quite true:
+  - TPS: its ladder budget follows the top-level line, so it doubles at 4%, and it ignores the tiers (still 4% above 2,500 where the tier
+    says 1.5%). No effect at today's pot: the unit stays 0.01 until the pot is about 807 (4%) or 1,075 (3%); at 2% it is 1,613.
+  - IBS on the US 500 goes from 0.01 to 0.02 (3%) or 0.03 (4%) while its loss limit stays 40 pounds: it trips two to three times sooner.
+  - IBS on the US Tech 100 leaves the exception once the pot passes about 710 (4%) or 945 (3%) instead of 1,415, and from then counts in the index cap.
+  - max_risk_at_min_stake is not tiered: it would stay at the new figure above 2,500.
+  - The config notes say "2%" in several places (the IBS note: "every other book keeps the 2% rule") and would be wrong.
+
+8. THE FOUR PASS MARKS, ON MY FIGURES
+                                                                  3%                               4%
+  1 profit after spread and financing higher in both periods     PASS (1,184 v 699; 1,071 v 751)   PASS (1,455 v 699; 1,483 v 751)
+  2 5x never passed at entry; peak explained                     PASS (4.99x; peak = pot falling)  PASS (same)
+  3 floor under 5% in 12m, under 10% in 24m, worst start clear   FAIL on today's account           FAIL in every version
+                                                                 (5.5% / 8.1%; worst start -126    (8.3-8.5% / 11.4-12.6%;
+                                                                 against 103 of room). Proposer's  worst start -124 to -132)
+                                                                 replay + costs: 2.8% / 5.2%,
+                                                                 misses the floor by 4 pounds,
+                                                                 before the dealing-time loss
+  4 no code path missed or broken                                PASS with the notes in 7          PASS with the notes in 7
+  The rule needs all four. Neither version is approved.
+
+WHAT AT TODAY'S PRICES EACH SETTING ACTUALLY CHANGES (pot 402; c7_today.py)
+  2% -> 3%: stakes on the US 500, FTSE and gold go up by half or double (0.02 -> 0.03-0.04 a point); the US Tech 100 minimum lot is now
+            allowed for RSI4, RSI4L, TOM and SANTA (11.3 pounds at its stop, 0.69x the pot each); Wall Street still refused (3.1%).
+  2% -> 4%: stakes roughly 2.5x; Wall Street's minimum lot allowed too (12.4 pounds at the stop, 1.26x the pot in one position).
+
+IS A SMALLER STEP SUPPORTED? No.
+  2.5% with the cap at 10%: +18 pounds a year (t 1.6), floor 3.6% / 5.3%, but 6.2% / 9.8% with the dealing-time loss and its worst start
+  (-107) passes the floor by 4 pounds. 3% with the cap left at 8%: +15 a year (t 1.3), worst start -121, a -84 year in 2018.
+  Raising risk for one book only was not tested; it would need its own check.
+
+WHAT EVIDENCE WOULD CHANGE THIS
+  1. More room to the floor. The floor is fixed in pounds, so every pound earned is a pound of room. With the account about 60 pounds
+     higher (near 455) the room is 35% of the pot and 3%'s worst historical start (-31%) no longer reaches it. Re-run this check then.
+     (Lowering the floor would do the same on paper; that is DK's decision and I do not recommend it for this.)
+  2. A today-equivalent replay that passes mark 3 after the dealing-time loss, with the intraday books' positions inside the 5x cap.
+  3. Live evidence that the daily books earn what the replay says: 13 live trades is nothing to go on yet.
+  Worth more than the size change, at no extra risk: the open-book fills (RSI4, RSI4L at 09:35 New York / 08:05 London against the
+  replay's stale open) cost 8-16% of the replayed profit, and the gamma fault in 2d should be fixed or made deliberate.
+
+POUNDS, NEXT 12 MONTHS, ACCOUNT 395
+  Nothing is approved, so the change is worth 0. For reference:
+  - staying at 2%: the today-equivalent replay says +70 to +105 a year after spread and financing, about +55 to +95 after the dealing-time
+    loss. Treat that as a ceiling, not a forecast (the live books are -42 so far). Realistic worst fall: about -90 (worst start -91;
+    a one-in-twenty bad year is -40 to -62).
+  - 3% would have added about +20 in an average year (+27 before the dealing-time loss, +14 once an intraday lot is counted in the 5x cap;
+    by year from -63 to +162) for a realistic worst fall of about -125, which is past the floor at -103.
+  - 4% about +35 to +40 (by year from -98 to +270) for a worst fall of about -130.
+
+LIMITS OF THIS CHECK
+  The today-equivalent replay is my construction: minimum lots scaled by price, account reset to 395 each January (positions held over
+  the reset are a little oversized for a few days; left out of the exposure figures), loss limits restarted each January. Its "worst
+  start" chains returns across those resets. Minute data covers Jan 2020 - Nov 2026 only. The intraday books are not simulated, only
+  counted as one lot of exposure or as noise. Spread uses the repo's wider figures; live fills on the noise book cost about 4 times its
+  model (checker 527), so real dealing costs may be higher still. The gamma rule is off in every replay, mine included.
+
+FILES (runs/research/checker529/)
+  replay529.py   the proposer's tool + logging, spread, financing (reproduces his six files exactly with the extras off)
+  replay529b.py  the today-equivalent version (scaled minimum lots, yearly reset)
+  c1_table.py table | c2_costs.py costs | c2_tod_build.py, c2_tod.py, tod_prices.csv dealing time | c3_expo.py exposure and refusals
+  c4_attrib.py where the profit comes from | c5_ruin.py, c5_today.py floor risk | c6_interact.py intraday books | c7_today.py today's stakes
+  c8_paired.py setting against 2% by year | cfg_v25.json, cfg_r3cap08.json the two milder variants
+  out/ g_* no costs with logs, c_* with costs, t_* today-equivalent, ti_* the same with an intraday lot in the 5x cap
