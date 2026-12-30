@@ -1,330 +1,334 @@
 munch is not present in the environment. See https://trading-ig.readthedocs.io/en/latest/faq.html#optional-dependencies
-20:53:59 delta-share threshold 0.0500 (percentile-matched on 63167 IG bars); registered 0.05
-20:54:00 ig_hist fetch IX.D.NASDAQ.CASH.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
-20:54:00 IX.D.NASDAQ.CASH.IP: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
-20:54:00 history 300 bars to 2026-12-29 20:40:00+00:00
-20:54:00 INPUT CHECK primary: ok - 300 5-min bars, 0 complete weekdays, last 2026-12-29 20:40:00+00:00
-20:54:00 stream user Z6FARW endpoint https://demo-apd.marketdatasystems.com
-20:54:00 ls status: CONNECTING
-20:54:00 streaming IX.D.NASDAQ.CASH.IP
-20:54:01 ls status: CONNECTED:WS-STREAMING
-20:54:01 MARKET IX.D.NASDAQ.CASH.IP subscription error 21 Invalid group
-20:54:01 CHART IX.D.NASDAQ.CASH.IP subscribed
-20:54:01 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27733.3', 'OFR': '27737.3'}
-20:54:01 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27732.8', 'OFR': '27736.8'}
-20:54:01 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27733', 'OFR': '27737'}
-20:54:01 stream subscribed on CHART via Z6FARW
-20:54:01 trading session on Z6FARW
-20:54:02 DEMO account Z6FARW, IX.D.NASDAQ.CASH.IP US Tech 100 min size 0.01 GBP/pt, status TRADEABLE
-20:54:04 [range] NQ: using the runner's own 300 IG bars
-20:54:04 [range] NQ: cache 78235 bars offset -115.4 to IG level, REST 300 bars to 2026-12-29 20:40:00+00:00
-20:54:04 [range] NQ: filled 1039 missing 5-min bars from own logged IG bars
-20:54:04 [range] INPUT CHECK NQ: ok - 79574 5-min bars, 309 complete weekdays, last 2026-12-29 20:40:00+00:00
-20:54:04 [range] NQ: containment median 0.860 over 26081 15-min bars
-20:54:08 ig_hist fetch IX.D.DOW.DAILY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
-20:54:08 WALLST: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
-20:54:08 [range] WALLST: cache 46407 bars offset +1.7 to IG level, REST 300 bars to 2026-12-29 20:40:00+00:00
-20:54:08 [range] WALLST: filled 864 missing 5-min bars from own logged IG bars
-20:54:08 [range] INPUT CHECK WALLST: ok - 47569 5-min bars, 183 complete weekdays, last 2026-12-29 20:40:00+00:00
-20:54:08 [range] WALLST: containment median 0.860 over 15473 15-min bars
-20:54:13 ig_hist fetch IX.D.DAX.DAILY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
-20:54:13 DAX: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
-20:54:13 [range] DAX: cache 46479 bars offset +54.1 to IG level, REST 300 bars to 2026-12-29 20:40:00+00:00
-20:54:13 [range] DAX: filled 1023 missing 5-min bars from own logged IG bars
-20:54:13 [range] INPUT CHECK DAX: ok - 47800 5-min bars, 183 complete weekdays, last 2026-12-29 20:40:00+00:00
-20:54:13 [range] DAX: containment median 0.860 over 15502 15-min bars
-20:54:17 ig_hist fetch IX.D.SPTRD.DAILY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
-20:54:18 US500: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
-20:54:18 [range] US500: cache 77025 bars offset -12.4 to IG level, REST 300 bars to 2026-12-29 20:40:00+00:00
-20:54:18 [range] US500: filled 986 missing 5-min bars from own logged IG bars
-20:54:18 [range] INPUT CHECK US500: ok - 78311 5-min bars, 296 complete weekdays, last 2026-12-29 20:40:00+00:00
-20:54:18 [range] US500: containment median 0.880 over 25685 15-min bars
-20:54:22 ig_hist fetch IX.D.FTSE.DAILY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
-20:54:22 FTSE: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
-20:54:22 [range] FTSE: cache 77331 bars offset -8.3 to IG level, REST 300 bars to 2026-12-29 20:40:00+00:00
-20:54:22 [range] FTSE: filled 795 missing 5-min bars from own logged IG bars
-20:54:22 [range] INPUT CHECK FTSE: ok - 78426 5-min bars, 296 complete weekdays, last 2026-12-29 20:40:00+00:00
-20:54:22 [range] FTSE: containment median 0.880 over 25809 15-min bars
-20:54:27 ig_hist fetch CS.D.GBPUSD.TODAY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
-20:54:27 GBPUSD: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
-20:54:27 [range] GBPUSD: cache 73364 bars offset -626.4 to IG level, REST 300 bars to 2026-12-29 20:40:00+00:00
-20:54:27 [range] GBPUSD: filled 4736 missing 5-min bars from own logged IG bars
-20:54:27 [range] INPUT CHECK GBPUSD: ok - 78375 5-min bars, 276 complete weekdays, last 2026-12-29 20:40:00+00:00
-20:54:27 [range] GBPUSD: containment median 0.900 over 24463 15-min bars
-20:54:31 ig_hist fetch CS.D.USCGC.TODAY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
-20:54:31 GOLD: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
-20:54:31 [range] GOLD: cache 36432 bars offset -539.4 to IG level, REST 300 bars to 2026-12-29 20:40:00+00:00
-20:54:31 [range] GOLD: filled 4505 missing 5-min bars from own logged IG bars
-20:54:31 [range] INPUT CHECK GOLD: ok - 41219 5-min bars, 154 complete weekdays, last 2026-12-29 20:40:00+00:00
-20:54:31 [range] GOLD: containment median 0.900 over 12144 15-min bars
-20:54:36 ig_hist fetch CS.D.USDJPY.TODAY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
-20:54:36 USDJPY: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
-20:54:36 [range] USDJPY: cache 73266 bars offset +508.9 to IG level, REST 300 bars to 2026-12-29 20:40:00+00:00
-20:54:36 [range] USDJPY: filled 4733 missing 5-min bars from own logged IG bars
-20:54:36 [range] INPUT CHECK USDJPY: ok - 78275 5-min bars, 276 complete weekdays, last 2026-12-29 20:40:00+00:00
-20:54:36 [range] USDJPY: containment median 0.900 over 24425 15-min bars
-20:54:36 [range] instruments: {'NQ': 'IX.D.NASDAQ.CASH.IP min 0.01 GBP/pt', 'WALLST': 'IX.D.DOW.DAILY.IP min 0.04 GBP/pt', 'DAX': 'IX.D.DAX.DAILY.IP min 0.04 GBP/pt', 'US500': 'IX.D.SPTRD.DAILY.IP min 0.04 GBP/pt', 'FTSE': 'IX.D.FTSE.DAILY.IP min 0.04 GBP/pt', 'GBPUSD': 'CS.D.GBPUSD.TODAY.IP min 0.03 GBP/pt', 'GOLD': 'CS.D.USCGC.TODAY.IP min 1.0 GBP/pt', 'USDJPY': 'CS.D.USDJPY.TODAY.IP min 0.04 GBP/pt'}
-20:54:36 streaming IX.D.DOW.DAILY.IP
-20:54:36 streaming IX.D.DAX.DAILY.IP
-20:54:36 streaming IX.D.SPTRD.DAILY.IP
-20:54:36 streaming IX.D.FTSE.DAILY.IP
-20:54:36 streaming CS.D.GBPUSD.TODAY.IP
-20:54:36 streaming CS.D.USCGC.TODAY.IP
-20:54:36 streaming CS.D.USDJPY.TODAY.IP
-20:54:36 [spike] markets: ['NQ', 'US500']
-20:54:36 [wvb] markets: ['NQ', 'USDJPY', 'US500', 'GOLD']
-20:54:36 [emac] markets: ['US500', 'WALLST', 'DAX', 'NQ']
-20:54:36 [noise] on NQ - decisions 10:00..15:30 NY every 30 min, flat at 16:00
-20:54:36 [overnight] on NQ - buy 15:55 NY above the 200-day on weeknights, sell at the next open
-20:54:37 CHART IX.D.DOW.DAILY.IP subscribed
-20:54:37 [score] on NQ - 6000 own logged bars loaded to 2026-12-29 20:40:00+00:00 | trigger >= 60, cash hours, panel exit
-20:54:37 [coil] on NQ | stop 50, trail arms +47, trails 27.5 
-20:54:37 MARKET IX.D.DOW.DAILY.IP subscription error 21 Invalid group
-20:54:37 MARKET IX.D.DAX.DAILY.IP subscription error 21 Invalid group
-20:54:37 MARKET IX.D.SPTRD.DAILY.IP subscription error 21 Invalid group
-20:54:37 MARKET IX.D.FTSE.DAILY.IP subscription error 21 Invalid group
-20:54:37 MARKET CS.D.GBPUSD.TODAY.IP subscription error 21 Invalid group
-20:54:37 CHART IX.D.DAX.DAILY.IP subscribed
-20:54:37 CHART IX.D.SPTRD.DAILY.IP subscribed
-20:54:37 CHART IX.D.FTSE.DAILY.IP subscribed
-20:54:37 CHART CS.D.GBPUSD.TODAY.IP subscribed
-20:54:37 MARKET CS.D.USCGC.TODAY.IP subscription error 21 Invalid group
-20:54:37 MARKET CS.D.USDJPY.TODAY.IP subscription error 21 Invalid group
-20:54:37 CHART CS.D.USDJPY.TODAY.IP subscribed
-20:54:37 CHART CS.D.USCGC.TODAY.IP subscribed
-20:54:37 ig_hist fetch IX.D.NASDAQ.CASH.IP 1h failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
-20:54:37 NQ_hourly: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 869 bars + own logged bars
-20:54:37 NQ_hourly: history 869 bars, last 2026-12-24 18:00:00+00:00 (asked IG for 124, got 0)
-20:54:37 [flush] on NQ - R 2.54%, 130 hourly bars for the 24 h window
-20:54:37 book 13 rehearsal: book equity £453.67 (risk x0.5), news events loaded 24
-20:55:01 [overnight] 200-day from Yahoo ^NDX: 28315.6 (last close 2026-12-28)
-20:55:01 [overnight] no hold tonight: 27721.4 is below the 200-day 28315.6
-20:55:01 bar 20:50 o 27735.3 h 27742.9 l 27719.6 c 27721.4 ticks 604 delta +5
-21:00:00 [range] GOLD 20:45 c 3541.5 ema 3550.9 band 3542.7-3559.2 atr 4.1 regime off L 0 S 0 orders 0
-21:00:01 [range] FTSE 20:45 c 10956.2 ema 10951.9 band 10940.3-10963.6 atr 5.8 regime ON L 0 S 0 orders 0
-21:00:02 [range] NQ 20:45 c 27753.0 ema 27775.9 band 27704.4-27847.4 atr 35.8 regime off L 0 S 0 orders 0
-21:00:02 [emac] NQ hour 29 Dec 20:00 close 27753.0 atr 70.1 signal +0
-21:00:02 bar 20:55 o 27720.3 h 27766.5 l 27720.3 c 27753.0 ticks 3126 delta -40
-21:00:02 [emac] DAX hour 29 Dec 20:00 close 26491.0 atr 45.9 signal +0
-21:00:02 [range] US500 20:45 c 7393.8 ema 7392.2 band 7380.0-7404.4 atr 6.1 regime ON L 0 S 0 orders 0
-21:00:02 [emac] US500 hour 29 Dec 20:00 close 7393.8 atr 10.8 signal +0
-21:00:03 [range] USDJPY 20:45 c 16273.2 ema 16273.2 band 16266.6-16279.7 atr 3.3 regime ON L 0 S 0 orders 0
-21:00:04 [range] GBPUSD 20:45 c 12730.0 ema 12739.2 band 12729.4-12749.0 atr 4.9 regime off L 0 S 0 orders 0
-21:00:04 [emac] WALLST hour 29 Dec 20:00 close 50458.2 atr 80.5 signal +0
-21:05:00 bar 21:00 o 27753.3 h 27758.6 l 27742.7 c 27745.7 ticks 1876 delta -18
-21:10:00 bar 21:05 o 27745.8 h 27748.8 l 27733.9 c 27741.4 ticks 1442 delta -6
-21:15:00 [range] NQ 21:00 c 27735.5 ema 27772.1 band 27699.0-27845.1 atr 36.5 regime off L 0 S 0 orders 0
-21:15:01 bar 21:10 o 27741.7 h 27742.8 l 27733.6 c 27735.5 ticks 970 delta -44
-21:15:01 [range] GOLD 21:00 c 3540.5 ema 3549.9 band 3542.3-3557.6 atr 3.8 regime off L 0 S 0 orders 0
-21:15:02 [range] GBPUSD 21:00 c 12730.8 ema 12738.4 band 12729.3-12747.5 atr 4.5 regime off L 0 S 0 orders 0
-21:15:03 [range] US500 21:00 c 7391.0 ema 7392.1 band 7379.7-7404.5 atr 6.2 regime ON L 0 S 0 orders 0
-21:15:04 [range] FTSE 21:00 c 10955.0 ema 10952.2 band 10941.0-10963.5 atr 5.6 regime ON L 0 S 0 orders 0
-21:15:06 [range] USDJPY 21:00 c 16273.2 ema 16273.2 band 16267.1-16279.2 atr 3.0 regime ON L 0 S 0 orders 0
-21:20:00 bar 21:15 o 27735.4 h 27736.5 l 27723.0 c 27729.5 ticks 1221 delta -49
-21:25:00 bar 21:20 o 27729.4 h 27740.1 l 27729.2 c 27735.3 ticks 786 delta +16
-21:30:00 [range] NQ 21:15 c 27732.3 ema 27768.3 band 27696.6-27840.0 atr 35.9 regime off L 0 S 0 orders 0
-21:30:01 bar 21:25 o 27735.1 h 27735.1 l 27730.0 c 27732.3 ticks 798 delta -24
-21:30:01 [range] GOLD 21:15 c 3541.1 ema 3549.1 band 3541.7-3556.6 atr 3.7 regime off L 0 S 0 orders 0
-21:30:02 [range] USDJPY 21:15 c 16275.3 ema 16273.4 band 16267.7-16279.1 atr 2.9 regime ON L 0 S 0 orders 0
-21:30:06 [range] US500 21:15 c 7391.4 ema 7392.0 band 7380.0-7404.1 atr 6.0 regime ON L 0 S 0 orders 0
-21:30:07 [range] FTSE 21:15 c 10954.9 ema 10952.5 band 10942.0-10963.0 atr 5.3 regime ON L 0 S 0 orders 0
-21:30:27 [range] GBPUSD 21:15 c 12730.5 ema 12737.6 band 12729.3-12746.0 atr 4.2 regime off L 0 S 0 orders 0
-21:35:00 bar 21:30 o 27732.5 h 27740.7 l 27730.6 c 27740.2 ticks 364 delta +22
-21:40:00 bar 21:35 o 27739.8 h 27748.7 l 27739.2 c 27748.7 ticks 144 delta +26
-21:45:00 [range] GOLD 21:30 c 3543.8 ema 3548.6 band 3541.3-3555.9 atr 3.6 regime off L 0 S 0 orders 0
-21:45:01 [range] NQ 21:30 c 27743.0 ema 27765.9 band 27697.4-27834.4 atr 34.3 regime off L 0 S 0 orders 0
-21:45:01 bar 21:40 o 27749.2 h 27749.3 l 27741.3 c 27743.0 ticks 211 delta -27
-21:45:02 [range] USDJPY 21:30 c 16275.0 ema 16273.5 band 16268.4-16278.7 atr 2.6 regime ON L 0 S 0 orders 0
-21:45:03 [range] GBPUSD 21:30 c 12731.4 ema 12737.0 band 12729.7-12744.4 atr 3.7 regime off L 0 S 0 orders 0
-21:45:03 [range] US500 21:30 c 7391.0 ema 7391.9 band 7380.7-7403.2 atr 5.6 regime ON L 0 S 0 orders 0
-21:45:11 [range] FTSE 21:30 c 10955.0 ema 10952.7 band 10943.3-10962.2 atr 4.7 regime ON L 0 S 0 orders 0
-21:50:00 bar 21:45 o 27743.6 h 27744.3 l 27738.1 c 27740.1 ticks 721 delta -55
-21:55:00 bar 21:50 o 27740.2 h 27747.8 l 27739.2 c 27745.2 ticks 445 delta -23
-22:00:00 [range] US500 21:45 c 7390.6 ema 7391.8 band 7381.1-7402.5 atr 5.3 regime ON L 0 S 0 orders 0
-22:00:01 [emac] US500 hour 29 Dec 21:00 close 7390.6 atr 10.7 signal +0
-22:00:01 [emac] WALLST hour 29 Dec 21:00 close 50464.0 atr 78.9 signal +0
-22:00:01 [range] FTSE 21:45 c 10954.5 ema 10952.9 band 10943.9-10961.9 atr 4.5 regime ON L 0 S 0 orders 0
-22:00:01 [emac] DAX hour 29 Dec 21:00 close 26486.8 atr 43.0 signal +0
-22:00:02 [range] USDJPY 21:45 c 16277.8 ema 16273.9 band 16268.5-16279.3 atr 2.7 regime ON L 0 S 0 orders 0
-22:00:03 [range] GBPUSD 21:45 c 12729.0 ema 12736.3 band 12729.0-12743.6 atr 3.6 regime off L 0 S 0 orders 0
-22:00:04 [range] NQ 21:45 c 27742.3 ema 27763.6 band 27698.0-27829.2 atr 32.8 regime off L 0 S 0 orders 0
-22:00:04 [emac] NQ hour 29 Dec 21:00 close 27742.3 atr 68.8 signal +0
-22:00:04 bar 21:55 o 27745.1 h 27748.0 l 27740.7 c 27742.3 ticks 519 delta -13
-22:00:38 [range] GOLD 21:45 c 3542.5 ema 3548.0 band 3540.7-3555.3 atr 3.7 regime off L 0 S 0 orders 0
-22:05:11 bar 22:00 o 27740.4 h 27740.8 l 27734.9 c 27734.9 ticks 16 delta -6
-22:05:11 bar 22:00 sig -1 spread 5.0 > 3 (market shut/thin) — skipped
-22:10:18 bar 22:05 o 27736.2 h 27736.6 l 27728.6 c 27733.2 ticks 54 delta -4
-22:15:06 [range] NQ 22:00 c 27736.3 ema 27761.0 band 27700.7-27821.4 atr 30.2 regime off L 0 S 0 orders 0
-22:15:07 bar 22:10 o 27733.4 h 27736.3 l 27733.4 c 27736.3 ticks 16 delta +0
-22:15:39 [range] US500 22:00 c 7390.2 ema 7391.6 band 7382.1-7401.2 atr 4.8 regime ON L 0 S 0 orders 0
-22:15:40 [range] FTSE 22:00 c 10954.3 ema 10953.0 band 10944.7-10961.4 atr 4.2 regime ON L 0 S 0 orders 0
-22:15:40 [range] GBPUSD 22:00 c 12741.5 ema 12736.8 band 12728.8-12744.8 atr 4.0 regime off L 0 S 0 orders 0
-22:20:04 bar 22:15 o 27735.3 h 27739.7 l 27733.8 c 27737.4 ticks 59 delta +3
-22:25:12 bar 22:20 o 27738.0 h 27738.9 l 27736.2 c 27737.0 ticks 12 delta +4
-22:30:00 [range] GBPUSD 22:15 c 12738.3 ema 12736.9 band 12728.9-12745.0 atr 4.0 regime off L 0 S 0 orders 0
-22:30:14 [range] NQ 22:15 c 27738.1 ema 27758.8 band 27701.7-27816.0 atr 28.6 regime ON L 0 S 0 orders 0
-22:30:14 bar 22:25 o 27738.7 h 27742.5 l 27737.2 c 27738.1 ticks 36 delta +0
-22:30:39 [range] US500 22:15 c 7390.1 ema 7391.5 band 7383.0-7400.0 atr 4.2 regime ON L 0 S 0 orders 0
-22:35:21 bar 22:30 o 27737.9 h 27737.9 l 27729.6 c 27737.0 ticks 27 delta -7
-22:40:14 bar 22:35 o 27736.9 h 27737.5 l 27734.7 c 27735.1 ticks 10 delta +4
-22:45:00 [range] NQ 22:30 c 27724.3 ema 27755.6 band 27704.2-27806.9 atr 25.7 regime ON L 0 S 0 orders 0
-22:45:01 bar 22:40 o 27732.4 h 27733.7 l 27723.7 c 27724.3 ticks 69 delta -29
-22:45:01 bar 22:40 sig -1 spread 5.0 > 3 (market shut/thin) — skipped
-22:45:13 [range] GBPUSD 22:30 c 12736.3 ema 12736.9 band 12728.7-12745.0 atr 4.1 regime off L 0 S 0 orders 0
-22:45:30 [range] US500 22:30 c 7389.2 ema 7391.3 band 7383.5-7399.1 atr 3.9 regime ON L 0 S 0 orders 0
-22:45:31 [range] FTSE 22:30 c 10954.1 ema 10953.2 band 10946.8-10959.6 atr 3.2 regime ON L 0 S 0 orders 0
-22:45:39 [range] USDJPY 22:30 c 16272.0 ema 16273.4 band 16267.8-16279.0 atr 2.8 regime ON L 0 S 0 orders 0
-22:50:18 bar 22:45 o 27722.4 h 27726.6 l 27720.8 c 27720.9 ticks 37 delta -13
-22:50:18 bar 22:45 sig -1 spread 5.0 > 3 (market shut/thin) — skipped
-22:55:01 bar 22:50 o 27720.7 h 27723.2 l 27716.0 c 27716.0 ticks 37 delta -9
-22:55:01 bar 22:50 sig -1 spread 5.0 > 3 (market shut/thin) — skipped
-23:00:00 [range] USDJPY 22:45 c 16271.2 ema 16273.2 band 16267.8-16278.6 atr 2.7 regime ON L 0 S 0 orders 0
-23:00:00 [emac] WALLST hour 29 Dec 22:00 close 50454.5 atr 74.7 signal +0
-23:00:01 [range] GBPUSD 22:45 c 12731.3 ema 12736.4 band 12728.4-12744.3 atr 4.0 regime off L 0 S 0 orders 0
-23:00:01 [range] NQ 22:45 c 27719.4 ema 27752.1 band 27705.2-27799.1 atr 23.5 regime ON L 0 S 0 orders 0
-23:00:02 [emac] NQ hour 29 Dec 22:00 close 27719.4 atr 67.6 signal +0
-23:00:02 bar 22:55 o 27715.5 h 27720.9 l 27709.7 c 27719.4 ticks 35 delta -1
-23:00:02 [emac] DAX hour 29 Dec 22:00 close 26481.8 atr 37.8 signal +0
-23:00:02 [range] US500 22:45 c 7388.2 ema 7391.0 band 7383.9-7398.0 atr 3.5 regime ON L 0 S 0 orders 0
-23:00:02 [emac] US500 hour 29 Dec 22:00 close 7388.2 atr 10.3 signal +0
-23:00:03 [range] FTSE 22:45 c 10953.4 ema 10953.2 band 10947.3-10959.2 atr 3.0 regime ON L 0 S 0 orders 0
-23:05:00 bar 23:00 o 27737.8 h 27759.1 l 27722.0 c 27756.1 ticks 1969 delta +51
-23:10:00 bar 23:05 o 27756.4 h 27758.5 l 27722.9 c 27723.7 ticks 1623 delta -89
-23:15:00 [range] NQ 23:00 c 27716.9 ema 27748.8 band 27701.4-27796.1 atr 23.7 regime ON L 0 S 0 orders 0
-23:15:00 bar 23:10 o 27723.8 h 27735.2 l 27714.2 c 27716.9 ticks 1424 delta -90
-23:15:01 [range] GOLD 23:00 c 3543.0 ema 3547.5 band 3540.1-3555.0 atr 3.7 regime off L 0 S 0 orders 0
-23:15:01 [range] US500 23:00 c 7387.3 ema 7390.6 band 7384.0-7397.3 atr 3.3 regime ON L 0 S 0 orders 0
-23:15:02 [range] FTSE 23:00 c 10952.8 ema 10953.2 band 10947.1-10959.3 atr 3.1 regime ON L 0 S 0 orders 0
-23:15:03 [range] USDJPY 23:00 c 16274.1 ema 16273.3 band 16267.8-16278.8 atr 2.7 regime ON L 0 S 0 orders 0
-23:15:05 [range] GBPUSD 23:00 c 12728.4 ema 12735.6 band 12727.3-12743.9 atr 4.1 regime off L 0 S 0 orders 0
-23:20:00 bar 23:15 o 27716.8 h 27756.3 l 27716.8 c 27752.7 ticks 1321 delta +35
-23:25:00 bar 23:20 o 27752.5 h 27754.2 l 27737.9 c 27742.7 ticks 1378 delta -18
-23:30:00 [range] NQ 23:15 c 27740.8 ema 27748.0 band 27698.8-27797.2 atr 24.6 regime ON L 0 S 0 orders 0
-23:30:00 bar 23:25 o 27742.8 h 27748.5 l 27740.3 c 27740.8 ticks 866 delta +22
-23:30:01 [range] GOLD 23:15 c 3545.8 ema 3547.4 band 3539.9-3554.8 atr 3.7 regime off L 0 S 0 orders 0
-23:30:01 [range] GBPUSD 23:15 c 12730.5 ema 12735.1 band 12727.2-12743.0 atr 3.9 regime off L 0 S 0 orders 0
-23:30:02 [range] USDJPY 23:15 c 16273.9 ema 16273.3 band 16268.0-16278.7 atr 2.7 regime ON L 0 S 0 orders 0
-23:30:03 [range] US500 23:15 c 7390.0 ema 7390.6 band 7383.7-7397.5 atr 3.5 regime ON L 0 S 0 orders 0
-23:30:03 [range] FTSE 23:15 c 10954.8 ema 10953.4 band 10947.2-10959.5 atr 3.1 regime ON L 0 S 0 orders 0
-23:35:00 bar 23:30 o 27740.9 h 27742.5 l 27729.7 c 27737.3 ticks 1187 delta -25
-23:40:00 bar 23:35 o 27737.4 h 27746.9 l 27736.0 c 27741.3 ticks 827 delta +39
-23:45:00 [range] NQ 23:30 c 27727.9 ema 27746.1 band 27698.9-27793.2 atr 23.6 regime ON L 0 S 0 orders 0
-23:45:00 bar 23:40 o 27741.4 h 27743.1 l 27725.6 c 27727.9 ticks 1023 delta -29
-23:45:01 [range] GOLD 23:30 c 3540.7 ema 3546.7 band 3538.9-3554.5 atr 3.9 regime off L 0 S 0 orders 0
-23:45:01 [range] US500 23:30 c 7388.0 ema 7390.3 band 7383.9-7396.8 atr 3.2 regime ON L 0 S 0 orders 0
-23:45:02 [range] FTSE 23:30 c 10953.0 ema 10953.3 band 10947.4-10959.2 atr 2.9 regime ON L 0 S 0 orders 0
-23:45:02 [range] USDJPY 23:30 c 16271.0 ema 16273.1 band 16267.6-16278.7 atr 2.8 regime ON L 0 S 0 orders 0
-23:45:03 [range] GBPUSD 23:30 c 12730.2 ema 12734.6 band 12726.7-12742.6 atr 4.0 regime off L 0 S 0 orders 0
-23:50:00 bar 23:45 o 27727.8 h 27729.1 l 27718.0 c 27723.5 ticks 1239 delta -5
-23:55:00 bar 23:50 o 27723.6 h 27729.8 l 27720.7 c 27722.8 ticks 980 delta +2
-00:00:01 [range] US500 23:45 c 7390.6 ema 7390.4 band 7383.8-7396.9 atr 3.3 regime ON L 0 S 0 orders 0
-00:00:01 [emac] US500 hour 29 Dec 23:00 close 7390.6 atr 9.9 signal +0
-00:00:02 [range] USDJPY 23:45 c 16273.7 ema 16273.2 band 16267.3-16279.1 atr 2.9 regime ON L 0 S 0 orders 0
-00:00:02 [emac] DAX hour 29 Dec 23:00 close 26487.2 atr 35.0 signal +0
-00:00:03 [range] GOLD 23:45 c 3540.9 ema 3546.2 band 3538.2-3554.1 atr 4.0 regime off L 0 S 0 orders 0
-00:00:03 [range] NQ 23:45 c 27739.4 ema 27745.5 band 27698.7-27792.2 atr 23.4 regime ON L 0 S 0 orders 0
-00:00:03 [emac] NQ hour 29 Dec 23:00 close 27739.4 atr 62.6 signal +0
-00:00:03 bar 23:55 o 27722.9 h 27742.9 l 27720.8 c 27739.4 ticks 1103 delta +37
-00:00:04 [range] FTSE 23:45 c 10955.1 ema 10953.5 band 10947.7-10959.3 atr 2.9 regime ON L 0 S 0 orders 0
-00:00:04 [emac] WALLST hour 29 Dec 23:00 close 50478.8 atr 74.3 signal +0
-00:00:04 [range] GBPUSD 23:45 c 12730.5 ema 12734.2 band 12726.5-12742.0 atr 3.9 regime off L 0 S 0 orders 0
-00:05:00 bar 00:00 o 27739.0 h 27749.8 l 27727.3 c 27731.4 ticks 1939 delta -73
-00:10:00 bar 00:05 o 27731.5 h 27732.3 l 27720.7 c 27728.4 ticks 1575 delta +5
-00:15:00 [range] NQ 00:00 c 27723.5 ema 27743.4 band 27695.1-27791.6 atr 24.1 regime ON L 0 S 0 orders 0
-00:15:00 bar 00:10 o 27728.5 h 27728.8 l 27714.0 c 27723.5 ticks 1373 delta +3
-00:15:01 [range] US500 00:00 c 7388.5 ema 7390.2 band 7383.8-7396.6 atr 3.2 regime ON L 0 S 0 orders 0
-00:15:02 [range] FTSE 00:00 c 10953.5 ema 10953.5 band 10948.6-10958.4 atr 2.4 regime ON L 0 S 0 orders 0
-00:15:02 [range] GBPUSD 00:00 c 12726.5 ema 12733.5 band 12725.5-12741.5 atr 4.0 regime off L 0 S 0 orders 0
-00:15:03 [range] GOLD 00:00 c 3540.6 ema 3545.6 band 3537.9-3553.4 atr 3.9 regime off L 0 S 0 orders 0
-00:15:03 [range] USDJPY 00:00 c 16276.7 ema 16273.5 band 16267.1-16279.9 atr 3.2 regime ON L 0 S 0 orders 0
-00:20:00 bar 00:15 o 27723.4 h 27726.3 l 27710.0 c 27722.5 ticks 1529 delta +21
-00:25:00 bar 00:20 o 27722.7 h 27737.5 l 27722.5 c 27728.0 ticks 1391 delta -21
-00:30:00 [range] NQ 00:15 c 27728.8 ema 27742.0 band 27696.5-27787.4 atr 22.7 regime ON L 0 S 0 orders 0
-00:30:00 bar 00:25 o 27728.2 h 27734.0 l 27722.8 c 27728.8 ticks 1118 delta +12
-00:30:01 [range] GOLD 00:15 c 3544.7 ema 3545.6 band 3537.3-3553.8 atr 4.1 regime off L 0 S 0 orders 0
-00:30:01 [range] USDJPY 00:15 c 16277.7 ema 16273.9 band 16267.5-16280.3 atr 3.2 regime ON L 0 S 0 orders 0
-00:30:02 [range] GBPUSD 00:15 c 12729.9 ema 12733.2 band 12724.9-12741.5 atr 4.2 regime off L 0 S 0 orders 0
-00:30:03 [range] US500 00:15 c 7388.2 ema 7390.0 band 7384.0-7396.0 atr 3.0 regime ON L 0 S 0 orders 0
-00:30:12 [range] FTSE 00:15 c 10955.7 ema 10953.7 band 10949.1-10958.3 atr 2.3 regime ON L 0 S 0 orders 0
-00:35:00 bar 00:30 o 27728.9 h 27736.9 l 27726.9 c 27736.4 ticks 1159 delta +3
-00:40:00 bar 00:35 o 27735.4 h 27751.3 l 27733.7 c 27746.0 ticks 1522 delta -76
-00:45:00 [range] NQ 00:30 c 27759.4 ema 27743.6 band 27695.7-27791.6 atr 24.0 regime ON L 0 S 0 orders 0
-00:45:00 bar 00:40 o 27746.2 h 27769.4 l 27743.9 c 27759.4 ticks 1671 delta +7
-00:45:01 [range] US500 00:30 c 7391.4 ema 7390.1 band 7383.9-7396.4 atr 3.1 regime ON L 0 S 0 orders 0
-00:45:01 [range] USDJPY 00:30 c 16273.7 ema 16273.9 band 16267.0-16280.8 atr 3.4 regime ON L 0 S 0 orders 0
-00:45:02 [range] GOLD 00:30 c 3545.2 ema 3545.5 band 3537.3-3553.8 atr 4.1 regime off L 0 S 0 orders 0
-00:45:03 [range] GBPUSD 00:30 c 12732.0 ema 12733.1 band 12724.5-12741.6 atr 4.3 regime off L 0 S 0 orders 0
-00:45:03 [range] FTSE 00:30 c 10957.3 ema 10954.0 band 10949.4-10958.7 atr 2.3 regime ON L 0 S 0 orders 0
-00:50:00 bar 00:45 o 27759.5 h 27764.4 l 27754.5 c 27758.8 ticks 1606 delta -22
-00:55:00 bar 00:50 o 27758.7 h 27785.8 l 27758.5 c 27784.2 ticks 1834 delta +24
-01:00:00 [range] NQ 00:45 c 27788.9 ema 27747.9 band 27696.8-27799.1 atr 25.6 regime ON L 0 S 0 orders 0
-01:00:01 [emac] NQ hour 30 Dec 00:00 close 27788.9 atr 65.6 signal +0
-01:00:01 bar 00:55 o 27784.5 h 27793.7 l 27783.8 c 27788.9 ticks 1910 delta -64
-01:00:01 [emac] WALLST hour 30 Dec 00:00 close 50474.3 atr 71.6 signal +0
-01:00:01 [range] GOLD 00:45 c 3548.7 ema 3545.8 band 3537.0-3554.6 atr 4.4 regime off L 0 S 0 orders 0
-01:00:02 [range] USDJPY 00:45 c 16269.5 ema 16273.5 band 16266.0-16281.0 atr 3.7 regime ON L 0 S 0 orders 0
-01:00:03 [range] GBPUSD 00:45 c 12733.6 ema 12733.1 band 12724.1-12742.1 atr 4.5 regime off L 0 S 0 orders 0
-01:00:03 [emac] DAX hour 30 Dec 00:00 close 26516.0 atr 33.3 signal +0
-01:00:04 [range] US500 00:45 c 7395.4 ema 7390.6 band 7384.1-7397.2 atr 3.3 regime ON L 0 S 0 orders 0
-01:00:04 [emac] US500 hour 30 Dec 00:00 close 7395.4 atr 10.0 signal +0
-01:00:04 [range] FTSE 00:45 c 10960.7 ema 10954.7 band 10949.7-10959.6 atr 2.5 regime ON L 0 S 0 orders 0
-01:05:00 bar 01:00 o 27789.0 h 27789.5 l 27751.0 c 27753.9 ticks 2784 delta -40
-01:10:00 bar 01:05 o 27753.8 h 27772.2 l 27743.4 c 27766.4 ticks 2688 delta +58
-01:15:00 [range] NQ 01:00 c 27775.8 ema 27750.6 band 27695.6-27805.6 atr 27.5 regime ON L 0 S 0 orders 0
-01:15:01 bar 01:10 o 27766.7 h 27785.5 l 27765.5 c 27775.8 ticks 2405 delta -5
-01:15:01 [range] GBPUSD 01:00 c 12728.6 ema 12732.7 band 12723.0-12742.4 atr 4.8 regime off L 0 S 0 orders 0
-01:15:02 [range] GOLD 01:00 c 3538.0 ema 3545.1 band 3534.5-3555.6 atr 5.3 regime off L 0 S 0 orders 0
-01:15:03 [range] USDJPY 01:00 c 16267.4 ema 16272.9 band 16264.6-16281.2 atr 4.1 regime ON L 0 S 0 orders 0
-01:15:04 [range] US500 01:00 c 7395.0 ema 7391.0 band 7383.8-7398.3 atr 3.6 regime ON L 0 S 0 orders 0
-01:15:05 [range] FTSE 01:00 c 10946.2 ema 10953.9 band 10946.3-10961.5 atr 3.8 regime ON L 0 S 0 orders 0
-01:20:00 bar 01:15 o 27775.7 h 27783.0 l 27753.9 c 27757.0 ticks 2579 delta -137
-01:25:00 bar 01:20 o 27756.9 h 27766.7 l 27750.7 c 27758.7 ticks 2333 delta -11
-01:30:00 [range] NQ 01:15 c 27769.4 ema 27752.4 band 27694.1-27810.6 atr 29.1 regime ON L 0 S 0 orders 0
-01:30:00 bar 01:25 o 27758.5 h 27769.4 l 27751.3 c 27769.4 ticks 2259 delta -33
-01:30:01 [range] USDJPY 01:15 c 16272.1 ema 16272.8 band 16264.3-16281.4 atr 4.3 regime ON L 0 S 0 orders 0
-01:30:01 [range] GOLD 01:15 c 3539.2 ema 3544.5 band 3533.4-3555.6 atr 5.6 regime off L 0 S 0 orders 0
-01:30:02 [range] US500 01:15 c 7392.4 ema 7391.2 band 7383.3-7399.0 atr 3.9 regime ON L 0 S 0 orders 0
-01:30:02 [range] GBPUSD 01:15 c 12724.0 ema 12731.9 band 12721.0-12742.7 atr 5.4 regime off L 0 S 0 orders 0
-01:30:03 [range] FTSE 01:15 c 10950.8 ema 10953.6 band 10944.5-10962.6 atr 4.5 regime ON L 0 S 0 orders 0
-01:35:00 bar 01:30 o 27769.7 h 27812.3 l 27766.5 c 27811.7 ticks 2726 delta +10
-01:40:00 bar 01:35 o 27811.9 h 27819.4 l 27805.4 c 27809.2 ticks 2447 delta -139
-01:45:00 [range] NQ 01:30 c 27829.0 ema 27759.7 band 27692.9-27826.4 atr 33.4 regime ON L 0 S 0 orders 0
-01:45:00 bar 01:40 o 27809.0 h 27839.8 l 27809.0 c 27829.0 ticks 2599 delta -81
-01:45:01 [range] GOLD 01:30 c 3548.8 ema 3544.9 band 3532.1-3557.7 atr 6.4 regime off L 0 S 0 orders 0
-01:45:01 [range] US500 01:30 c 7400.6 ema 7392.1 band 7383.1-7401.0 atr 4.5 regime ON L 0 S 0 orders 0
-01:45:02 [range] FTSE 01:30 c 10957.5 ema 10954.0 band 10943.7-10964.2 atr 5.1 regime ON L 0 S 0 orders 0
-01:45:03 [range] GBPUSD 01:30 c 12724.5 ema 12731.2 band 12721.5-12740.8 atr 4.8 regime off L 0 S 0 orders 0
-01:45:04 [range] USDJPY 01:30 c 16273.5 ema 16272.9 band 16264.9-16280.9 atr 4.0 regime ON L 0 S 0 orders 0
-01:50:00 bar 01:45 o 27828.9 h 27857.0 l 27820.0 c 27843.8 ticks 2559 delta -53
-01:55:00 bar 01:50 o 27843.6 h 27846.9 l 27824.9 c 27840.1 ticks 2292 delta -30
-02:00:00 [range] GOLD 01:45 c 3551.3 ema 3545.5 band 3531.9-3559.2 atr 6.8 regime off L 0 S 0 orders 0
-02:00:01 [range] NQ 01:45 c 27813.2 ema 27764.8 band 27692.9-27836.7 atr 36.0 regime ON L 0 S 0 orders 0
-02:00:01 [emac] NQ hour 30 Dec 01:00 close 27813.2 atr 70.3 signal +0
-02:00:01 bar 01:55 o 27840.6 h 27841.3 l 27812.3 c 27813.2 ticks 2086 delta -106
-02:00:02 [range] USDJPY 01:45 c 16274.2 ema 16273.0 band 16265.0-16281.0 atr 4.0 regime ON L 0 S 0 orders 0
-02:00:02 [emac] WALLST hour 30 Dec 01:00 close 50501.3 atr 71.1 signal +0
-02:00:03 [range] GBPUSD 01:45 c 12726.1 ema 12730.7 band 12720.6-12740.7 atr 5.0 regime off L 0 S 0 orders 0
-02:00:03 [range] FTSE 01:45 c 10958.5 ema 10954.4 band 10943.2-10965.5 atr 5.6 regime ON L 0 S 0 orders 0
-02:00:04 [range] US500 01:45 c 7400.4 ema 7392.9 band 7383.4-7402.3 atr 4.7 regime ON L 0 S 0 orders 0
-02:00:04 [emac] US500 hour 30 Dec 01:00 close 7400.4 atr 10.5 signal +0
-02:00:04 [emac] DAX hour 30 Dec 01:00 close 26531.3 atr 34.1 signal +0
-02:05:00 bar 02:00 o 27812.9 h 27833.3 l 27803.1 c 27825.6 ticks 2512 delta -12
-02:10:00 bar 02:05 o 27825.3 h 27831.4 l 27799.2 c 27815.8 ticks 2426 delta -96
-02:15:00 [range] NQ 02:00 c 27811.7 ema 27769.2 band 27694.5-27844.0 atr 37.4 regime ON L 0 S 0 orders 0
-02:15:00 bar 02:10 o 27815.9 h 27820.2 l 27808.4 c 27811.7 ticks 2136 delta -64
-02:15:01 [range] GOLD 02:00 c 3549.4 ema 3545.9 band 3531.7-3560.1 atr 7.1 regime off L 0 S 0 orders 0
-02:15:01 [range] GBPUSD 02:00 c 12730.9 ema 12730.7 band 12720.7-12740.7 atr 5.0 regime off L 0 S 0 orders 0
-02:15:02 [range] USDJPY 02:00 c 16271.4 ema 16272.9 band 16264.1-16281.6 atr 4.4 regime ON L 0 S 0 orders 0
-02:15:06 [range] FTSE 02:00 c 10958.5 ema 10954.8 band 10943.3-10966.3 atr 5.8 regime ON L 0 S 0 orders 0
-02:15:07 [range] US500 02:00 c 7401.0 ema 7393.6 band 7383.8-7403.4 atr 4.9 regime ON L 0 S 0 orders 0
-02:20:00 bar 02:15 o 27811.4 h 27818.8 l 27804.2 c 27811.2 ticks 2034 delta -62
-02:25:00 bar 02:20 o 27811.3 h 27832.4 l 27809.9 c 27829.3 ticks 2002 delta +24
-02:30:00 [range] GOLD 02:15 c 3553.2 ema 3546.6 band 3532.0-3561.2 atr 7.3 regime off L 0 S 0 orders 0
-02:30:00 [range] NQ 02:15 c 27829.6 ema 27775.0 band 27697.9-27852.1 atr 38.6 regime ON L 0 S 0 orders 0
-02:30:01 bar 02:25 o 27829.4 h 27837.8 l 27826.7 c 27829.6 ticks 2098 delta -76
-02:30:01 [range] GBPUSD 02:15 c 12730.8 ema 12730.7 band 12720.9-12740.5 atr 4.9 regime off L 0 S 0 orders 0
-02:30:02 [range] USDJPY 02:15 c 16273.5 ema 16272.9 band 16263.8-16282.1 atr 4.6 regime ON L 0 S 0 orders 0
-02:30:02 [range] US500 02:15 c 7403.2 ema 7394.5 band 7384.3-7404.7 atr 5.1 regime ON L 0 S 0 orders 0
-02:30:03 [range] FTSE 02:15 c 10965.0 ema 10955.7 band 10943.1-10968.4 atr 6.3 regime ON L 0 S 0 orders 0
-02:33:59 [range] working orders cancelled; positions left to IG's limit (mid) and stop (break) until the next job
-02:33:59 done; ticks 210755 bars 368
+02:38:41 delta-share threshold 0.0500 (percentile-matched on 63763 IG bars); registered 0.05
+02:38:42 ig_hist fetch IX.D.NASDAQ.CASH.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
+02:38:42 IX.D.NASDAQ.CASH.IP: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
+02:38:43 history 300 bars to 2026-12-30 02:25:00+00:00
+02:38:43 INPUT CHECK primary: ok - 300 5-min bars, 1 complete weekdays, last 2026-12-30 02:25:00+00:00
+02:38:43 stream user Z6FARW endpoint https://demo-apd.marketdatasystems.com
+02:38:43 streaming IX.D.NASDAQ.CASH.IP
+02:38:43 ls status: CONNECTING
+02:38:43 ls status: CONNECTED:WS-STREAMING
+02:38:44 MARKET IX.D.NASDAQ.CASH.IP subscription error 21 Invalid group
+02:38:44 CHART IX.D.NASDAQ.CASH.IP subscribed
+02:38:44 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27808', 'OFR': '27810.2'}
+02:38:44 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27807.8', 'OFR': '27810'}
+02:38:44 CHART IX.D.NASDAQ.CASH.IP update: {'BID': '27807.7', 'OFR': '27809.9'}
+02:38:44 stream subscribed on CHART via Z6FARW
+02:38:44 trading session on Z6FARW
+02:38:44 DEMO account Z6FARW, IX.D.NASDAQ.CASH.IP US Tech 100 min size 0.01 GBP/pt, status TRADEABLE
+02:38:46 [range] NQ: using the runner's own 300 IG bars
+02:38:46 [range] NQ: cache 78235 bars offset -26.5 to IG level, REST 300 bars to 2026-12-30 02:25:00+00:00
+02:38:46 [range] NQ: filled 1095 missing 5-min bars from own logged IG bars
+02:38:46 [range] INPUT CHECK NQ: ok - 79630 5-min bars, 310 complete weekdays, last 2026-12-30 02:25:00+00:00
+02:38:46 [range] NQ: containment median 0.860 over 26081 15-min bars
+02:38:50 ig_hist fetch IX.D.DOW.DAILY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
+02:38:51 WALLST: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
+02:38:51 [range] WALLST: cache 46407 bars offset -9.1 to IG level, REST 300 bars to 2026-12-30 02:25:00+00:00
+02:38:51 [range] WALLST: filled 932 missing 5-min bars from own logged IG bars
+02:38:51 [range] INPUT CHECK WALLST: ok - 47637 5-min bars, 184 complete weekdays, last 2026-12-30 02:25:00+00:00
+02:38:51 [range] WALLST: containment median 0.860 over 15473 15-min bars
+02:38:55 ig_hist fetch IX.D.DAX.DAILY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
+02:38:55 DAX: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
+02:38:55 [range] DAX: cache 46479 bars offset +82.0 to IG level, REST 300 bars to 2026-12-30 02:25:00+00:00
+02:38:55 [range] DAX: filled 1091 missing 5-min bars from own logged IG bars
+02:38:55 [range] INPUT CHECK DAX: ok - 47868 5-min bars, 184 complete weekdays, last 2026-12-30 02:25:00+00:00
+02:38:55 [range] DAX: containment median 0.860 over 15502 15-min bars
+02:39:00 ig_hist fetch IX.D.SPTRD.DAILY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
+02:39:00 US500: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
+02:39:00 [range] US500: cache 77025 bars offset -9.3 to IG level, REST 300 bars to 2026-12-30 02:25:00+00:00
+02:39:00 [range] US500: filled 1054 missing 5-min bars from own logged IG bars
+02:39:00 [range] INPUT CHECK US500: ok - 78379 5-min bars, 297 complete weekdays, last 2026-12-30 02:25:00+00:00
+02:39:00 [range] US500: containment median 0.880 over 25685 15-min bars
+02:39:04 ig_hist fetch IX.D.FTSE.DAILY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
+02:39:04 FTSE: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
+02:39:04 [range] FTSE: cache 77331 bars offset -4.8 to IG level, REST 300 bars to 2026-12-30 02:25:00+00:00
+02:39:04 [range] FTSE: filled 862 missing 5-min bars from own logged IG bars
+02:39:04 [range] INPUT CHECK FTSE: ok - 78493 5-min bars, 297 complete weekdays, last 2026-12-30 02:25:00+00:00
+02:39:04 [range] FTSE: containment median 0.880 over 25809 15-min bars
+02:39:09 ig_hist fetch CS.D.GBPUSD.TODAY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
+02:39:09 GBPUSD: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
+02:39:09 [range] GBPUSD: cache 73364 bars offset -610.4 to IG level, REST 300 bars to 2026-12-30 02:25:00+00:00
+02:39:09 [range] GBPUSD: filled 4802 missing 5-min bars from own logged IG bars
+02:39:09 [range] INPUT CHECK GBPUSD: ok - 78441 5-min bars, 277 complete weekdays, last 2026-12-30 02:25:00+00:00
+02:39:09 [range] GBPUSD: containment median 0.900 over 24463 15-min bars
+02:39:13 ig_hist fetch CS.D.USCGC.TODAY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
+02:39:13 GOLD: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
+02:39:13 [range] GOLD: cache 36432 bars offset -517.4 to IG level, REST 300 bars to 2026-12-30 02:25:00+00:00
+02:39:13 [range] GOLD: filled 4552 missing 5-min bars from own logged IG bars
+02:39:13 [range] INPUT CHECK GOLD: ok - 41266 5-min bars, 155 complete weekdays, last 2026-12-30 02:25:00+00:00
+02:39:13 [range] GOLD: containment median 0.900 over 12144 15-min bars
+02:39:17 ig_hist fetch CS.D.USDJPY.TODAY.IP 5Min failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
+02:39:18 USDJPY: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 2000 bars + own logged bars
+02:39:18 [range] USDJPY: cache 73266 bars offset +499.8 to IG level, REST 300 bars to 2026-12-30 02:25:00+00:00
+02:39:18 [range] USDJPY: filled 4796 missing 5-min bars from own logged IG bars
+02:39:18 [range] INPUT CHECK USDJPY: ok - 78338 5-min bars, 277 complete weekdays, last 2026-12-30 02:25:00+00:00
+02:39:18 [range] USDJPY: containment median 0.900 over 24425 15-min bars
+02:39:18 [range] instruments: {'NQ': 'IX.D.NASDAQ.CASH.IP min 0.01 GBP/pt', 'WALLST': 'IX.D.DOW.DAILY.IP min 0.04 GBP/pt', 'DAX': 'IX.D.DAX.DAILY.IP min 0.04 GBP/pt', 'US500': 'IX.D.SPTRD.DAILY.IP min 0.04 GBP/pt', 'FTSE': 'IX.D.FTSE.DAILY.IP min 0.04 GBP/pt', 'GBPUSD': 'CS.D.GBPUSD.TODAY.IP min 0.03 GBP/pt', 'GOLD': 'CS.D.USCGC.TODAY.IP min 1.0 GBP/pt', 'USDJPY': 'CS.D.USDJPY.TODAY.IP min 0.04 GBP/pt'}
+02:39:18 streaming IX.D.DOW.DAILY.IP
+02:39:18 streaming IX.D.DAX.DAILY.IP
+02:39:18 streaming IX.D.SPTRD.DAILY.IP
+02:39:18 streaming IX.D.FTSE.DAILY.IP
+02:39:18 streaming CS.D.GBPUSD.TODAY.IP
+02:39:18 streaming CS.D.USCGC.TODAY.IP
+02:39:18 streaming CS.D.USDJPY.TODAY.IP
+02:39:18 [spike] markets: ['NQ', 'US500']
+02:39:18 [wvb] markets: ['NQ', 'USDJPY', 'US500', 'GOLD']
+02:39:18 [emac] markets: ['US500', 'WALLST', 'DAX', 'NQ']
+02:39:18 [noise] on NQ - decisions 10:00..15:30 NY every 30 min, flat at 16:00
+02:39:18 [overnight] on NQ - buy 15:55 NY above the 200-day on weeknights, sell at the next open
+02:39:18 [score] on NQ - 6000 own logged bars loaded to 2026-12-30 02:25:00+00:00 | trigger >= 60, cash hours, panel exit
+02:39:18 [coil] on NQ | stop 50, trail arms +47, trails 27.5 
+02:39:18 CHART IX.D.DOW.DAILY.IP subscribed
+02:39:18 MARKET IX.D.DOW.DAILY.IP subscription error 21 Invalid group
+02:39:18 MARKET IX.D.DAX.DAILY.IP subscription error 21 Invalid group
+02:39:18 MARKET IX.D.SPTRD.DAILY.IP subscription error 21 Invalid group
+02:39:18 MARKET IX.D.FTSE.DAILY.IP subscription error 21 Invalid group
+02:39:18 MARKET CS.D.GBPUSD.TODAY.IP subscription error 21 Invalid group
+02:39:18 CHART IX.D.DAX.DAILY.IP subscribed
+02:39:18 CHART IX.D.SPTRD.DAILY.IP subscribed
+02:39:18 CHART IX.D.FTSE.DAILY.IP subscribed
+02:39:18 CHART CS.D.GBPUSD.TODAY.IP subscribed
+02:39:18 MARKET CS.D.USCGC.TODAY.IP subscription error 21 Invalid group
+02:39:18 MARKET CS.D.USDJPY.TODAY.IP subscription error 21 Invalid group
+02:39:18 CHART CS.D.USDJPY.TODAY.IP subscribed
+02:39:18 CHART CS.D.USCGC.TODAY.IP subscribed
+02:39:18 ig_hist fetch IX.D.NASDAQ.CASH.IP 1h failed (error.public-api.exceeded-account-historical-data-allowance) - falling back to the library call (1-min bars)
+02:39:19 NQ_hourly: IG history refused (error.public-api.exceeded-account-historical-data-allowance) — using cache 869 bars + own logged bars
+02:39:19 NQ_hourly: history 869 bars, last 2026-12-24 18:00:00+00:00 (asked IG for 130, got 0)
+02:39:19 [flush] on NQ - R 2.54%, 130 hourly bars for the 24 h window
+02:39:19 book 13 rehearsal: book equity £453.67 (risk x0.5), news events loaded 24
+02:40:00 bar 02:35 o 27809.1 h 27812.9 l 27805.7 c 27812.7 ticks 489 delta +4
+02:45:00 [range] NQ 02:30 c 27811.1 ema 27778.4 band 27704.3-27852.5 atr 37.1 regime ON L 0 S 0 orders 0
+02:45:00 bar 02:40 o 27812.6 h 27824.1 l 27807.1 c 27811.1 ticks 2040 delta -52
+02:45:01 [range] GOLD 02:30 c 3549.4 ema 3546.9 band 3532.3-3561.4 atr 7.3 regime off L 0 S 0 orders 0
+02:45:02 [range] USDJPY 02:30 c 16274.2 ema 16273.0 band 16264.4-16281.7 atr 4.3 regime ON L 0 S 0 orders 0
+02:45:02 [range] US500 02:30 c 7399.7 ema 7395.0 band 7385.2-7404.9 atr 4.9 regime ON L 0 S 0 orders 0
+02:45:03 [range] GBPUSD 02:30 c 12730.5 ema 12730.7 band 12721.5-12739.8 atr 4.6 regime off L 0 S 0 orders 0
+02:45:13 [range] FTSE 02:30 c 10957.5 ema 10955.9 band 10942.8-10969.0 atr 6.6 regime ON L 0 S 0 orders 0
+02:50:00 bar 02:45 o 27811.4 h 27813.9 l 27793.3 c 27800.6 ticks 2176 delta -38
+02:55:00 bar 02:50 o 27800.5 h 27807.3 l 27783.5 c 27789.0 ticks 2133 delta -49
+03:00:00 [range] GOLD 02:45 c 3553.1 ema 3547.4 band 3532.5-3562.4 atr 7.5 regime off L 0 S 0 orders 0
+03:00:01 [range] NQ 02:45 c 27803.3 ema 27780.8 band 27708.0-27853.6 atr 36.4 regime ON L 0 S 0 orders 0
+03:00:01 [emac] NQ hour 30 Dec 02:00 close 27803.3 atr 69.7 signal +0
+03:00:01 bar 02:55 o 27789.1 h 27808.4 l 27787.6 c 27803.3 ticks 1987 delta +57
+03:00:01 [emac] WALLST hour 30 Dec 02:00 close 50472.3 atr 69.9 signal +0
+03:00:02 [range] GBPUSD 02:45 c 12732.5 ema 12730.9 band 12721.6-12740.1 atr 4.6 regime off L 0 S 0 orders 0
+03:00:02 [range] US500 02:45 c 7397.7 ema 7395.3 band 7385.5-7405.1 atr 4.9 regime ON L 0 S 0 orders 0
+03:00:03 [emac] US500 hour 30 Dec 02:00 close 7397.7 atr 10.4 signal +0
+03:00:03 [range] USDJPY 02:45 c 16275.7 ema 16273.3 band 16264.5-16282.1 atr 4.4 regime ON L 0 S 0 orders 0
+03:00:09 [emac] DAX hour 30 Dec 02:00 close 26526.3 atr 33.0 signal +0
+03:00:10 [range] FTSE 02:45 c 10959.0 ema 10956.2 band 10943.0-10969.4 atr 6.6 regime ON L 0 S 0 orders 0
+03:05:00 bar 03:00 o 27803.4 h 27810.3 l 27795.3 c 27804.1 ticks 2164 delta -26
+03:10:00 bar 03:05 o 27804.3 h 27821.4 l 27804.3 c 27820.5 ticks 2050 delta -12
+03:15:03 [range] US500 03:00 c 7400.5 ema 7395.8 band 7385.8-7405.8 atr 5.0 regime ON L 0 S 0 orders 0
+03:15:03 [range] GOLD 03:00 c 3551.2 ema 3547.8 band 3532.8-3562.8 atr 7.5 regime off L 0 S 0 orders 0
+03:15:04 [range] NQ 03:00 c 27823.6 ema 27784.9 band 27709.6-27860.2 atr 37.7 regime ON L 0 S 0 orders 0
+03:15:04 bar 03:10 o 27820.6 h 27834.3 l 27818.1 c 27823.6 ticks 2132 delta -26
+03:15:05 [range] USDJPY 03:00 c 16277.5 ema 16273.7 band 16265.0-16282.4 atr 4.4 regime ON L 0 S 0 orders 0
+03:15:06 [range] GBPUSD 03:00 c 12724.6 ema 12730.3 band 12720.1-12740.4 atr 5.1 regime off L 0 S 0 orders 0
+03:15:07 [range] FTSE 03:00 c 10960.2 ema 10956.6 band 10943.2-10970.0 atr 6.7 regime ON L 0 S 0 orders 0
+03:20:00 bar 03:15 o 27823.3 h 27826.3 l 27813.3 c 27821.3 ticks 1934 delta -104
+03:25:00 bar 03:20 o 27821.1 h 27824.0 l 27815.1 c 27816.8 ticks 1705 delta -33
+03:30:02 [range] NQ 03:15 c 27804.5 ema 27786.7 band 27710.7-27862.8 atr 38.0 regime ON L 0 S 0 orders 0
+03:30:02 bar 03:25 o 27816.9 h 27819.0 l 27796.6 c 27804.5 ticks 1979 delta -31
+03:30:03 [range] GOLD 03:15 c 3549.7 ema 3548.0 band 3532.9-3563.0 atr 7.5 regime off L 0 S 0 orders 0
+03:30:04 [range] US500 03:15 c 7398.6 ema 7396.1 band 7386.2-7405.9 atr 4.9 regime ON L 0 S 0 orders 0
+03:30:04 [range] GBPUSD 03:15 c 12723.9 ema 12729.7 band 12719.3-12740.0 atr 5.2 regime off L 0 S 0 orders 0
+03:30:07 [range] FTSE 03:15 c 10960.8 ema 10957.0 band 10943.6-10970.4 atr 6.7 regime ON L 0 S 0 orders 0
+03:30:08 [range] USDJPY 03:15 c 16277.5 ema 16274.1 band 16265.6-16282.6 atr 4.3 regime ON L 0 S 0 orders 0
+03:35:00 bar 03:30 o 27804.4 h 27817.9 l 27799.9 c 27808.4 ticks 2216 delta -64
+03:40:00 bar 03:35 o 27808.3 h 27814.8 l 27804.7 c 27809.0 ticks 1732 delta +20
+03:45:00 [range] NQ 03:30 c 27803.8 ema 27788.4 band 27714.9-27861.8 atr 36.7 regime ON L 0 S 0 orders 0
+03:45:01 bar 03:40 o 27809.3 h 27812.2 l 27800.5 c 27803.8 ticks 1540 delta -28
+03:45:01 [range] GOLD 03:30 c 3550.0 ema 3548.2 band 3533.0-3563.3 atr 7.6 regime off L 0 S 0 orders 0
+03:45:02 [range] USDJPY 03:30 c 16277.5 ema 16274.4 band 16266.2-16282.6 atr 4.1 regime ON L 0 S 0 orders 0
+03:45:03 [range] FTSE 03:30 c 10962.5 ema 10957.5 band 10944.0-10971.0 atr 6.7 regime ON L 0 S 0 orders 0
+03:45:03 [range] US500 03:30 c 7399.5 ema 7396.4 band 7386.7-7406.0 atr 4.8 regime ON L 0 S 0 orders 0
+03:45:05 [range] GBPUSD 03:30 c 12725.2 ema 12729.2 band 12718.8-12739.6 atr 5.2 regime off L 0 S 0 orders 0
+03:50:00 bar 03:45 o 27803.7 h 27805.7 l 27796.2 c 27796.9 ticks 1556 delta -30
+03:55:00 bar 03:50 o 27797.3 h 27798.0 l 27787.9 c 27789.5 ticks 1874 delta -40
+04:00:01 [range] GOLD 03:45 c 3550.0 ema 3548.3 band 3533.5-3563.1 atr 7.4 regime off L 0 S 0 orders 0
+04:00:01 [range] NQ 03:45 c 27777.2 ema 27787.3 band 27713.1-27861.6 atr 37.1 regime ON L 0 S 0 orders 0
+04:00:02 [emac] NQ hour 30 Dec 03:00 close 27777.2 atr 70.3 signal +0
+04:00:02 bar 03:55 o 27789.4 h 27790.9 l 27772.8 c 27777.2 ticks 1819 delta -49
+04:00:02 [emac] WALLST hour 30 Dec 03:00 close 50491.2 atr 68.8 signal +0
+04:00:02 [range] USDJPY 03:45 c 16275.6 ema 16274.5 band 16266.3-16282.7 atr 4.1 regime ON L 0 S 0 orders 0
+04:00:03 [range] GBPUSD 03:45 c 12724.5 ema 12728.8 band 12718.6-12738.9 atr 5.1 regime off L 0 S 0 orders 0
+04:00:03 [range] US500 03:45 c 7395.6 ema 7396.3 band 7386.4-7406.2 atr 5.0 regime ON L 0 S 0 orders 0
+04:00:04 [emac] US500 hour 30 Dec 03:00 close 7395.6 atr 10.5 signal +0
+04:00:04 [emac] DAX hour 30 Dec 03:00 close 26529.2 atr 31.8 signal +0
+04:00:04 [range] FTSE 03:45 c 10962.0 ema 10957.9 band 10944.7-10971.1 atr 6.6 regime ON L 0 S 0 orders 0
+04:05:00 bar 04:00 o 27777.0 h 27781.4 l 27767.5 c 27768.9 ticks 1913 delta -55
+04:10:00 bar 04:05 o 27768.8 h 27786.3 l 27768.6 c 27785.5 ticks 1690 delta +12
+04:15:00 [range] NQ 04:00 c 27792.9 ema 27787.8 band 27715.8-27859.9 atr 36.0 regime ON L 0 S 0 orders 0
+04:15:00 bar 04:10 o 27785.4 h 27794.5 l 27780.4 c 27792.9 ticks 1590 delta +6
+04:15:01 [range] GOLD 04:00 c 3548.0 ema 3548.3 band 3533.7-3562.9 atr 7.3 regime off L 0 S 0 orders 0
+04:15:02 [range] USDJPY 04:00 c 16271.1 ema 16274.2 band 16265.9-16282.5 atr 4.1 regime ON L 0 S 0 orders 0
+04:15:02 [range] FTSE 04:00 c 10961.5 ema 10958.3 band 10945.2-10971.3 atr 6.5 regime ON L 0 S 0 orders 0
+04:15:03 [range] GBPUSD 04:00 c 12725.6 ema 12728.5 band 12718.4-12738.6 atr 5.0 regime off L 0 S 0 orders 0
+04:15:07 [range] US500 04:00 c 7396.9 ema 7396.4 band 7386.8-7405.9 atr 4.8 regime ON L 0 S 0 orders 0
+04:20:00 bar 04:15 o 27792.8 h 27796.4 l 27781.0 c 27782.0 ticks 1651 delta -63
+04:25:00 bar 04:20 o 27782.3 h 27801.3 l 27781.8 c 27798.5 ticks 1588 delta -18
+04:30:00 [range] NQ 04:15 c 27790.5 ema 27788.1 band 27718.8-27857.4 atr 34.7 regime ON L 0 S 0 orders 0
+04:30:00 bar 04:25 o 27798.3 h 27798.6 l 27788.9 c 27790.5 ticks 1287 delta -21
+04:30:01 [range] GOLD 04:15 c 3549.0 ema 3548.4 band 3534.3-3562.4 atr 7.0 regime off L 0 S 0 orders 0
+04:30:01 [range] US500 04:15 c 7397.0 ema 7396.4 band 7387.2-7405.6 atr 4.6 regime ON L 0 S 0 orders 0
+04:30:02 [range] USDJPY 04:15 c 16266.9 ema 16273.5 band 16264.6-16282.3 atr 4.4 regime ON L 0 S 0 orders 0
+04:30:03 [range] GBPUSD 04:15 c 12726.1 ema 12728.3 band 12718.4-12738.2 atr 4.9 regime off L 0 S 0 orders 0
+04:30:03 [range] FTSE 04:15 c 10965.0 ema 10958.9 band 10945.9-10971.9 atr 6.5 regime ON L 0 S 0 orders 0
+04:35:00 bar 04:30 o 27791.1 h 27797.5 l 27783.8 c 27784.4 ticks 1386 delta -48
+04:40:00 bar 04:35 o 27784.3 h 27790.0 l 27783.8 c 27785.3 ticks 1229 delta -35
+04:45:00 [range] GOLD 04:30 c 3549.7 ema 3548.5 band 3536.6-3560.4 atr 5.9 regime off L 0 S 0 orders 0
+04:45:01 [range] USDJPY 04:30 c 16253.9 ema 16271.6 band 16260.9-16282.3 atr 5.3 regime ON L 0 S 0 orders 0
+04:45:01 [range] NQ 04:30 c 27778.2 ema 27787.2 band 27720.8-27853.5 atr 33.2 regime ON L 0 S 0 orders 0
+04:45:02 bar 04:40 o 27785.4 h 27785.7 l 27772.3 c 27778.2 ticks 1546 delta -82
+04:45:02 [range] US500 04:30 c 7396.0 ema 7396.4 band 7387.7-7405.1 atr 4.3 regime ON L 0 S 0 orders 0
+04:45:03 [range] GBPUSD 04:30 c 12729.9 ema 12728.4 band 12718.7-12738.1 atr 4.8 regime off L 0 S 0 orders 0
+04:45:03 [range] FTSE 04:30 c 10962.5 ema 10959.2 band 10948.4-10970.1 atr 5.4 regime ON L 0 S 0 orders 0
+04:50:00 bar 04:45 o 27777.8 h 27787.9 l 27771.7 c 27786.0 ticks 1710 delta -24
+04:55:00 bar 04:50 o 27786.2 h 27800.3 l 27784.4 c 27792.5 ticks 1723 delta -23
+05:00:00 [range] NQ 04:45 c 27791.9 ema 27787.6 band 27721.8-27853.4 atr 32.9 regime ON L 0 S 0 orders 0
+05:00:01 [emac] NQ hour 30 Dec 04:00 close 27791.9 atr 63.8 signal +0
+05:00:01 bar 04:55 o 27792.4 h 27795.2 l 27785.3 c 27791.9 ticks 1521 delta -13
+05:00:01 [range] US500 04:45 c 7397.9 ema 7396.5 band 7388.1-7405.0 atr 4.2 regime ON L 0 S 0 orders 0
+05:00:01 [emac] US500 hour 30 Dec 04:00 close 7397.9 atr 9.9 signal +0
+05:00:02 [range] USDJPY 04:45 c 16235.7 ema 16268.2 band 16250.9-16285.5 atr 8.7 regime ON L 0 S 0 orders 0
+05:00:03 [range] GOLD 04:45 c 3555.7 ema 3549.2 band 3537.5-3560.9 atr 5.9 regime off L 0 S 0 orders 0
+05:00:03 [emac] WALLST hour 30 Dec 04:00 close 50504.7 atr 57.8 signal +0
+05:00:03 [range] GBPUSD 04:45 c 12729.8 ema 12728.5 band 12719.4-12737.7 atr 4.6 regime off L 0 S 0 orders 0
+05:00:04 [range] FTSE 04:45 c 10966.0 ema 10959.9 band 10949.6-10970.1 atr 5.1 regime ON L 0 S 0 orders 0
+05:00:04 [emac] DAX hour 30 Dec 04:00 close 26535.3 atr 27.3 signal +0
+05:05:00 [coil] refused, 5x exposure cap
+05:05:00 bar 05:00 o 27792.0 h 27829.5 l 27791.2 c 27827.3 ticks 2278 delta +12
+05:10:00 bar 05:05 o 27827.2 h 27849.2 l 27827.2 c 27846.4 ticks 2335 delta -45
+05:15:00 [range] GOLD 05:00 c 3564.3 ema 3550.6 band 3539.6-3561.7 atr 5.5 regime off L 0 S 0 orders 0
+05:15:01 [range] USDJPY 05:00 c 16247.0 ema 16266.2 band 16247.3-16285.1 atr 9.4 regime ON L 0 S 0 orders 0
+05:15:01 [range] NQ 05:00 c 27875.7 ema 27796.0 band 27728.3-27863.7 atr 33.9 regime ON L 0 S 0 orders 0
+05:15:02 bar 05:10 o 27846.2 h 27877.8 l 27843.0 c 27875.7 ticks 2171 delta -111
+05:15:02 [range] US500 05:00 c 7407.0 ema 7397.5 band 7389.1-7406.0 atr 4.2 regime ON L 0 S 0 orders 0
+05:15:03 [range] FTSE 05:00 c 10965.0 ema 10960.4 band 10950.9-10969.8 atr 4.7 regime ON L 0 S 0 orders 0
+05:15:03 [range] GBPUSD 05:00 c 12730.8 ema 12728.7 band 12719.6-12737.8 atr 4.5 regime off L 0 S 0 orders 0
+05:20:00 bar 05:15 o 27875.5 h 27883.3 l 27865.2 c 27873.2 ticks 2473 delta -113
+05:25:00 bar 05:20 o 27873.0 h 27887.0 l 27859.2 c 27862.5 ticks 2323 delta -137
+05:30:00 [range] NQ 05:15 c 27886.3 ema 27804.6 band 27739.3-27869.9 atr 32.7 regime ON L 0 S 0 orders 0
+05:30:01 bar 05:25 o 27862.8 h 27887.3 l 27862.2 c 27886.3 ticks 2332 delta -14
+05:30:01 [range] GOLD 05:15 c 3561.0 ema 3551.6 band 3540.8-3562.4 atr 5.4 regime off L 0 S 0 orders 0
+05:30:02 [range] FTSE 05:15 c 10965.8 ema 10960.9 band 10952.0-10969.8 atr 4.4 regime ON L 0 S 0 orders 0
+05:30:03 [range] US500 05:15 c 7406.5 ema 7398.4 band 7389.9-7406.8 atr 4.2 regime ON L 0 S 0 orders 0
+05:30:03 [range] GBPUSD 05:15 c 12728.1 ema 12728.7 band 12719.8-12737.6 atr 4.5 regime off L 0 S 0 orders 0
+05:30:04 [range] USDJPY 05:15 c 16248.7 ema 16264.5 band 16245.3-16283.8 atr 9.6 regime ON L 0 S 0 orders 0
+05:35:00 bar 05:30 o 27886.4 h 27905.3 l 27885.8 c 27892.1 ticks 2493 delta -135
+05:40:00 bar 05:35 o 27891.8 h 27895.6 l 27868.6 c 27869.1 ticks 2137 delta -79
+05:45:00 [range] USDJPY 05:30 c 16251.2 ema 16263.2 band 16243.8-16282.7 atr 9.7 regime ON L 0 S 0 orders 0
+05:45:01 [range] GOLD 05:30 c 3565.3 ema 3552.9 band 3541.9-3563.9 atr 5.5 regime off L 0 S 0 orders 0
+05:45:01 [range] NQ 05:30 c 27878.0 ema 27811.6 band 27745.0-27878.2 atr 33.3 regime ON L 0 S 0 orders 0
+05:45:01 bar 05:40 o 27868.9 h 27879.8 l 27862.3 c 27878.0 ticks 1973 delta +19
+05:45:02 [range] US500 05:30 c 7407.3 ema 7399.2 band 7390.9-7407.6 atr 4.2 regime ON L 0 S 0 orders 0
+05:45:02 [range] GBPUSD 05:30 c 12731.1 ema 12728.9 band 12720.3-12737.6 atr 4.3 regime off L 0 S 0 orders 0
+05:45:06 [range] FTSE 05:30 c 10965.8 ema 10961.4 band 10952.6-10970.1 atr 4.4 regime ON L 0 S 0 orders 0
+05:50:00 bar 05:45 o 27878.3 h 27888.8 l 27872.4 c 27884.5 ticks 1912 delta -80
+05:55:00 bar 05:50 o 27884.4 h 27890.9 l 27877.5 c 27890.4 ticks 1765 delta -59
+06:00:00 [range] GOLD 05:45 c 3566.7 ema 3554.2 band 3543.2-3565.3 atr 5.5 regime off L 0 S 0 orders 0
+06:00:01 [range] NQ 05:45 c 27888.3 ema 27818.9 band 27753.7-27884.1 atr 32.6 regime off L 0 S 0 orders 0
+06:00:01 [emac] NQ hour 30 Dec 05:00 close 27888.3 atr 65.8 signal +0
+06:00:01 bar 05:55 o 27890.3 h 27896.0 l 27887.1 c 27888.3 ticks 1613 delta -67
+06:00:02 [range] US500 05:45 c 7408.2 ema 7400.1 band 7391.9-7408.3 atr 4.1 regime ON L 0 S 0 orders 0
+06:00:02 [emac] US500 hour 30 Dec 05:00 close 7408.2 atr 9.2 signal +0
+06:00:03 [range] FTSE 05:45 c 10965.2 ema 10961.7 band 10953.7-10969.7 atr 4.0 regime ON L 0 S 0 orders 0
+06:00:03 [emac] WALLST hour 30 Dec 05:00 close 50513.7 atr 48.1 signal +0
+06:00:03 [range] GBPUSD 05:45 c 12731.1 ema 12729.1 band 12720.6-12737.7 atr 4.3 regime off L 0 S 0 orders 0
+06:00:04 [range] USDJPY 05:45 c 16256.1 ema 16262.6 band 16242.8-16282.3 atr 9.9 regime ON L 0 S 0 orders 0
+06:00:04 [emac] DAX hour 30 Dec 05:00 close 26535.8 atr 24.5 signal +0
+06:05:00 bar 06:00 o 27887.9 h 27890.6 l 27872.0 c 27882.3 ticks 1796 delta +2
+06:10:00 bar 06:05 o 27882.1 h 27890.6 l 27878.0 c 27890.6 ticks 1640 delta +2
+06:15:00 [range] USDJPY 06:00 c 16254.1 ema 16261.8 band 16241.4-16282.1 atr 10.2 regime ON L 0 S 0 orders 0
+06:15:01 [range] GOLD 06:00 c 3569.3 ema 3555.7 band 3544.4-3566.9 atr 5.6 regime off L 0 S 0 orders 0
+06:15:01 [range] GBPUSD 06:00 c 12725.9 ema 12728.8 band 12719.8-12737.9 atr 4.5 regime off L 0 S 0 orders 0
+06:15:02 [range] NQ 06:00 c 27884.3 ema 27825.1 band 27760.2-27890.0 atr 32.5 regime off L 0 S 0 orders 0
+06:15:02 bar 06:10 o 27891.1 h 27893.9 l 27883.1 c 27884.3 ticks 1695 delta -27
+06:15:03 [range] US500 06:00 c 7408.3 ema 7400.9 band 7392.8-7409.0 atr 4.0 regime ON L 0 S 0 orders 0
+06:15:03 [range] FTSE 06:00 c 10968.1 ema 10962.3 band 10954.5-10970.2 atr 3.9 regime ON L 0 S 0 orders 0
+06:20:00 bar 06:15 o 27884.8 h 27892.8 l 27878.9 c 27889.3 ticks 1575 delta +13
+06:25:00 bar 06:20 o 27889.8 h 27900.4 l 27889.5 c 27890.5 ticks 1576 delta -54
+06:30:00 [range] GOLD 06:15 c 3571.6 ema 3557.2 band 3546.3-3568.1 atr 5.5 regime off L 0 S 0 orders 0
+06:30:01 [range] USDJPY 06:15 c 16247.9 ema 16260.4 band 16239.0-16281.9 atr 10.7 regime ON L 0 S 0 orders 0
+06:30:01 [range] NQ 06:15 c 27887.7 ema 27831.1 band 27767.5-27894.7 atr 31.8 regime off L 0 S 0 orders 0
+06:30:02 bar 06:25 o 27890.4 h 27891.1 l 27885.4 c 27887.7 ticks 1730 delta -82
+06:30:02 [range] FTSE 06:15 c 10964.5 ema 10962.5 band 10954.3-10970.8 atr 4.1 regime ON L 0 S 0 orders 0
+06:30:03 [range] GBPUSD 06:15 c 12731.0 ema 12729.0 band 12719.7-12738.4 atr 4.7 regime off L 0 S 0 orders 0
+06:30:04 [range] US500 06:15 c 7408.1 ema 7401.6 band 7393.7-7409.4 atr 3.9 regime ON L 0 S 0 orders 0
+06:35:00 bar 06:30 o 27887.5 h 27892.3 l 27872.3 c 27872.3 ticks 1769 delta -89
+06:40:00 bar 06:35 o 27872.2 h 27878.5 l 27867.2 c 27871.4 ticks 1596 delta -40
+06:45:00 [range] NQ 06:30 c 27867.2 ema 27834.5 band 27772.3-27896.8 atr 31.1 regime off L 0 S 0 orders 0
+06:45:00 bar 06:40 o 27871.7 h 27872.9 l 27862.9 c 27867.2 ticks 1367 delta -45
+06:45:01 [range] GOLD 06:30 c 3567.4 ema 3558.1 band 3547.4-3568.9 atr 5.4 regime off L 0 S 0 orders 0
+06:45:01 [range] FTSE 06:30 c 10964.1 ema 10962.7 band 10954.0-10971.4 atr 4.3 regime ON L 0 S 0 orders 0
+06:45:02 [range] US500 06:30 c 7406.0 ema 7402.0 band 7394.4-7409.6 atr 3.8 regime ON L 0 S 0 orders 0
+06:45:03 [range] USDJPY 06:30 c 16246.3 ema 16259.1 band 16237.0-16281.2 atr 11.0 regime ON L 0 S 0 orders 0
+06:45:05 [range] GBPUSD 06:30 c 12730.2 ema 12729.2 band 12720.3-12738.0 atr 4.4 regime off L 0 S 0 orders 0
+06:50:00 bar 06:45 o 27867.4 h 27870.7 l 27864.9 c 27868.2 ticks 1090 delta -4
+06:55:00 bar 06:50 o 27868.0 h 27871.2 l 27855.4 c 27855.7 ticks 1328 delta -46
+07:00:00 [range] NQ 06:45 c 27857.2 ema 27836.7 band 27775.9-27897.5 atr 30.4 regime off L 0 S 0 orders 0
+07:00:00 [emac] NQ hour 30 Dec 06:00 close 27857.2 atr 65.9 signal +0
+07:00:00 bar 06:55 o 27855.5 h 27867.7 l 27851.5 c 27857.2 ticks 1448 delta +38
+07:00:00 [emac] WALLST hour 30 Dec 06:00 close 50489.1 atr 47.6 signal +0
+07:00:00 [emac] DAX hour 30 Dec 06:00 close 26544.2 atr 22.3 signal +0
+07:00:01 [range] GOLD 06:45 c 3566.8 ema 3559.0 band 3548.5-3569.4 atr 5.2 regime off L 0 S 0 orders 0
+07:00:01 [range] USDJPY 06:45 c 16247.1 ema 16258.0 band 16235.3-16280.6 atr 11.3 regime ON L 0 S 0 orders 0
+07:00:02 [range] US500 06:45 c 7403.7 ema 7402.1 band 7394.6-7409.7 atr 3.8 regime ON L 0 S 0 orders 0
+07:00:02 [emac] US500 hour 30 Dec 06:00 close 7403.7 atr 9.2 signal +0
+07:00:03 [range] GBPUSD 06:45 c 12725.5 ema 12728.8 band 12719.4-12738.2 atr 4.7 regime off L 0 S 0 orders 0
+07:00:03 [range] FTSE 06:45 c 10967.1 ema 10963.1 band 10954.2-10972.0 atr 4.4 regime ON L 0 S 0 orders 0
+07:05:00 bar 07:00 o 27857.4 h 27860.1 l 27827.5 c 27831.8 ticks 1970 delta -74
+07:10:00 bar 07:05 o 27831.8 h 27839.0 l 27818.8 c 27831.3 ticks 1849 delta -11
+07:15:00 [range] USDJPY 07:00 c 16239.7 ema 16256.2 band 16232.6-16279.8 atr 11.8 regime ON L 0 S 0 orders 0
+07:15:01 [range] GBPUSD 07:00 c 12722.4 ema 12728.2 band 12718.3-12738.1 atr 4.9 regime off L 0 S 0 orders 0
+07:15:01 [range] GOLD 07:00 c 3565.2 ema 3559.6 band 3549.1-3570.1 atr 5.3 regime off L 0 S 0 orders 0
+07:15:02 [range] NQ 07:00 c 27836.9 ema 27836.7 band 27772.6-27900.9 atr 32.1 regime ON L 0 S 0 orders 0
+07:15:02 bar 07:10 o 27831.5 h 27849.0 l 27829.5 c 27836.9 ticks 1818 delta +38
+07:15:03 [range] FTSE 07:00 c 10968.6 ema 10963.6 band 10953.9-10973.4 atr 4.9 regime ON L 0 S 0 orders 0
+07:15:04 [range] US500 07:00 c 7399.9 ema 7401.9 band 7393.9-7410.0 atr 4.0 regime ON L 0 S 0 orders 0
+07:20:00 bar 07:15 o 27837.2 h 27847.4 l 27833.4 c 27834.2 ticks 1523 delta -81
+07:25:00 bar 07:20 o 27834.3 h 27848.7 l 27830.7 c 27848.4 ticks 1532 delta -22
+07:30:00 [range] GOLD 07:15 c 3561.4 ema 3559.7 band 3548.9-3570.6 atr 5.4 regime off L 0 S 0 orders 0
+07:30:01 [range] NQ 07:15 c 27846.2 ema 27837.6 band 27775.4-27899.9 atr 31.1 regime ON L 0 S 0 orders 0
+07:30:01 bar 07:25 o 27847.8 h 27850.2 l 27841.6 c 27846.2 ticks 1372 delta -38
+07:30:02 [range] GBPUSD 07:15 c 12724.0 ema 12727.8 band 12717.7-12737.9 atr 5.0 regime off L 0 S 0 orders 0
+07:30:02 [range] US500 07:15 c 7402.0 ema 7401.9 band 7394.1-7409.8 atr 3.9 regime ON L 0 S 0 orders 0
+07:30:03 [range] USDJPY 07:15 c 16244.5 ema 16255.1 band 16230.4-16279.8 atr 12.3 regime ON L 0 S 0 orders 0
+07:30:05 [range] FTSE 07:15 c 10975.7 ema 10964.8 band 10954.3-10975.3 atr 5.2 regime ON L 0 S 0 orders 0
+07:35:00 bar 07:30 o 27846.3 h 27848.6 l 27826.8 c 27826.8 ticks 1579 delta -65
+07:40:00 bar 07:35 o 27826.7 h 27838.1 l 27825.1 c 27828.2 ticks 1475 delta +35
+07:45:00 [range] FTSE 07:30 c 10977.2 ema 10966.0 band 10954.3-10977.7 atr 5.8 regime ON L 0 S 0 orders 0
+07:45:01 [range] NQ 07:30 c 27826.0 ema 27836.5 band 27774.7-27898.4 atr 30.9 regime ON L 0 S 0 orders 0
+07:45:01 bar 07:40 o 27828.2 h 27836.9 l 27824.3 c 27826.0 ticks 1375 delta -41
+07:45:01 [range] GOLD 07:30 c 3557.7 ema 3559.5 band 3548.5-3570.6 atr 5.5 regime off L 0 S 0 orders 0
+07:45:02 [range] GBPUSD 07:30 c 12716.8 ema 12726.7 band 12715.8-12737.6 atr 5.4 regime off L 0 S 0 orders 0
+07:45:02 [range] US500 07:30 c 7398.5 ema 7401.6 band 7393.6-7409.7 atr 4.0 regime ON L 0 S 0 orders 0
+07:45:03 [range] USDJPY 07:30 c 16245.4 ema 16254.2 band 16229.7-16278.6 atr 12.2 regime ON L 0 S 0 orders 0
+07:50:00 bar 07:45 o 27826.2 h 27834.6 l 27820.9 c 27830.3 ticks 1759 delta -37
+07:55:00 bar 07:50 o 27830.0 h 27834.2 l 27821.8 c 27827.1 ticks 1647 delta -35
+08:00:00 [emac] DAX hour 30 Dec 07:00 close 26565.0 atr 23.6 signal +0
+08:00:00 [range] NQ 07:45 c 27831.7 ema 27836.0 band 27775.1-27897.0 atr 30.5 regime ON L 0 S 0 orders 0
+08:00:00 [emac] NQ hour 30 Dec 07:00 close 27831.7 atr 64.2 signal +0
+08:00:00 bar 07:55 o 27826.8 h 27832.6 l 27824.1 c 27831.7 ticks 1645 delta +1
+08:00:01 [range] US500 07:45 c 7399.8 ema 7401.4 band 7393.3-7409.6 atr 4.1 regime ON L 0 S 0 orders 0
+08:00:01 [emac] US500 hour 30 Dec 07:00 close 7399.8 atr 9.1 signal +0
+08:00:01 [range] USDJPY 07:45 c 16246.2 ema 16253.4 band 16229.4-16277.4 atr 12.0 regime ON L 0 S 0 orders 0
+08:00:02 [range] FTSE 07:45 c 10977.0 ema 10967.0 band 10954.7-10979.3 atr 6.2 regime ON L 0 S 0 orders 0
+08:00:03 [range] GOLD 07:45 c 3562.8 ema 3559.8 band 3548.3-3571.4 atr 5.8 regime off L 0 S 0 orders 0
+08:00:03 [emac] WALLST hour 30 Dec 07:00 close 50476.1 atr 47.7 signal +0
+08:00:03 [range] GBPUSD 07:45 c 12720.5 ema 12726.1 band 12714.2-12738.1 atr 6.0 regime ON L 0 S 0 orders 0
+08:05:00 bar 08:00 o 27831.9 h 27833.4 l 27810.7 c 27812.2 ticks 2510 delta +20
+08:05:00 [wvb] GOLD 5x exposure cap — no bracket
+08:05:01 [wvb] USDJPY 5x exposure cap — no bracket
+08:10:00 bar 08:05 o 27812.2 h 27816.3 l 27791.0 c 27791.5 ticks 2175 delta -17
+08:15:00 [range] NQ 08:00 c 27805.8 ema 27833.2 band 27769.1-27897.2 atr 32.0 regime ON L 0 S 0 orders 0
+08:15:00 bar 08:10 o 27791.7 h 27812.3 l 27786.2 c 27805.8 ticks 2347 delta +25
+08:15:01 [range] USDJPY 08:00 c 16246.0 ema 16252.7 band 16230.6-16274.8 atr 11.1 regime ON L 0 S 0 orders 0
+08:15:01 [range] GBPUSD 08:00 c 12714.2 ema 12725.0 band 12711.7-12738.3 atr 6.7 regime ON L 0 S 0 orders 0
+08:15:02 [range] GOLD 08:00 c 3559.3 ema 3559.8 band 3547.3-3572.3 atr 6.3 regime off L 0 S 0 orders 0
+08:15:02 [range] US500 08:00 c 7396.5 ema 7401.0 band 7392.3-7409.7 atr 4.4 regime ON L 0 S 0 orders 0
+08:15:03 [range] FTSE 08:00 c 10979.6 ema 10968.2 band 10954.2-10982.2 atr 7.0 regime ON L 0 S 0 orders 0
+08:18:41 [range] working orders cancelled; positions left to IG's limit (mid) and stop (break) until the next job
+08:18:41 done; ticks 303665 bars 368
