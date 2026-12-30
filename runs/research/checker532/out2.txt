@@ -1,0 +1,319 @@
+===== 4a. GOLD: data and timing
+  data_commod/GOLD vs data_daily/GOLD: 6607 common days, closes differ by >0.1% on 1 days (same Yahoo GC=F series)
+  share of days with open=high=low=close (no real bar) by period: {2000: 0.35, 2005: 0.18, 2010: 0.05, 2015: 0.06, 2020: 0.0, 2025: 0.0}
+  share of days with volume < 100 by period: {2000: 0.69, 2005: 0.56, 2010: 0.43, 2015: 0.47, 2020: 0.02, 2025: 0.01}
+  corr futures close-close with GLD same day 0.888, with GLD next day -0.028, GLD previous day 0.110
+  regression futures_t = 0.90*GLD_t + 0.13*GLD_t-1 + -0.01*GLD_t+1  (a positive t-1 weight = the futures close is taken EARLIER in the day than GLD's 4pm close)
+     ('2004', '2012'): GLD_t 0.87, GLD_t-1 0.17, GLD_t+1 0.00
+     ('2013', '2019'): GLD_t 0.90, GLD_t-1 0.12, GLD_t+1 -0.03
+     ('2020', '2026'): GLD_t 0.94, GLD_t-1 0.08, GLD_t+1 -0.01
+  proposer list: n 42 (GLD era, Nov 2004 on)
+     futures day 0 close-close          mean +0.72% med +0.68 t +4.8 up 81%
+     GLD day 0 close-close              mean +0.61% med +0.61 t +4.1 up 86%
+     GLD day 0 overnight gap            mean +0.62% med +0.73 t +4.4 up 81%
+     GLD day 0 open-to-close            mean -0.00% med +0.08 t -0.0 up 52%
+     futures next day close-close       mean -0.47% med -0.16 t -2.5 up 36%
+     futures next day close-to-open     mean +0.05% med +0.01 t +0.7 up 52%
+     futures next day open-to-close     mean -0.52% med -0.23 t -3.0 up 31%
+     GLD next day close-close           mean -0.44% med -0.17 t -2.4 up 36%
+     GLD next day close-to-open         mean -0.29% med -0.29 t -2.0 up 36%
+     GLD next day open-to-close         mean -0.16% med -0.00 t -1.3 up 50%
+  my additions: n 53 (GLD era, Nov 2004 on)
+     futures day 0 close-close          mean +0.29% med +0.22 t +2.3 up 66%
+     GLD day 0 close-close              mean +0.24% med +0.17 t +1.9 up 64%
+     GLD day 0 overnight gap            mean +0.24% med +0.22 t +2.8 up 70%
+     GLD day 0 open-to-close            mean -0.01% med +0.01 t -0.1 up 51%
+     futures next day close-close       mean +0.14% med +0.14 t +1.0 up 55%
+     futures next day close-to-open     mean +0.08% med +0.03 t +1.2 up 55%
+     futures next day open-to-close     mean +0.06% med +0.00 t +0.4 up 43%
+     GLD next day close-close           mean +0.07% med -0.05 t +0.5 up 47%
+     GLD next day close-to-open         mean +0.03% med +0.03 t +0.4 up 53%
+     GLD next day open-to-close         mean +0.04% med -0.07 t +0.5 up 45%
+  combined: n 95 (GLD era, Nov 2004 on)
+     futures day 0 close-close          mean +0.45% med +0.32 t +4.6 up 72%
+     GLD day 0 close-close              mean +0.39% med +0.31 t +4.0 up 74%
+     GLD day 0 overnight gap            mean +0.41% med +0.41 t +5.2 up 75%
+     GLD day 0 open-to-close            mean -0.02% med +0.01 t -0.3 up 51%
+     futures next day close-close       mean -0.09% med -0.03 t -0.8 up 47%
+     futures next day close-to-open     mean +0.08% med +0.01 t +1.5 up 54%
+     futures next day open-to-close     mean -0.17% med -0.05 t -1.5 up 38%
+     GLD next day close-close           mean -0.13% med -0.09 t -1.1 up 44%
+     GLD next day close-to-open         mean -0.10% med -0.04 t -1.3 up 45%
+     GLD next day open-to-close         mean -0.03% med -0.01 t -0.4 up 48%
+  any gold day up 0.5% or more since 2000 (n 1959): next day mean +0.017%, up 50%; day up >=1% (n 1034): next +0.028%
+  proposer events: corr(day 0, next day) +0.26; events where gold ROSE on day 0 (n 38): next day -0.40; where it rose >=1% (n 18): -0.36
+  additions: day 0 rose (n 39): next day +0.12; rose >=1% (n 9): -0.11
+  proposer list, five biggest next-day falls: [('2008-08-08', -4.2), ('2026-03-02', -3.5), ('2024-04-19', -2.8), ('2025-05-07', -2.5), ('2003-03-20', -2.1)] | next-day mean without them: -0.26
+
+===== 4b. OIL: data
+  FRED WTI: 1119 business days with no price (10.5%; about 9 a year would be holidays = ~369)
+     proposer events whose 'on the day' move spans more than one business day in FRED WTI: 10 -> 1996-09-03:08-29->09-04(4bd), 1999-03-24:03-22->03-24(2bd), 2000-10-12:10-11->10-13(2bd), 2001-10-08:10-05->10-09(2bd), 2003-03-20:03-19->03-21(2bd), 2004-03-11:03-08->03-11(3bd), 2006-07-12:07-11->07-17(4bd), 2011-02-21:02-18->02-22(2bd), 2016-01-04:12-31->01-04(2bd), 2023-10-09:10-06->10-10(2bd)
+  FRED BRENT: 1173 business days with no price (11.4%; about 9 a year would be holidays = ~369)
+     proposer events whose 'on the day' move spans more than one business day in FRED BRENT: 5 -> 1998-08-20:08-18->08-27(7bd), 2001-09-11:09-10->09-13(3bd), 2001-10-08:10-02->10-10(6bd), 2011-02-21:02-18->02-22(2bd), 2016-01-04:12-31->01-04(2bd)
+  1991-01-17: FRED WTI 32.25 -> 21.48 (-33.4%), Brent 30.28 -> 21.10 (-30.3%). Genuine (crude collapsed when the air war went well), not a bad print - but one observation.
+  alt series start: {'WTI future': '2000-08-23', 'Brent future': '2007-07-30', 'USO': '2006-04-10', 'BNO': '2010-06-02'}
+  2020-04-20: FRED WTI negative print dropped by the proposer; WTI future file min: -37.63
+  -- proposer list
+     on the day, unannounced          | FRED WTI n49 mean +1.6 med +1.1 (ord +0.1/+0.1) t +2.7 | FRED Brent n48 mean +1.3 med +0.7 (ord +0.1/+0.0) t +2.4 | WTI future n42 mean +1.7 med +1.1 (ord +0.1/+0.1) t +2.6 | Brent future n36 mean +1.2 med +0.7 (ord +0.0/+0.1) t +1.8 | USO n38 mean +1.2 med +0.9 (ord +0.0/+0.1) t +2.2 | BNO n35 mean +1.4 med +0.9 (ord +0.0/+0.1) t +2.3
+     +60d, unannounced                | FRED WTI n49 mean -3.9 med -3.0 (ord +3.1/+1.9) t -2.2 | FRED Brent n48 mean -4.2 med -2.6 (ord +3.4/+1.6) t -2.0 | WTI future n42 mean -4.5 med -2.5 (ord +2.9/+2.4) t -2.1 | Brent future n36 mean -2.7 med -1.7 (ord +2.4/+1.1) t -1.4 | USO n38 mean -3.9 med -2.5 (ord +0.8/+1.4) t -1.1 | BNO n35 mean -0.5 med +0.0 (ord +3.1/+2.0) t -0.9
+     +60d, no supply risk             | FRED WTI n27 mean -6.9 med -10.0 (ord +3.1/+1.9) t -2.5 | FRED Brent n27 mean -7.1 med -9.3 (ord +3.4/+1.6) t -2.6 | WTI future n24 mean -9.4 med -9.8 (ord +2.9/+2.4) t -3.4 | Brent future n17 mean -6.6 med -3.0 (ord +2.4/+1.1) t -1.9 | USO n19 mean -11.2 med -12.4 (ord +0.8/+1.4) t -2.7 | BNO n16 mean -5.5 med -3.9 (ord +3.1/+2.0) t -1.8
+     +60d, unannounced & no supply    | FRED WTI n23 mean -8.7 med -10.0 (ord +3.1/+1.9) t -3.6 | FRED Brent n23 mean -8.4 med -9.4 (ord +3.4/+1.6) t -3.1 | WTI future n21 mean -9.0 med -13.6 (ord +2.9/+2.4) t -3.1 | Brent future n15 mean -5.2 med -3.0 (ord +2.4/+1.1) t -1.5 | USO n17 mean -10.7 med -12.4 (ord +0.8/+1.4) t -2.6 | BNO n14 mean -3.9 med -3.9 (ord +3.1/+2.0) t -1.4
+     +5d, war outbreaks               | FRED WTI n17 mean +5.1 med +1.8 (ord +0.2/+0.3) t +2.0 | FRED Brent n17 mean +3.5 med +0.9 (ord +0.3/+0.3) t +1.7 | WTI future n13 mean +3.9 med +0.3 (ord +0.2/+0.4) t +1.3 | Brent future n10 mean +4.6 med +1.0 (ord +0.2/+0.3) t +1.5 | USO n11 mean +2.8 med +0.7 (ord +0.0/+0.2) t +1.3 | BNO n9 mean +4.3 med +2.2 (ord +0.2/+0.4) t +1.7
+     on the day, announced            | FRED WTI n8 mean -6.9 med -1.5 (ord +0.1/+0.1) t -1.7 | FRED Brent n8 mean -5.6 med -1.5 (ord +0.1/+0.0) t -1.6 | WTI future n5 mean -0.9 med +0.0 (ord +0.1/+0.1) t -1.0 | Brent future n3 | USO n3 | BNO n3
+     day5->day60, unann & no supply   | FRED WTI n23 mean -8.4 med -9.9 (ord +2.9/+1.8) t -3.3 | FRED Brent n23 mean -7.9 med -6.4 (ord +3.1/+1.5) t -3.0 | WTI future n21 mean -8.2 med -10.5 (ord +2.7/+2.3) t -3.0 | Brent future n15 mean -6.0 med -6.0 (ord +2.2/+1.0) t -1.7 | USO n17 mean -10.8 med -12.6 (ord +0.7/+1.0) t -2.7 | BNO n14 mean -4.5 med -6.2 (ord +2.8/+1.8) t -1.5
+  -- additions
+     on the day, unannounced          | FRED WTI n70 mean +0.6 med +0.6 (ord +0.1/+0.1) t +1.6 | FRED Brent n68 mean +0.7 med +0.5 (ord +0.1/+0.0) t +2.2 | WTI future n55 mean +0.6 med +0.6 (ord +0.1/+0.1) t +2.0 | Brent future n48 mean +0.6 med +0.5 (ord +0.0/+0.1) t +1.9 | USO n50 mean +0.8 med +0.7 (ord +0.0/+0.1) t +2.6 | BNO n44 mean +0.5 med +0.5 (ord +0.0/+0.1) t +1.6
+     +60d, unannounced                | FRED WTI n70 mean +4.8 med +1.3 (ord +3.1/+1.9) t +0.7 | FRED Brent n68 mean +6.0 med +3.7 (ord +3.4/+1.6) t +1.0 | WTI future n55 mean +4.7 med +1.2 (ord +2.9/+2.4) t +0.6 | Brent future n48 mean +4.2 med +3.5 (ord +2.4/+1.1) t +0.6 | USO n50 mean +3.0 med +2.2 (ord +0.8/+1.4) t +0.7 | BNO n44 mean +5.7 med +1.8 (ord +3.1/+2.0) t +0.8
+     +60d, no supply risk             | FRED WTI n45 mean +4.8 med +1.0 (ord +3.1/+1.9) t +0.6 | FRED Brent n45 mean +5.9 med +2.2 (ord +3.4/+1.6) t +0.8 | WTI future n36 mean +4.9 med +2.6 (ord +2.9/+2.4) t +0.7 | Brent future n31 mean +4.5 med +3.5 (ord +2.4/+1.1) t +0.7 | USO n32 mean +2.0 med +0.5 (ord +0.8/+1.4) t +0.4 | BNO n27 mean +5.9 med +1.9 (ord +3.1/+2.0) t +0.8
+     +60d, unannounced & no supply    | FRED WTI n41 mean +4.8 med +0.6 (ord +3.1/+1.9) t +0.5 | FRED Brent n41 mean +6.3 med +1.2 (ord +3.4/+1.6) t +0.8 | WTI future n34 mean +4.8 med +2.6 (ord +2.9/+2.4) t +0.6 | Brent future n29 mean +4.3 med +3.5 (ord +2.4/+1.1) t +0.6 | USO n30 mean +1.6 med +0.5 (ord +0.8/+1.4) t +0.3 | BNO n25 mean +5.6 med +1.9 (ord +3.1/+2.0) t +0.7
+     +5d, war outbreaks               | FRED WTI n15 mean +1.7 med +0.1 (ord +0.2/+0.3) t +0.7 | FRED Brent n15 mean +2.5 med +0.3 (ord +0.3/+0.3) t +0.7 | WTI future n11 mean +1.2 med -0.9 (ord +0.2/+0.4) t +0.4 | Brent future n10 mean +1.6 med -0.6 (ord +0.2/+0.3) t +0.5 | USO n10 mean +1.4 med -0.6 (ord +0.0/+0.2) t +0.6 | BNO n9 mean -0.8 med -0.9 (ord +0.2/+0.4) t -0.9
+     on the day, announced            | FRED WTI n7 mean +0.2 med +0.0 (ord +0.1/+0.1) t +0.3 | FRED Brent n7 mean +0.3 med +0.0 (ord +0.1/+0.0) t +0.6 | WTI future n3 | Brent future n3 | USO n3 | BNO n3
+     day5->day60, unann & no supply   | FRED WTI n41 mean +5.7 med +2.0 (ord +2.9/+1.8) t +1.0 | FRED Brent n41 mean +6.3 med +2.7 (ord +3.1/+1.5) t +1.0 | WTI future n34 mean +4.9 med +2.4 (ord +2.7/+2.3) t +0.8 | Brent future n29 mean +4.7 med +2.0 (ord +2.2/+1.0) t +0.8 | USO n30 mean +1.9 med -0.1 (ord +0.7/+1.0) t +0.4 | BNO n25 mean +6.5 med +3.9 (ord +2.8/+1.8) t +1.0
+  -- combined
+     on the day, unannounced          | FRED WTI n119 mean +1.0 med +0.7 (ord +0.1/+0.1) t +3.0 | FRED Brent n116 mean +0.9 med +0.6 (ord +0.1/+0.0) t +3.2 | WTI future n97 mean +1.0 med +0.6 (ord +0.1/+0.1) t +3.0 | Brent future n84 mean +0.8 med +0.5 (ord +0.0/+0.1) t +2.4 | USO n88 mean +0.9 med +0.5 (ord +0.0/+0.1) t +3.1 | BNO n79 mean +0.8 med +0.6 (ord +0.0/+0.1) t +2.6
+     +60d, unannounced                | FRED WTI n119 mean +1.2 med -0.2 (ord +3.1/+1.9) t -1.0 | FRED Brent n116 mean +1.8 med -0.2 (ord +3.4/+1.6) t -0.7 | WTI future n97 mean +0.7 med -0.3 (ord +2.9/+2.4) t -1.0 | Brent future n84 mean +1.3 med -0.1 (ord +2.4/+1.1) t -0.5 | USO n88 mean +0.0 med -0.5 (ord +0.8/+1.4) t -0.3 | BNO n79 mean +2.9 med +0.5 (ord +3.1/+2.0) t -0.1
+     +60d, no supply risk             | FRED WTI n72 mean +0.4 med -2.0 (ord +3.1/+1.9) t -1.1 | FRED Brent n72 mean +1.1 med -0.8 (ord +3.4/+1.6) t -0.9 | WTI future n60 mean -0.8 med -1.5 (ord +2.9/+2.4) t -1.5 | Brent future n48 mean +0.7 med -0.4 (ord +2.4/+1.1) t -0.6 | USO n51 mean -2.9 med -1.2 (ord +0.8/+1.4) t -1.3 | BNO n43 mean +1.7 med +1.7 (ord +3.1/+2.0) t -0.5
+     +60d, unannounced & no supply    | FRED WTI n64 mean -0.0 med -2.4 (ord +3.1/+1.9) t -1.3 | FRED Brent n64 mean +1.1 med -1.4 (ord +3.4/+1.6) t -0.8 | WTI future n55 mean -0.5 med -1.1 (ord +2.9/+2.4) t -1.3 | Brent future n44 mean +1.2 med -0.4 (ord +2.4/+1.1) t -0.4 | USO n47 mean -2.8 med -1.2 (ord +0.8/+1.4) t -1.3 | BNO n39 mean +2.2 med +1.7 (ord +3.1/+2.0) t -0.3
+     +5d, war outbreaks               | FRED WTI n32 mean +3.6 med +1.1 (ord +0.2/+0.3) t +2.1 | FRED Brent n32 mean +3.1 med +0.9 (ord +0.3/+0.3) t +1.5 | WTI future n24 mean +2.7 med +0.2 (ord +0.2/+0.4) t +1.4 | Brent future n20 mean +3.2 med +0.7 (ord +0.2/+0.3) t +1.5 | USO n21 mean +2.2 med +0.7 (ord +0.0/+0.2) t +1.4 | BNO n18 mean +1.9 med +0.9 (ord +0.2/+0.4) t +1.2
+     on the day, announced            | FRED WTI n15 mean -2.3 med +0.0 (ord +0.1/+0.1) t -1.0 | FRED Brent n15 mean -1.0 med -0.3 (ord +0.1/+0.0) t -0.4 | WTI future n8 mean -0.4 med +0.2 (ord +0.1/+0.1) t -0.7 | Brent future n6 mean +0.1 med +0.3 (ord +0.0/+0.1) t +0.2 | USO n6 mean +0.5 med +0.8 (ord +0.0/+0.1) t +1.3 | BNO n6 mean +0.2 med +0.4 (ord +0.0/+0.1) t +0.6
+     day5->day60, unann & no supply   | FRED WTI n64 mean +0.6 med -1.4 (ord +2.9/+1.8) t -1.0 | FRED Brent n64 mean +1.3 med -2.2 (ord +3.1/+1.5) t -0.7 | WTI future n55 mean -0.2 med -0.9 (ord +2.7/+2.3) t -1.3 | Brent future n44 mean +1.0 med -0.3 (ord +2.2/+1.0) t -0.4 | USO n47 mean -2.9 med -2.3 (ord +0.7/+1.0) t -1.3 | BNO n39 mean +2.4 med +1.9 (ord +2.8/+1.8) t -0.1
+  -- proposer list, events since 2007-08 only, same events on each series (mean / median):
+     on the day, unannounced          | FRED Brent n36 +1.03/+0.68 | Brent future n36 +1.19/+0.67 | FRED WTI n36 +1.55/+1.09 | WTI future n36 +1.46/+0.98
+     +60d, unannounced                | FRED Brent n36 -3.76/-2.14 | Brent future n36 -2.73/-1.72 | FRED WTI n36 -3.61/-2.25 | WTI future n36 -3.37/-2.06
+     +60d, no supply risk             | FRED Brent n17 -7.07/-6.02 | Brent future n17 -6.64/-3.04 | FRED WTI n17 -9.07/-12.88 | WTI future n17 -8.89/-13.61
+     +60d, unannounced & no supply    | FRED Brent n15 -5.79/-6.02 | Brent future n15 -5.15/-3.04 | FRED WTI n15 -8.06/-12.88 | WTI future n15 -7.94/-13.61
+     +5d, war outbreaks               | FRED Brent n10 +4.45/+2.24 | Brent future n10 +4.61/+0.97 | FRED WTI n10 +5.01/+1.37 | WTI future n10 +4.87/+0.97
+     on the day, announced            | FRED Brent n3 -0.46/-0.52 | Brent future n3 -0.27/-0.12 | FRED WTI n3 -0.09/+0.10 | WTI future n3 -0.15/+0.04
+  proposer 'no supply risk' WTI +60d by event: 2008-08-08 -45, 2014-09-23 -40, 2001-09-11 -32, 2015-11-16 -30, 2015-11-24 -22, 2006-07-17 -21, 2014-07-17 -17, 2023-10-10 -17, 2015-09-30 -17, 2001-10-09 -15, 2013-08-27 -14, 2017-04-07 -13, 1998-08-20 -10, 2006-10-09 -10, 1989-12-20 -9, 2000-10-13 -8, 2020-06-16 -3, 2005-07-07 -0, 2010-11-23 +5, 2021-05-11 +6, 2018-04-16 +6, 2017-08-09 +10, 2019-02-26 +11, 2004-03-11 +11, 2016-03-22 +11, 2025-05-07 +13, 1999-03-24 +63
+     by era: (1985, 1999]: n3 mean +14.4, (1999, 2007]: n7 mean -10.8, (2007, 2013]: n3 mean -17.9, (2013, 2016]: n6 mean -19.0, (2016, 2027]: n8 mean +1.7
+  additions 'no supply risk' WTI +60d by event: 2008-11-26 -23, 2023-09-19 -22, 2011-05-02 -22, 2006-07-05 -20, 1993-10-04 -17, 2017-04-13 -14, 2025-07-24 -13, 1996-04-11 -13, 2014-07-08 -13, 1998-05-11 -12, 2023-10-27 -9, 2022-08-02 -8, 2022-11-15 -8, 2024-12-09 -3, 2018-05-10 -3, 2010-03-26 -3, 2024-04-01 -3, 2002-04-01 -3, 1993-02-26 -2, 2024-09-23 -2, 2013-02-12 -2, 1998-08-07 +1, 2016-01-06 +1, 1996-03-08 +2, 2001-04-03 +4, 1995-08-30 +5, 2021-02-26 +7, 2018-11-26 +8, 2016-07-15 +8, 2024-01-29 +9, 2002-10-14 +12, 2017-06-19 +13, 2021-08-26 +13, 2012-11-14 +13, 2009-05-26 +16, 2017-09-05 +18, 2020-09-28 +18, 2019-10-09 +19, 1999-05-10 +23, 2017-08-29 +25, 2021-08-16 +25, 2008-12-29 +31, 2001-12-13 +47, 1999-05-26 +50, 2025-12-26 +62
+  proposer war outbreaks WTI +5d by event: 2025-06-13 -6.1, 2014-03-03 -3.7, 2001-10-09 -2.9, 2006-07-17 -1.9, 2008-08-08 -1.7, 2021-05-11 +0.3, 2023-10-10 +0.9, 1989-12-20 +1.2, 2014-06-10 +1.8, 2011-03-21 +1.9, 2003-03-21 +2.9, 2011-02-22 +7.5, 1990-08-02 +8.4, 1999-03-24 +9.3, 2022-02-24 +16.1, 1991-01-17 +19.3, 2026-03-02 +33.1 | mean without the top two: 2.27
+  additions war outbreaks WTI +5d by event: 1996-04-11 -6.7, 2015-03-26 -4.4, 2024-09-23 -3.6, 2014-07-08 -3.4, 2020-09-28 -3.3, 2002-04-01 -2.5, 1994-12-12 -0.1, 2017-10-16 +0.1, 2023-09-19 +0.3, 2012-11-14 +0.9, 2019-10-09 +1.5, 1999-05-26 +3.8, 2025-07-24 +4.8, 1991-02-25 +16.6, 2008-12-29 +21.7
+
+===== 4c. S&P and dollar splices
+  S&P Yahoo v FRED overlap 2478 days: max |diff| 0.119%; Yahoo ends 2026-11-09; FRED-only days after: 34; business days missing from spliced S&P since 1986: 368
+  dollar: major v broad daily-return corr on the 2006-2019 overlap 0.93; daily vol major 0.45% v broad 0.35% (a different, calmer basket after 2006 - the splice changes what is measured)
+
+===== 6. TRADEABILITY (net of round-trip cost and financing; close-to-close)
+ --- PROPOSER LIST (my dates)
+  (i) short gold future 1 day, entry at event close: n 47 (1.8/yr) gross +0.49 | NET mean +0.45 med +0.16 t +2.4 win 62% worst -2.0 worst run of losers 4 | adverse move inside hold: med 0.0 p80 -0.5 p95 -1.2 worst -2.0 | by decade 2000s +1.19(9) 2010s -0.02(22) 2020s +0.67(16) | since 2014 +0.38 (34, win 59%)
+  (i) short GLD 1 day, entry at event close: n 42 (1.9/yr) gross +0.39 | NET mean +0.34 med +0.11 t +1.8 win 55% worst -1.2 worst run of losers 4 | adverse move inside hold: med 0.0 p80 -0.6 p95 -1.1 worst -1.2 | by decade 2000s +0.84(4) 2010s +0.07(22) 2020s +0.60(16) | since 2014 +0.38 (34, win 53%)
+  (ii) long S&P 20d all, entry at event close: n 57 (1.4/yr) gross +1.74 | NET mean +1.16 med +1.39 t +2.3 win 65% worst -9.9 worst run of losers 4 | adverse move inside hold: med -1.4 p80 -3.6 p95 -7.7 worst -12.6 | by decade 1980s -1.19(3) 1990s +1.38(7) 2000s +1.95(9) 2010s +0.52(22) 2020s +1.95(16) | since 2014 +1.08 (34, win 68%)
+  (ii) long Nasdaq 20d all, entry at event close: n 57 (1.4/yr) gross +2.69 | NET mean +2.11 med +2.06 t +2.9 win 68% worst -12.3 worst run of losers 3 | adverse move inside hold: med -1.5 p80 -4.0 p95 -9.1 worst -18.2 | by decade 1980s -0.00(3) 1990s +3.58(7) 2000s +2.75(9) 2010s +0.79(22) 2020s +3.31(16) | since 2014 +1.87 (34, win 68%)
+  (ii) long S&P 20d strikes, entry at event close: n 25 (0.6/yr) gross +2.50 | NET mean +1.92 med +2.25 t +2.8 win 68% worst -7.1 worst run of losers 3 | adverse move inside hold: med -0.9 p80 -2.1 p95 -5.6 worst -12.3 | by decade 1980s -0.94(2) 1990s +0.64(4) 2010s +2.18(9) 2020s +2.77(10) | since 2014 +2.29 (18, win 78%)
+  (ii) long Nasdaq 20d strikes, entry at event close: n 25 (0.6/yr) gross +3.88 | NET mean +3.30 med +3.20 t +3.3 win 76% worst -9.8 worst run of losers 2 | adverse move inside hold: med -0.8 p80 -2.2 p95 -6.1 worst -18.2 | by decade 1980s -0.15(2) 1990s +3.00(4) 2010s +3.15(9) 2020s +4.24(10) | since 2014 +3.57 (18, win 83%)
+  (iii) short FRED WTI day5->day60, unann & no supply, entry at event close: n 23 (0.6/yr) gross +8.62 | NET mean +7.83 med +9.14 t +2.3 win 70% worst -25.7 worst run of losers 2 | adverse move inside hold: med -5.9 p80 -16.0 p95 -21.6 worst -38.8 | by decade 1980s +9.50(1) 1990s +7.82(1) 2000s +12.81(7) 2010s +5.77(10) 2020s +3.84(4) | since 2014 +4.87 (12, win 58%)
+  (iii) short FRED Brent day5->day60, unann & no supply, entry at event close: n 23 (0.6/yr) gross +7.69 | NET mean +6.91 med +5.67 t +1.8 win 65% worst -25.0 worst run of losers 2 | adverse move inside hold: med -9.9 p80 -17.6 p95 -22.8 worst -38.0 | by decade 1980s +14.76(1) 1990s +23.52(1) 2000s +11.01(7) 2010s +4.00(10) 2020s +0.88(4) | since 2014 +4.51 (12, win 58%)
+  (iii) short WTI future day5->day60 (2000 on), entry at event close: n 21 (0.8/yr) gross +8.51 | NET mean +7.76 med +9.69 t +2.2 win 62% worst -21.3 worst run of losers 2 | adverse move inside hold: med -6.3 p80 -14.4 p95 -20.8 worst -33.7 | by decade 2000s +12.45(7) 2010s +6.40(10) 2020s +2.96(4) | since 2014 +5.22 (12, win 58%)
+  (iv) long FRED WTI 5d after war outbreak, entry at event close: n 17 (0.4/yr) gross +5.19 | NET mean +4.92 med +1.68 t +2.0 win 71% worst -6.4 worst run of losers 2 | adverse move inside hold: med -1.3 p80 -3.7 p95 -6.2 worst -6.7 | by decade 1980s +0.93(1) 1990s +12.03(3) 2000s -1.19(4) 2010s +1.65(4) 2020s +8.96(5) | since 2014 +6.06 (7, win 71%)
+  (iv) long WTI future 5d after war outbreak (2000 on), entry at event close: n 13 (0.5/yr) gross +4.07 | NET mean +3.83 med +1.38 t +1.3 win 62% worst -6.4 worst run of losers 2 | adverse move inside hold: med -1.7 p80 -3.9 p95 -6.0 worst -6.1 | by decade 2000s +0.05(4) 2010s +1.36(4) 2020s +8.82(5) | since 2014 +5.99 (7, win 71%)
+  (iv) long USO 5d after war outbreak (2006 on), entry at event close: n 11 (0.5/yr) gross +2.97 | NET mean +2.73 med +1.40 t +1.3 win 64% worst -5.0 worst run of losers 2 | adverse move inside hold: med -1.3 p80 -2.2 p95 -4.1 worst -4.7 | by decade 2000s -1.62(2) 2010s +0.89(4) 2020s +5.94(5) | since 2014 +3.98 (7, win 71%)
+  (i) short gold future 1 day, entry ONE DAY LATE: n 47 (1.8/yr) gross -0.19 | NET mean -0.23 med -0.22 t -1.9 win 38% worst -2.1 worst run of losers 7 | adverse move inside hold: med -0.2 p80 -0.8 p95 -1.5 worst -2.1 | by decade 2000s -0.18(9) 2010s -0.36(22) 2020s -0.08(16) | since 2014 -0.26 (34, win 35%)
+  (i) short GLD 1 day, entry ONE DAY LATE: n 42 (1.9/yr) gross -0.15 | NET mean -0.19 med -0.12 t -1.6 win 40% worst -2.2 worst run of losers 9 | adverse move inside hold: med -0.1 p80 -0.7 p95 -1.4 worst -2.1 | by decade 2000s -0.08(4) 2010s -0.28(22) 2020s -0.09(16) | since 2014 -0.24 (34, win 38%)
+  (ii) long S&P 20d all, entry ONE DAY LATE: n 57 (1.4/yr) gross +1.47 | NET mean +0.89 med +0.99 t +1.9 win 61% worst -7.0 worst run of losers 4 | adverse move inside hold: med -1.7 p80 -4.0 p95 -7.1 worst -11.5 | by decade 1980s -2.96(3) 1990s +1.65(7) 2000s +0.85(9) 2010s +0.43(22) 2020s +1.92(16) | since 2014 +0.97 (34, win 65%)
+  (ii) long Nasdaq 20d all, entry ONE DAY LATE: n 57 (1.4/yr) gross +2.47 | NET mean +1.88 med +1.91 t +2.5 win 70% worst -10.0 worst run of losers 4 | adverse move inside hold: med -1.8 p80 -4.8 p95 -8.8 worst -16.6 | by decade 1980s -1.72(3) 1990s +4.66(7) 2000s +1.58(9) 2010s +0.77(22) 2020s +3.05(16) | since 2014 +1.67 (34, win 76%)
+  (ii) long S&P 20d strikes, entry ONE DAY LATE: n 25 (0.6/yr) gross +2.14 | NET mean +1.55 med +1.26 t +2.3 win 64% worst -5.9 worst run of losers 3 | adverse move inside hold: med -1.5 p80 -2.3 p95 -6.2 worst -11.5 | by decade 1980s -2.02(2) 1990s +0.86(4) 2010s +1.53(9) 2020s +2.56(10) | since 2014 +1.95 (18, win 72%)
+  (ii) long Nasdaq 20d strikes, entry ONE DAY LATE: n 25 (0.6/yr) gross +3.52 | NET mean +2.93 med +3.24 t +2.9 win 76% worst -7.1 worst run of losers 2 | adverse move inside hold: med -1.3 p80 -3.4 p95 -7.0 worst -16.6 | by decade 1980s -1.21(2) 1990s +4.39(4) 2010s +2.29(9) 2020s +3.76(10) | since 2014 +3.00 (18, win 83%)
+  (iii) short FRED WTI day5->day60, unann & no supply, entry ONE DAY LATE: n 23 (0.6/yr) gross +8.28 | NET mean +7.49 med +11.08 t +2.1 win 65% worst -30.7 worst run of losers 2 | adverse move inside hold: med -7.7 p80 -17.3 p95 -20.6 worst -38.7 | by decade 1990s +10.77(2) 2000s +11.14(7) 2010s +6.68(10) 2020s +1.49(4) | since 2014 +5.55 (12, win 58%)
+  (iii) short FRED Brent day5->day60, unann & no supply, entry ONE DAY LATE: n 23 (0.6/yr) gross +7.84 | NET mean +7.07 med +11.02 t +1.9 win 65% worst -27.5 worst run of losers 2 | adverse move inside hold: med -7.9 p80 -19.1 p95 -24.6 worst -38.0 | by decade 1990s +20.83(2) 2000s +12.08(7) 2010s +3.36(10) 2020s +0.67(4) | since 2014 +4.24 (12, win 58%)
+  (iii) short WTI future day5->day60 (2000 on), entry ONE DAY LATE: n 21 (0.8/yr) gross +7.35 | NET mean +6.59 med +12.23 t +1.9 win 67% worst -25.9 worst run of losers 2 | adverse move inside hold: med -6.5 p80 -16.6 p95 -21.9 worst -33.6 | by decade 2000s +10.69(7) 2010s +6.30(10) 2020s +0.13(4) | since 2014 +4.87 (12, win 58%)
+  (iv) long FRED WTI 5d after war outbreak, entry ONE DAY LATE: n 17 (0.4/yr) gross +3.35 | NET mean +3.10 med +0.04 t +1.3 win 53% worst -10.0 worst run of losers 5 | adverse move inside hold: med -1.0 p80 -5.5 p95 -9.3 worst -9.8 | by decade 1980s +5.94(1) 1990s +10.01(3) 2000s -5.01(4) 2010s +0.78(4) 2020s +6.71(5) | since 2014 +4.48 (7, win 71%)
+  (iv) long WTI future 5d after war outbreak (2000 on), entry ONE DAY LATE: n 13 (0.5/yr) gross +2.78 | NET mean +2.55 med +0.53 t +1.0 win 62% worst -10.6 worst run of losers 2 | adverse move inside hold: med -1.4 p80 -3.4 p95 -7.3 worst -10.3 | by decade 2000s +0.73(4) 2010s +0.59(4) 2020s +5.57(5) | since 2014 +3.67 (7, win 71%)
+  (iv) long USO 5d after war outbreak (2006 on), entry ONE DAY LATE: n 11 (0.5/yr) gross +2.64 | NET mean +2.40 med -0.30 t +0.9 win 45% worst -7.4 worst run of losers 2 | adverse move inside hold: med -1.7 p80 -3.4 p95 -6.4 worst -7.1 | by decade 2000s -3.74(2) 2010s +0.36(4) 2020s +6.50(5) | since 2014 +4.37 (7, win 57%)
+ --- MY ADDITIONS
+  (i) short gold future 1 day, entry at event close: n 58 (2.2/yr) gross -0.14 | NET mean -0.18 med -0.27 t -1.3 win 43% worst -2.3 worst run of losers 8 | adverse move inside hold: med -0.2 p80 -1.1 p95 -1.5 worst -2.2 | by decade 2000s -0.33(10) 2010s -0.00(21) 2020s -0.26(27) | since 2014 -0.14 (42, win 45%)
+  (i) short GLD 1 day, entry at event close: n 53 (2.4/yr) gross -0.07 | NET mean -0.11 med +0.01 t -0.8 win 51% worst -2.1 worst run of losers 4 | adverse move inside hold: med 0.0 p80 -0.8 p95 -1.5 worst -2.0 | by decade 2000s -0.23(5) 2010s -0.00(21) 2020s -0.18(27) | since 2014 -0.08 (42, win 50%)
+  (ii) long S&P 20d all, entry at event close: n 77 (1.9/yr) gross +0.96 | NET mean +0.38 med +0.91 t +0.9 win 62% worst -11.2 worst run of losers 6 | adverse move inside hold: med -1.2 p80 -4.3 p95 -8.8 worst -12.2 | by decade 1980s +3.00(4) 1990s -0.17(15) 2000s -0.59(10) 2010s +0.39(21) 2020s +0.64(27) | since 2014 +0.39 (42, win 60%)
+  (ii) long Nasdaq 20d all, entry at event close: n 77 (1.9/yr) gross +1.31 | NET mean +0.72 med +1.58 t +1.2 win 65% worst -20.2 worst run of losers 4 | adverse move inside hold: med -1.1 p80 -5.0 p95 -11.3 worst -22.0 | by decade 1980s +2.42(4) 1990s +0.29(15) 2000s -0.11(10) 2010s +0.83(21) 2020s +0.94(27) | since 2014 +0.82 (42, win 62%)
+  (ii) long S&P 20d strikes, entry at event close: n 23 (0.6/yr) gross +1.52 | NET mean +0.93 med +2.07 t +1.1 win 74% worst -10.7 worst run of losers 2 | adverse move inside hold: med -1.2 p80 -4.5 p95 -11.0 worst -12.2 | by decade 1980s +2.43(1) 1990s +3.17(2) 2000s -10.67(1) 2010s +0.77(5) 2020s +1.39(14) | since 2014 +1.39 (18, win 78%)
+  (ii) long Nasdaq 20d strikes, entry at event close: n 23 (0.6/yr) gross +1.30 | NET mean +0.71 med +1.61 t +0.6 win 61% worst -20.2 worst run of losers 3 | adverse move inside hold: med -0.6 p80 -5.8 p95 -13.6 worst -22.0 | by decade 1980s +4.76(1) 1990s +1.72(2) 2000s -20.18(1) 2010s +1.67(5) 2020s +1.43(14) | since 2014 +1.66 (18, win 61%)
+  (iii) short FRED WTI day5->day60, unann & no supply, entry at event close: n 41 (1.0/yr) gross -5.70 | NET mean -6.52 med -2.72 t -2.4 win 41% worst -58.3 worst run of losers 5 | adverse move inside hold: med -11.0 p80 -22.2 p95 -44.8 worst -69.9 | by decade 1990s -9.67(7) 2000s -6.10(8) 2010s -4.86(13) 2020s -6.73(13) | since 2014 -7.12 (22, win 41%)
+  (iii) short FRED Brent day5->day60, unann & no supply, entry at event close: n 41 (1.0/yr) gross -6.32 | NET mean -7.12 med -3.43 t -2.2 win 44% worst -75.3 worst run of losers 6 | adverse move inside hold: med -10.3 p80 -23.7 p95 -45.6 worst -90.7 | by decade 1990s -9.74(7) 2000s -5.79(8) 2010s -6.01(13) 2020s -7.64(13) | since 2014 -8.29 (22, win 45%)
+  (iii) short WTI future day5->day60 (2000 on), entry at event close: n 34 (1.3/yr) gross -4.86 | NET mean -5.62 med -3.16 t -2.1 win 44% worst -55.6 worst run of losers 5 | adverse move inside hold: med -11.1 p80 -20.0 p95 -31.4 worst -69.3 | by decade 2000s -4.58(8) 2010s -5.61(13) 2020s -6.26(13) | since 2014 -6.98 (22, win 41%)
+  (iv) long FRED WTI 5d after war outbreak, entry at event close: n 15 (0.4/yr) gross +1.72 | NET mean +1.47 med -0.14 t +0.7 win 47% worst -6.9 worst run of losers 3 | adverse move inside hold: med -2.4 p80 -6.0 p95 -7.7 worst -8.8 | by decade 1990s +3.16(4) 2000s +9.39(2) 2010s -1.30(5) 2020s -0.71(4) | since 2014 -1.25 (8, win 38%)
+  (iv) long WTI future 5d after war outbreak (2000 on), entry at event close: n 11 (0.4/yr) gross +1.15 | NET mean +0.92 med -1.12 t +0.4 win 36% worst -4.7 worst run of losers 3 | adverse move inside hold: med -2.4 p80 -3.8 p95 -8.1 worst -8.7 | by decade 2000s +9.87(2) 2010s -1.24(5) 2020s -0.86(4) | since 2014 -1.33 (8, win 25%)
+  (iv) long USO 5d after war outbreak (2006 on), entry at event close: n 10 (0.5/yr) gross +1.35 | NET mean +1.12 med -0.81 t +0.5 win 40% worst -3.8 worst run of losers 3 | adverse move inside hold: med -2.0 p80 -5.1 p95 -7.9 worst -8.2 | by decade 2000s +20.22(1) 2010s -1.21(5) 2020s -0.74(4) | since 2014 -1.24 (8, win 25%)
+  (i) short gold future 1 day, entry ONE DAY LATE: n 58 (2.2/yr) gross -0.00 | NET mean -0.04 med -0.05 t -0.3 win 47% worst -1.8 worst run of losers 6 | adverse move inside hold: med -0.0 p80 -0.8 p95 -1.4 worst -1.7 | by decade 2000s +0.19(10) 2010s +0.06(21) 2020s -0.21(27) | since 2014 -0.17 (42, win 43%)
+  (i) short GLD 1 day, entry ONE DAY LATE: n 53 (2.4/yr) gross +0.07 | NET mean +0.03 med +0.09 t +0.2 win 53% worst -1.7 worst run of losers 6 | adverse move inside hold: med 0.0 p80 -0.7 p95 -1.1 worst -1.7 | by decade 2000s +0.97(5) 2010s +0.01(21) 2020s -0.13(27) | since 2014 -0.14 (42, win 48%)
+  (ii) long S&P 20d all, entry ONE DAY LATE: n 77 (1.9/yr) gross +0.84 | NET mean +0.26 med +0.91 t +0.6 win 62% worst -11.2 worst run of losers 5 | adverse move inside hold: med -1.1 p80 -3.8 p95 -9.8 worst -12.3 | by decade 1980s +4.02(4) 1990s +0.18(15) 2000s -0.88(10) 2010s +0.07(21) 2020s +0.31(27) | since 2014 +0.18 (42, win 64%)
+  (ii) long Nasdaq 20d all, entry ONE DAY LATE: n 77 (1.9/yr) gross +1.29 | NET mean +0.71 med +1.43 t +1.0 win 62% worst -20.4 worst run of losers 5 | adverse move inside hold: med -1.0 p80 -5.9 p95 -11.0 worst -19.9 | by decade 1980s +2.96(4) 1990s +0.55(15) 2000s +0.72(10) 2010s +0.46(21) 2020s +0.66(27) | since 2014 +0.61 (42, win 62%)
+  (ii) long S&P 20d strikes, entry ONE DAY LATE: n 23 (0.6/yr) gross +1.30 | NET mean +0.72 med +1.70 t +0.9 win 74% worst -11.2 worst run of losers 2 | adverse move inside hold: med -1.6 p80 -4.1 p95 -10.1 worst -11.3 | by decade 1980s +2.41(1) 1990s +2.77(2) 2000s -11.23(1) 2010s +0.26(5) 2020s +1.32(14) | since 2014 +1.31 (18, win 78%)
+  (ii) long Nasdaq 20d strikes, entry ONE DAY LATE: n 23 (0.6/yr) gross +1.17 | NET mean +0.59 med +1.71 t +0.5 win 61% worst -20.4 worst run of losers 3 | adverse move inside hold: med -0.7 p80 -5.9 p95 -12.2 worst -19.9 | by decade 1980s +4.77(1) 1990s +0.58(2) 2000s -20.45(1) 2010s +1.41(5) 2020s +1.50(14) | since 2014 +1.73 (18, win 67%)
+  (iii) short FRED WTI day5->day60, unann & no supply, entry ONE DAY LATE: n 41 (1.0/yr) gross -6.49 | NET mean -7.30 med -3.64 t -2.6 win 39% worst -69.6 worst run of losers 6 | adverse move inside hold: med -12.6 p80 -22.1 p95 -43.0 worst -73.3 | by decade 1990s -9.75(7) 2000s -8.12(8) 2010s -5.50(13) 2020s -7.29(13) | since 2014 -7.66 (22, win 41%)
+  (iii) short FRED Brent day5->day60, unann & no supply, entry ONE DAY LATE: n 41 (1.0/yr) gross -6.36 | NET mean -7.16 med -1.82 t -2.3 win 39% worst -79.4 worst run of losers 6 | adverse move inside hold: med -9.3 p80 -20.6 p95 -47.4 worst -93.9 | by decade 1990s -6.74(7) 2000s -10.43(8) 2010s -5.05(13) 2020s -7.49(13) | since 2014 -7.96 (22, win 41%)
+  (iii) short WTI future day5->day60 (2000 on), entry ONE DAY LATE: n 34 (1.3/yr) gross -5.88 | NET mean -6.63 med -4.74 t -2.4 win 35% worst -66.1 worst run of losers 6 | adverse move inside hold: med -10.7 p80 -20.3 p95 -29.4 worst -72.8 | by decade 2000s -8.13(8) 2010s -5.32(13) 2020s -7.02(13) | since 2014 -7.38 (22, win 36%)
+  (iv) long FRED WTI 5d after war outbreak, entry ONE DAY LATE: n 15 (0.4/yr) gross +2.60 | NET mean +2.35 med +1.57 t +1.8 win 73% worst -8.5 worst run of losers 1 | adverse move inside hold: med -1.4 p80 -3.8 p95 -6.4 worst -8.3 | by decade 1990s +4.59(4) 2000s +0.49(2) 2010s +1.54(5) 2020s +2.06(4) | since 2014 +1.79 (8, win 75%)
+  (iv) long WTI future 5d after war outbreak (2000 on), entry ONE DAY LATE: n 11 (0.4/yr) gross +1.94 | NET mean +1.70 med +3.06 t +1.3 win 73% worst -7.1 worst run of losers 1 | adverse move inside hold: med -1.4 p80 -5.4 p95 -6.3 worst -6.9 | by decade 2000s +0.94(2) 2010s +1.91(5) 2020s +1.81(4) | since 2014 +1.72 (8, win 75%)
+  (iv) long USO 5d after war outbreak (2006 on), entry ONE DAY LATE: n 10 (0.5/yr) gross +2.84 | NET mean +2.60 med +2.32 t +2.2 win 80% worst -1.8 worst run of losers 1 | adverse move inside hold: med -1.2 p80 -2.7 p95 -5.4 worst -5.8 | by decade 2000s +9.91(1) 2010s +1.84(5) 2020s +1.72(4) | since 2014 +1.71 (8, win 75%)
+ --- COMBINED
+  (i) short gold future 1 day, entry at event close: n 105 (4.0/yr) gross +0.14 | NET mean +0.10 med +0.02 t +0.8 win 51% worst -2.3 worst run of losers 4 | adverse move inside hold: med 0.0 p80 -0.9 p95 -1.4 worst -2.2 | by decade 2000s +0.39(19) 2010s -0.01(43) 2020s +0.08(43) | since 2014 +0.09 (76, win 51%)
+  (i) short GLD 1 day, entry at event close: n 95 (4.3/yr) gross +0.13 | NET mean +0.09 med +0.04 t +0.8 win 53% worst -2.1 worst run of losers 6 | adverse move inside hold: med 0.0 p80 -0.8 p95 -1.4 worst -2.0 | by decade 2000s +0.24(9) 2010s +0.03(43) 2020s +0.11(43) | since 2014 +0.12 (76, win 51%)
+  (ii) long S&P 20d all, entry at event close: n 134 (3.3/yr) gross +1.29 | NET mean +0.71 med +1.01 t +2.2 win 63% worst -11.2 worst run of losers 4 | adverse move inside hold: med -1.3 p80 -3.7 p95 -7.9 worst -12.6 | by decade 1980s +1.20(7) 1990s +0.32(22) 2000s +0.61(19) 2010s +0.46(43) 2020s +1.12(43) | since 2014 +0.70 (76, win 63%)
+  (ii) long Nasdaq 20d all, entry at event close: n 134 (3.3/yr) gross +1.89 | NET mean +1.31 med +1.62 t +2.8 win 66% worst -20.2 worst run of losers 4 | adverse move inside hold: med -1.3 p80 -4.6 p95 -10.3 worst -22.0 | by decade 1980s +1.38(7) 1990s +1.34(22) 2000s +1.24(19) 2010s +0.81(43) 2020s +1.82(43) | since 2014 +1.29 (76, win 64%)
+  (ii) long S&P 20d strikes, entry at event close: n 48 (1.2/yr) gross +2.03 | NET mean +1.45 med +2.12 t +2.7 win 71% worst -10.7 worst run of losers 2 | adverse move inside hold: med -1.1 p80 -2.6 p95 -9.7 worst -12.3 | by decade 1980s +0.18(3) 1990s +1.48(6) 2000s -10.67(1) 2010s +1.68(14) 2020s +1.97(24) | since 2014 +1.84 (36, win 78%)
+  (ii) long Nasdaq 20d strikes, entry at event close: n 48 (1.2/yr) gross +2.64 | NET mean +2.06 med +2.63 t +2.6 win 69% worst -20.2 worst run of losers 3 | adverse move inside hold: med -0.7 p80 -4.0 p95 -12.1 worst -22.0 | by decade 1980s +1.48(3) 1990s +2.57(6) 2000s -20.18(1) 2010s +2.62(14) 2020s +2.60(24) | since 2014 +2.62 (36, win 72%)
+  (iii) short FRED WTI day5->day60, unann & no supply, entry at event close: n 64 (1.6/yr) gross -0.56 | NET mean -1.36 med +0.65 t -0.6 win 52% worst -58.3 worst run of losers 5 | adverse move inside hold: med -8.2 p80 -20.2 p95 -38.9 worst -69.9 | by decade 1980s +9.50(1) 1990s -7.49(8) 2000s +2.72(15) 2010s -0.24(23) 2020s -4.25(17) | since 2014 -2.89 (34, win 47%)
+  (iii) short FRED Brent day5->day60, unann & no supply, entry at event close: n 64 (1.6/yr) gross -1.28 | NET mean -2.08 med +1.28 t -0.8 win 52% worst -75.3 worst run of losers 5 | adverse move inside hold: med -10.1 p80 -19.8 p95 -44.2 worst -90.7 | by decade 1980s +14.76(1) 1990s -5.58(8) 2000s +2.05(15) 2010s -1.66(23) 2020s -5.64(17) | since 2014 -3.77 (34, win 50%)
+  (iii) short WTI future day5->day60 (2000 on), entry at event close: n 55 (2.1/yr) gross +0.24 | NET mean -0.51 med +0.13 t -0.2 win 51% worst -55.6 worst run of losers 5 | adverse move inside hold: med -8.0 p80 -18.2 p95 -30.4 worst -69.3 | by decade 2000s +3.37(15) 2010s -0.39(23) 2020s -4.09(17) | since 2014 -2.68 (34, win 47%)
+  (iv) long FRED WTI 5d after war outbreak, entry at event close: n 32 (0.8/yr) gross +3.56 | NET mean +3.30 med +0.80 t +2.1 win 59% worst -6.9 worst run of losers 3 | adverse move inside hold: med -2.0 p80 -4.2 p95 -6.9 worst -8.8 | by decade 1980s +0.93(1) 1990s +6.96(7) 2000s +2.34(6) 2010s +0.01(9) 2020s +4.66(9) | since 2014 +2.16 (15, win 53%)
+  (iv) long WTI future 5d after war outbreak (2000 on), entry at event close: n 24 (0.9/yr) gross +2.73 | NET mean +2.49 med -0.04 t +1.4 win 50% worst -6.4 worst run of losers 3 | adverse move inside hold: med -1.8 p80 -3.9 p95 -7.2 worst -8.7 | by decade 2000s +3.33(6) 2010s -0.08(9) 2020s +4.52(9) | since 2014 +2.09 (15, win 47%)
+  (iv) long USO 5d after war outbreak (2006 on), entry at event close: n 21 (1.0/yr) gross +2.20 | NET mean +1.96 med +0.47 t +1.3 win 52% worst -5.0 worst run of losers 3 | adverse move inside hold: med -1.6 p80 -3.4 p95 -7.5 worst -8.2 | by decade 2000s +5.66(3) 2010s -0.28(9) 2020s +2.97(9) | since 2014 +1.20 (15, win 47%)
+  (i) short gold future 1 day, entry ONE DAY LATE: n 105 (4.0/yr) gross -0.08 | NET mean -0.13 med -0.11 t -1.4 win 43% worst -2.1 worst run of losers 8 | adverse move inside hold: med -0.1 p80 -0.8 p95 -1.4 worst -2.1 | by decade 2000s +0.01(19) 2010s -0.15(43) 2020s -0.16(43) | since 2014 -0.21 (76, win 39%)
+  (i) short GLD 1 day, entry ONE DAY LATE: n 95 (4.3/yr) gross -0.03 | NET mean -0.07 med -0.06 t -0.7 win 47% worst -2.2 worst run of losers 8 | adverse move inside hold: med -0.0 p80 -0.7 p95 -1.3 worst -2.1 | by decade 2000s +0.50(9) 2010s -0.14(43) 2020s -0.12(43) | since 2014 -0.18 (76, win 43%)
+  (ii) long S&P 20d all, entry ONE DAY LATE: n 134 (3.3/yr) gross +1.11 | NET mean +0.53 med +0.92 t +1.6 win 62% worst -11.2 worst run of losers 3 | adverse move inside hold: med -1.4 p80 -4.0 p95 -9.2 worst -12.3 | by decade 1980s +1.03(7) 1990s +0.64(22) 2000s -0.06(19) 2010s +0.26(43) 2020s +0.91(43) | since 2014 +0.54 (76, win 64%)
+  (ii) long Nasdaq 20d all, entry ONE DAY LATE: n 134 (3.3/yr) gross +1.79 | NET mean +1.21 med +1.60 t +2.4 win 66% worst -20.4 worst run of losers 3 | adverse move inside hold: med -1.6 p80 -5.8 p95 -9.8 worst -19.9 | by decade 1980s +0.96(7) 1990s +1.85(22) 2000s +1.13(19) 2010s +0.62(43) 2020s +1.55(43) | since 2014 +1.08 (76, win 68%)
+  (ii) long S&P 20d strikes, entry ONE DAY LATE: n 48 (1.2/yr) gross +1.73 | NET mean +1.15 med +1.53 t +2.2 win 69% worst -11.2 worst run of losers 2 | adverse move inside hold: med -1.5 p80 -3.1 p95 -9.3 worst -11.5 | by decade 1980s -0.55(3) 1990s +1.50(6) 2000s -11.23(1) 2010s +1.08(14) 2020s +1.84(24) | since 2014 +1.63 (36, win 75%)
+  (ii) long Nasdaq 20d strikes, entry ONE DAY LATE: n 48 (1.2/yr) gross +2.39 | NET mean +1.81 med +2.54 t +2.3 win 69% worst -20.4 worst run of losers 3 | adverse move inside hold: med -1.0 p80 -3.8 p95 -10.9 worst -19.9 | by decade 1980s +0.78(3) 1990s +3.12(6) 2000s -20.45(1) 2010s +1.97(14) 2020s +2.44(24) | since 2014 +2.37 (36, win 75%)
+  (iii) short FRED WTI day5->day60, unann & no supply, entry ONE DAY LATE: n 64 (1.6/yr) gross -1.18 | NET mean -1.99 med -1.68 t -0.8 win 48% worst -69.6 worst run of losers 6 | adverse move inside hold: med -9.6 p80 -20.5 p95 -37.8 worst -73.3 | by decade 1990s -5.19(9) 2000s +0.87(15) 2010s -0.20(23) 2020s -5.22(17) | since 2014 -3.00 (34, win 47%)
+  (iii) short FRED Brent day5->day60, unann & no supply, entry ONE DAY LATE: n 64 (1.6/yr) gross -1.25 | NET mean -2.05 med -0.62 t -0.8 win 48% worst -79.4 worst run of losers 6 | adverse move inside hold: med -8.8 p80 -19.9 p95 -40.4 worst -93.9 | by decade 1990s -0.61(9) 2000s +0.07(15) 2010s -1.40(23) 2020s -5.57(17) | since 2014 -3.65 (34, win 47%)
+  (iii) short WTI future day5->day60 (2000 on), entry ONE DAY LATE: n 55 (2.1/yr) gross -0.83 | NET mean -1.58 med -2.22 t -0.7 win 47% worst -66.1 worst run of losers 6 | adverse move inside hold: med -8.1 p80 -19.7 p95 -29.1 worst -72.8 | by decade 2000s +0.65(15) 2010s -0.27(23) 2020s -5.34(17) | since 2014 -3.06 (34, win 44%)
+  (iv) long FRED WTI 5d after war outbreak, entry ONE DAY LATE: n 32 (0.8/yr) gross +3.00 | NET mean +2.75 med +0.96 t +2.0 win 62% worst -10.0 worst run of losers 5 | adverse move inside hold: med -1.2 p80 -5.0 p95 -8.7 worst -9.8 | by decade 1980s +5.94(1) 1990s +6.92(7) 2000s -3.18(6) 2010s +1.20(9) 2020s +4.64(9) | since 2014 +3.05 (15, win 73%)
+  (iv) long WTI future 5d after war outbreak (2000 on), entry ONE DAY LATE: n 24 (0.9/yr) gross +2.40 | NET mean +2.16 med +0.74 t +1.4 win 67% worst -10.6 worst run of losers 2 | adverse move inside hold: med -1.4 p80 -4.2 p95 -6.7 worst -10.3 | by decade 2000s +0.80(6) 2010s +1.32(9) 2020s +3.90(9) | since 2014 +2.63 (15, win 73%)
+  (iv) long USO 5d after war outbreak (2006 on), entry ONE DAY LATE: n 21 (1.0/yr) gross +2.73 | NET mean +2.50 med +1.75 t +1.7 win 62% worst -7.4 worst run of losers 2 | adverse move inside hold: med -1.4 p80 -3.4 p95 -5.8 worst -7.1 | by decade 2000s +0.81(3) 2010s +1.18(9) 2020s +4.37(9) | since 2014 +2.95 (15, win 67%)
+ --- CHECKER-439 LIST (25 oil events)
+  (iii-439) short FRED Brent day5->day60, as specified: n 25 (0.6/yr) gross +5.36 | NET mean +4.59 med +1.14 t +1.2 win 64% worst -27.8 worst run of losers 3 | adverse move inside hold: med -7.8 p80 -13.5 p95 -40.3 worst -60.0 | by decade 1990s -27.76(1) 2000s +14.51(4) 2010s +1.57(9) 2020s +6.39(11) | since 2014 +4.50 (17, win 59%)
+  (iii-439) short Brent future day5->day60 (2007 on), as specified: n 21 (1.1/yr) gross +6.14 | NET mean +5.39 med +1.87 t +1.4 win 67% worst -13.8 worst run of losers 3 | adverse move inside hold: med -4.0 p80 -10.3 p95 -15.9 worst -19.6 | by decade 2000s +40.20(1) 2010s +0.54(9) 2020s +6.19(11) | since 2014 +3.99 (17, win 59%)
+  (iii-439) short FRED Brent day0->day60, as specified: n 25 (0.6/yr) gross +4.60 | NET mean +3.77 med +1.60 t +0.9 win 68% worst -48.7 worst run of losers 2 | adverse move inside hold: med -5.8 p80 -14.6 p95 -69.4 worst -86.3 | by decade 1990s -48.66(1) 2000s +24.21(4) 2010s +0.21(9) 2020s +4.02(11) | since 2014 +2.68 (17, win 65%)
+  (iii-439) short FRED Brent day5->day60, one day late: n 25 (0.6/yr) gross +5.71 | NET mean +4.95 med +4.19 t +1.3 win 68% worst -29.0 worst run of losers 1 | adverse move inside hold: med -6.0 p80 -12.8 p95 -47.3 worst -57.6 | by decade 1990s -28.98(1) 2000s +16.82(4) 2010s +3.06(9) 2020s +5.26(11) | since 2014 +4.34 (17, win 65%)
+  (iii-439) short Brent future day5->day60 (2007 on), one day late: n 21 (1.1/yr) gross +5.61 | NET mean +4.85 med +2.40 t +1.3 win 62% worst -18.5 worst run of losers 2 | adverse move inside hold: med -7.3 p80 -10.0 p95 -23.0 worst -34.8 | by decade 2000s +43.98(1) 2010s +1.98(9) 2020s +3.64(11) | since 2014 +2.85 (17, win 53%)
+  (iii-439) short FRED Brent day0->day60, one day late: n 25 (0.6/yr) gross +4.94 | NET mean +4.12 med +2.12 t +1.0 win 60% worst -40.6 worst run of losers 2 | adverse move inside hold: med -6.6 p80 -14.1 p95 -59.8 worst -71.8 | by decade 1990s -40.57(1) 2000s +21.28(4) 2010s +1.22(9) 2020s +4.31(11) | since 2014 +3.10 (17, win 59%)
+ --- reference: the same trade on ANY day (net of the same costs)
+     short gold 1d                net mean -0.09% win 45%
+     long S&P 20d                 net mean +0.21% win 58%
+     long Nasdaq 20d              net mean +0.44% win 58%
+     long S&P 20d since 2014      net mean +0.36% win 60%
+     long Nasdaq 20d since 2014   net mean +0.65% win 60%
+     short WTI 55d                net mean -3.63% win 43%
+     long WTI 5d                  net mean +0.01% win 51%
+
+===== 7. GPR OBJECTIVE LIST AUDIT
+  weekday of the 42 index dates: {'Tue': 12, 'Wed': 8, 'Mon': 7, 'Sat': 6, 'Fri': 4, 'Thu': 3, 'Sun': 2} | all-days share of Sat+Sun = 29%
+  GPRD_ACT mean by weekday (whole sample): {'Fri': 105.0, 'Mon': 113.0, 'Sat': 90.0, 'Sun': 79.0, 'Thu': 104.0, 'Tue': 115.0, 'Wed': 110.0} | articles N10D by weekday: {'Fri': 865.0, 'Mon': 684.0, 'Sat': 871.0, 'Sun': 664.0, 'Thu': 892.0, 'Tue': 761.0, 'Wed': 817.0}
+  GPRD_ACT daily: median 84 sd of day-to-day ratio to trailing 30d mean: 0.56 | days meeting 3x&200 before spacing: 81
+  each GPR date: weekday, acts level, days since the nearest listed event before it (mine or the proposer's), S&P two-day move
+     1985-03-12 Tue act  344 lag None S&P +0.3
+     1985-11-25 Mon act  231 lag None S&P -0.5
+     1985-12-28 Sat act  516 lag None S&P +1.5
+     1986-03-26 Wed act  377 lag 2 S&P +0.8
+     1986-07-09 Wed act  231 lag 85 S&P -0.5
+     1986-09-06 Sat act  439 lag 144 S&P -2.2
+     1987-07-28 Tue act  261 lag 71 S&P +1.0
+     1989-08-01 Tue act  270 lag 209 S&P +0.5
+     1989-11-13 Mon act  255 lag 313 S&P +0.9
+     1991-01-08 Tue act  379 lag 159 S&P -1.9
+     1992-05-26 Tue act  209 lag 281 S&P -0.3
+     1993-01-14 Thu act  341 lag 1 S&P +1.1
+     1995-04-21 Fri act  273 lag 130 S&P +0.7
+     1996-03-05 Tue act  276 lag 188 S&P +1.8
+     1996-06-27 Thu act  242 lag 1 S&P +0.0
+     1998-08-17 Mon act  219 lag 10 S&P +0.8
+     1999-12-25 Sat act  220 lag 213 S&P +1.5
+     2000-10-13 Fri act  288 lag 1 S&P +0.7
+     2001-09-11 Tue act  219 lag 0 S&P -4.3
+     2003-03-21 Fri act  924 lag 1 S&P +2.5
+     2005-07-08 Fri act  879 lag 1 S&P +1.4
+     2011-01-25 Tue act  287 lag 63 S&P +0.6
+     2011-05-03 Tue act  358 lag 1 S&P -0.5
+     2013-04-17 Wed act  245 lag 64 S&P -0.0
+     2015-11-16 Mon act  402 lag 0 S&P +0.4
+     2016-03-23 Wed act  367 lag 1 S&P -0.7
+     2016-07-16 Sat act  396 lag 1 S&P +0.1
+     2016-09-19 Mon act  391 lag 66 S&P -0.4
+     2016-12-21 Wed act  311 lag 69 S&P +0.1
+     2017-05-24 Wed act  224 lag 41 S&P +0.4
+     2017-08-22 Tue act  312 lag 13 S&P +1.1
+     2017-11-02 Thu act  307 lag 17 S&P +0.2
+     2018-04-10 Tue act  234 lag 176 S&P +2.0
+     2019-05-15 Wed act  202 lag 78 S&P +1.4
+     2019-09-17 Tue act  200 lag 1 S&P -0.1
+     2020-01-04 Sat act  212 lag 1 S&P -0.4
+     2022-02-26 Sat act  363 lag 2 S&P +2.0
+     2023-09-20 Wed act  207 lag 1 S&P -1.2
+     2024-11-18 Mon act  346 lag 21 S&P -0.9
+     2025-06-23 Mon act  584 lag 0 S&P +0.7
+     2025-12-14 Sun act  277 lag 96 S&P -1.2
+     2026-03-01 Sun act  341 lag 55 S&P -0.4
+  proposer named events (57) that have a GPR spike date 0-4 days after them: 10; GPR dates (1986 on) within 0-4 days after ANY listed event (134): 16 of 39
+  -- proposer's 3x-spike list, proposer's market-day convention (42 dates)
+     GOLD   d0   n  25 excess  +0.26 med  -0.09 t  +0.7 share>0 48%
+     GOLD   f1   n  25 excess  -0.22 med  -0.03 t  -1.0 share>0 48%
+     SPX    f20  n  42 excess  +0.11 med  +0.43 t  +0.2 share>0 55%
+     NDQ    f20  n  42 excess  +0.31 med  +0.61 t  +0.4 share>0 57%
+     DAX    d0   n  25 excess  -0.22 med  -0.11 t  -0.4 share>0 48%
+     BRENT  d0   n  36 excess  +0.83 med  +0.85 t  +1.1 share>0 56%
+     WTI    d0   n  39 excess  -0.30 med  -0.83 t  -0.3 share>0 44%
+     BRENT  f60  n  36 excess  -3.38 med  -1.82 t  -0.9 share>0 47%
+     WTI    f60  n  39 excess  -0.09 med  +2.94 t  -0.0 share>0 54%
+     WTI    f5   n  39 excess  +1.44 med  +1.31 t  +1.1 share>0 54%
+     VIX    f20  n  33 excess  -0.34 med  +0.36 t  -0.5 share>0 55%
+  alternative list (top 40 by acts level, 30-day spacing): 1986-01-01, 1986-04-16, 1986-09-06, 1991-01-18, 1991-02-25, 1993-01-14, 1998-08-22, 2001-09-25, 2001-10-31, 2001-12-14, 2002-01-22, 2002-03-04, 2002-04-04, 2002-10-18, 2003-02-13, 2003-03-21, 2004-04-09, 2004-08-03, 2004-11-09, 2005-07-08, 2011-05-03, 2015-11-17, 2016-03-23, 2016-07-16, 2016-09-19, 2017-06-05, 2018-04-12, 2020-01-09, 2022-03-10, 2023-10-23, 2024-11-18, 2025-02-20, 2025-05-07, 2025-06-23, 2025-11-03, 2026-03-10, 2026-04-09, 2026-05-18, 2026-07-14, 2026-10-13
+     by year: {1986: 3, 1991: 2, 1993: 1, 1998: 1, 2001: 3, 2002: 4, 2003: 2, 2004: 3, 2005: 1, 2011: 1, 2015: 1, 2016: 3, 2017: 1, 2018: 1, 2020: 1, 2022: 1, 2023: 1, 2024: 1, 2025: 4, 2026: 5}
+  -- alternative: top-40 level list, same market-day convention (40 dates)
+     GOLD   d0   n  33 excess  -0.36 med  -0.36 t  -1.5 share>0 33%
+     GOLD   f1   n  33 excess  -0.54 med  -0.44 t  -3.1 share>0 27%
+     SPX    f20  n  40 excess  +0.33 med  +0.36 t  +0.5 share>0 55%
+     NDQ    f20  n  40 excess  +1.09 med  +1.05 t  +1.0 share>0 57%
+     DAX    d0   n  33 excess  +0.56 med  -0.00 t  +1.4 share>0 48%
+     BRENT  d0   n  37 excess  -2.94 med  -1.54 t  -2.2 share>0 38%
+     WTI    d0   n  39 excess  -3.46 med  -1.69 t  -2.3 share>0 41%
+     BRENT  f60  n  36 excess  -1.42 med  +3.15 t  -0.4 share>0 58%
+     WTI    f60  n  38 excess  -0.11 med  +3.77 t  -0.0 share>0 58%
+     WTI    f5   n  39 excess  +1.12 med  -0.25 t  +0.9 share>0 46%
+     VIX    f20  n  37 excess  -1.69 med  -0.98 t  -2.8 share>0 32%
+  -- alternative 2: top-40 by headline GPRD level (40 dates)
+     GOLD   d0   n  31 excess  +0.37 med  +0.20 t  +1.5 share>0 55%
+     GOLD   f1   n  31 excess  -0.19 med  -0.04 t  -0.8 share>0 48%
+     SPX    f20  n  40 excess  +0.02 med  +0.47 t  +0.0 share>0 55%
+     NDQ    f20  n  40 excess  +0.62 med  +0.74 t  +0.5 share>0 55%
+     DAX    d0   n  31 excess  +0.22 med  +0.08 t  +0.4 share>0 52%
+     BRENT  d0   n  37 excess  +0.16 med  -0.09 t  +0.1 share>0 49%
+     WTI    d0   n  39 excess  -0.47 med  +0.85 t  -0.4 share>0 54%
+     BRENT  f60  n  36 excess  -2.17 med  +0.20 t  -0.5 share>0 50%
+     WTI    f60  n  38 excess  -1.17 med  -2.02 t  -0.3 share>0 47%
+     WTI    f5   n  39 excess  +1.28 med  -0.25 t  +0.8 share>0 46%
+     VIX    f20  n  37 excess  -1.19 med  -0.97 t  -1.3 share>0 38%
+
+===== 9. CUBA 28 Dec 2026: what the data shows so far, and the historical ranges
+  SPX: 2026-12-28 on the day -0.16, next day -0.34 (series ends 2026-12-29)
+  NDQ: 2026-12-28 on the day -0.38, next day -0.61 (series ends 2026-12-29)
+  DAX: 2026-12-28 on the day +0.57, next day +0.15 (series ends 2026-12-29)
+  VIX: 2026-12-28 on the day +0.61, next day +0.12 (series ends 2026-12-29)
+  GOLD: 2026-12-28 on the day -1.20, next day -1.22 (series ends 2026-12-29)
+  WTI: no data yet (series ends 2026-12-22)
+  BRENT: no data yet (series ends 2026-12-22)
+  Y10: 2026-12-28 on the day +0.00 (series ends 2026-12-28)
+  USD: no data yet (series ends 2026-12-24)
+  WTI future: on the day -1.29, next day -1.60
+  Brent future: on the day -0.72, next day -3.76
+  GLD: on the day -1.03, next day -1.45
+  SPX: ordinary (any day since 1986/series start) quartiles: f5 -1.1/+0.3/+1.5 mean +0.2 | f20 -1.9/+1.0/+3.4 mean +0.6 | f60 -2.4/+2.4/+7.0 mean +1.9
+     all limited strikes (combined list)              n  48: f5 -0.3/+0.9/+1.6 mean +0.6 up 65% | f20 +0.1/+2.7/+4.3 mean +2.0 up 75% | f60 +1.9/+4.3/+7.5 mean +3.5 up 83%
+     US limited strikes (combined)                    n  28: f5 -0.3/+0.9/+1.5 mean +0.7 up 68% | f20 -0.3/+1.9/+4.3 mean +1.5 up 71% | f60 +1.4/+3.7/+6.5 mean +2.8 up 79%
+     strikes, no supply risk, unannounced (combined)  n  14: f5 -0.4/+0.1/+1.8 mean +0.8 up 50% | f20 +0.7/+2.4/+5.2 mean +2.6 up 79% | f60 +3.0/+4.3/+9.4 mean +5.6 up 86%
+     US strikes outside the Middle East (combined)    n  10: f5 -0.1/+1.2/+1.6 mean +0.5 up 70% | f20 -0.8/+1.7/+4.1 mean +1.4 up 70% | f60 -3.1/+3.6/+5.8 mean +2.2 up 70%
+     all events (combined)                            n 134: f5 -0.4/+0.8/+1.7 mean +0.6 up 65% | f20 -0.5/+1.6/+3.2 mean +1.3 up 69% | f60 +1.0/+3.8/+6.9 mean +2.9 up 78%
+  NDQ: ordinary (any day since 1986/series start) quartiles: f5 -1.2/+0.4/+1.8 mean +0.2 | f20 -2.1/+1.4/+4.5 mean +1.0 | f60 -2.8/+3.4/+9.1 mean +3.0
+     all limited strikes (combined list)              n  48: f5 -0.4/+1.4/+2.4 mean +0.9 up 65% | f20 -0.3/+3.2/+5.2 mean +2.6 up 71% | f60 +1.5/+5.9/+9.5 mean +4.7 up 81%
+     US limited strikes (combined)                    n  28: f5 -0.3/+1.4/+2.2 mean +1.0 up 68% | f20 -0.4/+2.5/+5.4 mean +2.0 up 64% | f60 -0.7/+4.8/+7.9 mean +3.4 up 75%
+     strikes, no supply risk, unannounced (combined)  n  14: f5 -0.8/-0.2/+2.1 mean +0.7 up 43% | f20 -0.1/+2.9/+6.7 mean +3.1 up 71% | f60 +1.4/+5.4/+9.1 mean +6.3 up 86%
+     US strikes outside the Middle East (combined)    n  10: f5 -0.2/+2.3/+3.6 mean +1.3 up 70% | f20 -0.2/+2.2/+6.2 mean +2.6 up 70% | f60 -2.4/+1.6/+7.8 mean +3.7 up 70%
+     all events (combined)                            n 134: f5 -0.5/+1.2/+2.3 mean +0.9 up 66% | f20 -0.6/+2.2/+5.0 mean +1.9 up 70% | f60 +0.2/+5.4/+8.9 mean +4.2 up 76%
+  WTI: ordinary (any day since 1986/series start) quartiles: f5 -2.8/+0.3/+3.2 mean +0.2 | f20 -5.6/+0.7/+7.0 mean +0.9 | f60 -8.5/+1.9/+12.7 mean +3.1
+     all limited strikes (combined list)              n  48: f5 -3.3/+1.1/+3.2 mean +0.1 up 54% | f20 -8.0/-1.2/+7.8 mean -0.6 up 42% | f60 -9.5/+0.6/+9.3 mean -1.6 up 52%
+     US limited strikes (combined)                    n  28: f5 -4.4/-0.4/+2.5 mean -1.1 up 43% | f20 -10.6/-3.4/+7.8 mean -1.5 up 36% | f60 -13.3/-1.3/+8.3 mean -2.6 up 50%
+     strikes, no supply risk, unannounced (combined)  n  14: f5 -4.4/+1.4/+5.5 mean +0.5 up 64% | f20 -9.5/+0.8/+8.0 mean +0.0 up 50% | f60 -12.3/-3.0/+8.5 mean +1.2 up 43%
+     US strikes outside the Middle East (combined)    n  10: f5 -4.1/-0.4/+2.5 mean -0.9 up 50% | f20 -5.5/+2.1/+9.2 mean +2.1 up 50% | f60 -13.7/-9.8/+47.6 mean +12.3 up 40%
+     all events (combined)                            n 134: f5 -3.3/+0.5/+3.7 mean +0.5 up 53% | f20 -5.2/+1.1/+7.2 mean +0.6 up 51% | f60 -9.8/+0.4/+11.9 mean +1.7 up 52%
+  BRENT: ordinary (any day since 1986/series start) quartiles: f5 -2.8/+0.3/+3.2 mean +0.3 | f20 -5.9/+0.9/+7.2 mean +1.1 | f60 -8.5/+1.6/+13.2 mean +3.4
+     all limited strikes (combined list)              n  46: f5 -3.2/+0.9/+3.7 mean +0.3 up 54% | f20 -7.3/-1.0/+5.4 mean -1.0 up 48% | f60 -8.3/-0.8/+8.6 mean -0.8 up 46%
+     US limited strikes (combined)                    n  26: f5 -2.7/-0.2/+3.3 mean -0.5 up 46% | f20 -10.4/-3.5/+6.8 mean -1.6 up 38% | f60 -14.1/+0.8/+8.1 mean +0.2 up 50%
+     strikes, no supply risk, unannounced (combined)  n  14: f5 -3.0/+2.1/+5.9 mean +1.1 up 57% | f20 -6.4/+0.3/+9.7 mean +1.1 up 57% | f60 -9.4/-3.7/+10.1 mean +3.3 up 43%
+     US strikes outside the Middle East (combined)    n  10: f5 -6.9/+1.8/+4.5 mean -0.3 up 50% | f20 -1.3/+0.3/+10.4 mean +4.9 up 50% | f60 -11.4/-6.4/+33.9 mean +14.2 up 40%
+     all events (combined)                            n 131: f5 -2.8/+0.8/+3.8 mean +0.7 up 56% | f20 -5.0/+0.6/+6.9 mean +0.8 up 53% | f60 -9.4/+1.2/+11.7 mean +2.2 up 52%
+  GOLD: ordinary (any day since 1986/series start) quartiles: f5 -1.2/+0.3/+1.7 mean +0.2 | f20 -2.0/+0.7/+3.9 mean +0.9 | f60 -2.5/+2.4/+7.5 mean +2.8
+     all limited strikes (combined list)              n  39: f5 -1.8/-0.2/+1.3 mean -0.1 up 49% | f20 -1.2/+0.5/+4.1 mean +1.4 up 62% | f60 -1.8/+2.2/+9.6 mean +3.8 up 69%
+     US limited strikes (combined)                    n  19: f5 -1.6/+0.0/+1.7 mean +0.1 up 53% | f20 -1.1/+0.6/+4.2 mean +1.9 up 68% | f60 -2.4/+3.7/+9.4 mean +3.5 up 63%
+     strikes, no supply risk, unannounced (combined)  n  13: f5 -2.5/+0.0/+0.9 mean -0.6 up 54% | f20 -1.3/+0.2/+0.9 mean +0.9 up 54% | f60 -3.4/+0.2/+2.5 mean +0.6 up 54%
+     US strikes outside the Middle East (combined)    n   6: f5 -3.1/-1.1/+1.9 mean -0.5 up 50% | f20 -3.8/+3.2/+10.1 mean +3.3 up 50% | f60 -3.5/+1.9/+7.0 mean +2.8 up 50%
+     all events (combined)                            n 105: f5 -1.6/-0.3/+1.4 mean -0.1 up 47% | f20 -1.7/+0.6/+3.8 mean +0.9 up 58% | f60 -2.7/+2.3/+8.7 mean +2.8 up 65%
+  US strikes outside the Middle East: 1989-12-20 S&P20d -1.1, 1995-08-30 S&P20d +4.4, 1998-08-20 S&P20d -6.6, 1999-03-24 S&P20d +7.1, 2001-10-08 S&P20d +3.8, 2011-05-02 S&P20d -1.2, 2017-04-13 S&P20d +2.7, 2025-09-02 S&P20d +4.3, 2025-12-26 S&P20d +0.7, 2026-01-05 S&P20d +0.2

@@ -1,0 +1,139 @@
+CHECKER 532 - geopolitical playbook (independent check, 30 Dec 2026)
+Own code: lib.py, check1.py, check2.py. Full output: out1.txt, out2.txt. My event additions (written before any return was computed): additions.csv. Date corrections: date_corrections.csv.
+"Excess" = move minus the ordinary move over the same number of days. All moves close to close.
+
+HEADLINE
+- Only three things survive on events the proposer did not pick: gold up on the day (+0.2 to +0.5%, not +0.8%), oil up on the day for unannounced events (+0.6 to +0.9%, not +1.3-1.5%), DAX down on the day (-0.3 to -0.6%). All three happen in the overnight gap / on the day itself, so none can be bought after the news.
+- The three lines that looked like trades do NOT hold on my 77 added events: gold next-day give-back +0.09% (wrong sign), S&P +20d excess +0.17% (t 0.4), oil 60-day fade +1.6 to +2.5% (wrong sign; the short LOSES 6.5% a trade net).
+- The proposer's grid has 148 cells with |t| of 2 or more out of 1,547 (9.6%). Random dates in the same years, with the same type labels, give 100 on average (5-95% range 59-155); 8% of random sets do as well or better. The list as a whole is not clearly beyond chance.
+
+1. REPRODUCTION (57 events, my code) - everything reproduces exactly
+ a. Gold on the day +0.79% excess (81% up, n 47, t 4.0); next day -0.60% (68% down, t -3.4). Match.
+ b. S&P +20d +0.97% (70% up, t 1.9); Nasdaq +1.72% (74%, t 2.3); strikes n 25: +1.68% (t 2.5) and +2.89% (t 2.8); DAX on the day -0.79% (t -2.8). Match.
+ c. Unannounced: Brent +1.27% / WTI +1.55% on the day; 60d -7.6% / -7.1%; no supply at risk -10.5% / -10.0% (t -2.6 / -2.5); war WTI +5d +4.84% (71% up, n 17, t 2.0); announced on the day WTI -7.0%, Brent -5.7% (n 8). Match.
+ d. VIX +20d -1.62 points (t -2.9). Match.
+ e. Bonds, dollar, bitcoin: nothing with |t| of 2. Match.
+ No differences in the arithmetic. The differences are in what the numbers mean (below).
+
+2. EVENT DATES AND CODING
+ Dates I believe are a day late (market could react the session before):
+  - 1998-12-17 Desert Fox -> 16 Dec (strike reported imminent all session, first explosions 4:50pm ET; Brent +19.5% that day)
+  - 2017-08-09 fire and fury -> 8 Aug (remark about 3pm ET)
+  - 2021-05-11 Gaza -> 10 May (rockets on Jerusalem 11am ET)
+  - 2013-08-27 Syria scare -> 26 Aug (Kerry statement 2:45pm ET) - arguable
+ Arguable, left alone: Paris 2015 (began 3:20pm ET Fri 13 Nov), Sindoor 2025 (began 3:35pm ET 6 May), Crimea (airports seized Fri 28 Feb 2014).
+ I cannot verify from my own knowledge: Cuba 28 Dec 2026 (after my knowledge ends). The 2026 Venezuela (5 Jan) and Iran (2 Mar) dates look right.
+ With the 4 corrections: gold day +0.72% (t 3.7), next day -0.53% (t -2.9); S&P/Nasdaq +20d unchanged (+0.95 / +1.66; strikes +1.71 / +2.85); DAX day -0.66% (t -2.4); VIX -1.59;
+   oil unannounced day +1.24 / +1.43; 60d unchanged; announced-day fall shrinks from -7.0% to -4.5% WTI (t -1.0) and -5.7% to -2.1% Brent (t -0.5).
+ Coding I would question:
+  - Not military strikes: 2011-02-21 "Libya uprising hits oil" (named after the price move - chosen with hindsight), 2016-01-04 Saudi-Iran rupture (diplomatic; same day as the China crash), 2017-06-05 Qatar blockade, 2017-08-09 rhetoric, 2013-08-27 a strike that never happened, 2020-06-16 Galwan (no US market relevance). The six terror attacks are a different thing from strikes.
+    Without the 6 soft rows the proposer's lines get slightly STRONGER (S&P +20d +1.19 t 2.2; gold next day -0.76 t -4.0), so they are not what creates the result.
+  - announced=0 for 2024-04-15 (Iran's strike was telegraphed for days), 2024-10-28 (Israel's reply publicly promised for weeks), 2026-01-05 Venezuela (months of build-up) is doubtful. "Announced" has only 8 events and one of them (1991) is the whole oil result.
+  - supply=0 for 2008-08-08 Georgia (BTC pipeline) and 2000-10-12 Cole (Aden, tanker route) is arguable.
+  - 2014-07-17 mixes MH17 with the Gaza ground war and is coded region=other.
+
+3. EVENT SELECTION - my 79 additions, 1986-2026 (2 flagged as confounded and left out of the figures: Black Monday 19 Oct 1987, 13 May 2019 China tariffs)
+ On the 77 additions ALONE (excess, t, placebo two-sided p):
+  a. gold on the day +0.24% (67% up, t 2.0, p 0.10)   | gold next day +0.09% (55% UP, t 0.7) - give-back absent
+  b. S&P +20d +0.17% (t 0.4) | Nasdaq +0.28% (t 0.4) | strikes n 23: S&P +0.72% (t 0.9), Nasdaq +0.27% (t 0.2) | DAX on the day -0.26% (t -1.9)
+  c. unannounced on the day Brent +0.64% (t 2.2), WTI +0.55% (t 1.6) | 60d Brent +2.5%, WTI +1.7% (wrong sign) | no supply risk 60d +2.5% / +1.6% (wrong sign)
+     war WTI +5d +1.47% (t 0.7, 53% up, median +0.1) | announced on the day +0.1% / +0.25% (no fall)
+  d. VIX +20d -0.01 points (t 0.0)
+ COMBINED (134 events):
+  a. gold day +0.45% (72% up, t 4.1) | next day -0.19% (54% down, t -1.6)
+  b. S&P +20d +0.50% (t 1.5) | Nasdaq +0.87% (t 1.8) | strikes n 48: +1.24% (t 2.3) / +1.61% (t 2.0) | DAX day -0.44% (t -3.0)
+  c. unannounced day Brent +0.89% (t 3.2), WTI +0.91% (t 3.0) | 60d -1.6% / -1.9% (t -0.7 / -1.0) | no supply 60d -2.3% / -2.7% (t about -1) | war WTI +5d +3.31% (t 2.1, 62% up, median +1.05)
+  d. VIX +20d -0.69 points (t -1.8)
+ Caveat on my own list: the additions are on average lower-profile events, so some dilution is expected. But the well-known events are partly well known BECAUSE markets moved, which is the selection problem.
+
+4. DATA PROBLEMS
+ Gold: data_commod/GOLD.csv and data_daily/GOLD.csv are the same Yahoo futures series (closes differ on 1 day of 6,607). 35% of 2000-04 bars and 18% of 2005-09 bars have open=high=low=close, and about half the days to 2019 show volume under 100: the "close" is a settlement, taken earlier than the 4pm ETF close (regression gives GLD's previous day a weight of 0.13).
+  Against GLD (42 proposer events since Nov 2004): day 0 is ALL overnight gap (+0.62%; open-to-close 0.00%). Next day close-to-close -0.44% on GLD v -0.47% on the future, so the give-back on the proposer's list is NOT a timestamp artefact; it is about two thirds close-to-open (-0.29%) and one third intraday (-0.16%) on GLD.
+  But on my additions GLD next day is +0.07%, and combined -0.13% (t -1.1). Five events (2008-08-08 -4.2, 2026-03-02 -3.5, 2024-04-19 -2.8, 2025-05-07 -2.5, 2003-03-20 -2.1) carry half of it: without them -0.26%.
+  Any gold day up 0.5% or more since 2000 is followed by +0.02% - gold has no general next-day reversal.
+ Oil: 1991-01-17 is genuine (WTI 32.25 -> 21.48, -33%; Brent -30%), not a bad print - but it IS the "announced wars: oil falls" line. Winsorised, announced-day WTI is -2.9% not -7.0%.
+  Bigger problem: the FRED files in the repo have 1,119 (WTI) and 1,173 (Brent) business days with no price, about 3 times the number of holidays. 10 of 57 proposer events have a WTI "on the day" move that really spans 2-4 business days (e.g. 2003-03-20 is 19->21 Mar; 2006-07-12 is 11->17 Jul; 1996-09-03 is 29 Aug->4 Sep); 5 for Brent (1998-08-20 spans 7 days, 2001-10-08 spans 6).
+  The 2020-04-20 negative WTI print is dropped, which is fine; no event sits on it.
+  Medians, proposer list: unannounced day WTI +1.1 / Brent +0.7; 60d -3.0 / -2.6; no supply 60d -10.0 / -9.3; war WTI +5d +1.8 (mean +5.1 - the mean is 1990, 1991, 2022 and 2026 +33%; without the top two +2.3).
+  Futures and ETFs (same events since 2007): day and 60d figures agree with spot within about 1 point, so spot v future is not the issue. War +5d on tradeable prices: WTI future +3.9 (median +0.3), USO +2.8 (median +0.7).
+  The 60d fade is a calendar effect: the proposer's no-supply events by era - 2000-07 -10.8%, 2008-13 -17.9%, 2014-16 -19.0% (the 2008 and 2014-15 oil collapses, plus 9/11), 2017 on +1.7%.
+ S&P: Yahoo v FRED agree to 0.12% on 2,478 overlapping days; splice is fine. Dollar: the two indices correlate 0.93 but the broad one is a calmer basket (daily vol 0.35% v 0.45%); it does not matter because nothing is claimed.
+ Baseline matched by year: gold, DAX, oil-day, VIX lines unchanged. S&P +20d falls from +0.97 to +0.79 (t 1.6); strikes from +1.68 to +1.09 (t 1.5), Nasdaq strikes +2.89 to +2.05 (t 2.0). Oil 60d unannounced from -7.6 to -5.9 (t -1.6); no-supply -10.5 to -8.9.
+  i.e. about a third of the share result is that strikes cluster in strong years (2019, 2024-26).
+
+5. STATISTICS
+ Overlaps merged (first of any within 20 trading days): proposer 57 -> 48 events, strikes 25 -> 20.
+  S&P +20d +0.79% (t 1.4); Nasdaq +1.37% (t 1.6); strikes +1.25% (t 1.6) / +2.46% (t 2.0); VIX -1.38 (t -2.2); gold day +0.84 (t 3.8), next -0.59 (t -2.9); oil no-supply 60d -9.6 / -9.1 (t -2.3 / -2.1); war WTI +5d +5.6 (t 2.1).
+  Combined merged (100 events): gold day +0.35 (t 2.6), next -0.14 (t -1.0); S&P +0.40 (t 1.0); Nasdaq +0.64 (t 1.1); strikes +1.07 (t 1.4) / +1.21 (t 1.0); DAX day -0.60 (t -3.1); oil day +1.1 (t 3); 60d -1 to -4 (t -0.5 to -1.6); war WTI +5d +4.3 (t 2.2); VIX -0.64 (t -1.3).
+ Placebo (2,000 random date sets, same years), proposer list, two-sided p: gold day 0.000; gold next day 0.000; DAX day 0.000; oil day 0.01 / 0.002; war WTI +5d 0.001;
+   S&P +20d 0.13; Nasdaq +20d 0.05; strikes S&P 0.18, Nasdaq 0.04; oil 60d unannounced 0.06 / 0.08, no-supply 0.016; VIX +20d 0.03.
+  Combined list: gold day 0.000, DAX day 0.001, oil day 0.000, war WTI +5d 0.01; gold next day 0.05; S&P 0.35; Nasdaq 0.26; strikes 0.18; oil 60d 0.3-0.7; VIX 0.12.
+ Multiple testing: 16 groups x 14 markets x 7 horizons = 1,547 cells. Chance at the nominal rate would give about 70 with |t| of 2 or more; random dates in these years actually give 100 (range 59-155) because of small groups and fat tails. The proposer found 148 (86 marked SUPPORTED, 47 in testing). 8% of random sets match or beat 148.
+  25 of the 148 are in the 8-event "announced" group and 13 in the 6-event "terror" group.
+
+6. TRADEABILITY (net of cost and financing; "any day" = the same trade on every day)
+ (i) Short gold at the event close, cover next close (cost 0.03%):
+   proposer list net +0.45% a trade (median +0.16, 62% win, worst -2.0, worst run 4 losers, 1.8 a year; 2000s +1.19, 2010s -0.02, 2020s +0.67; since 2014 +0.38). On GLD +0.34%.
+   my additions -0.18% (43% win, worst run 8). Combined +0.10% (51% win, t 0.8). Any day -0.09%.
+   ONE DAY LATE: proposer list -0.23% (38% win), combined -0.13%. Dead if the entry slips a day.
+ (ii) Long S&P / Nasdaq 20 days (cost 0.03%, financing 7% a year, about 0.55% for the hold). Any day: S&P +0.21% (+0.36% since 2014), Nasdaq +0.44% (+0.65%).
+   proposer, all 57: S&P +1.16% (median +1.39, 65% win, worst -9.9, run 4, 1.4/yr; 2010s +0.52, 2020s +1.95; since 2014 +1.08) | Nasdaq +2.11% (68%, worst -12.3)
+   proposer, strikes 25: S&P +1.92% (68% win, worst -7.1, 0.6/yr; since 2014 +2.29, 78% win) | Nasdaq +3.30% (76%, worst -9.8)
+   additions, all 77: S&P +0.38%, Nasdaq +0.72% | strikes 23: S&P +0.93% (74% win, worst -10.7), Nasdaq +0.71% (61%, worst -20.2)
+   combined, strikes 48: S&P +1.45% (median +2.12, 71% win, worst -10.7, run 2, 1.2/yr; since 2014 +1.84, 78% win) | Nasdaq +2.06% (69%, worst -20.2; since 2014 +2.62)
+   One day late, combined strikes: S&P +1.15%, Nasdaq +1.81% - a day's delay costs about 0.3%, not fatal.
+   Before 2014 the combined strike result is zero (S&P excess +0.04%, n 12); it is all 2014-2026 (n 36, +1.63% excess, +1.12% against those years' own drift).
+ (iii) Short oil from day 5 to day 60, unannounced and no supply at risk (cost 0.10%, 3% a year):
+   proposer list n 23: WTI +7.8% net (median +9.1, 70% win, worst -25.7; 2000s +12.8, 2010s +5.8, 2020s +3.8), Brent +6.9%.
+   additions n 41: WTI -6.5% (41% win, worst -58%, run of 5 losers), Brent -7.1%. Combined n 64: WTI -1.4%, Brent -2.1% (52% win, worst -58% / -75%). Any day -3.6%.
+   Adverse move inside the hold, combined: 80th percentile -20%, 95th -39%.
+   Checker-439 list (25): Brent day5->60 +4.6% net (median +1.1, 64% win, t 1.2, worst -27.8); on the future from 2007 +5.4% (median +1.9, t 1.4).
+ (iv) Long WTI at the event close for 5 days after a war outbreak (cost 0.10%, 7% a year):
+   proposer n 17: +4.9% net (median +1.7, 71% win, worst -6.4, 0.4/yr; 1990s +12.0, 2000s -1.2, 2010s +1.7, 2020s +9.0). WTI future from 2000: +3.8% (median +1.4, 62%). USO: +2.7%.
+   additions n 15: +1.5% (median -0.1, 47% win); on the future +0.9% (36% win). Combined n 32: +3.3% (median +0.8, 59% win, t 2.1); future +2.5% (median 0.0, 50% win); USO +2.0%.
+   One day late, combined: +2.75% (62% win) - no worse, as checker 439 found.
+
+7. THE OBJECTIVE (GPR) LIST
+ - It is mostly a different list. Only 10 of the 57 named events have a GPR spike date within 4 days after them; only 16 of the 39 GPR dates since 1986 follow ANY event on my combined list.
+   Many are terror or domestic incidents (Oklahoma City 1995, Boston 2013, New York 2016 and 2017, Manchester, Berlin, Moscow 2011, Bondi Dec 2025). It tests "newspaper terror spikes", not "military strikes".
+ - 8 of 42 index dates are a Saturday or Sunday. The spike fires 0, 1 or 2 days after the event (Ukraine: invasion 24 Feb, spike 26 Feb), so the "trading day before the index date" rule sometimes starts after the reaction: for Ukraine the "on the day" window is 24 Feb close to 28 Feb close and misses the invasion day entirely.
+ - Its numbers neither support nor contradict: every headline line has |t| under 1.2 (gold day +0.26 t 0.7; gold next -0.22 t -1.0; S&P +20d +0.11 t 0.2; Nasdaq +0.31; VIX -0.34 t -0.5; Brent 60d -3.4 t -0.9; WTI 60d -0.1). "Same sign" is a coin toss per line and should not count as confirmation.
+ - Alternative fixed before looking (top 40 days by acts level, 30-day spacing): gold on the day -0.36% (wrong sign, t -1.5), gold next day -0.54% (t -3.1), S&P +20d +0.33% (t 0.5), Nasdaq +1.09% (t 1.0), VIX +20d -1.69 (t -2.8), oil 60d about zero. By headline GPR level instead: all |t| under 1.5. Mixed; nothing here rescues the share or oil lines.
+
+8. VERDICTS against the registered marks
+ a. Gold up on the day: CONFIRMED, smaller - about +0.3 to +0.5% (72% up), all in the overnight gap; not capturable after the news.
+    Gold gives it back next day: WEAKER, close to NOT CONFIRMED - passes on the proposer's list only; +0.09% on new events; combined -0.19% (t -1.6), merged -0.14% (t -1.0); fails the 60% mark (54% down). Honest size 0 to -0.2%.
+ b. Shares do not reliably fall on the day (US): CONFIRMED. DAX down on the day: CONFIRMED, about -0.3 to -0.6%.
+    S&P / Nasdaq +20d after all events: NOT CONFIRMED (combined +0.5% / +0.9%, t 1.5-1.8; +0.3% / +0.6% against same-year drift; zero on new events).
+    After limited strikes: WEAKER - combined +1.2% / +1.6% (t 2.3 / 2.0) but +0.7% / +1.0% against same-year drift (t 1.4), t 1.0-1.4 once overlaps are merged, placebo p 0.18, nothing before 2014. Honest size +0.5 to +1% over 20 days above drift, unproven.
+ c. Oil up on the day when unannounced: CONFIRMED, about +0.6 to +0.9% (not tradeable after the fact).
+    Oil 7-10% lower 60 days later: NOT CONFIRMED - wrong sign on new events; the proposer's figure is the 2008 and 2014-15 oil collapses.
+    WTI +5d after war outbreaks: WEAKER - mean +1.5% on new events to +3.3% combined, but median +0.1 to +1.0 and 53-62% up; four events (1990, 1991, 2022, 2026) make the average. Same conclusion as checker 439.
+    Announced wars, oil falls on the day: NOT CONFIRMED - one event (17 Jan 1991).
+ d. VIX -1.6 points over 20 days: NOT CONFIRMED - zero on new events, combined -0.7 (t -1.8), merged -0.6 (t -1.3).
+ e. Bonds, dollar, bitcoin nothing reliable: CONFIRMED (dollar +0.08% on the day, t 2.5 combined - too small to matter).
+
+9. CUBA, 28 Dec 2026 (US limited strike, no oil supply at risk)
+ So far in the data: S&P -0.16% on the day, -0.34% next day; Nasdaq -0.38%, -0.61%; gold -1.2% and -1.2% (gold FELL - against line a); WTI future -1.3%, -1.6%; Brent future -0.7%, -3.8%; VIX +0.6. A non-event for markets so far.
+ What the confirmed part says: nothing confirmed applies after the first day. The ranges below are history, not edges (lower quartile / median / upper quartile; "ordinary" = any day):
+  S&P   5d: strikes -0.3 / +0.9 / +1.6 (ordinary -1.1 / +0.3 / +1.5) | 20d: -0.3..+0.1 / +1.9..+2.7 / +4.3 (ordinary -1.9 / +1.0 / +3.4) | 60d: +1.4..+1.9 / +3.7..+4.3 / +6.5..+7.5 (ordinary -2.4 / +2.4 / +7.0)
+  Nasdaq 5d: -0.4 / +1.4 / +2.3 | 20d: -0.4 / +2.5..+3.2 / +5.3 | 60d: -0.7..+1.5 / +4.8..+5.9 / +7.9..+9.5 (ordinary 20d -2.1 / +1.4 / +4.5)
+  (ranges are US limited strikes n 28 .. all limited strikes n 48). The 10 US strikes outside the Middle East: S&P 20d -0.8 / +1.7 / +4.1, 70% up - the same as ordinary.
+  WTI   5d: -4.4 / -0.4 / +2.5 | 20d: -10.6 / -3.4 / +7.8 | 60d: -13.3 / -1.3 / +8.3 (US limited strikes; ordinary 20d -5.6 / +0.7 / +7.0). Wide and centred near zero: no call.
+  Gold  5d: -1.6 / 0.0 / +1.7 | 20d: -1.1 / +0.6 / +4.2 | 60d: -2.4 / +3.7 / +9.4 (ordinary 20d -2.0 / +0.7 / +3.9). No call.
+
+WHAT A TRADER COULD ACT ON
+ - Long S&P 500 (or Nasdaq) after a limited strike, 20 trading days: the only candidate, and only "in testing". Expect about +0.5 to +1% above drift, 70-75% winners, about 1 trade a year. A one-day-late entry is fine.
+   Stop distance from history (worst close inside the 20 days, 48 strikes): S&P 80th percentile -2.6%, 95th -9.7%, worst -12.3%; Nasdaq -4.0%, -12.1%, worst -22%.
+   It is mostly ordinary drift in strong years; register it and paper-trade it, do not size it up. For Cuba the entry (28 Dec close) is already 0.3-0.6% under water.
+ - Long WTI 5 days after a genuine war outbreak in or beside an oil producer: in testing only, median near zero, pays only in the rare big one. Stop: 80th percentile -4.2%, 95th -6.9%, worst -8.8%. Not relevant to Cuba (a strike, no supply at risk).
+ DROP
+ - Short gold the day after: gone on new events, loses if entered a day late. (Stop, if anyone insists: 80th -0.9%, 95th -1.4%.)
+ - Short oil day 5 to day 60: drop. Loses on new events; adverse moves of 20% (80th) to 39% (95th).
+ - Announced wars oil falls; VIX lower after 20 days; anything from the "announced" (8) or "terror" (6) groups.
+ - Gold up / oil up / DAX down on the day are real but are descriptions of the opening gap, not trades.
+
+LIMITS OF THIS CHECK
+ - Event dates and my additions come from my own memory with no outside source; no web access was used. Cuba and anything after early 2026 I could not verify independently.
+ - Kind / supply / announced coding of my additions is my judgement; a different coder would move a few events between groups.
+ - The FRED oil files have far more missing days than holidays; I worked around it with futures and ETFs but did not repair the files.
