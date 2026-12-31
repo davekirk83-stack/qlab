@@ -1,0 +1,72 @@
+CHECKER 537b - exact-patch check of gamma_filter_and_wording.patch on the live daily runner (31 Dec 2026)
+Own files: ig_daily_books_patched.py (the patch applied to a copy), replay.py (gate replay over runs/gex/gex_daily.csv). src/ not touched,
+proposal/ not touched (checksums identical before and after), nothing committed, pushed or dispatched.
+
+VERDICT
+ Change 1 (junk filter 0.01 -> 1.0bn):  APPROVE AS IS.
+ Change 2 (log wording):                APPROVE AS IS. One optional hardening line is given in section 3; it is not needed under today's config.
+
+1. THE PATCH
+ - Applies cleanly to the current src/ig_daily_books.py (last commit 1c4a66fd, 29 Dec), no offset, no fuzz. python3 -m py_compile passes.
+ - The diff is 4 changed/added lines and nothing else: line 296 (threshold and its comment), line 305 (gneg = False), new line 307
+   (gneg = True inside the existing gamma branch), line 323/324 (message chosen by gneg). These are the three intended edits (the wording edit
+   needs the flag, so it is two lines plus the message line). No change to sizes, caps, conditions or any other book.
+
+2. CHANGE 1 - replay of gex_negative() under both thresholds (48 S&P rows, 22 Nov - 31 Dec)
+ Distribution of |reading|: 5 rows under 0.01 (already dropped), 9 rows 0.015-0.216, then a clear gap, 1 row at 1.603, 33 rows from 5.2 to 132.9.
+ Gate answer by date and job (open job = sees rows before the day plus that day's first row; late jobs = all of that day's rows), and after
+ every single row in file order. The answer changes on exactly three readings:
+   23 Dec  first row -0.021 (spot 7318).  OLD negative, NEW positive (falls back to 22 Dec +13.3). Same evening's real reading +23.3. NEW is right.
+   24 Dec  first row -0.029 (spot 7378).  OLD negative, NEW positive (23 Dec +23.3). Same evening +23.7. NEW is right.
+   28 Dec  only row  -0.020 (spot 7419).  OLD negative, NEW positive (26 Dec +23.7). Next day +29.9 at the same index level. NEW is right.
+           Because 28 Dec had no second row, OLD stayed "negative" for every job that day AND for the 29 Dec European open (before that day's
+           reading arrived); NEW reads positive throughout.
+   On 23 and 24 Dec the later jobs of the day are unchanged (the evening reading replaces the junk one under both thresholds).
+ The other six rows in the 0.01-1.0 band change nothing: 24 Nov (-0.216, -0.132), 12 Dec (-0.074 twice), 18 Dec (-0.145), 19 Dec (-0.015).
+ Each falls back to a real negative reading (-1.6, -66.8, -15.8, -7.1), so the gate says "negative" either way.
+ Is any genuine small negative reading now wrongly ignored? No. All nine rows in the band are 30 to 1,500 times smaller than the real
+ readings either side of them, and eight of the nine carry strike levels 600-1,200 points from the index (e.g. call wall 8125 with the
+ index at 7419), the mark of a failed pull. None looks like a true reading near zero. A true reading inside +/-1bn would mean gamma is
+ at its turning point, where the sign carries no information; carrying the previous valid reading forward is the sensible treatment.
+ Is 1.0 the right number? Yes. It sits in the empty gap between 0.216 and 1.603. A higher mark (3 or 5) would change only the 22 Nov row
+ (-1.603, which looks real: turning point 6859 next to the index at 6910) and nothing since. No reason to go higher.
+ Small inaccuracy in the proposal text only: it gives the junk range as "0.000 to 0.145"; the largest is 0.216 (24 Nov). The count of 14 is right.
+ Staleness (5 days): under NEW no job on any date in the file falls through to SqueezeMetrics. The longest gap between valid dates is 6 days
+ under both thresholds (4 Dec to 10 Dec, when the recorder wrote no S&P row at all on 5-9 Dec); the 10 Dec pre-open row closed it in time.
+ The new threshold adds risk only if junk rows are the only S&P rows for more than 5 days; the longest junk-only run so far is two dates.
+ If it happened: SqueezeMetrics ends 20 Nov, is stale, the gate returns False, and dip entries go ahead at normal size inside the usual 2%
+ and cap rules. That is the same failure direction as today (it is what a recorder outage already does). Acceptable; unlikely.
+ Other readers of gex_daily.csv: none. In src/ and .github/ only gex_recorder.py writes it and ig_daily_books.py reads it. Nothing reads the
+ "regime" column. The recorder's own floor (net under 0.01bn is not recorded) is not a reader's threshold but is the same weakness at
+ source: it still writes rows of 0.015-0.216. Worth raising there too, as a separate change; this patch does not depend on it.
+
+3. CHANGE 2 - wording
+ - gneg is set to False on the first line of open_pos, before any branch, so it is defined on every path. It becomes True only inside the
+   existing gamma branch. The skip condition (size > want * 1.0001 and not tps_min) is character-for-character the same; only the text differs.
+ - When gneg is False the old message prints, unchanged. The message line is inside "if LIVE:", so demo mode never reaches it; the demo
+   line (size floor at IG's minimum) is untouched.
+ - Is "gamma" always the true cause when gneg is True? For RSI4 and RSI4L, yes: they are sized by fit(), which only ever passes a stake
+   at or under the intended one, so the skip can only come from the halving. The one path where the IG minimum could be the real cause
+   while gamma is also negative is a first TPS entry on an index. Live TPS is limited to gold in config/live_pot.json and is turned away
+   earlier, so this cannot happen today. If DK ever lets TPS trade indexes live, this replacement line keeps the two causes apart
+   (optional, not a condition of approval):
+     if size > want * 1.0001 and not tps_min: log(f"SKIP {book} {name}: S&P dealer gamma is negative - index dip entry skipped (deliberate: doc 537, checker 537)" if gneg and size <= want * 2 * 1.0001 else f"SKIP {book} {name}: IG minimum {size}/pt is more than {RISK:.0%} risk ({want:.4f}/pt)"); return None
+ - Who reads the old text: nothing the live system depends on. In src/ and .github/ the phrase appears only where it is printed. The new
+   line still starts with "SKIP", so the replay harness (runs/research/gamma537/replay537.py) still keeps it.
+   Research readers that will stop counting these skips if rerun on the new text: runs/research/checker537/a2.py and
+   runs/research/gamma537/read537.py (count "more than"), runs/research/checker529/c3_expo.py and c5_today.py ("is more than"), and
+   runs/research/checker470/analysis.py (its minimum-stake category). All are one-off analyses; none feeds a live decision.
+ - Cosmetic, not blocking: the line before the skip still logs "S&P dealer gamma negative - half size", and the code comment still says
+   "half risk", although live always skips. The log will now read "half size" then "skipped".
+
+4. OTHER POINTS
+ - _GEX cache: one read per process. Each scheduled job is its own process, so each job reads the file once. Fine.
+ - The live workflow checks the repo out when the job starts and then waits for its target time, with no pull after the wait. The US-open job
+   starts from the 12:55 or 13:55 UTC timer; the recorder's 12:37 timer often fires late. So the US-open job may or may not see that
+   morning's reading. The replay covers both cases; the only extra date that changes when the morning row is not seen is 29 Dec (above).
+ - Time zones: the recorder stamps rows with the runner's date (UTC) and the staleness test uses UTC now minus that date at midnight,
+   whole days. Consistent. Friday's evening run sometimes lands after midnight and is dated Saturday; harmless.
+ - Not covered by this patch and still open from checker 537 (c): the recorder's real readings swing sign within a day (30 Dec +17.8
+   then -11.5; 24 Nov -0.2 then +12.0), and the recorder has never been compared with SqueezeMetrics on common dates.
+ - I did not run the patched runner (it needs IG credentials and would be a live process); behaviour was checked by reading the code and
+   by replaying the gate's own logic on the file.
