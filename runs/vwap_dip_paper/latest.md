@@ -1,4 +1,4 @@
-# Crypto dip-on-an-up-day paper book (Binance 15-minute bars to 2026-12-30 02:45 UTC)
+# Crypto dip-on-an-up-day paper book (Binance 15-minute bars to 2026-12-31 03:00 UTC)
 
 Paper only, no orders. Coin up 2%+ on the day; resting bid about 1% under the day's average price; sold back at the average (doc 523; independent check: made money, faded since 2024, unproven).
 Counted from 30 Dec 2026. About 11 trades a month expected, in bursts on market-wide days. Judged at 50 signals. Revolut X's own fills are still to be logged beside these.
