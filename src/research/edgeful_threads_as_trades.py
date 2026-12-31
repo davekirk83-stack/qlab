@@ -30,18 +30,19 @@ t of 2 or more, positive in 60% of years. About 80 lines are being looked at, so
 proper build and the independent check."""
 import numpy as np, pandas as pd, glob, warnings; warnings.filterwarnings("ignore")
 C1 = 0.87e-4; R = []
+import os; NEUTRAL = os.environ.get("NEUTRAL") == "1"   # second pass (added after the first run, see doc 535): a bar that touches both stop and target counts half each, and the entry bar is skipped. The first rule ("stop first", entry bar stop only) is harsh on tight trades on 5-minute bars.
 def sim(o, h, l, c, i, side, e, stop, tgt=None, be=None, cost=C1):
     arr = isinstance(tgt, np.ndarray)
     for k in range(i, len(c)):
         t = tgt[k] if arr else tgt
-        if side == 1:
-            if l[k] <= stop: return (stop if k == i else min(stop, o[k])) / e - 1 - 2 * cost, 0
-            if k > i and t is not None and h[k] >= t: return max(t, e) / e - 1 - 2 * cost, 1
-            if be is not None and h[k] >= be: stop = max(stop, e)
-        else:
-            if h[k] >= stop: return -((stop if k == i else max(stop, o[k])) / e - 1) - 2 * cost, 0
-            if k > i and t is not None and l[k] <= t: return -(min(t, e) / e - 1) - 2 * cost, 1
-            if be is not None and l[k] <= be: stop = min(stop, e)
+        if NEUTRAL and k == i: continue
+        hs = (l[k] <= stop) if side == 1 else (h[k] >= stop); ht = k > i and t is not None and ((h[k] >= t) if side == 1 else (l[k] <= t))
+        rs = side * ((stop if k == i else (min(stop, o[k]) if side == 1 else max(stop, o[k]))) / e - 1) - 2 * cost
+        if ht: tp_ = max(t, e) if side == 1 else min(t, e); rt = side * (tp_ / e - 1) - 2 * cost
+        if hs and ht and NEUTRAL: return (rs + rt) / 2, .5
+        if hs: return rs, 0
+        if ht: return rt, 1
+        if be is not None and ((h[k] >= be) if side == 1 else (l[k] <= be)): stop = max(stop, e) if side == 1 else min(stop, e)
     return side * (c[-1] / e - 1) - 2 * cost, np.nan
 def add(name, day, ret, won=np.nan): R.append((name, day, day.year, ret * 1e4, won))
 def first_break(h, l, o, i0, H, L, i1=None):
@@ -137,13 +138,13 @@ for day, g in n.groupby("sess"):
                 k, s, e2 = fb
                 for nm, x in (("target 0.2x, stop 0.2x", .2), ("target 0.5x, stop 0.5x", .5)): r, w = sim(o, h, l, c, k, s, e2, e2 - s * x * W, e2 + s * x * W); add(f"ON first break of the overnight range: {nm}", day, r, w)
                 r, w = sim(o, h, l, c, k, s, e2, (H + L) / 2); add("ON first break of the overnight range: stop midpoint, to the close", day, r)
-T = pd.DataFrame(R, columns=["trade", "day", "y", "bp", "won"]); T.to_csv("runs/research/maps/edgeful_threads_trades.csv.gz", index=False)
+T = pd.DataFrame(R, columns=["trade", "day", "y", "bp", "won"]); T.to_csv("runs/research/maps/edgeful_threads_trades" + ("_neutral" if NEUTRAL else "") + ".csv.gz", index=False)
 def ts(x): return x.mean() / (x.std() / len(x) ** .5) if len(x) > 5 and x.std() > 0 else np.nan
 rows = []
 for nm, X in T.groupby("trade"):
     ys = sorted(X.y.unique()); half = ys[len(ys) // 2]; a, b = X[X.y < half], X[X.y >= half]; yr = X.groupby("y").bp.sum(); w = X.won.dropna(); t = ts(X.bp)
     ok = len(X) >= 60 and X.bp.mean() > 0 and a.bp.mean() > 0 and b.bp.mean() > 0 and t >= 2 and (yr > 0).mean() >= .6
     rows.append(dict(trade=nm, n=len(X), per_year=round(len(X) / len(ys)), bp=X.bp.mean(), t=t, h1=a.bp.mean(), h2=b.bp.mean(), yrs_up=f"{(yr>0).sum()}/{len(yr)}", profitable=(X.bp > 0).mean(), target_hit=w.mean() if len(w) > 20 else np.nan, y2026=X[X.y == 2026].bp.mean(), total_pct=X.bp.sum() / 100, PASS="PASS" if ok else ""))
-S = pd.DataFrame(rows); S.to_csv("runs/research/maps/edgeful_threads_summary.csv", index=False); pd.set_option("display.width", 320); pd.set_option("display.max_colwidth", 70)
+S = pd.DataFrame(rows); S.to_csv("runs/research/maps/edgeful_threads_summary" + ("_neutral" if NEUTRAL else "") + ".csv", index=False); pd.set_option("display.width", 320); pd.set_option("display.max_colwidth", 70)
 print(f"{len(S)} trade lines; passes {int((S.PASS=='PASS').sum())}; chance would give about {0.025*len(S):.0f} at t 2 before the other marks\n")
 print(S.round({"bp": 1, "t": 1, "h1": 1, "h2": 1, "profitable": 2, "target_hit": 2, "y2026": 1, "total_pct": 0}).to_string(index=False))
