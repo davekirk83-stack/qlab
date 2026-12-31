@@ -1,7 +1,13 @@
-16:08:27 job eu_close; daily sub-book £501.63, open positions 7
-16:08:28 switch_account: error.switch.accountId-must-be-different
-16:08:29 S3 DAX: RSI2 99.3 IBS 0.90 uptrend sigma 0.0102 -> no entry
-16:08:29 TT DAX: no entry
-16:08:29 S3 FTSE: RSI2 98.0 IBS 0.33 uptrend sigma 0.0078 -> no entry
-16:08:29 TT FTSE: no entry
-16:08:30 done; book £501.63, open [('HALLO', 'DAX', 0.04), ('HALLO', 'FTSE', 0.04), ('TPSS', 'US500', 0.04), ('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TPSS', 'US500', 0.08)]
+16:08:39 job eu_close; daily sub-book £501.85, open positions 5
+16:08:40 switch_account: error.switch.accountId-must-be-different
+16:08:42 CLOSE HALLO DAX 21 days: 0.04/pt 25383.7 -> 26368.8 = £+1.41 (book £503.26)
+16:08:42 OPEN TOM DAX 0.04/pt (counted at 0.0033/pt) at 26377.1 stop 24858.1
+16:08:43 OPEN HALLO DAX 0.04/pt (counted at 0.0021/pt) at 26376.5 stop 23946.0
+16:08:43 S3 DAX: RSI2 29.2 IBS 0.04 uptrend sigma 0.0101 -> no entry
+16:08:43 TT DAX: no entry
+16:08:44 CLOSE HALLO FTSE 21 days: 0.04/pt 10703.4 -> 10923.4 = £+1.04 (book £504.29)
+16:08:44 OPEN TOM FTSE 0.04/pt (counted at 0.0098/pt) at 10927.8 stop 10413.6
+16:08:44 SKIP HALLO FTSE: equity-index risk would be £35.25 > 6% of the book
+16:08:44 S3 FTSE: RSI2 37.3 IBS 0.39 uptrend sigma 0.0078 -> no entry
+16:08:44 TT FTSE: no entry
+16:08:45 done; book £504.29, open [('SANTA', 'DAX', 0.04), ('SANTA', 'FTSE', 0.04), ('SANTA', 'US500', 0.04), ('TOM', 'DAX', 0.04), ('HALLO', 'DAX', 0.04), ('TOM', 'FTSE', 0.04)]
