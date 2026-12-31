@@ -1,11 +1,15 @@
-20:40:00 job us_close; daily sub-book £458.11, open positions 3
-20:40:01 switch_account: error.switch.accountId-must-be-different
-20:40:03 TPS book £+0.00 (realised -37.05, open +0.00); stop at -£20
-20:40:03 pot £404.10 (start £500, all books -94.40); entries on
-20:40:04 IBS NQ: IBS 0.33 -> no entry
-20:40:04 CON NQ: sleeves on: none
-20:40:04 TT NQ: no entry
-20:40:04 IBS US500: IBS 0.27 -> no entry
-20:40:04 CON US500: sleeves on: none
-20:40:04 TT US500: no entry
-20:40:05 done; book £458.11, open [('SANTA', 'DAX', 0.01), ('SANTA', 'FTSE', 0.01), ('SANTA', 'US500', 0.01)]
+20:40:01 job us_close; daily sub-book £458.11, open positions 4
+20:40:03 switch_account: error.switch.accountId-must-be-different
+20:40:04 TPS book £+0.00 (realised -37.05, open +0.00); stop at -£20
+20:40:04 pot £402.26 (start £500, all books -96.16); entries on
+20:40:05 fit: minimum 0.01/pt risks £11.40 even at 2 ATR (> 2%) — skip
+20:40:05 IBS NQ: IBS 0.38 -> no entry
+20:40:05 CON NQ: sleeves on: none
+20:40:05 TT NQ: no entry
+20:40:05 SKIP TOM US500: equity-index risk would be £36.65 > 8% of the book
+20:40:05 IBS US500: IBS 0.38 -> no entry
+20:40:05 CON US500: sleeves on: none
+20:40:05 TT US500: no entry
+20:40:06 fit: minimum 0.01/pt risks £12.87 even at 2 ATR (> 2%) — skip
+20:40:07 OPEN TOM GOLD 0.01/pt (counted at 0.0100/pt) at 3575.1 stop 3110.4
+20:40:07 done; book £458.11, open [('SANTA', 'DAX', 0.01), ('SANTA', 'FTSE', 0.01), ('SANTA', 'US500', 0.01), ('TOM', 'DAX', 0.01), ('TOM', 'GOLD', 0.01)]
