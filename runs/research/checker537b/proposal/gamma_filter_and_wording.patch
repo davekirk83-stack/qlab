@@ -1,0 +1,31 @@
+--- src/ig_daily_books.py	2026-12-29 13:29:08.825139263 +0000
++++ /tmp/idb_new.py	2026-12-31 19:58:05.236674074 +0000
+@@ -293,7 +293,7 @@
+         root = os.environ.get("QLAB_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+         f = os.path.join(root, "runs", "gex", "gex_daily.csv")
+         if os.path.exists(f):
+-            g = _pd.read_csv(f); g = g[(g.sym == "_SPX") & (g.net_gex_bn.abs() >= 0.01)]   # skip junk ~0 readings (1 Dec, Yahoo off-hours)
++            g = _pd.read_csv(f); g = g[(g.sym == "_SPX") & (g.net_gex_bn.abs() >= 1.0)]   # skip junk near-zero readings (checker 537: the pre-open recorder run returns -0.02 to -0.15bn on some days, between real readings of 5-130bn; 0.01 let them through and they read as "negative")
+             if len(g) and (_pd.Timestamp.utcnow().tz_localize(None) - _pd.Timestamp(g.date.iloc[-1])).days <= 5: _GEX = float(g.net_gex_bn.iloc[-1]) < 0; return _GEX
+         g = _pd.read_csv(os.path.join(root, "runs", "gex", "squeezemetrics_dix.csv"))
+         if (_pd.Timestamp.utcnow().tz_localize(None) - _pd.Timestamp(g.date.iloc[-1])).days <= 5: _GEX = float(g.gex.iloc[-1]) < 0
+@@ -302,8 +302,9 @@
+ DIP_BOOKS = ("RSI4", "RSI4L", "TPS", "RSI4D")
+ 
+ def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=None, extra=None, want=None, risk=None, side=1, limit_pts=None):
+-    want = size if want is None else want
++    want = size if want is None else want; gneg = False
+     if book in DIP_BOOKS and name in IDX and gex_negative():   # doc 260: dealers short gamma -> dip books at half risk
++        gneg = True
+         want = want * 0.5; risk = risk * 0.5 if risk is not None else None
+         if not LIVE: size = max(ig.min_size(epic), math.floor(want * 100) / 100)   # checker 414: half size must not fall below IG's minimum (IG rejects the order)
+         log(f"{book} {name}: S&P dealer gamma negative - half size ({want:.4f}/pt)")
+@@ -320,7 +321,7 @@
+             if lost <= -lim: log(f"{book} LOSS LIMIT: live result £{lost:+.2f} is at or beyond -£{lim:.0f} - no new {book} entries until DK restarts it"); return None
+         if book == "TPS" and s.get("tps", {}).get("stopped"): log(f"SKIP TPS {name}: TPS stopped at its £ limit (DK restarts it)"); return None
+         tps_min = book == "TPS" and L.tier(s.get("pot_now", START_EQ)).get("tps_min_stake", False)
+-        if size > want * 1.0001 and not tps_min: log(f"SKIP {book} {name}: IG minimum {size}/pt is more than {RISK:.0%} risk ({want:.4f}/pt)"); return None
++        if size > want * 1.0001 and not tps_min: log(f"SKIP {book} {name}: S&P dealer gamma is negative - index dip entry skipped (deliberate: doc 537, checker 537)" if gneg else f"SKIP {book} {name}: IG minimum {size}/pt is more than {RISK:.0%} risk ({want:.4f}/pt)"); return None
+         want = size   # live: the stake placed is the stake counted
+     # 22 Nov (doc 254): live 17-19 Nov TPS held US 500 AND Wall Street together = the same bet twice; Wall Street at minimum stake lost
+     # £16-19 a trade, 15x the US 500 legs. Rules: one US index market at a time across all books; no Wall Street for TPS under a £1,000 pot.
