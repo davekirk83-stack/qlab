@@ -1,18 +1,22 @@
-07:38 all transactions: 118 by type: {'DEAL': 98, 'DEPO': 10, 'WITH': 10} | non-deal rows: 20
+07:42 all transactions: 106 by type: {'DEAL': 80, 'WITH': 14, 'DEPO': 12} | non-deal rows: 26
            date              dateUtc          openDateUtc                                              instrumentName period profitAndLoss transactionType                              reference openLevel closeLevel size currency  cashTransaction
-0    2026-12-30  2026-12-30T00:05:02  2026-12-30T00:05:02                                 Short Interest for 29/12/27      -         £0.02            DEPO  CS26606011823179858910204711911845468         -          0    -        £            False
-1    2026-12-29  2026-12-29T23:55:43  2026-12-29T23:55:43                                  Long Interest for 29/12/27      -        £-0.74            WITH  CS26606011823179858854380211911930468         -          0    -        £            False
-8    2026-12-29  2026-12-29T19:50:54  2026-12-29T19:50:54             Daily Admin Fee - FX Interest for 1 day USD/JPY      -        £-0.15            WITH  CS26606011823179857385489811911485468         -          0    -        £            False
-10   2026-12-29  2026-12-29T19:41:22  2026-12-29T19:41:22  Daily Financing Adjustment - FX Interest for 5 day USD/JPY      -         £0.88            DEPO  CS26606011823179857328278811911670468         -          0    -        £            False
-33   2026-12-29  2026-12-29T00:18:22  2026-12-29T00:18:22                                 Short Interest for 28/12/27      -         £0.02            DEPO   CS2660601182317985035029171191151468         -          0    -        £            False
-34   2026-12-29  2026-12-29T00:09:16  2026-12-29T00:09:16                                  Long Interest for 28/12/27      -        £-0.86            WITH  CS26606011823179850295622311911134468         -          0    -        £            False
-53   2026-12-28  2026-12-28T11:37:32  2026-12-28T11:37:32             Daily Admin Fee - FX Interest for 3 day USD/JPY      -        £-0.40            WITH  CS26606011823179845785265211911819468         -          0    -        £            False
-54   2026-12-28  2026-12-28T11:28:04  2026-12-28T11:28:04  Daily Financing Adjustment - FX Interest for 1 day USD/JPY      -         £0.14            DEPO   CS2660601182317984572848031191170468         -          0    -        £            False
-63   2026-12-27  2026-12-27T23:05:33  2026-12-27T23:05:33                     Short Interest for 25/12/26 to 27/12/27      -         £0.06            DEPO  CS26606011823179841273319911911110468         -          0    -        £            False
-64   2026-12-27  2026-12-27T22:56:14  2026-12-27T22:56:14                      Long Interest for 25/12/26 to 27/12/27      -        £-2.91            WITH  CS26606011823179841217400011911354468         -          0    -        £            False
-65   2026-12-25  2026-12-25T06:33:16  2026-12-25T06:33:16             Daily Admin Fee - FX Interest for 1 day USD/JPY      -        £-0.15            WITH   CS2660601182317981803960631191149468         -          0    -        £            False
-66   2026-12-25  2026-12-25T06:23:43  2026-12-25
-07:38 transactions for the probe markets: 0
-Empty DataFrame
-Columns: [date, dateUtc, openDateUtc, instrumentName, period, profitAndLoss, transactionType, reference, openLevel, closeLevel, size, currency, cashTransaction]
-Index: []
+0    2026-12-31  2026-12-31T00:11:43  2026-12-31T00:11:43                                 Short Interest for 30/12/27      -         £0.02            DEPO  CS26606011823179867590377611911735468         -          0    -        £            False
+1    2026-12-31  2026-12-31T00:02:32  2026-12-31T00:02:32                                  Long Interest for 30/12/27      -        £-0.74            WITH  CS26606011823179867535239611911799468         -          0    -        £            False
+2    2026-12-30  2026-12-30T20:32:31  2026-12-30T20:32:31             Daily Admin Fee - FX Interest for 1 day USD/THB      -        £-0.14            WITH  CS26606011823179866275125211911275468         -          0    -        £            False
+3    2026-12-30  2026-12-30T20:32:30  2026-12-30T20:32:30  Daily Financing Adjustment - FX Interest for 1 day USD/THB      -        £-0.33            WITH  CS26606011823179866275001011911272468         -          0    -        £            False
+4    2026-12-30  2026-12-30T20:29:03  2026-12-30T20:29:03             Daily Admin Fee - FX Interest for 1 day USD/MXN      -        £-0.08            WITH  CS26606011823179866254356511911352468         -          0    -        £            False
+5    2026-12-30  2026-12-30T20:29:01  2026-12-30T20:29:01  Daily Financing Adjustment - FX Interest for 4 day USD/MXN      -         £0.19            DEPO  CS26606011823179866254143211911330468         -          0    -        £            False
+6    2026-12-30  2026-12-30T20:11:21  2026-12-30T20:11:21             Daily Admin Fee - FX Interest for 1 day USD/JPY      -        £-0.15            WITH  CS26606011823179866148103611911260468         -          0    -        £            False
+7    2026-12-30  2026-12-30T20:01:03  2026-12-30T20:01:03  Daily Financing Adjustment - FX Interest for 1 day USD/JPY      -         £0.15            DEPO  CS26606011823179866086298911911420468         -          0    -        £            False
+8    2026-12-30  2026-12-30T19:38:52  2026-12-30T19:38:52             Daily Admin Fee - FX Interest for 1 day USD/CHF      -        £-0.36            WITH  CS26606011823179865953284311911336468         -          0    -        £            False
+9    2026-12-30  2026-12-30T19:30:41  2026-12-30T19:30:41  Daily Financing Adjustment - FX Interest for 4 day USD/CHF      -         £4.88            DEPO  CS26606011823179865904120911911397468         -          0    -        £            False
+10   2026-12-30  2026-12-30T00:05:02  2026-12-30T00:05:02                                 Short Interest for 29/12/27      -         £0.02            DEPO  CS26606011823179858910204711911845468         -          0    -        £            False
+11   2026-12-29  2026-12-29T23:55:43  2026-12-29
+07:42 transactions for the probe markets: 6
+         date              dateUtc          openDateUtc                                              instrumentName period profitAndLoss transactionType                              reference openLevel closeLevel size currency  cashTransaction
+2  2026-12-30  2026-12-30T20:32:31  2026-12-30T20:32:31             Daily Admin Fee - FX Interest for 1 day USD/THB      -        £-0.14            WITH  CS26606011823179866275125211911275468         -          0    -        £            False
+3  2026-12-30  2026-12-30T20:32:30  2026-12-30T20:32:30  Daily Financing Adjustment - FX Interest for 1 day USD/THB      -        £-0.33            WITH  CS26606011823179866275001011911272468         -          0    -        £            False
+4  2026-12-30  2026-12-30T20:29:03  2026-12-30T20:29:03             Daily Admin Fee - FX Interest for 1 day USD/MXN      -        £-0.08            WITH  CS26606011823179866254356511911352468         -          0    -        £            False
+5  2026-12-30  2026-12-30T20:29:01  2026-12-30T20:29:01  Daily Financing Adjustment - FX Interest for 4 day USD/MXN      -         £0.19            DEPO  CS26606011823179866254143211911330468         -          0    -        £            False
+8  2026-12-30  2026-12-30T19:38:52  2026-12-30T19:38:52             Daily Admin Fee - FX Interest for 1 day USD/CHF      -        £-0.36            WITH  CS26606011823179865953284311911336468         -          0    -        £            False
+9  2026-12-30  2026-12-30T19:30:41  2026-12-30T19:30:41  Daily Financing Adjustment - FX Interest for 4 day USD/CHF      -         £4.88            DEPO  CS26606011823179865904120911911397468         -          0    -        £            False
