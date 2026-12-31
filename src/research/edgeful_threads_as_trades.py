@@ -27,7 +27,9 @@ B. THE THREADS' CLUES AS TRADES (New York, QQQ):
       midpoint held to the close.
 For a 1:1 trade a random walk wins half and makes nothing before cost. PASS for a lead worth building: after cost positive in both halves of the years,
 t of 2 or more, positive in 60% of years. About 80 lines are being looked at, so three or four will pass by chance alone: a pass here only earns a
-proper build and the independent check."""
+proper build and the independent check.ADDED 31 Dec 12:55 after DK sent the prop-firm template slides (which show the exit shapes) and two more threads, before these lines were run:
+ ORB exits 6-8 = the published shapes (small target, wide stop, breakeven lock); PDX = first break of yesterday's high/low held to the close;
+ GAP = fade the opening gap to yesterday's close by noon."""
 import numpy as np, pandas as pd, glob, warnings; warnings.filterwarnings("ignore")
 C1 = 0.87e-4; R = []
 import os; NEUTRAL = os.environ.get("NEUTRAL") == "1"   # second pass (added after the first run, see doc 535): a bar that touches both stop and target counts half each, and the entry bar is skipped. The first rule ("stop first", entry bar stop only) is harsh on tight trades on 5-minute bars.
@@ -72,12 +74,14 @@ def orb_family(tag, day, o, h, l, c, ir, cost, extra=None):
     r, w = sim(o, h, l, c, k, s, e, far, edge + s * W, edge + s * .5 * W, cost); add(f"ORB {tag} | 3 stop far side, target 1x, breakeven at 0.5x", day, r, w)
     r, w = sim(o, h, l, c, k, s, e, mid, edge + s * 2 * W, None, cost); add(f"ORB {tag} | 4 stop mid, target 2x", day, r, w)
     ra, _ = sim(o, h, l, c, k, s, e, far, edge + s * .5 * W, None, cost); rb, _ = sim(o, h, l, c, k, s, e, far, edge + s * 1.5 * W, None, cost); add(f"ORB {tag} | 5 two targets 0.5x and 1.5x, stop far side", day, (ra + rb) / 2)
+    for nm, tg, st, tr in (("6 target 0.5x, stop 1.75x, breakeven after 0.3x (their prop-firm template shape)", .5, 1.75, .3), ("7 target 0.35x, stop 1.8x, breakeven after 0.4x (their crude-oil shape)", .35, 1.8, .4), ("8 target 1x, stop 1.1x, breakeven after 0.45x (their Dow Asia shape)", 1.0, 1.1, .45)):
+        r, w = sim(o, h, l, c, k, s, e, e - s * st * W, e + s * tg * W, e + s * tr * W, cost); add(f"ORB {tag} | {nm}", day, r, w)
     return k, s, e, r1, W
 # ================= New York, QQQ 1-minute
 d = pd.read_csv("data_alpaca/QQQ_1m.csv.gz", parse_dates=["ts"]).set_index("ts"); d.index = d.index.tz_convert("America/New_York"); d = d.between_time("09:30", "15:59"); prev = None
 for day, g in d.groupby(d.index.date):
     day = pd.Timestamp(day); mins = (g.index.hour * 60 + g.index.minute - 570).values
-    if len(g) < 370 or mins[0] != 0: prev = (g.high.max(), g.low.min()) if len(g) > 200 else None; continue
+    if len(g) < 370 or mins[0] != 0: prev = (g.high.max(), g.low.min(), g.close.iloc[-1]) if len(g) > 200 else None; continue
     o, h, l, c, v = g.open.values, g.high.values, g.low.values, g.close.values, g.vol.values.astype(float); tp = (h + l + c) / 3; cv = np.maximum(np.cumsum(v), 1); vw = np.cumsum(tp * v) / cv; sdv = np.sqrt(np.maximum(np.cumsum(tp * tp * v) / cv - vw * vw, 0))
     ix = lambda m: int(np.searchsorted(mins, m)); i15, i25, i30, i60, i90, i150 = ix(15), ix(25), ix(30), ix(60), ix(90), ix(150)
     for nm, ir in (("NY 30m", i30), ("NY 60m", i60)): ret_family(nm, day, o, h, l, c, ir, i150, C1)
@@ -103,7 +107,15 @@ for day, g in d.groupby(d.index.date):
         if prev and Wp >= .006 and sd == s and abs(mv) >= .002 and ((s == 1 and o[0] > prev[0]) or (s == -1 and o[0] < prev[1])): add("IBX all trend signals agree", day, r1)
     if ob["NY 15m"]:
         k, s, e, r1, W = ob["NY 15m"]; Wp = W / o[0]; add("OBX 15m break " + ("matches" if s == sd else "against") + " the candle colour", day, r1); add("OBX 15m range " + ("under 0.4%" if Wp < .004 else ("0.4-0.6%" if Wp < .006 else "0.6%+")), day, r1)
-    prev = (g.high.max(), g.low.min())
+    if prev and len(prev) == 3:
+        PH, PL, PC = prev
+        if PL <= o[0] <= PH:
+            fbp = first_break(h, l, o, 0, PH, PL)
+            if fbp: kk, ss, ee = fbp; add("PDX first break of yesterday's high/low (opened inside): with it, to the close", day, ss * (c[-1] / ee - 1) - 2 * C1); r, w = sim(o, h, l, c, kk, ss, ee, ee * (1 - ss * .004)); add("PDX first break of yesterday's high/low: with it, stop 0.4%, to the close", day, r)
+        gp = o[0] / PC - 1
+        if abs(gp) >= .001:
+            i150 = ix(150); r, w = sim(o[:i150], h[:i150], l[:i150], c[:i150], 0, -int(np.sign(gp)), o[0], o[0] * (1 + gp), PC); add("GAP fade the opening gap to yesterday's close, equal stop, out by noon", day, r, w)
+    prev = (g.high.max(), g.low.min(), c[-1])
 # ================= Nasdaq futures 5-minute: overnight, London, Asia
 C2 = 2 * C1; fs = sorted(glob.glob("data_nq_cache/nq_5m_20*.csv.gz")) + ["data_nq_cache/nq_5m.csv"]; n = pd.concat([pd.read_csv(f, usecols=["ts", "open", "high", "low", "close"], parse_dates=["ts"]) for f in fs]).drop_duplicates("ts").set_index("ts").sort_index(); n.index = n.index.tz_convert("America/New_York")
 n["m"] = n.index.hour * 60 + n.index.minute; n["sess"] = (n.index + pd.Timedelta(hours=8)).normalize().tz_localize(None)     # 16:00 on belongs to the next day
