@@ -306,3 +306,17 @@ Today's lesson: the two stops that hit on the entry side of a move (live and dem
 - Live today +£2.09 on 6 (coil +£0.96 on 5, score +£1.13 on 1); demo £0 on 0. No live winners turned losers.
 
 Today's lesson: the US-open shorts (coil and score at 15:30) were the day — both kept 80%+ and price ran another 55–115 points after; meanwhile demo was blind all day because its exposure cap refused everything, so the demo record this week understates coil/score. Fix the demo cap reading before trusting demo comparisons.
+
+## 2026-12-31 (Thu, New Year's Eve; last trading day of the week — 1 Jan closed)
+- LIVE coil NQ short | 01:15 Asia | −50.0 / −£0.50 (IG stop, 85 min) | best +12.5 (25% of loss) → not a winner turned loser | 2h after: +33.0 in the short's favour → stopped before the move it wanted.
+- LIVE coil NQ short | 06:05 Asia/pre-Europe | +45.6 / +£0.46 (IG trail stop, 82 min) | best +72.3, kept 63% | 2h after: +30.2 more.
+- LIVE coil NQ short | 08:10 Europe open | −51.1 / −£0.51 (IG stop, 109 min) | best +29.0 (57% of loss) → not a winner turned loser | 2h after: +77.8 in the short's favour → stopped before the move it wanted.
+- LIVE coil NQ short | 11:55 EU midday | +20.7 / +£0.21 (IG trail stop, 25 min) | best +46.6, kept 44% | 2h after: −51.3 → exit well timed.
+- LIVE score NQ short | 15:05 US open | +59.9 / +£0.60 (IG stop, trailed, 20 min) | best +140.0, kept 43% | 2h after: +254.1 more → trail cut a big move.
+- LIVE score NQ short | 15:35 US open | −1.3 / −£0.01 (IG stop, 5 min) | best +46.6 → winner turned loser (tiny, −£0.01) | 2h after: +219.8 more in its favour.
+- No daily-book trades closed. TOM opened DAX and GOLD longs at the closes; SANTA DAX/FTSE/US500 still open.
+- DEMO: no trades closed — every demo signal (score, noise, coil) refused by the 5x exposure cap again, second day running. Demo error file from 07:42 shows a runner start-up traceback (ig_runner.py __init__). Demo record this week therefore understates coil/score.
+- Account: runner pot £402.26, all books −£96.16 (us_close 20:40), entries on; IG balance £395.94 (book_eq pot.acc). Ledgers: book_eq −£65.44 + daily −£41.89 = −£107.33, gap £11.17 — the usual ≈£5.4 closed-trade gap plus open profit on SANTA (and the two new TOM longs), not in any ledger. ignition and wvb paused (manual / drift); nothing newly paused (coil n55 −£0.03/trade, score n44 +£0.18/trade, TPS n4 −£9.26/trade).
+- Live today +£0.25 on 6 (coil −£0.34 on 4, score +£0.59 on 2); demo £0 on 0. One live winner turned loser (score 15:35, −£0.01).
+
+Today's lesson: the NQ fall after the US open ran 220–250 points beyond both score exits — score's trail took 43% of the first short and the re-entry was stopped for −£0.01 after being +46.6. Two coil shorts were also stopped 30–80 points before the move came. The stops/trails are too tight for the US-open move; test a looser trail for score after 15:00 alongside the coil no-entry window test.
