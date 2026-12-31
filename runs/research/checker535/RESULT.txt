@@ -1,0 +1,129 @@
+CHECKER 535 - edgeful threads / templates as trades (docs 534, 535). Independent code, written from scratch; proposer scripts read, not imported.
+All figures are bp of price per trade AFTER cost (0.87bp a side New York, 1.74bp a side outside) unless marked "before cost".
+Scripts and raw output are in this folder: s0-s8 *.py, out_s1/s3/s4/s5/s6/s7/s8.txt, s3.log, grid_*.csv.
+
+VERDICTS
+ P1  first-hour break WITH the first 15 minutes     WEAKER - reproduced to the decimal, but Nasdaq-only and the same bet as noise momentum. Do not build.
+ P2  New York: return entry / breakouts / VWAP      CONFIRMED - no edge.
+ P2  London (03:00 ET)                              CONFIRMED - loses the cost or more, 0 of 432 grid cells positive.
+ P2  Asia (19:00 ET)                                CONFIRMED - loses the cost, 0 of 432 grid cells positive.
+ P2  overnight-range quarter trades                 CONFIRMED in sign, loss OVERSTATED (-4.3/-5.8 is really about -1.0/-3.3).
+ P3  templates at midpoints                         CONFIRMED - all nine reproduced; weekday sides add nothing.
+ P4  30-minute engulfing, weekday sides             WEAKER - +5.2bp t 1.6 on correct candles, not +6.3 t 1.9. Not a lead to build.
+
+1. REPRODUCTION
+ P1: +4.20bp, 1,472 trades, t 2.02, halves +1.37/+6.48, 8 of 11 years. Against the 15 minutes: -2.78, n 1,126. Identical.
+ Return entry NY 30m: -2.25/-1.44/-1.62/-1.65 (proposer -2.2/-1.4/-1.6/-1.6); NY 60m -0.71/-0.49/-0.20/-1.05. Identical.
+ Breakouts NY 15/30/60m to the close +0.59/+0.93/+1.38. VWAP 10:00 -3.74/-3.60. Identical.
+ London/Asia on the same 5-minute file, same indexing: London 15m -4.29, 60m -4.19, breakout -3.51; Asia 60m -3.32 (proposer -3.2, 954 v 955 trades), breakout -2.57. Match.
+ P3: all nine templates match to 0.1bp, both with and without weekday sides.
+ P4: proposer's way (candles cut by counting bars) I get +6.30, n 582, t 1.93: a match. On the clock it is +5.24, n 584, t 1.60, halves +5.76/+4.93.
+     The whole gap is 3 trades on the 7 sessions with missing minutes (March 2020 halts and the like): three clock trades averaging -167bp
+     replace one bar-count trade of +104bp. The other 581 trades are identical (+6.13).
+
+2. BUGS THAT COULD HIDE AN EDGE - none found that does; three real flaws, none changes a verdict
+ (a) The futures 5-minute file is full of holes outside New York hours. It is the Dukascopy Nasdaq CFD resampled (5-minute return correlation 0.9999)
+     but about 17% of overnight bars are missing in whole-hour blocks. The proposer threw away 651 of 1,812 Asia sessions (36%) and 425 London
+     sessions (23%), and indexes ranges by bar count: in 4.5% of Asia and 5.4% of London sessions used, the "first hour" does not start on the clock
+     (Asia: 20:00 instead of 19:00), and the cutoff bar is off the clock in 13-17%. data_dukas/USATECHIDXUSD has the complete 1-minute series (no flat bars).
+     Redone on it, by the clock: London 15m return -4.25 (n 1,654), London 60m -3.78, Asia 60m -2.72 (n 1,549), London 10m breakout -3.26
+     (n 1,762), Asia 15m breakout -2.65, Asia engulfing -3.32 (n 3,656). Same answer on 40-60% more trades.
+     16:00 split, Friday close, Sunday open, 17:00 break: handled correctly. Daylight-saving mismatch weeks (116 London sessions): -0.3bp v -3.5 in normal
+     weeks, t -0.1, nothing there.
+ (b) Return entry: the code does do break -> wait -> enter at the edge. But in 38% of New York entries and 45-54% of London/Asia ones the entry bar
+     had ALREADY opened back inside the range and the code fills at that open, a better price than a resting order at the edge would get.
+     Filling at the edge: NY 30m -3.95 (was -2.25), NY 60m -2.15 (was -0.71), London 15m -5.09, Asia 60m -3.43. So the proposer's version FLATTERS
+     the entry by 1-2bp. Strict pullback (bar opens outside, comes back): -2.0 / -1.2 / -4.6 / -2.9. Stop 0.25 range inside the edge (the picture,
+     literally): -2.9 / -1.6 / -4.4 / -3.8. The midpoint rule drops 0-0.3% of entries on 1-minute bars (4.5% on 5-minute): harmless.
+ (c) 1-minute redo: see (a). No change.
+ (d) Fills: stop-first v neutral moves New York lines by under 0.1bp on 1-minute bars. The one place it matters is the overnight-quarter trades,
+     run on 5-minute bars with the stop checked first on the 09:30 bar: on 1-minute bars with complete nights they are -1.0bp (top quarter,
+     n 555, t -1.2) and -3.3bp (bottom, n 380, t -2.6), not -4.3 and -5.8. Still losers.
+ (e) Cost: the file's own quoted spread is 0.87bp (full, round trip) in New York and 2.0bp in London/Asia hours, 2.3x. Doubling is fair,
+     and the study's 1.74 / 3.48bp round trip is about twice the quoted spread, so it is conservative. Even so: London and Asia at HALF the cost
+     still have 0 of 144 cells positive in every family, and before any cost the London return entry is -0.3bp median. Cost is not hiding anything.
+
+3. THE PRE-FIXED GRID (144 cells per family: range 15/30/60m x stop 0.25/0.5/1.0 x target 0.5/1/2/3 x cutoff 90/150 x breakeven no/yes), stop-first
+                                         positive both halves   pass all marks   median    best    worst   before cost median
+ NY QQQ   return entry (touch break)            3 of 144              0           -0.74    +0.57   -2.85        +1.00
+ NY QQQ   return entry (5-min close break)      0                     0           -1.04    +0.30   -2.51        +0.70
+ NY QQQ   plain breakout                       24                     0           +0.22    +1.73   -2.73        +1.96
+ NY SPY   return entry                          3                     0           -1.14    +0.79   -3.01        +0.60
+ NY SPY   plain breakout                       21                     0           -0.93    +1.17   -2.65        +0.81
+ London   return entry                          0                     0           -3.74    -2.89   -4.97        -0.26
+ London   return entry (close break)            0                     0           -4.12    -2.84   -5.74        -0.64
+ London   plain breakout                        0                     0           -3.44    -1.82   -4.20        +0.04
+ Asia     return entry                          0                     0           -3.12    -2.45   -3.83        +0.36
+ Asia     return entry (close break)            0                     0           -3.47    -1.96   -4.26        +0.01
+ Asia     plain breakout                        0                     0           -2.71    -2.00   -3.78        +0.77
+ Best t anywhere under stop-first: +1.9. Under the neutral rule (which ignores the stop on the entry bar, generous to 0.25-range stops) 5 QQQ
+ breakout cells reach t 2.0-2.3 at +1.9 to +2.0bp; none on SPY. Their return entry is WORSE than the plain breakout in every session.
+ What there is: New York breakouts on the Nasdaq make about +2bp before cost, the size of the cost. Nothing in London or Asia.
+
+4. P1 ON OTHER MARKETS
+                                    with 15m       against     with minus against
+ QQQ 2016-26 (the finding)          +4.20 t 2.0     -2.78       +7.0 t 2.4
+ SPY 2016-26                        +0.33 t 0.2     -0.02       +0.4 t 0.2
+ IWM 2016-26                        -1.01 t -0.5    +0.96       -2.0
+ S&P CFD 2020-26                    +0.76 t 0.4     +0.96       -0.2
+ Dow CFD 2020-26                    -0.56 t -0.3    +1.17       -1.7
+ Russell CFD 2020-26                -1.54 t -0.6    +2.27       -3.8
+ DAX (09:00 Frankfurt hour)         -0.34 t -0.2    +3.04       -3.4
+ FTSE                               +0.44 t 0.2     -3.97       +4.4
+ CAC                                -0.07           -2.35       +2.3
+ Nasdaq futures 5m / Nasdaq CFD 1m 2020-26: +6.0 t 2.1 / +5.0 t 1.8 - the same index in the later years, not a new test.
+ Zero of eight other markets. Pooled day-averages: SPY+IWM -1.6, US CFDs -1.7, Europe -1.2.
+ Placebo (500 shuffles of the 15-minute direction): placebo mean +1.4, 95th percentile +3.7; 3% of placebos beat +4.2. A 1-in-33 result.
+ Neighbours: first 5/10/15/20/30/45 minutes give +1.8/+3.2/+4.2/+3.2/+3.5/+2.7 (t 0.9-1.8): 15 is the peak of a low hill.
+ Without 2018 and 2022: +2.2, t 1.1. Bootstrap 95% range +0.1 to +8.2.
+ Is it just the 15-minute direction? Yes. Buy/sell at 10:30 in the first 15 minutes' direction EVERY day, same stop distance: +2.85bp, 2,701 trades,
+ t 1.7, both halves positive - 7,700bp in total against P1's 6,180bp. Waiting for the break costs 22bp of entry price on the days it works
+ and saves 26bp on the days it does not. The range break adds nothing; the first hour's own direction is weaker still (+1.8).
+
+5. OVERLAP WITH NOISE MOMENTUM (my rebuild on QQQ: 2,404 trades, daily correlation 0.985 with the engine's own day file)
+ Of 1,464 P1 days: noise momentum also traded on 65%, its first trade in the SAME direction on 62%, opposite 3%, no trade 35%.
+ It was already in, same direction, before P1's break on 42%.
+   noise momentum same direction (901 days): P1 +18.3bp, noise momentum +18.7bp
+   noise momentum no trade (513 days):       P1 -17.1bp (t -6.4)
+   no trade or opposite only (556 days):     P1 -19.8bp (t -7.8)
+ Correlation of results on P1 days +0.63 (all days +0.50). Regression: P1 = -5.1bp (t -3.1) + 0.85 x noise momentum.
+ What P1 has beyond noise momentum is NEGATIVE. Daily Sharpe: noise momentum 0.97, P1 0.62, both together 0.91. P1 is mostly the same bet,
+ entered later and on worse days; adding it makes the book worse.
+
+6. P4 (QQQ, clock candles, 584 trades, +5.24bp, t 1.60; t 1.49 on daily sums)
+ By weekday: Mon long -3.0 (n 77) | Tue short -4.0 (110) | Wed short +1.9 (127) | Thu short +9.5 (141) | Fri short +16.7 (129, t 2.2).
+ The Monday-long rule loses; the money is Thursday and Friday shorts. Opposite of the published sides: -2.2. Both sides: +1.6, t 0.7.
+ All bearish engulfing, any day: +4.2 t 1.3; all bullish: -1.2.
+ Range filter: none -0.55 (n 2,416) | 0.3%+ +0.5 | 0.4%+ +1.4 | 0.5%+ +5.2 | 0.6%+ +8.0. It exists only on big candles, i.e. in volatile markets.
+ By year: 2016 -7.1, 2017 -12.9, 2018 +13.9, 2019 +1.6, 2020 +7.7, 2021 +6.9, 2022 +11.3 (132 trades), 2023 +6.9, 2024 +3.5, 2025 -4.8, 2026 -4.3.
+ Without 2022: +3.5, t 0.95. Morning candles +0.2; afternoon +10.3 (t 2.5). Hold to the close instead of the target/stop: +8.8, t 1.95.
+ Placebo: random non-engulfing candles of the same size, same weekday side, matched by year: mean -1.75; 1.2% of 500 draws beat +5.24
+ (2.2% when the candle colour must match too). Shorting every big candle Tue-Fri: -0.4. So it is not drift or "short big candles": the pattern
+ does separate, in one test.
+ Other markets, per trade: SPY +9.2 t 2.2 (n 348; range scaled to SPY +3.7 t 1.5), IWM +3.4 t 1.1, Dow CFD +14.9 t 2.4 (n 199), S&P CFD +7.1 t 1.3
+ (second half -2.9), Russell CFD +0.1. But these fire on the same days: one number per day across QQQ/SPY/IWM is +1.0bp, t 0.5; SPY+IWM alone
+ +0.6, t 0.25; on days QQQ had no signal -2.9. Same index, same years, QQQ gives +5.5 and the CFD +10.0: the figure is that unstable.
+ Verdict: a volatile-market, late-week, afternoon short that three trades move by a full bp. Bootstrap range -0.9 to +11.6. Negative in the
+ last two years and in the vendor's own window (-1.0). Not confirmed as a lead.
+
+7. MULTIPLE TESTING
+ The 57 New York lines have t values averaging -0.28 with spread 1.35; the top one is 2.02. With 57 no-edge lines the chance that at least one
+ passes ALL the proposer's marks is 71% (simulated, 2.15% per line; 1.2 expected). With 120 lines, 93%. One line at t 2.0 and one at 1.9 is
+ what no edge at all looks like. A 5% family-wise bar needs t 2.8 (45 lines) to 3.1 (120). P1 was also chosen as the best of 17 splits in doc 534
+ and then re-run on the same data in 535, so the 535 pass is not a second test.
+
+WORTH BUILDING FOR A DEMO ACCOUNT
+ - Nothing.
+DROP
+ - P1 as a separate book: it is noise momentum with a negative remainder.
+ - The return-to-range entry, every session; London and Asia breakouts; Asia engulfing; VWAP reversion; overnight-quarter trades; all nine templates;
+   the weekday side rules.
+ - P4 as a build. If it is kept at all, a zero-cost paper log of the rule exactly as published is the most it has earned.
+FIX REGARDLESS
+ - Stop using data_nq_cache/nq_5m* for anything outside New York hours: use data_dukas/USATECHIDXUSD 1-minute and index by the clock.
+ - Return-entry code: fill at the edge, not at a bar open that is already back inside the range.
+ - Cut 30-minute candles by the clock, not by bar count.
+NOT DONE / NOTE
+ - Re-running my scripts rebuilds cache_*.parquet files of 10-30 MB in this folder (deleted after this run); delete them again afterwards.
+ - TQQQ not tested (same index). ES/Dow 5-minute futures files not looked for. IG's actual spread not checked (no network): cost taken as given,
+   compared only with the Dukascopy quoted spread in the file.

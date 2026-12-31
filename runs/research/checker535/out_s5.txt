@@ -1,0 +1,28 @@
+MY noise momentum (QQQ 1m, band + VWAP stop, 100% notional, 0.87bp a side): days 2707, traded 1586 (59%), trades 2404, +8.3% a year (simple), Sharpe 0.97, per traded day +5.67bp t +3.20   [engine doc: ~11%/yr, Sharpe ~1.25, 2,417 trades]
+  check against the engine's own day file: common days 2706, correlation of daily results 0.985, same traded/not flag 99.4%, first side agrees on traded days 99.9%
+
+P1 trades with a noise-momentum reading: 1464 of 1472 (the first 14 sessions have no band)
+  all P1 days                                                        n 1464 (100%) | P1  +4.25bp t +2.05 | noise momentum that day +11.00bp
+  noise momentum had NO trade that day                               n  513 ( 35%) | P1 -17.09bp t -6.43 | noise momentum that day  +0.00bp
+  noise momentum traded                                              n  951 ( 65%) | P1 +15.76bp t +5.65 | noise momentum that day +16.93bp
+     its FIRST trade was the SAME direction as P1                    n  901 ( 62%) | P1 +18.28bp t +6.48 | noise momentum that day +18.72bp
+     its first trade was the OPPOSITE direction                      n   50 (  3%) | P1 -29.58bp t -2.16 | noise momentum that day -15.35bp
+     it held the same direction at some point                        n  908 ( 62%) | P1 +19.00bp t +6.66 | noise momentum that day +18.18bp
+     it only ever held the opposite direction                        n   43 (  3%) | P1 -52.53bp t -6.59 | noise momentum that day  -9.36bp
+     it was already in, same direction, BEFORE P1's break            n  614 ( 42%) | P1  +7.35bp t +2.21 | noise momentum that day +25.70bp
+  NOT covered: no trade or opposite-only                             n  556 ( 38%) | P1 -19.83bp t -7.75 | noise momentum that day  -0.72bp
+  share of P1's holding time during which noise momentum held the same side: mean 38%, median 21%
+  correlation of the two results on P1 days: +0.63; on days both traded: +0.69
+  all 2707 days (P1 = 0 when it has no trade): correlation +0.50
+  regression on P1 days: P1 = -5.10bp + 0.85 x noise momentum; intercept t -3.09, slope t +30.7  (the intercept is what P1 makes that noise momentum does not explain)
+  daily Sharpe: noise momentum alone 0.97; P1 alone 0.62; both at full size 0.91; noise momentum + half-size P1 0.97
+     2016-20: NM 0.79, P1 0.22, both 0.59
+     2021-26: NM 1.12, P1 0.92, both 1.15
+  for comparison, breaks AGAINST the first 15 minutes: noise momentum traded on 52%, first trade same direction as the break on 32%; corr +0.32
+
+COST CHECK - the futures/CFD file's own quoted spread (Dukascopy), FULL spread in bp of price (a side = half):
+  New York 09:30-16:00   median 0.88bp, mean 0.87bp | by year median: 2020 1.35, 2021 0.92, 2022 1.07, 2023 0.92, 2024 0.75, 2025 0.63, 2026 0.38
+  London 03:00-09:30     median 2.16bp, mean 2.00bp | by year median: 2020 3.24, 2021 2.29, 2022 2.69, 2023 2.29, 2024 1.80, 2025 1.51, 2026 0.48
+  Asia 19:00-03:00       median 2.16bp, mean 2.00bp | by year median: 2020 3.22, 2021 2.30, 2022 2.69, 2023 2.29, 2024 1.80, 2025 1.51, 2026 0.48
+  18:00-19:00            median 2.18bp, mean 2.02bp | by year median: 2020 3.26, 2021 2.29, 2022 2.69, 2023 2.32, 2024 1.80, 2025 1.50, 2026 0.49
+  the study charges 1.74bp round trip in New York and 3.48bp outside. IG's own US Tech 100 spread is 1 point in cash hours, 2 points out of hours, more overnight: at 25,000 that is 0.4bp / 0.8bp round trip; at the 2020 level of 9,000 it was 1.1bp / 2.2bp.

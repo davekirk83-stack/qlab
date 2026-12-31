@@ -1,0 +1,79 @@
+P4 on QQQ, my code (30-minute candles on the clock):
+  engulfing, range 0.5-3%, both sides                              n  1126 |  +1.64bp t +0.70 | halves  +1.53 /  +1.71 | yrs+ 6/11 | won 50%
+  engulfing, published weekday sides (Mon long, Tue-Fri short)     n   584 |  +5.24bp t +1.60 | halves  +5.76 /  +4.93 | yrs+ 7/11 | won 51%
+  same but candles cut by BAR COUNT as the proposer did            n   582 |  +6.30bp t +1.93 | halves  +8.61 /  +4.93 | yrs+ 7/11 | won 52%
+  (sessions with all 390 one-minute bars: 2714 of 2721; on the rest, bar-count candles drift off the clock)
+  trades in both lists 581; only on-the-clock 3 (mean -166.9bp); only bar-count 1 (mean +103.8bp); same-trade mean +6.13 vs +6.13
+
+ by weekday and side (engulfing, range 0.5-3%, QQQ, on the clock): n, bp per trade, t
+   Mon: long (bullish engulfing) n  77   -3.0bp t -0.3 | short (bearish engulfing) n  92   -8.6bp t -1.1
+   Tue: long (bullish engulfing) n 108   +5.7bp t +0.7 | short (bearish engulfing) n 110   -4.0bp t -0.6
+   Wed: long (bullish engulfing) n 127   -6.7bp t -1.0 | short (bearish engulfing) n 127   +1.9bp t +0.3
+   Thu: long (bullish engulfing) n 126   -4.6bp t -0.6 | short (bearish engulfing) n 141   +9.5bp t +1.5
+   Fri: long (bullish engulfing) n  89   +4.4bp t +0.5 | short (bearish engulfing) n 129  +16.7bp t +2.2
+  all bullish engulfing (long), any day                            n   527 |  -1.23bp t -0.36 | halves  -4.36 /  +0.99 | yrs+ 3/11 | won 50%
+  all bearish engulfing (short), any day                           n   599 |  +4.17bp t +1.29 | halves  +7.29 /  +2.30 | yrs+ 6/11 | won 50%
+  OPPOSITE of the published sides (Mon short, Tue-Fri long)        n   542 |  -2.23bp t -0.66 | halves  -2.56 /  -2.00 | yrs+ 3/11 | won 49%
+  published sides, Monday longs only                               n    77 |  -2.96bp t -0.34 | halves  -7.71 /  +2.44 | yrs+ 5/10 | won 52%
+  published sides, Tue-Fri shorts only                             n   507 |  +6.48bp t +1.83 | halves  +8.45 /  +5.35 | yrs+ 7/11 | won 51%
+  published sides, NO range filter                                 n  2416 |  -0.55bp t -0.57 | halves  -0.15 /  -0.92 | yrs+ 4/11 | won 46%
+  published sides, range under 0.5% only                           n  1831 |  -2.11bp t -3.09 | halves  -0.95 /  -3.33 | yrs+ 2/11 | won 45%
+  published sides, range 0.3-3%                                    n  1267 |  +0.52bp t +0.30 | halves  +2.52 /  -0.75 | yrs+ 4/11 | won 47%
+  published sides, range 0.4-3%                                    n   850 |  +1.40bp t +0.58 | halves  +2.84 /  +0.53 | yrs+ 6/11 | won 48%
+  published sides, range 0.6-3%                                    n   395 |  +8.00bp t +1.80 | halves  +8.41 /  +7.76 | yrs+ 8/11 | won 54%
+  by year (published sides): 2016 -7.1 n34 | 2017 -12.9 n6 | 2018 +13.9 n61 | 2019 +1.6 n29 | 2020 +7.7 n88 | 2021 +6.9 n41 | 2022 +11.3 n132 | 2023 +6.9 n55 | 2024 +3.5 n35 | 2025 -4.8 n56 | 2026 -4.3 n47
+  published sides excluding 2022                                   n   452 |  +3.47bp t +0.95 | halves  +5.76 /  +1.34 | yrs+ 6/10 | won 50%
+  published sides, 2022 only                                       n   132 | +11.29bp t +1.55 | halves   +nan / +11.29 | yrs+ 1/1 | won 55%
+  published sides, candles ending by 12:00                         n   294 |  +0.24bp t +0.05 | halves  +2.42 /  -0.99 | yrs+ 6/11 | won 47%
+  published sides, candles ending after 12:00                      n   290 | +10.31bp t +2.49 | halves  +8.92 / +11.18 | yrs+ 8/11 | won 56%
+  bootstrap 95% interval for the published-sides mean: -0.9 to +11.6bp
+  days with a trade 497 (trades 584); t on daily sums +1.49
+
+ PLACEBO (QQQ): is it the engulfing pattern?
+  ANY non-engulfing candle of range 0.5-3%, traded in the weekday side n  4916 |  -1.23bp t -1.06 | halves  -0.31 /  -1.81 | yrs+ 5/11 | won 47%
+  non-engulfing candle 0.5-3% whose COLOUR matches the weekday side n  2564 |  +0.38bp t +0.24 | halves  +2.39 /  -0.90 | yrs+ 5/11 | won 48%
+  non-engulfing 0.5-3%, Tue-Fri shorts after ANY candle            n  4105 |  -1.09bp t -0.86 | halves  +0.34 /  -1.99 | yrs+ 4/11 | won 47%
+  non-engulfing 0.5-3%, Monday longs after ANY candle              n   811 |  -1.94bp t -0.67 | halves  -3.55 /  -0.88 | yrs+ 4/11 | won 48%
+  ALL 0.5-3% candles: trade WITH the candle colour (momentum)      n  6035 |  +0.40bp t +0.39 | halves  +1.08 /  -0.03 | yrs+ 4/11 | won 49%
+  ALL 0.5-3% candles Tue-Fri: short regardless                     n  5062 |  -0.37bp t -0.33 | halves  +1.19 /  -1.36 | yrs+ 4/11 | won 47%
+  ALL 0.5-3% candles Monday: long regardless                       n   980 |  -1.52bp t -0.59 | halves  -4.02 /  +0.14 | yrs+ 4/11 | won 49%
+  random non-engulfing candles of range 0.5-3%, same weekday side, matched by year and Mon / Tue-Fri:
+     real +5.24bp; placebo mean -1.75, sd 3.21, 95th pct +3.11; share of 500 placebos >= real 0.012
+  same, and the candle's colour must match the side (down candles Tue-Fri, up candles Mon):
+     real +5.24bp; placebo mean -0.27, sd 2.90, 95th pct +4.22; share of 500 placebos >= real 0.022
+
+ OTHER MARKETS (published weekday sides, range 0.5-3%, same target/stop; also range scaled to the market's own volatility):
+  SPY 1m 2016-26 | 0.5-3% | published sides                        n   348 |  +9.19bp t +2.19 | halves +14.32 /  +5.39 | yrs+ 7/11 | won 55%
+  SPY 1m 2016-26 | 0.5-3% | both sides                             n   680 |  +4.72bp t +1.54 | halves  +8.23 /  +1.98 | yrs+ 5/11 | won 52%
+  SPY 1m 2016-26 | scaled 0.37%-2.20% | published sides            n   648 |  +3.67bp t +1.45 | halves  +5.11 /  +2.62 | yrs+ 7/11 | won 50%
+  SPY 1m 2016-26 | scaled 0.37%-2.20% | both sides                 n  1272 |  +1.59bp t +0.89 | halves  +3.09 /  +0.44 | yrs+ 5/11 | won 49%
+  IWM 1m 2016-26 | 0.5-3% | published sides                        n   709 |  +3.39bp t +1.14 | halves  +0.54 /  +5.33 | yrs+ 7/11 | won 50%
+  IWM 1m 2016-26 | 0.5-3% | both sides                             n  1346 |  +0.13bp t +0.06 | halves  -3.39 /  +2.60 | yrs+ 6/11 | won 49%
+  IWM 1m 2016-26 | scaled 0.56%-3.39% | published sides            n   546 |  +3.17bp t +0.85 | halves  -0.85 /  +5.90 | yrs+ 6/11 | won 51%
+  IWM 1m 2016-26 | scaled 0.56%-3.39% | both sides                 n  1028 |  -0.23bp t -0.09 | halves  -4.65 /  +2.93 | yrs+ 6/11 | won 49%
+  Dukas Nasdaq CFD 2020-26 (same index) | 0.5-3% | published sides n   431 |  +9.97bp t +2.58 | halves +12.13 /  +6.28 | yrs+ 5/7 | won 55%
+  Dukas Nasdaq CFD 2020-26 (same index) | 0.5-3% | both sides      n   746 |  +5.14bp t +1.72 | halves  +7.13 /  +2.02 | yrs+ 6/7 | won 52%
+  Dukas Nasdaq CFD 2020-26 (same index) | scaled 0.57%-3.42% | published sides n   325 | +14.12bp t +2.92 | halves +15.66 / +11.28 | yrs+ 5/7 | won 58%
+  Dukas Nasdaq CFD 2020-26 (same index) | scaled 0.57%-3.42% | both sides n   570 |  +6.78bp t +1.82 | halves  +8.80 /  +3.18 | yrs+ 5/7 | won 53%
+  Dukas S&P CFD 2020-26 | 0.5-3% | published sides                 n   230 |  +7.12bp t +1.27 | halves +12.28 /  -2.94 | yrs+ 4/7 | won 48%
+  Dukas S&P CFD 2020-26 | 0.5-3% | both sides                      n   416 |  +0.34bp t +0.08 | halves  +4.22 /  -7.14 | yrs+ 3/7 | won 48%
+  Dukas S&P CFD 2020-26 | scaled 0.41%-2.44% | published sides     n   336 |  +1.44bp t +0.37 | halves  +5.50 /  -5.86 | yrs+ 4/7 | won 46%
+  Dukas S&P CFD 2020-26 | scaled 0.41%-2.44% | both sides          n   634 |  -2.52bp t -0.90 | halves  +1.03 /  -8.66 | yrs+ 1/7 | won 45%
+  Dukas Dow CFD 2020-26 | 0.5-3% | published sides                 n   199 | +14.90bp t +2.36 | halves +14.17 / +16.70 | yrs+ 7/7 | won 54%
+  Dukas Dow CFD 2020-26 | 0.5-3% | both sides                      n   362 |  +5.08bp t +1.14 | halves  +4.99 /  +5.28 | yrs+ 6/7 | won 51%
+  Dukas Dow CFD 2020-26 | scaled 0.39%-2.36% | published sides     n   316 |  +8.66bp t +2.13 | halves  +9.01 /  +7.97 | yrs+ 6/7 | won 53%
+  Dukas Dow CFD 2020-26 | scaled 0.39%-2.36% | both sides          n   565 |  +2.38bp t +0.81 | halves  +2.14 /  +2.81 | yrs+ 5/7 | won 50%
+  Dukas Russell CFD 2020-26 | 0.5-3% | published sides             n   400 |  +0.14bp t +0.03 | halves  -1.98 /  +2.94 | yrs+ 4/7 | won 49%
+  Dukas Russell CFD 2020-26 | 0.5-3% | both sides                  n   782 |  -1.59bp t -0.55 | halves  -4.67 /  +2.12 | yrs+ 5/7 | won 48%
+  Dukas Russell CFD 2020-26 | scaled 0.63%-3.81% | published sides n   261 |  +1.43bp t +0.23 | halves  -1.33 /  +6.19 | yrs+ 5/7 | won 50%
+  Dukas Russell CFD 2020-26 | scaled 0.63%-3.81% | both sides      n   500 |  -2.69bp t -0.62 | halves  -6.91 /  +3.86 | yrs+ 4/7 | won 48%
+  QQQ 2020-26 only, published sides (for comparison with the CFDs) n   454 |  +5.47bp t +1.41 | halves  +9.40 /  +0.16 | yrs+ 5/7 | won 52%
+
+ neighbours of the exit (QQQ, published sides, range 0.5-3%): target x stop multiples of the candle range
+  target 1.0 / stop 1.0                                            n   584 |  +3.75bp t +1.29 | halves  +2.98 /  +4.21 | yrs+ 7/11 | won 54%
+  target 1.375 / stop 1.125                                        n   584 |  +5.24bp t +1.60 | halves  +5.76 /  +4.93 | yrs+ 7/11 | won 51%
+  target 1.5 / stop 1.0                                            n   584 |  +5.90bp t +1.80 | halves  +6.15 /  +5.74 | yrs+ 6/11 | won 50%
+  target 2.0 / stop 1.0                                            n   584 |  +6.99bp t +1.99 | halves  +6.96 /  +7.01 | yrs+ 6/11 | won 49%
+  target 1.0 / stop 1.5                                            n   584 |  +3.70bp t +1.16 | halves  +0.67 /  +5.50 | yrs+ 7/11 | won 57%
+  target 0.75 / stop 0.75                                          n   584 |  +3.28bp t +1.36 | halves  +7.07 /  +1.02 | yrs+ 8/11 | won 54%
+  no target or stop: hold to the close                             n   584 |  +8.76bp t +1.95 | halves  +5.04 / +10.97 | yrs+ 8/11 | won 53%
