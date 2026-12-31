@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS pb8_equity (d TEXT PRIMARY KEY, equity REAL, shadow_equity REAL, open_positions INTEGER, closed_total INTEGER, closed_shadow INTEGER);
+CREATE TABLE IF NOT EXISTS pb8_trades (id INTEGER PRIMARY KEY AUTOINCREMENT, d TEXT, sym TEXT, side TEXT, opened TEXT, closed TEXT, ret REAL, how TEXT);
+INSERT OR REPLACE INTO pb8_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow) VALUES ('2026-12-31', 2006.2978, 2002.4959, 0, 218, 1085);
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'L', '2026-12-28 11:15:00+00:00', '2026-12-28 13:45:00+00:00', 0.000869, 'sold');
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'S', '2026-12-28 14:30:00+00:00', '2026-12-28 14:45:00+00:00', 0.001709, 'sold');
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'L', '2026-12-29 01:15:00+00:00', '2026-12-29 02:30:00+00:00', 0.000865, 'sold');
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'L', '2026-12-29 08:45:00+00:00', '2026-12-29 10:45:00+00:00', 0.000339, 'sold');
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'S', '2026-12-29 12:30:00+00:00', '2026-12-29 13:30:00+00:00', 0.000652, 'sold');
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'L', '2026-12-29 18:30:00+00:00', '2026-12-29 19:00:00+00:00', 0.001142, 'sold');
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'S', '2026-12-29 20:00:00+00:00', '2026-12-30 01:30:00+00:00', 0.000589, 'sold');
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'L', '2026-12-30 08:15:00+00:00', '2026-12-30 09:00:00+00:00', 0.000656, 'sold');
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'S', '2026-12-30 11:45:00+00:00', '2026-12-30 13:00:00+00:00', 0.000484, 'sold');
+INSERT INTO pb8_trades (d, sym, side, opened, closed, ret, how) VALUES ('2026-12-31', 'WALLST', 'L', '2026-12-30 15:00:00+00:00', '2026-12-30 16:45:00+00:00', -0.004815, 'regime');
