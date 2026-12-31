@@ -1,0 +1,22 @@
+
+===== QQQ: 2721 sessions, 378 cells; walked-forward trades start 2016-07-06
+  grid, fixed settings: average cell -0.02bp a trade; cells positive 51%; best fixed cell in hindsight +3.79bp (total +77%), worst -4.64bp
+  WF-A refit every 2 weeks, per weekday, best profit on trailing 6 months    n 2240 (204/yr) | +0.73bp a trade (t +0.5) | total  +16.3% | halves -0.89 / +1.93 | years up 5/11 | won 49% | 2026 -5.61
+  WF-B same, with their 80/20 validation gate                                n 1166 (106/yr) | +0.45bp a trade (t +0.2) | total   +5.2% | halves -1.14 / +1.50 | years up 7/11 | won 51% | 2026 -3.76
+  WF-C one setting for all weekdays                                          n 2224 (202/yr) | +1.85bp a trade (t +1.1) | total  +41.2% | halves -0.17 / +3.33 | years up 8/11 | won 50% | 2026 +2.53
+  WF-D per weekday, picked by profit factor                                  n 1884 (171/yr) | -0.39bp a trade (t -0.4) | total   -7.3% | halves -0.20 / -0.52 | years up 5/11 | won 67% | 2026 -3.70
+  WF-E as A, weekday switched off after 2 losses in a row                    n 2223 (202/yr) | +0.65bp a trade (t +0.4) | total  +14.4% | halves -0.91 / +1.82 | years up 5/11 | won 49% | 2026 -5.88
+  shuffle test (days in random order within each weekday, 20 runs): mean +0.34bp, range -1.50 to +1.79; real WF-A +0.73bp beats 60% of them
+  WF-A by year (bp a trade): 2016 -1.1 | 2017 -2.0 | 2018 +10.2 | 2019 -0.1 | 2020 -12.3 | 2021 +2.0 | 2022 +7.4 | 2023 +7.2 | 2024 +1.2 | 2025 -1.7 | 2026 -5.6
+  the chosen settings INSIDE their fitting window: +25.1bp a trade, profit factor 2.81, won 63%  ->  the SAME settings on the next two weeks: +0.73bp, profit factor 1.03, won 49%
+
+===== SPY: 2725 sessions, 378 cells; walked-forward trades start 2016-07-05
+  grid, fixed settings: average cell -0.77bp a trade; cells positive 27%; best fixed cell in hindsight +1.72bp (total +36%), worst -3.55bp
+  WF-A refit every 2 weeks, per weekday, best profit on trailing 6 months    n 2255 (205/yr) | -2.34bp a trade (t -2.0) | total  -52.9% | halves -3.65 / -1.36 | years up 4/11 | won 46% | 2026 +0.19
+  WF-B same, with their 80/20 validation gate                                n 1066 ( 97/yr) | -2.97bp a trade (t -1.8) | total  -31.7% | halves -3.17 / -2.83 | years up 4/11 | won 46% | 2026 -4.48
+  WF-C one setting for all weekdays                                          n 2221 (202/yr) | -1.34bp a trade (t -1.2) | total  -29.8% | halves -0.81 / -1.74 | years up 3/11 | won 46% | 2026 -5.19
+  WF-D per weekday, picked by profit factor                                  n 1939 (176/yr) | -2.10bp a trade (t -2.7) | total  -40.7% | halves -2.68 / -1.68 | years up 0/11 | won 66% | 2026 -2.18
+  WF-E as A, weekday switched off after 2 losses in a row                    n 2234 (203/yr) | -2.35bp a trade (t -2.0) | total  -52.5% | halves -3.61 / -1.40 | years up 4/11 | won 46% | 2026 +0.25
+  shuffle test (days in random order within each weekday, 20 runs): mean -1.16bp, range -3.08 to +0.69; real WF-A -2.34bp beats 15% of them
+  WF-A by year (bp a trade): 2016 +1.6 | 2017 -0.8 | 2018 -1.5 | 2019 -1.1 | 2020 -13.6 | 2021 -1.6 | 2022 +0.3 | 2023 +0.1 | 2024 -5.4 | 2025 -1.5 | 2026 +0.2
+  the chosen settings INSIDE their fitting window: +18.0bp a trade, profit factor 2.66, won 61%  ->  the SAME settings on the next two weeks: -2.34bp, profit factor 0.88, won 46%
