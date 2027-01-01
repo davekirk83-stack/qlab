@@ -17,6 +17,9 @@ up, combined with a later one, or re-judged when there is more data. One line pe
 | 007 | 1 Jan 2027 | edgeful opening range (paper) | Refit on 252 sessions with a regime switch | +3.0bp a trade, t 1.4 (126-session version +1.85, schedule-dependent) | paper line C (commit d17f02a2, checker 536) | src/edgeful_paper.py |
 | 008 | 28 Dec 2026 | DK v2 ladder (Revolut X paper) | Rung weights 10/20/30/40 -> 20/30/30/20 | +0.281% of budget a campaign against +0.162 | on paper (doc 488, checker 488) | src/revx_dkv2.py |
 | 009 | 31 Dec 2026 | Daily dip books (live) | Gamma-day reading no longer treats near-zero readings as negative; skip message says why | no change in money (GBP 80-83 a year either way) | live (commit 0ec629fe, checker 537b) | runs/research/checker537b/ |
+| 010 | 1 Jan 2027 | Coil | Wait 10 minutes, deal only if price never went 30 against and is not 25 beyond (H30), true-volume window Apr-Nov 2026 | 531 trades, +4.85 a trade against 758 trades +1.34 now; total +2,577 against +1,019; halves +895 / +1,682; worst stretch -696 against -916; won 57% against 55% | demo build at the independent check (doc 547) | improvements/010-coil-combo.md |
+| 011 | 1 Jan 2027 | Coil | Plain 10-minute delay (D10), same window | 746 trades, +3.08, total +2,300, halves +927 / +1,373, worst stretch -952 | saved | improvements/010-coil-combo.md |
+| 012 | 1 Jan 2027 | Coil | Volume gate (signal-bar volume 1.386 x average) with each entry version | with the slot freed for the next signal the gate adds little or costs: NOW+G +1.68 a trade (total +1,123), H20+G +3.77, H30+G +2.03, D10+G +0.82 | saved; the volume reading is logged per signal so the stay-out form (doc 474) can be scored on real signals | improvements/010-coil-combo.md |
 
 Earlier improvements (before 28 Dec 2026) are in the project docs and are added here as each book is next worked on.
 

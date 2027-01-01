@@ -1,0 +1,3 @@
+In .github/workflows/ig-demo.yml, next to IG_COIL_SKIP_UTC (line ~77), add two env lines (demo workflow only; ig-live.yml is NOT changed):
+          IG_COIL_ENTRY: "hold10"   # doc 547 (1 Jan 2027): demo Coil waits 10 minutes and deals only if price held; live unchanged (compare the two)
+          IG_COIL_TRACK: "1"        # doc 547: every-signal log runs/ig_demo/coil_hold_log.csv

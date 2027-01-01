@@ -1,0 +1,97 @@
+--- src/ig_coil_engine.py	2026-12-22 10:39:31.378466812 +0000
++++ runs/research/checker546/proposal/ig_coil_engine_patched.py	2027-01-01 13:57:38.325456923 +0000
+@@ -35,6 +35,12 @@
+ SKIPH = tuple(int(x) for x in _sk.split("-")) if _sk.count("-") == 1 and all(x.strip().isdigit() for x in _sk.split("-")) else None
+ GATES = os.environ.get("IG_COIL_GATES", "1") == "1"   # doc 361 (6 Dec, evening): gates ON again. Doc 358 turned them off on figures from price bars that had whole overnight sessions missing; on the complete bars gates-on made more after IG cost (+2,438 against +2,020 over 2024-Nov 2026) with half the worst stretch, so doc 358's own rule keeps gates on. Gates-off is still his likely setting (87 trades against his 85 in January). Both gates are computed and logged on every setup, so demo measures both.
+ COLS = ["open", "high", "low", "close", "vol", "delta", "spread"]
++# doc 547 (1 Jan 2027; DK: "coil is only one or two tweaks from succeas"): DEMO ONLY, set in ig-demo.yml; ignored on live whatever the environment says.
++#   IG_COIL_ENTRY=hold10 : a signal is not dealt at once. It waits two completed 5-minute bars (10 minutes) and is then dealt at market ONLY IF price never traded
++#                          HOLD_ADV points against the signal close during the wait and is not more than HOLD_RUN points beyond it. Otherwise no trade.
++#   IG_COIL_TRACK=1      : for every setup (dealt or not) log the close 10 and 20 minutes later and the worst price against it, to <OUT>/coil_hold_log.csv.
++ENTRY = "" if LIVE else os.environ.get("IG_COIL_ENTRY", ""); TRACK = (not LIVE) and os.environ.get("IG_COIL_TRACK", "") == "1"
++HOLD_ADV = 30.0; HOLD_RUN = 25.0; HOLD_BARS = 2; HOLDLOG = f"{OUT}/coil_hold_log.csv"
+ 
+ 
+ def utcnow(): return dt.datetime.now(dt.timezone.utc)
+@@ -85,6 +91,7 @@
+         self.ig, self.ccy, self.dry, self.eng, self.beq, self.notional_fn, self.name = ig, ccy, dry, range_engine, book, notional_fn, name
+         self.st = json.load(open(STATE)) if os.path.exists(STATE) else {}
+         for k, v in (("pos", None), ("days", {}), ("last_exit", None), ("pending", None)): self.st.setdefault(k, v)
++        if ENTRY or TRACK: log(f"demo entry mode: {ENTRY or 'market'}{' + every-signal log' if TRACK else ''} (doc 547)")
+         self.ok = name in range_engine.mkt and name not in range_engine.disabled
+         self.own = buf.tail(MAXB) if buf is not None else None       # tests only: a supplied bar history
+         self.vols = []; self.lock = threading.RLock(); self.job = utcnow().isoformat(timespec="seconds"); self.last_sync = 0.0; self.stop_evt = threading.Event()
+@@ -127,6 +134,9 @@
+             if p and not p.get("unconfirmed") and (self.in_flat_window(nxt) or p.get("day") != trading_day(nxt)):
+                 self.close("day end 15:55 NY" if self.in_flat_window(nxt) else "flattened: carried into a new session")
+         b = self.bars(); self.vols = (self.vols + [ticks])[-60:]
++        if ENTRY or TRACK:   # doc 547, demo only: never reached on live (both are off there)
++            try: self.hold_step(ts, nxt, b)
++            except Exception: log("hold step error:", traceback.format_exc())
+         if len(b) < MINBARS or b.index[-1] != ts: return
+         tail = b.index[-(COIL + 2):]
+         if (tail[-1] - tail[0]) > pd.Timedelta(minutes=5 * (COIL + 1) + 1): return          # the coil bars must be consecutive
+@@ -134,6 +144,7 @@
+         if r["side"] == 0: return
+         day = trading_day(nxt); why = "taken"
+         if self.st.get("pos"): why = "skipped: in position"
++        elif ENTRY and self.st.get("wait"): why = "skipped: waiting on an earlier signal (hold10)"
+         elif self.st.get("pending"): why = "skipped: last exit not settled"
+         elif closed_for_entry(ts): why = "skipped: closed window"
+         elif ticks < 20 or (len(self.vols) >= 3 and min(self.vols[-3:-1]) < 20): why = "skipped: stalled-stream bar"   # a near-empty bar, or one straight after a hole (its ticks are a replayed backlog). NOT a volume cap: ignition bars are busy by nature
+@@ -144,8 +155,55 @@
+         elif self.st.get("last_exit") and (ts - pd.Timestamp(self.st["last_exit"])) < pd.Timedelta(minutes=5 * COOL): why = "skipped: cooloff"
+         elif self.beq and not self.beq.day_ok(): why = "skipped: book day stop"
+         elif self.live_lost() <= -self.loss_limit < 0: why = "skipped: coil live loss limit reached (DK restarts it)"
++        if why == "taken" and ENTRY == "hold10":   # doc 547: wait two bars instead of dealing now
++            self.st["wait"] = dict(bar=ts.isoformat(), side=int(r["side"]), close=float(b.close.iloc[-1]), r={k: (float(v) if isinstance(v, (int, float, np.floating)) and not isinstance(v, bool) else bool(v) if isinstance(v, (bool, np.bool_)) else v) for k, v in r.items()})
++            self.save(); why = "waiting 10 minutes (hold10)"
+         if why == "taken": why = self.open(r, ts, day, float(b.close.iloc[-1]))
+         self.sig_log(ts, r, why, float(b.close.iloc[-1]))
++        if TRACK:
++            self.st.setdefault("track", []).append(dict(bar=ts.isoformat(), side=int(r["side"]), close=float(b.close.iloc[-1]), what=str(why))); self.st["track"] = self.st["track"][-40:]; self.save()
++
++    # ------------------------------------------------------------------ doc 547: hold-confirmation entry and the every-signal log (DEMO ONLY)
++    @staticmethod
++    def path_after(b, bar, side, close, nbars):
++        """(bars seen, close of the nbars-th bar after the signal bar, worst points against the signal close over those bars) from completed 5-minute bars."""
++        w = b[(b.index > bar) & (b.index <= bar + pd.Timedelta(minutes=5 * nbars))]
++        if not len(w): return 0, np.nan, np.nan
++        adv = float(close - w.low.min()) if side == 1 else float(w.high.max() - close)
++        return len(w), float(w.close.iloc[-1]), adv
++
++    def hold_step(self, ts, nxt, b):
++        w = self.st.get("wait")
++        if w and ENTRY == "hold10":
++            bar = pd.Timestamp(w["bar"]); side = w["side"]; due = bar + pd.Timedelta(minutes=5 * HOLD_BARS)
++            if ts >= due:
++                n, last, adv = self.path_after(b, bar, side, w["close"], HOLD_BARS); run = side * (last - w["close"]) if n else np.nan; day = trading_day(nxt)
++                if ts > due or n < HOLD_BARS or not len(b) or b.index[-1] != ts: out = "no trade: bars missing during the wait"
++                elif adv >= HOLD_ADV: out = f"no trade: went {adv:.1f} against during the wait"
++                elif run > HOLD_RUN: out = f"no trade: already {run:.1f} beyond the signal"
++                elif self.st.get("pos") or self.st.get("pending"): out = "no trade: position or unsettled exit"
++                elif closed_for_entry(ts): out = "no trade: closed window"
++                elif self.st["days"].get(day, 0) >= MAXD: out = "no trade: 5 trades today"
++                elif self.beq and not self.beq.day_ok(): out = "no trade: book day stop"
++                else: out = None
++                self.st["wait"] = None; self.save()
++                if out is None: out = self.open(w["r"], ts, day, float(last))
++                log(f"hold10 {w['bar']} {'BUY' if side == 1 else 'SELL'} signal {w['close']:.1f}: worst against {adv:.1f}, now {run:+.1f} -> {out}")
++                self.hold_log(w["bar"], side, w["close"], "decision", n, last, adv, out)
++        if TRACK and self.st.get("track"):
++            keep = []
++            for q in self.st["track"]:
++                bar = pd.Timestamp(q["bar"])
++                if ts < bar + pd.Timedelta(minutes=20): keep.append(q); continue
++                n2, c10, a10 = self.path_after(b, bar, q["side"], q["close"], 2); n4, c20, a20 = self.path_after(b, bar, q["side"], q["close"], 4)
++                self.hold_log(q["bar"], q["side"], q["close"], "track", n4, c20, a20, q["what"], c10=c10, a10=a10, n10=n2)
++            self.st["track"] = keep; self.save()
++
++    def hold_log(self, bar, side, close, kind, n, last, adv, what, c10=np.nan, a10=np.nan, n10=0):
++        new = not os.path.exists(HOLDLOG) or os.path.getsize(HOLDLOG) == 0
++        with open(HOLDLOG, "a") as f:
++            if new: f.write("bar,side,signal_close,kind,bars_10,close_10,worst_against_10,bars_seen,close_last,worst_against,what,logged\n")
++            f.write(f"{bar},{side},{close:.1f},{kind},{n10},{c10:.1f},{a10:.1f},{n},{last:.1f},{adv:.1f},{str(what).replace(',', ';')},{utcnow().isoformat(timespec='seconds')}\n")
+ 
+     def live_lost(self):
+         """Live only: this book's own closed result in pounds (from the live book log). 0 on demo or when no limit is set."""
