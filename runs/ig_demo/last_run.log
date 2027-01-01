@@ -1,83 +1,82 @@
 munch is not present in the environment. See https://trading-ig.readthedocs.io/en/latest/faq.html#optional-dependencies
-00:37:46 delta-share threshold 0.0500 (percentile-matched on 68379 IG bars); registered 0.05
-00:37:47 history 300 bars to 2026-12-31 22:00:00+00:00
-00:37:47 INPUT CHECK primary: ok - 300 5-min bars, 0 complete weekdays, last 2026-12-31 22:00:00+00:00
-00:37:47 stream user Z6FARW endpoint https://demo-apd.marketdatasystems.com
-00:37:47 streaming IX.D.NASDAQ.CASH.IP
-00:37:47 ls status: CONNECTING
-00:37:48 ls status: CONNECTED:WS-STREAMING
-00:37:48 MARKET IX.D.NASDAQ.CASH.IP subscription error 21 Invalid group
-00:37:48 CHART IX.D.NASDAQ.CASH.IP subscribed
-00:37:48 CHART IX.D.NASDAQ.CASH.IP update: {'BID': None, 'OFR': None}
-00:37:49 stream subscribed on CHART via Z6FARW
-00:37:49 trading session on Z6FARW
-00:37:49 DEMO account Z6FARW, IX.D.NASDAQ.CASH.IP US Tech 100 min size 0.01 GBP/pt, status EDITS_ONLY
-00:37:51 [range] NQ: using the runner's own 300 IG bars
-00:37:51 [range] NQ: cache 78235 bars offset -434.3 to IG level, REST 300 bars to 2026-12-31 22:00:00+00:00
-00:37:51 [range] NQ: filled 1514 missing 5-min bars from own logged IG bars
-00:37:51 [range] INPUT CHECK NQ: ok - 80049 5-min bars, 311 complete weekdays, last 2026-12-31 22:00:00+00:00
-00:37:51 [range] NQ: containment median 0.860 over 26081 15-min bars
-00:37:55 [range] WALLST: cache 47168 bars offset -41.7 to IG level, REST 300 bars to 2026-12-31 22:00:00+00:00
-00:37:55 [range] WALLST: filled 640 missing 5-min bars from own logged IG bars
-00:37:55 [range] INPUT CHECK WALLST: ok - 48106 5-min bars, 185 complete weekdays, last 2026-12-31 22:00:00+00:00
-00:37:55 [range] WALLST: containment median 0.860 over 15727 15-min bars
-00:38:00 [range] DAX: cache 46479 bars offset +120.5 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
-00:38:00 [range] DAX: filled 1566 missing 5-min bars from own logged IG bars
-00:38:00 [range] INPUT CHECK DAX: ok - 48343 5-min bars, 185 complete weekdays, last 2026-12-31 21:55:00+00:00
-00:38:00 [range] DAX: containment median 0.860 over 15502 15-min bars
-00:38:04 [range] US500: cache 77759 bars offset -4.7 to IG level, REST 300 bars to 2026-12-31 22:00:00+00:00
-00:38:04 [range] US500: filled 778 missing 5-min bars from own logged IG bars
-00:38:04 [range] INPUT CHECK US500: ok - 78837 5-min bars, 298 complete weekdays, last 2026-12-31 22:00:00+00:00
-00:38:04 [range] US500: containment median 0.880 over 25930 15-min bars
-00:38:08 [range] FTSE: cache 77836 bars offset -4.5 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
-00:38:08 [range] FTSE: filled 846 missing 5-min bars from own logged IG bars
-00:38:08 [range] INPUT CHECK FTSE: ok - 78982 5-min bars, 298 complete weekdays, last 2026-12-31 21:55:00+00:00
-00:38:08 [range] FTSE: containment median 0.880 over 25978 15-min bars
-00:38:12 [range] GBPUSD: cache 73364 bars offset -693.2 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
-00:38:12 [range] GBPUSD: filled 5005 missing 5-min bars from own logged IG bars
-00:38:13 [range] INPUT CHECK GBPUSD: ok - 78654 5-min bars, 277 complete weekdays, last 2026-12-31 21:55:00+00:00
-00:38:13 [range] GBPUSD: containment median 0.900 over 24463 15-min bars
-00:38:17 [range] GOLD: cache 36432 bars offset -601.2 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
-00:38:17 [range] GOLD: filled 4755 missing 5-min bars from own logged IG bars
-00:38:17 [range] INPUT CHECK GOLD: ok - 41476 5-min bars, 155 complete weekdays, last 2026-12-31 21:55:00+00:00
-00:38:17 [range] GOLD: containment median 0.900 over 12144 15-min bars
-00:38:21 [range] USDJPY: cache 73266 bars offset +479.6 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
-00:38:21 [range] USDJPY: filled 4999 missing 5-min bars from own logged IG bars
-00:38:21 [range] INPUT CHECK USDJPY: ok - 78550 5-min bars, 277 complete weekdays, last 2026-12-31 21:55:00+00:00
-00:38:21 [range] USDJPY: containment median 0.900 over 24425 15-min bars
-00:38:21 [range] instruments: {'NQ': 'IX.D.NASDAQ.CASH.IP min 0.01 GBP/pt', 'WALLST': 'IX.D.DOW.DAILY.IP min 0.04 GBP/pt', 'DAX': 'IX.D.DAX.DAILY.IP min 0.04 GBP/pt', 'US500': 'IX.D.SPTRD.DAILY.IP min 0.04 GBP/pt', 'FTSE': 'IX.D.FTSE.DAILY.IP min 0.04 GBP/pt', 'GBPUSD': 'CS.D.GBPUSD.TODAY.IP min 0.03 GBP/pt', 'GOLD': 'CS.D.USCGC.TODAY.IP min 1.0 GBP/pt', 'USDJPY': 'CS.D.USDJPY.TODAY.IP min 0.04 GBP/pt'}
-00:38:21 streaming IX.D.DOW.DAILY.IP
-00:38:21 streaming IX.D.DAX.DAILY.IP
-00:38:21 streaming IX.D.SPTRD.DAILY.IP
-00:38:21 streaming IX.D.FTSE.DAILY.IP
-00:38:21 streaming CS.D.GBPUSD.TODAY.IP
-00:38:21 streaming CS.D.USCGC.TODAY.IP
-00:38:21 streaming CS.D.USDJPY.TODAY.IP
-00:38:21 [spike] markets: ['NQ', 'US500']
-00:38:21 [wvb] markets: ['NQ', 'USDJPY', 'US500', 'GOLD']
-00:38:21 [emac] markets: ['US500', 'WALLST', 'DAX', 'NQ']
-00:38:21 [noise] on NQ - decisions 10:00..15:30 NY every 30 min, flat at 16:00
-00:38:21 [overnight] on NQ - buy 15:55 NY above the 200-day on weeknights, sell at the next open
-00:38:21 [score] on NQ - 6000 own logged bars loaded to 2026-12-31 22:00:00+00:00 | trigger >= 60, cash hours, panel exit
-00:38:21 [coil] on NQ | stop 50, trail arms +47, trails 27.5 
-00:38:21 MARKET IX.D.DOW.DAILY.IP subscription error 21 Invalid group
-00:38:21 CHART IX.D.DOW.DAILY.IP subscribed
-00:38:21 CHART IX.D.DAX.DAILY.IP subscribed
-00:38:21 CHART IX.D.DOW.DAILY.IP update: {'BID': None, 'OFR': None}
-00:38:21 MARKET IX.D.DAX.DAILY.IP subscription error 21 Invalid group
-00:38:21 MARKET IX.D.SPTRD.DAILY.IP subscription error 21 Invalid group
-00:38:21 MARKET IX.D.FTSE.DAILY.IP subscription error 21 Invalid group
-00:38:21 MARKET CS.D.GBPUSD.TODAY.IP subscription error 21 Invalid group
-00:38:21 CHART IX.D.SPTRD.DAILY.IP subscribed
-00:38:21 CHART IX.D.FTSE.DAILY.IP subscribed
-00:38:21 CHART CS.D.GBPUSD.TODAY.IP subscribed
-00:38:21 CHART IX.D.DAX.DAILY.IP update: {'BID': None, 'OFR': None}
-00:38:21 CHART CS.D.USCGC.TODAY.IP subscribed
-00:38:21 MARKET CS.D.USCGC.TODAY.IP subscription error 21 Invalid group
-00:38:21 MARKET CS.D.USDJPY.TODAY.IP subscription error 21 Invalid group
-00:38:21 CHART CS.D.USDJPY.TODAY.IP subscribed
-00:38:21 [flush] on NQ - R 2.41%, 130 hourly bars for the 24 h window
-00:38:21 book 13 rehearsal: book equity £453.67 (risk x0.5), news events loaded 24
-06:17:46 [range] working orders cancelled; positions left to IG's limit (mid) and stop (break) until the next job
-06:17:46 ls status: DISCONNECTED
-06:17:46 done; ticks 8 bars 300
+06:21:40 delta-share threshold 0.0500 (percentile-matched on 68379 IG bars); registered 0.05
+06:21:41 history 300 bars to 2026-12-31 22:00:00+00:00
+06:21:41 INPUT CHECK primary: ok - 300 5-min bars, 0 complete weekdays, last 2026-12-31 22:00:00+00:00
+06:21:41 stream user Z6FARW endpoint https://demo-apd.marketdatasystems.com
+06:21:41 streaming IX.D.NASDAQ.CASH.IP
+06:21:41 ls status: CONNECTING
+06:21:42 ls status: CONNECTED:WS-STREAMING
+06:21:42 MARKET IX.D.NASDAQ.CASH.IP subscription error 21 Invalid group
+06:21:42 CHART IX.D.NASDAQ.CASH.IP subscribed
+06:21:42 CHART IX.D.NASDAQ.CASH.IP update: {'BID': None, 'OFR': None}
+06:21:42 stream subscribed on CHART via Z6FARW
+06:21:42 trading session on Z6FARW
+06:21:43 DEMO account Z6FARW, IX.D.NASDAQ.CASH.IP US Tech 100 min size 0.01 GBP/pt, status EDITS_ONLY
+06:21:45 [range] NQ: using the runner's own 300 IG bars
+06:21:45 [range] NQ: cache 78235 bars offset -434.3 to IG level, REST 300 bars to 2026-12-31 22:00:00+00:00
+06:21:45 [range] NQ: filled 1514 missing 5-min bars from own logged IG bars
+06:21:45 [range] INPUT CHECK NQ: ok - 80049 5-min bars, 311 complete weekdays, last 2026-12-31 22:00:00+00:00
+06:21:45 [range] NQ: containment median 0.860 over 26081 15-min bars
+06:21:49 [range] WALLST: cache 47168 bars offset -41.7 to IG level, REST 300 bars to 2026-12-31 22:00:00+00:00
+06:21:49 [range] WALLST: filled 640 missing 5-min bars from own logged IG bars
+06:21:49 [range] INPUT CHECK WALLST: ok - 48106 5-min bars, 185 complete weekdays, last 2026-12-31 22:00:00+00:00
+06:21:49 [range] WALLST: containment median 0.860 over 15727 15-min bars
+06:21:53 [range] DAX: cache 46479 bars offset +120.5 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
+06:21:53 [range] DAX: filled 1566 missing 5-min bars from own logged IG bars
+06:21:53 [range] INPUT CHECK DAX: ok - 48343 5-min bars, 185 complete weekdays, last 2026-12-31 21:55:00+00:00
+06:21:53 [range] DAX: containment median 0.860 over 15502 15-min bars
+06:21:57 [range] US500: cache 77759 bars offset -4.7 to IG level, REST 300 bars to 2026-12-31 22:00:00+00:00
+06:21:57 [range] US500: filled 778 missing 5-min bars from own logged IG bars
+06:21:57 [range] INPUT CHECK US500: ok - 78837 5-min bars, 298 complete weekdays, last 2026-12-31 22:00:00+00:00
+06:21:57 [range] US500: containment median 0.880 over 25930 15-min bars
+06:22:02 [range] FTSE: cache 77836 bars offset -4.5 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
+06:22:02 [range] FTSE: filled 846 missing 5-min bars from own logged IG bars
+06:22:02 [range] INPUT CHECK FTSE: ok - 78982 5-min bars, 298 complete weekdays, last 2026-12-31 21:55:00+00:00
+06:22:02 [range] FTSE: containment median 0.880 over 25978 15-min bars
+06:22:06 [range] GBPUSD: cache 73364 bars offset -693.2 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
+06:22:06 [range] GBPUSD: filled 5005 missing 5-min bars from own logged IG bars
+06:22:06 [range] INPUT CHECK GBPUSD: ok - 78654 5-min bars, 277 complete weekdays, last 2026-12-31 21:55:00+00:00
+06:22:06 [range] GBPUSD: containment median 0.900 over 24463 15-min bars
+06:22:10 [range] GOLD: cache 36432 bars offset -601.2 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
+06:22:10 [range] GOLD: filled 4755 missing 5-min bars from own logged IG bars
+06:22:10 [range] INPUT CHECK GOLD: ok - 41476 5-min bars, 155 complete weekdays, last 2026-12-31 21:55:00+00:00
+06:22:10 [range] GOLD: containment median 0.900 over 12144 15-min bars
+06:22:14 [range] USDJPY: cache 73266 bars offset +479.6 to IG level, REST 300 bars to 2026-12-31 21:55:00+00:00
+06:22:14 [range] USDJPY: filled 4999 missing 5-min bars from own logged IG bars
+06:22:14 [range] INPUT CHECK USDJPY: ok - 78550 5-min bars, 277 complete weekdays, last 2026-12-31 21:55:00+00:00
+06:22:14 [range] USDJPY: containment median 0.900 over 24425 15-min bars
+06:22:14 [range] instruments: {'NQ': 'IX.D.NASDAQ.CASH.IP min 0.01 GBP/pt', 'WALLST': 'IX.D.DOW.DAILY.IP min 0.04 GBP/pt', 'DAX': 'IX.D.DAX.DAILY.IP min 0.04 GBP/pt', 'US500': 'IX.D.SPTRD.DAILY.IP min 0.04 GBP/pt', 'FTSE': 'IX.D.FTSE.DAILY.IP min 0.04 GBP/pt', 'GBPUSD': 'CS.D.GBPUSD.TODAY.IP min 0.03 GBP/pt', 'GOLD': 'CS.D.USCGC.TODAY.IP min 1.0 GBP/pt', 'USDJPY': 'CS.D.USDJPY.TODAY.IP min 0.04 GBP/pt'}
+06:22:14 streaming IX.D.DOW.DAILY.IP
+06:22:14 streaming IX.D.DAX.DAILY.IP
+06:22:14 streaming IX.D.SPTRD.DAILY.IP
+06:22:14 streaming IX.D.FTSE.DAILY.IP
+06:22:14 streaming CS.D.GBPUSD.TODAY.IP
+06:22:14 streaming CS.D.USCGC.TODAY.IP
+06:22:14 streaming CS.D.USDJPY.TODAY.IP
+06:22:14 [spike] markets: ['NQ', 'US500']
+06:22:14 [wvb] markets: ['NQ', 'USDJPY', 'US500', 'GOLD']
+06:22:14 [emac] markets: ['US500', 'WALLST', 'DAX', 'NQ']
+06:22:14 [noise] on NQ - decisions 10:00..15:30 NY every 30 min, flat at 16:00
+06:22:14 [overnight] on NQ - buy 15:55 NY above the 200-day on weeknights, sell at the next open
+06:22:14 CHART IX.D.DOW.DAILY.IP subscribed
+06:22:14 MARKET IX.D.DOW.DAILY.IP subscription error 21 Invalid group
+06:22:14 MARKET IX.D.DAX.DAILY.IP subscription error 21 Invalid group
+06:22:14 MARKET IX.D.SPTRD.DAILY.IP subscription error 21 Invalid group
+06:22:14 MARKET IX.D.FTSE.DAILY.IP subscription error 21 Invalid group
+06:22:14 MARKET CS.D.GBPUSD.TODAY.IP subscription error 21 Invalid group
+06:22:14 CHART IX.D.DAX.DAILY.IP subscribed
+06:22:14 CHART IX.D.SPTRD.DAILY.IP subscribed
+06:22:14 CHART IX.D.FTSE.DAILY.IP subscribed
+06:22:14 CHART CS.D.GBPUSD.TODAY.IP subscribed
+06:22:14 CHART IX.D.DOW.DAILY.IP update: {'BID': None, 'OFR': None}
+06:22:14 CHART IX.D.DAX.DAILY.IP update: {'BID': None, 'OFR': None}
+06:22:14 [score] on NQ - 6000 own logged bars loaded to 2026-12-31 22:00:00+00:00 | trigger >= 60, cash hours, panel exit
+06:22:14 [coil] on NQ | stop 50, trail arms +47, trails 27.5 
+06:22:14 MARKET CS.D.USDJPY.TODAY.IP subscription error 21 Invalid group
+06:22:14 MARKET CS.D.USCGC.TODAY.IP subscription error 21 Invalid group
+06:22:14 CHART CS.D.USDJPY.TODAY.IP subscribed
+06:22:14 CHART CS.D.USCGC.TODAY.IP subscribed
+06:22:14 [flush] on NQ - R 2.41%, 130 hourly bars for the 24 h window
+06:22:14 book 13 rehearsal: book equity £453.67 (risk x0.5), news events loaded 24
+12:01:40 [range] working orders cancelled; positions left to IG's limit (mid) and stop (break) until the next job
+12:01:40 done; ticks 8 bars 300
