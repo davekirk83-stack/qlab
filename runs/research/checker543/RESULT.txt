@@ -1,0 +1,86 @@
+CHECKER 543 - Score engine: refused entries no longer logged as "taken"
+VERDICT: APPROVE WITH CHANGES (three lines in the engine; and the corrected data file must be rebuilt - the proposal's copy is not what it says)
+
+What I did: read the proposal, patch, patched copy, src/ig_score_engine.py, src/ig_runner.py, src/ig_book.py, both IG workflows, src/push_results.sh and
+every reader of score_signals.csv in the repo. Confirmed the patch applied to the current src file gives the patched copy byte for byte. Ran the real
+step()/open() code of the original, the patched and my amended engine against the same stubs in 27 situations (harness.py, output in harness_output.txt).
+Repo files only, no network; nothing committed; nothing outside this folder touched.
+
+1. TRADING BEHAVIOUR
+In 25 of the 27 situations the patched engine is identical to the original in every IG call (order, size 0.2, stop level, limit level, direction),
+book calls, waits, position state, state file, trades file and console log. Covered: accepted buy/sell, with and without a book object, cap refusal,
+cap scaling the size, cannot read positions, rejected, unconfirmed found (call raised / no status / accepted without a level), unconfirmed not found,
+resolve reads failing, dry mode, dry cap refusal, open() raising before the order, after an accepted order, after the position is recorded, the same
+through on_bar5 (the runner path), book day stop, live loss limit reached, live accepted, position already open and managed.
+`self.open(...) or "taken"` is right for every return: the only None is falling off the end after the position is recorded (live or dry); every early
+return is a non-empty text. No double logging: the except branch logs once and re-raises, which skips the normal log line. The exception reaching
+on_bar5 is the same type and message as before, so the runner's "step error" traceback is unchanged.
+
+TWO FAULTS FOUND IN THE PATCH:
+(a) Wrong label on the error path. If open() raises AFTER IG accepted the order (tested: accepted reply with no dealId; save failing after the position
+    is recorded) the patch writes "no trade: error in open" although an order went, and in the second case the engine is holding the position. That is
+    the same kind of false label the patch exists to remove, reversed. Log text only, no trading effect.
+(b) One path where trading does change. Before, the row was written BEFORE the order, so if the signal log could not be written the step stopped and
+    no order was sent. After the patch the order is sent first. Tested (situations 25 and 26): original 0 orders, patched 1 order and a recorded
+    position. This needs runs/ig_live to be unwritable or the disk full, so it is remote, and the Coil engine on live already behaves this way. But
+    the brief was "cannot change trading behaviour", and this can.
+
+CHANGES (against the patched copy; full file ig_score_engine_amended.py, diff against src in score_signal_marking_amended.patch, both in this folder):
+  in step(), replace the two lines
+            try: why = self.open(int(r.side), r, ts) or "taken"
+            except Exception: self.sig_log(ts, int(r.side), r, "no trade: error in open"); raise
+  with
+            open(SIGS, "a").close()   # checker 543: as before the patch, no order is sent when the signal log cannot be opened for writing
+            try: why = self.open(int(r.side), r, ts) or "taken"
+            except Exception: self.sig_log(ts, int(r.side), r, "taken" if self.st.get("pos") else "error in open: check IG for a position"); raise   # checker 543: an error can come after the order went
+  in sig_log(), replace
+        new = not os.path.exists(SIGS)
+  with
+        new = not os.path.exists(SIGS) or os.path.getsize(SIGS) == 0   # checker 543: the check above can create the file empty
+With these, the amended engine matches the original in 26 of 27 situations (log cannot be opened: 0 orders in both). What is left is situation 26:
+the log opens but the write itself fails (disk full at that instant) - original no order, amended one order. I cannot close that without logging
+before the order again. The first changed line (label) I regard as required. The other two are required only if the strict standard is held to; if
+they are left out, say so in the doc: "if the signal log cannot be written, Score now still trades, as Coil does".
+
+2. ROW WRITTEN AFTER THE ATTEMPT
+- Crash or job cancel between order and log: the row is lost (before, it was there reading "taken"). The position record is lost in both versions in
+  that case (it is set after the order), and the IG stop and limit are on the order either way. Minor. Note the except branch catches Exception only,
+  so a cancel (SystemExit/KeyboardInterrupt) writes no row at all.
+- 'logged' now comes after the order round trip (up to about 6-8 s later on the unconfirmed path). Nothing in the repo reads the 'logged' column
+  (grep of src and runs/research). Fill delay and slippage are measured from score_trades.csv (opened, signal_close, entry), which is untouched.
+- Commas: none of the new texts contains one; every row in the tests has 8 fields. Header unchanged.
+- Readers: only runs/research/checker528/c1b.py reads the file. It keeps what == "taken" to look up the signal row of each real trade by bar time, so
+  dropping refused rows cannot change its result. src/ig_vs_paper.py reads signals.csv (the Ignition file), not this one. live377/live_form_test.py
+  calls open() and ignores the return. checker_1219/indep.py cuts the engine text from "def scores" to "class ScoreEngine": untouched.
+- Live file today: 47 rows, all "taken", 47 trades in runs/ig_live/score_trades.csv. No mislabelled live rows.
+
+3. TEST: harness.py (run: python3 -B harness.py ig_score_engine_amended.py). Result lines in harness_output.txt. Intended label changes confirmed:
+cap -> "skipped: 5x exposure cap"; unreadable positions -> "no trade: cannot read open positions"; rejected -> "no trade: order rejected";
+unconfirmed and not found -> "no trade: order unconfirmed". Accepted, adopted and dry entries stay "taken".
+
+4. DATA CORRECTION
+- The 23 rows (14 on 30 Dec, 9 on 31 Dec) were not traded: runs/ig_demo/score_trades.csv has 39 trades, the last opened 29 Dec 19:05 and closed
+  19:20, none on or after 30 Dec, and the file last changed in the 29 Dec 20:49 commit; score_state.json has no position. The committed history of
+  runs/ig_demo/last_run.log (10 session commits, 30 Dec 02:34 to 1 Jan 06:17) holds exactly 23 "[score] skipped, 5x exposure cap" lines, and each
+  of the 23 rows pairs one to one with a cap line at its own 'logged' time (11+3 for 30 Dec, 6+3 for 31 Dec). There is no Score OPEN, CLOSED,
+  rejected, unconfirmed, adopted or step-error line in any of those logs. I could not look at the IG demo account itself (no network).
+- proposal/score_signals_demo_remarked.csv is NOT "only those 23 cells changed". As text it differs from the current file on 98 of 132 rows: it was
+  written back through a number parser, which dropped trailing zeros in the atr and spread columns (1.20 -> 1.2, 36.00 -> 36.0). The numbers are
+  equal and the 23 cells are right, but 75 other rows are needlessly rewritten. Do not commit that file. Use
+  score_signals_demo_remarked_fixed.csv in this folder: 133 lines as before, exactly 23 lines differ, each only in the 'what' cell, +437 bytes.
+- Committing it: the demo sessions are still chaining (commits at 00:34 and 06:17 on 1 Jan). Each session commits its own copy and, if main moved,
+  src/push_results.sh rebases with the session's copy winning. The last row of the file is one of the 23, so a session that started before the
+  correction and then appends a Score row would conflict there and silently put "taken" back on at least that row; and a correction built from a
+  stale copy would drop rows appended since. Score only appends on a weekday 14:30-20:50 UTC when bars arrive; with the US market shut until Monday
+  4 Jan the chance is close to nil, not nil for Friday 1 Jan if IG quotes the index. So: make the 23-cell edit on the file as it stands on main at
+  that moment (check it still has 133 lines), push before Monday's US session, then read the file on main again after the push and after Monday's
+  first demo session. My local copy equals HEAD e0715911; I could not fetch to see whether main has moved.
+
+5. COIL (src/ig_coil_engine.py), report only: it does not have the fault. step() already does `why = self.open(...)` and logs afterwards; open()
+returns "refused: 5x exposure cap", "refused: IG positions unreadable", "refused: <IG reason>", "unconfirmed", "refused: no confirmation, no
+position" or "taken". runs/ig_demo/coil_signals.csv has 32 rows marked "refused: 5x exposure cap". Two small points: it has no except branch, so if
+its open() raises no row is written; and the IG reject reason goes into the CSV as IG sends it (a comma in it would break the row; IG's codes have
+none).
+
+Files in this folder: RESULT.txt, harness.py, harness_output.txt, ig_score_engine_amended.py, score_signal_marking_amended.patch,
+score_signals_demo_remarked_fixed.csv. proposal/ untouched.

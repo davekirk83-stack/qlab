@@ -101,8 +101,11 @@ class ScoreEngine:
         why = "taken"
         if self.beq and not self.beq.day_ok(): why = "skipped: book day stop"
         elif self.live_lost() <= -self.loss_limit < 0: why = "skipped: score live loss limit reached (DK restarts it)"
+        if why == "taken":   # doc 542: the signal is logged after the attempt, so a refused or failed entry is not written down as "taken"
+            open(SIGS, "a").close()   # checker 543: as before the patch, no order is sent when the signal log cannot be opened for writing
+            try: why = self.open(int(r.side), r, ts) or "taken"
+            except Exception: self.sig_log(ts, int(r.side), r, "taken" if self.st.get("pos") else "error in open: check IG for a position"); raise   # checker 543: an error can come after the order went
         self.sig_log(ts, int(r.side), r, why)
-        if why == "taken": self.open(int(r.side), r, ts)
 
     def live_lost(self):
         """Live only: this book's own closed result in pounds (from the live book log). 0 on demo or when no limit is set."""
@@ -120,7 +123,7 @@ class ScoreEngine:
         return None
 
     def sig_log(self, ts, side, r, why):
-        new = not os.path.exists(SIGS)
+        new = not os.path.exists(SIGS) or os.path.getsize(SIGS) == 0   # checker 543: the check above can create the file empty
         with open(SIGS, "a") as f:
             if new: f.write("bar,side,trigger,setup,atr,spread,what,logged\n")
             f.write(f"{ts.isoformat()},{side},{r.trigger:.1f},{r.setup:.1f},{r.atr:.2f},{self.buf.spread.iloc[-1]:.2f},{why},{utcnow().isoformat(timespec='seconds')}\n")
@@ -129,14 +132,14 @@ class ScoreEngine:
         mk = self.eng.mkt[self.name]; close = float(self.buf.close.iloc[-1]); spr = float(self.buf.spread.iloc[-1]); atr = float(r.atr)
         size = mk["min"]
         if self.beq: size = self.beq.cap(size, close, self.notional_fn() if self.notional_fn else 0.0, mk["min"])
-        if size <= 0: log("skipped, 5x exposure cap"); return
+        if size <= 0: log("skipped, 5x exposure cap"); return "skipped: 5x exposure cap"
         stopd = max(STOP_MIN, STOP_ATR * atr); tgtd = TGT_ATR * atr
         if self.dry: px = close; deal = "dry"
         else:
             stop_l = round(close - side * stopd, 1); lim_l = round(close + side * tgtd, 1)
             # doc 377 (15 Dec, before live): an order call that times out may still have been filled - resolve it against IG instead of losing track of it
             try: before = {x["position"]["dealId"] for x in self.ig.fetch_open_positions()["positions"]}
-            except Exception as ex: log("cannot read open positions before the order - no trade:", ex); return
+            except Exception as ex: log("cannot read open positions before the order - no trade:", ex); return "no trade: cannot read open positions"
             res = None
             try:
                 res = self.ig.create_open_position(currency_code=self.ccy, direction="BUY" if side == 1 else "SELL", epic=mk["epic"], expiry=mk["expiry"], force_open=True,
@@ -144,7 +147,7 @@ class ScoreEngine:
                                                    stop_distance=None, stop_level=stop_l, trailing_stop=False, trailing_stop_increment=None)
             except Exception as ex: log("order call raised - resolving against IG:", ex)
             if isinstance(res, dict) and res.get("dealStatus") == "ACCEPTED" and res.get("level"): px = float(res["level"]); deal = res["dealId"]
-            elif isinstance(res, dict) and res.get("dealStatus") == "REJECTED": log("order rejected:", res.get("reason")); return
+            elif isinstance(res, dict) and res.get("dealStatus") == "REJECTED": log("order rejected:", res.get("reason")); return "no trade: order rejected"
             else:
                 import time as _t
                 found = None
@@ -154,7 +157,7 @@ class ScoreEngine:
                         found = self.find_new(before, side, size)
                         if found: break
                     except Exception as ex: log("resolve:", ex)
-                if not found: log("ORDER UNCONFIRMED and no new position found at IG - no trade recorded (if one appears it carries its IG stop and target)"); return
+                if not found: log("ORDER UNCONFIRMED and no new position found at IG - no trade recorded (if one appears it carries its IG stop and target)"); return "no trade: order unconfirmed"
                 deal, px = found; log(f"order adopted from IG after an unconfirmed call: {deal} at {px}")
         self.st["pos"] = dict(deal_id=deal, side=side, px=px, sz=size, sig_ts=ts.isoformat(), sig_close=close, atr=atr, spread=spr, best=px, be=False,
                               stop=px - side * stopd, tgt=px + side * tgtd, trigger=float(r.trigger), t=utcnow().isoformat(timespec="seconds"))

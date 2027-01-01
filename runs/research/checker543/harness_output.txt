@@ -1,0 +1,267 @@
+01 accepted order (buy) [patched]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+01 accepted order (buy) [amended]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+02 accepted order (sell) [patched]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+02 accepted order (sell) [amended]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+03 accepted, no book object [patched]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+03 accepted, no book object [amended]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+04 cap refusal [patched]
+    IG calls 0 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['skipped: 5x exposure cap']   [intended: skipped: 5x exposure cap]
+04 cap refusal [amended]
+    IG calls 0 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['skipped: 5x exposure cap']   [intended: skipped: 5x exposure cap]
+05 cap scales the size down [patched]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+05 cap scales the size down [amended]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+06 cannot read positions [patched]
+    IG calls 1 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['no trade: cannot read open positions']   [intended: no trade: cannot read open positions]
+06 cannot read positions [amended]
+    IG calls 1 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['no trade: cannot read open positions']   [intended: no trade: cannot read open positions]
+07 rejected order [patched]
+    IG calls 2 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['no trade: order rejected']   [intended: no trade: order rejected]
+07 rejected order [amended]
+    IG calls 2 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['no trade: order rejected']   [intended: no trade: order rejected]
+08 unconfirmed (call raised), found [patched]
+    IG calls 4 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+08 unconfirmed (call raised), found [amended]
+    IG calls 4 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+09 unconfirmed (no status), found [patched]
+    IG calls 3 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+09 unconfirmed (no status), found [amended]
+    IG calls 3 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+10 unconfirmed, not found [patched]
+    IG calls 5 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['no trade: order unconfirmed']   [intended: no trade: order unconfirmed]
+10 unconfirmed, not found [amended]
+    IG calls 5 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['no trade: order unconfirmed']   [intended: no trade: order unconfirmed]
+11 unconfirmed, resolve reads fail [patched]
+    IG calls 5 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['no trade: order unconfirmed']   [intended: no trade: order unconfirmed]
+11 unconfirmed, resolve reads fail [amended]
+    IG calls 5 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['no trade: order unconfirmed']   [intended: no trade: order unconfirmed]
+12 accepted but level missing, found [patched]
+    IG calls 3 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+12 accepted but level missing, found [amended]
+    IG calls 3 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+13 dry mode [patched]
+    IG calls 0 (orders sent 0) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+13 dry mode [amended]
+    IG calls 0 (orders sent 0) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+14 dry mode, cap refusal [patched]
+    IG calls 0 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['skipped: 5x exposure cap']   [intended: skipped: 5x exposure cap]
+14 dry mode, cap refusal [amended]
+    IG calls 0 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['skipped: 5x exposure cap']   [intended: skipped: 5x exposure cap]
+15 open() raises BEFORE the order (cap) [patched]
+    IG calls 0 (orders sent 0) | position recorded False | exception ValueError: cap blew up
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['no trade: error in open']
+    ** 'what' changed on a path not listed as intended
+15 open() raises BEFORE the order (cap) [amended]
+    IG calls 0 (orders sent 0) | position recorded False | exception ValueError: cap blew up
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['error in open: check IG for a position']
+    ** 'what' changed on a path not listed as intended
+16 open() raises BEFORE the order (notional) [patched]
+    IG calls 0 (orders sent 0) | position recorded False | exception RuntimeError: notional read failed
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['no trade: error in open']
+    ** 'what' changed on a path not listed as intended
+16 open() raises BEFORE the order (notional) [amended]
+    IG calls 0 (orders sent 0) | position recorded False | exception RuntimeError: notional read failed
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['error in open: check IG for a position']
+    ** 'what' changed on a path not listed as intended
+17 open() raises AFTER an accepted order (no dealId) [patched]
+    IG calls 2 (orders sent 1) | position recorded False | exception KeyError: 'dealId'
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['no trade: error in open']
+    ** 'what' changed on a path not listed as intended
+17 open() raises AFTER an accepted order (no dealId) [amended]
+    IG calls 2 (orders sent 1) | position recorded False | exception KeyError: 'dealId'
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['error in open: check IG for a position']
+    ** 'what' changed on a path not listed as intended
+18 open() raises AFTER the position is recorded (save) [patched]
+    IG calls 2 (orders sent 1) | position recorded True | exception OSError: disk full on save
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['no trade: error in open']
+    ** 'what' changed on a path not listed as intended
+18 open() raises AFTER the position is recorded (save) [amended]
+    IG calls 2 (orders sent 1) | position recorded True | exception OSError: disk full on save
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+19 same as 17 through on_bar5 (runner path) [patched]
+    IG calls 2 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['no trade: error in open']
+    ** 'what' changed on a path not listed as intended
+19 same as 17 through on_bar5 (runner path) [amended]
+    IG calls 2 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['error in open: check IG for a position']
+    ** 'what' changed on a path not listed as intended
+20 accepted through on_bar5 (runner path) [patched]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+20 accepted through on_bar5 (runner path) [amended]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+21 book day stop [patched]
+    IG calls 0 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['skipped: book day stop'] -> patched ['skipped: book day stop']
+21 book day stop [amended]
+    IG calls 0 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['skipped: book day stop'] -> amended ['skipped: book day stop']
+22 live loss limit reached [patched]
+    IG calls 0 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['skipped: score live loss limit reached (DK restarts it)'] -> patched ['skipped: score live loss limit reached (DK restarts it)']
+22 live loss limit reached [amended]
+    IG calls 0 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['skipped: score live loss limit reached (DK restarts it)'] -> amended ['skipped: score live loss limit reached (DK restarts it)']
+23 live, limit not reached, accepted [patched]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+23 live, limit not reached, accepted [amended]
+    IG calls 2 (orders sent 1) | position recorded True | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+24 position already open (managed, no signal) [patched]
+    IG calls 3 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> patched ['taken']
+24 position already open (managed, no signal) [amended]
+    IG calls 3 (orders sent 1) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original ['taken'] -> amended ['taken']
+25 signal log cannot be OPENED (folder missing/not writable) [patched]
+    IG calls 0 (orders sent 0) | position recorded False | exception IsADirectoryError: [Errno 21] Is a directory: '/home/claude/qlab/runs/research/checker543/tmp_h/orig_25/score_signals.csv'
+    behaviour/state/log/CSV shape: DIFFERENT in ig,beq,notional_calls,st,state_file,log,exc
+    'what' original [] -> patched []
+      ig: original []
+      ig: patched [('fetch_open_positions',), ('create_open_position', (('currency_code', 'GBP'), ('direction', 'BUY'), ('epic', 'E'), ('expiry', 'DFB'), ('force_open', True), ('guaranteed_stop', False), ('level', None), ('limit_distance', None), ('limit_level', 25183.3), ('order_type', 'MARKET'), ('quote_id', None), ('size', 0.2), ('stop_distance', None), ('stop_level', 24958.3), ('trailing_stop', False), ('trailing_stop_increment', None)))]
+      beq: original [('day_ok',)]
+      beq: patched [('day_ok',), ('cap', 0.2, 25003.3, 1234.5, 0.2)]
+      notional_calls: original 0
+      notional_calls: patched 1
+      st: original {'pos': None}
+      st: patched {'pos': {'deal_id': 'D1', 'side': 1, 'px': 25004.1, 'sz': 0.2, 'sig_ts': '2026-12-30T14:55:00+00:00', 'sig_close': 25003.3, 'atr': 20.0, 'spread': 1.37, 'best': 25004.1, 'be': False, 'stop': 24959.1, 'tgt': 25184.1, 'trigger': 72.44, 't': '2026-12-30T15:00:07+00:00'}}
+      state_file: original None
+      state_file: patched '{\n "pos": {\n  "deal_id": "D1",\n  "side": 1,\n  "px": 25004.1,\n  "sz": 0.2,\n  "sig_ts": "2026-12-30T14:55:00+00:00",\n  "sig_close": 25003.3,\n  "atr": 20.0,\n  "spread": 1.37,\n  "best": 25004.1,\n  "be": false,\n  "stop": 24959.1,\n  "tgt": 25184.1,\n  "trigger": 72.44,\n  "t": "2026-12-30T15:00:07+00:00"\n }\n}'
+      log: original ['15:00:07 [score] on NQ - 900 own logged bars loaded to 2026-12-30 14:55:00+00:00 | trigger >= 60, cash hours, panel exit']
+      log: patched ['15:00:07 [score] on NQ - 900 own logged bars loaded to 2026-12-30 14:55:00+00:00 | trigger >= 60, cash hours, panel exit', '15:00:07 [score] OPEN BUY 0.2/pt at 25004.1 (signal close 25003.3, slip +0.8) stop 24959.1 target 25184.1 trigger 72']
+      exc: original "IsADirectoryError: [Errno 21] Is a directory: '/home/claude/qlab/runs/research/checker543/tmp_h/orig_25/score_signals.csv'"
+      exc: patched "IsADirectoryError: [Errno 21] Is a directory: '/home/claude/qlab/runs/research/checker543/tmp_h/patched_25/score_signals.csv'"
+25 signal log cannot be OPENED (folder missing/not writable) [amended]
+    IG calls 0 (orders sent 0) | position recorded False | exception IsADirectoryError: [Errno 21] Is a directory: '/home/claude/qlab/runs/research/checker543/tmp_h/orig_25/score_signals.csv'
+    behaviour/state/log/CSV shape: DIFFERENT in exc
+    'what' original [] -> amended []
+      exc: original "IsADirectoryError: [Errno 21] Is a directory: '/home/claude/qlab/runs/research/checker543/tmp_h/orig_25/score_signals.csv'"
+      exc: amended "IsADirectoryError: [Errno 21] Is a directory: '/home/claude/qlab/runs/research/checker543/tmp_h/amended_25/score_signals.csv'"
+26 signal log opens but the WRITE fails (disk full) [patched]
+    IG calls 0 (orders sent 0) | position recorded False | exception OSError: cannot write the signal log
+    behaviour/state/log/CSV shape: DIFFERENT in ig,beq,notional_calls,st,state_file,log
+    'what' original [] -> patched []
+      ig: original []
+      ig: patched [('fetch_open_positions',), ('create_open_position', (('currency_code', 'GBP'), ('direction', 'BUY'), ('epic', 'E'), ('expiry', 'DFB'), ('force_open', True), ('guaranteed_stop', False), ('level', None), ('limit_distance', None), ('limit_level', 25183.3), ('order_type', 'MARKET'), ('quote_id', None), ('size', 0.2), ('stop_distance', None), ('stop_level', 24958.3), ('trailing_stop', False), ('trailing_stop_increment', None)))]
+      beq: original [('day_ok',)]
+      beq: patched [('day_ok',), ('cap', 0.2, 25003.3, 1234.5, 0.2)]
+      notional_calls: original 0
+      notional_calls: patched 1
+      st: original {'pos': None}
+      st: patched {'pos': {'deal_id': 'D1', 'side': 1, 'px': 25004.1, 'sz': 0.2, 'sig_ts': '2026-12-30T14:55:00+00:00', 'sig_close': 25003.3, 'atr': 20.0, 'spread': 1.37, 'best': 25004.1, 'be': False, 'stop': 24959.1, 'tgt': 25184.1, 'trigger': 72.44, 't': '2026-12-30T15:00:07+00:00'}}
+      state_file: original None
+      state_file: patched '{\n "pos": {\n  "deal_id": "D1",\n  "side": 1,\n  "px": 25004.1,\n  "sz": 0.2,\n  "sig_ts": "2026-12-30T14:55:00+00:00",\n  "sig_close": 25003.3,\n  "atr": 20.0,\n  "spread": 1.37,\n  "best": 25004.1,\n  "be": false,\n  "stop": 24959.1,\n  "tgt": 25184.1,\n  "trigger": 72.44,\n  "t": "2026-12-30T15:00:07+00:00"\n }\n}'
+      log: original ['15:00:07 [score] on NQ - 900 own logged bars loaded to 2026-12-30 14:55:00+00:00 | trigger >= 60, cash hours, panel exit']
+      log: patched ['15:00:07 [score] on NQ - 900 own logged bars loaded to 2026-12-30 14:55:00+00:00 | trigger >= 60, cash hours, panel exit', '15:00:07 [score] OPEN BUY 0.2/pt at 25004.1 (signal close 25003.3, slip +0.8) stop 24959.1 target 25184.1 trigger 72']
+26 signal log opens but the WRITE fails (disk full) [amended]
+    IG calls 0 (orders sent 0) | position recorded False | exception OSError: cannot write the signal log
+    behaviour/state/log/CSV shape: DIFFERENT in ig,beq,notional_calls,st,state_file,log
+    'what' original [] -> amended []
+      ig: original []
+      ig: amended [('fetch_open_positions',), ('create_open_position', (('currency_code', 'GBP'), ('direction', 'BUY'), ('epic', 'E'), ('expiry', 'DFB'), ('force_open', True), ('guaranteed_stop', False), ('level', None), ('limit_distance', None), ('limit_level', 25183.3), ('order_type', 'MARKET'), ('quote_id', None), ('size', 0.2), ('stop_distance', None), ('stop_level', 24958.3), ('trailing_stop', False), ('trailing_stop_increment', None)))]
+      beq: original [('day_ok',)]
+      beq: amended [('day_ok',), ('cap', 0.2, 25003.3, 1234.5, 0.2)]
+      notional_calls: original 0
+      notional_calls: amended 1
+      st: original {'pos': None}
+      st: amended {'pos': {'deal_id': 'D1', 'side': 1, 'px': 25004.1, 'sz': 0.2, 'sig_ts': '2026-12-30T14:55:00+00:00', 'sig_close': 25003.3, 'atr': 20.0, 'spread': 1.37, 'best': 25004.1, 'be': False, 'stop': 24959.1, 'tgt': 25184.1, 'trigger': 72.44, 't': '2026-12-30T15:00:07+00:00'}}
+      state_file: original None
+      state_file: amended '{\n "pos": {\n  "deal_id": "D1",\n  "side": 1,\n  "px": 25004.1,\n  "sz": 0.2,\n  "sig_ts": "2026-12-30T14:55:00+00:00",\n  "sig_close": 25003.3,\n  "atr": 20.0,\n  "spread": 1.37,\n  "best": 25004.1,\n  "be": false,\n  "stop": 24959.1,\n  "tgt": 25184.1,\n  "trigger": 72.44,\n  "t": "2026-12-30T15:00:07+00:00"\n }\n}'
+      log: original ['15:00:07 [score] on NQ - 900 own logged bars loaded to 2026-12-30 14:55:00+00:00 | trigger >= 60, cash hours, panel exit']
+      log: amended ['15:00:07 [score] on NQ - 900 own logged bars loaded to 2026-12-30 14:55:00+00:00 | trigger >= 60, cash hours, panel exit', '15:00:07 [score] OPEN BUY 0.2/pt at 25004.1 (signal close 25003.3, slip +0.8) stop 24959.1 target 25184.1 trigger 72']
+27 position stays open (managed, no signal) [patched]
+    IG calls 1 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original [] -> patched []
+27 position stays open (managed, no signal) [amended]
+    IG calls 1 (orders sent 0) | position recorded False | exception None
+    behaviour/state/log/CSV shape: IDENTICAL
+    'what' original [] -> amended []
+
+scenarios with any difference other than the 'what' cell: 4
