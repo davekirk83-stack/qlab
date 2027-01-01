@@ -1,0 +1,27 @@
+== SPX (NY) rows 6789 2000-01-03..2026-12-30; sunny share 0.24 cloudy 0.39
+  TRAIN           sunny-cloudy (season-adj)  +3.21bp t +0.55 (n 826/1257) | RuleA net/trade  +4.53bp t +0.99 hit 0.54 | all-days +0.32bp
+  TEST            sunny-cloudy (season-adj)  +0.56bp t +0.14 (n 787/1416) | RuleA net/trade  +0.77bp t +0.24 hit 0.52 | all-days +1.91bp
+  TEST a 2013-19  sunny-cloudy (season-adj)  -0.50bp t -0.11 (n 349/737) | RuleA net/trade  +1.09bp t +0.27 hit 0.52 | all-days +2.47bp
+  TEST b 2020-26  sunny-cloudy (season-adj)  +1.70bp t +0.28 (n 438/679) | RuleA net/trade  +0.51bp t +0.11 hit 0.53 | all-days +1.34bp
+  permutation p (TEST, within-month shuffle): 0.509
+== NDX (NY) rows 6789 2000-01-03..2026-12-30; sunny share 0.24 cloudy 0.39
+  TRAIN           sunny-cloudy (season-adj)  +2.93bp t +0.36 (n 826/1257) | RuleA net/trade  +3.74bp t +0.58 hit 0.53 | all-days -2.85bp
+  TEST            sunny-cloudy (season-adj)  -1.60bp t -0.33 (n 787/1416) | RuleA net/trade  +0.29bp t +0.08 hit 0.54 | all-days +2.62bp
+  TEST a 2013-19  sunny-cloudy (season-adj)  -2.74bp t -0.50 (n 349/737) | RuleA net/trade  +0.61bp t +0.13 hit 0.53 | all-days +2.54bp
+  TEST b 2020-26  sunny-cloudy (season-adj)  -0.24bp t -0.03 (n 438/679) | RuleA net/trade  +0.04bp t +0.01 hit 0.55 | all-days +2.70bp
+== DJI (NY) rows 6789 2000-01-03..2026-12-30; sunny share 0.24 cloudy 0.39
+  TRAIN           sunny-cloudy (season-adj)  +2.96bp t +0.53 (n 826/1257) | RuleA net/trade  +4.28bp t +0.99 hit 0.54 | all-days +1.33bp
+  TEST            sunny-cloudy (season-adj)  +1.43bp t +0.38 (n 787/1416) | RuleA net/trade  +1.82bp t +0.59 hit 0.53 | all-days +1.90bp
+  TEST a 2013-19  sunny-cloudy (season-adj)  -0.96bp t -0.20 (n 349/737) | RuleA net/trade  +1.23bp t +0.31 hit 0.54 | all-days +2.70bp
+  TEST b 2020-26  sunny-cloudy (season-adj)  +3.72bp t +0.64 (n 438/679) | RuleA net/trade  +2.29bp t +0.51 hit 0.52 | all-days +1.09bp
+== RUT (NY) rows 6789 2000-01-03..2026-12-30; sunny share 0.24 cloudy 0.39
+  TRAIN           sunny-cloudy (season-adj)  +7.61bp t +1.08 (n 826/1257) | RuleA net/trade  +8.46bp t +1.50 hit 0.54 | all-days +1.50bp
+  TEST            sunny-cloudy (season-adj)  +1.83bp t +0.33 (n 787/1416) | RuleA net/trade  +2.43bp t +0.54 hit 0.51 | all-days +1.01bp
+  TEST a 2013-19  sunny-cloudy (season-adj)  -0.16bp t -0.03 (n 349/737) | RuleA net/trade  +2.26bp t +0.42 hit 0.56 | all-days +2.47bp
+  TEST b 2020-26  sunny-cloudy (season-adj)  +3.60bp t +0.41 (n 438/679) | RuleA net/trade  +2.57bp t +0.38 hit 0.48 | all-days -0.46bp
+== FTSE (LON) rows 6819 2000-01-04..2026-12-30; sunny share 0.09 cloudy 0.54
+  TRAIN           sunny-cloudy (season-adj)  +6.69bp t +0.83 (n 247/1842) | RuleA net/trade  +1.03bp t +0.14 hit 0.51 | all-days -0.47bp
+  TEST            sunny-cloudy (season-adj)  -6.01bp t -0.89 (n 387/1814) | RuleA net/trade  -3.96bp t -0.62 hit 0.55 | all-days +1.74bp
+  TEST a 2013-19  sunny-cloudy (season-adj)  +4.18bp t +0.62 (n 164/918) | RuleA net/trade  +5.60bp t +0.90 hit 0.60 | all-days +1.39bp
+  TEST b 2020-26  sunny-cloudy (season-adj) -13.60bp t -1.29 (n 223/896) | RuleA net/trade -10.99bp t -1.08 hit 0.52 | all-days +2.09bp
+  permutation p (TEST, within-month shuffle): 0.868
