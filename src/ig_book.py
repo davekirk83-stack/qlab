@@ -44,7 +44,7 @@ class BookEquity:
     def add(self, gbp, src):
         if gbp is None or gbp != gbp: return
         self._roll(); self.s["eq"] = round(self.s["eq"] + float(gbp), 4); self.s["hi"] = max(self.s["hi"], self.s["eq"])
-        self.s["log"] = (self.s.get("log", []) + [[dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), src, round(float(gbp), 2), self.s["eq"]]])[-500:]
+        self.s["log"] = (self.s.get("log", []) + [[dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), src, round(float(gbp), 2), self.s["eq"]]])[-5000:]
         self.save()
     def ign_size(self, stop_pts, min_size):
         if MIN_ONLY: return min_size

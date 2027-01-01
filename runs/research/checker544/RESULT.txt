@@ -1,0 +1,68 @@
+VERDICT: APPROVE (one-token change as proposed, no changes required)
+Checker 544 - src/ig_book.py line 47, [-500:] -> [-5000:]. Checked 1 Jan 2027 from the repo only.
+
+DIFF
+ diff src/ig_book.py proposal/ig_book_patched.py = exactly one line (47), exactly one token (-500 -> -5000). Nothing else differs.
+ Patched file run in a throwaway sandbox (stub ig_mode, copy of the live state, deleted afterwards): log grows past 500, stops at 5,000,
+ all other state keys (eq, hi, day, day_open, pot, _repair_19dec) untouched.
+
+ONE CORRECTION TO THE PROPOSAL (does not change the verdict)
+ "About 3 rows a trading day / 4-5 years of room" understates the rate. Since Coil and Score went live on 15 Dec the live log has taken
+ 108 rows on 12 trading days = 9 a day (38 rows in the five weeks before). At 9 a day:
+   - the present 500 cap would be reached in about 39 trading days, i.e. around late February 2027 - so the fix is needed soon, not eventually;
+   - 5,000 rows gives about 540 trading days = roughly 2 years, not 4-5. The same defect returns, silently, at row 5,001.
+ Not a reason to hold the patch. It is a reason to put a date on the permanent answer (see 4).
+
+1. READERS OF THE BOOK LOG (src/ and .github/workflows/)
+ a. src/ig_score_engine.py live_lost() (l.111-114) - sums every "score" row, whole log. LIVE only (loss_limit is 0.0 unless LIVE).
+ b. src/ig_coil_engine.py live_lost() (l.150-154) - sums every "coil" row, whole log. LIVE only.
+ c. src/live_limits.py engine_record() (l.95-108) -> paused() drift pause: reads every row of runs/ig_live/book_eq.json for the engine
+    (n, mean, t; pause at n>=15, mean<0, t<=-1.645). Called at start-up by coil and score (SystemExit if paused) and by the daily books
+    (whose own names are not in this log; their rows come from runs/ig_daily_live/trades.csv). Always the LIVE file, even from a demo run.
+ d. src/research/live_recon.py - offline rebuild of the log from git history. Not a trading path.
+ e. src/research/daily_profit_tests.py, src/research/pipeline_stack.py - mention the file in docstrings only; pipeline_stack quotes pot.acc.
+ f. src/ig_runner.py l.112 passes beq.s to live_limits.Pot, which uses only s["pot"] (account baselines). Does not read the log.
+ g. src/paper_run.py has its own unrelated s["log"] ([-120:], a different state file). Not the book log.
+ h. Workflows: ig-live.yml and ig-demo.yml only git add/commit the run folder. Nothing parses the log. No weekly-report or noise-engine reader found.
+ None of a-c takes log[-N:], indexes by position, or assumes a bounded or "recent only" log. All three want the COMPLETE history and are
+ made wrong by truncation, not by length. The day stop (eq vs day_open), the half-risk rule (eq vs hi), the floor and the exposure cap use
+ scalar fields, never the log - so no day-stop or drawdown figure starts seeing older rows.
+ Below 500 rows the two versions produce byte-identical logs, so no decision changes today: live 146 rows, demo 231 rows.
+ Demo is NOT at 500 (its longest ever committed length is 231), so nothing changes on demo when the patch lands; and the demo has no
+ log-based decision at all (loss limits are live-only; the drift pause reads the live file).
+ Side benefit not in the proposal: the drift pause (c) had the same truncation defect and is fixed by the same token.
+
+2. OTHER TRUNCATION / REBUILD OF THE LOG
+ No other slice of this log anywhere in src/ or the workflows. BookEquity.add() is the only writer of s["log"]; save() dumps the whole dict.
+ Two existing ways rows can be lost that the patch neither causes nor cures (report only):
+   - stale-start overwrite (doc 381): fixed 16 Dec by checking out main at the branch head (ig-live.yml l.51);
+   - src/push_results.sh: on a rebase conflict the session keeps ITS OWN copy of the run folder, so a change to book_eq.json committed
+     to main during a session (e.g. a manual repair) would be overwritten. Independent of log length.
+ Neither defeats the fix.
+
+3. SIZE AND WRITE COST AT 5,000 ROWS (measured)
+ File 365 KB (today 11 KB; indent=1 puts each row on six lines, about 73 bytes a row). save() 13 ms, load 2.6 ms. add() rebuilds the
+ list each time - negligible. One blob per session commit, which git packs as deltas. No problem.
+ Pre-existing and unchanged: save() writes in place (not write-then-rename), so a kill mid-write could leave a broken file; the window
+ grows from under 1 ms to about 13 ms. Not a blocker.
+
+4. IS THE DEFECT REAL
+ Yes. Both live_lost() functions sum this book's rows over the whole of beq.s["log"] and the entry check is
+ live_lost() <= -loss_limit < 0. With a 500-row window the oldest rows fall out, so the total is no longer "since the start":
+ a book past its limit can come back on as old losses drop out, or a book can be stopped once old wins drop out.
+ config/live_pot.json book_loss_limits_gbp: CON 20, TT 8, coil 25, score 15 (plus ibs_exception.book_loss_limit_gbp 40).
+ CON, TT and IBS are summed from runs/ig_daily_live/trades.csv (ig_daily_books.py l.317-320, 434-437), not from this log - unaffected.
+ Only coil and score depend on the log. Today: coil -1.91 (55 rows) against -25; score +6.95 (47 rows) against -15.
+ Running per-book total instead? Not recommended now. The one-token change is safe, and a separate counter is new state that every
+ repair path (doc 381 type restores, live_recon) would have to keep in step, whereas a sum over the log audits itself. It is the right
+ permanent answer before the log nears 5,000 rows (about 2 years at the present rate, sooner if more engines write to this log).
+
+5. DEMO LOG - ROWS ALREADY LOST (report only)
+ Union of all 42 committed versions of runs/ig_demo/book_eq.json = 235 rows; current file 231. Four rows missing, all 15-16 Dec:
+   2026-12-15T20:35:00 score +0.01 | 2026-12-15T21:05:00 score +0.98 | 2026-12-15T23:15:00 range +0.55 | 2026-12-16T05:15:02 range -0.72
+ Net +0.82. Same dates as the stale-start fault that was repaired on the live file on 19 Dec; the demo file was not repaired.
+ Cause is the stale-start overwrite, not the 500 cap (the demo log has never been longer than 231). No trading consequence on demo.
+ Live file: union of 56 versions = 146 rows = current 146. Nothing missing. Timestamps in order.
+
+HOUSEKEEPING
+ Wrote only this file. proposal/ untouched, sandbox removed, no __pycache__, nothing committed, pushed or dispatched. No network, no MCP tools.
