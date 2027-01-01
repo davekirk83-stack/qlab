@@ -36,9 +36,10 @@ jobs:
           python src/vwap_dip_paper.py > /dev/null || true   # doc 523: crypto dip-on-an-up-day paper ledger (no orders)
           python src/edgeful_paper.py > /dev/null || true   # doc 536: paper ledger for three leads from the edgeful work (no orders)
           python src/geo_oil_paper.py > /dev/null || true   # doc 539: paper ledger, oil for 4 hours on a supply-at-risk event the war watch logged (no orders)
+          python src/gold_asia_fade_paper.py > /dev/null || true   # doc 543: paper ledger, gold fade of big Asian-hours jumps (no orders)
           python src/move_scan.py || true   # doc 475: big-move scanner (shares and crypto), data only
       - name: Commit
         run: |
           git config user.name "daily-scan"; git config user.email "daily-scan@users.noreply.github.com"
-          git add -f data_daily data_commod data_stocks runs/predict runs/scan runs/cpi_break runs/bond_month_end runs/commod_trend runs/breakout_paper runs/structure runs/range_break_paper runs/vwap_dip_paper runs/edgeful_paper runs/geo_oil_paper runs/research/ibs_vol_ledger.csv; git commit -q -m "daily data + prediction scan $(date -u +%Y-%m-%dT%H:%M)" || true
+          git add -f data_daily data_commod data_stocks runs/predict runs/scan runs/cpi_break runs/bond_month_end runs/commod_trend runs/breakout_paper runs/structure runs/range_break_paper runs/vwap_dip_paper runs/edgeful_paper runs/geo_oil_paper runs/gold_asia_fade_paper runs/research/ibs_vol_ledger.csv; git commit -q -m "daily data + prediction scan $(date -u +%Y-%m-%dT%H:%M)" || true
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done
