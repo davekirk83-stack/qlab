@@ -1,0 +1,15 @@
+SPX rows 6790 dup dates 0 missing cloud 1 range 2000-01-03 2026-12-31 zero-range rows 3
+SPX TRAIN: nS=826 nC=1257 T1=3.292bp t=0.565 | RuleA mean net=4.527bp n=826 (raw sunny 6.027, cloudy 3.281)
+SPX TEST: nS=787 nC=1416 T1=0.527bp t=0.136 | RuleA mean net=0.770bp n=787 (raw sunny 2.270, cloudy 1.707)
+  perm p (one-sided >=) = 0.5087
+SPX TEST13-19: nS=349 nC=737 T1=-0.139bp t=-0.030 | RuleA mean net=1.094bp n=349 (raw sunny 2.594, cloudy 3.013)
+SPX TEST20-26: nS=438 nC=679 T1=1.404bp t=0.231 | RuleA mean net=0.511bp n=438 (raw sunny 2.011, cloudy 0.289)
+FTSE rows 6820 dup dates 0 missing cloud 1 range 2000-01-04 2026-12-31 zero-range rows 8
+FTSE TRAIN: nS=247 nC=1842 T1=6.819bp t=0.842 | RuleA mean net=1.028bp n=247 (raw sunny 3.028, cloudy -3.867)
+FTSE TEST: nS=387 nC=1814 T1=-5.948bp t=-0.883 | RuleA mean net=-3.956bp n=387 (raw sunny -1.956, cloudy 4.138)
+FTSE TEST13-19: nS=164 nC=918 T1=4.435bp t=0.652 | RuleA mean net=5.604bp n=164 (raw sunny 7.604, cloudy 2.825)
+FTSE TEST20-26: nS=223 nC=896 T1=-13.921bp t=-1.314 | RuleA mean net=-10.987bp n=223 (raw sunny -8.987, cloudy 5.484)
+
+COMPARE with sunshine540/out.txt: Rule A net means, n, t-direction identical. T1 differs slightly only because out.txt computes calendar-month means within each sub-sample (train/test/half) while chk.py uses all rows:
+SPX TRAIN 3.29 vs 3.21; TEST 0.53 vs 0.56 (t 0.14 both); 13-19 -0.14 vs -0.50; 20-26 1.40 vs 1.70. FTSE TEST -5.95 vs -6.01; 13-19 4.44 vs 4.18; 20-26 -13.92 vs -13.60. Perm p SPX 0.509 both. Row counts 6790 vs 6789 (weather ends 2026-12-30, out.txt joins inner; chk drops the NaN row; same result).
+No look-ahead/date-misalignment bug found; dup dates 0; tz normalisation OK. Verdict: stage-1 gate fails (SPX TEST T1 t=0.14 < 1.5) - correct.
