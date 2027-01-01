@@ -1,4 +1,7 @@
-"""Doc 538 - MAP: at what minute should the dip books (RSI4, RSI4L) buy and sell? Work-list line 29 part 2 (checker 529: the open books deal at
+"""METHOD NOTE (checker 548, 1 Jan 2027): Dukascopy bars are stamped at their START and this script takes the CLOSE of the bar stamped hh:mm, i.e. the price at hh:mm + 1 minute.
+A job set to hh:mm deals at the OPEN of that bar. So every time here is one minute later than its label; differences of a few bp between neighbouring minutes are not real
+(the EU '08:00 +4.8bp' was this). The hour-scale conclusions (evening before and later in the day are worse) stand.
+Doc 538 - MAP: at what minute should the dip books (RSI4, RSI4L) buy and sell? Work-list line 29 part 2 (checker 529: the open books deal at
 09:35 New York / 08:05 London; re-priced at those minutes the replay loses 8-16% of its profit against the daily file's "open").
 RECORD FIRST: doc 206 (at the close v next open: the same for RSI2), doc 416 (a day later is worse), doc 348 (15:40 v 15:55 at the close: noise).
 No test of the minute of the day for the open books. Rules fixed before the run.

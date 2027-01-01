@@ -1,0 +1,35 @@
+(a) PROPOSAL'S OWN signal days (entry 127 market-days, exit 127 ), my prices
+    my 'close of bar' prices against the proposal's own csv column 08:02: largest difference 0.0000 bp (0 = identical prices)
+    proposal's reading: close of bar 08:02 v close of bar 08:05 (= 08:03:00 v 08:06:00)   : buy -2.76  sell +2.29  round trip +5.05 bp (t +4.2)
+    STRICT job at 08:02:00 v job at 08:05:00                                              : buy -1.07  sell +0.28  round trip +1.35 bp (t +1.0)
+    STRICT job at 08:03:00 v job at 08:05:00                                              : buy -1.18  sell +0.90  round trip +2.08 bp (t +2.0)
+    STRICT job at 08:01:00 v 08:05:00                                                     : buy -1.24  sell +0.64  round trip +1.88 bp (t +1.2)
+    STRICT job at 08:00:00 v 08:05:00                                                     : buy -2.79  sell +2.36  round trip +5.15 bp (t +2.3)
+    STRICT 07:59:00 v 08:05:00                                                            : buy -3.04  sell +2.17  round trip +5.21 bp (t +2.3)
+    the single minute 08:05:00 -> 08:06:00 (08:05:00 v 08:06:00)                          : buy -1.55  sell +1.36  round trip +2.91 bp (t +4.0)
+    live fill ~3 s after 08:05:00 is inside this bar: bar 08:05 OPEN v its CLOSE          : buy -1.48  sell +1.41  round trip +2.89 bp (t +4.0)
+
+(b) single-minute moves (price at the end of the minute / at its start), bp: buy days, sell days, sell-buy... proposal's days | my rebuilt days
+    07:58:00 -> 07:59:00   proposal days: buy -0.37 sell -0.46 diff -0.09 (t -0.2)  |  my days: buy -0.23 sell -0.21 diff +0.02 (t +0.1)
+    07:59:00 -> 08:00:00   proposal days: buy +0.25 sell +0.19 diff -0.06 (t -0.1)  |  my days: buy +0.11 sell -0.25 diff -0.36 (t -0.6)
+    08:00:00 -> 08:01:00   proposal days: buy +1.56 sell -1.71 diff -3.27 (t -2.2)  |  my days: buy +0.89 sell -0.77 diff -1.66 (t -1.3)
+    08:01:00 -> 08:02:00   proposal days: buy +0.17 sell -0.36 diff -0.53 (t -0.6)  |  my days: buy +0.54 sell -0.35 diff -0.90 (t -1.2)
+    08:02:00 -> 08:03:00   proposal days: buy -0.11 sell +0.62 diff +0.73 (t +0.8)  |  my days: buy -0.41 sell +0.65 diff +1.07 (t +1.4)
+    08:03:00 -> 08:04:00   proposal days: buy +0.79 sell -0.24 diff -1.04 (t -1.4)  |  my days: buy +0.30 sell -0.01 diff -0.32 (t -0.5)
+    08:04:00 -> 08:05:00   proposal days: buy +0.40 sell -0.65 diff -1.05 (t -1.5)  |  my days: buy +0.04 sell -0.25 diff -0.30 (t -0.5)
+    08:05:00 -> 08:06:00   proposal days: buy +1.55 sell -1.36 diff -2.91 (t -4.0)  |  my days: buy +0.81 sell -1.58 diff -2.39 (t -3.6)
+    08:06:00 -> 08:07:00   proposal days: buy +0.28 sell +0.58 diff +0.30 (t +0.4)  |  my days: buy +0.16 sell +0.17 diff +0.01 (t +0.0)
+    08:07:00 -> 08:08:00   proposal days: buy -0.43 sell +0.50 diff +0.93 (t +1.4)  |  my days: buy -0.25 sell +0.10 diff +0.35 (t +0.6)
+    08:08:00 -> 08:09:00   proposal days: buy -0.53 sell +0.54 diff +1.07 (t +1.8)  |  my days: buy -0.56 sell +0.25 diff +0.81 (t +1.4)
+    08:09:00 -> 08:10:00   proposal days: buy +0.32 sell +0.52 diff +0.20 (t +0.4)  |  my days: buy +0.12 sell +0.61 diff +0.49 (t +0.9)
+
+(c) PLACEBO
+    non-signal days (n 1742 dates) 08:02:00 v 08:05:00: +0.12 bp (t +0.5)
+    non-signal days (n 1742 dates) 08:03:00 v 08:05:00: -0.27 bp (t -1.3)
+    non-signal days (n 1742 dates) 08:05:00 v 08:06:00: -0.04 bp (t -0.2)
+    ALL days 08:02:00 v 08:05:00: after a DOWN day +0.39 (n 1031), after an UP day -0.27 (n 1153), up-down -0.66 (t -1.5) | after -1% or worse +1.58 (n 296), after +1% or better +0.13 (n 337), diff t -1.3
+    ALL days 08:03:00 v 08:05:00: after a DOWN day +0.06 (n 1031), after an UP day -0.61 (n 1153), up-down -0.67 (t -1.9) | after -1% or worse +1.18 (n 296), after +1% or better -0.35 (n 337), diff t -1.7
+    ALL days 08:05:00 v 08:06:00: after a DOWN day -0.24 (n 1031), after an UP day +0.11 (n 1153), up-down +0.35 (t +1.1) | after -1% or worse -0.85 (n 296), after +1% or better +0.10 (n 337), diff t +1.2
+    ALL days 08:00:00 v 08:05:00: after a DOWN day +0.32 (n 1031), after an UP day -1.06 (n 1152), up-down -1.38 (t -1.9) | after -1% or worse +0.50 (n 296), after +1% or better +0.20 (n 337), diff t -0.2
+
+    size of the ordinary 08:02:00->08:05:00 move on any day: sd 11.7 bp. With ~120-160 signal dates a side the standard error of a round trip is ~1.4 bp: a true 1 bp effect cannot be seen in this sample.
