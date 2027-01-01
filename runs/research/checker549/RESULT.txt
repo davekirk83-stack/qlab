@@ -1,0 +1,113 @@
+CHECKER 549 - dealer-gamma gate: SqueezeMetrics first, own recorder as fallback (1 Jan 2027)
+
+VERDICT: APPROVE WITH CHANGES
+The idea is right and should go in: it makes live read the series the rule was tested on, and the own recorder has been saying "negative"
+about four times as often. But the block as written can switch the fallback off: a bad SqueezeMetrics file raises inside the shared
+try/except and the function returns False without ever reading the own recorder, and a blank last reading is taken as "positive".
+Corrected file: runs/research/checker549/ig_daily_books_amended.py (diff: amended_vs_src.diff, amended_vs_src.unified.diff).
+The amended file is src/ig_daily_books.py plus one 12-line block inside gex_negative() and nothing else (checked: remove the block and the
+file equals the committed src byte for byte). I did not touch src/ or proposal/ (proposal checksums unchanged) and committed, pushed and
+dispatched nothing.
+NOTE ON THE WORKING TREE: at 14:53:57 UTC, before this result was written, src/ig_daily_books.py in the working tree was changed by
+another process to a byte-identical copy of my amended file (git status: modified, not committed). That was not done by this check. The
+content is the version approved here, so it is safe to commit as it stands; I left it alone.
+The proposal's own diff is also clean: 6 lines added at line 294 inside gex_negative(), nothing removed.
+
+1. THE COMPARISON (c1_compare.py) - the proposal's figures are right
+ Matched on the S&P close (own rows whose spot equals SqueezeMetrics' close for day D, i.e. recorder runs after D's close and before the
+ next session; last such row; live junk filter abs >= 1.0bn applied):
+   13 days. Own negative 9, SqueezeMetrics negative 4, same sign 8, all 5 disagreements own-negative / SqueezeMetrics-positive:
+   24 Nov (-23.9 v +1.15), 25 Nov (-21.2 v +0.92), 27 Nov (-5.2 v +3.26), 9 Dec (-42.4 v +1.17), 30 Dec (-11.7 v +2.55). Never the other way.
+   Without the junk filter: 20 days, own negative 15, SqueezeMetrics 4, same sign 9.
+ SqueezeMetrics since 20 Nov: negative on 5 of 28 sessions (20 Nov, 10, 14, 15, 16 Dec). Whole history: 9.0% of 3,941 days. Scales as stated.
+ The view that matters for money (what the gate answered at each US open, gate_by_day.csv), 23 Nov - 31 Dec, 27 sessions:
+   own recorder "negative" on 20 (74%); SqueezeMetrics (previous day) on 5 (19%); own-negative / SqueezeMetrics-positive on 15; reverse 0.
+ The refresh did not alter history: against the old file, 27 rows added, 0 changed or removed.
+
+2. TIMING / LOOK-AHEAD - no look-ahead; live is at the tested lag or one day longer
+ What the tests used, for a dip entry at the open of day T (signal = final close of T-1):
+   replay537 / checker 537 ("LIVE" mode): the latest SqueezeMetrics row dated before T = the T-1 reading.
+   doc 260 (gex_regime_test.py): signal close S, reading of S-1, buy close S. In live terms (S = T-1) that is the T-2 reading.
+ What patched live will read: the last row of the file at checkout. SqueezeMetrics' row for day D appears after the US close of D, so the
+ file can never hold T's row at any of T's four jobs (the latest, us_close, runs at 15:40 New York, before the close). So no look-ahead.
+ Whether it is T-1 or T-2 depends on the recorder. Its real commit times (git, 14 Dec - 1 Jan) are not 12:37 and 21:17: one run lands
+ between 21:17 and 03:45 UTC (mostly 00:30-02:45) and the other between 17:50 and 23:00 UTC. No recorder commit landed between 03:45 and
+ 17:50 UTC on any day, i.e. never between the European open and the US open.
+   eu_open (08:05 London; DAX / FTSE dip entries) and us_open (09:35 New York; US dip entries): both see the file from the overnight run.
+     T-1 reading if that run came after SqueezeMetrics published T-1; otherwise T-2.
+   eu_close, us_close: no dip-book index entry is placed in the close jobs (the gate is only consulted in open_pos for RSI4, RSI4L, TPS,
+     RSI4D on an index, all opened in the open jobs). The file would hold T-1 there.
+ NOT ESTABLISHED: the hour SqueezeMetrics publishes. The repo has one refresh only (1 Jan 14:11 UTC, holding 31 Dec), which shows "by the
+ next morning" and nothing about the same evening. On any day the overnight run lands before SqueezeMetrics has published (it landed
+ as early as 21:17 UTC on 21 Dec, minutes after the close), live reads T-2. That is doc 260's lag exactly, so still a tested lag.
+ How much the extra day matters (replay549.py, my copy of replay537.py with a T-2 mode; SqueezeMetrics sign changes day to day on 5.4% of days,
+ but after a fall of over 1% the same day's reading is negative 39% of the time against 20% for the day before's):
+   2020-26 (7 years)    no gate +104.27 a year | T-1 gate +105.60 (100 skips, 35 days) | T-2 gate +105.80 (53 skips, 23 days)
+   2011-26 (15.6 years) no gate  +81.16 a year | T-1 gate  +83.81 (217 skips, 74 days) | T-2 gate  +80.38 (110 skips, 45 days)
+ So a late reading fires half as often and loses the (unproven) +2.65 a year; it costs nothing against no gate beyond noise (-0.8).
+ Suggested follow-up, not a condition: one more recorder time at about 05:30 UTC Tuesday-Saturday would make T-1 the rule for both
+ open jobs. It is a workflow change and needs its own check. The amended block now logs the date of the reading it used, so the lag
+ can be counted from the logs from now on.
+
+3. ROBUSTNESS (c3_robust.py, 22 crafted cases under a fixed clock; c3_out.txt)
+ Proposal as written: 7 wrong answers.
+   - empty file (0 bytes), or no gex column: exception -> jumps to the shared except -> returns False; own recorder never read.  FAULT
+   - last row with a blank or non-numeric gex, or a cut-off last line: NaN < 0 is False -> returns "positive", own recorder never read.  FAULT
+   - dates out of order: takes the last line, not the latest date.
+   - a future-dated last row: accepted (negative age passes "<= 5").
+ Correct already in the proposal: file missing, header only, HTML error page (no rows), row over 5 days old (all fall through to the
+ own recorder exactly as before), duplicate last date (last wins), exactly 5 days old (used), both files stale or missing (False).
+ Amended block: 22 of 22 right. It sits in its own try/except, so nothing in it can stop the own-recorder fallback; it needs a real
+ number in the latest dated row; ignores undated and future rows; sorts by date. Two log lines added (neither contains "SKIP", "skip"
+ or "failed", which the replay tools key on): the reading used, and a note when the file is unreadable.
+ The recorder already refuses a download that does not start with "date" or is shorter than the file held, so these cases are unlikely;
+ the fix costs nothing.
+ 5 days: right. Thursday's row before a Good Friday weekend can still be the last one at Tuesday's European open, 5 days old; a tighter
+ limit would drop to the own recorder there. Consequence to know: if SqueezeMetrics stops updating, its last reading is used for up to 5 days, then the own
+ recorder takes over as today.
+ _GEX cache: one read per process, each job is its own process. Unchanged. pandas 3.0.5 here: Timestamp.utcnow() still works.
+ Real files, real clock (1 Jan 14:29 UTC): current src -> True (own -26.5bn); proposal -> False; amended -> False, logging
+ "dealer gamma: SqueezeMetrics 2026-12-31 +0.79bn -> positive".
+
+4. EFFECT
+ a. Does patched live match the replayed "LIVE" mode? Yes. c2_equiv.py fed the amended function the SqueezeMetrics file as it stood each
+    morning (rows before T) at 08:05 and 14:35 UTC on every weekday 2020-26, with an own-recorder file saying the opposite: 3,654 of 3,654
+    equal to replay537's _neg() (proposal version too). Before this patch live did NOT match: the replay read SqueezeMetrics, live read
+    the own recorder.
+ b. My copy of the replay on doc 537's own span gives LIVE +81.78 a year against its stored +82.27 (same 217 skips on 74 days); the
+    stored file is from 31 Dec and the daily data and runner have moved on since (most likely the lot-scaling reference price). Not chased.
+ c. Gate against no gate: +1.33 a year 2020-26 (2 years ahead, 2 behind, 3 level); +2.65 a year 2011-26 (6 / 5 / 5). Noise, as checker 537
+    found. On the 691 days in 2020-26 when an index dip entry reached the gate, SqueezeMetrics was negative on 44 (6%).
+ d. What the own recorder's over-reading has cost so far: NOTHING FOUND.
+    - Logs: git holds the job logs only from 14 Dec (117 versions of the 8 live and demo logs read). No "dealer gamma" line and no
+      "IG minimum ... is more than" line in any of them. 14-31 Dec the US 500 was below its 200-day on every US open except 28 and 29 Dec,
+      when RSI(4) on the US indexes was 65-78 (no dip).
+    - 23 Nov - 11 Dec (no logs kept): rebuilt with the runner's own entries() (c4_signals.py). Trend filter open only on 2, 3, 4 Dec and
+      28, 29 Dec; RSI(4) on all five indexes was 61-87 on those days. Days with own negative, SqueezeMetrics positive, filter open and an
+      index dip signal: 0. Index dip signals did appear on 25 Nov, 14 and 18 Dec (Germany / FTSE) with own-negative / SqueezeMetrics-positive,
+      but the trend filter blocked them whichever gate was read.
+    - Replay 1 Oct - 31 Dec with no gate, the SqueezeMetrics gate and the own gate as live read it: identical (34 orders, pot 413.38);
+      no dip-book index entry reached the gate after 17 Nov.
+    - Ledgers: live has no RSI4 / RSI4L / TPS entry after 18 Nov; demo none since 20 Nov.
+    So the patch changes no past trade. It matters from the day the US 500 is back above its 200-day (7,402 against 7,331 at the last log).
+
+5. OTHER READERS OF THE GAMMA FILES
+ In src/, .github/ and config/: only gex_recorder.py (writes both) and ig_daily_books.py (reads both). The gold/oil brief, the weekly
+ report and the screener do not read them; no other workflow mentions them. src/research/replay_pot.py switches the gate off.
+ Research scripts that read squeezemetrics_dix.csv will now give moving numbers when rerun, because the file grows: gex_regime_test.py
+ (doc 260's dip figure is now +0.40% on 43 trades, not the +0.18% on 41 quoted in the gex_negative docstring; two December trades
+ moved it), replay537.py / read537.py, checker537 a1/a2/a4, checker537b replay.py. None feeds a live decision.
+ Cosmetic, left alone: the docstring still says "our daily recorder, else SqueezeMetrics", and the old last-resort SqueezeMetrics read
+ after the own block is now redundant but harmless.
+
+6. HONEST SIZE
+ Realised so far: 0 pounds. The gate itself (skip against no skip) is worth +1 to +3 pounds a year and is not separable from noise.
+ What this patch protects: index dip trades earn about 13-17 pounds a year in the 2020-26 replay (25 on checker 537's 2011-26 count).
+ The own recorder said "negative" on 74% of US opens against 19%; on the five opens with the trend filter open it was 2 against 0. If
+ it went on wrongly shutting 40-55% of otherwise open days, that is roughly 5 to 9 pounds a year at 2020-26 rates, up to about 14-16 on
+ checker 537's basis. An estimate from 27 days, not a measurement. The real reason to apply it is that live then runs the tested rule.
+
+Own files: c1_compare.py, c2_equiv.py, c2_lag.py, c3_robust.py, c4_logs.py, c4b_regime.py, c4_signals.py, c4_read.py, replay549.py,
+mk_amended.py, their *_out.txt, gate_by_day.csv, out_*.json (all under 2 MB).
+Not done: the patched runner was not run against IG (needs credentials, would be a live process); SqueezeMetrics' publication hour
+could not be checked (no network).

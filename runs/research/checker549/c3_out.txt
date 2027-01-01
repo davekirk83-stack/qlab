@@ -1,0 +1,60 @@
+clock 2027-01-04 14:35:00+00:00  (expected = what a correct SqueezeMetrics-first gate with own-recorder fallback should answer)
+
+case                                                                     expect  PROPOSAL  AMENDED  CURRENT 
+SM fresh negative, own positive                                          True    True      True     False     SM decides
+SM fresh positive, own negative                                          False   False     False    True      SM decides
+SM 5 days old (Wed 30 Dec -> Mon 4 Jan), own opposite                    True    True      True     False     5 days still counts
+SM 6 days old, own negative                                              True    True      True     True      falls to own
+SM 6 days old, own positive                                              False   False     False    False     falls to own
+SM missing, own negative                                                 True    True      True     True      falls to own
+SM empty file (0 bytes), own negative                                    True    False X   True     True      falls to own
+SM header only, own negative                                             True    True      True     True      falls to own
+SM last row blank gex, own negative                                      True    False X   True     True      falls to own
+SM last row non-numeric gex, own negative                                True    False X   True     True      falls to own
+SM is an HTML error page, own negative                                   True    True      True     True      falls to own
+SM no gex column, own negative                                           True    False X   True     True      falls to own
+SM bad date in last row, own negative                                    False   False     False    True      bad row ignored, 31 Dec SM positive decides
+SM dates unsorted (latest row first), own positive                       True    False X   True     False     latest DATE (31 Dec, negative) decides
+SM duplicate last date (+ then -), own positive                          True    True      True     False     last duplicate decides
+SM future-dated last row negative, real last positive, own positive      False   True X    False    False     future row ignored
+SM truncated last line '2026-12-31,73', own negative                     True    False X   True     True      blank gex -> own
+SM fresh, own missing                                                    True    True      True     True      SM decides
+both missing                                                             False   False     False    False     no rule
+SM stale, own stale                                                      False   False     False    False     no rule
+SM stale, own only junk (|x|<1)                                          False   False     False    False     no rule
+SM gex exactly 0                                                         False   False     False    True      zero is not negative
+
+wrong answers against 'expect': {'PROPOSAL': 7, 'AMENDED': 0} (CURRENT src is own-first by design, shown for reference)
+
+log lines from the AMENDED version:
+   SM fresh negative, own positive                    | dealer gamma: SqueezeMetrics 2026-12-31 -1.10bn -> negative
+   SM fresh positive, own negative                    | dealer gamma: SqueezeMetrics 2026-12-31 +2.50bn -> positive
+   SM 5 days old (Wed 30 Dec -> Mon 4 Jan), own oppos | dealer gamma: SqueezeMetrics 2026-12-30 -1.10bn -> negative
+   SM 6 days old, own negative                        | 
+   SM 6 days old, own positive                        | 
+   SM missing, own negative                           | 
+   SM empty file (0 bytes), own negative              | gex read (SqueezeMetrics unreadable - using our own recorder): No columns to parse from file
+   SM header only, own negative                       | 
+   SM last row blank gex, own negative                | 
+   SM last row non-numeric gex, own negative          | 
+   SM is an HTML error page, own negative             | gex read (SqueezeMetrics unreadable - using our own recorder): Usecols do not match columns, columns expected but not found: ['gex', 'date']
+   SM no gex column, own negative                     | gex read (SqueezeMetrics unreadable - using our own recorder): Usecols do not match columns, columns expected but not found: ['gex']
+   SM bad date in last row, own negative              | dealer gamma: SqueezeMetrics 2026-12-31 +2.50bn -> positive
+   SM dates unsorted (latest row first), own positive | dealer gamma: SqueezeMetrics 2026-12-31 -1.10bn -> negative
+   SM duplicate last date (+ then -), own positive    | dealer gamma: SqueezeMetrics 2026-12-31 -1.10bn -> negative
+   SM future-dated last row negative, real last posit | dealer gamma: SqueezeMetrics 2026-12-31 +2.50bn -> positive
+   SM truncated last line '2026-12-31,73', own negati | 
+   SM fresh, own missing                              | dealer gamma: SqueezeMetrics 2026-12-31 -1.10bn -> negative
+   both missing                                       | gex read: [Errno 2] No such file or directory: '/tmp/c549_pavwpdiu/runs/gex/squeezemetrics_dix.csv'
+   SM stale, own stale                                | 
+   SM stale, own only junk (|x|<1)                    | 
+   SM gex exactly 0                                   | dealer gamma: SqueezeMetrics 2026-12-31 +0.00bn -> positive
+
+log lines from the PROPOSAL version where it answered wrongly:
+   SM empty file (0 bytes), own negative                        | gex read: No columns to parse from file
+   SM last row blank gex, own negative                          | 
+   SM last row non-numeric gex, own negative                    | 
+   SM no gex column, own negative                               | gex read: 'DataFrame' object has no attribute 'gex'
+   SM dates unsorted (latest row first), own positive           | 
+   SM future-dated last row negative, real last positive, own p | 
+   SM truncated last line '2026-12-31,73', own negative         | 
