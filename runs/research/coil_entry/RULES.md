@@ -11,3 +11,12 @@ A pending limit holds the slot. Limit fills cost half the spread less (0.6 / 1.1
 The ONE variant with the most money after IG on TRAIN is the candidate. PASS: more money than the control on TRAIN and on TEST and worst stretch no deeper;
 OR (DK 6 Dec: "if it makes the same money with a higher win rate and lower drawdown, it's a better technique") money within 5% of the control on both with a higher
 win rate and a shallower worst stretch. Then: the 84 real trades of 15-31 Dec (live and demo bar logs) as the unseen check, and an independent check before any demo change.
+
+## Addendum, 1 Jan 2027 12:50 UTC (written after the first run and the fill-strictness check; so this variant is FOUND BY LOOKING, and is labelled so)
+The first run's gain does not survive a strict fill (limit counted only if traded 3 points through: LM 20/20 +0.4 a trade against control +0.9). The split of LM 20/20
+shows why: trades filled on the pullback average -0.7; trades where price did NOT pull back and the book entered at market 20 minutes later average +3.4.
+So the advantage is a CONFIRMATION, not a better price: a setup that holds for 20 minutes is the good one. New variant, needs no limit fill:
+  H k/W : wait W minutes (10, 20, 30); enter at market then ONLY IF price never traded k points (10, 15, 20, 30) against the signal close during the wait
+          and is not more than 25 points beyond it in the trade's direction. Otherwise no trade. Exit unchanged.
+Same TRAIN/TEST and pass rule. Because it was found by looking, it also has to hold on: each year, cash and non-cash hours, the neighbouring k and W, and the
+real trades of 15-31 Dec (unseen), and go through the independent check before any demo change.
