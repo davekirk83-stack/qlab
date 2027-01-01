@@ -1,0 +1,107 @@
+CHECKER 546 - Coil engine: hold10 entry and the every-signal log (demo only)
+VERDICT: APPROVE WITH CHANGES
+  LIVE side: approved as it stands - no difference of any kind found between the original and the patched engine (nor my amended one).
+  DEMO side: the patch works on the plain cases but has six faults. Use ig_coil_engine_amended.py (complete file, this folder) in place of the proposal's copy.
+
+Files in this folder
+  ig_coil_engine_amended.py   complete corrected engine (sha256 2689c4487b29...8750df)
+  coil_hold10_amended.patch   diff of it against src/ig_coil_engine.py (checked: applying it to src gives the amended file byte for byte)
+  harness.py / harness_output.txt   the test harness and its full output (python3 -B harness.py; repeatable, leaves nothing behind)
+  make_amended.py             how the amended file was built from the proposal's copy (exact text replacements)
+Repo files only, no network, nothing committed, nothing outside this folder written, proposal/ untouched, no __pycache__.
+
+=== A. LIVE SAFETY ===
+1. Patch = patched copy: YES. coil_hold10.patch applied to src/ig_coil_engine.py gives proposal/ig_coil_engine_patched.py byte for byte (cmp clean).
+
+2. Behaviour identical: YES - 48 comparisons, 0 differences.
+   The harness runs the real on_bar5/step/open/close/sync/worker/on_tick/book code of ORIGINAL, PATCHED and AMENDED against the same stub IG client, range
+   engine (bars5) and book, with a scripted clock and the worker run synchronously, and compares every IG call with its arguments, every book call, the
+   final state, the state file text, coil_signals.csv, coil_trades.csv, the console log and the list of files written.
+   Six scripts x four modes x two engines:
+     modes: LIVE no flags | LIVE with IG_COIL_ENTRY=hold10 and IG_COIL_TRACK=1 in the environment | DEMO neither flag | DEMO neither flag with today's IG_COIL_SKIP_UTC=7-13
+     A1 one trading day, 64 bars: taken (accepted, stop moved by the worker) -> trail armed on quotes and ratcheted -> "skipped: in position" -> stop-out read
+        from IG (one empty read, then booked) -> "skipped: cooloff" -> "rejected: trend gate" -> IG rejects an order -> order call raises and IG unreadable
+        (UNCONFIRMED), blocked, then resolved -> closed at IG with no exit price (pending) -> "skipped: last exit not settled" -> settled ->
+        "skipped: book day stop" -> "skipped: stalled-stream bar" -> taken again, carried at the end of the job. 41 IG calls, 4 orders, 5 stop moves.
+     A2 "skipped: 5 trades today".  A3 taken 15:35 NY, closed at market "day end 15:55 NY", then "skipped: closed window".
+     A4 dry job (dry entry, dry stop-out, second dry entry).  A5 short taken (gates off) and a missing bar.
+     A6 a state file that already contains the demo keys "wait" and "track": live ignores them, trades normally, and writes them back untouched.
+   With the flags set in a LIVE environment they are ignored: no log line, no coil_hold_log.csv, no extra state keys, same orders.
+   Not scripted: "coil live loss limit reached" (needs a -50 pound book); that line is textually untouched by the patch.
+   By reading: on live ENTRY is "" and TRACK False at import, so the three new branches in step() are dead and hold_step is never called.
+
+3. State files. Demo and live cannot share one: ig_mode.OUT is runs/ig_live when LIVE, runs/ig_demo otherwise, and neither workflow sets IG_OUT.
+   Even if a file with "wait"/"track" did reach the live engine it is inert (A6). Flag switched off on demo with a wait stored: the wait is ignored and stays
+   in the file; entries go back to market at once (scenario k2). Switched on again later: the old wait is thrown out on the first bar as "no trade: bars
+   missing during the wait" (k3). FAULT in the proposal here - see fault 3 below (a mistyped flag value).
+
+=== B. DEMO, FLAGS ON === (each run on patched and amended; harness_output.txt has every line)
+ (a) signal, two quiet bars: one order at the second bar through the ordinary open(); stop_level sent = decision close - 50; days +1.           OK both
+ (b) low exactly 30.0 against: no order, wait cleared. 29.9 against: order. 45 against on the second bar: no order.                            OK both
+ (c) 25.1 beyond: no order. Exactly 25.0 beyond: order.                                                                                        OK both
+ (d) first wait bar missing: no order. Decision bar missing and the next one arrives: no order.                                                OK both
+     decision bar built from a stalled stream (5 ticks): PATCHED DEALS, amended does not.                                                      FAULT 4
+ (e) second signal during the wait: logged "skipped: waiting on an earlier signal (hold10)", first wait untouched.                             OK both
+     fresh setup ON the decision bar after a no-trade decision: PATCHED starts a new wait and deals it 10 minutes later; the backtest does not. FAULT 2
+ (f) at decision time - position present, unsettled exit, 5 trades reached, book day stop: no order each time. IG rejects: "refused: ..." logged,
+     no position, no day counted. Order unconfirmed: UNCONFIRMED position recorded and resolved on the next bar as usual.                      OK both
+ (g) job restart between signal and decision: the stored reading is valid JSON, reloads, open() accepts it, order sent.                        works, but FAULT 1
+     new job's first bar is later than the decision bar: no order.                                                                             OK both
+ (h) signal bar 15:40 NY: decision bar 15:50 is in the closed window, no order. Signal bar 15:35: dealt 15:50, flattened 15:55 (same as the
+     ordinary rule's last entry). A wait can never span a new trading day: 15:50-18:05 NY is closed and the decision must fall on the exact bar.
+     A wait left over a weekend is thrown out on the first bar.                                                                                OK both
+ Also: short side mirrors correctly; dry job with flags deals "dry" only; a dry job with a REAL position on the book does nothing (step returns
+ before hold_step).
+
+FAULTS IN THE PROPOSAL AND WHAT I CHANGED
+ 1. side stored as 1.0. The stored reading turns the whole number side into a decimal, so every hold10 trade carries side 1.0 / -1.0 into the position
+    and into coil_trades.csv ("1.0" where every other row has "1"). The order itself still went correctly. Fixed: side stays a whole number.
+ 2. Slot on the decision bar. The backtest keeps the slot busy until the entry minute, so a setup on the decision bar is never a signal. The patch
+    cleared the wait first and let that bar open a new wait. Fixed: a setup on the decision bar is logged "skipped: waiting on an earlier signal".
+ 3. Mistyped flag. With IG_COIL_ENTRY set to anything other than exactly hold10 and a wait in the state file, the patch logged every later signal as
+    "skipped: waiting" for ever and never dealt (scenario k1: 0 orders). Fixed: only "hold10" switches the mode on; any other value is logged as
+    unknown and entries are at market.
+ 4. Stalled stream at the decision. The ordinary rule refuses a signal bar with under 20 ticks (or straight after a hole); the patch dealt on such a
+    decision bar, whose low/high/close are not real. Fixed: "no trade: stalled-stream bar during the wait" if the decision bar or the bar before it
+    has under 20 ticks. (My addition - the backtest has no such rule; say if you want it out.)
+ 5. Stand-aside hours. IG_COIL_SKIP_UTC (07:00-13:00 UTC on demo) was tested only on the signal bar, so a 06:50 or 06:55 signal was dealt at 07:05 /
+    07:10, inside the hours demo is meant to stand aside (scenario i1). Fixed: also tested at decision time on the hour the order would go.
+    Left alone: a 12:50/12:55 signal is still skipped at signal time although its order would go after 13:00 (at most two bars a day; conservative).
+ 6. Robustness. The wait was cleared only after the path arithmetic; an error there would have repeated on every bar and blocked all signals. Now the
+    wait is cleared and saved first, so there is exactly one decision per signal whatever happens; an error is logged with whether a position is on
+    the book (never a flat "no trade"). A track row that cannot be written is dropped rather than retried for ever.
+ Smaller: decision rows left the 10-minute columns empty (0,nan,nan) - now filled; 30/25 compared after rounding to the penny so a touch at exactly
+ 30.0 cannot slip through on floating-point dust; the track list is saved only when it changes, not every bar.
+
+5. Interactions (all checked in the harness or by reading)
+   pending: blocks the wait being made (signal time) and the deal (decision time). days: counted once, by open(), on the decision bar's trading day.
+   cooloff: tested at signal time only - no exit can happen during a wait, so nothing to add. sync/resolve_unconfirmed: only act on a position; an
+   unconfirmed hold10 order is handled exactly like an ordinary one. Dry: see (h). Lock/worker: hold_step runs inside step() under the same lock as
+   the ordinary entry; the worker only ever acts on a position. open() from hold_step takes ts = the decision bar, so in coil_trades.csv
+   signal_bar = decision bar (= hold-log bar + 10 minutes), signal_close = decision close, entry_slip = fill against the decision close, stop =
+   decision close - 50 then moved to fill - 50 by the worker as usual. That is the right reference for slippage; to tie a trade back to its setup,
+   join coil_hold_log.csv (kind decision, what taken) on bar + 10 minutes.
+
+6. Fidelity to the backtest (H30 in src/research/coil_combo.py = coil_entry mode LM, k 30, W 10, limit leg removed)
+   Backtest: signal bar starts T. Watches the ten 1-minute bars T+5 ... T+14; any low <= close - 30 (long) cancels; otherwise enters at the open of
+   minute T+15 if (open - close) x side <= 25. Engine: the two 5-minute bars starting T+5 and T+10, deals when the second completes (T+15).
+   Same window - NOT off by one. Same thresholds: exactly 30 cancels, exactly 25 is allowed (tested b1/b2/c1/c2). The run is measured on the T+10
+   bar's close rather than the T+15 open - the same price to a tick. Remaining differences, none fixable in code: IG mid-price bars against
+   Dukascopy minutes; the backtest has no stand-aside hours, no stalled-bar rule and no closed-window test at the decision (it takes and instantly
+   flattens late-day signals the engine simply refuses). Note for reading results: demo differs from live by TWO things now (07-13 UTC stand-aside
+   and hold10), so demo is not a clean H30-vs-NOW comparison; the track rows give the 10/20-minute path for every setup either way.
+
+7. The log. 12 columns, every row 12 fields; commas in the reason are replaced (and line breaks now removed); nan formats safely; None never reaches
+   a format. Growth: one row per decision plus one per setup - a few KB a month. hold_step is wrapped in try/except and nothing after it depends on
+   it except the position/wait it may set, which the following lines read correctly ("skipped: in position"). Running it BEFORE the
+   "len(b) < MINBARS or b.index[-1] != ts" return is right: a stale wait must be cleared even when the current bar is missing, and the decision
+   makes its own check that the current bar is the last stored bar.
+
+8. Workflow. The two env lines belong exactly where the change text says: in ig-demo.yml's "Run" step env block beside IG_COIL_SKIP_UTC (line 77),
+   ten-space indent. ig-live.yml has neither flag and must not get them (and would ignore them). ig-demo.yml and ig-live.yml are the only workflows
+   that set IG_COIL. coil_hold_log.csv is committed by the existing "git add -f runs/ig_demo" (ig-demo.yml line 136) and pushed by
+   src/push_results.sh; .gitignore already lets runs/ig_demo/*.csv through. No extra line needed.
+
+SEPARATE, ALREADY THERE (not part of this patch, not changed): the existing reason text "skipped: European morning (demo test, doc 420)" contains
+a comma, so 39 of the 389 rows in runs/ig_demo/coil_signals.csv have 14 fields instead of 13. Anything reading that file with a strict CSV reader
+will trip or shift the "logged" column. Worth its own one-word fix.

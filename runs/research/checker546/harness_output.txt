@@ -1,0 +1,586 @@
+============================== A. LIVE SAFETY: original against patched and amended ==============================
+A1 trading day: taken, in position, trail, stop-out, cooloff, rejected, IG reject, unconfirmed, pending, day stop, stalled | LIVE, no flags
+    original: IG calls 41 (orders 4, stop moves 5, closes 0), book calls 11, log lines 26, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+    what happened, bar by bar (original): 1 14:05 L:taken; 7 14:35 L:skipped: in position; 13 15:05 L:skipped: cooloff; 19 15:35 S:rejected: trend gate; 25 16:05 L:refused: MARKET_CLOSED; 31 16:35 L:unconfirmed; 37 17:05 L:skipped: in position; 43 17:35 L:skipped: last exit not settled; 50 18:10 L:skipped: book day stop; 56 18:40 L:skipped: stalled-stream bar; 62 19:10 L:taken
+      log: 14:10:02 [coil] OPEN BUY 0.2/pt at 27232.5 (signal close 27231.0, slip +1.5) stop 27182.5; trail arms at 27279.5
+      log: 14:15:02 [coil] trail ARMED at 27282.0 (+49.5)
+      log: 14:50:02 [coil] CLOSED (IG trail stop) -50.3 pts, -10.06 GBP; best +60.5, armed True
+      log: 16:10:02 [coil] order rejected: MARKET_CLOSED
+      log: 16:40:02 [coil] order state UNCONFIRMED - entries blocked until IG can be read
+      log: 16:45:02 [coil] unconfirmed order still unresolved: IG read failed
+      log: 16:50:02 [coil] unconfirmed order still unresolved: IG read failed
+      log: 16:55:02 [coil] unconfirmed order still unresolved: IG read failed
+      log: 17:00:02 [coil] unconfirmed order still unresolved: IG read failed
+      log: 17:05:02 [coil] unconfirmed order still unresolved: IG read failed
+      log: 17:10:02 [coil] unconfirmed order still unresolved: IG read failed
+      log: 17:15:02 [coil] unconfirmed order resolved: position D2 at 27347.5
+      log: 17:25:02 [coil] position closed at IG; exit price not posted yet - will retry
+      log: 17:45:02 [coil] CLOSED (IG stop) -50.3 pts, -10.06 GBP; best +0.0, armed False
+      log: 19:15:02 [coil] OPEN BUY 0.2/pt at 27523.5 (signal close 27522.0, slip +1.5) stop 27473.5; trail arms at 27570.5
+A1 trading day: taken, in position, trail, stop-out, cooloff, rejected, IG reject, unconfirmed, pending, day stop, stalled | LIVE, IG_COIL_ENTRY=hold10 + IG_COIL_TRACK=1 in the environment
+    original: IG calls 41 (orders 4, stop moves 5, closes 0), book calls 11, log lines 26, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+A1 trading day: taken, in position, trail, stop-out, cooloff, rejected, IG reject, unconfirmed, pending, day stop, stalled | DEMO, neither flag
+    original: IG calls 41 (orders 4, stop moves 5, closes 0), book calls 11, log lines 26, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+A1 trading day: taken, in position, trail, stop-out, cooloff, rejected, IG reject, unconfirmed, pending, day stop, stalled | DEMO, neither flag, IG_COIL_SKIP_UTC=7-13 (today's demo workflow)
+    original: IG calls 41 (orders 4, stop moves 5, closes 0), book calls 11, log lines 26, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+A2 5 trades today | LIVE, no flags
+    original: IG calls 0 (orders 0, stop moves 0, closes 0), book calls 0, log lines 1, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+    what happened, bar by bar (original): 1 14:05 L:skipped: 5 trades today; 3 14:15 L:skipped: 5 trades today
+A2 5 trades today | LIVE, IG_COIL_ENTRY=hold10 + IG_COIL_TRACK=1 in the environment
+    original: IG calls 0 (orders 0, stop moves 0, closes 0), book calls 0, log lines 1, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+A2 5 trades today | DEMO, neither flag
+    original: IG calls 0 (orders 0, stop moves 0, closes 0), book calls 0, log lines 1, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+A2 5 trades today | DEMO, neither flag, IG_COIL_SKIP_UTC=7-13 (today's demo workflow)
+    original: IG calls 0 (orders 0, stop moves 0, closes 0), book calls 0, log lines 1, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+A3 day end: taken 15:35 NY, closed 15:55 NY, signal in the closed window | LIVE, no flags
+    original: IG calls 7 (orders 1, stop moves 1, closes 1), book calls 3, log lines 4, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+    what happened, bar by bar (original): 2 20:35 L:taken; 5 20:50 L:skipped: closed window
+      log: 20:40:02 [coil] OPEN BUY 0.2/pt at 27233.5 (signal close 27232.0, slip +1.5) stop 27183.5; trail arms at 27280.5
+      log: 20:55:02 [coil] CLOSED (day end 15:55 NY) +29.7 pts, +5.94 GBP; best +0.0, armed False
+A3 day end: taken 15:35 NY, closed 15:55 NY, signal in the closed window | LIVE, IG_COIL_ENTRY=hold10 + IG_COIL_TRACK=1 in the environment
+    original: IG calls 7 (orders 1, stop moves 1, closes 1), book calls 3, log lines 4, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+A3 day end: taken 15:35 NY, closed 15:55 NY, signal in the closed window | DEMO, neither flag
+    original: IG calls 7 (orders 1, stop moves 1, closes 1), book calls 3, log lines 4, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+A3 day end: taken 15:35 NY, closed 15:55 NY, signal in the closed window | DEMO, neither flag, IG_COIL_SKIP_UTC=7-13 (today's demo workflow)
+    original: IG calls 7 (orders 1, stop moves 1, closes 1), book calls 3, log lines 4, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+A4 dry job: taken dry, dry stop-out on the bar, cooloff | LIVE, no flags
+    original: IG calls 0 (orders 0, stop moves 0, closes 0), book calls 5, log lines 5, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+    what happened, bar by bar (original): 1 14:05 L:taken; 3 14:15 c:rejected: trend gate; 11 14:55 L:taken
+      log: 14:10:02 [coil] OPEN BUY 0.2/pt at 27231.0 (signal close 27231.0, slip +0.0) stop 27181.0; trail arms at 27278.0
+      log: 14:20:02 [coil] CLOSED (stop (dry)) -50.0 pts, -10.00 GBP; best +5.5, armed False
+      log: 15:00:02 [coil] OPEN BUY 0.2/pt at 27238.0 (signal close 27238.0, slip +0.0) stop 27188.0; trail arms at 27285.0
+A4 dry job: taken dry, dry stop-out on the bar, cooloff | LIVE, IG_COIL_ENTRY=hold10 + IG_COIL_TRACK=1 in the environment
+    original: IG calls 0 (orders 0, stop moves 0, closes 0), book calls 5, log lines 5, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+A4 dry job: taken dry, dry stop-out on the bar, cooloff | DEMO, neither flag
+    original: IG calls 0 (orders 0, stop moves 0, closes 0), book calls 5, log lines 5, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+A4 dry job: taken dry, dry stop-out on the bar, cooloff | DEMO, neither flag, IG_COIL_SKIP_UTC=7-13 (today's demo workflow)
+    original: IG calls 0 (orders 0, stop moves 0, closes 0), book calls 5, log lines 5, files ['coil_signals.csv', 'coil_state.json', 'coil_trades.csv']
+    patched IDENTICAL | amended IDENTICAL
+A5 short taken in a downtrend-free tape (gates off) and a missing bar | LIVE, no flags
+    original: IG calls 6 (orders 1, stop moves 1, closes 0), book calls 2, log lines 4, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+    what happened, bar by bar (original): 1 14:05 S:taken
+      log: 14:10:02 [coil] OPEN SELL 0.2/pt at 27169.5 (signal close 27171.0, slip +1.5) stop 27219.5; trail arms at 27122.5
+A5 short taken in a downtrend-free tape (gates off) and a missing bar | LIVE, IG_COIL_ENTRY=hold10 + IG_COIL_TRACK=1 in the environment
+    original: IG calls 6 (orders 1, stop moves 1, closes 0), book calls 2, log lines 4, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+A5 short taken in a downtrend-free tape (gates off) and a missing bar | DEMO, neither flag
+    original: IG calls 6 (orders 1, stop moves 1, closes 0), book calls 2, log lines 4, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+A5 short taken in a downtrend-free tape (gates off) and a missing bar | DEMO, neither flag, IG_COIL_SKIP_UTC=7-13 (today's demo workflow)
+    original: IG calls 6 (orders 1, stop moves 1, closes 0), book calls 2, log lines 4, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+A6 state file already holding demo keys (wait, track) | LIVE, no flags
+    original: IG calls 6 (orders 1, stop moves 1, closes 0), book calls 2, log lines 4, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+    what happened, bar by bar (original): 1 14:05 L:taken
+      log: 14:10:02 [coil] OPEN BUY 0.2/pt at 27232.5 (signal close 27231.0, slip +1.5) stop 27182.5; trail arms at 27279.5
+A6 state file already holding demo keys (wait, track) | LIVE, IG_COIL_ENTRY=hold10 + IG_COIL_TRACK=1 in the environment
+    original: IG calls 6 (orders 1, stop moves 1, closes 0), book calls 2, log lines 4, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+A6 state file already holding demo keys (wait, track) | DEMO, neither flag
+    original: IG calls 6 (orders 1, stop moves 1, closes 0), book calls 2, log lines 4, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+A6 state file already holding demo keys (wait, track) | DEMO, neither flag, IG_COIL_SKIP_UTC=7-13 (today's demo workflow)
+    original: IG calls 6 (orders 1, stop moves 1, closes 0), book calls 2, log lines 4, files ['coil_signals.csv', 'coil_state.json']
+    patched IDENTICAL | amended IDENTICAL
+
+A. comparisons with ANY difference: 0 of 48
+
+============================== B. DEMO, flags on (IG_COIL_ENTRY=hold10, IG_COIL_TRACK=1 unless the scenario says otherwise) ==============================
+
+--- a  signal, two quiet bars
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [patched] position: side 1.0 deal D1 px 27234.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [amended] position: side 1 deal D1 px 27234.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  patched and amended: DIFFER in state_file,holdlog
+
+--- b1 wait bar low exactly 30.0 against
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 30.0, now +2.0 -> no trade: went 30.0 against during the wait
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,30.0,no trade: went 30.0 against during the wait,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 30.0, now +2.0 -> no trade: went 30.0 against during the wait
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,30.0,2,27233.0,30.0,no trade: went 30.0 against during the wait,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- b2 wait bar low 29.9 against
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 1
+  [patched] position: side 1.0 deal D1 px 27234.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 29.9, now +2.0 -> taken
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,29.9,taken,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 1
+  [amended] position: side 1 deal D1 px 27234.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 29.9, now +2.0 -> taken
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,29.9,2,27233.0,29.9,taken,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in state_file,holdlog
+
+--- b3 second wait bar low 45 against
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 45.0, now -19.0 -> no trade: went 45.0 against during the wait
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27212.0,45.0,no trade: went 45.0 against during the wait,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 45.0, now -19.0 -> no trade: went 45.0 against during the wait
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27212.0,45.0,2,27212.0,45.0,no trade: went 45.0 against during the wait,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- c1 price 25.1 beyond at the decision
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10); 14:10 c:skipped: waiting on an earlier signal (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 2
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 1.0, now +25.1 -> no trade: already 25.1 beyond the signal
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27256.1,1.0,no trade: already 25.1 beyond the signal,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10); 14:10 c:skipped: waiting on an earlier signal (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 2
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 1.0, now +25.1 -> no trade: already 25.1 beyond the signal
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27256.1,1.0,2,27256.1,1.0,no trade: already 25.1 beyond the signal,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- c2 price exactly 25.0 beyond
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10); 14:10 c:skipped: waiting on an earlier signal (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27206.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 2
+  [patched] position: side 1.0 deal D1 px 27257.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27256.0 day 2026-12-30 ig_stop 27207.5
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27257.5 (signal close 27256.0, slip +1.5) stop 27207.5; trail arms at 27304.5
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 1.0, now +25.0 -> taken
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27256.0,1.0,taken,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10); 14:10 c:skipped: waiting on an earlier signal (hold10)
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27206.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 2
+  [amended] position: side 1 deal D1 px 27257.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27256.0 day 2026-12-30 ig_stop 27207.5
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27257.5 (signal close 27256.0, slip +1.5) stop 27207.5; trail arms at 27304.5
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 1.0, now +25.0 -> taken
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27256.0,1.0,2,27256.0,1.0,taken,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in state_file,holdlog
+
+--- d1 first wait bar missing
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 3.5, now +2.0 -> no trade: bars missing during the wait
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,1,27233.0,3.5,no trade: bars missing during the wait,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 3.5, now +2.0 -> no trade: bars missing during the wait
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,1,27233.0,3.5,1,27233.0,3.5,no trade: bars missing during the wait,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- d2 decision bar missing, next bar arrives (late)
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 0
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:25:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +1.0 -> no trade: bars missing during the wait
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,1,27232.0,4.5,no trade: bars missing during the wait,2026-12-30T14:25:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,1,27232.0,4.5,3,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 0
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:25:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +1.0 -> no trade: bars missing during the wait
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,1,27232.0,4.5,1,27232.0,4.5,no trade: bars missing during the wait,2026-12-30T14:25:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,1,27232.0,4.5,3,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- d3 decision bar stored but built from a stalled stream (5 ticks)
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 1
+  [patched] position: side 1.0 deal D1 px 27234.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: stalled-stream bar during the wait
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,no trade: stalled-stream bar during the wait,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in ig,beq,st,state_file,holdlog,log
+
+--- e1 second signal during the wait
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10); 14:10 L:skipped: waiting on an earlier signal (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 1.0, now +31.0 -> no trade: already 31.0 beyond the signal
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27262.0,1.0,no trade: already 31.0 beyond the signal,2026-12-30T14:20:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27262.0,1.0,4,27264.0,1.0,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10); 14:10 L:skipped: waiting on an earlier signal (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 1.0, now +31.0 -> no trade: already 31.0 beyond the signal
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27262.0,1.0,2,27262.0,1.0,no trade: already 31.0 beyond the signal,2026-12-30T14:20:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27262.0,1.0,4,27264.0,1.0,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- e2 first signal held out, fresh setup ON the decision bar
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10); 14:15 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27214.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 1
+  [patched] position: side 1.0 deal D1 px 27265.5 signal_bar 2026-12-30T14:25:00+00:00 signal_close 27264.0 day 2026-12-30 ig_stop 27215.5
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 31.0, now +31.0 -> no trade: went 31.0 against during the wait
+  [patched] log: 14:30:02 [coil] OPEN BUY 0.2/pt at 27265.5 (signal close 27264.0, slip +1.5) stop 27215.5; trail arms at 27312.5
+  [patched] log: 14:30:02 [coil] hold10 2026-12-30T14:15:00+00:00 BUY signal 27262.0: worst against 4.5, now +2.0 -> taken
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27262.0,31.0,no trade: went 31.0 against during the wait,2026-12-30T14:20:02+00:00
+  [patched] hold_log: 2026-12-30T14:15:00+00:00,1,27262.0,decision,0,nan,nan,2,27264.0,4.5,taken,2026-12-30T14:30:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27262.0,31.0,4,27264.0,31.0,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10); 14:15 L:skipped: waiting on an earlier signal (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 31.0, now +31.0 -> no trade: went 31.0 against during the wait
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27262.0,31.0,2,27262.0,31.0,no trade: went 31.0 against during the wait,2026-12-30T14:20:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27262.0,31.0,4,27264.0,31.0,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  patched and amended: DIFFER in ig,beq,st,state_file,signals,holdlog,log
+
+--- f1 real position appears before the decision
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [patched] position: side 1 deal X9 px 27000.0 signal_bar 2026-12-30T13:00:00+00:00 signal_close 27000.0 day 2026-12-30 ig_stop 26950.0
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: position or unsettled exit
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,no trade: position or unsettled exit,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] position: side 1 deal X9 px 27000.0 signal_bar 2026-12-30T13:00:00+00:00 signal_close 27000.0 day 2026-12-30 ig_stop 26950.0
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: position or unsettled exit
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,no trade: position or unsettled exit,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- f2 unsettled exit at the decision
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: position or unsettled exit
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,no trade: position or unsettled exit,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: position or unsettled exit
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,no trade: position or unsettled exit,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- f3 5 trades reached before the decision
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {'2026-12-30': 5} | wait left None | track left 1
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: 5 trades today
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,no trade: 5 trades today,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {'2026-12-30': 5} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: 5 trades today
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,no trade: 5 trades today,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- f4 book day stop at the decision
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: book day stop
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,no trade: book day stop,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: book day stop
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,no trade: book day stop,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- f5 IG rejects the order at the decision
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {} | wait left None | track left 1
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] order rejected: MARKET_CLOSED
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> refused: MARKET_CLOSED
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,refused: MARKET_CLOSED,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] order rejected: MARKET_CLOSED
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> refused: MARKET_CLOSED
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,refused: MARKET_CLOSED,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- f6 order unconfirmed at the decision, resolved next bar
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [patched] position: side 1.0 deal D1 px 27234.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> unconfirmed
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,unconfirmed,2026-12-30T14:20:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [amended] position: side 1 deal D1 px 27234.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> unconfirmed
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,unconfirmed,2026-12-30T14:20:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  patched and amended: DIFFER in state_file,holdlog
+
+--- g1 job restart between signal and decision, then stop-out
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [patched] log: 14:30:02 [coil] CLOSED (IG stop) -50.3 pts, -10.06 GBP; best +0.0, armed False
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [patched] trades: 2026-12-30T14:20:02+00:00,2026-12-30T14:30:02+00:00,1.0,2026-12-30T14:15:00+00:00,27233.0,27234.5,+1.5,1.50,11.2,+0.0,0,27184.5,27184.5,27184.2,-0.3,0,0,0.2,-50.3,-10.06,IG stop
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [amended] log: 14:30:02 [coil] CLOSED (IG stop) -50.3 pts, -10.06 GBP; best +0.0, armed False
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [amended] trades: 2026-12-30T14:20:02+00:00,2026-12-30T14:30:02+00:00,1,2026-12-30T14:15:00+00:00,27233.0,27234.5,+1.5,1.50,11.2,+0.0,0,27184.5,27184.5,27184.2,-0.3,0,0,0.2,-50.3,-10.06,IG stop
+  patched and amended: DIFFER in trades,holdlog
+
+--- g2 job restart, new job's first bar is after the decision bar
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 0
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:25:02 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:25:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: bars missing during the wait
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,no trade: bars missing during the wait,2026-12-30T14:25:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 0
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:25:02 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:25:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: bars missing during the wait
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,no trade: bars missing during the wait,2026-12-30T14:25:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- h1 signal bar 15:40 NY: decision bar 15:50 is in the closed window
+  [patched] signals: 20:40 L:waiting 10 minutes (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [patched] log: 20:34:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 20:55:02 [coil] hold10 2026-12-30T20:40:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: closed window
+  [patched] hold_log: 2026-12-30T20:40:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,no trade: closed window,2026-12-30T20:55:02+00:00
+  [amended] signals: 20:40 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 20:34:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 20:55:02 [coil] hold10 2026-12-30T20:40:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: closed window
+  [amended] hold_log: 2026-12-30T20:40:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,no trade: closed window,2026-12-30T20:55:02+00:00
+  patched and amended: DIFFER in holdlog
+
+--- h2 signal bar 15:35 NY: dealt 15:50, flattened 15:55
+  [patched] signals: 20:35 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 1 | days {'2026-12-30': 1} | wait left None | track left 0
+  [patched] log: 20:29:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 20:50:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [patched] log: 20:50:02 [coil] hold10 2026-12-30T20:35:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [patched] log: 20:55:02 [coil] CLOSED (day end 15:55 NY) -1.3 pts, -0.26 GBP; best +0.0, armed False
+  [patched] hold_log: 2026-12-30T20:35:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,taken,2026-12-30T20:50:02+00:00
+  [patched] hold_log: 2026-12-30T20:35:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T21:00:02+00:00
+  [patched] trades: 2026-12-30T20:50:02+00:00,2026-12-30T20:55:02+00:00,1.0,2026-12-30T20:45:00+00:00,27233.0,27234.5,+1.5,1.50,11.2,+0.0,0,27184.5,27184.5,27233.2,+48.7,0,0,0.2,-1.3,-0.26,day end 15:55 NY
+  [amended] signals: 20:35 L:waiting 10 minutes (hold10)
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 1 | days {'2026-12-30': 1} | wait left None | track left 0
+  [amended] log: 20:29:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 20:50:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [amended] log: 20:50:02 [coil] hold10 2026-12-30T20:35:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [amended] log: 20:55:02 [coil] CLOSED (day end 15:55 NY) -1.3 pts, -0.26 GBP; best +0.0, armed False
+  [amended] hold_log: 2026-12-30T20:35:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,taken,2026-12-30T20:50:02+00:00
+  [amended] hold_log: 2026-12-30T20:35:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,waiting 10 minutes (hold10),2026-12-30T21:00:02+00:00
+  [amended] trades: 2026-12-30T20:50:02+00:00,2026-12-30T20:55:02+00:00,1,2026-12-30T20:45:00+00:00,27233.0,27234.5,+1.5,1.50,11.2,+0.0,0,27184.5,27184.5,27233.2,+48.7,0,0,0.2,-1.3,-0.26,day end 15:55 NY
+  patched and amended: DIFFER in trades,holdlog
+
+--- h3 wait carried over the weekend (signal Fri 15:40 NY, next bar Sun 18:05 NY)
+  [patched] signals: 
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 0
+  [patched] log: 22:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 23:05:02 [coil] hold10 2027-01-01T20:40:00+00:00 BUY signal 27100.0: worst against nan, now +nan -> no trade: bars missing during the wait
+  [patched] hold_log: 2027-01-01T20:40:00+00:00,1,27100.0,decision,0,nan,nan,0,nan,nan,no trade: bars missing during the wait,2027-01-03T23:05:02+00:00
+  [amended] signals: 
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 0
+  [amended] log: 22:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 23:05:02 [coil] hold10 2027-01-01T20:40:00+00:00 BUY signal 27100.0: worst against nan, now +nan -> no trade: bars missing during the wait
+  [amended] hold_log: 2027-01-01T20:40:00+00:00,1,27100.0,decision,0,nan,nan,0,nan,nan,no trade: bars missing during the wait,2027-01-03T23:05:02+00:00
+  patched and amended: SAME
+
+--- i1 stand-aside hours 07-13 UTC: signal bar 06:50, order would go at 07:05
+  [patched] signals: 06:50 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 1
+  [patched] position: side 1.0 deal D1 px 27234.5 signal_bar 2026-12-30T07:00:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [patched] log: 06:44:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 07:05:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [patched] log: 07:05:02 [coil] hold10 2026-12-30T06:50:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [patched] hold_log: 2026-12-30T06:50:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,taken,2026-12-30T07:05:02+00:00
+  [amended] signals: 06:50 L:waiting 10 minutes (hold10)
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 06:44:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 07:05:02 [coil] hold10 2026-12-30T06:50:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> no trade: European morning (demo test, doc 420)
+  [amended] hold_log: 2026-12-30T06:50:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,no trade: European morning (demo test; doc 420),2026-12-30T07:05:02+00:00
+  patched and amended: DIFFER in ig,beq,st,state_file,holdlog,log
+
+--- i2 stand-aside hours: signal bar 12:50 UTC (order would go 13:05)
+  [patched] signals: 12:50 L:skipped: European morning (demo test
+  [patched] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [patched] log: 12:44:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] signals: 12:50 L:skipped: European morning (demo test
+  [amended] orders sent 0 | closes 0 | days {} | wait left None | track left 1
+  [amended] log: 12:44:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  patched and amended: SAME
+
+--- j1 dry job with the flags
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10); 14:25 c:rejected: trend gate
+  [patched] orders sent 0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 1
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27233.0 (signal close 27233.0, slip +0.0) stop 27183.0; trail arms at 27280.0
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [patched] log: 14:30:02 [coil] CLOSED (stop (dry)) -50.0 pts, -10.00 GBP; best +5.5, armed False
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27174.0,92.0,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [patched] trades: 2026-12-30T14:20:02+00:00,2026-12-30T14:30:02+00:00,1.0,2026-12-30T14:15:00+00:00,27233.0,27233.0,+0.0,1.50,11.2,+5.5,0,27183.0,27183.0,27183.0,+0.0,0,0,0.2,-50.0,-10.00,stop (dry)
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10); 14:25 c:rejected: trend gate
+  [amended] orders sent 0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 1
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27233.0 (signal close 27233.0, slip +0.0) stop 27183.0; trail arms at 27280.0
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [amended] log: 14:30:02 [coil] CLOSED (stop (dry)) -50.0 pts, -10.00 GBP; best +5.5, armed False
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27174.0,92.0,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [amended] trades: 2026-12-30T14:20:02+00:00,2026-12-30T14:30:02+00:00,1,2026-12-30T14:15:00+00:00,27233.0,27233.0,+0.0,1.50,11.2,+5.5,0,27183.0,27183.0,27183.0,+0.0,0,0,0.2,-50.0,-10.00,stop (dry)
+  patched and amended: DIFFER in trades,holdlog
+
+--- j2 dry job, flags on, a REAL position on the book
+  [patched] signals: 
+  [patched] orders sent 0 | closes 0 | days {} | wait left {'bar': '2026-12-30T13:50:00+00:00', 'side': 1, 'close': 27200.0, 'r': {'side': 1, 'atr': 10.0}} | track left 0
+  [patched] position: side 1 deal REAL1 px 27000.0 signal_bar None signal_close None day 2026-12-30 ig_stop 26950.0
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] signals: 
+  [amended] orders sent 0 | closes 0 | days {} | wait left {'bar': '2026-12-30T13:50:00+00:00', 'side': 1, 'close': 27200.0, 'r': {'side': 1, 'atr': 10.0}} | track left 0
+  [amended] position: side 1 deal REAL1 px 27000.0 signal_bar None signal_close None day 2026-12-30 ig_stop 26950.0
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  patched and amended: SAME
+
+--- k1 flag mistyped (IG_COIL_ENTRY=hold) with an old wait in the state file
+  [patched] signals: 14:05 L:skipped: waiting on an earlier signal (hold10); 14:20 L:skipped: waiting on an earlier signal (hold10)
+  [patched] orders sent 0 | closes 0 | days {} | wait left {'bar': '2026-12-29T13:55:00+00:00', 'side': 1, 'close': 27200.0, 'r': {'side': 1, 'atr': 10.0}} | track left 0
+  [patched] log: 13:59:30 [coil] demo entry mode: hold (doc 547)
+  [amended] signals: 14:05 L:taken; 14:20 L:skipped: in position
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27181.0 | closes 0 | days {'2026-12-30': 1} | wait left {'bar': '2026-12-29T13:55:00+00:00', 'side': 1, 'close': 27200.0, 'r': {'side': 1, 'atr': 10.0}} | track left 0
+  [amended] position: side 1 deal D1 px 27232.5 signal_bar 2026-12-30T14:05:00+00:00 signal_close 27231.0 day 2026-12-30 ig_stop 27182.5
+  [amended] log: 13:59:30 [coil] IG_COIL_ENTRY='hold' is not a known entry mode - ignored, entries at market
+  [amended] log: 14:10:02 [coil] OPEN BUY 0.2/pt at 27232.5 (signal close 27231.0, slip +1.5) stop 27182.5; trail arms at 27279.5
+  patched and amended: DIFFER in ig,beq,st,state_file,signals,log
+
+--- k2 flags switched off with a wait stored
+  [patched] signals: 14:05 L:taken
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27181.0 | closes 0 | days {'2026-12-30': 1} | wait left {'bar': '2026-12-30T13:55:00+00:00', 'side': 1, 'close': 27200.0, 'r': {'side': 1, 'atr': 10.0}} | track left 0
+  [patched] position: side 1 deal D1 px 27232.5 signal_bar 2026-12-30T14:05:00+00:00 signal_close 27231.0 day 2026-12-30 ig_stop 27182.5
+  [patched] log: 14:10:02 [coil] OPEN BUY 0.2/pt at 27232.5 (signal close 27231.0, slip +1.5) stop 27182.5; trail arms at 27279.5
+  [amended] signals: 14:05 L:taken
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27181.0 | closes 0 | days {'2026-12-30': 1} | wait left {'bar': '2026-12-30T13:55:00+00:00', 'side': 1, 'close': 27200.0, 'r': {'side': 1, 'atr': 10.0}} | track left 0
+  [amended] position: side 1 deal D1 px 27232.5 signal_bar 2026-12-30T14:05:00+00:00 signal_close 27231.0 day 2026-12-30 ig_stop 27182.5
+  [amended] log: 14:10:02 [coil] OPEN BUY 0.2/pt at 27232.5 (signal close 27231.0, slip +1.5) stop 27182.5; trail arms at 27279.5
+  patched and amended: SAME
+
+--- k3 flag switched back on with an old wait stored
+  [patched] signals: 14:05 L:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 1
+  [patched] position: side 1.0 deal D1 px 27234.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:05:02 [coil] hold10 2026-12-29T13:55:00+00:00 BUY signal 27200.0: worst against nan, now +nan -> no trade: bars missing during the wait
+  [patched] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [patched] hold_log: 2026-12-29T13:55:00+00:00,1,27200.0,decision,0,nan,nan,0,nan,nan,no trade: bars missing during the wait,2026-12-30T14:05:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,0,nan,nan,2,27233.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [amended] signals: 14:05 L:waiting 10 minutes (hold10)
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27183.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 1
+  [amended] position: side 1 deal D1 px 27234.5 signal_bar 2026-12-30T14:15:00+00:00 signal_close 27233.0 day 2026-12-30 ig_stop 27184.5
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:05:02 [coil] hold10 2026-12-29T13:55:00+00:00 BUY signal 27200.0: worst against nan, now +nan -> no trade: bars missing during the wait
+  [amended] log: 14:20:02 [coil] OPEN BUY 0.2/pt at 27234.5 (signal close 27233.0, slip +1.5) stop 27184.5; trail arms at 27281.5
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 BUY signal 27231.0: worst against 4.5, now +2.0 -> taken
+  [amended] hold_log: 2026-12-29T13:55:00+00:00,1,27200.0,decision,0,nan,nan,0,nan,nan,no trade: bars missing during the wait,2026-12-30T14:05:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,decision,2,27233.0,4.5,2,27233.0,4.5,taken,2026-12-30T14:20:02+00:00
+  patched and amended: DIFFER in state_file,holdlog
+
+--- l1 short signal (gates off), two quiet bars, stop-out
+  [patched] signals: 14:05 S:waiting 10 minutes (hold10)
+  [patched] orders sent 1 | 'SELL' size 0.2 stop_level 27219.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [patched] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [patched] log: 14:20:02 [coil] OPEN SELL 0.2/pt at 27167.5 (signal close 27169.0, slip +1.5) stop 27217.5; trail arms at 27120.5
+  [patched] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 SELL signal 27171.0: worst against 4.5, now +2.0 -> taken
+  [patched] log: 14:30:02 [coil] CLOSED (IG stop) -50.3 pts, -10.06 GBP; best -0.0, armed False
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,-1,27171.0,decision,0,nan,nan,2,27169.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,-1,27171.0,track,2,27169.0,4.5,4,27171.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [patched] trades: 2026-12-30T14:20:02+00:00,2026-12-30T14:30:02+00:00,-1.0,2026-12-30T14:15:00+00:00,27169.0,27167.5,+1.5,1.50,11.2,-0.0,0,27217.5,27217.5,27217.8,-0.3,0,0,0.2,-50.3,-10.06,IG stop
+  [amended] signals: 14:05 S:waiting 10 minutes (hold10)
+  [amended] orders sent 1 | 'SELL' size 0.2 stop_level 27219.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [amended] log: 13:59:30 [coil] demo entry mode: hold10 + every-signal log (doc 547)
+  [amended] log: 14:20:02 [coil] OPEN SELL 0.2/pt at 27167.5 (signal close 27169.0, slip +1.5) stop 27217.5; trail arms at 27120.5
+  [amended] log: 14:20:02 [coil] hold10 2026-12-30T14:05:00+00:00 SELL signal 27171.0: worst against 4.5, now +2.0 -> taken
+  [amended] log: 14:30:02 [coil] CLOSED (IG stop) -50.3 pts, -10.06 GBP; best -0.0, armed False
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,-1,27171.0,decision,2,27169.0,4.5,2,27169.0,4.5,taken,2026-12-30T14:20:02+00:00
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,-1,27171.0,track,2,27169.0,4.5,4,27171.0,4.5,waiting 10 minutes (hold10),2026-12-30T14:30:02+00:00
+  [amended] trades: 2026-12-30T14:20:02+00:00,2026-12-30T14:30:02+00:00,-1,2026-12-30T14:15:00+00:00,27169.0,27167.5,+1.5,1.50,11.2,-0.0,0,27217.5,27217.5,27217.8,-0.3,0,0,0.2,-50.3,-10.06,IG stop
+  patched and amended: DIFFER in trades,holdlog
+
+--- m1 TRACK only (entry at market) 
+  [patched] signals: 14:05 L:taken
+  [patched] orders sent 1 | 'BUY' size 0.2 stop_level 27181.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [patched] position: side 1 deal D1 px 27232.5 signal_bar 2026-12-30T14:05:00+00:00 signal_close 27231.0 day 2026-12-30 ig_stop 27182.5
+  [patched] log: 13:59:30 [coil] demo entry mode: market + every-signal log (doc 547)
+  [patched] log: 14:10:02 [coil] OPEN BUY 0.2/pt at 27232.5 (signal close 27231.0, slip +1.5) stop 27182.5; trail arms at 27279.5
+  [patched] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,taken,2026-12-30T14:30:02+00:00
+  [amended] signals: 14:05 L:taken
+  [amended] orders sent 1 | 'BUY' size 0.2 stop_level 27181.0 | closes 0 | days {'2026-12-30': 1} | wait left None | track left 0
+  [amended] position: side 1 deal D1 px 27232.5 signal_bar 2026-12-30T14:05:00+00:00 signal_close 27231.0 day 2026-12-30 ig_stop 27182.5
+  [amended] log: 13:59:30 [coil] demo entry mode: market + every-signal log (doc 547)
+  [amended] log: 14:10:02 [coil] OPEN BUY 0.2/pt at 27232.5 (signal close 27231.0, slip +1.5) stop 27182.5; trail arms at 27279.5
+  [amended] hold_log: 2026-12-30T14:05:00+00:00,1,27231.0,track,2,27233.0,4.5,4,27235.0,4.5,taken,2026-12-30T14:30:02+00:00
+  patched and amended: SAME
+
+hold log header: bar,side,signal_close,kind,bars_10,close_10,worst_against_10,bars_seen,close_last,worst_against,what,logged
+column counts per row: [12]
+state file after a wait is stored parses as JSON: True
