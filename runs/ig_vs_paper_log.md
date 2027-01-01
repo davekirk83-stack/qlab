@@ -943,3 +943,29 @@ IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-30 New York
 No new trades.csv rows (ig_demo last = 28 Dec 06:50 UTC signal, already logged; ig_live last 27 Nov), so no new fills and no slippage change. last_error.txt unchanged in git for both runners (ig_demo 28 Dec 04:07 UTC, ig_live 23 Nov). ig_vs_paper.py itself ran without error.
 
 Running tally (from 2026-11-05, through 24 Dec; 28–30 Dec pending paper bars): ig_demo agree 2/120, mean slippage +0.16 pts over 7 fills; ig_live agree 1/103 by script (2/104 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/223 by script (4/224 adjusted). Still below 50% past the 10-signal mark (same condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
+
+## 2026-12-31 (NY day) — checked 2027-01-01 ~09:10 UTC
+`data_nq_cache/nq_5m.csv` still ends 2026-12-24 18:10 UTC (last changed in the 25 Dec paper run). No 1 Jan main paper-books push at check time (the 31 Dec 09:11 UTC main run added crypto 15m bars but no NQ bars). Waited 10 minutes and pulled again: unchanged. So 28, 29, 30 and 31 Dec could not be compared — four NY trading days now pending.
+```
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-28 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-28 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-29 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-29 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-30 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-30 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_demo), 2026-12-31 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+IGNITION v1.1 — paper feed vs IG (ig_live), 2026-12-31 New York
+  paper feed has no bars for this day yet — run after the 07:23 paper update
+```
+28–31 Dec: comparison pending paper bars (re-run on the next check).
+31 Dec UTC IG signals: ig_demo 5, all SELL (06:20 and 10:05 marked "taken" in signals.csv, but last_run.log shows both "skipped — book exposure already at the 5x cap", so no order; 08:30 ad_no_coil; 11:15 and 12:45 ad_no_regime); ig_live 1 (12:45 SELL drift_pause).
+No new trades.csv rows (ig_demo last = 28 Dec 06:50 UTC signal, already logged; ig_live last 27 Nov), so no new fills and no slippage change. last_error.txt unchanged in git for both runners (ig_demo 28 Dec 04:07 UTC, ig_live 23 Nov). ig_vs_paper.py itself ran without error. Note: ig_demo logs show IG historical-data allowance exceeded on every market (runner falls back to cache + own logged bars; input checks pass).
+
+Running tally (from 2026-11-05, through 24 Dec; 28–31 Dec pending paper bars): ig_demo agree 2/120, mean slippage +0.16 pts over 7 fills; ig_live agree 1/103 by script (2/104 adjusted), mean slippage +1.86 pts over 8 fills. Combined 3/223 by script (4/224 adjusted). Still below 50% past the 10-signal mark (same condition, already reported). No live fills since 27 Nov. (Sign convention: positive slippage = against us.)
