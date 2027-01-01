@@ -1,0 +1,280 @@
+runs: 2010-01-04 - 2026-12-31 (17.0 years); account set back to 395 each 1 January; IG minimum lot scaled to today's size against the pot; spread (wide) and financing charged; gamma rule as live
+
+=== ORIG: ORIGINAL (US 500 0.20, US Tech 0.20)   (orders 2820, stops hit 229, failures 0, day-stop job runs 28, floor 0, financing paid £334.83)
+  WHOLE LIVE DAILY BOOK: £ +88.17 a year (+22.3% of 395)  trades 2815 (166/yr) won 67%  worst year £-27.27 (2014)  years up 15/17  worst fall inside a year £-89.58  worst fall, years joined £-108.01  worst day £-35.83  peak exposure 5.05x
+  IBS book           trades  530 (31.2/yr)  £+41.60 a year  won 73%  avg £+1.33  worst trade £-21.88  worst year £-41.76 (2010)  years up 16/17  worst fall £-42.29
+    IBS US 500       trades  102 ( 6.0/yr)  £ +1.15 a year  won 66%  avg £+0.19  worst trade £ -7.62  worst year £-10.76 (2015)  years up 13/17  worst fall £-14.59
+    IBS US Tech 100  trades  428 (25.2/yr)  £+40.45 a year  won 74%  avg £+1.61  worst trade £-21.88  worst year £-40.75 (2010)  years up 15/17  worst fall £-42.29
+  CON                trades  403 (23.7/yr)  £ +5.15 a year  won 66%  avg £+0.22  worst trade £ -5.65  worst year £ -6.04 (2010)  years up 14/17  worst fall £ -8.86
+  RSI4               trades  283 (16.7/yr)  £+19.28 a year  won 71%  avg £+1.16  worst trade £-12.54  worst year £ -8.22 (2018)  years up 14/16  worst fall £-39.01
+  RSI4L              trades  568 (33.4/yr)  £+16.97 a year  won 69%  avg £+0.51  worst trade £-11.32  worst year £-36.36 (2018)  years up 12/17  worst fall £-83.15
+  SANTA              trades   39 ( 2.3/yr)  £ +2.73 a year  won 67%  avg £+1.19  worst trade £ -8.22  worst year £-10.32 (2024)  years up 11/17  worst fall £-17.35
+  TOM                trades  579 (34.1/yr)  £+16.56 a year  won 60%  avg £+0.49  worst trade £-10.65  worst year £-26.79 (2014)  years up 10/17  worst fall £-58.80
+  TPS                trades  315 (18.5/yr)  £ +3.10 a year  won 67%  avg £+0.17  worst trade £ -8.49  worst year £ -6.94 (2017)  years up 13/17  worst fall £-23.61
+  TT                 trades   98 ( 5.8/yr)  £ +2.03 a year  won 61%  avg £+0.35  worst trade £ -2.26  worst year £ -2.62 (2010)  years up 12/16  worst fall £ -3.47
+
+=== S175: S175   (orders 2823, stops hit 231, failures 0, day-stop job runs 28, floor 0, financing paid £336.67)
+  WHOLE LIVE DAILY BOOK: £ +91.77 a year (+23.2% of 395)  trades 2818 (166/yr) won 67%  worst year £-24.56 (2014)  years up 15/17  worst fall inside a year £-89.57  worst fall, years joined £-108.01  worst day £-35.83  peak exposure 5.05x
+  IBS book           trades  522 (30.7/yr)  £+43.84 a year  won 74%  avg £+1.43  worst trade £-21.88  worst year £-41.76 (2010)  years up 16/17  worst fall £-42.29
+    IBS US 500       trades   78 ( 4.6/yr)  £ +0.91 a year  won 68%  avg £+0.20  worst trade £ -7.62  worst year £-10.22 (2015)  years up 13/17  worst fall £-13.96
+    IBS US Tech 100  trades  444 (26.1/yr)  £+42.93 a year  won 75%  avg £+1.64  worst trade £-21.88  worst year £-40.75 (2010)  years up 15/17  worst fall £-42.29
+  AGAINST ORIGINAL, whole book: £+3.61 a year (t +2.0 on 17 years; better in 12, worse in 3, same in 2); 2010-18 £+5.06 a year, 2019-26 £+1.97; financing £+0.11 a year
+    by year: 10:+0 11:+4 12:+0 13:+31 14:+3 15:+1 16:-0 17:+0 18:+6 19:-2 20:-1 21:+3 22:+1 23:+6 24:-0 25:+4 26:+5
+    worst year £-27.27 -> £-24.56; worst fall inside a year £-89.58 -> £-89.57; years joined £-108.01 -> £-108.01
+    per book (ledger pounds a year, before financing): book: change [trades then -> now; dropped n £ ; new n £ ; same trades, different result £]
+      CON    £ -0.01 a year [403 -> 403; dropped 1 worth £+0.61; new 1 worth £+0.43; same trades changed by £+0.00 in 0]
+           US500   £-0.18 in all; dropped 1, new 1
+      IBS    £ +2.25 a year [530 -> 522; dropped 27 worth £+7.82; new 19 worth £+45.14; same trades changed by £+0.84 in 2]
+      RSI4   £ +0.26 a year [283 -> 286; dropped 4 worth £-9.99; new 7 worth £-6.39; same trades changed by £+0.87 in 5]
+           DAX     £-0.49 in all; dropped 1, new 1
+           FTSE    £+6.01 in all; dropped 0, new 1
+           GOLD    £+0.10 in all; dropped 0, new 0
+           NQ      £-3.30 in all; dropped 1, new 4
+           US500   £+0.22 in all; dropped 0, new 0
+           WALLST  £+1.93 in all; dropped 2, new 1
+      RSI4L  £ +0.60 a year [568 -> 576; dropped 6 worth £-4.27; new 14 worth £+9.56; same trades changed by £-3.64 in 11]
+           DAX     £+5.32 in all; dropped 0, new 4
+           FTSE    £-3.76 in all; dropped 0, new 0
+           GOLD    £-0.30 in all; dropped 0, new 0
+           NQ      £+4.46 in all; dropped 2, new 9
+           US500   £+5.91 in all; dropped 3, new 0
+           WALLST  £-1.44 in all; dropped 1, new 1
+      SANTA  unchanged (39 trades)
+      TOM    £ +0.62 a year [579 -> 579; dropped 5 worth £-6.07; new 5 worth £+3.48; same trades changed by £+0.95 in 6]
+           DAX     £+2.88 in all; dropped 0, new 3
+           FTSE    £+1.21 in all; dropped 1, new 1
+           GOLD    £+0.80 in all; dropped 0, new 0
+           NQ      £+1.87 in all; dropped 2, new 1
+           US500   £+3.74 in all; dropped 2, new 0
+      TPS    unchanged (315 trades)
+      TT     unchanged (98 trades)
+
+=== S15: US 500 0.15   (orders 2812, stops hit 232, failures 0, day-stop job runs 28, floor 0, financing paid £336.52)
+  WHOLE LIVE DAILY BOOK: £ +91.74 a year (+23.2% of 395)  trades 2807 (165/yr) won 67%  worst year £-24.56 (2014)  years up 15/17  worst fall inside a year £-88.63  worst fall, years joined £-108.00  worst day £-35.83  peak exposure 5.05x
+  IBS book           trades  509 (30.0/yr)  £+43.64 a year  won 74%  avg £+1.46  worst trade £-21.88  worst year £-41.76 (2010)  years up 15/17  worst fall £-42.29
+    IBS US 500       trades   62 ( 3.6/yr)  £ +1.03 a year  won 68%  avg £+0.28  worst trade £ -7.62  worst year £-10.22 (2015)  years up 13/17  worst fall £-13.06
+    IBS US Tech 100  trades  447 (26.3/yr)  £+42.61 a year  won 74%  avg £+1.62  worst trade £-21.88  worst year £-40.75 (2010)  years up 15/17  worst fall £-42.29
+  AGAINST ORIGINAL, whole book: £+3.57 a year (t +1.9 on 17 years; better in 12, worse in 3, same in 2); 2010-18 £+4.49 a year, 2019-26 £+2.54; financing £+0.10 a year
+    by year: 10:+0 11:+3 12:-4 13:+31 14:+3 15:+1 16:-2 17:+0 18:+9 19:-2 20:+6 21:+2 22:+0 23:+6 24:-0 25:+4 26:+3
+    worst year £-27.27 -> £-24.56; worst fall inside a year £-89.58 -> £-88.63; years joined £-108.01 -> £-108.00
+    per book (ledger pounds a year, before financing): book: change [trades then -> now; dropped n £ ; new n £ ; same trades, different result £]
+      CON    £ -0.01 a year [403 -> 403; dropped 1 worth £+0.61; new 1 worth £+0.43; same trades changed by £+0.00 in 0]
+           US500   £-0.18 in all; dropped 1, new 1
+      IBS    £ +2.04 a year [530 -> 509; dropped 44 worth £+8.54; new 23 worth £+42.35; same trades changed by £+0.84 in 2]
+      RSI4   £ +0.62 a year [283 -> 287; dropped 4 worth £+1.48; new 8 worth £+10.95; same trades changed by £+1.05 in 6]
+           DAX     £-0.49 in all; dropped 1, new 1
+           FTSE    £+9.55 in all; dropped 0, new 2
+           GOLD    £+0.50 in all; dropped 0, new 0
+           NQ      £-3.30 in all; dropped 1, new 4
+           US500   £-4.46 in all; dropped 1, new 0
+           WALLST  £+8.72 in all; dropped 1, new 1
+      RSI4L  £ +0.06 a year [568 -> 576; dropped 8 worth £-13.67; new 16 worth £-9.15; same trades changed by £-3.54 in 12]
+           DAX     £+5.32 in all; dropped 0, new 4
+           FTSE    £-3.76 in all; dropped 0, new 0
+           GOLD    £-0.20 in all; dropped 0, new 0
+           NQ      £-7.34 in all; dropped 2, new 10
+           US500   £+15.31 in all; dropped 5, new 0
+           WALLST  £-8.35 in all; dropped 1, new 2
+      SANTA  unchanged (39 trades)
+      TOM    £ +0.97 a year [579 -> 580; dropped 5 worth £-6.07; new 6 worth £+9.58; same trades changed by £+0.80 in 5]
+           DAX     £+2.88 in all; dropped 0, new 3
+           FTSE    £+7.31 in all; dropped 1, new 2
+           GOLD    £+0.65 in all; dropped 0, new 0
+           NQ      £+1.87 in all; dropped 2, new 1
+           US500   £+3.74 in all; dropped 2, new 0
+      TPS    unchanged (315 trades)
+      TT     unchanged (98 trades)
+
+=== S125: S125   (orders 2804, stops hit 233, failures 0, day-stop job runs 28, floor 0, financing paid £336.49)
+  WHOLE LIVE DAILY BOOK: £ +89.65 a year (+22.7% of 395)  trades 2799 (165/yr) won 67%  worst year £-24.56 (2014)  years up 15/17  worst fall inside a year £-89.30  worst fall, years joined £-107.69  worst day £-29.91  peak exposure 4.99x
+  IBS book           trades  499 (29.4/yr)  £+42.15 a year  won 74%  avg £+1.44  worst trade £-21.88  worst year £-42.64 (2010)  years up 15/17  worst fall £-42.29
+    IBS US 500       trades   48 ( 2.8/yr)  £ +0.15 a year  won 67%  avg £+0.05  worst trade £ -7.62  worst year £ -9.89 (2015)  years up 10/15  worst fall £-14.40
+    IBS US Tech 100  trades  451 (26.5/yr)  £+42.00 a year  won 74%  avg £+1.58  worst trade £-21.88  worst year £-40.75 (2010)  years up 15/17  worst fall £-42.29
+  AGAINST ORIGINAL, whole book: £+1.48 a year (t +0.5 on 17 years; better in 11, worse in 6, same in 0); 2010-18 £+2.40 a year, 2019-26 £+0.45; financing £+0.10 a year
+    by year: 10:+4 11:+3 12:+4 13:+32 14:+3 15:+3 16:-25 17:-11 18:+9 19:-2 20:+8 21:-1 22:+0 23:+6 24:-5 25:+3 26:-6
+    worst year £-27.27 -> £-24.56; worst fall inside a year £-89.58 -> £-89.30; years joined £-108.01 -> £-107.69
+    per book (ledger pounds a year, before financing): book: change [trades then -> now; dropped n £ ; new n £ ; same trades, different result £]
+      CON    £ -0.01 a year [403 -> 403; dropped 2 worth £+2.25; new 2 worth £+2.12; same trades changed by £+0.00 in 0]
+           US500   £-0.13 in all; dropped 2, new 2
+      IBS    £ +0.56 a year [530 -> 499; dropped 61 worth £+22.21; new 30 worth £+31.14; same trades changed by £+0.50 in 4]
+      RSI4   £ +1.05 a year [283 -> 287; dropped 8 worth £+16.86; new 12 worth £+32.15; same trades changed by £+2.55 in 12]
+           DAX     £-6.70 in all; dropped 3, new 2
+           FTSE    £+20.43 in all; dropped 1, new 4
+           GOLD    £+0.89 in all; dropped 0, new 0
+           NQ      £-3.29 in all; dropped 1, new 4
+           US500   £-2.21 in all; dropped 2, new 1
+           WALLST  £+8.72 in all; dropped 1, new 1
+      RSI4L  £ -0.69 a year [568 -> 579; dropped 14 worth £-1.97; new 25 worth £-11.14; same trades changed by £-2.53 in 22]
+           DAX     £+10.13 in all; dropped 2, new 7
+           FTSE    £-8.66 in all; dropped 2, new 1
+           GOLD    £+1.13 in all; dropped 0, new 0
+           NQ      £-15.38 in all; dropped 3, new 13
+           US500   £+17.17 in all; dropped 6, new 1
+           WALLST  £-16.09 in all; dropped 1, new 3
+      SANTA  unchanged (39 trades)
+      TOM    £ +0.68 a year [579 -> 579; dropped 8 worth £-5.71; new 8 worth £+6.02; same trades changed by £-0.21 in 13]
+           DAX     £-0.61 in all; dropped 1, new 4
+           FTSE    £-0.90 in all; dropped 2, new 3
+           GOLD    £+0.30 in all; dropped 0, new 0
+           NQ      £+8.99 in all; dropped 3, new 1
+           US500   £+3.74 in all; dropped 2, new 0
+      TPS    unchanged (315 trades)
+      TT     unchanged (98 trades)
+
+=== S10P: US 500 0.10 (the patched file itself)   (orders 2818, stops hit 239, failures 0, day-stop job runs 30, floor 0, financing paid £338.6)
+  WHOLE LIVE DAILY BOOK: £ +91.07 a year (+23.1% of 395)  trades 2813 (166/yr) won 67%  worst year £-54.32 (2018)  years up 15/17  worst fall inside a year £-107.27  worst fall, years joined £-126.33  worst day £-40.00  peak exposure 4.85x
+  IBS book           trades  512 (30.1/yr)  £+44.44 a year  won 74%  avg £+1.47  worst trade £-22.12  worst year £ +1.31 (2012)  years up 17/17  worst fall £-42.29
+    IBS US 500       trades   40 ( 2.4/yr)  £ +0.77 a year  won 70%  avg £+0.33  worst trade £ -7.62  worst year £ -9.13 (2015)  years up 11/15  worst fall £ -9.38
+    IBS US Tech 100  trades  472 (27.8/yr)  £+43.67 a year  won 74%  avg £+1.57  worst trade £-22.12  worst year £ +1.27 (2012)  years up 17/17  worst fall £-42.29
+  AGAINST ORIGINAL, whole book: £+2.90 a year (t +0.7 on 17 years; better in 10, worse in 7, same in 0); 2010-18 £+5.10 a year, 2019-26 £+0.43; financing £+0.22 a year
+    by year: 10:+34 11:+17 12:+25 13:+31 14:+3 15:+2 16:-25 17:-11 18:-30 19:-2 20:+8 21:-1 22:+1 23:+6 24:-5 25:+3 26:-6
+    worst year £-27.27 -> £-54.32; worst fall inside a year £-89.58 -> £-107.27; years joined £-108.01 -> £-126.33
+    per book (ledger pounds a year, before financing): book: change [trades then -> now; dropped n £ ; new n £ ; same trades, different result £]
+      CON    £ -0.08 a year [403 -> 403; dropped 3 worth £+3.55; new 3 worth £+2.21; same trades changed by £+0.00 in 0]
+           US500   £-1.34 in all; dropped 3, new 3
+      IBS    £ +2.84 a year [530 -> 512; dropped 73 worth £+11.83; new 55 worth £+60.25; same trades changed by £-0.17 in 5]
+      RSI4   £ +0.66 a year [283 -> 285; dropped 11 worth £+15.73; new 13 worth £+24.93; same trades changed by £+1.96 in 23]
+           DAX     £-6.70 in all; dropped 3, new 2
+           FTSE    £+16.77 in all; dropped 2, new 4
+           GOLD    £+1.41 in all; dropped 0, new 0
+           NQ      £-8.94 in all; dropped 1, new 5
+           US500   £-0.10 in all; dropped 4, new 1
+           WALLST  £+8.72 in all; dropped 1, new 1
+      RSI4L  £ -1.22 a year [568 -> 585; dropped 20 worth £-8.02; new 37 worth £-27.62; same trades changed by £-1.13 in 47]
+           DAX     £-4.40 in all; dropped 3, new 8
+           FTSE    £-8.60 in all; dropped 3, new 4
+           GOLD    £+0.67 in all; dropped 0, new 0
+           NQ      £-9.05 in all; dropped 5, new 20
+           US500   £+16.74 in all; dropped 8, new 2
+           WALLST  £-16.09 in all; dropped 1, new 3
+      SANTA  £ +0.32 a year [39 -> 39; dropped 1 worth £+2.09; new 1 worth £+7.61; same trades changed by £+0.00 in 0]
+           NQ      £+7.61 in all; dropped 0, new 1
+           US500   £-2.09 in all; dropped 1, new 0
+      TOM    £ +0.75 a year [579 -> 578; dropped 11 worth £-1.51; new 10 worth £+10.78; same trades changed by £+0.42 in 32]
+           DAX     £-0.35 in all; dropped 1, new 3
+           FTSE    £+8.08 in all; dropped 4, new 4
+           GOLD    £+0.87 in all; dropped 0, new 0
+           NQ      £+5.08 in all; dropped 2, new 3
+           US500   £-0.97 in all; dropped 4, new 0
+      TPS    unchanged (315 trades)
+      TT     £ -0.14 a year [98 -> 96; dropped 2 worth £+2.38; new 0 worth £+0.00; same trades changed by £+0.00 in 0]
+           US500   £-2.38 in all; dropped 2, new 0
+
+=== S05: US 500 0.05   (orders 2811, stops hit 237, failures 0, day-stop job runs 30, floor 0, financing paid £338.89)
+  WHOLE LIVE DAILY BOOK: £ +92.88 a year (+23.5% of 395)  trades 2806 (165/yr) won 67%  worst year £-27.94 (2018)  years up 15/17  worst fall inside a year £-102.33  worst fall, years joined £-115.01  worst day £-40.00  peak exposure 4.76x
+  IBS book           trades  502 (29.5/yr)  £+44.64 a year  won 74%  avg £+1.51  worst trade £-21.88  worst year £ +1.93 (2012)  years up 17/17  worst fall £-42.29
+    IBS US 500       trades   28 ( 1.6/yr)  £ -0.13 a year  won 64%  avg £-0.08  worst trade £ -7.62  worst year £-10.07 (2015)  years up 10/14  worst fall £-12.18
+    IBS US Tech 100  trades  474 (27.9/yr)  £+44.76 a year  won 74%  avg £+1.60  worst trade £-21.88  worst year £ +1.27 (2012)  years up 17/17  worst fall £-42.29
+  AGAINST ORIGINAL, whole book: £+4.71 a year (t +1.1 on 17 years; better in 9, worse in 8, same in 0); 2010-18 £+9.48 a year, 2019-26 £-0.65; financing £+0.24 a year
+    by year: 10:+29 11:+14 12:+41 13:+42 14:+4 15:+1 16:-25 17:-16 18:-4 19:-2 20:-0 21:-1 22:+1 23:+7 24:-5 25:+1 26:-6
+    worst year £-27.27 -> £-27.94; worst fall inside a year £-89.58 -> £-102.33; years joined £-108.01 -> £-115.01
+    per book (ledger pounds a year, before financing): book: change [trades then -> now; dropped n £ ; new n £ ; same trades, different result £]
+      CON    £ -0.08 a year [403 -> 403; dropped 3 worth £+3.55; new 3 worth £+2.21; same trades changed by £+0.00 in 0]
+           US500   £-1.34 in all; dropped 3, new 3
+      IBS    £ +3.04 a year [530 -> 502; dropped 85 worth £+32.69; new 57 worth £+84.29; same trades changed by £+0.10 in 3]
+      RSI4   £ +1.45 a year [283 -> 288; dropped 9 worth £+14.53; new 14 worth £+36.50; same trades changed by £+2.73 in 24]
+           DAX     £+9.34 in all; dropped 2, new 3
+           FTSE    £+13.29 in all; dropped 1, new 4
+           GOLD    £+1.65 in all; dropped 0, new 0
+           NQ      £-8.35 in all; dropped 1, new 5
+           US500   £+0.05 in all; dropped 4, new 1
+           WALLST  £+8.72 in all; dropped 1, new 1
+      RSI4L  £ -1.46 a year [568 -> 582; dropped 20 worth £+4.88; new 34 worth £-17.66; same trades changed by £-2.18 in 48]
+           DAX     £-5.48 in all; dropped 5, new 9
+           FTSE    £-8.83 in all; dropped 2, new 3
+           GOLD    £-1.21 in all; dropped 0, new 0
+           NQ      £-8.42 in all; dropped 4, new 17
+           US500   £+15.31 in all; dropped 8, new 2
+           WALLST  £-16.09 in all; dropped 1, new 3
+      SANTA  £ +0.40 a year [39 -> 39; dropped 2 worth £+6.94; new 2 worth £+12.62; same trades changed by £+1.10 in 1]
+           FTSE    £+1.10 in all; dropped 0, new 0
+           NQ      £+12.62 in all; dropped 0, new 2
+           US500   £-6.94 in all; dropped 2, new 0
+      TOM    £ +1.74 a year [579 -> 581; dropped 12 worth £+1.72; new 14 worth £+30.72; same trades changed by £+0.55 in 36]
+           DAX     £+8.40 in all; dropped 1, new 5
+           FTSE    £+10.72 in all; dropped 3, new 6
+           GOLD    £+0.34 in all; dropped 0, new 0
+           NQ      £+3.71 in all; dropped 3, new 2
+           US500   £+1.16 in all; dropped 4, new 1
+           WALLST  £+5.22 in all; dropped 1, new 0
+      TPS    unchanged (315 trades)
+      TT     £ -0.14 a year [98 -> 96; dropped 2 worth £+2.38; new 0 worth £+0.00; same trades changed by £+0.00 in 0]
+           US500   £-2.38 in all; dropped 2, new 0
+
+=== N15: US Tech 100 0.15   (orders 2796, stops hit 222, failures 0, day-stop job runs 16, floor 0, financing paid £325.61)
+  WHOLE LIVE DAILY BOOK: £ +89.56 a year (+22.7% of 395)  trades 2791 (164/yr) won 67%  worst year £-49.03 (2014)  years up 15/17  worst fall inside a year £-89.39  worst fall, years joined £-114.44  worst day £-35.97  peak exposure 4.98x
+  IBS book           trades  506 (29.8/yr)  £+38.27 a year  won 72%  avg £+1.28  worst trade £-20.14  worst year £ +2.91 (2012)  years up 17/17  worst fall £-39.16
+    IBS US 500       trades  155 ( 9.1/yr)  £ +1.75 a year  won 66%  avg £+0.19  worst trade £ -7.62  worst year £ -9.80 (2015)  years up 10/17  worst fall £-13.85
+    IBS US Tech 100  trades  351 (20.7/yr)  £+36.52 a year  won 75%  avg £+1.77  worst trade £-20.14  worst year £ +1.32 (2026)  years up 17/17  worst fall £-40.28
+  AGAINST ORIGINAL, whole book: £+1.40 a year (t +0.3 on 17 years; better in 7, worse in 10, same in 0); 2010-18 £+8.40 a year, 2019-26 £-6.48; financing £-0.54 a year
+    by year: 10:+64 11:-7 12:+16 13:-12 14:-22 15:+25 16:+10 17:-4 18:+7 19:-3 20:-2 21:+2 22:-17 23:+10 24:-18 25:-14 26:-10
+    worst year £-27.27 -> £-49.03; worst fall inside a year £-89.58 -> £-89.39; years joined £-108.01 -> £-114.44
+    per book (ledger pounds a year, before financing): book: change [trades then -> now; dropped n £ ; new n £ ; same trades, different result £]
+      CON    £ -0.13 a year [403 -> 404; dropped 4 worth £+3.64; new 5 worth £+1.37; same trades changed by £+0.00 in 0]
+           US500   £-2.27 in all; dropped 4, new 5
+      IBS    £ -3.33 a year [530 -> 506; dropped 106 worth £+137.27; new 82 worth £+81.88; same trades changed by £-1.14 in 12]
+      RSI4   £ +0.86 a year [283 -> 279; dropped 19 worth £+13.19; new 15 worth £+25.82; same trades changed by £+1.94 in 33]
+           DAX     £+12.65 in all; dropped 2, new 2
+           FTSE    £+9.83 in all; dropped 5, new 4
+           GOLD    £-0.05 in all; dropped 0, new 0
+           NQ      £-19.37 in all; dropped 8, new 1
+           US500   £-3.60 in all; dropped 2, new 8
+           WALLST  £+15.11 in all; dropped 2, new 0
+      RSI4L  £ +3.40 a year [568 -> 574; dropped 22 worth £+13.75; new 28 worth £+65.88; same trades changed by £+5.70 in 62]
+           DAX     £+5.15 in all; dropped 4, new 3
+           FTSE    £+12.98 in all; dropped 4, new 3
+           GOLD    £-0.40 in all; dropped 0, new 0
+           NQ      £+29.89 in all; dropped 13, new 4
+           US500   £+13.08 in all; dropped 0, new 17
+           WALLST  £-2.87 in all; dropped 1, new 1
+      SANTA  £ +0.05 a year [39 -> 39; dropped 0 worth £+0.00; new 0 worth £+0.00; same trades changed by £+0.89 in 3]
+           FTSE    £+0.89 in all; dropped 0, new 0
+      TOM    £ -0.02 a year [579 -> 575; dropped 12 worth £+13.90; new 8 worth £+11.03; same trades changed by £+2.49 in 58]
+           DAX     £-3.62 in all; dropped 3, new 1
+           FTSE    £-1.41 in all; dropped 4, new 1
+           GOLD    £+0.14 in all; dropped 0, new 0
+           NQ      £+8.61 in all; dropped 4, new 2
+           US500   £-5.63 in all; dropped 1, new 3
+           WALLST  £+1.53 in all; dropped 0, new 1
+      TPS    unchanged (315 trades)
+      TT     £ +0.03 a year [98 -> 99; dropped 0 worth £+0.00; new 1 worth £+0.50; same trades changed by £+0.00 in 0]
+           US500   £+0.50 in all; dropped 0, new 1
+
+=== S15N15: US 500 0.15 + US Tech 0.15   (orders 2779, stops hit 227, failures 0, day-stop job runs 18, floor 0, financing paid £327.88)
+  WHOLE LIVE DAILY BOOK: £ +92.94 a year (+23.5% of 395)  trades 2774 (163/yr) won 67%  worst year £-48.79 (2014)  years up 15/17  worst fall inside a year £-94.77  worst fall, years joined £-114.45  worst day £-35.97  peak exposure 5.01x
+  IBS book           trades  476 (28.0/yr)  £+41.87 a year  won 73%  avg £+1.49  worst trade £-20.14  worst year £ -1.77 (2012)  years up 16/17  worst fall £-39.16
+    IBS US 500       trades   99 ( 5.8/yr)  £ +2.26 a year  won 68%  avg £+0.39  worst trade £ -7.62  worst year £-10.87 (2015)  years up 14/17  worst fall £-12.36
+    IBS US Tech 100  trades  377 (22.2/yr)  £+39.60 a year  won 75%  avg £+1.78  worst trade £-20.14  worst year £ -4.44 (2012)  years up 16/17  worst fall £-37.07
+  AGAINST ORIGINAL, whole book: £+4.77 a year (t +0.9 on 17 years; better in 7, worse in 10, same in 0); 2010-18 £+10.33 a year, 2019-26 £-1.48; financing £-0.41 a year
+    by year: 10:+72 11:-10 12:-2 13:+28 14:-22 15:+24 16:-4 17:-4 18:+11 19:-5 20:+19 21:+4 22:-10 23:-2 24:-18 25:+8 26:-8
+    worst year £-27.27 -> £-48.79; worst fall inside a year £-89.58 -> £-94.77; years joined £-108.01 -> £-114.45
+    per book (ledger pounds a year, before financing): book: change [trades then -> now; dropped n £ ; new n £ ; same trades, different result £]
+      CON    £ +0.01 a year [403 -> 405; dropped 3 worth £+1.79; new 5 worth £+1.89; same trades changed by £+0.00 in 0]
+           US500   £+0.10 in all; dropped 3, new 5
+      IBS    £ +0.27 a year [530 -> 476; dropped 147 worth £+141.73; new 93 worth £+147.16; same trades changed by £-0.82 in 5]
+      RSI4   £ +0.58 a year [283 -> 285; dropped 19 worth £+30.59; new 21 worth £+36.14; same trades changed by £+4.28 in 27]
+           DAX     £+9.47 in all; dropped 2, new 2
+           FTSE    £+19.21 in all; dropped 5, new 6
+           GOLD    £+1.95 in all; dropped 0, new 0
+           NQ      £-38.76 in all; dropped 7, new 5
+           US500   £+0.94 in all; dropped 3, new 7
+           WALLST  £+17.02 in all; dropped 2, new 1
+      RSI4L  £ +2.02 a year [568 -> 580; dropped 24 worth £+14.12; new 36 worth £+36.75; same trades changed by £+11.62 in 52]
+           DAX     £+7.06 in all; dropped 3, new 5
+           FTSE    £+8.35 in all; dropped 2, new 2
+           GOLD    £+1.07 in all; dropped 0, new 0
+           NQ      £-5.92 in all; dropped 13, new 11
+           US500   £+38.74 in all; dropped 4, new 16
+           WALLST  £-15.05 in all; dropped 2, new 2
+      SANTA  £ +0.04 a year [39 -> 39; dropped 0 worth £+0.00; new 0 worth £+0.00; same trades changed by £+0.69 in 2]
+           FTSE    £+0.69 in all; dropped 0, new 0
+      TOM    £ +1.43 a year [579 -> 575; dropped 17 worth £+4.41; new 13 worth £+24.54; same trades changed by £+4.19 in 53]
+           DAX     £+6.27 in all; dropped 2, new 3
+           FTSE    £+7.37 in all; dropped 5, new 3
+           GOLD    £+0.19 in all; dropped 0, new 0
+           NQ      £+10.48 in all; dropped 6, new 3
+           US500   £-1.52 in all; dropped 4, new 3
+           WALLST  £+1.53 in all; dropped 0, new 1
+      TPS    unchanged (315 trades)
+      TT     £ +0.03 a year [98 -> 99; dropped 0 worth £+0.00; new 1 worth £+0.50; same trades changed by £+0.00 in 0]
+           US500   £+0.50 in all; dropped 0, new 1

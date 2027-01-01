@@ -1,0 +1,122 @@
+CHECKER 550 - live IBS book, US 500 entry threshold 0.20 -> 0.10 - independent check, 1 Jan 2027
+=====================================================================================================================
+VERDICT: APPROVE WITH CHANGES - US 500 to 0.15, not 0.10. US Tech 100 stays at 0.20.
+Corrected file: runs/research/checker550/ig_daily_books_amended.py (sha256 9ef5bfce1740...)
+Diff against src/ig_daily_books.py: runs/research/checker550/amended_vs_src.unified.diff (one line, the IBS_TH line 60, nothing else).
+Nothing in src/, config/ or proposal/ was touched (proposal checksums unchanged). Nothing committed, pushed or dispatched. No network, no MCP tools.
+
+WHAT IT IS WORTH, HONESTLY (today's account: 395 pounds, IG minimum lots, real config, spread and financing charged, 2010-2026)
+                                     0.20 (now)   0.15 (approved)   0.10 (proposed)
+  whole live daily book, a year        +88.11        +91.68            +91.01
+  change                                  -          +3.57 (t 1.9)     +2.90 (t 0.7)
+  years better / worse / same             -          12 / 3 / 2        10 / 7 / 0
+  change without 2010 / without 2013      -          +3.79 / +1.89     +0.96 / +1.13
+  worst year                           -27.27        -24.56            -54.32
+  worst fall inside a year             -89.58        -88.63           -107.27
+  worst 12 months                      -71.36        -69.14            -82.47
+  whole-book win rate                    67%           67%               67%
+  IBS book: trades a year, pounds      31.2, +41.60  30.0, +43.64      30.1, +44.44   (win rate 73% / 74% / 74%)
+Size of the gain at 0.15: about 1.5 to 3.5 pounds a year (0.4-0.9% of the pot). Drawdown: unchanged. It is NOT a loss reduction and it is
+only weakly verified: half of the replay gain is one episode in 2013, and the noise from trades shuffling between books is about 2-3 pounds a
+year. It is applied because it is positive at every threshold tried, in both halves, with nothing worse - not because it is a strong result.
+
+WHY 0.10 IS NOT APPROVED
+ 1. Its stated benefit does not appear in the runner. "Same money, worst fall -24% against -40%" is the US 500 trade tested alone. In the live
+    book the whole-book worst year doubles (-27 -> -54) and the worst fall grows by 18 pounds, because of point 3.
+ 2. Its gain is an accident. +34 of the +49 pounds over 17 years is 2010, where in the original run IBS hit its own 40-pound loss limit and sat
+    out the rest of the year, and in the 0.10 run it happened not to. Without 2010: +0.96 a year.
+ 3. What the change really does is not what the proposal says. US 500 IBS is a tiny book here: 6 trades a year, +1.15 pounds a year (one lot is
+    73 pounds of index against 279 for US Tech 100). Under the one-US-index rule a US 500 IBS position blocks the next US Tech 100 IBS entry.
+    Fewer US 500 entries = more US Tech 100 entries (0.10: 72 US 500 trades dropped worth +10.72 in all, 45 US Tech 100 trades gained worth
+    +55.82, including two losers of -22 and -15 in 2018). So 0.10 adds US Tech 100 risk; it does not cut risk.
+ 4. At the real dealing bar the weak 0.10-0.20 band is not weak (section A2).
+
+A. OWN REBUILD (a_rebuild.py, a_intraday.py, a_livebar.py; own code)
+ A1. Daily closing bars 2000-2026, simple rule, 2bp a round trip + 2bp a night (a_rebuild_out.txt). The proposer's picture reproduces in direction.
+     My trade counts are a little higher (I allow re-entry on the exit bar, as the runner does) and my falls are bigger (marked daily, not by trade).
+     US 500    <0.05  452 trades +48.3bp won 69% total +218%  halves +108/+110  thirds +96/+34/+89   years up 22/27  fall -32%  worst trade -8.3%
+               <0.10  641        +34.8   67%        +223%          +87/+136         +66/+56/+101           25/27       -33%              -10.7%
+               <0.15  771        +29.5   66%        +227%          +89/+138         +53/+63/+111           23/27       -44%              -10.7%
+               <0.20  872        +22.2   65%        +193%          +72/+121         +38/+70/+86            23/27       -53%              -11.6%
+               <0.25  982        +18.7   66%        +184%          +97/+87          +53/+74/+57            24/27       -45%              -11.6%
+               <0.30 1055        +15.6   66%        +165%          +98/+67          +54/+71/+40            23/27       -44%              -11.6%
+               band 0.10-0.20 alone: 429 trades +9.3bp (t 0.9), halves -2/+42; 0.10-0.15 +19.8bp; 0.15-0.20 -3.8bp (the weak cell)
+               change 0.20 -> 0.10: +1.10% of the stake a year (t 1.0), better in 13 years, worse in 14; last 5 years -4.8%
+               change 0.20 -> 0.15: +1.26% a year (t 1.5), better 13, worse 14; both halves +17
+     US Tech 100  <0.10 +321%  <0.15 +349%  <0.20 +339%; band 0.10-0.20 alone +47.5bp (t 3.5), both halves. 0.20 -> 0.10 loses (-0.68% a year);
+               0.20 -> 0.15 +0.35% a year (t 0.5). Nothing to gain.
+     Wall St   0.15 best (+208% v +170% at 0.20, t 1.8); 0.10 worse than 0.20.   Russell  0.20 best on totals; 0.10 and 0.15 both worse (-1.5 / -1.0% a year).
+     On a 73-pound lot +1.1% a year is 80p. Even taken at face value the US 500 trade alone cannot matter.
+ A2. The runner's real bar. Live reads IBS at 15:40 New York from IG's day range and deals there; the tests above read the final close.
+     A 15:40 reading under 0.10 is still under 0.10 at the close on only 52% of days; a 15:40 reading of 0.10-0.20 ends under 0.10 on 24-28%
+     and above 0.20 on about half.
+                                                  <0.10          <0.15          <0.20        band 0.10-0.20 alone   change 0.20 -> 0.10
+     US 500, SPY 1-min 2016-26, at the close    +132% f -14    +114% f -15    +81% f -26     -3.7bp (t -0.3)       +4.6% a year (t 1.7)
+     US 500, SPY, read and dealt 15:40           +74% f -20     +72% f -28    +71% f -28    +28.3bp (t 2.3)        +0.1% a year (t 0.1)
+     US 500, index CFD 2020-26, at the close    +104% f -13     +74% f -14    +74% f -13     +5.5bp                +4.2% a year (t 1.1)
+     US 500, index CFD, IG-day bar at 15:40      +57% f -21     +62% f -26    +63% f -26    +32.8bp (t 2.0)        -0.8% a year (worse in 6 of 7 years)
+     US Tech 100, IG-day bar at 15:40            +85% f -18     +86% f -23    +87% f -23    +25.6bp                -0.3% a year
+     (f = worst fall, % of the stake.) So on the bar live actually trades, 0.10 makes the same money as 0.20 with a fall about a fifth smaller
+     on the US 500 trade alone, and the "dead" band earns +28 to +33bp. The money advantage seen on closing bars is not there at 15:40.
+     0.20 -> 0.15 at 15:40: -0.1% a year (SPY), -0.2% (index CFD). Nothing either way.
+
+B. THE RUNNER'S OWN REPLAY (replay550.py = checker 549's replay with a threshold switch; b_replay_out.txt, replay_summary.json, ledger_*.csv.gz)
+ Setting: checker 529's today-equivalent - 395 pounds reset each 1 January, minimum lot scaled to today's size against the pot, wide spread,
+ policy rate + 2.5% financing, real config/live_pot.json, dealer-gamma rule as live (SqueezeMetrics, previous day). 2010-01-04 to 2026-12-31.
+ The 0.10 run drove the proposer's patched file itself. The 0.15 run was repeated with the amended file: orders, ledger, daily log identical.
+   US 500 at     whole book a year   v now    t     better/worse/same   2010-18 / 2019-26   worst year   fall in a year   IBS book a year
+   0.20 (now)        +88.11            -      -           -                    -              -27.27        -89.58          +41.60
+   0.175             +91.71          +3.61   2.0       12 / 3 / 2         +5.06 / +1.97       -24.56        -89.57          +43.84
+   0.15              +91.68          +3.57   1.9       12 / 3 / 2         +4.49 / +2.54       -24.56        -88.63          +43.64
+   0.125             +89.59          +1.48   0.5       11 / 6 / 0         +2.40 / +0.45       -24.56        -89.30          +42.15
+   0.10              +91.01          +2.90   0.7       10 / 7 / 0         +5.10 / +0.43       -54.32       -107.27          +44.44
+   0.05              +92.82          +4.71   1.1        9 / 8 / 0         +9.48 / -0.65       -27.94       -102.33          +44.64
+   US Tech 100 0.15  +89.50          +1.40   0.3        7 / 10 / 0        +8.40 / -6.48       -49.03        -89.39          +38.27   REJECT
+   both at 0.15      +92.88          +4.77   0.9        7 / 10 / 0       +10.33 / -1.48       -48.79        -94.77          +41.87   REJECT
+ US Tech 100 at 0.15: its own IBS trade loses 3.93 pounds a year (40.45 -> 36.52; IBS book 106 trades dropped worth +137, 82 gained worth +82), the whole book is worse in 10
+ years of 17 and in 2019-26, and the apparent gain is again 2010 (+64). Best combination = US 500 0.15 alone. (US 500 0.10 + US Tech 0.15 was
+ started and stopped to make time for the 0.05 / 0.125 / 0.175 runs; both of its parts fail on their own.)
+ IBS book at 0.15: 530 -> 509 trades. US 500: 102 -> 62 trades, +1.15 -> +1.03 a year. US Tech 100: 428 -> 447 trades, +40.45 -> +42.61.
+   44 US 500 trades dropped, worth +8.54 in all; 19 US Tech 100 trades gained, worth +36.64; 4 new US 500 trades +5.71.
+ Other books at 0.15 (pounds a year; trades then -> now): RSI4 +0.62 (283 -> 287), RSI4L +0.06 (568 -> 576), TOM +0.97 (579 -> 580),
+   CON -0.01 (one trade swapped), SANTA, TPS, TT unchanged. Financing +0.10. These are trades shuffling under the one-US-index rule and the
+   8% index risk cap (e.g. RSI4L: 5 US 500 trades dropped, 10 US Tech 100 gained); treat them as noise, not as gain.
+ Other books at 0.10: RSI4 +0.66, RSI4L -1.22 (20 more US Tech 100 trades, -9 in all; Wall Street -16), TOM +0.75, SANTA +0.32, TT -0.14
+   (2 trades lost), CON -0.08. Peak exposure 5.05x now, 5.05x at 0.15, 4.85x at 0.10; no floor breach in any run.
+ Limits of this replay: it deals at the daily file's close and so knows the final close; live deals at 15:40. At the 15:40 bar the dropped
+ US 500 trades are worth more (about +35p each, not +19p), which takes roughly 40p a year off the gain. That is why I say 1.5-3.5, not 3.57.
+
+C. IS IT AN ARTEFACT?
+ - As a statement about the US 500 signal ("0.10-0.20 is dead weight"): yes, mostly. The same change on 15 other indices (closing bars):
+   more money on 3 (France, Netherlands, Switzerland), less on 11, level on 1; worst fall smaller on 8, bigger on 7. On the three closest
+   markets (US Tech 100, Wall Street, Russell) it made less money AND a bigger fall on all three. US 500 is the one cell where both improve, at t 1.0.
+ - Thresholds looked at: the proposer's table is 6 thresholds x 6 markets, inside a study that also cut by trend, weekday and a euphoria skip.
+   One favourable cell out of that many is expected by chance.
+ - Shape: on closing bars US 500 is a smooth decline in bp a trade from 0.05 to 0.30, but the totals are flat from 0.06 to 0.18 (+200 to +236%),
+   so there is no money peak at 0.10; the fall steps up between 0.14 and 0.16. In the runner the gain is not smooth (+3.6, +3.6, +1.5, +2.9, +4.7):
+   positive everywhere, lumpy, driven by a handful of US Tech 100 trades. 0.175 and 0.15 are the same events (2013: +31).
+ - Sub-periods, closing bars, US 500 0.10 v 0.20: better 2000-04, 2015-19, 2020-23; worse 2010-14 (+22% v +39%); level 2005-09, 2024-26.
+ - What is NOT an artefact is the mechanism in section B: a small US 500 lot taking the single US slot from the larger, stronger
+   US Tech 100 trade. That is why a modest step is worth having and why the deep step adds risk.
+
+D. SAFETY (both the proposer's patch and the amended file)
+ - The diff is one line (line 60). IBS_TH is used in two places only: the log line (441) and the entry test (442). Both go through the
+   function, so the log will read correctly. Result by market: US 500 0.15, US Tech 100 0.20, Russell 0.10 (demo), everything else 0.20.
+ - Exits, the half-sale, the 5-day limit, the stop, the loss limit, the IBS exception sizing and the demo add do not read IBS_TH. A US 500
+   IBS position opened under 0.20 is managed and closed exactly as before. None is open now on live or demo.
+ - S3 has its own 0.25 test and is untouched. No other file reads IBS_TH.
+ - Stale text only: the ibs_close docstring (line 411) and the BOOKS comment (line 70) still say "IBS < 0.2". Harmless; tidy when convenient.
+ - Demo runs the same file, so demo and live change together and stay comparable. Two things to remember: the demo add-rule test (doc 473)
+   will collect US 500 IBS trades about 40% more slowly, and any before/after reading of the IBS ledgers must split at the change date.
+
+E. WHAT TO DO
+ Commit runs/research/checker550/ig_daily_books_amended.py as src/ig_daily_books.py. Expect about 2 pounds a year, the same drawdown, and a
+ US 500 IBS trade roughly every three months instead of every two. If DK would rather not spend a change on 2 pounds a year, leaving 0.20 is
+ also a sound choice; 0.10 and any change to US Tech 100 are not.
+ A better-aimed idea came out of this and is NOT tested here: the gain is about which US index holds the slot, not about depth. Letting a
+ US Tech 100 IBS signal take priority over an existing US 500 IBS position, or dropping US 500 from IBS, addresses that directly (0.05, which
+ is nearly that, gave +4.71 a year but a worse fall, so it needs its own check).
+
+Files: a_rebuild.py / a_rebuild_out.txt (closing bars, 16 indices), a_intraday.py / a_intraday_out.txt (SPY, QQQ 15:40), a_livebar.py /
+a_livebar_out.txt (index CFD, IG-day bar), replay550.py, run_batch.sh, b_analyse.py / b_replay_out.txt, replay_summary.json,
+ledger_ORIG / ledger_S15 / ledger_S10P .csv.gz, ig_daily_books_amended.py, amended_vs_src.unified.diff. Replay outputs over 1.5 MB deleted.
