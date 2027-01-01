@@ -1,0 +1,158 @@
+4. SELECTION AND SPLITS - buy at +15, sell at +240, before cost (all tradeable events, incl. those with no price just before the headline)
+/home/claude/qlab/runs/research/checker539/ev3.py:33: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  print(EV[["first_headline_utc", "confidence", "event", "src", "supply", "region", "kind", "US crude", "US crude_mae", "Brent"]].round(0).to_string(index=False))
+ first_headline_utc confidence                                        event       src supply  region   kind  US crude  US crude_mae  Brent
+2020-01-03 00:45:00        low                             Soleimani killed  proposer      1 mideast strike     293.0           2.0  303.0
+2020-01-07 22:50:00     medium                    Iran missiles on US bases  proposer      1 mideast strike      35.0         -37.0    NaN
+2020-06-16 07:30:00        low                     India-China Galwan clash  proposer      0   other crisis     200.0         -59.0  187.0
+2021-02-26 00:00:00        low      US strikes Iran-backed militia in Syria additions      0 mideast strike     -16.0         -68.0    NaN
+2021-05-10 15:00:00       high                                Gaza war 2021  proposer      0 mideast    war      47.0         -14.0   39.0
+2021-08-26 13:45:00     medium                        Kabul airport bombing additions      0   other terror      21.0         -57.0  -24.0
+2022-01-17 08:00:00        low             Houthi drone attack on Abu Dhabi additions      1 mideast strike     -44.0         -56.0  -45.0
+2022-02-24 02:50:00       high                       Russia invades Ukraine  proposer      1   other    war     252.0         -20.0  309.0
+2022-08-02 14:45:00       high                       Pelosi lands in Taipei additions      0   other crisis      87.0         -17.0   30.0
+2022-11-15 18:45:00     medium                      Missile lands in Poland additions      0   other crisis       NaN           NaN    NaN
+2023-09-19 09:00:00     medium     Azerbaijan offensive in Nagorno-Karabakh additions      0   other    war      91.0          -6.0   82.0
+2023-10-27 01:00:00        low               US strikes IRGC sites in Syria additions      0 mideast strike     115.0          -4.0  101.0
+2023-12-18 11:30:00     medium                Red Sea: BP suspends transits additions      1 mideast crisis     214.0         -30.0  204.0
+2024-01-11 23:30:00     medium                     US-UK strike the Houthis  proposer      1 mideast strike      51.0          -7.0    NaN
+2024-01-15 21:00:00        low                           Iran strikes Erbil additions      1 mideast strike       NaN           NaN   18.0
+2024-04-01 14:15:00     medium Israel strikes Iranian consulate in Damascus additions      0 mideast strike      29.0          -1.0   34.0
+2024-04-19 02:00:00     medium                       Israel strikes Isfahan  proposer      1 mideast strike    -155.0        -171.0 -154.0
+2024-07-31 02:45:00     medium                     Haniyeh killed in Tehran additions      1 mideast strike      79.0          -8.0   84.0
+2024-09-23 06:30:00        low               Israel mass strikes on Lebanon additions      0 mideast    war     -19.0        -100.0  -22.0
+2024-10-01 13:10:00     medium                Iran missile strike on Israel  proposer      1 mideast strike     588.0          -9.0  561.0
+2024-11-19 08:45:00        low  ATACMS into Russia and the nuclear doctrine additions      1   other crisis      36.0         -28.0   34.0
+2025-05-06 20:10:00     medium             India strikes Pakistan (Sindoor)  proposer      0   other strike     103.0         -50.0   89.0
+2025-06-13 00:00:00     medium                          Israel strikes Iran  proposer      1 mideast    war     470.0          -2.0  495.0
+2025-07-24 02:00:00        low                 Thailand-Cambodia border war additions      0   other    war       2.0         -12.0   -1.0
+2025-09-02 19:30:00        low         First US strike on a Venezuelan boat additions      1   other strike     -13.0         -25.0    NaN
+2025-09-09 12:55:00     medium         Israel strikes Hamas leaders in Doha additions      1 mideast strike     -69.0         -74.0  -70.0
+2025-12-17 00:30:00        low            US blockade of Venezuelan tankers additions      1   other crisis      26.0         -43.0    NaN
+ US crude
+   all                       +97.0 (median  +47.3, won 76%, n 25, t +2.9)
+   proposer's own events    +188.4 (median +151.4, won 90%, n 10, t +2.7)
+   checker-532 additions     +36.0 (median  +26.0, won 67%, n 15, t +1.9)
+   supply at risk = 1       +126.0 (median  +43.5, won 71%, n 14, t +2.2)
+   supply at risk = 0        +60.0 (median  +47.3, won 82%, n 11, t +3.0)
+   Middle East              +108.0 (median  +47.3, won 67%, n 15, t +2.1)
+   elsewhere                 +80.4 (median  +61.7, won 90%, n 10, t +2.9)
+   Mideast & supply         +146.3 (median  +64.9, won 70%, n 10, t +1.9)
+   Mideast, no supply        +31.4 (median  +28.7, won 60%, n  5, t +1.3)
+   elsewhere & supply        +75.2 (median  +31.2, won 75%, n  4, t +1.3)
+   elsewhere, no supply      +83.9 (median  +88.8, won 100%, n  6, t +2.9)
+   additions & supply        +32.9 (median  +26.0, won 57%, n  7, t +0.9)
+   additions, no supply      +38.8 (median  +25.1, won 75%, n  8, t +2.1)
+   proposer & supply        +219.1 (median +251.7, won 86%, n  7, t +2.2)
+   high/medium              +122.9 (median  +79.3, won 87%, n 15, t +2.5)
+   low                       +58.0 (median  +13.8, won 60%, n 10, t +1.7)
+   kind strike               +76.6 (median  +35.4, won 62%, n 13, t +1.5)
+   kind war                 +140.4 (median  +68.9, won 83%, n  6, t +1.8)
+   kind crisis/terror        +97.5 (median  +61.7, won 100%, n  6, t +2.7)
+   without top 1 +76.5; top 2 +59.4 (t +2.7); top 3 +48.8 (t +2.4); top 5 +30.3; sum of top 3 = 56% of total
+   by year: 2020: +176 (n 3) | 2021: +18 (n 3) | 2022: +98 (n 3) | 2023: +140 (n 3) | 2024: +87 (n 7) | 2025: +86 (n 6)
+   2020-22   +97.3 (median  +47.3, won 78%, n  9, t +2.4) | 2023-25   +96.8 (median  +43.5, won 75%, n 16, t +2.0)
+ Brent
+   all                      +107.3 (median  +39.0, won 71%, n 21, t +2.7)
+   proposer's own events    +228.5 (median +244.6, won 88%, n  8, t +2.7)
+   checker-532 additions     +32.8 (median  +30.0, won 62%, n 13, t +1.6)
+   supply at risk = 1       +158.0 (median  +83.7, won 73%, n 11, t +2.2)
+   supply at risk = 0        +51.6 (median  +36.7, won 70%, n 10, t +2.5)
+   Middle East              +119.1 (median  +39.0, won 69%, n 13, t +2.0)
+   elsewhere                 +88.3 (median  +58.3, won 75%, n  8, t +2.3)
+   Mideast & supply         +155.1 (median  +83.7, won 67%, n  9, t +1.8)
+   Mideast, no supply        +38.2 (median  +36.7, won 75%, n  4, t +1.5)
+   elsewhere & supply       +171.5 (median +171.5, won 100%, n  2, t +nan)
+   elsewhere, no supply      +60.5 (median  +56.2, won 67%, n  6, t +1.9)
+   additions & supply        +37.5 (median  +26.2, won 67%, n  6, t +0.9)
+   additions, no supply      +28.7 (median  +30.0, won 57%, n  7, t +1.5)
+   proposer & supply        +302.7 (median +308.6, won 80%, n  5, t +2.4)
+   high/medium              +129.1 (median  +82.3, won 77%, n 13, t +2.2)
+   low                       +71.9 (median  +26.2, won 62%, n  8, t +1.7)
+   kind strike               +92.1 (median  +59.0, won 70%, n 10, t +1.4)
+   kind war                 +150.4 (median  +60.7, won 67%, n  6, t +1.8)
+   kind crisis/terror        +86.2 (median  +34.3, won 80%, n  5, t +1.9)
+   without top 1 +84.7; top 2 +63.1 (t +2.3); top 3 +49.4 (t +2.0); top 5 +23.9; sum of top 3 = 61% of total
+   by year: 2020: +245 (n 2) | 2021: +7 (n 2) | 2022: +98 (n 3) | 2023: +129 (n 3) | 2024: +79 (n 7) | 2025: +128 (n 4)
+   2020-22  +114.0 (median  +39.0, won 71%, n  7, t +2.0) | 2023-25  +104.0 (median  +58.4, won 71%, n 14, t +2.0)
+
+5. RISK - US crude, buy +15, exit +240
+ US crude: worst adverse move inside the hold (lowest low v entry): median -25bp, 80th pct -57bp, 90th -72, worst -171bp; events dipping below entry by 50bp+ 32%, 100bp+ 8%
+   stop None: gross   +97.0 (median  +47.3, won 76%, n 25, t +2.9) | net of 2bp a side +93.0 | stopped 0% | worst -155
+   stop   50: gross   +80.1 (median  +35.4, won 64%, n 25, t +2.4) | net of 2bp a side +76.1 | stopped 32% | worst -50
+   stop  100: gross   +95.9 (median  +47.3, won 76%, n 25, t +2.9) | net of 2bp a side +91.9 | stopped 8% | worst -100
+   stop  150: gross   +97.2 (median  +47.3, won 76%, n 25, t +2.9) | net of 2bp a side +93.2 | stopped 4% | worst -150
+   entry lag (exit fixed at T+240 | fixed 225-min hold), net of 4bp:
+     +  5 min: exit T+240  +106.5 (median  +49.4, won 67%, n 24, t +2.9) ; h/m only +145.2 | fixed hold  +104.6 (median  +47.5, won 67%, n 24, t +2.8) ; h/m only +148.5
+     + 15 min: exit T+240   +93.0 (median  +43.3, won 72%, n 25, t +2.8) ; h/m only +118.9 | fixed hold   +93.0 (median  +43.3, won 72%, n 25, t +2.8) ; h/m only +118.9
+     + 30 min: exit T+240   +64.3 (median  +28.0, won 64%, n 25, t +2.7) ; h/m only +67.7 | fixed hold   +59.1 (median  +31.3, won 65%, n 26, t +2.3) ; h/m only +62.4
+     + 45 min: exit T+240   +51.3 (median  +36.8, won 72%, n 25, t +2.3) ; h/m only +45.0 | fixed hold   +45.7 (median  +26.4, won 69%, n 26, t +1.9) ; h/m only +34.2
+     + 60 min: exit T+240   +36.0 (median  +37.4, won 56%, n 25, t +1.6) ; h/m only +32.2 | fixed hold   +30.5 (median  +13.2, won 62%, n 26, t +1.2) ; h/m only +12.9
+     + 90 min: exit T+240   +10.9 (median  +27.9, won 58%, n 24, t +0.6) ; h/m only +7.4 | fixed hold    -3.5 (median   -8.4, won 44%, n 25, t -0.2) ; h/m only -27.3
+     +120 min: exit T+240    -4.9 (median  +12.7, won 52%, n 25, t -0.3) ; h/m only -10.8 | fixed hold   -21.5 (median  -16.2, won 42%, n 26, t -1.1) ; h/m only -43.5
+     +180 min: exit T+240   -13.5 (median   -3.0, won 46%, n 26, t -1.0) ; h/m only -30.8 | fixed hold   -17.5 (median   -2.8, won 44%, n 25, t -0.6) ; h/m only -65.4
+/home/claude/qlab/runs/research/checker539/ev3.py:60: RuntimeWarning: Mean of empty slice
+  lagavg = np.nanmean([[trade(name, T, lag=lag, fixed_hold=True)[0] for T in Ts] for lag in range(5, 70, 5)], axis=0)
+     hourly watch (lag uniform 5..65 min, fixed 225-min hold), net:   +57.3 (median  +26.1, won 65%, n 26, t +2.3)
+   longer holds from +15 (gross):
+     to +240 min                :   +88.2 (median  +41.9, won 73%, n 26, t +2.7) ; w/o top 2 +51.5 | from +240 min to there: 
+     to +8 h                    :   +58.5 (median  +35.8, won 69%, n 26, t +1.7) ; w/o top 2 +23.7 | from +240 min to there:   -27.9 (median  -10.9, won 41%, n 27, t -1.4)
+     to +12 h                   :   +70.0 (median  +63.9, won 65%, n 26, t +1.9) ; w/o top 2 +40.9 | from +240 min to there:   -16.2 (median   +3.5, won 52%, n 27, t -0.9)
+     to +24 h                   :   +36.1 (median  +65.5, won 62%, n 26, t +0.7) ; w/o top 2 -5.5 | from +240 min to there:   -53.4 (median  -25.5, won 44%, n 27, t -1.5)
+     to first close (20:55 UTC) :   +34.6 (median   +7.9, won 58%, n 26, t +0.8) ; w/o top 2 +1.3 | from +240 min to there:   -56.3 (median  -32.1, won 42%, n 24, t -1.7)
+     to second day's close      :   -43.1 (median  -25.0, won 50%, n 26, t -0.9) ; w/o top 2 -78.8 | from +240 min to there:  -123.4 (median  -65.4, won 37%, n 27, t -2.8)
+     to third day's close       :   -12.2 (median +144.0, won 54%, n 26, t -0.2) ; w/o top 2 -69.3 | from +240 min to there:   -89.9 (median  -43.4, won 41%, n 27, t -1.5)
+     to sixth day's close       :  +135.7 (median +103.8, won 54%, n 26, t +1.3) ; w/o top 2 +46.6 | from +240 min to there:   +54.3 (median   +0.3, won 52%, n 27, t +0.6)
+ Brent: worst adverse move inside the hold (lowest low v entry): median -21bp, 80th pct -58bp, 90th -74, worst -174bp; events dipping below entry by 50bp+ 24%, 100bp+ 5%
+   stop None: gross  +107.3 (median  +39.0, won 71%, n 21, t +2.7) | net of 2bp a side +103.3 | stopped 0% | worst -154
+   stop   50: gross  +110.4 (median  +39.0, won 71%, n 21, t +2.9) | net of 2bp a side +106.4 | stopped 24% | worst -50
+   stop  100: gross  +109.9 (median  +39.0, won 71%, n 21, t +2.9) | net of 2bp a side +105.9 | stopped 5% | worst -100
+   stop  150: gross  +107.5 (median  +39.0, won 71%, n 21, t +2.7) | net of 2bp a side +103.5 | stopped 5% | worst -150
+   entry lag (exit fixed at T+240 | fixed 225-min hold), net of 4bp:
+     +  5 min: exit T+240  +106.3 (median  +35.3, won 65%, n 20, t +2.5) ; h/m only +143.4 | fixed hold  +110.2 (median  +43.9, won 63%, n 19, t +2.4) ; h/m only +147.4
+     + 15 min: exit T+240  +103.3 (median  +35.0, won 71%, n 21, t +2.6) ; h/m only +125.1 | fixed hold  +103.3 (median  +35.0, won 71%, n 21, t +2.6) ; h/m only +125.1
+     + 30 min: exit T+240   +71.9 (median  +33.0, won 73%, n 22, t +2.6) ; h/m only +74.3 | fixed hold   +72.9 (median  +46.6, won 73%, n 22, t +2.4) ; h/m only +80.0
+     + 45 min: exit T+240   +64.0 (median  +47.2, won 68%, n 22, t +2.5) ; h/m only +60.5 | fixed hold   +54.4 (median  +43.4, won 65%, n 23, t +2.0) ; h/m only +49.1
+     + 60 min: exit T+240   +47.8 (median  +36.3, won 61%, n 23, t +2.2) ; h/m only +54.5 | fixed hold   +41.5 (median  +27.3, won 58%, n 24, t +1.6) ; h/m only +37.6
+     + 90 min: exit T+240   +26.3 (median  +26.8, won 68%, n 22, t +1.7) ; h/m only +32.2 | fixed hold    +7.7 (median   +1.0, won 52%, n 23, t +0.5) ; h/m only -8.1
+     +120 min: exit T+240    +7.6 (median  +16.4, won 55%, n 22, t +0.5) ; h/m only +8.8 | fixed hold   -12.6 (median  -23.8, won 41%, n 22, t -0.7) ; h/m only -29.8
+     +180 min: exit T+240   -12.1 (median   +0.6, won 52%, n 23, t -0.9) ; h/m only -29.3 | fixed hold   -16.6 (median   +2.4, won 50%, n 22, t -0.6) ; h/m only -60.3
+     hourly watch (lag uniform 5..65 min, fixed 225-min hold), net:   +62.9 (median  +37.6, won 71%, n 24, t +2.3)
+   longer holds from +15 (gross):
+     to +240 min                :   +92.2 (median  +34.4, won 65%, n 23, t +2.5) ; w/o top 2 +50.8 | from +240 min to there: 
+     to +8 h                    :   +69.6 (median  +42.3, won 70%, n 23, t +1.8) ; w/o top 2 +28.6 | from +240 min to there:   -23.4 (median  -13.3, won 41%, n 27, t -1.3)
+     to +12 h                   :   +77.9 (median  +56.2, won 65%, n 23, t +2.0) ; w/o top 2 +44.5 | from +240 min to there:    -9.8 (median   -4.0, won 48%, n 27, t -0.6)
+     to +24 h                   :   +57.1 (median  +72.4, won 61%, n 23, t +1.2) ; w/o top 2 +15.5 | from +240 min to there:   -53.1 (median  -16.1, won 44%, n 27, t -1.5)
+     to first close (20:55 UTC) :   +65.5 (median  +40.0, won 57%, n 23, t +1.7) ; w/o top 2 +32.8 | from +240 min to there:   -46.2 (median  -42.8, won 46%, n 24, t -1.6)
+     to second day's close      :   +12.7 (median  +35.0, won 57%, n 23, t +0.3) ; w/o top 2 -24.3 | from +240 min to there:  -104.2 (median  -50.7, won 37%, n 27, t -2.4)
+     to third day's close       :   +54.2 (median +118.6, won 57%, n 23, t +0.7) ; w/o top 2 -17.8 | from +240 min to there:   -74.0 (median  -15.5, won 48%, n 27, t -1.3)
+     to sixth day's close       :  +145.3 (median +100.6, won 55%, n 22, t +1.4) ; w/o top 2 +54.9 | from +240 min to there:   +54.1 (median +135.6, won 54%, n 26, t +0.7)
+
+MY OWN MISSING EVENTS (times from memory, written before pricing; I knew roughly how several of these days ended)
+/home/claude/qlab/runs/research/checker539/ev3.py:84: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  print(ME.drop(columns=["note"]).round(0).to_string(index=False))
+ first_headline_utc confidence                                              event  supply  region  US cr_15_240  US cr_60_240  US cr_60_285  Brent_15_240  Brent_60_240  Brent_60_285  crude_m15  crude_m240    mae
+2022-02-11 18:30:00        low       US warns Russian invasion could come any day       1   other           NaN           NaN           NaN           NaN           NaN           NaN      231.0         NaN    NaN
+2022-02-21 19:00:00        low               Putin recognises Donetsk and Luhansk       1   other           1.0           NaN           NaN           NaN           NaN           NaN       -8.0        -7.0  -19.0
+2022-03-03 23:40:00        low                 Zaporizhzhia nuclear plant on fire       1   other          48.0        -198.0        -194.0           NaN           NaN           NaN        1.0        49.0  -13.0
+2022-09-21 06:10:00     medium     Putin partial mobilisation and nuclear warning       1   other         121.0         -53.0          -7.0         111.0         -45.0          -2.0       57.0       179.0   -1.0
+2022-10-10 05:30:00        low                Russia mass missile strikes on Kyiv       1   other           2.0         -26.0          -8.0          -1.0         -32.0         -17.0       10.0        12.0  -26.0
+2023-10-17 17:00:00        low                        Gaza al-Ahli hospital blast       0 mideast           NaN           NaN           NaN         154.0         147.0           NaN        2.0       115.0    NaN
+2024-01-02 16:00:00        low                            Arouri killed in Beirut       0 mideast         -77.0         -57.0         -67.0         -70.0         -48.0         -58.0      -71.0      -148.0 -137.0
+2024-01-03 12:15:00        low                            Kerman bombings in Iran       1 mideast         297.0         224.0         215.0         256.0         189.0         178.0       -4.0       293.0   -4.0
+2024-04-12 15:00:00        low             Reports Iran attack on Israel imminent       1 mideast        -200.0        -100.0         -90.0        -170.0         -84.0         -78.0      -10.0      -210.0 -210.0
+2024-07-30 16:45:00     medium                      Israel strikes Beirut (Shukr)       0 mideast          -2.0          37.0           NaN           1.0          31.0           NaN       25.0        24.0  -88.0
+2024-09-17 12:45:00     medium                         Hezbollah pager explosions       0 mideast         238.0         141.0          96.0         206.0         127.0          93.0       41.0       280.0  -24.0
+2024-09-27 15:30:00     medium            Israel strikes Hezbollah HQ (Nasrallah)       0 mideast          46.0          53.0          79.0          39.0          52.0          72.0       40.0        86.0  -73.0
+2024-10-03 15:30:00        low Biden: discussing Israeli strike on Iran oil sites       1 mideast         136.0          71.0          70.0         149.0          84.0          76.0      -10.0       125.0   -8.0
+2024-11-21 08:00:00        low            Russia fires Oreshnik missile at Dnipro       1   other         109.0          84.0          93.0         102.0          79.0          88.0       10.0       120.0   -6.0
+2025-06-11 18:30:00        low                US pulls staff from Baghdad embassy       1 mideast          88.0          85.0         107.0           NaN           NaN           NaN      -27.0        61.0  -45.0
+2025-06-17 16:20:00        low         Trump demands Iran unconditional surrender       1 mideast         166.0          82.0         159.0         174.0          91.0         159.0      -44.0       121.0   -9.0
+2025-06-23 16:40:00     medium            Iran fires missiles at US base in Qatar       1 mideast        -672.0        -299.0           NaN        -660.0        -304.0           NaN     -139.0      -802.0 -720.0
+ US cr_15_240:   +20.0 (median  +47.6, won 73%, n 15, t +0.3) | supply=1    +8.7 (median  +88.2, won 82%, n 11, t +0.1) | mideast    +1.9 (median  +66.9, won 60%, n 10, t +0.0) | medium   -53.8 (median  +45.6, won 60%, n  5, t -0.3)
+ US cr_60_240:    +3.1 (median  +44.9, won 57%, n 14, t +0.1) | supply=1   -13.1 (median  +22.4, won 50%, n 10, t -0.3) | mideast   +23.7 (median  +61.9, won 70%, n 10, t +0.5) | medium   -24.2 (median  +36.9, won 60%, n  5, t -0.3)
+ Brent_15_240:   +22.4 (median +102.1, won 69%, n 13, t +0.3) | supply=1    -4.9 (median +106.6, won 62%, n  8, t -0.0) | mideast    +7.9 (median  +94.0, won 70%, n 10, t +0.1) | medium   -60.6 (median  +39.2, won 80%, n  5, t -0.4)
+ Brent_60_240:   +22.2 (median  +51.9, won 62%, n 13, t +0.6) | supply=1    -2.7 (median  +23.5, won 50%, n  8, t -0.1) | mideast   +28.6 (median  +68.1, won 70%, n 10, t +0.6) | medium   -27.8 (median  +31.2, won 60%, n  5, t -0.4)
+ proposer's 27 + my 17, US crude +15->240:   +68.1 (median  +47.5, won 75%, n 40, t +2.2); w/o top 2 +43.8; w/o top 3 +37.0
+ supply-at-risk only, both lists:   +74.4 (median  +50.5, won 76%, n 25, t +1.6); w/o top 2 +34.8
+ Middle East & supply, both lists:   +79.9 (median  +83.8, won 69%, n 16, t +1.1); w/o top 2 +15.6

@@ -1,0 +1,164 @@
+CHECKER 539 - geopolitical headlines, the first hours (independent check, 1 Jan 2027)
+Own code: lib.py, ev1.py - ev4.py, alarm.py. Outputs: out_ev2.txt - out_ev5.txt, out_alarm.txt, events_split.csv, hindsight_peaks.csv, alarm_grid.csv.
+My own list of 17 missing events (times from memory, written before pricing): my_missing_events.csv, results in my_missing_events_result.csv.
+(The price cache was deleted to keep the folder small; any script rebuilds it in about a minute. ev1.py prints to screen only.)
+All figures in bp (100bp = 1%). "Net" = after 2bp a side.
+
+HEADLINE
+- The arithmetic is right: every number in F1-F5 reproduces, the alarm file to the last alarm (32,047 alarms, identical averages).
+- The oil trade is NOT chance or an intraday pattern: +97bp against a placebo of +2bp (none of 2,000 random sets reached it).
+- But it is mostly the proposer's own event choice. Buy US crude at +15 min, sell at +240 min:
+     proposer's own 10 events      +188 (median +151, 90% won)
+     checker-532's 17 additions     +36 gross, +22 net (median +20, 56% won, t 1.1); without its best two: about zero
+     my 17 missing events           +18 net (median +44, 59% won, t 0.3) - includes one -676 (Iran fires at the US base in Qatar, 23 Jun 2025)
+     all events the proposer did not choose (33)   +20 net (t 0.7); with a 1% stop +36 net (t 2.0)
+- Honest size: about +20 to +40bp a trade net if entered within 15-30 minutes, +15 to +25bp at 60 minutes, nothing at 90 minutes. Not +100.
+- The hourly news watch is too slow for most of it. Entry at +60: +36 net on the 27 (t 1.6), +17 on events the proposer did not choose (t 0.9). Entry at +90: zero or negative on every list.
+- A stop is essential: without one a single event (23 Jun 2025, -676bp in under 4 hours) wipes out about 30 average trades at the honest size.
+
+1. REPRODUCTION
+ F1 exact: US crude +15m +17.1, +60m +57.4, +240m +118.2 (n 25 / 24); high-medium +30.7 / +89.7 / +163.4; Brent +11.6 / +37.5 / +90.3; +5m median -1.6.
+   Only difference: the proposer's "share up" divides by all rows including ones with no price, so 72% at +240 is really 75% (18 of 24), 80% is 86% (12 of 14).
+ F2 exact: US crude +15->+240 +99.5 (median +48.9, 75% won, n 24, t 2.9); without the best +78.3. +60->+240 +52.2 (median +45.4, 67%). Brent +76.7 and +40.4.
+   The proposer drops events with no price in the 30 minutes BEFORE the headline even where the trade itself was possible. Put back: US crude n 25, +97.0
+   (adds Iran missiles Jan 2020, +35); Brent n 21, +107.3 (median +39.0).
+ F3 exact: gold +60m +13.0 (high-medium +17.8), +240m +7.9. Gold bought at +15 and sold at +240: +4.8 (t 0.5); from +60: -6.2. Shares and currencies as stated.
+ F4 exact: every line of the table matches (e.g. gold K6 -3.3, t -4.1; US crude K8 +1.7 / -3.6).
+ F5: follows from the identical alarm file. Without its two big events the 17 alarm trades average -1bp at 60 minutes, not +48.
+
+2. THE HEADLINE TIMES
+ Shifting every time (US crude, buy at +15, sell at +240, before cost; all / high-medium):
+   -60 min +150 / +210 | -30 min +120 / +184 | as stated +100 / +129 | +30 min +50 / +38 | +60 min +18 / -5 | +120 min -18 / -51
+   Brent: -60 +106 | -30 +91 | as stated +77 | +30 +58 | +60 +30 | +120 -11.
+   So the result does not depend on the times being exactly right, but it decays fast: half is gone 30 minutes later, all of it 60-90 minutes later.
+   Earlier times give MORE, which says several stated times are late rather than early.
+ Hindsight (clearly labelled as such): start of the largest 15-minute oil move within 3 hours either side of the stated time.
+   Median distance from the stated time 46 minutes (high-medium 34, low 58). Within 30 minutes: 26% of all, 44% of high-medium, none of the low.
+   So "high/medium = within about 30 minutes" is true for fewer than half.
+   Oil had already risen in the hour BEFORE the stated time by +44bp on average on high-medium events (median +21); low-confidence +3.
+ Stated time clearly AFTER the move began (understates the move, and the trade entered late):
+   Israel strikes Isfahan 19 Apr 2024: stated 02:00, oil jump began 00:57; oil +264bp in the hour before the stated time. About 60 minutes late.
+      This is the list's worst trade (-155): it bought the top. That is also exactly what a slow news watch would do.
+   Missile lands in Poland 15 Nov 2022: stated 18:45, jump at 18:29; +177bp before. About 16 minutes late.
+   Israel strikes Iran 13 Jun 2025: stated 00:00, jump at 23:58 the evening before; +92bp in the 15 minutes before. About 5-10 minutes late.
+   US blockade of Venezuelan tankers 17 Dec 2025: +121bp in the hour before, biggest move 36 minutes before. (After my own knowledge; judged from prices only.)
+   Red Sea / BP 18 Dec 2023: +158bp in the hour before - but that day was a run of shipping statements, not one headline.
+   Kabul airport 26 Aug 2021: blast about 13:20-13:30 UTC, stated 13:45. About 20 minutes late.
+ Stated time BEFORE anything happened:
+   Soleimani 3 Jan 2020: nothing for an hour (+2bp at +15), the move came at +85 minutes (about 02:10, around the Pentagon confirmation). The +293 "trade"
+      was in effect entered 70 minutes before the market knew.
+   Russia invades Ukraine: started on time, the biggest leg came at +84 minutes.
+ No oil reaction at all (largest 15-minute move under 8 times the usual; random 6-hour windows give 6.4 times at the median, 8.7 at the 75th percentile):
+   12 of 27 - Galwan, US strikes Syria 2021, Abu Dhabi, US strikes IRGC 2023, US-UK strike the Houthis, Erbil, Haniyeh, Lebanon, ATACMS, Sindoor, Thailand-Cambodia,
+   Venezuelan boat. Those 11 tradeable ones still "made" +45 (median +36): that is other news and drift, not the headline
+   (Galwan +200 was a general risk-on morning; Sindoor +103 coincided with the US-China trade-talks announcement that evening).
+   The 14 where oil visibly reacted: +138 (median +67, 86% won).
+ Should not be on a list meant for oil: Galwan, Thailand-Cambodia, Kabul airport, Azerbaijan, Sindoor (no oil link); Pelosi (announced days ahead; landing was not news);
+   Lebanon 23 Sep 2024 (no single headline); US-UK Houthi strikes (leaked for hours before).
+ Confounded: Damascus consulate 1 Apr 2024 14:15 - US factory survey at 14:00 moved gold and shares; the alarm "26 minutes before" is that release.
+ Missing, broke in market hours (my list, from memory, low confidence on most times): US warns of Russian invasion Fri 11 Feb 2022 (prices confirm a jump at 18:32 UTC);
+   Putin recognises Donetsk/Luhansk 21 Feb 2022; Zaporizhzhia fire 3-4 Mar 2022; mobilisation 21 Sep 2022; Kyiv strikes 10 Oct 2022; Gaza hospital 17 Oct 2023;
+   Arouri 2 Jan 2024; Kerman 3 Jan 2024; "Iran attack imminent" Fri 12 Apr 2024; Beirut strike 30 Jul 2024; pagers 17 Sep 2024; Nasrallah 27 Sep 2024;
+   Biden on Iran's oil sites 3 Oct 2024; Oreshnik 21 Nov 2024; Baghdad embassy 11 Jun 2025; Trump "unconditional surrender" 17 Jun 2025;
+   Iran fires at Al Udeid 23 Jun 2025. I knew roughly how several of these days ended (both ways), so this list is not blind either.
+   I cannot check times for late 2025 from my own knowledge.
+
+3. PLACEBO (US crude, n 25; 2,000 random sets)
+ Same year, same weekday, same clock time: placebo mean +1.8 (sd 22; 99th percentile +52). Actual +97: beaten by 0 of 2,000. Median +47: 0 of 2,000. Win share 76%: 0.9%.
+ Within 45 days either side, same clock time: placebo +5.0 (99th +48). 0 of 2,000.
+ From +60: actual +40 (this n 25 basis); beaten by 1.9% / 1.4%.  Brent +15->+240 +107: 0 of 2,000.
+ So it is not "oil rose in those years" and not a time-of-day pattern.
+ The days before, same clock time: day -1 -3bp (40% up); day -2 +49 (median +20, 67% up); day -3 +18 (70% up); day -5 -4.
+   Day -2 and -3 are not flat: events arrive in already-tense, rising oil markets (two days before Israel-Iran was the Baghdad embassy evacuation).
+   Some of the "event" gain is that background, though far from all.
+
+4. SELECTION AND SPLITS (US crude, +15 -> +240, before cost; Brent in brackets)
+ proposer's own 10  +188 (median +151, 90% won, t 2.7)  [+229, n 8]
+ 532 additions 15   +36 (median +26, 67% won, t 1.9)   [+33, n 13]     (16 with exits at the close allowed: +22 net, 56% won, t 1.1)
+ supply at risk 14  +126 (median +44, 71%, t 2.2)      [+158]     | no supply 11  +60 (median +47, 82%, t 3.0)  [+52]
+ Middle East 15     +108 (median +47, 67%)             [+119]     | elsewhere 10  +80 (median +62, 90%)         [+88]
+ Middle East & supply 10  +146 (median +65, 70%, t 1.9) | additions & supply 7  +33 (57% won, t 0.9) | additions, no supply 8  +39 (t 2.1)
+ The supply flag does not separate winners from losers on events the proposer did not choose. The proposer's "supply" events are simply the famous ones.
+ What carries the mean: Iran missile warning 1 Oct 2024 +588, Israel-Iran 13 Jun 2025 +470, Soleimani +293 = 56% of the total.
+   Without top 1 +77; top 2 +59 (t 2.7); top 3 +49 (t 2.4); top 5 +30. Brent: +85 / +63 / +49 / +24.
+ By year: 2020 +176 (3), 2021 +18 (3), 2022 +98 (3), 2023 +140 (3), 2024 +87 (7), 2025 +86 (6). 2020-22 +97, 2023-25 +97. No bad year, but 3 events a year.
+ Adding my 17: all 43 tradeable +58 net (median +43, 65% won, t 2.0); without top 2 +35. Supply-at-risk 26: +66 net (t 1.5). Middle East & supply 16: +76 (t 1.0); without top 2 +12.
+
+5. RISK AND TIMING (US crude)
+ Worst dip below entry inside the hold, the 27: median -25bp, 80th percentile -57, 90th -72, worst -171 (Isfahan). A third dip 50bp or more.
+   On my added events: -720 (23 Jun 2025), -210 (12 Apr 2024), -137 (Arouri).
+ Stops on the 27: none +93 net | -0.5% +76 (stopped 32%, cuts winners) | -1% +92 (stopped 8%) | -1.5% +93.
+   On all 43: none +58 net (worst -676) | -1% stop +72 (t 3.2, worst -104). The -1% stop costs nothing on the 27 and removes the disaster.
+   (Stops assume a fill at the level or the next minute's open; on 23 Jun 2025 real slippage would be worse.)
+ Cost of 2bp a side: -4bp, immaterial.
+ Entry delay, net, 225-minute hold, no stop (27 | events not chosen by the proposer, 33):
+   +15  +84 (t 2.6) | +20 (t 0.7)
+   +30  +59 (t 2.3) | +17 (t 0.7)
+   +45  +46 (t 1.9)
+   +60  +31 (t 1.2) | +17 (t 0.9)
+   +90   -4         |  +0
+   +120 -22
+   Hourly watch (delay spread evenly 5-65 minutes), 1% stop: the 27 +59 (t 2.6, median +26); not chosen by the proposer +29 (median +13, t 2.0); all 43 +52.
+   15-minute watch: +76 / +35 / +66.
+ Holding longer (the 27, from +15, gross): +240 min +88 | +8h +59 | +12h +70 | +24h +36 | first close +35 | second day's close -43 | third -12.
+   From the 4-hour mark to the second day's close: -123 (37% up, t -2.8). It gives it back - on the proposer's events.
+   On the proposer's own 10: -234 (10% up). On the 532 additions: -47 (56% up, t -0.9). On my 17: +20. Not chosen by the proposer (31): -15 (t -0.3).
+   So "sell at 4 hours" is right, but "then short it" is the same selection effect checker 532 found in the daily data. Not a lead.
+
+6. THE PRICE ALARM (F4)
+ Code: no error that hides an edge. Checked -
+   the scale (average 5-minute change over the previous 7,200 bars, shifted 5 bars so the jump itself is excluded): correct;
+   the stop (pre-move price, tested on minute closes, filled at the close beyond it): correct and slightly conservative;
+   entry one minute later: costs 0 to 1.7bp against entering at the alarm minute (gold K8 gross 60 min -1.7 at the alarm, -0.3 a minute later): not material;
+   costs: taken twice, correct.
+ Small flaws, none changes the answer:
+   the 4-hour spacing clock restarts on alarms that are then discarded (gap or price already back through the stop);
+   the scale is one number for the whole day, so Asian-hours alarms need a much bigger relative jump and are under-represented;
+   "unscheduled" still contains the 09:30 New York open, ECB, PMIs, oil inventory reports on other days, Asian data. Widening the excluded times changes nothing
+   (US crude K8 follow gross 60 min +2.1, t 0.3; Brent +6.1, t 1.2; gold -1.9);
+   the "fade = same numbers with the sign turned" shortcut is wrong for the stop version (a fade would have a target, not a stop); I ran the fade properly.
+ Full grid: 8 markets x K 6/8/10 x (all, up-jumps, down-jumps, Asia, Europe, US hours) x 15/60/240/480 minutes x follow / fade / follow-with-stop = 1,390 cells.
+   Positive in both halves with t of 2 or more: 12 (under 1%; fewer than chance would give). 244 cells have t of -2 or worse: costs.
+   The 12: dollar-yen follow in European hours K6 240 min +3.3bp (t 2.5); dollar-franc fade of down-jumps +1.4 to +2.3bp (t 2.2-2.7); US Tech fades at 8 hours +6 to +18bp (t 2.1);
+   US crude fade of Asian-hours jumps at 8 hours K10 +142bp (n 64, t 2.9; but 2020 alone +388, 2021 and 2025 negative); gold below.
+ By time of day, unscheduled, follow, net, 240 min (K6 / K8):
+   Gold:     Asia -7.7 (t -3.3) / -12.5 (t -2.4) | Europe +1.1 / +5.5 | US -3.3 / -2.8
+   US crude: Asia -15.1 / -31.1 | Europe +3.6 / +19.6 (t 1.2) | US -3.2 / +3.2
+   Brent:    Asia +10.6 / +26.4 (halves +87 / -22) | Europe +5.0 / +17.3 (t 1.1) | US -4.3 / -0.9
+   Nothing passes. The only consistent thing: gold jumps in Asian hours REVERSE. Fading them for 4 hours, net: K6 +3.7 (n 447, t 1.8), K8 +8.5 (n 199, t 1.6),
+   K10 +20.9 (n 88, 13 a year, t 2.8, both halves +23 / +20, 59% won, without the best three +14). Mostly it is buying dips (down-jumps +24, up-jumps +15 at K10)
+   in a market that tripled. A near-miss-list item, not a lead.
+ "Looks geopolitical" alarm (US crude up-jump with gold up 5bp+ and US 500 down 5bp+ in the same 5 minutes): 44 in 7 years, follow 240 min +6 net (t 0.2, median -6, 48% won).
+   It catches Israel-Iran (+662) and the Gulf war, and equally Poland (-122) and six other losers. No.
+ F4 stands: a price jump alone is not tradeable.
+
+7. VERDICTS
+ F1  CONFIRMED as arithmetic, WEAKER in meaning. Oil does drift up for hours (real against placebo). "Oil has not moved in the first 5 minutes" is partly the
+     timing error: times are a median 46 minutes from the real move and in at least 5 cases late.
+ F2  WEAKER. +100bp is the proposer's own events (+188). On events he did not choose: +20 net (t 0.7), +36 with a 1% stop (t 2.0). Honest size +20 to +40bp.
+     From +60 minutes: +15 to +25bp, not +53.
+ F3  CONFIRMED. Gold +13 to +18 by 60 minutes and gone by 240; shares and currencies nothing.
+ F4  CONFIRMED. Nothing hidden by the code.
+ F5  CONFIRMED as arithmetic. The +48bp is two events; the other 15 average -1bp. The alarm fired on 17 of 27, and 6 of those were in the wrong direction.
+
+ IS IT WORTH A PAPER LEDGER? Yes, as a paper ledger only, and expecting about +25bp a trade, not +100. It costs nothing, and the only thing that settles this is
+ events logged with real timestamps by the watch itself. History cannot settle it: the times are from memory and the list was picked knowing the days.
+ The rule I would write:
+   Qualifies: a NEW, unscheduled act of force or a closure that puts Gulf, Red Sea or Russian oil supply or shipping at risk, first reported while oil is trading.
+     Not: announced or leaked events, follow-up strikes in a campaign already running, diplomacy, rhetoric, events with no oil link (India, Taiwan, Thailand, Afghanistan).
+     Not: a RESPONSE that everyone was waiting for (Isfahan, Al Udeid): those two are the -155 and the -676.
+   Confirmation by price: US crude above its pre-headline price at entry. No entry if it is already up more than 3%.
+   Entry: only if the watch sees it within 45 minutes of the first headline (log the first-headline time and the detection time separately). Later than that: log it, do not trade it.
+   Instrument: US crude (Brent gives the same result; no reason to run both).
+   Exit: 4 hours after entry, or the session close if sooner. Never carried overnight into the next day.
+   Stop: 1% below entry.
+   Ledger both ways: the rule at the real detection time, and a shadow entry at first headline +15, so the cost of the watch's delay is measured.
+ Trades a year: the 27 give 4.5 a year; with my 17 about 7; qualifying under the rule above about 3 to 4, of which an hourly watch catches perhaps 2 to 3 in time.
+   At +25bp that is under 1% a year on the stake. It becomes worth real money only if the watch runs every 15 minutes or faster AND the ledger shows the size holds.
+ What should make us distrust it:
+   - three events are 56% of the profit; the proposer's own 10 make +188, everyone else's +20;
+   - the best-looking entries were not real: Soleimani was "bought" 70 minutes before the market reacted; the worst (Isfahan) is what late detection really looks like;
+   - 12 of 27 events show no oil reaction, yet "made" +45: drift and other news;
+   - the edge is gone 60-90 minutes after the headline and the watch runs hourly;
+   - one missing event (23 Jun 2025) loses 6.8% in 4 hours without a stop;
+   - every list here, mine included, was written by someone who remembers what oil did.
