@@ -14,7 +14,7 @@ for t in sys.argv[1:]:
         if str(m.get("expiry")) in ("DFB", "-"):
             try:
                 d = ig.fetch_market_by_epic(m["epic"]); i = d["instrument"]; q = d.get("dealingRules", {})
-                r.update(lotSize=i.get("lotSize"), valueOfOnePip=i.get("valueOfOnePip"), onePipMeans=i.get("onePipMeans"), unit=i.get("unit"), scalingFactor=(d.get("snapshot") or {}).get("scalingFactor"), snap_bid=(d.get("snapshot") or {}).get("bid"), snap_offer=(d.get("snapshot") or {}).get("offer"), minDealSize=q.get("minDealSize"), minNormalStop=q.get("minNormalStopOrLimitDistance"), marginFactor=i.get("marginFactor"), marginUnit=i.get("marginFactorUnit"), currencies=[c.get("code") for c in i.get("currencies", [])], openingHours=i.get("openingHours"), lotSize=i.get("lotSize"), onePip=i.get("valueOfOnePip"))
+                r.update(valueOfOnePip=i.get("valueOfOnePip"), onePipMeans=i.get("onePipMeans"), unit=i.get("unit"), scalingFactor=(d.get("snapshot") or {}).get("scalingFactor"), snap_bid=(d.get("snapshot") or {}).get("bid"), snap_offer=(d.get("snapshot") or {}).get("offer"), minDealSize=q.get("minDealSize"), minNormalStop=q.get("minNormalStopOrLimitDistance"), marginFactor=i.get("marginFactor"), marginUnit=i.get("marginFactorUnit"), currencies=[c.get("code") for c in i.get("currencies", [])], openingHours=i.get("openingHours"), lotSize=i.get("lotSize"), onePip=i.get("valueOfOnePip"))
             except Exception as e: r["detail_error"] = str(e)[:100]
             time.sleep(1.5)
         rows.append(r)
