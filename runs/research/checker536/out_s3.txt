@@ -1,0 +1,28 @@
+QQQ replica of proposer WF-C (start session 126, min 40 trades): n 2226 +1.78bp t +1.09 years up 8/11
+QQQ replica of proposer WF-A (per weekday): n 2239 +0.74bp t +0.50; in-window +25.2bp pf 2.81 -> next pf 1.03
+   QQQ ORB TOT    w126: the 10 possible refit days (same out-of-sample days from session 262): mean +1.39bp, lowest -0.00, highest +2.14; both halves positive in 2/10
+   QQQ ORB TOTw   w126: the 10 possible refit days (same out-of-sample days from session 262): mean +0.89bp, lowest +0.12, highest +1.63; both halves positive in 3/10
+   QQQ ORB TOT    w252: the 10 possible refit days (same out-of-sample days from session 262): mean +2.10bp, lowest +0.64, highest +3.20; both halves positive in 8/10
+   QQQ ORB SWITCH w252: the 10 possible refit days (same out-of-sample days from session 262): mean +2.66bp, lowest +1.35, highest +3.44; both halves positive in 7/10
+   QQQ ORB PLAT   w252: the 10 possible refit days (same out-of-sample days from session 262): mean +0.49bp, lowest -0.48, highest +1.76; both halves positive in 5/10
+   QQQ ORB GRIDSW w126: the 10 possible refit days (same out-of-sample days from session 262): mean +2.54bp, lowest +1.67, highest +3.44; both halves positive in 1/10
+   QQQ ORB TOT w252 chosen cell type: long-only 34% of trades (+1.91bp), short-only 6% (+3.01bp), first-break 61% (+2.67bp)
+      by trade direction: long n 1429 +3.73bp | short n 771 +0.03bp; range 15/30/60m share 55%/26%/19%
+      drift: buy 10:00 sell the close every day +1.20bp before cost (t +0.58)
+      all long-only cells, fixed: mean +1.01bp a trade
+      all short-only cells, fixed: mean -1.04bp a trade
+      all first-break cells, fixed: mean -0.08bp a trade
+SPY replica of proposer WF-C (start session 126, min 40 trades): n 2221 -1.34bp t -1.17 years up 3/11
+SPY replica of proposer WF-A (per weekday): n 2254 -2.30bp t -1.98; in-window +18.1bp pf 2.66 -> next pf 0.88
+   SPY ORB TOT    w126: the 10 possible refit days (same out-of-sample days from session 262): mean -1.31bp, lowest -1.87, highest -0.59; both halves positive in 0/10
+   SPY ORB TOTw   w126: the 10 possible refit days (same out-of-sample days from session 262): mean -2.35bp, lowest -3.11, highest -1.84; both halves positive in 0/10
+   SPY ORB TOT    w252: the 10 possible refit days (same out-of-sample days from session 262): mean +0.42bp, lowest -0.27, highest +0.89; both halves positive in 2/10
+   SPY ORB SWITCH w252: the 10 possible refit days (same out-of-sample days from session 262): mean +0.66bp, lowest -0.31, highest +1.47; both halves positive in 2/10
+   SPY ORB PLAT   w252: the 10 possible refit days (same out-of-sample days from session 262): mean +0.08bp, lowest -0.92, highest +0.94; both halves positive in 2/10
+   SPY ORB GRIDSW w126: the 10 possible refit days (same out-of-sample days from session 262): mean +0.99bp, lowest +0.55, highest +1.49; both halves positive in 2/10
+   SPY ORB TOT w252 chosen cell type: long-only 41% of trades (+3.05bp), short-only 4% (-2.70bp), first-break 55% (-0.62bp)
+      by trade direction: long n 1530 +1.27bp | short n 644 -0.25bp; range 15/30/60m share 42%/28%/30%
+      drift: buy 10:00 sell the close every day +0.43bp before cost (t +0.26)
+      all long-only cells, fixed: mean -0.05bp a trade
+      all short-only cells, fixed: mean -1.46bp a trade
+      all first-break cells, fixed: mean -0.81bp a trade

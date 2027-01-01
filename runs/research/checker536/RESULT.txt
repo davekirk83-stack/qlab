@@ -1,0 +1,129 @@
+CHECKER 536 - edgeful's method as a rolling refit (doc 536). Independent code (s1_cells.py, wf.py, s2_run.py, s3_check.py, s4_extend.py); proposer scripts read, not imported,
+except once to compare cell values. All figures are bp of price per trade AFTER cost of 0.87bp a side (the proposer's) unless marked. Out-of-sample = sessions never in the fitting window.
+Raw output: out_s2_c087.txt (every variant), out_s2_c040.txt (same at 0.40bp a side), out_s3.txt, out_s4.txt, out_s4b.txt, trades_QQQ_*.csv.
+
+HEADLINE
+ - The proposer's numbers are right. Nothing in them is look-ahead. The +1.85bp line is luck-of-the-refit-day sized: it runs from 0.0 to +2.1 depending on which day you refit.
+ - 78 selection variants per market, all reported. On QQQ the best t is +1.6. 10 of 78 are positive in both halves; about 19 would be by chance. No variant is proven.
+ - Three lines made money after cost and go to PAPER, none to demo: (1) opening-range refit on a 252-session window with a regime switch, (2) the same without the switch,
+   (3) the engulfing-candle refit. The return-to-range ("retest") entry lost money under every rule on both markets: close it.
+ - The opening-range refit is noise momentum again: it makes +16bp on days the noise-momentum proxy trades the same way and loses 2-3bp on the 60% of days it does not.
+ - At a cheaper cost (0.40bp a side) two opening-range lines reach t 2.2-2.4. What the real cost is decides this; the live fill record should settle it, not a backtest.
+
+PART 1 - CHECK OF THE PROPOSER
+ Reproduction. My own simulator gives the proposer's 378 cell values to 9 decimal places on 670 sessions compared. Re-run of his walk on my cells:
+   QQQ one setting for all weekdays  +1.78bp, 2,226 trades, t 1.09, 8 of 11 years   (proposer +1.85, 2,224, t 1.1, 8 of 11)   CONFIRMED
+   QQQ per weekday                   +0.74bp, t 0.50                               (proposer +0.73, t 0.5)                   CONFIRMED
+   SPY one setting                   -1.34bp, t -1.17, 3 of 11 years               (proposer -1.34)                          CONFIRMED
+   SPY per weekday                   -2.30bp, t -1.98                              (proposer -2.34)                          CONFIRMED
+   inside the fitting window -> next 10 sessions, per weekday: QQQ profit factor 2.81 -> 1.03; SPY 2.66 -> 0.88              CONFIRMED
+   same, one setting for all weekdays (less tuning, less to lose): QQQ 1.54 -> 1.00; SPY 1.50 -> 0.97
+ Per weekday v all weekdays. Averaged over the 10 possible refit days: QQQ +0.89 per weekday v +1.39 all weekdays; SPY -2.35 v -1.31. Weekday tuning costs 0.5-1bp. CONFIRMED.
+ Refit-day sensitivity (NEW, the main weakness). The refit happens every 10 sessions; which of the 10 days it lands on is arbitrary. Same out-of-sample days, 10 schedules:
+   QQQ one setting, 126 window: mean +1.39bp, lowest -0.00, highest +2.14; positive in both halves in 2 of 10 schedules. The proposer's schedule is near the top.
+   My own pre-fixed schedule (starts 6 sessions later) gives -0.08bp, t -0.05, 2020 at -19bp a trade.
+   SPY: mean -1.31, range -1.87 to -0.59.
+ By year, QQQ one setting 126 (my schedule): 2017 -0.4 | 2018 +0.2 | 2019 +1.6 | 2020 -19.2 | 2021 +2.9 | 2022 +4.7 | 2023 +5.0 | 2024 +1.9 | 2025 +2.8 | 2026 -2.9.
+ Look-ahead: none. Settings are chosen on sessions strictly before the ones traded. The 80/20 gate and the loss-streak switch are also clean.
+ Survivorship in the grid: none; all 378 cells and "no trade" are kept. But one thing to know: long-only cells average +1.0bp, short-only -1.0bp, first-break -0.1bp on QQQ.
+   The refit picks long-only or first-break cells 94% of the time and its long trades make +3.7bp against 0.0 for its shorts. Part of what it finds is the index going up.
+ Fills inside the bar: conservative. Entry at the range edge or the bar open if worse; stop taken before target in the same minute; the whole entry minute counts against
+   the stop; no target on the entry minute; gaps through a stop fill at the open. Checker 535 measured stop-first v neutral at under 0.1bp on 1-minute bars.
+ One fault in my own first pass, fixed: an "average of all cells" benchmark that averaged only the cells that traded that day showed +3.1bp, t 4.5. That weights each day by
+   a count you only know at the close. With a fixed stake in every cell it is +0.0bp. Do not use the day-mean form anywhere.
+ Cost. The proposer charges 0.87bp a side = 1.74bp a round trip = 4.35 points on 25,000. A 1-point spread on 25,000 is 0.4bp for the WHOLE round trip (half paid in, half out),
+   i.e. 0.2bp a side, not 0.4bp a side. So the proposer's cost is the spread plus about 3.3 points of slippage over the two fills: conservative, roughly double a fair guess.
+   The brief's "0.4bp a side plus slippage" is 0.8bp a round trip = 2 points: spread plus half a point of slippage each fill. I ran everything at both.
+   At 0.40bp a side on QQQ: 126-window one setting +1.21bp (t 0.7); 252-window +3.43 (t 2.15, 9 of 10 years); 252 with switch +4.79 (t 2.42, 10 of 10 years). SPY: +1.80 and +2.05.
+   Breakout entries are stop orders and do slip, so the truth is between the two. The live US Tech 100 fill audit is the number to use.
+
+PART 2 - EXTENSION
+ (a) Builds. Same 378-cell grid for the return-to-range entry (filled at the range edge by resting limit, no entry after 12:00). 30-minute engulfing candle by the clock:
+     180 cells (candle-size filter none/0.3%/0.5% x bull/bear/both x target 0.5/1/1.5/2 candle ranges or close x stop 0.5/1/1.5/2), first signal of the day, next-bar open.
+ (b) Selection rules, fixed in wf.py before any out-of-sample number was seen: highest total (TOT), profit factor (PF), t-statistic with a minimum trade count (T),
+     plateau = best median of neighbouring cells (PLAT), shrink to the all-grid mean (SHR), TOT with a regime switch on the plain setup (SWITCH), top-10% basket (TOP10),
+     plain setup with the switch only (GRIDSW); windows 63 / 126 / 252; plus per-weekday TOT and PF at 126.
+     VARIANTS TRIED: 8 rules x 3 windows x 3 setups = 72, + 6 per-weekday = 78 per market, on QQQ and SPY, at two costs (312 lines). Then 10 candidates x 7 markets,
+     10 refit schedules each, and 20 lines with a 504 window added afterwards (marked as not pre-fixed).
+     QQQ at 0.87bp a side, by setup (26 lines each = 24 + the 2 per-weekday ones):
+       opening-range breakout   26 lines: 13 positive, 4 positive in both halves, best t +1.75 (plain setup with switch, 126: +3.40 but halves -1.72 / +6.18)
+       return-to-range          26 lines: 1 positive (+0.78, 213 trades, t 0.1), 0 in both halves. Fixed cells: 1% positive, average -2.9bp. Plain -3.9bp, t -3.8.
+       engulfing                26 lines: 11 positive, 6 positive in both halves, best t +1.59
+     SPY: opening-range 3 in both halves (best t +0.9), return-to-range 0 (25 of 26 lines negative), engulfing 7 (best t +1.2).
+     Longer windows do better: on QQQ opening-range TOT goes -1.74 (63) / -0.08 (126) / +2.44 (252). But a 504 window (tried afterwards) is worse than 252 again
+     (QQQ TOT -0.02 v +0.61 on the same days; SWITCH +1.07 v +2.88), so "longer is better" is not a law. Shrinkage is the worst rule everywhere (-2bp, t -2.4 to -3.2): it
+     picks tiny-target cells with small errors and pays the cost.
+ (c) Every QQQ line positive in both halves, UNCHANGED elsewhere (Dukascopy 2021-26, local cash opens; bp a trade):
+                                   QQQ    (10 refit days: mean, low..high, both-halves)   SPY    US Tech CFD  US 500  Wall St  Germany 40  FTSE   5 others pooled/day
+   opening-range PF 63            +0.37   +0.34  -0.52..+1.29   6/10                     -1.26    +0.09      -0.04    -1.19     -1.04     -3.11   -1.77 (t -2.6)
+   opening-range TOT 252          +2.44   +2.10  +0.64..+3.20   8/10                     +0.82    +2.35      +2.23    -0.19     -0.28     -2.51   -0.17
+   opening-range PLAT 252         +1.73   +0.49  -0.48..+1.76   5/10                     -0.93    -0.40      +0.10    -0.08     -0.48     -4.12   -0.79
+   opening-range SWITCH 252       +3.02   +2.66  +1.35..+3.44   7/10                     +0.29    +2.18      +2.30    +0.80     +0.06     -1.90   -0.10
+   engulfing PF 63                +2.07   +2.92  +2.10..+3.81  10/10                     +1.57    +3.19      -1.17    +0.55     -0.95     -1.10   +1.00 (t 1.0)
+   engulfing PF 126               +2.17   +1.83  +0.62..+3.45   7/10                     +0.50    +1.31      -0.41    -2.97     -1.64     -1.86   -0.56
+   engulfing PF 252               +3.01   +2.13  +0.84..+3.68  10/10                     +0.95    +4.71      -2.16    +0.54     -3.00     -2.60   -0.12
+   engulfing T 252                +3.70   +1.98  -0.31..+3.70   8/10                     +1.47    +2.78      -2.05    -0.72     -3.24     -3.00   -0.36
+   engulfing PLAT 252             +0.84   -0.05  -1.46..+0.94   3/10                     -0.64    +0.99      -1.56    -0.10     -3.42     -1.99   -0.78
+   engulfing per-weekday TOT 126  +0.79   -0.31  -1.25..+0.83   1/10                     +1.14    +2.26      -1.68    +0.06     -1.98     -2.97   -0.34
+   (US Tech CFD is the same index as QQQ, not a second test.) Nothing carries to Europe. FTSE is negative on all ten. The engulfing T 252 headline +3.70 is the
+   luckiest of its 10 refit days; +2.0 is the fair figure.
+   Overlap with noise momentum (proxy as briefed: 10:00 move bigger than its 14-day average size, hold to close; QQQ, 104 trades a year, +4.2bp, t 1.2 - a weak proxy,
+   checker 535's full rebuild is far stronger):
+                               proxy also trades  same way  opposite  result same way   opposite   NO proxy trade        daily correlation
+   opening-range TOT 252             40%            32%        8%        +15.6bp          -9.8      -3.01 (n 1,309, t -1.6)     +0.31
+   opening-range SWITCH 252          41%            33%        8%        +16.5bp         -13.9      -2.25 (n 819, t -0.9)       +0.33
+   engulfing T 252                   40%            18%       23%        +17.6bp          -2.9      +2.17 (n 477, t +0.8)       -0.01
+   engulfing PF 63                   40%            17%       23%         +1.9bp           0.0      +2.93 (n 491, t +1.1)       +0.04
+   The opening-range lines earn only when noise momentum is already going the same way and lose on the days it sits out: same finding as checker 535 for the first-hour
+   break. The engulfing lines are unrelated to noise momentum and keep their (small) result on the days it does not trade.
+ (d) THE THREE BEST HONEST LINES (QQQ, 2017-Nov 2026, 0.87bp a side). Pounds: bp a trade x trades a year = bp a year; x 2.5 = index points at 25,000 (1bp = 2.5 points);
+     x stake. "2% stake" = GBP 8 (2% of GBP 400) divided by the median stop distance in points, rounded down to 0.01; IG's minimum of 0.01 allows all three.
+   1. OPENING-RANGE REFIT, 252 WINDOW, WITH SWITCH
+      141 trades a year | +3.02bp | t 1.44 | halves +2.64 / +3.15 | 6 of 8 years traded (2019 and 2020 switched off entirely) | won 47% | worst run 8 losses | drawdown 1,538bp
+      by year: 2017 +0.7 | 2018 +2.8 | 2021 +3.1 | 2022 +4.4 | 2023 -0.8 | 2024 +6.9 | 2025 +3.9 | 2026 -1.5.  Longs +5.06 (832), shorts -0.02 (561).
+      At 0.40bp a side: +4.79, t 2.42, 10 of 10 years. Worst trade -302bp. Median stop 75bp = 187 points.
+      Pounds: 3.02 x 141 = 425bp = 1,062 points a year -> GBP 10.62 at 0.01 a point; 2% stake 8/187 = 0.04 a point -> GBP 42 a year.
+   2. OPENING-RANGE REFIT, 252 WINDOW, NO SWITCH
+      222 trades a year | +2.44bp | t 1.52 | halves +1.47 / +3.34 | 7 of 10 years | won 50% | worst run 9 losses | drawdown 1,588bp
+      by year: 2017 +0.5 | 2018 +2.6 | 2019 +0.6 | 2020 +4.0 | 2021 -0.5 | 2022 +7.2 | 2023 -0.8 | 2024 +6.9 | 2025 +3.9 | 2026 -1.7.  Longs +3.73, shorts +0.03.
+      At 0.40bp a side: +3.43, t 2.15, 9 of 10 years. Worst trade -478bp. Median stop 75bp = 188 points.
+      Pounds: 2.44 x 222 = 542bp = 1,354 points a year -> GBP 13.54 at 0.01; 2% stake 0.04 a point -> GBP 54 a year.
+      Lines 1 and 2 are one idea, not two. SPY: +0.29 and +0.82.
+   3. ENGULFING REFIT (profit factor, 63 window; the 252/t-statistic version is its sibling)
+      83 trades a year | +2.07bp | t 0.86 | halves +1.47 / +2.75 | 6 of 10 years | won 52% | worst run 15 losses | drawdown 1,640bp | all 10 refit days positive in both halves
+      by year: 2017 +3.4 | 2018 +10.2 | 2019 +1.3 | 2020 -5.6 | 2021 -2.5 | 2022 +16.8 | 2023 +8.8 | 2024 -10.1 | 2025 -5.3 | 2026 +3.2.  Shorts +3.90 (421), longs +0.15 (402).
+      Worst trade -535bp. Median stop 51bp = 127 points.
+      Pounds: 2.07 x 83 = 172bp = 430 points a year -> GBP 4.30 at 0.01; 2% stake 8/127 = 0.06 a point -> GBP 26 a year.
+      Sibling (t-statistic, 252): 81 a year, +3.70 (fair figure +2.0), t 1.59, halves +5.87 / +1.54, 2024 -5.7, 2025 -10.3, 2026 -2.6: three losing years running.
+   The 2% stake is set on the MEDIAN stop; one trade in ten has a stop over 165-176bp (410-440 points), where 0.04 a point risks GBP 16-18. To hold 2% on every
+   trade the stake must be set per trade (0.01-0.02 on wide days).
+
+VERDICT
+ DEMO MONEY: none. No line reaches t 2 at the proposer's cost, none works outside the Nasdaq, and the strongest is a copy of noise momentum.
+ PAPER (made money after cost, unproven):
+  P1 Opening-range refit 252 with switch - replaces the 126-window line C now on the paper ledger (126 is the weaker, schedule-dependent version).
+     RULE. New York cash session, 1-minute bars, 09:30-16:00, one trade a day at most. Range = high H and low L of the first N minutes, W = H - L.
+     A cell is (N in 15/30/60; side in long-only / short-only / first-break; target in 0.25/0.5/0.75/1/1.5/2 x W from entry or none; stop in 0.25/0.5/0.75/1/1.5/2 x W
+     from entry). Long: buy stop at H, live from the end of the range, filled at H or the minute's open if higher. Short: mirror at L. First-break: whichever is hit first;
+     no trade if both are hit in the same minute. Exit at stop, target, or the 15:59 close. In the history: stop before target within a minute, no target on the entry minute.
+     Every 10 sessions, on the 252 complete sessions before it, net of 0.87bp a side: total result of each cell with at least 37 trades; take the highest.
+     Trade it for the next 10 sessions ONLY IF its total is above zero AND the total of the plain cell (30 minutes, first-break, no target, stop 1 x W) over the same
+     252 sessions is above zero. Otherwise no trades for those 10 sessions.
+     Log beside each trade whether the noise-momentum book traded that day and which way.
+  P2 Engulfing refit - runs beside the fixed engulfing line A already on paper.
+     RULE. 30-minute candles on the clock from 09:30. For candles starting 10:00 to 15:00: colour opposite to the candle before, max(open, close) >= the previous candle's
+     max(open, close), min(open, close) <= the previous min(open, close). R = the candle's high - low. Enter at the open of the first minute after the candle, with it.
+     First qualifying candle of the day only. A cell is (R / candle open at least 0 / 0.3% / 0.5%; bullish only / bearish only / both; target 0.5/1/1.5/2 x R or none;
+     stop 0.5/1/1.5/2 x R). Flat at the close. Every 10 sessions, on the previous 63 sessions, net of 0.87bp a side: profit factor of each cell with at least 9 trades;
+     take the highest; trade it for the next 10 sessions only if that profit factor is above 1.
+ CLOSE (lost money after a proper build): the return-to-range entry as a refit - 50 of 52 lines negative across QQQ and SPY, 1% of fixed cells positive, and it is
+  worse than the plain breakout under every rule. Per-weekday tuning of any setup. Shrinkage as a selection rule.
+ WHAT WOULD MAKE ME DISTRUST EACH
+  P1: (i) it is the noise-momentum bet: if on paper it again loses on days noise momentum does not trade, it adds nothing to the book and should not be funded beside it;
+      (ii) shorts make nothing, so a falling or flat Nasdaq year removes the result (2023 and 2026 are already negative); (iii) SPY +0.3 and five other markets pooled -0.1;
+      (iv) it depends on cost: +3.0 at 0.87bp a side, +4.8 at 0.40. If live breakout fills cost more than about 2.4bp a side in total slippage and spread it is nil;
+      (v) a 504 window gives +1.1: the 252 is a soft optimum, not a plateau; (vi) paper result under +1bp after 140 trades, or negative.
+  P2: (i) t 0.9; (ii) 2024 -10.1 and 2025 -5.3 (sibling: three losing years to 2026); (iii) negative on US 500, Germany 40 and FTSE; (iv) the money is short trades in
+      volatile years (2018, 2022, 2023) - in a quiet rising market it has lost; (v) it uses 82 different cells in 823 trades: it is not finding a setting, it is rotating;
+      (vi) worst run 15 losses. Drop it if negative after 60 paper trades.
+ Housekeeping: the cell files (cells_*.npz, 3-8 MB each) and result pickles were deleted to keep the folder small; "python3 s1_cells.py QQQ SPY ..." rebuilds them in about a minute.
