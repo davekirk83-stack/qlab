@@ -57,7 +57,7 @@ RUT_ON = MODE != "live" and os.environ.get("IG_RUSSELL") == "1"   # doc 477 (26 
 if RUT_ON: MKT["RUT"] = ("^RUT", "IX.D.RUSSELL.DAILY.IP", "us"); LOCAL["RUT"] = "RUT"   # epic confirmed on the demo login 26 Dec (runs/ig_scan/find_2026-12-26_2134.json): spread 1.0, minimum 0.04 a point
 CAC_ON = MODE != "live" and os.environ.get("IG_FRANCE") == "1"   # doc 479 (27 Dec): DEMO ONLY - France 40 on the RSI4 book (the deep dip in an uptrend; checker 479: weak demo candidate, Germany 40 and France 40)
 if CAC_ON: MKT["CAC"] = ("^FCHI", "IX.D.CAC.DAILY.IP", "eu"); LOCAL["CAC"] = "CAC"   # epic confirmed on the demo login 27 Dec (runs/ig_scan/find_2026-12-27_0331.json): minimum 0.04 a point
-IBS_TH = lambda name: 0.10 if name == "RUT" else 0.20   # Russell: bottom 10% of the day's range (russell_improve.py I1: +0.30% a trade v +0.16%, both halves)
+IBS_TH = lambda name: 0.10 if name == "RUT" else 0.15 if name == "US500" else 0.20   # Russell: bottom 10% of the day's range (russell_improve.py I1: +0.30% a trade v +0.16%, both halves). US 500: 0.15 from checker 550 (1 Jan 2027; 0.10 was proposed and not approved): fewer US 500 entries leave the one-US-index slot to the larger US Tech 100 trade - runner replay 2010-26 at a 395 pot about +3 pounds a year, worst fall unchanged. US Tech 100 stays 0.20.
 IDX = ["US500", "NQ", "WALLST", "DAX", "FTSE"]
 US_IDX = {"US500", "NQ", "WALLST"}   # move almost in step: one of them at a time (doc 254)
 BOOKS = {"RSI4": IDX + ["GOLD"], "RSI4L": IDX + ["GOLD"],
