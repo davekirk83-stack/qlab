@@ -61,6 +61,10 @@ if __name__ == "__main__":
         except Exception as e: print(sym, "failed:", e)
     if out:
         f = f"{OUT}/gex_daily.csv"; df = pd.DataFrame(out); df.to_csv(f, mode="a", header=not os.path.exists(f), index=False)
-    if not os.path.exists(f"{OUT}/squeezemetrics_dix.csv"):
-        try: open(f"{OUT}/squeezemetrics_dix.csv", "wb").write(get("https://squeezemetrics.com/monitor/static/DIX.csv")); print("SqueezeMetrics DIX/GEX history saved")
-        except Exception as e: print("SqueezeMetrics history failed:", e)
+    # doc 548 (1 Jan 2027): refreshed on EVERY run (it was pulled once and stopped at 20 Nov), so our own readings can be compared with it on the same dates.
+    # Written to a separate file first; the old file is kept if the download fails or comes back shorter.
+    try:
+        raw = get("https://squeezemetrics.com/monitor/static/DIX.csv"); fo = f"{OUT}/squeezemetrics_dix.csv"; old = len(open(fo, "rb").read().splitlines()) if os.path.exists(fo) else 0
+        if raw[:20].decode("utf-8", "ignore").lower().startswith("date") and len(raw.splitlines()) >= old: open(fo, "wb").write(raw); print("SqueezeMetrics DIX/GEX history refreshed:", len(raw.splitlines()) - 1, "days, last", raw.splitlines()[-1][:10].decode())
+        else: print("SqueezeMetrics download not used (unexpected content or shorter than the file held)")
+    except Exception as e: print("SqueezeMetrics history failed:", e)
