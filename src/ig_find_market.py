@@ -5,14 +5,16 @@ import os, sys, json, time, datetime as dt
 import ig_market_scan as S
 ig = S.connect(); out = {}; now = dt.datetime.now(dt.timezone.utc)
 for t in sys.argv[1:]:
+    shares = t.lower().startswith("share:"); t = t[6:].strip() if shares else t   # doc 545: "share:Oracle" looks up share bets (first 4 matches, with dealing rules)
     res = ig.search_markets(t); rows = []
     for m in (res.get("markets", res) if isinstance(res, dict) else res) or []:
-        if str(m.get("instrumentType", "")).upper() == "SHARES" or "OPT" in str(m.get("instrumentType", "")).upper(): continue
+        isshare = str(m.get("instrumentType", "")).upper() == "SHARES"
+        if (isshare != shares) or "OPT" in str(m.get("instrumentType", "")).upper() or (shares and len(rows) >= 4): continue
         r = {k: m.get(k) for k in ("epic", "instrumentName", "instrumentType", "expiry", "marketStatus", "bid", "offer")}
         if str(m.get("expiry")) in ("DFB", "-"):
             try:
                 d = ig.fetch_market_by_epic(m["epic"]); i = d["instrument"]; q = d.get("dealingRules", {})
-                r.update(minDealSize=q.get("minDealSize"), minNormalStop=q.get("minNormalStopOrLimitDistance"), marginFactor=i.get("marginFactor"), marginUnit=i.get("marginFactorUnit"), currencies=[c.get("code") for c in i.get("currencies", [])], openingHours=i.get("openingHours"), lotSize=i.get("lotSize"), onePip=i.get("valueOfOnePip"))
+                r.update(lotSize=i.get("lotSize"), valueOfOnePip=i.get("valueOfOnePip"), onePipMeans=i.get("onePipMeans"), unit=i.get("unit"), scalingFactor=(d.get("snapshot") or {}).get("scalingFactor"), snap_bid=(d.get("snapshot") or {}).get("bid"), snap_offer=(d.get("snapshot") or {}).get("offer"), minDealSize=q.get("minDealSize"), minNormalStop=q.get("minNormalStopOrLimitDistance"), marginFactor=i.get("marginFactor"), marginUnit=i.get("marginFactorUnit"), currencies=[c.get("code") for c in i.get("currencies", [])], openingHours=i.get("openingHours"), lotSize=i.get("lotSize"), onePip=i.get("valueOfOnePip"))
             except Exception as e: r["detail_error"] = str(e)[:100]
             time.sleep(1.5)
         rows.append(r)
