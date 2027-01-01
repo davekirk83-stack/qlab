@@ -19,3 +19,26 @@ up, combined with a later one, or re-judged when there is more data. One line pe
 | 009 | 31 Dec 2026 | Daily dip books (live) | Gamma-day reading no longer treats near-zero readings as negative; skip message says why | no change in money (GBP 80-83 a year either way) | live (commit 0ec629fe, checker 537b) | runs/research/checker537b/ |
 
 Earlier improvements (before 28 Dec 2026) are in the project docs and are added here as each book is next worked on.
+
+## Small gains found and not yet applied (started 1 Jan 2027)
+
+DK, 1 Jan 2027 13:54: "You need to start seeing the value in small incremental improvements, and therefore to profits. Every small improvement / loss reduction gets us closer to profit"
+
+Rule: a gain is not left unapplied because it is small. Each one below is carried to demo and then to the live path in turn (independent check on the exact change;
+promotion to live is DK's). Pounds are at today's stakes on the present pot; they add up, and they scale with the stake.
+
+| # | Book | Small gain | Worth | Where found | State |
+|---|---|---|---|---|---|
+| S1 | Coil | Enter 10 minutes later / only if price held | about +1.2 to +2 points a trade on about 1,000 trades a year: GBP 12-20 a year at 1p, worst stretch about halved | doc 544, register 001-003 | demo build in hand (doc 546) |
+| S2 | Coil | Volume gate on the signal bar | +9.0 against -8.0 points a trade on 50 unseen real trades | docs 473-474 | joins S1 on demo (the 10-minute wait lets the volume reading arrive) |
+| S3 | ONF fear-night book | Now able to trade on demo | about GBP 6-7 a year at 1p | doc 545 | on demo from 4 Jan |
+| S4 | European dip books (RSI4, RSI4L) | Deal at 08:00 London, not 08:05 | +4.8bp a trade, about GBP 4 a year | doc 538 | to check and apply |
+| S5 | Noise momentum | Sit out the Fed-meeting day and the two before | about +0.6% a year of notional, about GBP 2 a year at 1p | doc 530 | to check, then demo flag |
+| S6 | Noise momentum | Breakeven stop once a check shows +1 band width | +0.2% a year, worst fall -7.2% against -8.4% | weekly review 5 Dec | to re-run and put on demo (DK 6 Dec: same money with a shallower drawdown is a better technique) |
+| S7 | Noise momentum | Exit fills 8.5 points worse than modelled (9 trades) | up to 8 points a trade on about 100 trades a year: GBP 8 a year at 1p | doc 528 | find the cause (timer lag or order type) |
+| S8 | Daily dip books | Own gamma recorder reads negative far more often than the history it was tested on | up to GBP 16 a year lost if it over-skips | doc 537 | compare on common dates; fix the recorder |
+| S9 | Turnaround Tuesday | Extra indices while below their own 200-day | +25bp a trade below the 200-day | docs 411, 416 | on demo since 22 Dec; read its record |
+| S10 | Score | Looser trail after 15:00 New York | 31 Dec: the fall ran 220-250 points past both exits; hour-15 trades average +35 points live | weekly report 31 Dec | to test on the score backtest and the 66 real trades |
+| S11 | RSI4 / IBS | Part of the stake a day later | a little less money, worst fall -11.9% against -15.2% (RSI4) | doc 416 | sizing idea, to build |
+
+Running tally of what is applied goes at the top of each Saturday statement: pounds a year added, and worst-stretch reduction, since 1 Jan 2027.
