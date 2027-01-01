@@ -6,24 +6,22 @@ CITY={'NY':(40.71,-74.01,'America/New_York',8),'LON':(51.51,-0.13,'Europe/London
 MK={'SPX':'NY','NDX':'NY','DJI':'NY','RUT':'NY','FTSE':'LON','DAX':'FRA','CAC':'PAR','N225':'TYO'}
 COST={'SPX':1.5,'NDX':1.5,'DJI':1.5,'RUT':1.5,'FTSE':2,'DAX':2,'CAC':2,'N225':2}
 def weather(c):
+    """STAGE 1: whole-day mean cloud cover (Open-Meteo daily), see RULES.md addendum 1."""
     import time
-    f=f'{D}/data_weather/{c}_cloud.csv'
+    f=f'{D}/data_weather/{c}_cloud_daily.csv'
     if os.path.exists(f): return pd.read_csv(f,index_col=0,parse_dates=True)
-    la,lo,tz,h=CITY[c]; out=[]; os.makedirs(f'{D}/data_weather/chunks',exist_ok=True)
-    for y in range(2000,2027):
-        cf=f'{D}/data_weather/chunks/{c}_{y}.csv'
-        if os.path.exists(cf): out.append(pd.read_csv(cf,parse_dates=['t'])); continue
-        for k in range(12):
+    la,lo,tz,h=CITY[c]; out=[]
+    for y0 in range(2000,2027,9):
+        y1=min(y0+8,2026)
+        for k in range(10):
             try:
-                r=requests.get('https://archive-api.open-meteo.com/v1/archive',params=dict(latitude=la,longitude=lo,start_date=f'{y}-01-01',end_date=f'{y}-12-31' if y<2026 else '2026-12-30',hourly='cloud_cover',timezone=tz),timeout=90)
+                r=requests.get('https://archive-api.open-meteo.com/v1/archive',params=dict(latitude=la,longitude=lo,start_date=f'{y0}-01-01',end_date=f'{y1}-12-31' if y1<2026 else '2026-12-30',daily='cloud_cover_mean',timezone=tz),timeout=90)
                 if r.status_code==200: break
-                time.sleep(30*(k+1))
-            except Exception as e: time.sleep(20*(k+1))
-        else: raise SystemExit(f'fetch failed {c} {y}')
-        j=r.json()['hourly']; df=pd.DataFrame({'t':pd.to_datetime(j['time']),'c':j['cloud_cover']}); df.to_csv(cf,index=False); out.append(df); time.sleep(3)
-    w=pd.concat(out); w['d']=w.t.dt.normalize(); w['h']=w.t.dt.hour
-    s=w[(w.h>=h-2)&(w.h<=h-1)].groupby('d').c.mean().rename('cloud')   # two hours before the open hour
-    s.to_frame().to_csv(f); return s.to_frame()
+                print('status',r.status_code,r.text[:100]); time.sleep(20*(k+1))
+            except Exception as e: time.sleep(10*(k+1))
+        else: raise SystemExit(f'fetch failed {c}')
+        j=r.json()['daily']; out.append(pd.DataFrame({'d':pd.to_datetime(j['time']),'cloud':j['cloud_cover_mean']}))
+    s=pd.concat(out).set_index('d'); s.to_csv(f); return s
 def load(m):
     d=pd.read_csv(f'{D}/data_daily/{m}.csv',index_col=0); d.index=pd.to_datetime(d.index,utc=True).tz_localize(None).normalize()
     d['r']=np.log(d.close/d.open)*1e4
