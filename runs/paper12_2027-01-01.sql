@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS pb12_equity (d TEXT PRIMARY KEY, equity REAL, shadow_equity REAL, open_positions INTEGER, closed_total INTEGER, closed_shadow INTEGER);
+CREATE TABLE IF NOT EXISTS pb12_trades (d TEXT, sym TEXT, kind TEXT, opened TEXT, closed TEXT, entry REAL, stop REAL, target REAL, r_mult REAL, how TEXT, shadow INTEGER);
+INSERT OR REPLACE INTO pb12_equity VALUES ('2027-01-01', 1648.1901, 1648.0941, 12, 18, 17);
+INSERT INTO pb12_trades VALUES ('2027-01-01', 'TLT', 'etf', '2026-11-18', '2026-12-31', 80.22, 78.9637, 84.15, -1.0639, 'stop', 0);
+INSERT INTO pb12_trades VALUES ('2027-01-01', 'IEF', 'etf', '2026-12-04', '2026-12-31', 90.88, 90.21, 93.4, -1.1356, 'stop', 0);
+INSERT INTO pb12_trades VALUES ('2027-01-01', 'QQQ', 'etf', '2026-12-23', '2026-12-31', 677.26, 660.193, 762.86, -1.0397, 'stop', 0);
+INSERT INTO pb12_trades VALUES ('2027-01-01', 'QUAL', 'etf', '2026-12-23', '2026-12-31', 54.14, 53.2844, 57.0325, -1.0633, 'stop', 0);
+INSERT INTO pb12_trades VALUES ('2027-01-01', 'XLK', 'etf', '2026-12-23', '2026-12-31', 166.81, 161.801, 203.25, -1.0333, 'stop', 0);
+INSERT INTO pb12_trades VALUES ('2027-01-01', 'IEF', 'etf', '2026-11-18', '2026-12-31', 90.67, 89.8541, 93.54, -1.1111, 'stop', 1);
+INSERT INTO pb12_trades VALUES ('2027-01-01', 'SHY', 'etf', '2026-12-03', '2026-12-31', 81.1, 80.9686, 81.74, -1.6171, 'stop', 1);
+INSERT INTO pb12_trades VALUES ('2027-01-01', 'HBARUSD', 'coin', '2026-12-22', '2026-12-31', 0.04645, 0.0432833, 0.08167, -1.0293, 'stop', 1);
