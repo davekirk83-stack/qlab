@@ -11,3 +11,8 @@ Build: to 2018-12-31. Judged: 2019-01-01 to 2026-12-31. Pass: mean net > 0 with 
 in the judged period (so it is not one lucky cell). Also reported: always-long one-day return (the decay to beat), the share of trade days on which
 US Tech 100 fell, and the correlation of its daily result with a US Tech 100 long (the "falling-day earner" question).
 Made money but missed the marks -> paper ledger. Lost money -> closed. Saved in improvements/ either way.
+
+## Addendum before the second run (1 Jan 2027, 22:00): the source's own settings
+First run used my grid (30/50/70) and lost money in 23 of 24 cells. The source (Quantpedia 16 Dec 2026) states thresholds 80, 85, 90, 95 and RSI 2-7 days on VIXM.
+Second run, declared in full: n in {2,3,4,5,6,7}; X in {80,85,90,95}; two readings of the trigger: (A) RSI at the close >= X, (B) cross up through X.
+Long close t -> close t+1, 10bp cost. Same build / judged split and the same pass marks (t >= 2 in both periods for a cell; at least half the cells positive in the judged period).
