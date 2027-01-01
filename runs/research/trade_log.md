@@ -320,3 +320,9 @@ Today's lesson: the US-open shorts (coil and score at 15:30) were the day — bo
 - Live today +£0.25 on 6 (coil −£0.34 on 4, score +£0.59 on 2); demo £0 on 0. One live winner turned loser (score 15:35, −£0.01).
 
 Today's lesson: the NQ fall after the US open ran 220–250 points beyond both score exits — score's trail took 43% of the first short and the re-entry was stopped for −£0.01 after being +46.6. Two coil shorts were also stopped 30–80 points before the move came. The stops/trails are too tight for the US-open move; test a looser trail for score after 15:00 alongside the coil no-entry window test.
+
+## 2027-01-01 (Fri, New Year's Day — markets closed)
+- No live or demo trades closed (trade_excursions: 0 trades since 1 Jan). SANTA DAX/FTSE/US500 and TOM DAX/GOLD longs still open.
+- Account: runner pot £401.40, all books −£96.90 (us_close 20:40), entries on; −£0.86 since last night with no trades — overnight funding on the five open daily-book longs. Ledgers: book_eq −£65.03 + daily −£41.89 = −£106.92, gap £10.02 — the usual ≈£5.4 closed-trade gap plus open SANTA/TOM profit. ignition and wvb paused (manual / drift); nothing newly paused (TPS n4 −£9.26/trade, TOM n3 +£1.24/trade).
+- Changes made today (not trades): IBS US 500 entry threshold 0.20 → 0.15 live (DK approved 21:14); noise momentum early close on demo only.
+- Week Mon 28 Dec–Thu 31 Dec final ledger: live coil 18 −£0.34, score 18 +£1.96, noise 3 +£1.01, CON 1 −£0.27 = +£2.36; demo range 15 +£2.54, coil 7 +£0.38, ignition 1 +£16.80, score 6 +£0.74, wvb 2 −£28.65.
