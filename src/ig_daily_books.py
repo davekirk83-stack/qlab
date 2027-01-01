@@ -325,8 +325,8 @@ def open_pos(ig, s, book, name, epic, size, mid, k, stop_pts=None, stop_level=No
         want = size   # live: the stake placed is the stake counted
     # 22 Nov (doc 254): live 17-19 Nov TPS held US 500 AND Wall Street together = the same bet twice; Wall Street at minimum stake lost
     # £16-19 a trade, 15x the US 500 legs. Rules: one US index market at a time across all books; no Wall Street for TPS under a £1,000 pot.
-    if name in US_IDX and book not in ("CON", "TT", "BBD", "RSI4D"):   # CON (demo measurement book) neither blocks nor is blocked by the one-US-index rule
-        other = sorted({q["market"] for q in s["pos"] if q["market"] in US_IDX and q["market"] != name and q["book"] not in ("CON", "TT", "BBD", "RSI4D")})
+    if name in US_IDX and book not in ("CON", "TT", "BBD", "RSI4D", "ONF"):   # CON (demo measurement book) neither blocks nor is blocked by the one-US-index rule; ONF (demo only, one night, doc 545) likewise
+        other = sorted({q["market"] for q in s["pos"] if q["market"] in US_IDX and q["market"] != name and q["book"] not in ("CON", "TT", "BBD", "RSI4D", "ONF")})
         if other: log(f"SKIP {book} {name}: already holding {', '.join(other)} (one US index at a time)"); return None
     if book == "TPS" and name == "WALLST" and (s.get("pot_now", START_EQ) if LIVE else s["eq"]) < 1000:
         log(f"SKIP TPS WALLST: minimum stake too big for a pot under £1,000"); return None
@@ -504,6 +504,17 @@ def tt_close(ig, s, name, epic, d, k, mid, day):
         if f_ and bw: f_ = (round(f_[0] * 2, 2), f_[1] * 2, f_[2])
     if f_: sz, w, stp = f_; open_pos(ig, s, "TT", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp if LIVE else None, **({} if LIVE else {"extra": {"badweek": bw}}))
 
+def onf_one_night(day):
+    """ONF (demo only, doc 545): True if the New York Stock Exchange trades on the calendar day after `day`, so the hold is ONE night (doc 284's evidence is
+    per single night; the overnight engine has the same rule). NYSE full-day holidays by rule; a one-off closure (e.g. a day of mourning) is not known here."""
+    from pandas.tseries.holiday import AbstractHolidayCalendar, Holiday, nearest_workday, sunday_to_monday, USMartinLutherKingJr, USPresidentsDay, GoodFriday, USMemorialDay, USLaborDay, USThanksgivingDay
+    class _NYSE(AbstractHolidayCalendar):
+        rules = [Holiday("NewYear", month=1, day=1, observance=sunday_to_monday), USMartinLutherKingJr, USPresidentsDay, GoodFriday, USMemorialDay,
+                 Holiday("Juneteenth", month=6, day=19, start_date="2022-06-19", observance=nearest_workday), Holiday("July4", month=7, day=4, observance=nearest_workday),
+                 USLaborDay, USThanksgivingDay, Holiday("Christmas", month=12, day=25, observance=nearest_workday)]
+    nxt = pd.Timestamp(day) + pd.Timedelta(days=1)
+    return bool(nxt.dayofweek < 5 and not len(_NYSE().holidays(nxt, nxt)))
+
 def job_close(ig, s, group, hist_fn):
     """Calendar books: exits after their fixed number of days, entries on their known dates; USCL exits at the European close."""
     day = pd.Timestamp(utcnow().date())
@@ -540,10 +551,11 @@ def job_close(ig, s, group, hist_fn):
             if "ONF" in BOOKS and name in BOOKS["ONF"] and not any(q["book"] == "ONF" for q in s["pos"]):
                 # doc 284: daily RSI(2) < 10 on today's (near-final) close -> hold overnight, sell at the next 09:35 NY open. Alpaca 2021-26 net of IG
                 # spread + funding: QQQ +29 bp/night (t 2.7), SPY +19.5 bp (t 2.4), every year positive.
-                if d.r2.iloc[-1] < 10:
+                if d.r2.iloc[-1] < 10 and not onf_one_night(day): log(f"SKIP ONF {name}: the next US session is not tomorrow (weekend or holiday) - no hold tonight (doc 545)")
+                elif d.r2.iloc[-1] < 10:
                     sig = float(d.close.pct_change().rolling(14).std().iloc[-1]); stop_pts = round(3 * sig * mid, 1)
                     f_ = fit(s, stop_pts, b.atr / k, ig.min_size(epic), name)
-                    if f_: sz, w, stp = f_; open_pos(ig, s, "ONF", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp)
+                    if f_: sz, w, stp = f_; open_pos(ig, s, "ONF", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp if LIVE else None)   # doc 545: on demo ONF (measurement book, one night) neither uses nor is refused by the equity-index risk cap, as TT and RSI4D on demo (checker 414)
         except Exception: log(f"{name} failed:", traceback.format_exc())
     if group == "eu":
         for p in [p for p in s["pos"] if p["book"] == "USCL"]:
@@ -566,11 +578,12 @@ def job_open(ig, s, group, hist_fn):
         try:
             snap = ig.snap(epic)
             if snap.get("marketStatus") != "TRADEABLE": log(f"{name}: market {snap.get('marketStatus')} — skipped"); continue
-            h = hist_fn(name); d = add_ind(h[h.index < day].copy()); b = d.iloc[-1]
-            mid = (float(snap["bid"]) + float(snap["offer"])) / 2; k = b.close / mid; atr_ig = b.atr / k
-            log(f"{name}: final close {d.index[-1].date()} {b.close:.1f} RSI2 {b.r2:.1f} RSI4 {b.r4:.1f} 5d {b.ma5:.1f} 200d {b.ma200:.1f} ATR {b.atr:.1f} | IG open {mid:.1f}")
-            for p in [p for p in s["pos"] if p["market"] == name and p["book"] == "ONF"]:
+            mid = (float(snap["bid"]) + float(snap["offer"])) / 2
+            for p in [p for p in s["pos"] if p["market"] == name and p["book"] == "ONF"]:   # doc 545: the one-night exit comes first and needs no price history (as TT's, checker 369 defect 6)
                 close_pos(ig, s, p, mid, "next cash open (overnight hold done)", day.date())
+            h = hist_fn(name); d = add_ind(h[h.index < day].copy()); b = d.iloc[-1]
+            k = b.close / mid; atr_ig = b.atr / k
+            log(f"{name}: final close {d.index[-1].date()} {b.close:.1f} RSI2 {b.r2:.1f} RSI4 {b.r4:.1f} 5d {b.ma5:.1f} 200d {b.ma200:.1f} ATR {b.atr:.1f} | IG open {mid:.1f}")
             for p in [p for p in s["pos"] if p["market"] == name and p["book"] in OPEN_BOOKS + ("TPSS", "LBS", "INS")]:
                 p["days"] = int((d.index >= pd.Timestamp(p["entered"])).sum()); why = None
                 if p["book"] in ("RSI4", "RSI4L", "RSI2", "RSI4D") and b.r4 > 55: why = "RSI(4) > 55"

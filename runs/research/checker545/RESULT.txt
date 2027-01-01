@@ -1,0 +1,151 @@
+CHECKER 545 - ONF exempt from the one-US-index rule (src/ig_daily_books.py, shared by the LIVE and DEMO daily books) - 1 Jan 2027
+
+VERDICT: APPROVE WITH CHANGES.
+ The two-tuple patch is safe for LIVE (no change at all: code walk + replay, byte-identical). It may go in.
+ But as written it does not do what the proposal wants on DEMO, so add these in the same pass (exact lines in section 5, ready-made
+ patch in onf_545_extra_changes.patch, full patched copy in ig_daily_books_545c.py):
+   CHANGE 1 (required): ONF skips a signal when the next US session is not the next calendar day (weekend / holiday).
+   CHANGE 2 (required): on demo ONF is passed risk=None, so it neither uses nor is refused by the 6% equity-index risk cap.
+                        Without it the 31 Dec signal would STILL have been refused, and ONF pushes other demo books' trades out.
+   CHANGE 3 (recommended): the ONF exit at the open runs before the price-history fetch, so a Yahoo failure cannot leave it on.
+ All three leave LIVE byte-identical in the same replay.
+
+Own files (this folder only): replay545.py (harness), analyse545.py, ig_daily_books_545b.py (proposal + change 1), ig_daily_books_545c.py
+(proposal + changes 1-3), onf_545_extra_changes.patch, replay_summary.json (hashes of every run). src/ and proposal/ untouched (sha256
+identical before and after), nothing committed, pushed or dispatched, no __pycache__.
+
+1. THE DIFF AND THE LIVE CODE WALK
+ - diff src/ig_daily_books.py proposal/ig_daily_books_patched.py = lines 328 and 329 only: "ONF" added to each of the two tuples, and the
+   comment on line 328 extended. Nothing else. Confirmed.
+ - Live book filter (line 77): BOOKS is cut to L.engines("daily") = config/live_pot.json books.daily.engines =
+   RSI4, RSI4L, TPS, TOM, SANTA, IBS, CON, TT. ONF is not there. The replay in live mode reports exactly these 8 books.
+ - Every use of "ONF" in the file: line 69 (BOOKS entry, removed on live by line 77), line 118 (MAXD, a lookup table, never read for ONF),
+   line 540 (entry: guarded by '"ONF" in BOOKS', false on live), line 546 (the only place a position with book "ONF" is created; inside
+   that guard), line 572 (exit loop over positions whose book is "ONF": empty on live). reconcile() never creates or relabels positions.
+   So on live no call to open_pos has book == "ONF" and no position in the state has book == "ONF".
+ - The two tuples are used nowhere else. Line 328 tests the book being opened; line 329 tests the books of positions held. With "ONF"
+   in neither place on live, both tests give the same answer before and after.
+ - One condition: this holds while the live state file (runs/ig_daily_live/state.json) holds no ONF position. Only line 546 can put
+   one there and it cannot run on live, so it does.
+
+2. LIVE REPLAY (replay545.py = checker 470's replay_fix.py harness, runner file as an argument, stops enforced, real config/live_pot.json)
+ 1 Jan 2020 - 31 Dec 2026, start pot 500. US 500 below its 200-day on 63 days of 2020, 218 of 2022, 26 of 2023, 42 of 2025, 39 of 2026.
+ The one-US-index rule was reached 3,554 times and refused 1,027 entries, so the patched lines are well exercised.
+   original:                 2,326 orders, 1,207 ledger rows, 43,553 log lines, end pot 1,608.11
+   proposal patch:           identical - orders, ledger, every open_pos decision, final state, and the log files compare equal byte for byte (cmp)
+   proposal + change 1:      identical, byte for byte
+   proposal + changes 1-3:   identical, byte for byte
+ Limits of the replay: daily bars, fills at mid, no spread or funding, dealer-gamma rule off, minimum stake 0.01 everywhere. None of
+ these can differ between the two files, so they do not weaken the identity result.
+
+3. DEMO REPLAY, same seven years (demo flags as the workflow sets them; demo minimum stakes; book starts at 500)
+ ONF signals (RSI(2) under 10 at the US close on US Tech 100): 167.
+                                   opened   refused: one-US-index   refused: 6% index risk cap   skipped: weekend/holiday
+   original                           58            87                      22                          -
+   proposal patch                    127             0                      40                          -
+   proposal + change 1                99             0                      29                         39
+   proposal + changes 1-3            128             0                       0                         39
+ The replay reproduces the real 31 Dec refusal on the original ("already holding US500"). With the proposal patch the same signal is
+ refused again: "SKIP ONF NQ: equity-index risk would be ... > 6% of the book". The real demo state confirms it: index risk held on
+ 31 Dec was 30.20 against a cap of 30.26 (6% of 504.29); ONF needs 5.04. So the patch alone would not have produced the trade.
+
+ ONF result after the proposal patch (gross: no spread, no funding; entry at the final close, the runner deals about 20 min earlier):
+   all 127 trades   +45.4 pts a trade (+24.9 bp), total +5,768 pts, 62% won, t 2.4
+   one night (101)  +43.8 pts (+31.5 bp), 64% won, t 2.9
+   weekend/holiday (26: 25 of three nights, 1 of four)  +51.7 pts but -1.0 bp a trade, 54% won, t 0.0
+   by year (pts a trade): 2020 +113 (8), 2021 +1 (14), 2022 +5 (35), 2023 -6 (13), 2024 +79 (15), 2025 +67 (24), 2026 +109 (18)
+   Costs not in these figures: spread 1-2 pts a trade; funding about 2 bp a night (6 bp over a weekend).
+ With changes 1-3: 128 trades, all one night, +43.6 pts (+27.1 bp), 65% won, t 2.8. 2022 and 2023 are flat to slightly negative.
+ Note: 167 signals in seven years is about 24 a year; the proposal quotes 60 trades for 2020-26 from doc 284. The coded rule fires far
+ more often than that sample. Not investigated here; worth a line in doc 545.
+
+ Other books (proposal patch v original): 79 entry decisions differ and 70 entries have a different size (the book compounds, so
+ every later stake shifts). Two direct causes:
+   a) ONF no longer blocks: 75 entries by other books on US 500 / Wall Street were opened while an ONF position was held. Nearly all
+      were also opened in the original (ONF was seldom held there); the first case that was truly blocked before is
+      27 Oct 2020 us_open RSI4L US500 (original: "already holding NQ").
+   b) ONF now uses the 6% index risk cap: 32 decisions changed with an ONF position open, almost all "equity-index risk would be
+      ... > 6%" refusals of RSI4, RSI4L, TPS, IBS, TOM (e.g. 28 Jan 2020 RSI4 FTSE, 25 Feb 2020 IBS US500, 9 Sep 2020 TPS US500,
+      20 Oct 2020 RSI4L US500, 23 Feb 2021 RSI4 US500, 5 May 2021 RSI4 DAX, 21 Sep 2021 TPS DAX/FTSE/US500, 10 and 21 Jan 2022,
+      18 Apr, 19-26 Jul, 6 Aug and 20 Dec 2024). Full list: python3 -B analyse545.py on the two outputs.
+   Result by book, patch minus original (counted pounds over seven years): ONF +79, RSI4 -84 (156 -> 146 trades), S3 +15, IBS +6,
+   IBS add legs +8, HALLO -6, RSI4L -6, TPS -5, others within 4. Whole book 2,057 -> 2,055: ONF's gain is paid for by the trades it
+   displaces. With change 2 this goes: RSI4 +10, no book worse than -3, whole book 2,057 -> 2,153, and only 6 direct differences remain.
+
+ Demo limits with ONF held beside another US-index position (116 of 127 entries were beside a US 500 / Wall Street position):
+   - 5x exposure as the demo counts it (intended stakes): never breached; open_pos refuses ONF if it would be. Highest on an ONF night
+     4.00x (proposal), 4.78x (with change 2, 13 Sep 2021). The run's own peak is 4.84x without ONF.
+     At the stakes actually PLACED the demo is far above 5x with or without ONF (peak 44x in both runs) because the demo places IG's
+     minimum and counts the intended stake. That is how the demo already works; the patch does not change it.
+   - 6% index risk cap: never breached by ONF as proposed (it is checked and refuses ONF). With change 2 ONF sits outside the cap, as
+     TT and RSI4D already do on demo: up to 1% of the book more index risk than the cap shows, for one night.
+   - Day stop: the demo runner has none. DAY_STOP and FLOOR on line 42 are never read in demo mode. Nothing to breach.
+ Worst overnight ONF loss in the replay:
+   one night: 3 -> 4 Apr 2025, -499 pts (-2.7%); largest in % terms 23 -> 24 Feb 2022 -3.3% (27 Feb 2020 -3.6% once change 2 lets it trade)
+   as proposed (weekends held): 4 -> 7 Apr 2025, -626 pts (-3.6%)
+   as the demo counts it: -0.61% of the book (-0.64% with changes 1-3) = about 3.10 to 3.20 on today's 504 book
+   at the stake placed on today's book (IG minimum 0.01 a point, about three times the intended 0.0033): -499 pts = 4.99; -626 pts = 6.26;
+   a 3.6% night at today's level (about 27,500) = about 9.90. The attached stop on 31 Dec would have been about 1,500 pts away = 15 at 0.01.
+   No ONF trade hit its stop on a gap at the open. Daily bars cannot show a stop touched overnight in the futures session and recovered.
+
+4. THE ONF EXIT, WEEKENDS AND HOLIDAYS
+ Entry: job us_close (line 540). Exit: job us_open, line 572, the next time that job runs with the market TRADEABLE. There is no
+ calendar check. The workflow runs Monday to Friday, so a Friday signal is held to Monday (three nights) and the 31 Dec 2026 signal
+ would have been held to Monday 4 Jan (four nights). In the replay 26 of 127 trades were such holds.
+ Those holds earned nothing in % terms (-1 bp gross, before three nights' funding of about 6 bp) against +31.5 bp for one night, and
+ the worst loss was one of them. The overnight engine (src/ig_overnight_engine.py line 74) refuses the hold unless the next NYSE
+ session is the next calendar day. It uses exchange_calendars, which the daily workflow does not install, so change 1 uses pandas'
+ own holiday rules (no new dependency). Checked against every session in data_daily/NDX.csv 2005-2026: it disagrees on two days only,
+ both one-off closures (5 Dec 2018 and 9 Jan 2025, days of mourning); on those ONF would hold two nights with its stop attached.
+ Live: onf_one_night() is called only inside the '"ONF" in BOOKS' branch, which live never enters. Replay: live byte-identical.
+
+5. EXACT LINES (against the file with proposal 545 applied; onf_545_extra_changes.patch applies them)
+ CHANGE 1a - new function immediately above "def job_close(ig, s, group, hist_fn):"
+   def onf_one_night(day):
+       """ONF (demo only, doc 545): True if the New York Stock Exchange trades on the calendar day after `day`, so the hold is ONE night (doc 284's evidence is
+       per single night; the overnight engine has the same rule). NYSE full-day holidays by rule; a one-off closure (e.g. a day of mourning) is not known here."""
+       from pandas.tseries.holiday import AbstractHolidayCalendar, Holiday, nearest_workday, sunday_to_monday, USMartinLutherKingJr, USPresidentsDay, GoodFriday, USMemorialDay, USLaborDay, USThanksgivingDay
+       class _NYSE(AbstractHolidayCalendar):
+           rules = [Holiday("NewYear", month=1, day=1, observance=sunday_to_monday), USMartinLutherKingJr, USPresidentsDay, GoodFriday, USMemorialDay,
+                    Holiday("Juneteenth", month=6, day=19, start_date="2022-06-19", observance=nearest_workday), Holiday("July4", month=7, day=4, observance=nearest_workday),
+                    USLaborDay, USThanksgivingDay, Holiday("Christmas", month=12, day=25, observance=nearest_workday)]
+       nxt = pd.Timestamp(day) + pd.Timedelta(days=1)
+       return bool(nxt.dayofweek < 5 and not len(_NYSE().holidays(nxt, nxt)))
+ CHANGE 1b - in job_close, replace the line
+                   if d.r2.iloc[-1] < 10:
+   with
+                   if d.r2.iloc[-1] < 10 and not onf_one_night(day): log(f"SKIP ONF {name}: the next US session is not tomorrow (weekend or holiday) - no hold tonight (doc 545)")
+                   elif d.r2.iloc[-1] < 10:
+ CHANGE 2 - same block, in the open_pos call for ONF replace
+                   risk=w * stp)
+   with
+                   risk=w * stp if LIVE else None)   # doc 545: on demo ONF (measurement book, one night) neither uses nor is refused by the equity-index risk cap, as TT and RSI4D on demo (checker 414)
+ CHANGE 3 - in job_open replace
+               h = hist_fn(name); d = add_ind(h[h.index < day].copy()); b = d.iloc[-1]
+               mid = (float(snap["bid"]) + float(snap["offer"])) / 2; k = b.close / mid; atr_ig = b.atr / k
+   with
+               mid = (float(snap["bid"]) + float(snap["offer"])) / 2
+               for p in [p for p in s["pos"] if p["market"] == name and p["book"] == "ONF"]:   # doc 545: the one-night exit comes first and needs no price history (as TT's, checker 369 defect 6)
+                   close_pos(ig, s, p, mid, "next cash open (overnight hold done)", day.date())
+               h = hist_fn(name); d = add_ind(h[h.index < day].copy()); b = d.iloc[-1]
+               k = b.close / mid; atr_ig = b.atr / k
+   and delete the old two-line ONF exit loop a few lines below (after the "final close" log line).
+ Can these affect live? No. 1 and 2 sit inside the ONF entry branch, unreachable on live; in 2 the live arm of the expression is the
+ old value. 3 moves a loop that is empty on live and computes mid from the same two numbers. Replay: byte-identical (section 2).
+
+6. ANYTHING ELSE IN THE ONF PATH
+ - fit(): on demo it always returns a size (the skip branch is live-only). Not a blocker.
+ - Minimum stake: the demo places max(IG minimum, intended) and counts the intended stake. No demo rule refuses a minimum stake that
+   is bigger than intended, so ONF is not blocked. In the replay placed/intended was 0.8 at the median and at most 1.8; on today's
+   504 book it is about 3 (0.01 placed v 0.0033 intended), so the demo account's own P&L on an ONF night is about three times the
+   counted figure. Harmless for the measurement; worth knowing when reading the IG statement.
+ - "not any ONF position" guard (line 540): correct. It does mean that an ONF position whose exit failed blocks the next signal, and
+   ONF has no fallback exit at the close or by day count (MAXD["ONF"] = 1 is never read). Today the exit sits after the Yahoo history
+   fetch inside the per-market try, so a data failure at the open skips it and the job is still marked done (no retry by the backup
+   cron); the position then waits a day with its stop. Change 3 removes that case, as checker 369 did for TT.
+ - Exit loop (line 572): closes every ONF position in that market at the open price; no size or date condition; fine. On a US
+   holiday when IG still quotes the index it would close at that day's 09:35 price. With change 1 no ONF position is open then.
+ - The index risk cap was the real second blocker (section 3): 40 of 167 signals after the proposal patch, including 31 Dec 2026.
+ - Order inside job_close: ONF is the last book on US Tech 100 at the close. With the patch that no longer costs it the slot.
+ - Unrelated, seen in both files: a divide-by-zero warning at line 570 in the replay (a zero open in one local data file). Same in
+   original and patched; not part of this change.
