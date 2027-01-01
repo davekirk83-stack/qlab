@@ -24,6 +24,9 @@ STATE = f"{OUT}/noise_state.json"; TRADES = f"{OUT}/noise_trades.csv"
 TZ = "America/New_York"; DECIDE = [600 + 30 * k for k in range(12)]   # 10:00 .. 15:30 as minutes after midnight NY
 DISASTER = 0.015
 BRAKE = os.environ.get("IG_NOISE_BRAKE", "1") == "1"   # doc 290: no trading the day after a 3%+ close-to-close move (2016-26: Sharpe 1.25 -> 1.61, both halves)
+try: EARLY = 0 if LIVE else int(os.environ.get("IG_NOISE_CLOSE_EARLY", "0") or 0)   # register S7 (1 Jan 2027): DEMO ONLY - close the end-of-day position this many minutes before the cash close (5 = on the bar ending 15:55 NY); ignored on live
+except Exception: EARLY = 0
+if EARLY not in (0, 5, 10): EARLY = 0
 
 
 def utcnow(): return dt.datetime.now(dt.timezone.utc)
@@ -113,6 +116,7 @@ class NoiseEngine:
             if ny.weekday() >= 5: return
             cm = close_minute(day)
             if cm is None: return
+            if EARLY and m == cm - EARLY and self.st.get("pos"): self.close(f"early close {EARLY} min before the cash close (demo test S7)"); return
             if m == cm and self.st.get("pos"): self.close("cash close"); return
             if m in DECIDE and m < cm: self.step(m, day)
         except Exception: log("step error:", traceback.format_exc())

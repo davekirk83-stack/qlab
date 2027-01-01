@@ -1,0 +1,163 @@
+CHECKER 553 - noise momentum, demo-only early close (IG_NOISE_CLOSE_EARLY) - 1 Jan 2027
+
+VERDICT: APPROVE the proposal file as is (runs/research/checker553/proposal/ig_noise_engine.py). No amended file written - no fault found.
+
+WHAT WAS CHECKED
+Own harness (harness.py; full output harness_out.txt): both files loaded as separate modules with a stub ig_mode (OUT = temp dir, LIVE True/False),
+stub live_limits, stub range engine, stub IG client, stub book, fixed clock. Synthetic 5-minute bars (20 prior NYSE sessions + the test day) fed one by
+one through on_bar5, so the real decide()/step()/open()/close()/book() run. Days: 2025-07-08 (close 16:00 NY) and 2025-07-03 (half day, close 13:00 NY).
+Day shapes: up (long from 10:00), down (short from 10:00), flat (no trade), late (entry at the last decision), whip (in, stopped, in again), plus a
+position already held at the start; dry and non-dry; the early bar missed; IG close failing at the early bar or at the cash close; job ending at 15:50/15:55/16:00.
+Compared per run: every close() call (NY minute + text), every open, every IG call, the trades file, the state file and the log lines.
+
+REQUIREMENT 1 - flag unset, or LIVE whatever the flag: identical to the current file.  PASS
+  360 of 360 paired runs identical in events, IG calls, trades file, state file and log text:
+  (a) unset demo; (b) flag=5 LIVE, flag=10 LIVE, unset LIVE; (d) "abc", "7", "", "0", "5.0", "-5" demo.
+  The diff is 3 lines at import (EARLY) and 1 line in on_bar5 that does nothing when EARLY == 0.
+
+REQUIREMENT 2 - flag=5 on demo.  PASS
+  - position held at 15:55 NY (12:55 on the half day): closed once, text "early close 5 min before the cash close (demo test S7)"; nothing at 16:00/13:00.
+  - no entry after it: the last decision is 15:30 (12:30 on a half day) and on_bar5 returns at the early bar; no open() after the early minute in any run.
+  - early bar missed: normal "cash close" at 16:00 / 13:00, identical to the original.
+  - IG error on the early close: position kept, closed by the normal "cash close" 5 minutes later (one successful IG close only).
+  - no position at the early bar: identical to the original.
+  - decisions 10:00-15:30, stops/reversals, stale_check at start-up and end_of_job: identical before the early minute and in the start-up/job-end tests.
+  flag=10 behaves the same way at 15:50 / 12:50.
+
+REQUIREMENT 3 - no crash paths.  PASS
+  Env values tried on demo and live (value -> EARLY): see table [0] below. Anything other than 5 or 10 gives 0; live is always 0; no exception at import.
+  (" 5 ", "05" and a non-ASCII digit five are read as 5 - harmless.)  The new line sits inside on_bar5's existing try/except.
+
+HARNESS TABLE (condensed; scenario = day shape / dry or ig stub / extras)
+[0] env parsing (value -> EARLY demo / EARLY live)
+   None     -> demo 0   live 0
+   ''       -> demo 0   live 0
+   '0'      -> demo 0   live 0
+   '5'      -> demo 5   live 0
+   '10'     -> demo 10   live 0
+   ' 5 '    -> demo 5   live 0
+   '05'     -> demo 5   live 0
+   '5.0'    -> demo 0   live 0
+   '7'      -> demo 0   live 0
+   '15'     -> demo 0   live 0
+   '-5'     -> demo 0   live 0
+   'abc'    -> demo 0   live 0
+   '5m'     -> demo 0   live 0
+   '1e1'    -> demo 0   live 0
+   'True'   -> demo 0   live 0
+   'None'   -> demo 0   live 0
+   '٥'      -> demo 5   live 0
+
+[1] identity vs the original (whole-day event list, IG calls, trades file, state file and log lines compared)
+   case                   day        scenario                   orig closes                              candidate closes                         same
+   (a) unset, demo        2025-07-08 up/ig                      16:00 'cash close'                       16:00 'cash close'                       SAME
+   (a) unset, demo        2025-07-08 flat/ig                    -                                        -                                        SAME
+   (a) unset, demo        2025-07-08 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   (a) unset, demo        2025-07-03 up/ig                      13:00 'cash close'                       13:00 'cash close'                       SAME
+   (a) unset, demo        2025-07-03 flat/ig                    -                                        -                                        SAME
+   (a) unset, demo        2025-07-03 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   (b) flag=5, LIVE       2025-07-08 up/ig                      16:00 'cash close'                       16:00 'cash close'                       SAME
+   (b) flag=5, LIVE       2025-07-08 flat/ig                    -                                        -                                        SAME
+   (b) flag=5, LIVE       2025-07-08 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   (b) flag=5, LIVE       2025-07-03 up/ig                      13:00 'cash close'                       13:00 'cash close'                       SAME
+   (b) flag=5, LIVE       2025-07-03 flat/ig                    -                                        -                                        SAME
+   (b) flag=5, LIVE       2025-07-03 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   (d) 'abc', demo        2025-07-08 up/ig                      16:00 'cash close'                       16:00 'cash close'                       SAME
+   (d) 'abc', demo        2025-07-08 flat/ig                    -                                        -                                        SAME
+   (d) 'abc', demo        2025-07-08 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   (d) 'abc', demo        2025-07-03 up/ig                      13:00 'cash close'                       13:00 'cash close'                       SAME
+   (d) 'abc', demo        2025-07-03 flat/ig                    -                                        -                                        SAME
+   (d) 'abc', demo        2025-07-03 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   (d) '7', demo          2025-07-08 up/ig                      16:00 'cash close'                       16:00 'cash close'                       SAME
+   (d) '7', demo          2025-07-08 flat/ig                    -                                        -                                        SAME
+   (d) '7', demo          2025-07-08 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   (d) '7', demo          2025-07-03 up/ig                      13:00 'cash close'                       13:00 'cash close'                       SAME
+   (d) '7', demo          2025-07-03 flat/ig                    -                                        -                                        SAME
+   (d) '7', demo          2025-07-03 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   (d) '', demo           2025-07-08 up/ig                      16:00 'cash close'                       16:00 'cash close'                       SAME
+   (d) '', demo           2025-07-08 flat/ig                    -                                        -                                        SAME
+   (d) '', demo           2025-07-08 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   (d) '', demo           2025-07-03 up/ig                      13:00 'cash close'                       13:00 'cash close'                       SAME
+   (d) '', demo           2025-07-03 flat/ig                    -                                        -                                        SAME
+   (d) '', demo           2025-07-03 flat/ig/held               10:00 'stop (band/TWAP)'                 10:00 'stop (band/TWAP)'                 SAME
+   identity runs: 360 of 360 identical (only a sample of rows printed above; any DIFFERENT row is always printed)
+
+[2] flag on, DEMO: original vs candidate
+   flag  day        scenario                   orig: opens | closes                                       candidate: opens | closes                                                              verdict
+   5     2025-07-08 up/dry                     10:00 + | 16:00 'cash close'                               10:00 + | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 up/ig                      10:00 + | 16:00 'cash close'                               10:00 + | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 down/dry                   10:00 - | 16:00 'cash close'                               10:00 - | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 down/ig                    10:00 - | 16:00 'cash close'                               10:00 - | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 flat/dry                   - | -                                                      - | -                                                                                  OK (same as original)
+   5     2025-07-08 flat/ig                    - | -                                                      - | -                                                                                  OK (same as original)
+   5     2025-07-08 late/dry                   15:30 + | 16:00 'cash close'                               15:30 + | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 late/ig                    15:30 + | 16:00 'cash close'                               15:30 + | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 whip/dry                   12:00 + | 16:00 'cash close'                               12:00 + | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 whip/ig                    12:00 + | 16:00 'cash close'                               12:00 + | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 flat/dry/held              - | 10:00 'stop (band/TWAP)'                               - | 10:00 'stop (band/TWAP)'                                                           OK (same as original)
+   5     2025-07-08 flat/ig/held               - | 10:00 'stop (band/TWAP)'                               - | 10:00 'stop (band/TWAP)'                                                           OK (same as original)
+   5     2025-07-08 up/ig/skip 12:55,15:55     10:00 + | 16:00 'cash close'                               10:00 + | 16:00 'cash close'                                                           OK (early bar missed -> normal close at 16:00)
+   5     2025-07-08 up/ig/fail@16:00           10:00 + | 16:00 'cash close'                               10:00 + | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 up/ig/fail@13:00           10:00 + | 16:00 'cash close'                               10:00 + | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 up/dry/eoj@15:50           10:00 + | -                                                10:00 + | -                                                                            OK (same as original)
+   5     2025-07-08 up/dry/eoj@15:55           10:00 + | 15:55 'job end at the cash close'                10:00 + | 15:55 'job end at the cash close'                                            OK (same as original)
+   5     2025-07-08 up/ig/eoj@16:00            10:00 + | 16:00 'job end at the cash close'                10:00 + | 15:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 15:55, nothing after)
+   5     2025-07-08 up/ig/skip 15:55           10:00 + | 16:00 'cash close'                               10:00 + | 16:00 'cash close'                                                           OK (early bar missed -> normal close at 16:00)
+   5     2025-07-08 up/ig/fail@15:55           10:00 + | 16:00 'cash close'                               10:00 + | 15:55 'early close 5 min before the cash close (demo test S7)'; 16:00 'cash close' OK (early close fails -> normal close at 16:00)
+   5     2025-07-08 up/dry/skip 15:55          10:00 + | 16:00 'cash close'                               10:00 + | 16:00 'cash close'                                                           OK (early bar missed -> normal close at 16:00)
+   5     2025-07-08 flat/ig/held/skip 15:55    - | 10:00 'stop (band/TWAP)'                               - | 10:00 'stop (band/TWAP)'                                                           OK (same as original)
+   5     2025-07-03 up/dry                     10:00 + | 13:00 'cash close'                               10:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 up/ig                      10:00 + | 13:00 'cash close'                               10:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 down/dry                   10:00 - | 13:00 'cash close'                               10:00 - | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 down/ig                    10:00 - | 13:00 'cash close'                               10:00 - | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 flat/dry                   - | -                                                      - | -                                                                                  OK (same as original)
+   5     2025-07-03 flat/ig                    - | -                                                      - | -                                                                                  OK (same as original)
+   5     2025-07-03 late/dry                   12:30 + | 13:00 'cash close'                               12:30 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 late/ig                    12:30 + | 13:00 'cash close'                               12:30 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 whip/dry                   12:00 + | 13:00 'cash close'                               12:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 whip/ig                    12:00 + | 13:00 'cash close'                               12:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 flat/dry/held              - | 10:00 'stop (band/TWAP)'                               - | 10:00 'stop (band/TWAP)'                                                           OK (same as original)
+   5     2025-07-03 flat/ig/held               - | 10:00 'stop (band/TWAP)'                               - | 10:00 'stop (band/TWAP)'                                                           OK (same as original)
+   5     2025-07-03 up/ig/skip 12:55,15:55     10:00 + | 13:00 'cash close'                               10:00 + | 13:00 'cash close'                                                           OK (early bar missed -> normal close at 13:00)
+   5     2025-07-03 up/ig/fail@16:00           10:00 + | 13:00 'cash close'                               10:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 up/ig/fail@13:00           10:00 + | 13:00 'cash close'                               10:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 up/dry/eoj@15:50           10:00 + | 13:00 'cash close'                               10:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 up/dry/eoj@15:55           10:00 + | 13:00 'cash close'                               10:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 up/ig/eoj@16:00            10:00 + | 13:00 'cash close'                               10:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'               OK (one close at 12:55, nothing after)
+   5     2025-07-03 up/ig/skip 12:55           10:00 + | 13:00 'cash close'                               10:00 + | 13:00 'cash close'                                                           OK (early bar missed -> normal close at 13:00)
+   5     2025-07-03 up/ig/fail@12:55           10:00 + | 13:00 'cash close'                               10:00 + | 12:55 'early close 5 min before the cash close (demo test S7)'; 13:00 'cash close' OK (early close fails -> normal close at 13:00)
+   5     2025-07-03 up/dry/skip 12:55          10:00 + | 13:00 'cash close'                               10:00 + | 13:00 'cash close'                                                           OK (early bar missed -> normal close at 13:00)
+   5     2025-07-03 flat/ig/held/skip 12:55    - | 10:00 'stop (band/TWAP)'                               - | 10:00 'stop (band/TWAP)'                                                           OK (same as original)
+
+[3] stale_check at start-up and end_of_job, flag=5 demo vs original
+   original           [('2025-07-08 15:56', '2025-07-08', 'kept at start', 'closed at job end'), ('2025-07-08 16:00', '2025-07-08', 'closed at start', '-'), ('2025-07-08 09:00', '2025-07-07', 'closed at start', '-'), ('2025-07-03 12:56', '2025-07-03', 'kept at start', 'kept at job end'), ('2025-07-03 13:05', '2025-07-03', 'kept at start', 'kept at job end')]
+   proposal flag=5    [('2025-07-08 15:56', '2025-07-08', 'kept at start', 'closed at job end'), ('2025-07-08 16:00', '2025-07-08', 'closed at start', '-'), ('2025-07-08 09:00', '2025-07-07', 'closed at start', '-'), ('2025-07-03 12:56', '2025-07-03', 'kept at start', 'kept at job end'), ('2025-07-03 13:05', '2025-07-03', 'kept at start', 'kept at job end')]
+
+   proposal: NO FAILURES
+(flag=10 rows and the remaining identity rows are in harness_out.txt; all OK / SAME.)
+
+EVIDENCE CHECK
+runs/research/nm_close_early/run.py re-run from the repo root: output identical to out.txt.
+Own code (evidence_check.py, plain csv/dict lookups, bars taken as stamped at bar START: 15:55 price = close of the bar stamped 15:54, 16:00 = close of the bar stamped 15:59):
+end-of-day trades: 793 | exit bar start minute (NY) counts: {775: 8, 955: 785}
+full-session end-of-day trades: 785 missing a 15:54 or 15:59 bar: 0
+15:55 -> 16:00 (close of 15:54 bar to close of 15:59 bar), x side: mean -0.43bp = -1.09 pts at 25300, t -0.83, n 785; 2016-20 -1.45 pts (n 327), 2021-26 -0.83 pts (n 458); 95% range of the mean -3.6 to +1.5 pts; share of trades where the last 5 min helped 47%; sd per trade 37 pts
+same, from the OPEN of the 15:55 bar: mean -0.41bp = -1.04 pts at 25300, t -0.79, n 785; 2016-20 -1.32 pts (n 327), 2021-26 -0.83 pts (n 458); 95% range of the mean -3.5 to +1.5 pts; share of trades where the last 5 min helped 48%; sd per trade 37 pts
+15:50 -> 16:00 (flag = 10): mean +0.67bp = +1.69 pts at 25300, t +0.79, n 785; 2016-20 +3.62 pts (n 327), 2021-26 +0.31 pts (n 458); 95% range of the mean -2.5 to +5.6 pts; share of trades where the last 5 min helped 47%; sd per trade 60 pts
+
+Confirmed: about -1.1 points at 25300 (mine -1.09, t -0.83, n 785; both halves negative: -1.45 and -0.83).
+Is "leaving at 15:55 costs nothing in the backtest" fair?  Yes, as worded. The mean is not distinguishable from zero (95% range about -3.6 to +1.5 points;
+the last 5 minutes helped the position 47% of the time), so the backtest shows no cost - and equally no gain: the -1.1 must not be read as an edge.
+The case for the change rests entirely on the 12.7-point live fill shortfall from 13 trades, which the backtest cannot test; that is what the demo flag is for.
+Even at the unfavourable end of the range (+1.5 points cost) the claimed saving would be several times larger if it is real.
+
+NOTES (none is a fault in the patch)
+1. run.py keeps "full sessions" by whether QQQ has a 15:59 bar, so 5 of the 8 half-day trades (which the backtest closed at 13:00) are counted with a
+   15:55-16:00 move they were never exposed to (n 790 vs my 785). Effect on the result: none (-1.1 either way).
+2. Flag=10 is allowed by the code but is not supported by the evidence (15:50 -> 16:00 was worth +1.7 points to the position, not significant). Only "5" is planned; keep it so.
+3. The start-up log line and the docstring still say "flat at 16:00" when the flag is on - cosmetic; the trades file carries the distinct "early close..." text, so demo fills can be separated.
+4. Already in the current file and unchanged: stale_check and end_of_job use fixed 16:00 / 15:55 clock times, so on a half day a position left after 13:00 is
+   not closed by them until 16:00. Not made worse by the patch (with the flag on, the engine now gets two chances - 12:55 and 13:00 - instead of one).
+5. ig-live.yml does not set the flag, and the code forces 0 when LIVE regardless.
+
+FAULTS: none.

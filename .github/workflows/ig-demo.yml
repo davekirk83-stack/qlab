@@ -72,6 +72,7 @@ jobs:
           IG_SPIKE_STOP: "spike"   # 27 Nov (doc 268): wider spike-bar stop on demo first
           IG_OVERNIGHT: "1"   # doc 300: overnight Nasdaq (close -> next open, weeknights, above the 200-day), demo
           IG_NOISE: "1"   # docs 287/288 (29 Nov): noise-area intraday momentum on US Tech 100, demo; promotion rule applies
+          IG_NOISE_CLOSE_EARLY: "5"   # register S7 / checker 553 (1 Jan 2027): demo noise momentum closes on the bar ending 15:55 NY; live unchanged (compare exit fills)
           IG_SCORE: "1"   # docs 307-311 (3 Dec, DK "Yes"): AuclairsDad score book on US Tech 100, demo only; promotion rule applies
           IG_FLUSH: "1"   # docs 329/331/341 (4 Dec): flush-bid book on US Tech 100, demo only (the engine refuses live); promotion rule applies
           IG_COIL_SKIP_UTC: "7-13"   # doc 420 (22 Dec): demo Coil stands aside 07:00-13:00 UTC; live unchanged (compare the two)

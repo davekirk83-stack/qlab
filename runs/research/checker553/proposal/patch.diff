@@ -1,0 +1,6 @@
+26a27,29
+> try: EARLY = 0 if LIVE else int(os.environ.get("IG_NOISE_CLOSE_EARLY", "0") or 0)   # register S7 (1 Jan 2027): DEMO ONLY - close the end-of-day position this many minutes before the cash close (5 = on the bar ending 15:55 NY); ignored on live
+> except Exception: EARLY = 0
+> if EARLY not in (0, 5, 10): EARLY = 0
+115a119
+>             if EARLY and m == cm - EARLY and self.st.get("pos"): self.close(f"early close {EARLY} min before the cash close (demo test S7)"); return
