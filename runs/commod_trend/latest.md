@@ -1,23 +1,23 @@
-# Commodity trend paper book, prices to 2026-12-30
+# Commodity trend paper book, prices to 2026-12-31
 
 Paper only. Long what has risen over 12 months, short what has fallen; smaller stakes in wilder markets. Counted from January 2027.
 
-Positions set at the November 2026 month end:
+Positions set at the December 2026 month end:
 
 | Market | Side | Stake (units) | 12-month return | Volatility | This month so far | On the stake |
 |---|---|---|---|---|---|---|
-| US crude | long | 0.35 | +93% | 43% | -5.2% | -1.8% |
-| Brent | long | 0.34 | +104% | 44% | -3.9% | -1.3% |
-| Natural gas | short | 0.32 | -35% | 47% | -5.6% | +1.8% |
-| Gasoline | long | 0.37 | +70% | 41% | +0.4% | +0.2% |
-| Gold | short | 0.59 | -14% | 25% | -3.0% | +1.8% |
-| Silver | short | 0.33 | -24% | 46% | -6.1% | +2.0% |
-| Platinum | short | 0.41 | -22% | 37% | +4.7% | -1.9% |
-| Palladium | short | 0.41 | -39% | 36% | +1.3% | -0.5% |
-| Copper | long | 0.54 | +2% | 28% | -1.3% | -0.7% |
-| Corn | short | 0.94 | -4% | 16% | -2.0% | +1.9% |
-| Wheat | long | 0.75 | +3% | 20% | -5.7% | -4.3% |
-| Soybeans | long | 1.05 | +12% | 14% | +0.3% | +0.3% |
-| Sugar | long | 0.54 | +16% | 28% | -7.8% | -4.2% |
+| US crude | long | 0.35 | +97% | 42% | +0.0% | +0.0% |
+| Brent | long | 0.34 | +114% | 44% | +0.0% | +0.0% |
+| Natural gas | short | 0.27 | -29% | 55% | +0.0% | -0.0% |
+| Gasoline | long | 0.41 | +90% | 37% | +0.0% | +0.0% |
+| Gold | short | 0.56 | -18% | 27% | +0.0% | -0.0% |
+| Silver | short | 0.31 | -41% | 49% | +0.0% | -0.0% |
+| Platinum | short | 0.38 | -30% | 40% | +0.0% | -0.0% |
+| Palladium | short | 0.36 | -41% | 42% | +0.0% | -0.0% |
+| Copper | long | 0.44 | +3% | 34% | +0.0% | +0.0% |
+| Corn | short | 0.99 | -5% | 15% | +0.0% | -0.0% |
+| Wheat | long | 0.82 | +0% | 18% | +0.0% | +0.0% |
+| Soybeans | long | 1.03 | +22% | 15% | +0.0% | +0.0% |
+| Sugar | long | 0.57 | +7% | 26% | +0.0% | +0.0% |
 
 No completed month yet.

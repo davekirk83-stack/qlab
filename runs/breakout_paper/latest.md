@@ -1,4 +1,4 @@
-# Breakout paper book, 15-minute bars to 2026-12-31 03:00 UTC
+# Breakout paper book, 15-minute bars to 2027-01-01 03:00 UTC
 
 Paper only, no orders. Prior-day-high breakout in an uptrend on ten coins, trailed on the 4-hour swings (doc 498, checker 498: weak, unproven).
 Counted from 29 Dec 2026. Expect about 4 trades a week, 1 in 4 a winner, long losing runs. Judge at 100+ trades on the excess over the benchmark.
