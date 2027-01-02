@@ -458,7 +458,7 @@ def ibs_close(ig, s, name, epic, d, k, mid, day):
     f_ = fit(s, round(5 * atr_ig, 1), atr_ig, ig.min_size(epic), name)
     if f_: sz, w, stp = f_; open_pos(ig, s, "IBS", name, epic, sz, mid, k, stop_pts=stp, want=w, risk=w * stp)
 
-def con_sleeves(d):
+def con_sleeves(d, mdd=False):
     """Which of the five published sleeves are in a trade AFTER the last bar's close (doc 306 rules, unchanged; same logic as
     src/research/published_daily_index.py trades(): enter at a signal close, exit at the first later close meeting the sleeve's exit, no entry on an exit day)."""
     c, h, l = d.close, d.high, d.low; ma200 = c.rolling(200).mean(); ma5 = c.rolling(5).mean(); r2 = rsi(c, 2); up = c > ma200
@@ -468,6 +468,8 @@ def con_sleeves(d):
     mon = (pd.Series(c.index.dayofweek, index=c.index) == 0) & (c < c.shift(1))
     S = {"Double 7s": (up & (c == c.rolling(7).min()), c >= hi7), "Cumulative RSI2": (up & (cr < 35), r2 > 65),
          "3-Day High/Low": (up & (c < ma5) & lhll, c > ma5), "R3": (up & r3, r2 > 70), "Turnaround Tuesday": (mon, pd.Series(True, index=c.index))}
+    if mdd:   # register 032 / checker 568 (2 Jan 2027), DEMO ONLY, US Tech 100 only: Multiple Days Down with no 200-day rule as a sixth vote (4 of the last 5 closes down and under the 5-day mean; out above the 5-day mean)
+        S["Multiple Days Down"] = (((c < c.shift(1)).astype(int).rolling(5).sum() >= 4) & (c < ma5), c > ma5)
     on = []
     for nm, (e, x) in S.items():
         E = e.fillna(False).values; X = x.fillna(False).values; inn = False
@@ -482,7 +484,7 @@ def con_close(ig, s, name, epic, d, k, mid, day):
     """Connors stack, tradeable form (doc 337): hold ONE position while at least one of the five published dip sleeves is in a trade; flat
     otherwise. Tested at 1x, close to close, IG costs: US Tech 100 +8.9%/yr 2000-15 (worst DD -23%), +9.1%/yr 2016-26 (-15.6%, 9 of 11 years up);
     US500 +5.8% / +7.2% (-21.5% / -15.5%). In the market about a third of the time. Disaster stop 5 ATR (not in the test). DEMO ONLY."""
-    on = con_sleeves(d); held = [p for p in s["pos"] if p["market"] == name and p["book"] == "CON"]
+    on = con_sleeves(d, mdd=(not LIVE and name == "NQ" and os.environ.get("IG_CON_MDD", "") == "1")); held = [p for p in s["pos"] if p["market"] == name and p["book"] == "CON"]
     log(f"CON {name}: sleeves on: {', '.join(on) if on else 'none'}")
     for p in held:
         p["days"] = int((d.index > pd.Timestamp(p["entered"])).sum())

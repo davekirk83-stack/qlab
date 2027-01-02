@@ -1,0 +1,40 @@
+APPROVE
+Checker 568 - Multiple Days Down as a sixth CON vote on US Tech 100, demo only. Independent check, 2 Jan 2027. No fault found in the code; no amended file written. The code does what it says and cannot touch live. The evidence behind the idea is thinner than the headline figures suggest (finding 6) - fine for a demo measurement, not a case for live.
+Own code: check123.py (output out_check123.txt), bt.py (output out_bt.txt), in this folder.
+
+1. LIVE SAFETY - passes.
+   - Diff of proposal against src/ig_daily_books.py: 2 lines changed (the con_sleeves signature, the one call in con_close) and 2 lines added (the "if mdd:" pair). Compared statement by statement (81 top-level statements each side): only con_sleeves and con_close differ.
+   - con_sleeves is called in exactly one place (line 487) and the name appears nowhere else in the file. Nothing else under src/ or .github/ calls it.
+   - The flag passed is: not LIVE and name == "NQ" and IG_CON_MDD == "1". LIVE is set once (line 37, IG_MODE == "live") and never reassigned. I evaluated that expression for live/demo x 8 market names x 10 settings of IG_CON_MDD (unset, "", "1", "0", "true", " 1", "1 ", "yes", "TRUE", "on"): in live mode it is False in every case, including IG_CON_MDD=1 and name NQ.
+   - With mdd=False (and with the argument left out) the proposal's con_sleeves gave the same list as the current file's at every one of the last 1,500 end dates on NDX, SPX, DJI, DAX, FTSE, RUT, N225 and CAC, on both the whole history and a 750-bar (Yahoo 3-year) frame, with the last bar's open blanked as in the runner: 24,000 frames, 0 differences.
+   - .github/workflows/ig-daily-live.yml is not in the proposal, is identical to the committed copy, and does not contain IG_CON_MDD. The proposal's ig-daily.yml differs from the current one by the single added env line.
+
+2. DEMO SCOPE - passes. The only combination that turns the sleeve on is demo + name "NQ" + IG_CON_MDD exactly "1". US500 CON on demo gets mdd=False, i.e. today's behaviour. With the flag on, the five existing sleeves are returned unchanged and in the same order (24,000 frames, 0 differences); the new name is only appended.
+
+3. RULE MATCH - passes. My own version of the rule (walked over the whole history) agreed with "Multiple Days Down" in con_sleeves(d, mdd=True) on every one of the last 1,500 end dates, on all eight indices, both frame lengths: 0 mismatches. On NDX the vote was on at 199 of those closes and was the only vote on at 51.
+   - The 400-bar walk: it starts flat 400 bars back. It can only disagree with a full-history walk if a trade open before that point is still open at the end, i.e. 400 closes in a row without one above the 5-day mean. Longest such run in any of the eight files, 2000-26: 19 bars (NDX 14). So not in practice.
+   - "No entry on an exit day" cannot matter for this sleeve: entry needs the close under the 5-day mean, exit needs it above.
+   - How d is built: today_bar() takes the history (Yahoo 3 years, patched from IG if stale; or data_daily with --local) strictly before today, adds ONE row for today from IG's snapshot (close = current mid scaled to Yahoo's level, high/low of the day so far, open = NaN), then add_ind. Columns open/high/low/close + atr (20-day), ma200, ma5, r2, r4. So today's unfinished bar IS the last row - the vote is judged about 20 minutes before the cash close, the same convention every CON sleeve already uses. The sleeve uses closes only, so the blank open is harmless. At the start of the frame the first 4 bars have no 5-day mean and count as no signal.
+
+4. BACKTEST - reproduces exactly from my own code (own RSI, own sleeve walks, own stop/cost loop).
+   NDX, 5 x 14-day ATR stop, 1.9bp a night + 1bp an entry:
+     2000-12: five votes +8.12% a year, largest fall -23.4%  |  + MDD vote +17.75%, -28.4%
+     2013-26: five votes +9.35%, -17.3%                       |  + MDD vote +10.41%, -17.8%
+     2009-26: five votes +8.65%, -23.4%                       |  + MDD vote +10.05%, -21.6%
+   Stops hit 31 / 33, MDD-only days 331 - all identical to out_vote2.txt. SPX also matches line for line (2000-12 +6.46% -> +6.45%; 2013-26 +6.99% -> +6.07%, largest fall -15.0% -> -32.5%): worse, as stated.
+   Pass mark in RULES_vote2.md (higher in both halves, 2013-26 fall no more than 2 points deeper): MET on NDX on my numbers (+9.63 and +1.06 points a year; fall 0.5 points deeper). Not met on SPX.
+   Look-ahead in vote2.py: none found. A signal at close t-1 is held over day t; the stop uses the ATR and close of t-1; a gap through the stop is filled at the open; re-entry after a stop is at that day's close with a new entry cost.
+
+5. CRASH PATHS - none new. con_sleeves with mdd=True returned [] without error on frames of 0, 1, 2, 3, 4, 5, 6, 7 rows, and ran cleanly at 199/200/201/400/401 rows and with NaN closes (one mid-frame, the last, the first ten, all). The call sits inside con_close's existing try/except in any case.
+
+6. HOW STRONG IS THE EVIDENCE - weaker than the headline. Not a code fault, but DK should know it before this is ever proposed for live:
+   - 65% of the whole NDX gain comes from 2000-02 (+90.9 of +139.7 points summed over 27 years). From 2003 on the vote adds about +2.0 points a year.
+   - 2013-26 rests on one year. The vote adds +14.8 points over the 14 years, of which 2022 is +22.9. Without 2022 it LOSES: five votes +10.61% a year, with the vote +9.98%. Years better 6, worse 5, no difference 3.
+   - The days the new vote alone holds the position: 2013-26 only 82 days, +12.9bp a day, t 0.49 - not distinguishable from nothing. Whole period 331 days, t 2.3, carried by 2000-02.
+   - Over the whole history the largest fall gets deeper (-23.4% -> -28.4%); the pass mark only looked at 2013-26.
+   - The same rule on US 500 loses. A rule that works on one of two near-identical indices is more likely period luck than an edge.
+   - 20-day ATR (the runner's) instead of 14: result survives. 2000-12 +8.31% -> +17.47%; 2013-26 +9.58% -> +10.58%, fall -17.8% -> -18.4%; 2009-26 +8.94% -> +10.29%. Pass mark still met. It also survives no stop and doubled costs.
+
+7. SMALL NOTES (no action needed).
+   - On demo the extra vote keeps the US Tech 100 CON position open about 12 more days a year; that position counts toward the demo 5x exposure cap, so it could very occasionally crowd out another demo entry.
+   - The ledger's "sleeves" field will now sometimes read "Multiple Days Down"; nothing in src/ parses that field.

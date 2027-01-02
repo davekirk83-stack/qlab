@@ -41,6 +41,7 @@ jobs:
           IG_FRANCE: "1"        # 27 Dec (doc 479, checker 480): DEMO-ONLY - France 40 on the RSI4 book. The runner ignores this flag in live mode.
           IG_RUSSELL: "1"       # 26 Dec (doc 477, checker 478): DEMO-ONLY - US Russell 2000 on the IBS (bottom 10% of range) and RSI4L (RSI(4) below 25) books. The runner ignores this flag in live mode.
           IG_ADD_RULE: "1"      # 26 Dec (doc 473, checker 473): DEMO-ONLY add rule - one more unit on an RSI4L trade under water after day 3 and an IBS trade under water at the close of day 2. The runner ignores this flag in live mode.
+          IG_CON_MDD: "1"       # 2 Jan 2027 (register 032, checker 568): DEMO-ONLY - Multiple Days Down (no 200-day rule) as a sixth vote in the Connors stack on US Tech 100. The runner ignores this flag in live mode.
           IG_USERNAME: ${{ secrets.IG_USERNAME_DEMO_ACCOUNT || secrets.IIG_USERNAME_DEMO_ACCOUNT }}
           IG_PASSWORD: ${{ secrets.IG_PASSWORD_DEMO_ACCOUNT }}
           IG_API_KEY: ${{ secrets.IG_API_KEY_DEMO_ACCOUNT }}

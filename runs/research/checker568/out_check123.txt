@@ -1,0 +1,47 @@
+top-level nodes: 81 81 differing: ['con_sleeves', 'con_close']
+diff lines: removed 2 added 4
+con_sleeves calls in proposal: [(487, "con_sleeves(d, mdd=not LIVE and name == 'NQ' and (os.environ.get('IG_CON_MDD', '') == '1'))")]
+names 'con_sleeves' anywhere (incl. aliasing): [487]
+assignments to LIVE: [(37, "LIVE = MODE == 'live'")] | global LIVE: []
+mdd expr: not LIVE and name == 'NQ' and (os.environ.get('IG_CON_MDD', '') == '1')
+live combos where mdd is not False: [] | combos where mdd True: [(False, 'NQ', '1')]
+NDX: 1500 end dates 2021-01-12..2026-12-31; MDD vote on at 199 closes, on ALONE at 51; longest run of closes not above 5-day mean in whole file: 14 bars
+SPX: 1500 end dates 2021-01-12..2026-12-31; MDD vote on at 216 closes, on ALONE at 43; longest run of closes not above 5-day mean in whole file: 17 bars
+DJI: 1500 end dates 2021-01-12..2026-12-31; MDD vote on at 248 closes, on ALONE at 58; longest run of closes not above 5-day mean in whole file: 19 bars
+DAX: 1500 end dates 2021-02-11..2026-12-30; MDD vote on at 213 closes, on ALONE at 51; longest run of closes not above 5-day mean in whole file: 17 bars
+FTSE: 1500 end dates 2021-01-22..2026-12-31; MDD vote on at 262 closes, on ALONE at 53; longest run of closes not above 5-day mean in whole file: 14 bars
+RUT: 1500 end dates 2021-01-12..2026-12-31; MDD vote on at 276 closes, on ALONE at 103; longest run of closes not above 5-day mean in whole file: 17 bars
+N225: 1500 end dates 2020-11-11..2026-12-30; MDD vote on at 232 closes, on ALONE at 52; longest run of closes not above 5-day mean in whole file: 19 bars
+CAC: 1500 end dates 2021-02-24..2026-12-31; MDD vote on at 276 closes, on ALONE at 74; longest run of closes not above 5-day mean in whole file: 19 bars
+frames compared: 24000 mismatches: {'A': 0, 'B': 0, 'C': 0, 'D': 0}
+  rows=0 mdd=False: [] | current: []
+  rows=0 mdd=True: []
+  rows=1 mdd=False: [] | current: []
+  rows=1 mdd=True: []
+  rows=2 mdd=False: [] | current: []
+  rows=2 mdd=True: []
+  rows=3 mdd=False: [] | current: []
+  rows=3 mdd=True: []
+  rows=4 mdd=False: [] | current: []
+  rows=4 mdd=True: []
+  rows=5 mdd=False: [] | current: []
+  rows=5 mdd=True: []
+  rows=6 mdd=False: [] | current: []
+  rows=6 mdd=True: []
+  rows=7 mdd=False: [] | current: []
+  rows=7 mdd=True: []
+  rows=199 mdd=False: [] | current: []
+  rows=199 mdd=True: []
+  rows=200 mdd=False: ['Turnaround Tuesday'] | current: ['Turnaround Tuesday']
+  rows=200 mdd=True: ['Turnaround Tuesday']
+  rows=201 mdd=False: [] | current: []
+  rows=201 mdd=True: []
+  rows=400 mdd=False: [] | current: []
+  rows=400 mdd=True: []
+  rows=401 mdd=False: [] | current: []
+  rows=401 mdd=True: []
+  NaN close mid-frame: mdd=True -> [] ; mdd=False -> [] ; current -> []
+  NaN last close: mdd=True -> [] ; mdd=False -> [] ; current -> []
+  all-NaN close: mdd=True -> [] ; mdd=False -> [] ; current -> []
+  NaN first 10 closes: mdd=True -> ['Multiple Days Down'] ; mdd=False -> [] ; current -> []
+  add_ind columns present: mdd=True -> ['Multiple Days Down'] ; mdd=False -> [] ; current -> []
