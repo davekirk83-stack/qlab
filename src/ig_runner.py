@@ -152,6 +152,12 @@ class Runner:
                 from ig_overnight_engine import OvernightEngine
                 self.overnight = OvernightEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, lambda: self.rest_history(self.engine.mkt["NQ"]["epic"], "D", 220, "NQ_daily"), "NQ")
             except BaseException: log("overnight engine failed to start:", traceback.format_exc()); self.overnight = None
+        self.prefomc = None
+        if os.environ.get("IG_PREFOMC", "") == "1" and self.engine:   # docs 566a/566c: pre-Fed-meeting drift on US Tech 100, DEMO ONLY (the engine refuses live unless "prefomc" is in config/live_pot.json)
+            try:
+                from ig_prefomc_engine import PreFomcEngine
+                self.prefomc = PreFomcEngine(self.ig, self.ccy, dry, self.engine, self.beq, self.open_notional, "NQ")
+            except BaseException: log("pre-Fed engine failed to start:", traceback.format_exc()); self.prefomc = None
         self.score = None
         if os.environ.get("IG_SCORE", "") == "1" and self.engine:   # docs 307-311: AuclairsDad score book on US Tech 100, DEMO ONLY (the engine refuses live)
             try:
@@ -291,6 +297,9 @@ class Runner:
         if getattr(self, "overnight", None):
             try: self.overnight.on_bar5(epic, c)
             except Exception: log("overnight engine error:", traceback.format_exc())
+        if getattr(self, "prefomc", None):
+            try: self.prefomc.on_bar5(epic, c)
+            except Exception: log("pre-Fed engine error:", traceback.format_exc())
         if getattr(self, "score", None):
             try: self.score.on_bar5(epic, c)
             except Exception: log("score engine error:", traceback.format_exc())
@@ -528,6 +537,7 @@ class Runner:
                            (f"{OUT}/spike_state.json", lambda st: list((st.get("pos") or {}).values())),                      # the spike engine's positions
                            (f"{OUT}/noise_state.json", lambda st: [st.get("pos")]),                                           # doc 300 fix: noise momentum's position
                            (f"{OUT}/overnight_state.json", lambda st: [st.get("pos")]),
+                           (f"{OUT}/prefomc_state.json", lambda st: [st.get("pos")]),                                         # doc 566c: the pre-Fed-meeting position
                            (f"{OUT}/score_state.json", lambda st: [st.get("pos")]),                                           # 4 Dec review: the score book's position
                            (f"{OUT}/flush_state.json", lambda st: list((st.get("pos") or {}).get("lots", []))),               # 4 Dec review: the flush-bid lots
                            (f"{OUT}/coil_state.json", lambda st: [st.get("pos")]),                                            # doc 352a: the coil book's position

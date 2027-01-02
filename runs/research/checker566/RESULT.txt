@@ -1,0 +1,105 @@
+APPROVE AMENDED
+Checker 566 - pre-Fed-meeting drift demo engine - 2 Jan 2027
+
+What to apply: ig_runner.py and ig-demo.yml exactly as proposed; for the engine use runs/research/checker566/ig_prefomc_engine_amended.py
+(as src/ig_prefomc_engine.py) instead of proposal/ig_prefomc_engine.py. Three faults in the proposed engine, all fixed in the amended file.
+Evidence: harness.py (engine, fake IG / fake range engine / real BookEquity in a temp folder) and harness_runner.py (runner side, broker
+libraries stubbed). Outputs: harness_output_ig_prefomc_engine.txt (proposal: 41 pass, 3 FAIL), harness_output_ig_prefomc_engine_amended.txt
+(44 pass, 0 fail), harness_runner_output_demo.txt (13 pass), harness_runner_output_live.txt (9 pass). No broker or network was contacted.
+
+FAULTS FOUND IN THE PROPOSED ENGINE (fixed in the amended file)
+
+F1. It can hold through the Fed announcement when US Tech 100 is "DISABLED for this session".
+    on_bar5 starts with "if not self.ok ... return". self.ok is False whenever the range engine marks NQ disabled at that session's start
+    (no IG history to align to, or its input check fails - src/ig_range_engine.py lines 158 and 183). Bars still arrive, but the engine then
+    skips its EXIT as well as its entries for that whole session (up to 340 minutes).
+    Test: position open, session covering 13:55 starts with NQ disabled -> proposal: "closes []; position still open at IG at 17:00 NY: True".
+    Fix (A): self.ok now gates entries only; an open position is always closed. Amended: exit at 13:55, PASS.
+    (The overnight engine it was copied from has the same line; not in scope here, worth the same one-line fix.)
+
+F2. A close order that IG rejects is booked as closed while the position stays open.
+    close() never looks at dealStatus. On a REJECTED answer it writes a trade with exit "nan", sets its position to None and stops managing it;
+    the position stays at IG through the announcement with only the 3% stop, and at the next restart Ignition adopts it (it is no longer in
+    any state file) and closes it at that session's end.
+    Test: proposal -> "position still open at IG: True; engine state pos: False; trades file: [...,25000.0,nan,0.02,nan,nan,13:55 on the decision day]".
+    Fix (B): if the close is not ACCEPTED the position is kept and tried again on the next bar. Amended: PASS.
+    (Also inherited from the overnight engine.)
+
+F3. Two positions for one meeting if the order call times out after IG has filled it.
+    New to this engine: the late-start window retries on every bar from 14:00 to 15:00. If create_open_position raises after the fill
+    (read time-out - the case the Coil and Score engines were hardened for in doc 377), nothing is saved, and the next bar buys again.
+    Test: proposal -> "orders sent 2; positions left open at IG after the decision day: ['DEAL1']" (the first one is never closed by this engine).
+    Fix (C): positions are read before the order; an unclear or failed call is resolved against IG (new BUY of that size on that market ->
+    adopted); if it cannot be resolved the meeting is marked done and no second order goes in. Amended: 1 order, closed at 13:55, PASS.
+    Cost of the fix: if an order call fails and IG shows nothing, that meeting is skipped rather than retried (safer on the "never twice" rule).
+
+CHECKS THAT PASSED (same on proposal and amended unless stated)
+
+1. Live. No path to a live trade as things stand.
+   - ig-live.yml and ig-daily-live.yml do not set IG_PREFOMC; with the live env the engine module is not even imported (tested in a process
+     with IG_MODE=live).
+   - Second lock: if IG_PREFOMC=1 were set on live by mistake, the constructor raises "SystemExit: pre-Fed engine: not in the live intraday
+     engines (config/live_pot.json)" before anything is built; the runner's "except BaseException" catches it and carries on with
+     prefomc = None. No file written on the live side. 'prefomc' is in no book of config/live_pot.json (intraday: Ignition, spike, noise, coil, score).
+   - Runner diff: 10 added lines, 0 removed, 0 changed; all ten belong to this engine (start block under IG_PREFOMC=1, on_bar5 call, its state
+     file in the never-adopt list). ig-demo.yml: one added env line. No other engine's behaviour changes; live behaviour unchanged.
+   - For promotion later (not a fault now): the engine has no per-trade risk check. 100% of the book in notional with a 3% stop risks 3% of
+     the pot, above the 2% risk_per_trade in live_pot.json; that needs settling before 'prefomc' is ever added to the live list.
+
+2. Timing. c["ts"] is the bar START in UTC (ig_runner.on_tick: bucket = t floored to 5 min); the engine adds 5 minutes and converts to New York.
+   Whole of 2027, every 5-minute bar, real-order path against the fake IG:
+     BUY bar ending 2027-01-26 14:00 NY (19:00 UTC)   SELL bar ending 2027-01-27 13:55 NY (18:55 UTC)   winter
+     BUY bar ending 2027-03-16 14:00 NY (18:00 UTC)   SELL bar ending 2027-03-17 13:55 NY (17:55 UTC)   after the 14 Mar clock change
+     BUY bar ending 2027-04-27 14:00 NY (18:00 UTC)   SELL bar ending 2027-04-28 13:55 NY (17:55 UTC)
+     BUY bar ending 2027-06-08 14:00 NY (18:00 UTC)   SELL bar ending 2027-06-09 13:55 NY (17:55 UTC)   summer
+     BUY bar ending 2027-07-27 14:00 NY (18:00 UTC)   SELL bar ending 2027-07-28 13:55 NY (17:55 UTC)
+     BUY bar ending 2027-09-14 14:00 NY (18:00 UTC)   SELL bar ending 2027-09-15 13:55 NY (17:55 UTC)
+     BUY bar ending 2027-11-16 14:00 NY (19:00 UTC)   SELL bar ending 2027-11-17 13:55 NY (18:55 UTC)   after the 7 Nov clock change
+   Seven entries, seven exits, nothing on any other day, flat at the end. Order: BUY 0.02/pt (book 500 / price 25,000), stop 24,250 (3%).
+   - Previous session: every 2027 decision day is a Wednesday and the session before is the Tuesday, a full day. With my own dates: a decision
+     day after a holiday weekend (Tue 19 Jan 2027) enters Fri 15 Jan 14:00 and exits Tue 13:55; a listed Saturday/holiday never enters.
+   - Late start: first bar seen ending 14:05, 14:35, 15:00 -> entry (logged "late start"); 15:05, 15:55 -> no entry.
+   - Never twice: restarts inside the window, overnight, just before and after the exit (state reloaded from file) -> one entry, one exit.
+     3% stop closes it at IG early, then a restart inside the window -> no second entry; at the exit bar it is booked "IG disaster stop" at
+     24,250, -£15.00 added to the book; no re-entry after.
+   - Exit: 13:55 bar missed -> closed on the first bar seen (tested 14:30 same day, and 03:05 next day when down all afternoon). Close call
+     raises once, or IG positions unreadable once -> position kept, closed on the next bar.
+   - Half day: session before the decision day closing at 13:00 (Fri 26 Nov 2027) -> no entry.
+
+3. Dates parser. Returns 222 dates = every plain date line in runs/fomc_dates.txt; the 2 comment lines are ignored; 2027 days are exactly
+   01-27, 03-17, 04-28, 06-09, 07-28, 09-15, 11-17. The 7 lines marked "(U)" (unscheduled, 2001-2020) are left out because the line is
+   longer than 10 characters - consistent with "scheduled meetings", and all in the past. No line in the present file is misread.
+   Weak spot (no fault today): a mistyped future line such as "2027-7-28" or "2027-09-15 tentative" is dropped silently - a missed meeting
+   with no warning. The start-up log line does print the next decision day, which is the place to catch it. "2027-04-28 # note" is read correctly.
+
+4. Shared objects. All exist with the signatures used: BookEquity.day_ok(self), .cap(self, size, price, open_notional, min_size, floor=0.25),
+   .add(self, gbp, src) - src is a free-text label, so "prefomc" is accepted (7 rows logged under it in the year test); RangeEngine has mkt,
+   disabled, bars5, epic2name and exit_levels(self, name, lots); Runner.open_notional() takes no argument. Day stop: entry skipped at -4%.
+   Exposure cap: open_notional counts every position on the account, so this one (about 1x the book, ~£500) is counted for itself and for
+   every other engine while it is held (~24 hours, 7 times a year). Beside the overnight engine's own long the two are 2.0x the book together.
+   On the demo the cap is 20x (IG_DEMO_MAX_LEV), so nothing is squeezed; at 5x it was tested: refused when full, scaled to 0.01 when half fits.
+   Mix-ups: each engine closes by its own deal id; with the overnight engine's long open on the same market only DEAL1 (its own) was closed.
+   Ignition's start-up adoption: with the added never-adopt line the pre-Fed position is NOT adopted (the current runner without that line
+   WOULD adopt it and close it at session end - so the runner change must go in together with the engine). Coil/Score only look for an
+   unknown position straight after their own unclear order, same direction and exact size, and run before this engine in each bar. The range
+   ladder tracks its own lots only. The daily demo books touch gold only.
+
+5. Crashes. An exception inside on_bar5 is caught by the runner and logged ("pre-Fed engine error"), engines before it had already run and
+   the rest of close_bar continues. Start-up: missing dates file (FileNotFoundError), corrupt state file (JSONDecodeError), live refusal
+   (SystemExit) are all caught by "except BaseException" -> prefomc = None, other engines unaffected. A bar closing before __init__ reaches
+   the new lines does not raise (getattr guard). Range engine failed to start -> engine simply not started.
+
+THINGS TO KNOW (not faults, no change made)
+
+N1. A late exit can land on the announcement. If the runner comes up between 13:55 and 14:00 NY on the decision day, its first bar closes at
+    14:00:00 and the sell goes in at the moment of the release (wide spread). Within the stated rule ("or the first bar after"). Demo hand-overs
+    take a few minutes, so this will happen occasionally; the trade log marks it "late close".
+N2. A stop-out is only discovered at the exit bar, up to ~24 hours later. exit_levels looks back 24 hours, so a stop hit just after entry
+    combined with a late exit would be booked with price "nan" (position cleared, book not updated). Record-keeping only.
+N3. If the state file itself is lost between sessions inside the entry window (job killed before its commit), the engine enters again - true
+    of every engine in this runner, not new.
+N4. The dates file lists seven 2027 decision days with none in December and one on 17 Nov. I could not check this against the Fed's calendar
+    (no web in this check). From memory the schedule the Fed published earlier had 26-27 Oct and 7-8 Dec meetings and none in November. The
+    first five or six dates are not in doubt; re-check the autumn dates against federalreserve.gov before September. The engine docstring's
+    "8 scheduled meetings a year" does not match the seven listed.
+N5. The calendar library builds to one year past the day it runs, so it always covers the next session in real use.

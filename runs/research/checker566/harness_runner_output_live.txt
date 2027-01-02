@@ -1,0 +1,11 @@
+PASS runner diff: only added lines, none removed or changed  | 10 added, 0 removed
+PASS every added line belongs to the pre-Fed engine (its start block, its on_bar5 call, its state file in the never-adopt list)
+PASS ig-demo.yml diff: one added env line IG_PREFOMC  | +          IG_PREFOMC: "1"   # docs 566a/566c (2 Jan 2027): 
+PASS ig-live.yml and ig-daily-live.yml do not set IG_PREFOMC
+PASS 'prefomc' is in no live book of config/live_pot.json  | ['Ignition', 'spike', 'noise', 'coil', 'score']
+PASS this process is in LIVE mode (ig_mode.LIVE True, OUT is the temp folder)
+PASS LIVE, ig-live.yml env as it stands (no IG_PREFOMC): engine not started, its module not even imported
+PASS LIVE, even if IG_PREFOMC=1 were set by mistake: engine refuses (SystemExit) and the runner carries on with prefomc = None  | SystemExit: pre-Fed engine: not in the live intraday engines (config/live_pot.json)
+PASS no state or trades file created on the live side  | ['mod']
+     (for information: the ONLY two switches that would let it trade live are IG_PREFOMC=1 in ig-live.yml AND 'prefomc' in config/live_pot.json books.intraday.engines - both DK-controlled files, neither touched by the proposal)
+=== live: 9 passed, 0 FAILED

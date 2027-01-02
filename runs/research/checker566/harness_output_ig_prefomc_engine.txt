@@ -1,0 +1,80 @@
+=== engine under test: runs/research/checker566/proposal/ig_prefomc_engine.py
+
+--- 3. dates parser
+PASS parser returns every plain date line in the file and nothing else  | 222 dates returned; file has 222 plain date lines, 7 '(U)' unscheduled lines, 2 comment lines
+PASS 2027 decision days exactly the seven expected  | ['2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2027-07-28', '2027-09-15', '2027-11-17']
+PASS unscheduled '(U)' lines are left out (scheduled meetings only)  | 7 left out, e.g. '2001-01-03 (U)'
+PASS every returned string is a real calendar date  | []
+     calendar XNYS covers 2007-01-03 to 2027-12-31 (the library builds it to one year past the day it is run)
+     listed days that are not NYSE sessions: none
+     malformed-line test file -> ['2027-01-27', '2027-03-17', '2027-04-28', '2027-11-17', '2027-13-45', 'abcd-ef-gh']
+PASS parser: comment lines, inline comments, blanks and stray spaces handled
+     NOTE: '2027-7-28' and '2027-09-15 tentative' are dropped SILENTLY (a missed meeting, no warning); '2027-13-45' and 'abcd-ef-gh' are kept but can never match a day (harmless)
+     previous NYSE session of each 2027 decision day: {'2027-01-27': '2027-01-26', '2027-03-17': '2027-03-16', '2027-04-28': '2027-04-27', '2027-06-09': '2027-06-08', '2027-07-28': '2027-07-27', '2027-09-15': '2027-09-14', '2027-11-17': '2027-11-16'}
+PASS each 2027 decision day is a Wednesday NYSE session whose previous session is the Tuesday before, a full day
+
+--- 2a. the whole of 2027, every 5-minute bar, runner never down (real orders to the fake IG)
+     BUY at bar ending 2027-01-26 14:00 NY (2027-01-26 19:00 UTC)   SELL at bar ending 2027-01-27 13:55 NY (2027-01-27 18:55 UTC)
+     BUY at bar ending 2027-03-16 14:00 NY (2027-03-16 18:00 UTC)   SELL at bar ending 2027-03-17 13:55 NY (2027-03-17 17:55 UTC)
+     BUY at bar ending 2027-04-27 14:00 NY (2027-04-27 18:00 UTC)   SELL at bar ending 2027-04-28 13:55 NY (2027-04-28 17:55 UTC)
+     BUY at bar ending 2027-06-08 14:00 NY (2027-06-08 18:00 UTC)   SELL at bar ending 2027-06-09 13:55 NY (2027-06-09 17:55 UTC)
+     BUY at bar ending 2027-07-27 14:00 NY (2027-07-27 18:00 UTC)   SELL at bar ending 2027-07-28 13:55 NY (2027-07-28 17:55 UTC)
+     BUY at bar ending 2027-09-14 14:00 NY (2027-09-14 18:00 UTC)   SELL at bar ending 2027-09-15 13:55 NY (2027-09-15 17:55 UTC)
+     BUY at bar ending 2027-11-16 14:00 NY (2027-11-16 19:00 UTC)   SELL at bar ending 2027-11-17 13:55 NY (2027-11-17 18:55 UTC)
+PASS seven entries, each on the bar ending 14:00 NY on the session before a decision day  | 7 entries
+PASS seven exits, each on the bar ending 13:55 NY on the decision day  | 7 exits
+PASS winter time: 26 Jan entry 19:00 UTC, 27 Jan exit 18:55 UTC
+PASS after the 14 Mar clock change: 16 Mar entry 18:00 UTC, 17 Mar exit 17:55 UTC
+PASS summer time: 8 Jun entry 18:00 UTC, 9 Jun exit 17:55 UTC
+PASS after the 7 Nov clock change: 16 Nov entry 19:00 UTC, 17 Nov exit 18:55 UTC
+PASS no entry on any other day of 2027; flat at the end
+     order sent: {'direction': 'BUY', 'epic': 'IX.D.NASDAQ.CASH.IP', 'size': 0.02, 'stop_level': 24250.0, 'order_type': 'MARKET', 'force_open': True, 'expiry': 'DFB'}
+PASS order is a BUY of 0.02/pt (book 500 / price 25000) with a stop 3% below
+PASS seven trades written and added to the book under 'prefomc'  | book equity 507.0
+PASS bars of another market (US 500 epic) never trade
+
+--- 2b. late start
+PASS runner first sees the bar ending 14:05 NY on 26 Jan -> late entry  | [prefomc] OPEN BUY 0.02/pt at ~25000.0 for the 2027-01-27 decision (late start), 
+PASS runner first sees the bar ending 14:35 NY on 26 Jan -> late entry  | [prefomc] OPEN BUY 0.02/pt at ~25000.0 for the 2027-01-27 decision (late start), 
+PASS runner first sees the bar ending 15:00 NY on 26 Jan -> late entry  | [prefomc] OPEN BUY 0.02/pt at ~25000.0 for the 2027-01-27 decision (late start), 
+PASS runner first sees the bar ending 15:05 NY on 26 Jan -> no entry  | no order
+PASS runner first sees the bar ending 15:55 NY on 26 Jan -> no entry  | no order
+
+--- 2c. never two entries for one meeting
+PASS restart inside the entry window (state reloaded from file): no second entry
+PASS restarts overnight, just before the exit and after it: one entry, one exit at 13:55
+PASS 3% stop closes the position at 14:02, then restart inside the window: no second entry
+PASS the stopped position is booked at the exit bar as an IG stop at the stop level, loss added to the book  | 2027-01-02T13:26:32+00:00,2027-01-02T13:26:32+00:00,25000.0,24250.0,0.02,-750.0,-15.00,IG disaster stop
+PASS no re-entry afterwards
+     NOTE (same for every engine in this runner): if the state FILE is lost between sessions (job killed before its commit) inside the entry window, entries = 2
+
+--- 2d. exit
+PASS 13:55 bar missed (runner down), first bar seen ends 14:30 on the decision day: closed then
+PASS runner down for the rest of the decision day: closed on the first bar of the next day
+PASS close call raises once at 13:55: position kept in state, closed on the next bar  | [prefomc] close: close timed out (not closed)
+PASS IG positions unreadable once at 13:55: closed on the next bar
+FAIL close order REJECTED by IG at 13:55: the engine must keep the position and try again  | position still open at IG: True; engine state pos: False; trades file: ['2027-01-02T13:26:32+00:00,2027-01-02T13:26:32+00:00,25000.0,nan,0.02,nan,nan,13:55 on the decision day']
+FAIL session covering the exit starts with US Tech 100 'DISABLED for this session' (range engine's history check failed): the exit must still happen at 13:55  | closes []; position still open at IG at 17:00 NY: True
+PASS US Tech 100 disabled for the session: no ENTRY
+
+--- 2e. order call fails after IG filled it (time-out), inside the late-entry window
+FAIL order call raises but IG filled it: still only ONE position for the meeting, and it is closed on the decision day  | TimeoutError: read timed out (order was filled at IG) (the runner catches and logs this); orders sent 2; positions left open at IG after the decision day: ['DEAL1']
+PASS order call raises and IG did NOT fill it: never more than one position, nothing left open after the decision day  | order calls 2, positions opened 1 (0 = this meeting skipped, 1 = entered late)
+     IG unreadable once at 14:00: orders sent 1 (entry at the next bar is the late start)
+
+--- 2f. calendar edge cases (own dates, not the file)
+PASS session before the decision day is a half day (Fri 26 Nov 2027, 13:00 close): no entry  | close minute that day 780
+PASS decision day after a holiday weekend (Tue 19 Jan 2027, Mon 18 Jan closed): entry Fri 15 Jan 14:00, exit Tue 13:55  | [('2027-01-15 14:00', '2027-01-15 19:00', 'DEAL1')] [('2027-01-19 13:55', '2027-01-19 18:55', 'DEAL1')]
+PASS a listed day that is not a session (Saturday, holiday): no entry
+     two decision days on consecutive sessions: entries ['2027-01-26 14:00', '2027-01-27 14:00'] exits ['2027-01-27 13:55', '2027-01-28 13:55'] (the second entry is made 5 minutes after the first exit, at the first announcement itself; not a 2027 case)
+
+--- 4. shared objects
+PASS dry run: no orders, one paper trade entered and closed
+PASS book day stop (-4% today): entry skipped  | [prefomc] skipped, book day stop
+PASS 5x cap: 2,490 of 2,500 already open -> entry refused  | [prefomc] skipped, 5x exposure cap
+PASS 5x cap: 2,250 open, room 250 = 0.01/pt (half size, at the minimum) -> scaled entry of 0.01  | [prefomc] OPEN BUY 0.01/pt at ~25000.0 for the 2027-01-27 decision, disaster stop 24250.0
+PASS held beside the overnight engine's own long on the same market: only its own deal is closed  | exposure counted while both open: 1001 = 2.0x the 500 book
+     real signatures: {'BookEquity.day_ok': '(self)', 'BookEquity.cap': '(self, size, price, open_notional, min_size, floor=0.25)', 'BookEquity.add': '(self, gbp, src)', 'RangeEngine.exit_levels': '(self, name, lots)'}
+PASS real RangeEngine sets mkt, disabled, bars5, epic2name; exit_levels(name, lots) exists
+
+=== 41 passed, 3 FAILED  (runs/research/checker566/proposal/ig_prefomc_engine.py)

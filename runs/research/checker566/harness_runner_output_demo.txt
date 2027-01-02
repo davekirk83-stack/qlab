@@ -1,0 +1,16 @@
+PASS runner diff: only added lines, none removed or changed  | 10 added, 0 removed
+PASS every added line belongs to the pre-Fed engine (its start block, its on_bar5 call, its state file in the never-adopt list)
+PASS ig-demo.yml diff: one added env line IG_PREFOMC  | +          IG_PREFOMC: "1"   # docs 566a/566c (2 Jan 2027): 
+PASS ig-live.yml and ig-daily-live.yml do not set IG_PREFOMC
+PASS 'prefomc' is in no live book of config/live_pot.json  | ['Ignition', 'spike', 'noise', 'coil', 'score']
+PASS DEMO with IG_PREFOMC=1: engine starts  | [prefomc] on NQ - buy 14:00 NY the session before a Fed decision, sell 13:55 NY on the day; next decision day: 2027-01-27
+PASS DEMO without IG_PREFOMC: not started
+PASS DEMO, range engine failed to start (self.engine None): pre-Fed engine not started, no error
+PASS start-up with the dates file missing: error caught and logged, runner carries on  | FileNotFoundError: [Errno 2] No such file or directory: 'runs/fomc_dates.txt'
+PASS start-up with a corrupt state file: error caught and logged, runner carries on  | json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+PASS exception inside the pre-Fed on_bar5 is caught by the runner and logged; the engines before it had their bar  | pre-Fed engine error: Traceback (most recent call last):
+PASS a bar closing before the runner has set self.prefomc does not raise (getattr guard)
+PASS restart while the pre-Fed position is open: the PROPOSED runner does not adopt it as an Ignition position
+     (for comparison, the CURRENT runner without the added never-adopt line would adopt it and close it at session end: True )
+     NOTE: a position the engine has lost track of (state pos = None while IG still holds it) IS adopted by Ignition at the next start and closed at that session's end: True
+=== demo: 13 passed, 0 FAILED
