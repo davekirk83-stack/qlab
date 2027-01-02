@@ -25,3 +25,11 @@ candle: only shorts when the current 1-hour candle has swept the previous 1-hour
 Attempts after the first pass (declared now): (a) target 2R instead of A's far end; (b) stop moved to breakeven at 1R; (c) only when A's range >= the
 20-candle median (a sweep of a meaningful level). Pass for demo: mean R > 0 after 0.5bp with t >= 2 in both periods. Made money short of that -> paper/demo
 measurement. Lost after all attempts -> closed.
+
+## Fault found in my first run (2 Jan, before any verdict): "M3e early CISD" used the future
+It took the candle's FINAL high (known only at its close) as the sweep extreme and only counted candles that later closed back inside, then entered before
+the close. That is look-ahead; its +5.35bp (t 37) is void. Honest version declared here (M3h): walk candle B minute by minute. When a minute makes a new
+running high above A's high, the sweep is live: CISD level = open of the first bar of the unbroken up-closing run ending at that minute. The first later
+1-minute close below that level, before a newer high, while still inside B or within 15 minutes after B starts its successor, is the early CISD: short at that
+close, stop the running high, target A's low, time stop 60 minutes. One entry per candle (the first, either side). No condition on how B closes.
+Variants as before (2R target, breakeven at 1R) and the same splits and gates.
