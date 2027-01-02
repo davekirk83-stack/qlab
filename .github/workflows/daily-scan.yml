@@ -43,9 +43,11 @@ jobs:
           python src/aoi_btc_paper.py > /dev/null || true   # doc 563: paper ledger, two sweep setups from the AOI rebuild on BTC (no orders)
           python src/mdd_paper.py > /dev/null || true   # doc 564: paper ledger, Connors Multiple Days Down (no orders)
           python src/prefomc_paper.py > /dev/null || true   # doc 566a: paper ledger, pre-FOMC drift at the paper's own window (no orders)
+          python src/crabel_paper.py > /dev/null || true   # doc 566b: paper ledger, Crabel opening-range breakout after a narrow-range day (no orders)
+          python src/crypto_trend_paper.py > /dev/null || true   # doc 566b: paper ledger, Donchian trend on ten coins (no orders)
           python src/move_scan.py || true   # doc 475: big-move scanner (shares and crypto), data only
       - name: Commit
         run: |
           git config user.name "daily-scan"; git config user.email "daily-scan@users.noreply.github.com"
-          git add -f data_daily data_commod data_stocks runs/predict runs/scan runs/cpi_break runs/bond_month_end runs/commod_trend runs/breakout_paper runs/structure runs/range_break_paper runs/vwap_dip_paper runs/edgeful_paper runs/geo_oil_paper runs/gold_asia_fade_paper runs/vol_rsi_paper runs/vol_edge_paper runs/sector_month_paper runs/aoi_btc_paper runs/mdd_paper runs/prefomc_paper runs/research/ibs_vol_ledger.csv; git commit -q -m "daily data + prediction scan $(date -u +%Y-%m-%dT%H:%M)" || true
+          git add -f data_daily data_commod data_stocks runs/predict runs/scan runs/cpi_break runs/bond_month_end runs/commod_trend runs/breakout_paper runs/structure runs/range_break_paper runs/vwap_dip_paper runs/edgeful_paper runs/geo_oil_paper runs/gold_asia_fade_paper runs/vol_rsi_paper runs/vol_edge_paper runs/sector_month_paper runs/aoi_btc_paper runs/mdd_paper runs/prefomc_paper runs/crabel_paper runs/crypto_trend_paper runs/research/ibs_vol_ledger.csv; git commit -q -m "daily data + prediction scan $(date -u +%Y-%m-%dT%H:%M)" || true
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep $((i*7)); done
