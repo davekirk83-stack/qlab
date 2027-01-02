@@ -1,0 +1,15 @@
+/home/claude/qlab/runs/research/vol_rsi/run3.py:8: RuntimeWarning: invalid value encountered in scalar divide
+  r=r.dropna(); e=(1+r).cumprod(); yrs=len(r)/252; return e.iloc[-1]**(1/yrs)-1, r.mean()/r.std()*np.sqrt(252), (e/e.cummax()-1).min()
+/home/claude/qlab/runs/research/vol_rsi/run3.py:8: RuntimeWarning: invalid value encountered in scalar divide
+  r=r.dropna(); e=(1+r).cumprod(); yrs=len(r)/252; return e.iloc[-1]**(1/yrs)-1, r.mean()/r.std()*np.sqrt(252), (e/e.cummax()-1).min()
+Diagnostic: position held ON the signal day itself (uses that day's close to decide = look-ahead), no cost, VIXM beside SPY, Jan 2011-Sep 2026
+ Wilder X80 n5: alone +21.7%/yr | with SPY  +39.6%/yr Sh 2.03 DD -15.7% vs SPY  +14.1%/yr Sh 0.86 DD -33.7%
+ Wilder X80 n6: alone +16.7%/yr | with SPY  +33.7%/yr Sh 1.77 DD -18.3% vs SPY  +14.1%/yr Sh 0.86 DD -33.7%
+ Wilder X85 n5: alone +13.2%/yr | with SPY  +29.7%/yr Sh 1.61 DD -19.6% vs SPY  +14.1%/yr Sh 0.86 DD -33.7%
+ Wilder X90 n3: alone +19.0%/yr | with SPY  +36.3%/yr Sh 1.86 DD -15.0% vs SPY  +14.1%/yr Sh 0.86 DD -33.7%
+ Wilder: cells better than SPY on return and drawdown: 23 of 24
+ simple X80 n5: alone +29.9%/yr | with SPY  +48.8%/yr Sh 2.36 DD -26.6% vs SPY  +14.1%/yr Sh 0.86 DD -33.7%
+ simple X80 n6: alone +23.1%/yr | with SPY  +41.2%/yr Sh 2.00 DD -19.4% vs SPY  +14.1%/yr Sh 0.86 DD -33.7%
+ simple X85 n5: alone +22.1%/yr | with SPY  +39.9%/yr Sh 1.96 DD -23.3% vs SPY  +14.1%/yr Sh 0.86 DD -33.7%
+ simple X90 n3: alone +35.2%/yr | with SPY  +55.0%/yr Sh 2.57 DD -22.1% vs SPY  +14.1%/yr Sh 0.86 DD -33.7%
+ simple: cells better than SPY on return and drawdown: 24 of 24
