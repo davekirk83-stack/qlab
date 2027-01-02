@@ -4,8 +4,8 @@ Source rule (Lucca and Moench, "The Pre-FOMC Announcement Drift"): hold from 2 p
 Re-audit 2 Jan 2027, QQQ 2016-26, 14:00 the session before -> 13:55 decision day: +25.6bp a meeting (86 meetings, t 2.6; halves +20.1 / +30.2; 2024-26 +13.6).
 
 Rule here: BUY on the 5-minute bar ending 14:00 New York on the NYSE session before a decision day listed in runs/fomc_dates.txt (late start allowed up to the bar
-ending 15:00 if the runner was down at 14:00). SELL on the bar ending 13:55 New York on the decision day (or the first bar seen after that). One position, long only,
-8 scheduled meetings a year. Size: 100% of book equity in notional (minimum stake at a small pot), inside the 5x exposure cap. A disaster stop 3% away sits on IG.
+ending 15:00 if the runner was down at 14:00). SELL on the bar ending 13:55 New York on the decision day (or the first bar seen after that). One position, long only;
+seven decision days in 2027 (Fed release of 12 Nov 2026; the 26-27 Oct meeting has no decision). Size: 100% of book equity in notional (minimum stake at a small pot), inside the 5x exposure cap. A disaster stop 3% away sits on IG.
 Live: only once "prefomc" is in config/live_pot.json intraday engines and not paused. State: <OUT>/prefomc_state.json.
 Checker 566 amendments (2 Jan 2027): (A) the EXIT no longer waits on the range engine's per-session "disabled" flag; (B) a close order IG does not accept keeps the
 position and is tried again on the next bar; (C) an order call that fails or is unclear is resolved against IG, and if it cannot be, no second order is sent for that meeting.
