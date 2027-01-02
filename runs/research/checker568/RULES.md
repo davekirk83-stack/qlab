@@ -1,0 +1,5 @@
+# Checker 568 — Multiple Days Down as a sixth CON vote on US Tech 100, demo only (2 Jan 2027)
+Proposal (not applied): proposal/ig_daily_books.py would replace src/ig_daily_books.py (con_sleeves gains an optional sixth sleeve; con_close passes the flag); proposal/ig-daily.yml would replace .github/workflows/ig-daily.yml (+IG_CON_MDD "1", demo workflow). ig-daily-live.yml untouched.
+Rule: vote on when at least 4 of the last 5 closes were down and the close is under its 5-day mean (no 200-day rule); off at the first close above the 5-day mean.
+Evidence: runs/research/mdd/RULES_vote2.md, vote2.py, out_vote2.txt (NDX 2000-12 +8.12% -> +17.75% a year, 2013-26 +9.35% -> +10.41%, largest fall 2013-26 -17.3% -> -17.8%; US 500 gets worse, so US Tech 100 only).
+Pass: in live mode the book's behaviour is identical with or without the env flag, on every market; on demo only US Tech 100 CON changes and only when the flag is "1"; the sleeve in the runner matches the tested rule day for day; the backtest figures reproduce from independent code; no new crash path.
