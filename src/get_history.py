@@ -17,7 +17,7 @@ for sym, nm in [("^dji", "DJI_stooq"), ("^spx", "SPX_stooq"), ("^ukx", "FTSE_sto
     else: print(nm, "no data", raw[:80] if raw else None)
 try:
     import yfinance as yf
-    for t, nm in [("^GSPC", "SPX_yahoo"), ("^DJI", "DJI_yahoo"), ("VIXM", "VIXM_yahoo"), ("VIXY", "VIXY_yahoo"), ("^VIX", "VIX_yahoo"), ("^VIX3M", "VIX3M_yahoo"), ("QQQ", "QQQ_yahoo"), ("SPY", "SPY_yahoo")]:   # volatility ETFs for the RSI volatility-timing test (1 Jan 2027)
+    for t, nm in [("^GSPC", "SPX_yahoo"), ("^DJI", "DJI_yahoo"), ("VIXM", "VIXM_yahoo"), ("VIXY", "VIXY_yahoo"), ("^VIX", "VIX_yahoo"), ("^VIX3M", "VIX3M_yahoo"), ("QQQ", "QQQ_yahoo"), ("SPY", "SPY_yahoo")] + [(t, t + "_yahoo") for t in ("XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "SVXY", "IWM", "TLT", "GLD")]:   # volatility ETFs for the RSI volatility-timing test (1 Jan 2027)
         d = yf.download(t, start="1900-01-01", auto_adjust=False, progress=False)
         if hasattr(d.columns, "levels"): d.columns = d.columns.get_level_values(0)
         d.to_csv(f"{OUT}/{nm}.csv"); print(nm, len(d), d.index[0], d.index[-1], flush=True)
