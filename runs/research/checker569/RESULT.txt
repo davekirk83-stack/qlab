@@ -1,0 +1,92 @@
+APPROVE AMENDED
+Checker 569 - bear-rally fade (BRF) as a demo-only daily book. 2 Jan 2027. Use runs/research/checker569/ig_daily_books_amended.py (the proposal plus 2 changed lines), not proposal/ig_daily_books.py.
+
+1. LIVE SAFETY - passes. Live behaviour is identical.
+   Changed lines (proposal v src/ig_daily_books.py, 11 lines in 5 places):
+   a. line 67  BOOKS gains "BRF": IDX.
+   b. line 119 MAXD gains "BRF": 10 (every other value unchanged - checked key by key).
+   c. line 602 the open-of-day exit loop's book tuple gains "BRF".
+   d. line 616 exit line: book BRF and RSI(4) < 45 -> close.
+   e. lines 668-674 the new entry block, guarded by `"BRF" in BOOKS`.
+   On live, line 77 keeps only the books in config/live_pot.json "daily" engines (RSI4, RSI4L, TPS, TOM, SANTA, IBS, CON, TT). Imported in live mode, all three
+   versions give the same BOOKS and "BRF" is not in it. The only code that can write a BRF position into the state is the entry block (e), which is skipped on
+   live; the live state is a separate file (runs/ig_daily_live/state.json; today it holds SANTA and TOM only). So (c) and (d) never match a live position and (b)
+   is a dictionary key nobody reads.
+   Proof by replay (replay569.py: fake IG, local daily data, IG stops simulated, 1 Jun 2021 - 31 Dec 2026): in live mode with the real config, and again with a
+   20,000 pot and all live books unpaused, the original, the proposal and the amended file produce identical orders (1,687 and 2,798 order records), identical log
+   lines (24,108 and 23,149), identical ledgers and identical final states. "BRF" appears in no live log line.
+
+2. RULE MATCH - matches the study (src/bear_study.py G1), one small difference.
+   - Signal: d = history strictly before today, b = last row = the final close; trade at this morning's open. Study: signal at close i, in at open i+1. Same.
+   - RSI: runner rsi() and fifty_ideas.rsi are the same formula (Wilder smoothing, alpha 1/4). ATR: both the 20-day simple average of true range, taken on the
+     signal day. Stop 3 x that ATR above the entry in both.
+   - US 500 gate: runner `bear` = last US 500 close before today < its 200-day simple average (line 586). Study SPXDN = the same, read on the signal date. For
+     Germany 40 / FTSE the study reads the US close of the same calendar day as the European signal close; the runner at 08:05 London also has that US close.
+     No look-ahead, same day. If the US 500 history fails to load, bear = False -> no BRF entry that day (safe side).
+   - Exit RSI(4) < 45 at a final close -> out at the next open: same, including the close of the entry day itself.
+   - 10 days: runner days = bars on or after the entry date among final closes; closes at the open when days >= 10, i.e. the open of the 10th trading day after
+     entry. Study: (j - j0 + 1) >= 10 -> out at open j0+10. Same day. No off-by-one.
+   - Small difference: after a 10-day exit the runner can re-enter at the SAME open if the last close still has RSI(4) > 75 (seen in my edge test: DAX closed
+     "10 days" and re-opened in the same run). The study waits one more close. In my backtest this adds 11 trades in 27 years and leaves the average unchanged
+     (+0.121 v +0.122 ATR). Not worth a code change.
+   - The study charges short funding; the runner cannot (IG does it). Not a mismatch.
+
+3. ORDER PATH - correct, same as LBS; one fault in how BRF shares the demo limits (fixed in the amended file).
+   - The BRF open_pos call is the LBS call with a 3 ATR stop instead of 2: size_for(size_eq(s), RISK, stop, ig.min_size(epic)), side=-1, stop_pts, want.
+   - side=-1 sends direction SELL with a stop distance; the state stores stop_ig = entry + stop (above the entry). Edge test, 1 Aug 2022: US 500 short at 4112.4,
+     stop 4327.7; all four BRF stops above their entries.
+   - close_pos buys back (direction BUY) and books side x (exit - entry): a short closed 100 points lower booked +2.32 at the counted stake. Correct sign.
+   - reconcile ("stopped out at IG") is generic: it uses the position's side, so a BRF short stopped above its entry books a loss and is labelled "IG stop"
+     (replay: FTSE short 7014 stopped at 7363, -5.93). Same as LBS.
+   - Per-book lists (grep for LBS / every book tuple in src/ig_daily_books.py; no other src file lists these book names - ig_runner.py reads the demo state
+     generically):
+       BOOKS, MAXD, exit-loop tuple, exit rule, entry block: BRF present in all five, as LBS.
+       OPEN_BOOKS: must NOT include BRF (the entry loop would look it up in entries() and fail). Correctly left out.
+       DIP_BOOKS (half size in negative gamma, long dip books): not wanted. STOP_ATR, CLOSE_BOOKS, TPS book stop: not used by BRF.
+       Ledger / logs: free-text book name, nothing to add. config/live_pot.json: correctly absent.
+       One-US-index rule (line 341) and equity-index risk cap (6% on demo): BRF's absence from the exempt list MATTERS - see finding 4.
+
+4. FAULT (demo only): as proposed, BRF changes other demo books' trades and is itself mostly refused. Fails the rule "no other book's entries change on demo".
+   As proposed BRF is an ordinary member of the one-US-index rule and of the 6% index risk cap. Demo replay 2021-26 against the current runner:
+   - BRF was refused 62 times (48 "already holding another US index", 14 index risk cap) and took only 21 trades; my own backtest of the tested rule has 45 in
+     the same period. The demo would measure under half of what the study tested.
+   - Other books: 21 trades lost (TPSS 13, IBS 5, TOM 3) and 10 different ones gained. In my own count, 94 US Tech 100 IBS signals 2000-26 (18 in 2022) fall on
+     days a BRF short in the US 500 or Wall Street would hold the US slot.
+   - The index risk cap is full on demo today (30.20 used of 30.26), so this is not hypothetical.
+   Fix (2 lines, same treatment as the other demo measurement books RSI4D - checker 414 - and ONF - doc 545):
+     line 341-342: "BRF" added to the books exempt from the one-US-index rule (both tuples);
+     line 674: risk=None instead of risk=w * sp_, so BRF neither uses nor is refused by the index risk cap.
+   Both are inert on live (no BRF order or position can exist there; live replays identical, finding 1).
+   Amended replay, demo 2021-26: BRF never refused, 45 trades (38 in 2022, 2 in 2023, 3 in 2025, 2 in 2026) - the same count as my independent backtest. Every
+   other book's decisions are identical to the current runner for the first 3,952 open/skip decisions (Jun 2021 - 29 Oct 2026, all of the 2022 bear market). The
+   first difference, 30 Oct 2026, is a borderline index-risk-cap decision that flips because BRF's profit and loss moves the shared demo sub-book by about 1%
+   (6 trades lost, 1 gained in Nov-Dec 2026). That is the shared equity, unavoidable for any book added to the demo sub-book; no exit level differs anywhere.
+   Cost of the fix, to be clear: BRF can now be short all five indices at once, 1% risk each, outside the index risk cap (5% of the demo sub-book if every stop
+   is hit together). Demo money only.
+
+5. OWN BACKTEST - the claim holds overall, but all the profit is before 2013.
+   check_bt.py: my own code, next open in and out, stop 3 ATR, 2bp a side, no funding, signals 2000-26.
+   - The study's 7 indices: 358 trades (the same count as claimed), +0.144 ATR a trade, t 1.9 (claimed +0.138, t 1.82 with funding). Last 5 years -0.017
+     (claimed -0.016). Confirmed.
+   - The runner's 5 indices: 259 trades, +0.122 ATR (+0.45%) a trade, t 1.4, 61% winners, 12 of 19 years up.
+       2000-12: 174 trades, +0.272 ATR (+0.77%), t 2.8.
+       2013-26:  85 trades, -0.186 ATR (-0.22%), t -1.1.   It has LOST money since 2013.
+       2022-26:  45 trades, +0.025 ATR.
+     By market: FTSE +0.40, US 500 +0.17, Germany 40 +0.10, US Tech 100 +0.04, Wall Street -0.14.
+   - 2025-26: 5 trades on the five indices (2025: 3, all lost, -1.27 ATR each; 2026: 2, both won, +0.72). It only trades when the US 500 is under its 200-day.
+   "Made money, not proven" is fair for 2000-26; it is a weak line and a demo measurement is the most it supports.
+
+6. INTERACTION WITH TPSS AND LBS, EXPOSURE CAP, CRASH PATHS.
+   - BRF and TPSS fire together (RSI(4) > 75 and RSI(2) > 75 twice are the same rally): in my count they are open in the same market on about three quarters
+     of BRF's days. LBS rarely overlaps (16 market-days in 27 years).
+   - Short legs at once in the demo replay: 11 now (TPSS ladders in three markets), 15 with the amended BRF (11 TPSS + 4 BRF, 9 Aug 2022). Upper bound: BRF 5.
+   - Exposure cap (5x the sub-book, counted at the intended stake): one BRF short counts about 0.12-0.20x (at most 0.5x in very quiet markets); five at once
+     about 0.8x. In the replay the peak exposure (4.8x, June 2023, long side) and the number of exposure-cap refusals (9) are the same in all three versions.
+   - Crash paths: none new. NaN 200-day or NaN RSI -> comparisons are false -> no entry, and an open BRF leaves on the 10-day rule. ATR cannot be NaN when the
+     200-day exists. Missing US 500 history -> bear False -> no BRF entry. Tested with 150, 12 and 3 rows of history and with the US 500 history raising an
+     error: no BRF order, no BRF failure, an existing BRF short is kept. Pre-existing and unrelated: with fewer than 61 rows the LBS line just above
+     (m200.iloc[-61]) raises and the market's remaining entry blocks are skipped for that run; Yahoo's 3-year history makes that unreachable in practice.
+   - Replays: 0 "failed" lines in every version and mode.
+
+Files: check_bt.py (backtest), replay569.py (replay), cmp569.py (ledger comparison), edge569.py (order shape and short-history tests), rp_*.json (replay
+outputs), ig_daily_books_amended.py (the file to apply). Nothing outside runs/research/checker569/ was changed.
