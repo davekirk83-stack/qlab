@@ -5,11 +5,13 @@ import os, sys, json, time, datetime as dt
 import ig_market_scan as S
 ig = S.connect(); out = {}; now = dt.datetime.now(dt.timezone.utc)
 for t in sys.argv[1:]:
+    opts = t.lower().startswith("opt:"); t = t[4:].strip() if opts else t   # register 033 (2 Jan 2027): "opt:US Tech 100 call" lists option markets only (read-only)
     shares = t.lower().startswith("share:"); t = t[6:].strip() if shares else t   # doc 545: "share:Oracle" looks up share bets (first 4 matches, with dealing rules)
     res = ig.search_markets(t); rows = []
     for m in (res.get("markets", res) if isinstance(res, dict) else res) or []:
         isshare = str(m.get("instrumentType", "")).upper() == "SHARES"
-        if (isshare != shares) or "OPT" in str(m.get("instrumentType", "")).upper() or (shares and len(rows) >= 4): continue
+        isopt = "OPT" in str(m.get("instrumentType", "")).upper()
+        if (isshare != shares) or (isopt != opts) or (shares and len(rows) >= 4): continue
         r = {k: m.get(k) for k in ("epic", "instrumentName", "instrumentType", "expiry", "marketStatus", "bid", "offer")}
         if str(m.get("expiry")) in ("DFB", "-"):
             try:
