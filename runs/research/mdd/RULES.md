@@ -10,3 +10,9 @@ T2 beside what we run: daily-return correlation with the CON book (src/research/
    MDD trades split by "CON already in" v "CON flat" (is it a new trade or the same one).
 Attempt A: without the 200-day filter and with 3 of the last 4 days. Attempt B: exit variants (close above yesterday's high; fixed 5 days).
 Pass for demo: positive after costs 2009-2026 AND 2019-2026 on both US indexes, and at least a third of its profit on days CON is flat (else it is the same trade).
+
+## MDD as a sixth vote inside CON (2 Jan, stage 5) - declared before the run
+CON in its tradeable form (doc 337) holds ONE position while any of five sleeves is in a trade. Test: the same with MDD as a sixth sleeve (book's rule; and the
+no-200-day version on US Tech 100). Research replay on daily closes 2000-2026 (not the runner: no IG stop, unit position), 1bp spread a round trip + 1.9bp a night.
+Reported for US 500 and US Tech 100: days held, annual return of the unit position, Sharpe, worst year, max fall; 2009-26 and 2019-26 separately.
+A gain if annual and Sharpe rise and max fall is not deeper in 2009-26 and 2019-26 on both indexes. Then the runner replay and an independent check before demo.

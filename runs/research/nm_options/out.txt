@@ -1,0 +1,36 @@
+INDEX trade (live rule, spread in)            +5.87bp/trade | +12.77%/yr | 2016-20 +10.96 2021-26 +14.30 | worst day -2.20% worst month -3.55% max fall -8.6% | win 41%
+premium at entry: median 42bp of the index, time to close median 270 min
+--- volatility guess x1.0
+O1 option, same exits, N=1, cost 1.1bp        -5.03bp/trade | -10.95%/yr | 2016-20  -9.65 2021-26 -12.05 | worst day -1.32% worst month -4.89% max fall -124.7% | win 18%
+O1 option, same exits, N=1, cost 4.4bp        -8.33bp/trade | -18.13%/yr | 2016-20 -16.71 2021-26 -19.34 | worst day -1.38% worst month -5.45% max fall -202.0% | win 16%
+O1 option, same exits, N=2, cost 1.1bp       -10.06bp/trade | -21.90%/yr | 2016-20 -19.31 2021-26 -24.10 | worst day -2.63% worst month -9.77% max fall -249.3% | win 18%
+O1 option, same exits, N=2, cost 4.4bp       -16.66bp/trade | -36.26%/yr | 2016-20 -33.42 2021-26 -38.68 | worst day -2.76% worst month -10.90% max fall -404.0% | win 16%
+O2 option held to the close, N=1, cost 1.1bp -14.44bp/trade | -31.43%/yr | 2016-20 -33.76 2021-26 -29.46 | worst day -2.86% worst month -12.38% max fall -348.0% | win 24%
+O2 option held to the close, N=1, cost 4.4bp -17.74bp/trade | -38.62%/yr | 2016-20 -40.82 2021-26 -36.75 | worst day -3.00% worst month -12.94% max fall -426.0% | win 22%
+O2 option held to the close, N=2, cost 1.1bp -28.89bp/trade | -62.87%/yr | 2016-20 -67.52 2021-26 -58.92 | worst day -5.73% worst month -24.75% max fall -696.1% | win 24%
+O2 option held to the close, N=2, cost 4.4bp -35.49bp/trade | -77.23%/yr | 2016-20 -81.63 2021-26 -73.50 | worst day -5.99% worst month -25.87% max fall -851.9% | win 22%
+debit spread held to the close, N=1, cost 1.1bp  -8.63bp/trade | -18.78%/yr | 2016-20 -21.25 2021-26 -16.69 | worst day -2.22% worst month -9.60% max fall -209.8% | win 29%
+debit spread held to the close, N=1, cost 4.4bp -11.93bp/trade | -25.96%/yr | 2016-20 -28.30 2021-26 -23.98 | worst day -2.35% worst month -10.16% max fall -287.6% | win 27%
+debit spread held to the close, N=2, cost 1.1bp -17.26bp/trade | -37.57%/yr | 2016-20 -42.50 2021-26 -33.39 | worst day -4.43% worst month -19.20% max fall -419.7% | win 29%
+debit spread held to the close, N=2, cost 4.4bp -23.86bp/trade | -51.93%/yr | 2016-20 -56.61 2021-26 -47.96 | worst day -4.70% worst month -20.32% max fall -575.2% | win 27%
+--- volatility guess x0.8
+O1 option, same exits, N=1, cost 1.1bp        -1.39bp/trade |  -3.02%/yr | 2016-20  -2.77 2021-26  -3.23 | worst day -1.11% worst month -4.14% max fall -44.9% | win 22%
+O1 option, same exits, N=2, cost 1.1bp        -2.78bp/trade |  -6.05%/yr | 2016-20  -5.55 2021-26  -6.47 | worst day -2.21% worst month -8.28% max fall -89.9% | win 22%
+O2 option held to the close, N=1, cost 1.1bp  -5.63bp/trade | -12.26%/yr | 2016-20 -16.32 2021-26  -8.81 | worst day -2.26% worst month -9.73% max fall -140.4% | win 29%
+O2 option held to the close, N=2, cost 1.1bp -11.26bp/trade | -24.51%/yr | 2016-20 -32.64 2021-26 -17.62 | worst day -4.52% worst month -19.46% max fall -280.9% | win 29%
+debit spread held to the close, N=1, cost 1.1bp  -3.34bp/trade |  -7.27%/yr | 2016-20 -10.64 2021-26  -4.42 | worst day -1.75% worst month -7.51% max fall -84.6% | win 34%
+debit spread held to the close, N=2, cost 1.1bp  -6.68bp/trade | -14.55%/yr | 2016-20 -21.27 2021-26  -8.85 | worst day -3.49% worst month -15.03% max fall -169.2% | win 34%
+--- volatility guess x1.2
+O1 option, same exits, N=1, cost 1.1bp        -8.58bp/trade | -18.66%/yr | 2016-20 -16.35 2021-26 -20.62 | worst day -1.52% worst month -5.66% max fall -207.1% | win 16%
+O1 option, same exits, N=2, cost 1.1bp       -17.15bp/trade | -37.33%/yr | 2016-20 -32.71 2021-26 -41.24 | worst day -3.04% worst month -11.32% max fall -414.2% | win 16%
+O2 option held to the close, N=1, cost 1.1bp -23.26bp/trade | -50.61%/yr | 2016-20 -51.20 2021-26 -50.11 | worst day -3.47% worst month -15.02% max fall -555.8% | win 20%
+O2 option held to the close, N=2, cost 1.1bp -46.52bp/trade | -101.22%/yr | 2016-20 -102.40 2021-26 -100.23 | worst day -6.93% worst month -30.04% max fall -1111.6% | win 20%
+debit spread held to the close, N=1, cost 1.1bp -14.60bp/trade | -31.78%/yr | 2016-20 -33.05 2021-26 -30.71 | worst day -2.69% worst month -11.69% max fall -351.1% | win 25%
+debit spread held to the close, N=2, cost 1.1bp -29.21bp/trade | -63.56%/yr | 2016-20 -66.09 2021-26 -61.42 | worst day -5.37% worst month -23.37% max fall -702.2% | win 25%
+--- what volatility would make the option version match the index trade (same exits O1 and held to close O2, N=2, cost 1.1bp)
+ guess x0.3: O1 +17.63bp/trade  O2 +32.80bp/trade   (index +5.87)
+ guess x0.4: O1 +13.07bp/trade  O2 +23.99bp/trade   (index +5.87)
+ guess x0.5: O1  +8.84bp/trade  O2 +15.17bp/trade   (index +5.87)
+ guess x0.6: O1  +4.83bp/trade  O2  +6.36bp/trade   (index +5.87)
+ guess x0.7: O1  +0.97bp/trade  O2  -2.45bp/trade   (index +5.87)
+realised cash-session volatility / model sigma: median 0.58, on noise-momentum trade days 0.60
