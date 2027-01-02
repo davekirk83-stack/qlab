@@ -1,0 +1,28 @@
+S10 (improvements register; weekly report 31 Dec; weekly review 2 Jan 2027): SCORE on the US Tech 100 - a LOOSER TRAIL for trades entered
+from 10:00 New York (15:00 UTC in winter) onward. Evidence that raised it: on 31 Dec the NQ fall ran 220-254 points past both live Score exits
+(15:05 and 15:35 UTC entries); the week's live trades entered in UTC hour 15 averaged +35 points. A handful of live trades = a hypothesis only.
+RULES FIXED BEFORE THE RUN (committed before any output exists):
+ Simulator: the checker's live-faithful Score loop (runs/research/checker_1219/faithful.py, as reused by score_exit_time.py): live entries
+   (SIG_LIVE, no 10:00-10:29 block - that is demo only), entry at the next bar's open, initial stop max(45, 1.5 ATR), target 9 ATR, 3h wall-clock cap,
+   stop moves beyond the completed bar's close rejected, gap fills at the open, IG cost per trade.
+ Baseline: live exit on every trade (breakeven +25 pts, then trail 1 ATR).
+ Variants change the exit ONLY for trades whose fill (NY minute of the entry bar) is in the window; every other trade keeps the live exit:
+   windows  W1 = fill 10:00-15:59 NY (everything from 10:00 on)   W2 = fill 10:00-10:59 NY (UTC hour 15 in winter - the live evidence)
+   exits    X1 = breakeven +25, trail 2 ATR   X2 = breakeven +25, trail 3 ATR   X3 = breakeven +50, trail 1 ATR   X4 = no breakeven, no trail
+ Periods: 2020-22, 2023-25 (the two in-sample halves) and 2026 (hold-out). Worst month over 2020-25.
+ PASS (to DEMO as a candidate): better than the live exit in points per trade AND in total points in 2020-22, 2023-25 AND 2026, with the
+   2020-25 worst month no worse. Anything else: not adopted; a failure rejects that exit/window pair, not the idea of a looser trail.
+
+LIVE exit (all trades)                         2020-22: n 3153 +0.60/tr tot  +1885 | 2023-25: n 3240 +0.02/tr tot    +55 | 2026: n 1334 +1.73/tr tot  +2314 | worst month  -759 t(20-25) +0.52
+
+W1 fill 10:00-15:59 NY: 6115 of the trades fall in the window
+  X1 BE+25 trail 2 ATR                         2020-22: n 2896 +0.69/tr tot  +2002 | 2023-25: n 2992 +0.43/tr tot  +1277 | 2026: n 1249 +0.51/tr tot   +640 | worst month  -835 t(20-25) +0.81  -> no (fails: 2026, worst month)
+  X2 BE+25 trail 3 ATR                         2020-22: n 2749 +1.38/tr tot  +3806 | 2023-25: n 2872 +0.41/tr tot  +1189 | 2026: n 1200 +0.68/tr tot   +814 | worst month  -961 t(20-25) +1.17  -> no (fails: 2026, worst month)
+  X3 BE+50 trail 1 ATR                         2020-22: n 2761 +1.44/tr tot  +3975 | 2023-25: n 2893 +0.43/tr tot  +1238 | 2026: n 1226 +0.90/tr tot  +1099 | worst month  -673 t(20-25) +1.28  -> no (fails: 2026)
+  X4 no BE, no trail                           2020-22: n 2335 +1.95/tr tot  +4561 | 2023-25: n 2441 +1.39/tr tot  +3401 | 2026: n  971 +3.02/tr tot  +2930 | worst month  -951 t(20-25) +1.57  -> no (fails: worst month)
+
+W2 fill 10:00-10:59 NY: 1745 of the trades fall in the window
+  X1 BE+25 trail 2 ATR                         2020-22: n 3075 +0.51/tr tot  +1561 | 2023-25: n 3177 -0.17/tr tot   -548 | 2026: n 1306 +1.11/tr tot  +1451 | worst month  -719 t(20-25) +0.27  -> no (fails: 2020-22, 2023-25, 2026)
+  X2 BE+25 trail 3 ATR                         2020-22: n 3022 +0.61/tr tot  +1844 | 2023-25: n 3127 +0.07/tr tot   +215 | 2026: n 1276 +1.53/tr tot  +1953 | worst month  -743 t(20-25) +0.53  -> no (fails: 2020-22, 2026)
+  X3 BE+50 trail 1 ATR                         2020-22: n 3043 +0.94/tr tot  +2850 | 2023-25: n 3140 -0.06/tr tot   -196 | 2026: n 1306 +1.60/tr tot  +2095 | worst month  -736 t(20-25) +0.70  -> no (fails: 2023-25, 2026)
+  X4 no BE, no trail                           2020-22: n 2842 +0.54/tr tot  +1532 | 2023-25: n 2905 +0.83/tr tot  +2399 | 2026: n 1150 +3.16/tr tot  +3635 | worst month  -851 t(20-25) +0.95  -> no (fails: 2020-22, worst month)

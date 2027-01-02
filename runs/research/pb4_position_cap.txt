@@ -1,0 +1,24 @@
+Paper book 4 (death-cross short v1, doc 82): does a CAP ON SIMULTANEOUS SHORTS cut the correlated-squeeze losses?
+Raised by the weekly reviews of 26 Dec (12 alt shorts stopped on one 22 Dec bar, -£198) and 2 Jan 2027 (about 25 alt shorts stopped 28-31 Dec,
+-£142). Two bad weeks are a hypothesis, tested here on the longest history this container can get.
+RULES FIXED BEFORE THE RUN (committed before any output exists):
+ Data: Coinbase public 1-hour candles, 2021-01-01 to 2026-12-31, the book's 25 alts (data_1h_coinbase/, fetched 2 Jan 2027), resampled to
+   4-hour bars exactly as paperbook4.bars4h (label left, closed left). 4h OHLC from 1h bars equals 4h OHLC from 15m bars.
+ Signal, exit, costs: imported unchanged from src/paperbook4.py (indicators(), manage(): EMA20/50 anticipated death cross, 3-ATR trail from the
+   lowest low, 180-bar cap, 4.5bp each side). One position per coin.
+ Portfolio: every position gets equity/20 of margin at 3x (15% of equity in notional, fixed at the equity when it opens); P&L compounds.
+   Signals on the same 4h bar are taken in alphabetical order. A signal is skipped when the open-position count is at the cap.
+ Variants: CAP 20 (the registered book, baseline), CAP 10, CAP 5; and CLUSTER: cap 20 but no new short if 3 or more were opened in the
+   previous 6 bars (24h).
+ Periods: 2021-23 and 2024-26 halves. Metrics: total return, mean return per taken trade, worst calendar month, max drawdown, return / max DD.
+ PASS (candidate for the book's next registered version; this book is paper only and its v1 run is not changed): return / max DD higher AND
+   worst month no worse in BOTH halves, and total return over the whole period not lower by more than a quarter.
+
+CALIBRATION every signal: n 2534 mean +1.27% an episode, t 4.9
+CAP 20 (registered)  2021-23: n 942 tot +9.3% per +0.54% worst mo -32.4% maxDD -62.1% ret/DD 0.15 | 2024-26: n 1570 tot +1030.6% per +1.79% worst mo -31.4% maxDD -54.5% ret/DD 18.90 | all: n 2512 tot +1135.4% per +1.32% worst mo -32.4% maxDD -74.5% ret/DD 15.25
+CAP 10  2021-23: n 839 tot +12.3% per +0.53% worst mo -27.5% maxDD -55.7% ret/DD 0.22 | 2024-26: n 1151 tot +935.7% per +2.01% worst mo -21.0% maxDD -47.5% ret/DD 19.72 | all: n 1990 tot +1063.2% per +1.39% worst mo -27.5% maxDD -66.7% ret/DD 15.95
+CAP 5  2021-23: n 563 tot +18.5% per +0.53% worst mo -20.1% maxDD -36.1% ret/DD 0.51 | 2024-26: n 668 tot +466.5% per +2.25% worst mo -14.6% maxDD -33.6% ret/DD 13.88 | all: n 1231 tot +571.5% per +1.46% worst mo -20.1% maxDD -49.5% ret/DD 11.55
+CLUSTER 3 in 24h  2021-23: n 752 tot +44.7% per +0.75% worst mo -23.3% maxDD -48.6% ret/DD 0.92 | 2024-26: n 1130 tot +1028.2% per +2.09% worst mo -22.1% maxDD -37.7% ret/DD 27.29 | all: n 1882 tot +1532.5% per +1.56% worst mo -23.3% maxDD -64.2% ret/DD 23.88
+CAP 10: PASS
+CAP 5: no
+CLUSTER 3 in 24h: PASS
