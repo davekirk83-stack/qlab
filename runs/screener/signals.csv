@@ -430,3 +430,6 @@ screened,setup,sym,cls,price,rsi2,context,bid,exit_rule
 2027-01-01 20:40 UTC,S3+,B,LYV,,US stock,186.73,2.8,0.04,uptrend,sell first close > 5d mean (now 193.43); 10-day limit
 2027-01-01 20:40 UTC,S3+,B,GE,,US stock,340.96,4.6,0.25,uptrend,sell first close > 5d mean (now 353.15); 10-day limit
 2027-01-01 20:40 UTC,S3+,B,DOC,,US stock,20.08,4.7,0.18,uptrend,sell first close > 5d mean (now 20.66); 10-day limit
+2027-01-02 03:32 UTC,S3,-,DOGEUSDT,crypto,0.04401,6.7,0.17,deep flush,sell first daily close > 5d mean (now 0.04619); 10-day limit (signal from 2027-01-01 close; screen ran late at 03:32 UTC),
+2027-01-02 03:32 UTC,S2 band bid,,DOGEUSDT,crypto,0.04394,6.7,,deep flush,"resting bid for today 2027-01-02 (UTC, from its open); if filled, sell at 23:00 UTC the day after",0.042571
+2027-01-02 03:32 UTC,S2 band bid,,ADAUSDT,crypto,0.1212,22.0,,deep flush,"resting bid for today 2027-01-02 (UTC, from its open); if filled, sell at 23:00 UTC the day after",0.119468
