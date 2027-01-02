@@ -1,0 +1,89 @@
+CHECKER 557 - noise momentum, demo-only EXIT WAIT (IG_NOISE_EXIT_WAIT) - 2 Jan 2027
+
+VERDICT: APPROVE amended file  (runs/research/checker557/ig_noise_engine_amended.py)
+The proposal file is right in normal running and matches the backtest bar for bar. It has one fault that will happen in practice
+(the wait is counted in bars seen, not minutes, and the demo runner hands over about 5 minutes after the 11:00/12:00 NY checks) and one weakness
+(an IG error on the delayed close starts a second wait). Both are fixed in 5 lines; nothing else changed.
+
+WHAT I CHANGED (amended vs proposal; only inside the "if w:" block of on_bar5)
+  proposal:   if fav or w["left"] <= 0:
+                  self.st.pop("exit_wait", None); self.save(); self.close(...)
+              else: self.save()
+  amended:    if fav or w["left"] <= 0 or m - int(w.get("m", m)) >= WAIT:      # also ends by the clock
+                  self.close(...)
+                  if self.st.get("pos"): w["left"] = 0                          # IG refused the close: try again on the next 5-minute bar
+                  else: self.st.pop("exit_wait", None)
+              self.save()
+  With the flag unset, or on LIVE, this block is never reached: the amended file is identical to the current file there (Part 1 below).
+
+REQUIREMENT 1 - flag unset / LIVE: identical to the current file.  PASS (proposal and amended)
+  18 settings x 22 scripted days each, comparing IG calls, the state file after every bar, the trades file, log text and book adds:
+  demo flag unset (EARLY=5 and unset), flag "0", dry-run, LIVE with flag=15 (EARLY=5 and unset), and 12 bad values
+  ('abc','7','-5','','15.0','30','1e1','20','015x','None','true','3') -> WAIT=0, all 22/22 identical, no exit_wait key ever written.
+  Accepted: '5','10','15' (also ' 15 ', '+15').
+
+REQUIREMENT 2 - flag=15 on demo (EARLY=5).  Harness table (full text: harness_out.txt; 90 PASS lines, 4 FAIL lines, all 4 on the proposal file)
+  scenario                                                  current file      proposal                      amended
+  long stop 10:30, favourable bar +5                        10:30             10:35 after exit wait         same
+  long stop 10:30, favourable bar +10                       10:30             10:40 after exit wait         same
+  long stop 10:30, favourable bar +15                       10:30             10:45 after exit wait         same
+  long stop 10:30, none favourable                          10:30             10:45 wait expired            same
+  unchanged closes (not counted as favourable)              10:30             10:45 wait expired            same
+  short stop, favourable (lower) bar +10                    10:30             10:40 after exit wait         same
+  short stop, none favourable                               10:30             10:45 wait expired            same
+  reversal at 10:30 (then the short stopped 11:30)          10:30 rev; 11:30  10:30 reverse at once; 11:35  same
+  stop, wait expires 10:45, price back over band 11:00      10:30             10:45; re-buys 11:00; 15:55   same
+  stop at 15:30, none favourable                            15:30             15:45 (nothing at 15:55/16:00) same
+  stop at 15:30, bars 15:35-15:50 missing                   15:30             15:55 early close             same
+  no stop all day                                           15:55             15:55 early close             same
+  half day: stop 12:30, favourable +10                      12:30             12:40                         same
+  half day: stop 12:30, none favourable                     12:30             12:45                         same
+  half day: stop 12:30, bars missing                        12:30             12:55 early close             same
+  position gone at IG during the wait                       10:30             10:35 booked "IG disaster stop", no close sent   same
+  IG fetch error during the wait                            10:30             carries on, 10:40             same
+  IG error on the delayed close (10:45)                     -                 11:15  FAIL (second wait)     10:50 (retried next bar)
+  IG close error (current file's own recovery for scale)    11:00             11:15  FAIL                   10:50
+  hand-over in the wait, runner down 10:31-10:47            10:30             11:15  FAIL (45 min after the stop)   10:50 (first bar seen)
+  hand-over in the wait, runner down 10:31-10:38            10:30             10:50  FAIL (20 min)          10:45
+  end_of_job mid-wait (before 15:55)                        10:30             position and wait kept, 10:45 same
+  Also PASS on both: no close and no order at the decision minute itself; exactly one close per position; no entry between the stop and the next
+  30-minute check; dry-run; caps 5 and 10; yesterday's position + wait in the state file (stale_check closes it once, wait dropped on the first bar);
+  orphan wait with no position (dropped); wait dated another day (dropped, position kept); corrupt wait record (no crash, logged, dropped at the
+  next check); bars5 emptied (no crash). No crash path found.
+  Note: with missing bars the cash close / early close take precedence and leave the exit_wait key in the file until the next bar drops it. Harmless.
+
+REQUIREMENT 3 - the two questions
+  a) Is bars5[name] already updated when the noise engine's on_bar5 runs?  YES. ig_runner.close_bar calls self.engine.on_bar5 (the range engine)
+     first; its first two statements append the bar to bars5[name] (ig_range_engine.py lines 196-197) before anything that can fail; the noise
+     engine is called after it (ig_runner.py line 289). So iloc[-1] is the bar that just closed and iloc[-2] the one before (the decision bar at
+     the first wait bar). Index is bar START; m in the noise engine is the bar END. Correct.
+  b) Does the patch match NMWait bar for bar?  YES, no off-by-one.
+     - decision bar d: both set the counter to cap/5 (3) and do nothing else at d;
+     - first wait bar is d+1 in both; favourable = close(d+k) vs close(d+k-1), strictly greater for a long, in both (at d+1 the comparison is with
+       the decision bar's close in both);
+     - cap: both close on d+3 at the latest (counter 3 -> 2 -> 1 -> 0);
+     - reversal at the check: closed at once in both; no re-entry on the stopped side at that check in both; entries unchanged (2,372 trades in all
+       four backtest variants).
+     - fills: the backtest engine fills a flatten() called in on_bar at the NEXT bar's open (core.py: exit_next_open, step 1 of the loop), never at
+       the deciding bar's close. The runner sends the market close when the bar completes, i.e. on the first tick of the next bar. Same thing.
+     Only mismatch: the counter in bars vs minutes across a runner hand-over (the backtest has no hand-overs) - fixed in the amended file.
+
+REQUIREMENT 4 - the evidence
+  Re-run of src/research/nm_exit_wait.py: output identical to out.txt line for line (rerun_out.txt); results.csv unchanged.
+  Look-ahead in NMWait: none. It decides on the bar's close and is filled at the next bar's open; the live rule (B0) is filled the same way, same
+  spread, same entries, same trade count - the comparison is fair. The only thing that differs is the exit price of 1,577 stop exits.
+  My own check (indep_check.py - no engine code; base trade list + my own 5-minute bars from QQQ 1-minute):
+     trade-list exits = my bar opens less half the spread to 3e-16, so the fill convention is as stated.
+     15-minute wait:  +1.05% a year, t of daily difference 2.08, 2016-20 -0.04, 2021-26 +1.98, May 2024 on +2.19, 7 of 11 years better
+                      (engine run: +1.07, t 2.1, 10.92 -> 10.89, 14.33 -> 16.32). By year matches the engine to 0.1. CONFIRMED.
+     filled 1 minute late +1.13, one whole 5-minute bar late +1.18 - it does not depend on catching the exact tick.
+     exits: 817 on bar +1, 398 on +2, 362 on +3. Bootstrap of the annual gain: 5% +0.22, median +1.06, 95% +1.89; 1.7% of draws below zero.
+  Honest size of it: +0.73bp per waited exit, under one spread; 39% of the whole gain is 10 exits; longs +9.1 points, shorts +2.4; nothing in
+  2016-20. A plain 15-minute delay with no favourable-bar condition gives +0.96% (t 1.36, 2016-20 -0.77), so most of the gain is "stops at a
+  30-minute check have tended to bounce since 2020"; the favourable-bar rule mainly steadies it. Leaving on the first bar AGAINST gives -0.22.
+  Three caps were tried and the best shown; t 2.1 is modest. Fine as a demo test, not proof.
+  What the demo will not show cleanly: QQQ 5-minute bars vs IG mid bars built from ticks, and the demo's 15:55 early close is not in the backtest
+  (it never overlaps a 15-minute wait: the last wait ends 15:45).
+
+FILES (all in runs/research/checker557/)
+  ig_noise_engine_amended.py  harness.py  harness_out.txt  indep_check.py  indep_check_out.txt  rerun_out.txt  RESULT.txt

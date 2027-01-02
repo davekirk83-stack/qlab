@@ -27,6 +27,9 @@ BRAKE = os.environ.get("IG_NOISE_BRAKE", "1") == "1"   # doc 290: no trading the
 try: EARLY = 0 if LIVE else int(os.environ.get("IG_NOISE_CLOSE_EARLY", "0") or 0)   # register S7 (1 Jan 2027): DEMO ONLY - close the end-of-day position this many minutes before the cash close (5 = on the bar ending 15:55 NY); ignored on live
 except Exception: EARLY = 0
 if EARLY not in (0, 5, 10): EARLY = 0
+try: WAIT = 0 if LIVE else int(os.environ.get("IG_NOISE_EXIT_WAIT", "0") or 0)   # register 018 (2 Jan 2027): DEMO ONLY - when the band/TWAP stop triggers at a check, wait up to this many minutes for one 5-minute bar in the position's favour before closing (Zarattini & Pagani 2026); ignored on live
+except Exception: WAIT = 0
+if WAIT not in (0, 5, 10, 15): WAIT = 0
 
 
 def utcnow(): return dt.datetime.now(dt.timezone.utc)
@@ -118,6 +121,20 @@ class NoiseEngine:
             if cm is None: return
             if EARLY and m == cm - EARLY and self.st.get("pos"): self.close(f"early close {EARLY} min before the cash close (demo test S7)"); return
             if m == cm and self.st.get("pos"): self.close("cash close"); return
+            w = self.st.get("exit_wait")
+            if w and (not WAIT or not self.st.get("pos") or m in DECIDE or w.get("day") != str(day)):   # stale wait: drop it (a decision minute re-decides from scratch)
+                self.st.pop("exit_wait", None); self.save(); w = None
+            if w:
+                self.sync(); p = self.st.get("pos")
+                if not p: self.st.pop("exit_wait", None); self.save(); return
+                d5 = self.eng.bars5[self.name]; fav = len(d5) >= 2 and (float(d5.close.iloc[-1]) - float(d5.close.iloc[-2])) * p["side"] > 0
+                w["left"] = int(w.get("left", 0)) - 1
+                if fav or w["left"] <= 0 or m - int(w.get("m", m)) >= WAIT:   # checker 557: the wait also ends by the CLOCK (bars missed over a runner hand-over do not stretch it)
+                    self.close("stop (band/TWAP) after exit wait" if fav else "stop (band/TWAP) exit wait expired")
+                    if self.st.get("pos"): w["left"] = 0                      # checker 557: IG refused the close - keep the wait so the close is tried again on the next 5-minute bar
+                    else: self.st.pop("exit_wait", None)
+                self.save()
+                return
             if m in DECIDE and m < cm: self.step(m, day)
         except Exception: log("step error:", traceback.format_exc())
 
@@ -127,6 +144,8 @@ class NoiseEngine:
         p = self.st.get("pos"); cur = p["side"] if p else 0
         act, info = decide(self.eng.bars5[self.name], m, day, cur)
         log(f"{m//60:02d}:{m%60:02d} NY", "pos", cur, "->", act, info)
+        if act == "EXIT" and WAIT and p:   # demo test 018: hold the stopped position for one favourable 5-minute bar (at most WAIT minutes)
+            self.st["exit_wait"] = {"left": WAIT // 5, "day": str(day), "m": m}; self.save(); log("stop triggered - exit wait", WAIT, "min (demo test 018)"); return
         if act in ("EXIT", "REV_BUY", "REV_SELL"): self.close("stop (band/TWAP)" if act == "EXIT" else "reverse")
         if act in ("BUY", "SELL", "REV_BUY", "REV_SELL"):
             if self.beq and not self.beq.day_ok(): log("skipped, book day stop"); return

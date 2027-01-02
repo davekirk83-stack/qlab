@@ -1,0 +1,20 @@
+29a30,32
+> try: WAIT = 0 if LIVE else int(os.environ.get("IG_NOISE_EXIT_WAIT", "0") or 0)   # register 018 (2 Jan 2027): DEMO ONLY - when the band/TWAP stop triggers at a check, wait up to this many minutes for one 5-minute bar in the position's favour before closing (Zarattini & Pagani 2026); ignored on live
+> except Exception: WAIT = 0
+> if WAIT not in (0, 5, 10, 15): WAIT = 0
+120a124,135
+>             w = self.st.get("exit_wait")
+>             if w and (not WAIT or not self.st.get("pos") or m in DECIDE or w.get("day") != str(day)):   # stale wait: drop it (a decision minute re-decides from scratch)
+>                 self.st.pop("exit_wait", None); self.save(); w = None
+>             if w:
+>                 self.sync(); p = self.st.get("pos")
+>                 if not p: self.st.pop("exit_wait", None); self.save(); return
+>                 d5 = self.eng.bars5[self.name]; fav = len(d5) >= 2 and (float(d5.close.iloc[-1]) - float(d5.close.iloc[-2])) * p["side"] > 0
+>                 w["left"] = int(w.get("left", 0)) - 1
+>                 if fav or w["left"] <= 0:
+>                     self.st.pop("exit_wait", None); self.save(); self.close("stop (band/TWAP) after exit wait" if fav else "stop (band/TWAP) exit wait expired")
+>                 else: self.save()
+>                 return
+129a145,146
+>         if act == "EXIT" and WAIT and p:   # demo test 018: hold the stopped position for one favourable 5-minute bar (at most WAIT minutes)
+>             self.st["exit_wait"] = {"left": WAIT // 5, "day": str(day), "m": m}; self.save(); log("stop triggered - exit wait", WAIT, "min (demo test 018)"); return

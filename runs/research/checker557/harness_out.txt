@@ -1,0 +1,105 @@
+======================================================================================================================================================
+PART 1 - must be IDENTICAL to the current file (IG calls, state file after every bar, trades file, log text, book adds). 22 scripted days each.
+  PASS  PROP  vs ORIG  demo, flag unset, EARLY=5              WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, flag unset, EARLY=5              WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, flag unset, EARLY unset          WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, flag unset, EARLY unset          WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, flag '0', EARLY=5                WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, flag '0', EARLY=5                WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  LIVE, flag=15, EARLY=5                 WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  LIVE, flag=15, EARLY=5                 WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  LIVE, flag=15, EARLY unset             WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  LIVE, flag=15, EARLY unset             WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo dry-run, flag unset, EARLY=5      WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo dry-run, flag unset, EARLY=5      WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag 'abc', EARLY=5          WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag 'abc', EARLY=5          WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag '7', EARLY=5            WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag '7', EARLY=5            WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag '-5', EARLY=5           WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag '-5', EARLY=5           WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag '', EARLY=5             WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag '', EARLY=5             WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag '15.0', EARLY=5         WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag '15.0', EARLY=5         WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag '30', EARLY=5           WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag '30', EARLY=5           WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag '1e1', EARLY=5          WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag '1e1', EARLY=5          WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag '20', EARLY=5           WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag '20', EARLY=5           WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag '015x', EARLY=5         WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag '015x', EARLY=5         WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag 'None', EARLY=5         WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag 'None', EARLY=5         WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag 'true', EARLY=5         WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag 'true', EARLY=5         WAIT=0  scenarios identical 22/22
+  PASS  PROP  vs ORIG  demo, BAD flag '3', EARLY=5            WAIT=0  scenarios identical 22/22
+  PASS  AMEND vs ORIG  demo, BAD flag '3', EARLY=5            WAIT=0  scenarios identical 22/22
+  accepted values: {'5': 5, '10': 10, '15': 15, ' 15 ': 15, '+15': 15, '15\n': 15}
+======================================================================================================================================================
+PART 2 - demo, IG_NOISE_EXIT_WAIT=15, IG_NOISE_CLOSE_EARLY=5 (the planned demo setting): what each file does, bar by bar
+  scenario                                                                    | ORIG (current file)                      | candidate
+  PASS long stop 10:30, favourable bar at +5                                  | 10:30 stop (band/TWAP)                   | PROP: 10:35 stop (band/TWAP) after exit wait
+  PASS long stop 10:30, favourable bar at +5                                  | 10:30 stop (band/TWAP)                   | AMEND: 10:35 stop (band/TWAP) after exit wait
+  PASS long stop 10:30, favourable bar at +10                                 | 10:30 stop (band/TWAP)                   | PROP: 10:40 stop (band/TWAP) after exit wait
+  PASS long stop 10:30, favourable bar at +10                                 | 10:30 stop (band/TWAP)                   | AMEND: 10:40 stop (band/TWAP) after exit wait
+  PASS long stop 10:30, favourable bar at +15                                 | 10:30 stop (band/TWAP)                   | PROP: 10:45 stop (band/TWAP) after exit wait
+  PASS long stop 10:30, favourable bar at +15                                 | 10:30 stop (band/TWAP)                   | AMEND: 10:45 stop (band/TWAP) after exit wait
+  PASS long stop 10:30, none favourable                                       | 10:30 stop (band/TWAP)                   | PROP: 10:45 stop (band/TWAP) exit wait expired
+  PASS long stop 10:30, none favourable                                       | 10:30 stop (band/TWAP)                   | AMEND: 10:45 stop (band/TWAP) exit wait expired
+  PASS long stop 10:30, unchanged closes (not favourable)                     | 10:30 stop (band/TWAP)                   | PROP: 10:45 stop (band/TWAP) exit wait expired
+  PASS long stop 10:30, unchanged closes (not favourable)                     | 10:30 stop (band/TWAP)                   | AMEND: 10:45 stop (band/TWAP) exit wait expired
+  PASS short stop 10:30, favourable (lower) bar at +10                        | 10:30 stop (band/TWAP)                   | PROP: 10:40 stop (band/TWAP) after exit wait
+  PASS short stop 10:30, favourable (lower) bar at +10                        | 10:30 stop (band/TWAP)                   | AMEND: 10:40 stop (band/TWAP) after exit wait
+  PASS short stop 10:30, none favourable                                      | 10:30 stop (band/TWAP)                   | PROP: 10:45 stop (band/TWAP) exit wait expired
+  PASS short stop 10:30, none favourable                                      | 10:30 stop (band/TWAP)                   | AMEND: 10:45 stop (band/TWAP) exit wait expired
+  PASS reversal long->short at 10:30, short stopped 11:30, fav +5             | 10:30 reverse; 11:30 stop (band/TWAP)    | PROP: 10:30 reverse; 10:30 opened SELL; 11:35 stop (band/TWAP) after exit wait
+  PASS reversal long->short at 10:30, short stopped 11:30, fav +5             | 10:30 reverse; 11:30 stop (band/TWAP)    | AMEND: 10:30 reverse; 10:30 opened SELL; 11:35 stop (band/TWAP) after exit wait
+  PASS stop 10:30 no fav, price back above band at 11:00 (re-entry)           | 10:30 stop (band/TWAP); 15:55 early clos | PROP: 10:45 stop (band/TWAP) exit wait expired; 11:00 opened BUY; 15:55 early close 5 min before the cash close (demo test S7)
+  PASS stop 10:30 no fav, price back above band at 11:00 (re-entry)           | 10:30 stop (band/TWAP); 15:55 early clos | AMEND: 10:45 stop (band/TWAP) exit wait expired; 11:00 opened BUY; 15:55 early close 5 min before the cash close (demo test S7)
+  PASS stop at 15:30, none favourable (early close 15:55 / cash close after)  | 15:30 stop (band/TWAP)                   | PROP: 15:45 stop (band/TWAP) exit wait expired
+  PASS stop at 15:30, none favourable (early close 15:55 / cash close after)  | 15:30 stop (band/TWAP)                   | AMEND: 15:45 stop (band/TWAP) exit wait expired
+  PASS stop at 15:30, bars 15:35-15:50 missing                                | 15:30 stop (band/TWAP)                   | PROP: 15:55 early close 5 min before the cash close (demo test S7)
+  PASS stop at 15:30, bars 15:35-15:50 missing                                | 15:30 stop (band/TWAP)                   | AMEND: 15:55 early close 5 min before the cash close (demo test S7)
+  PASS no stop all day (end-of-day exit only)                                 | 15:55 early close 5 min before the cash  | PROP: 15:55 early close 5 min before the cash close (demo test S7)
+  PASS no stop all day (end-of-day exit only)                                 | 15:55 early close 5 min before the cash  | AMEND: 15:55 early close 5 min before the cash close (demo test S7)
+  PASS HALF DAY: stop 12:30, favourable at +10                                | 12:30 stop (band/TWAP)                   | PROP: 12:40 stop (band/TWAP) after exit wait
+  PASS HALF DAY: stop 12:30, favourable at +10                                | 12:30 stop (band/TWAP)                   | AMEND: 12:40 stop (band/TWAP) after exit wait
+  PASS HALF DAY: stop 12:30, none favourable                                  | 12:30 stop (band/TWAP)                   | PROP: 12:45 stop (band/TWAP) exit wait expired
+  PASS HALF DAY: stop 12:30, none favourable                                  | 12:30 stop (band/TWAP)                   | AMEND: 12:45 stop (band/TWAP) exit wait expired
+  PASS HALF DAY: stop 12:30, bars 12:35-12:50 missing                         | 12:30 stop (band/TWAP)                   | PROP: 12:55 early close 5 min before the cash close (demo test S7)
+  PASS HALF DAY: stop 12:30, bars 12:35-12:50 missing                         | 12:30 stop (band/TWAP)                   | AMEND: 12:55 early close 5 min before the cash close (demo test S7)
+  PASS position gone at IG (disaster stop) at +5 of the wait                  | 10:30 stop (band/TWAP)                   | PROP: 10:35 IG disaster stop
+  PASS position gone at IG (disaster stop) at +5 of the wait                  | 10:30 stop (band/TWAP)                   | AMEND: 10:35 IG disaster stop
+  PASS IG fetch error during the wait (+5)                                    | 10:30 stop (band/TWAP)                   | PROP: 10:40 stop (band/TWAP) after exit wait
+  PASS IG fetch error during the wait (+5)                                    | 10:30 stop (band/TWAP)                   | AMEND: 10:40 stop (band/TWAP) after exit wait
+  FAIL IG error on the close at wait expiry (10:45), price stays below band   | 10:30 stop (band/TWAP)                   | PROP: 11:15 stop (band/TWAP) exit wait expired   <-- expected 10:50 stop (band/TWAP) exit wait expired
+  PASS IG error on the close at wait expiry (10:45), price stays below band   | 10:30 stop (band/TWAP)                   | AMEND: 10:50 stop (band/TWAP) exit wait expired
+  FAIL IG's next close call fails, armed at 10:30 (ORIG column shows the curr | 11:00 stop (band/TWAP)                   | PROP: 11:15 stop (band/TWAP) exit wait expired   <-- expected 10:50 stop (band/TWAP) exit wait expired
+  PASS IG's next close call fails, armed at 10:30 (ORIG column shows the curr | 11:00 stop (band/TWAP)                   | AMEND: 10:50 stop (band/TWAP) exit wait expired
+  FAIL runner hand-over in the wait: down 10:31-10:47, bars in the seed       | 10:30 stop (band/TWAP)                   | PROP: 11:15 stop (band/TWAP) exit wait expired   <-- expected 10:50 stop (band/TWAP) exit wait expired
+  PASS runner hand-over in the wait: down 10:31-10:47, bars in the seed       | 10:30 stop (band/TWAP)                   | AMEND: 10:50 stop (band/TWAP) exit wait expired
+  FAIL runner hand-over in the wait: down 10:31-10:38                         | 10:30 stop (band/TWAP)                   | PROP: 10:50 stop (band/TWAP) exit wait expired   <-- expected 10:45 stop (band/TWAP) exit wait expired
+  PASS runner hand-over in the wait: down 10:31-10:38                         | 10:30 stop (band/TWAP)                   | AMEND: 10:45 stop (band/TWAP) exit wait expired
+  PASS end_of_job called mid-wait (10:36), same engine goes on                | 10:30 stop (band/TWAP)                   | PROP: 10:45 stop (band/TWAP) exit wait expired
+  PASS end_of_job called mid-wait (10:36), same engine goes on                | 10:30 stop (band/TWAP)                   | AMEND: 10:45 stop (band/TWAP) exit wait expired
+  cap 5 and cap 10 on 'none favourable': {('PROP', '5'): ['10:35 closed: stop (band/TWAP) exit wait expired'], ('PROP', '10'): ['10:40 closed: stop (band/TWAP) exit wait expired'], ('AMEND', '5'): ['10:35 closed: stop (band/TWAP) exit wait expired'], ('AMEND', '10'): ['10:40 closed: stop (band/TWAP) exit wait expired']}
+======================================================================================================================================================
+PART 3 - special states (demo, flag=15, EARLY=5)
+  PASS PROP: state 10:30 {'left': 3, 'day': '2026-12-09', 'm': 630} -> 10:35 {'left': 2, 'day': '2026-12-09', 'm': 630} -> 10:40 pos None, non-fetch IG calls all day [('OPEN', 'BUY', 0.49, 19798.5, 'IX.D.NASDAQ.IFE.IP'), ('CLOSE', 'DEAL1', 'SELL', 0.49)]
+  PASS PROP: dry-run: ['10:45 closed: stop (band/TWAP) exit wait expired'], IG calls 0, trade row 2026-12-09T15:00:02+00:00,2026-12-09T15:45:02+00:00,1,20100.0,20055.0,0.49,-45.0,-22.05,stop (band/TWAP) exit wait expired
+  PASS PROP: yesterday's position + wait in the state file at start: stale_check closed it (1x), wait dropped on first bar True, today then: ['09:25 closed: stale (past cash close)', '10:00 opened BUY', '10:35 closed: stop (band/TWAP) after exit wait']
+  PASS PROP: orphan wait without a position: dropped on first bar True; day then ['10:00 opened BUY', '15:55 closed: early close 5 min before the cash close (demo test S7)']
+  PASS PROP: position of today + wait dated yesterday: wait dropped True, position kept, ['15:55 closed: early close 5 min before the cash close (demo test S7)']
+  PASS PROP: corrupt wait record (left='x', no m): crash False, 'step error' log lines 5, closes ['15:55 closed: early close 5 min before the cash close (demo test S7)']
+  PASS PROP: bars5 emptied during a wait (1 row at the first wait bar): crash False, ['10:45 closed: stop (band/TWAP) exit wait expired']
+  PASS AMEND: state 10:30 {'left': 3, 'day': '2026-12-09', 'm': 630} -> 10:35 {'left': 2, 'day': '2026-12-09', 'm': 630} -> 10:40 pos None, non-fetch IG calls all day [('OPEN', 'BUY', 0.49, 19798.5, 'IX.D.NASDAQ.IFE.IP'), ('CLOSE', 'DEAL1', 'SELL', 0.49)]
+  PASS AMEND: dry-run: ['10:45 closed: stop (band/TWAP) exit wait expired'], IG calls 0, trade row 2026-12-09T15:00:02+00:00,2026-12-09T15:45:02+00:00,1,20100.0,20055.0,0.49,-45.0,-22.05,stop (band/TWAP) exit wait expired
+  PASS AMEND: yesterday's position + wait in the state file at start: stale_check closed it (1x), wait dropped on first bar True, today then: ['09:25 closed: stale (past cash close)', '10:00 opened BUY', '10:35 closed: stop (band/TWAP) after exit wait']
+  PASS AMEND: orphan wait without a position: dropped on first bar True; day then ['10:00 opened BUY', '15:55 closed: early close 5 min before the cash close (demo test S7)']
+  PASS AMEND: position of today + wait dated yesterday: wait dropped True, position kept, ['15:55 closed: early close 5 min before the cash close (demo test S7)']
+  PASS AMEND: corrupt wait record (left='x', no m): crash False, 'step error' log lines 5, closes ['15:55 closed: early close 5 min before the cash close (demo test S7)']
+  PASS AMEND: bars5 emptied during a wait (1 row at the first wait bar): crash False, ['10:45 closed: stop (band/TWAP) exit wait expired']
+======================================================================================================================================================
+HARNESS FAILS: 4
