@@ -33,3 +33,14 @@ running high above A's high, the sweep is live: CISD level = open of the first b
 1-minute close below that level, before a newer high, while still inside B or within 15 minutes after B starts its successor, is the early CISD: short at that
 close, stop the running high, target A's low, time stop 60 minutes. One entry per candle (the first, either side). No condition on how B closes.
 Variants as before (2R target, breakeven at 1R) and the same splits and gates.
+
+## Further attempts (2 Jan 2027, stage 3) - declared before the run
+Same setups, generalised to any chart/candle pairing (script gen.py): M1 sweep at the candle close, M2 reversal model, M3h honest early CISD (bar by bar),
+M5 continuation into the gap. Base bar / higher candle:
+ (a) QQQ cash hours: 5-minute bars with 65-minute candles (six a day, his "5m -> 1H"); 15-minute bars with 195-minute candles (two a day, his "15m -> 4H").
+ (b) NQ futures 5-minute, round the clock (data_nq_cache, 2020-26): 5-minute bars with 1-hour candles; 15-minute bars with 4-hour candles; split by his
+     windows in New York time: Asia 20:00-00:00, London 02:00-05:00, NY AM 09:30-11:00, NY PM 13:30-16:00. Cost: 1 point round trip 09:30-16:00 NY, 2 points
+     otherwise (IG's quoted US Tech 100 spreads), converted to bp at the entry price.
+ (c) BTC (Binance 5-minute, data_binance): 5m -> 1H, 15m -> 4H, 1H -> 1D. Cost 4bp round trip (limit-order fees, as doc 192) and 10bp.
+Time stop 4 higher candles. Trend gate reported for each: with / against the 50-candle EMA of the higher timeframe (doc 192's finding on BTC was that the
+bias filter makes the sweep work). Periods: first half / second half of each sample. Same pass marks.
