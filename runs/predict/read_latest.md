@@ -22,11 +22,11 @@ Next 20 days, states with an edge: down / oversold / bad week / hard day +2.38% 
 
 | Market | Date | Close | State | Next day v usual | Next 5 days v usual | Next 20 days v usual |
 |---|---|---|---|---|---|---|
-| Bitcoin | 2026-12-30 | 49,938 | down / neutral / strong week / normal day (RSI 50, -26.7% v 200-day) | +0.68% | +2.54% **LEAN** (t +2.3, 111 dates) | +6.14% **LEAN** (t +2.4, 111 dates) |
-| Ether | 2026-12-30 | 1,595 | down / neutral / flat week / normal day (RSI 54, -21.6% v 200-day) | -0.05% | +0.22% | +1.64% |
+| Bitcoin | 2026-12-31 | 49,323 | down / neutral / strong week / normal day (RSI 48, -27.5% v 200-day) | +0.66% | +2.52% **LEAN** (t +2.2, 112 dates) | +6.14% **LEAN** (t +2.4, 111 dates) |
+| Ether | 2026-12-31 | 1,598 | down / neutral / flat week / normal day (RSI 54, -21.4% v 200-day) | -0.05% | +0.22% | +1.64% |
 
 Next day, states with an edge: up / overbought / strong week / normal day +0.48% (RELIABLE, t +3.3, 346 dates); down / neutral / bad week / normal day -0.37% (LEAN, t -2.4, 167 dates)  
-Next 5 days, states with an edge: down / neutral / strong week / normal day +2.54% (LEAN, t +2.3, 111 dates)  
+Next 5 days, states with an edge: down / neutral / strong week / normal day +2.52% (LEAN, t +2.2, 112 dates)  
 Next 20 days, states with an edge: down / neutral / bad week / normal day -7.62% (LEAN, t -2.8, 167 dates); down / neutral / strong week / normal day +6.14% (LEAN, t +2.4, 111 dates); up / neutral / bad week / normal day -11.23% (LEAN, t -2.1, 180 dates)  
 
 ## Metals and energy

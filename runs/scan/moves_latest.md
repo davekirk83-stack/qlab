@@ -1,4 +1,4 @@
-# Big-move scanner, 2027-01-01 03:27 UTC
+# Big-move scanner, 2027-01-02 03:05 UTC
 
 Where a large move over the next three months is more likely than usual. It does not say which way unless a line below says so. Odds are from 2006-26 on today's share list (companies that failed are missing, so falls are understated). Data only. Not a recommendation.
 
@@ -43,11 +43,12 @@ More often a rebound than a further fall: 21% rose 20%+ (15.5% for equally volat
 | Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
 |---|---|---|---|---|---|
 
-### Laggard (weakest tenth over 12 months, below its 200-day average): 45 shares
+### Laggard (weakest tenth over 12 months, below its 200-day average): 47 shares
 About a quarter more likely to fall 20%+ than equally volatile shares: 10% against 8% on this list, probably 13-15% in truth once failed companies are counted. 18% rose 20%+.
 
 | Symbol | Fired | Price | 1 month | 12 months | Against 200-day |
 |---|---|---|---|---|---|
+| LEN | 2026-12-31 | 60.54 | -24% | -40% | -28% |
 | CRM | 2026-12-31 | 152.5 | -20% | -42% | -21% |
 | NVR | 2026-12-31 | 4,663 | -18% | -36% | -24% |
 | COIN | 2026-12-31 | 94.46 | -13% | -59% | -42% |
@@ -61,6 +62,7 @@ About a quarter more likely to fall 20%+ than equally volatile shares: 10% again
 | COF | 2026-12-31 | 166.3 | -9% | -31% | -15% |
 | PNR | 2026-12-31 | 63.99 | -9% | -39% | -8% |
 | NKE | 2026-12-31 | 32.44 | -9% | -45% | -18% |
+| BA | 2026-12-31 | 159 | -8% | -27% | -21% |
 | HOOD | 2026-12-31 | 69.96 | -7% | -39% | -22% |
 | KKR | 2026-12-31 | 90 | -6% | -29% | -7% |
 | LII | 2026-12-31 | 332.6 | -6% | -32% | -23% |
@@ -76,24 +78,22 @@ About a quarter more likely to fall 20%+ than equally volatile shares: 10% again
 | APTV | 2026-12-31 | 36.54 | -2% | -52% | -29% |
 | MKC | 2026-12-31 | 46.73 | -2% | -29% | -4% |
 | DASH | 2026-12-31 | 173.3 | -1% | -24% | -4% |
-| FRES.L | 2026-12-30 | 2,271 | -1% | -32% | -21% |
-| INTU | 2026-12-31 | 275 | -1% | -58% | -16% |
 
 _Tested and dropped (no better than equally volatile shares): thrust off the low, base breakout, 200-day crosses up or down, failed breakout, momentum leaders._
 
-## Crypto: 30 coins, prices to 2026-12-31
+## Crypto: 30 coins, prices to 2027-01-01
 
 No chart flag has a usable record on crypto (30 coins back to listing, both halves tested). Shown for information: the most volatile coins and where each stands against its 200-day average.
 
 | Coin | Price | 30-day volatility (a year) | 30 days | Against 200-day |
 |---|---|---|---|---|
-| ONDO | 0.1345 | 118% | -52% | -61% |
-| NEAR | 2.502 | 101% | -21% | -13% |
-| HBAR | 0.04311 | 101% | -16% | -39% |
-| FIL | 0.4539 | 99% | -12% | -39% |
-| UNI | 4.799 | 95% | -0% | -9% |
-| INJ | 4.988 | 94% | -18% | -16% |
-| AAVE | 94.66 | 93% | -2% | -16% |
-| BCH | 183.8 | 93% | -14% | -21% |
+| ONDO | 0.1356 | 118% | -51% | -61% |
+| NEAR | 2.589 | 102% | -18% | -10% |
+| HBAR | 0.04214 | 101% | -16% | -40% |
+| FIL | 0.4299 | 100% | -16% | -43% |
+| UNI | 4.658 | 95% | -2% | -11% |
+| INJ | 4.803 | 95% | -20% | -19% |
+| AAVE | 92.26 | 93% | -2% | -18% |
+| BCH | 180.6 | 93% | -16% | -23% |
 | TON | 1.6 | 91% | -16% | +3% |
-| ICP | 1.389 | 90% | -29% | -40% |
+| ICP | 1.351 | 90% | -31% | -42% |
