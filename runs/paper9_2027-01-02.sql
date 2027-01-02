@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS pb9_equity (d TEXT PRIMARY KEY, equity REAL, shadow_equity REAL, open_positions INTEGER, closed_total INTEGER, closed_shadow INTEGER);
+CREATE TABLE IF NOT EXISTS pb9_trades (d TEXT, sym TEXT, opened TEXT, closed TEXT, ret REAL, how TEXT, shadow INTEGER);
+INSERT OR REPLACE INTO pb9_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow) VALUES ('2027-01-02', 1968.1620, 1981.6880, 0, 6, 4);
+INSERT INTO pb9_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2027-01-02', 'ETHUSD', '2027-01-01 12:00:00+00:00', '2027-01-01 21:00:00+00:00', -0.047320, 'trend_flip', 0);
+INSERT INTO pb9_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2027-01-02', 'BTCUSD', '2027-01-01 15:00:00+00:00', '2027-01-01 21:00:00+00:00', -0.040035, 'trend_flip', 1);

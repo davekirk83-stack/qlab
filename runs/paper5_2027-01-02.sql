@@ -1,0 +1,6 @@
+INSERT OR REPLACE INTO pb5_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow) VALUES ('2027-01-02', 1975.8552, 1961.1665, 1, 1, 2);
+CREATE TABLE IF NOT EXISTS pb5_v11_equity (d TEXT PRIMARY KEY, equity REAL, shadow_equity REAL, open_positions INTEGER, closed_total INTEGER, closed_shadow INTEGER);
+INSERT OR REPLACE INTO pb5_v11_equity (d, equity, shadow_equity, open_positions, closed_total, closed_shadow) VALUES ('2027-01-02', 1757.1195, 1714.3617, 1, 17, 17);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2027-01-02', 'FILUSD@v11', '2027-01-01 08:00:00+00:00', '2027-01-02 00:00:00+00:00', -0.074472, 'stop', 0);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2027-01-02', 'UNIUSD@v11', '2026-12-31 00:00:00+00:00', '2027-01-02 00:00:00+00:00', -0.093435, 'stop', 1);
+INSERT INTO pb5_trades (d, sym, opened, closed, ret, how, shadow) VALUES ('2027-01-02', 'AEROUSD', '2026-12-31 00:00:00+00:00', '2027-01-01 20:00:00+00:00', -0.095424, 'stop', 1);
