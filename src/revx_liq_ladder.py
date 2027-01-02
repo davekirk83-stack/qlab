@@ -40,9 +40,11 @@ def run():
             age = (t - pd.Timestamp(lad["placed"])).total_seconds() / 3600
             if lad["q"] == 0 and b.low <= lvl and TOXS is not None and bool(TOXS.get(t - pd.Timedelta(minutes=15), False)):
                 X.log(f"cluster {lvl:,.0f} tapped in toxic selling still accelerating - stood aside (doc 490)"); st.setdefault("skipped", []).append({"lvl": round(lvl), "t": str(t)}); lad = None; break
+            q0 = lad["q"]
             for i, (r, w) in enumerate(zip(RUNGS, W)):
                 if not lad["fill"][i] and age <= FILL_H and b.low <= lvl * r:
                     lad["fill"][i] = True; q = USD * w / (lvl * r); lad["q"] += q; lad["cost"] += q * lvl * r; X.log(f"rung {i+1} filled at {lvl*r:,.0f}")
+            if q0 == 0 and lad["q"] > 0: lad["ff_under"] = bool(b.close < lvl)   # register 036 (doc 570): tag only - did the first-fill bar close under the cluster (the doc 492 "cancel the deeper bids" case)? No change to the trade.
             if lad["q"] == 0:
                 if age > FILL_H: X.log("no fill in 48h - ladder cancelled"); lad = None; break
                 continue
@@ -52,7 +54,7 @@ def run():
             elif age >= HOLD_D * 24 or cs == "flat": why, px_out = ("7 days" if age >= HOLD_D * 24 else "CPI"), b.close * (1 - SLIP) * (1 - TAKER)
             if why:
                 pnl = lad["q"] * px_out - lad["cost"]; st["eq"] += pnl
-                st["closed"].append({"lvl": round(lvl), "opened": lad["placed"], "closed": str(t), "rungs": sum(lad["fill"]), "why": why, "pnl_usd": round(pnl, 2), "pnl_pct": round(100 * pnl / lad["cost"], 2)})
+                st["closed"].append({"lvl": round(lvl), "opened": lad["placed"], "closed": str(t), "rungs": sum(lad["fill"]), "ff_under": lad.get("ff_under"), "why": why, "pnl_usd": round(pnl, 2), "pnl_pct": round(100 * pnl / lad["cost"], 2)})
                 X.log(f"EXIT ({why}) {sum(lad['fill'])} rungs: ${pnl:+.2f}"); lad = None; break
     if not lad and not cs:
         lvl, lev = X.pick(px, longs, shorts)
