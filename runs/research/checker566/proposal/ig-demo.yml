@@ -1,0 +1,172 @@
+name: IG demo runner (book 13 rehearsal — Ignition v1.1 + Range NQ + news fade, DEMO ONLY)
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: { description: "how long to run", default: "60" }
+      dry: { description: "dry run (no orders)", default: "false" }
+      chain: { description: "1 = started by the previous demo session (hand-over chain); 0 for manual runs", default: "0" }
+  push:
+    paths: ["runs/ig_demo/trigger.txt"]
+  schedule:
+    - cron: "40 12 * * 1-5"   # 12:40 UTC (was 13:10; moved 27 Oct because GitHub fired it ~40 min late two days running): first half of the US session; runs to a fixed 16:05 UTC (v1.1 takes no entries 16-18 UTC) whatever the cron delay (observed ~33 min)
+    - cron: "25 17 * * 1-5"   # 17:25 UTC (was 17:55, fired ~27 min late): second half 18:00-21:00; runs to a fixed 21:00 UTC and flattens at the end
+    - cron: "10 13 * * 1-5"   # backup for the first half (GitHub skipped/delayed 13:10 on 26 Oct); exits at once if a session is already running
+    - cron: "55 17 * * 1-5"   # backup for the second half
+    # US WINTER TIME (from Mon 2 Nov 2026 to March): the same four, one hour later. GitHub cron is UTC-only, so both sets stay;
+    # whichever fires second finds a session running and exits. Session END times are computed in New York time below.
+    - cron: "40 13 * * 1-5"
+    - cron: "25 18 * * 1-5"
+    - cron: "10 14 * * 1-5"
+    - cron: "55 18 * * 1-5"
+    # CPI MORNINGS (doc 171, book 13 news fade): start at 8:15 New York so the runner has the pre-release bars and the 8:30 release.
+    # Fires every weekday but exits at once unless today is a CPI date in runs/event_blackouts.json and it is the 8am NY hour.
+    # LONDON MORNING (doc 175, from Mon 2 Nov 2026): the FTSE ladder trades 08:00-16:30 London, so the first session of the day starts at
+    # 07:55 London and runs on to 12:05 New York — it covers the FTSE session AND Ignition's first half; the later first-half crons then
+    # find it running and exit. Both DST variants are listed; the wrong one exits at once.
+    - cron: "55 7 * * 1-5"
+    - cron: "55 6 * * 1-5"
+    - cron: "15 12 * * 1-5"
+    - cron: "15 13 * * 1-5"
+    # OVERNIGHT (doc 227, DK 11 Nov — AuclairsDad's algo "made 700 ticks just going long over and over" overnight): his full stack
+    # (regime + coil + Ignition, Tue/Wed off) trades the hours the day sessions don't cover. Night 1 from 17:05 New York to 03:00 UTC
+    # (Sun-Thu evenings), night 2 from 03:00 UTC to 07:50 London. Both DST variants of night 1; the wrong one exits at once.
+    - cron: "10 22 * * 0-4"
+    - cron: "10 21 * * 0-4"
+    - cron: "5 3 * * 1-5"
+permissions:
+  contents: write
+  actions: write   # 22 Nov: each demo session starts the next (hand-over chain), as live has since 17 Nov
+concurrency:
+  group: ig-demo   # ONE runner at a time, whatever started it (26 Oct: a late 13:10 cron overlapped a manual run and doubled the orders)
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }   # doc 381 (16 Dec): a run that waited in the queue used to check out the commit it was CREATED at, so it started from stale state files and then overwrote newer results. Always start from the branch head.
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q trading-ig pandas numpy exchange_calendars yfinance
+      - run: echo "T0=$(date -u +%s)" >> $GITHUB_ENV
+      - name: Arm the options-demo open (22 Nov - its Friday cron fired 5h late on 20 Nov and missed the entry)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          # If this session will be running at Friday or Monday 15:00 New York, dispatch ig-options-demo.yml (job=open) at that moment.
+          for D in friday monday; do
+            [ "$(TZ=America/New_York date +%A | tr A-Z a-z)" = "$D" ] && W="today" || W="next $D"
+            AT=$(TZ=America/New_York date -d "$W 15:00" +%s); DELAY=$(( AT - $(date -u +%s) ))
+            if [ "$DELAY" -gt 0 ] && [ "$DELAY" -lt 20700 ]; then
+              echo "options open armed for $D 15:00 NY (in $((DELAY/60)) min)"
+              nohup setsid bash -c "sleep $DELAY; gh workflow run ig-options-demo.yml -R ${{ github.repository }} -f job=open -f dry=false" > /tmp/opt_arm.log 2>&1 &
+            fi
+          done
+      - name: Run (demo account only; secrets never printed)
+        env:
+          IG_USERNAME: ${{ secrets.IG_USERNAME_DEMO_ACCOUNT || secrets.IIG_USERNAME_DEMO_ACCOUNT }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD_DEMO_ACCOUNT }}
+          IG_API_KEY: ${{ secrets.IG_API_KEY_DEMO_ACCOUNT }}
+          IG_RANGE_SIZE: "0.14"   # doc 137: ladder sized as for a £1,000 account (20% of equity as margin at 5% = £4,000 notional on US Tech 100)
+          IG_RANGE_INSTR: "NQ,US500,FTSE,GBPUSD,USDJPY,GOLD"   # doc 186 (DK 4 Nov): + GBP/USD and USD/JPY ladders, London hours. doc 175: the ladder on US Tech 100 + US 500 (NY hours) + FTSE 100 (London hours)    # doc 137: US Tech 100 only — best return per margin-hour; Wall Street / Germany 40 dropped
+          IG_SPIKE_STOP: "spike"   # 27 Nov (doc 268): wider spike-bar stop on demo first
+          IG_OVERNIGHT: "1"   # doc 300: overnight Nasdaq (close -> next open, weeknights, above the 200-day), demo
+          IG_PREFOMC: "1"   # docs 566a/566c (2 Jan 2027): pre-Fed-meeting drift on US Tech 100 (buy 14:00 NY the session before a decision, sell 13:55 on the day), demo only; promotion rule applies
+          IG_NOISE: "1"   # docs 287/288 (29 Nov): noise-area intraday momentum on US Tech 100, demo; promotion rule applies
+          IG_NOISE_CLOSE_EARLY: "5"   # register S7 / checker 553 (1 Jan 2027): demo noise momentum closes on the bar ending 15:55 NY; live unchanged (compare exit fills)
+          IG_NOISE_EXIT_WAIT: "15"   # register 018 / checker 557 (2 Jan 2027): demo noise momentum waits up to 15 min for one favourable 5-minute bar before closing a stopped trade; live unchanged
+          IG_SCORE: "1"   # docs 307-311 (3 Dec, DK "Yes"): AuclairsDad score book on US Tech 100, demo only; promotion rule applies
+          IG_FLUSH: "1"   # docs 329/331/341 (4 Dec): flush-bid book on US Tech 100, demo only (the engine refuses live); promotion rule applies
+          IG_COIL_SKIP_UTC: "7-13"   # doc 420 (22 Dec): demo Coil stands aside 07:00-13:00 UTC; live unchanged (compare the two)
+          IG_COIL_ENTRY: "hold10"   # doc 547 (1 Jan 2027): demo Coil waits 10 minutes and deals only if price held; live unchanged (compare the two)
+          IG_COIL_TRACK: "1"        # doc 547: every-signal log runs/ig_demo/coil_hold_log.csv
+          IG_SCORE_SKIP_NY: "600-630"   # docs 460-461 + checker 460 (26 Dec): DEMO Score takes no fills 10:00-10:29 New York; forward test only, live unchanged
+          IG_COIL: "1"    # docs 350-352a (5 Dec): AuclairsDad CoilIgnition, his inputs, no order flow, demo only (the engine refuses live); promotion rule applies
+          IG_SPIKE: "NQ,US500"         # doc 191 (DK 8 Nov): spike continuation engine on the demo
+          IG_SHOCK_PAUSE: "NQ,FTSE"    # doc 190 S1 / 191: no ladder rungs against an abnormal 15-min bar for 2h
+          IG_EMAC: "US500,WALLST,DAX,NQ"      # doc 252 (DK 22 Nov "Yes do all of those on your list"): EMA contraction breakout, 1h, stop 1.5 ATR, limit 3 ATR, 48h max
+          IG_RANGE_DATA_ONLY: "WALLST,DAX"    # doc 252: bars only for the EMA contraction engine (no ladder on these)
+          IG_US_PLAIN: "1"   # 27 Nov (doc 268)
+          IG_BE: "20"   # 27 Nov (doc 267): breakeven at +20 pts on demo before live
+          IG_MAX_SPREAD: "3"   # 28 Nov weekly review: no Ignition/AD entries when the signal bar's IG spread > 3 pts (CME shut: daily break, half-day close)
+          IG_WVB_TGT_R: "2"   # 27 Nov (doc 268): Williams 2R profit target on demo first
+          IG_WVB: "NQ,USDJPY,US500,GOLD"     # doc 228 part 2 (DK 11 Nov): Larry Williams' volatility breakout, k 0.5, bracket stop orders at the open, flat at the close
+          IG_AD_STACK: "1"        # 22 Nov (doc 256): demo mirrors live - AuclairsDad stack round the clock, Tue/Wed off
+          IG_AD_CONV: "1"         # doc 256: + his raw-conviction continuation path (demo first)
+          IG_IGN_HOURS: "all"     # was "runner"  # doc 227 (DK 22:35): Ignition v1.1 whenever the runner is up (London 08:00 to 17:00 NY, ex lunch): backtest +4.6 pts/trade, ~340/yr, 11 of 14 months +
+          IG_GOV_SPLIT: "1"   # doc 189: Ignition daily cap in points, ladders in £ (demo first)
+          IG_BOOK_START_EQ: "500"   # doc 171: the demo trades as the £500 combined book (book 13); stakes come from book equity (src/ig_book.py)
+          IG_DEMO_MAX_LEV: "20"     # doc 379 (15 Dec): demo only - the shared 5x cap was refusing test books' entries (25 in 1-15 Dec); live keeps 5x
+          IG_SIZE: "0.01"         # doc 137: Ignition at ~2% risk of a £1,000 account (stop 45-90 pts)   # 26 Oct: full £1/pt ladders on 3 indices, both sides as working orders, hit INSUFFICIENT_FUNDS on the demo
+        run: |
+          mkdir -p runs/ig_demo; GH_TOKEN=${{ github.token }} bash src/session_clock.sh ${{ github.repository }} ig-daily.yml runs/ig_demo/clock.log & CLK=$!; trap 'kill $CLK 2>/dev/null' EXIT   # 2 Dec: kill the clock on every exit, or its open stdout holds the step to the 350-min timeout (log lost, chain stalled)   # 23 Nov: demo daily books had no run since 16 Nov (cron-only)
+          ARGS="${{ github.event.inputs.minutes }}"; DRY="${{ github.event.inputs.dry }}"
+          OTHERS=$(GH_TOKEN=${{ github.token }} gh run list -R ${{ github.repository }} --workflow ig-demo.yml --status in_progress --json databaseId -q '[.[] | select(.databaseId != ${{ github.run_id }})] | length' 2>/dev/null || echo 0)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${OTHERS:-0}" -gt 0 ]; then echo "another demo session is already running — this one exits"; exit 0; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "55 7 * * 1-5" ] || [ "${{ github.event.schedule }}" = "55 6 * * 1-5" ]; then
+              LH=$(TZ=Europe/London date +%H); case "$LH" in 07|08) ;; *) echo "not 7-8am London (the other DST cron) — exit"; exit 0;; esac
+            fi
+            if [ "${{ github.event.schedule }}" = "15 12 * * 1-5" ] || [ "${{ github.event.schedule }}" = "15 13 * * 1-5" ]; then
+              TODAY=$(TZ=America/New_York date +%F); NYH=$(TZ=America/New_York date +%H)
+              python3 -c "import json,sys; sys.exit(0 if '$TODAY' in json.load(open('runs/event_blackouts.json')).get('cpi', []) else 1)" || { echo "not a CPI morning — exit"; exit 0; }
+              case "$NYH" in 08|09) ;; *) echo "CPI morning but not 8-9am New York (the other DST cron) — exit"; exit 0;; esac
+            fi
+            NIGHT=""
+            case "${{ github.event.schedule }}" in
+              "10 22 * * 0-4"|"10 21 * * 0-4") NYH=$(TZ=America/New_York date +%H); case "$NYH" in 17) ;; *) echo "not 5pm New York (the other DST cron) — exit"; exit 0;; esac
+                NIGHT=1; ARGS=$(( ($(date -u -d "tomorrow 03:00" +%s) - $(date -u +%s)) / 60 )); [ "$ARGS" -gt 340 ] && ARGS=$(( ($(date -u -d "today 03:00" +%s) - $(date -u +%s)) / 60 ));;
+              "5 3 * * 1-5") NIGHT=1; ARGS=$(( ($(TZ=Europe/London date -d "today 07:50" +%s) - $(date -u +%s)) / 60 ));;
+            esac
+            if [ -n "$NIGHT" ]; then
+              [ "$ARGS" -gt 340 ] && ARGS=340   # 2 Dec: a 360-min night session hit the 350-min job timeout; the run was killed and its log never committed
+              export IG_AD_STACK=1 IG_IGN_HOURS=all; echo "overnight session: AuclairsDad full stack (regime + coil + Ignition, Tue/Wed off), $ARGS minutes"
+              [ "$ARGS" -lt 10 ] && { echo "night window over — exit"; exit 0; }
+              QLAB_ROOT=$PWD python src/ig_runner.py $ARGS 2>&1 | tee runs/ig_demo/last_run.log; exit 0
+            fi
+            # END in NEW YORK time (DST-proof): first half to 12:05 NY (v1.1 takes no entries 12:00-14:59 NY), second half to 17:00 NY
+            case "${{ github.event.schedule }}" in "55 7 * * 1-5"|"55 6 * * 1-5"|"15 12 * * 1-5"|"15 13 * * 1-5") END="12:05";; "40 12 * * 1-5"|"10 13 * * 1-5"|"40 13 * * 1-5"|"10 14 * * 1-5") END="12:05";; *) END="17:00";; esac
+            ARGS=$(( ($(TZ=America/New_York date -d "today $END" +%s) - $(date -u +%s)) / 60 ))
+            if [ "$ARGS" -lt 10 ]; then echo "session window $END already over (cron ran late) — nothing to do"; exit 0; fi
+            [ "$ARGS" -gt 340 ] && ARGS=340   # 2 Dec health check: the 07:55 London session asked for 565 min (to 12:05 NY), hit the 350-min job timeout and its log never reached main; live has had this cap
+            DRY=""
+          elif [ -f runs/ig_demo/trigger.txt ] && [ -z "$ARGS" ]; then ARGS=$(cut -d' ' -f1 runs/ig_demo/trigger.txt); DRY=$(cut -s -d' ' -f2 runs/ig_demo/trigger.txt); fi
+          [ "$DRY" = "true" ] || [ "$DRY" = "--dry" ] && DRYF="--dry" || DRYF=""
+          [ "$DRY" = "--order-test" ] && DRYF="--order-test"; [ "$DRY" = "--tx" ] && DRYF="--tx"; [ "$DRY" = "--markets" ] && DRYF="--markets"
+          QLAB_ROOT=$PWD python src/ig_runner.py ${ARGS:-60} $DRYF 2>&1 | tee runs/ig_demo/last_run.log
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "ig-runner"; git config user.email "ig-runner@users.noreply.github.com"
+          git add -f runs/ig_demo; git commit -m "ig demo run $(date -u +%Y-%m-%dT%H:%M)" || true
+          bash src/push_results.sh runs/ig_demo ig-demo   # 2 Dec: a modify/delete conflict lost a live session's results; same guard here
+      - name: Hand over to the next session (22 Nov - demo dead 17-21 Nov because every cron fired 7-9h late)
+        # Same chain as ig-live.yml (17 Nov): the first cron of the week starts it, then each session starts the next the moment it ends,
+        # Mon-Fri round the clock, stopping Fri 21:00 UTC. Short chained runs retry after 5 min, 6 straight short runs stop the chain.
+        if: always() && (github.event_name == 'schedule' || github.event.inputs.chain != '0' && github.event.inputs.chain != '')
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          RAN=$(( ($(date -u +%s) - T0) / 60 )); echo "this session ran $RAN min"
+          C="${{ github.event.inputs.chain }}"; C=${C:-0}; NEXT=1
+          if [ "${{ github.event_name }}" != "schedule" ] && [ "$RAN" -lt 30 ]; then
+            NEXT=$(( C + 1 )); [ "$NEXT" -le 7 ] || { echo "6 short sessions in a row - chain stops (a real fault)"; exit 1; }
+            echo "short chained session ($RAN min) - retry $((NEXT-1)) of 6 in 5 min"; sleep 300
+          fi
+          # 8 Dec (health check): a dispatched run sat 'queued' for 5h with no job (GitHub ghost) and every hand-over saw it and stood down - the chain died.
+          # A run still 'queued' after 30 min is treated as a ghost and ignored; 'pending' (waiting on the concurrency group) and running ones still count.
+          N=$(gh run list -R ${{ github.repository }} --workflow ig-demo.yml --json databaseId,status,createdAt -q '[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status != "completed") | select(.status != "queued" or (now - (.createdAt|fromdateiso8601)) < 1800)] | length' 2>/dev/null || echo 1)
+          [ "$N" -eq 0 ] || { echo "another demo session is running or queued - no hand-over needed"; exit 0; }
+          DOW=$(date -u +%u); H=$(date -u +%H)
+          if [ "$DOW" = 6 ] || { [ "$DOW" = 5 ] && [ "$H" -ge 21 ]; } || { [ "$DOW" = 7 ] && [ "$H" -lt 21 ]; }; then echo "weekend - chain stops"; exit 0; fi
+          END=$(date -u -d "$( [ "$DOW" = 5 ] && echo today || echo "next friday" ) 21:00" +%s)
+          MIN=$(( (END - $(date -u +%s)) / 60 )); [ "$MIN" -gt 340 ] && MIN=340
+          [ "$MIN" -ge 10 ] || { echo "under 10 min to the weekend close - chain stops"; exit 0; }
+          # 9 Dec: GitHub answered the hand-over with HTTP 500 on 8 Dec 19:12 and the step failed (a "run failure" email, and no next session).
+          # Now: up to 5 tries, 20 s apart; before each retry check that the earlier try did not start a session after all, so two are never started.
+          for TRY in 1 2 3 4 5; do
+            gh workflow run ig-demo.yml -R ${{ github.repository }} -f minutes=$MIN -f dry=false -f chain=$NEXT && { echo "next demo session started: $MIN min (chain $NEXT)"; exit 0; }
+            echo "hand-over try $TRY failed"; sleep 20
+            M=$(gh run list -R ${{ github.repository }} --workflow ig-demo.yml --json databaseId,status -q '[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status != "completed")] | length' || echo 0)
+            [ "${M:-0}" -eq 0 ] || { echo "a session is there after all - hand-over done"; exit 0; }
+          done
+          echo "::warning::hand-over failed 5 times"; exit 1
