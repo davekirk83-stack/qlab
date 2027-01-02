@@ -16,3 +16,16 @@ Made money but missed the marks -> paper ledger. Lost money -> closed. Saved in 
 First run used my grid (30/50/70) and lost money in 23 of 24 cells. The source (Quantpedia 16 Dec 2026) states thresholds 80, 85, 90, 95 and RSI 2-7 days on VIXM.
 Second run, declared in full: n in {2,3,4,5,6,7}; X in {80,85,90,95}; two readings of the trigger: (A) RSI at the close >= X, (B) cross up through X.
 Long close t -> close t+1, 10bp cost. Same build / judged split and the same pass marks (t >= 2 in both periods for a cell; at least half the cells positive in the judged period).
+
+## Third run, 2 Jan 2027: as the source uses it (DK 1 Jan 23:59 "Test them all properly"; doc 557 rule)
+Source read in full (Quantpedia 16 Dec 2026, S. Beluska). Its rule: signal when RSI(n) of VIXM crosses UP through X (yesterday below, today at or above);
+long VIXM for ONE trading day; n = 2..7, X = 80/85/90/95; data Jan 2011-Sep 2026; no costs stated. Its claim: stand-alone returns positive but below SPY;
+SPY held all the time PLUS VIXM on signal days beats SPY: higher return, Sharpe up by more than 0.2, smaller maximum drawdown; best X 80/85 with n 6/5.
+Declared tests:
+ T1 reproduce: stand-alone and SPY+VIXM (equal notional on signal days), all 24 cells, NO cost, two RSI formulas (Wilder smoothing; simple-average "Cutler"),
+    entry at the signal close (close t -> close t+1). Report annual return, Sharpe, max drawdown against SPY alone, Jan 2011-Sep 2026.
+ T2 honest: the same with 10bp round trip on VIXM; build 2011-2018 / judged 2019-2026; and entry one day late (close t+1 -> t+2) as a look-ahead check.
+ T3 on what we hold: the same overlay beside QQQ (US Tech 100 proxy), and VIXY in place of VIXM (nearer IG's volatility bet).
+ Attempt A: hold 2 and 3 days instead of 1. Attempt B: signal on ^VIX itself (spot) crossing, traded in VIXM/VIXY.
+Pass for demo/paper: overlay improves BOTH return and max drawdown after costs in both periods for the source's preferred cells (80/n6, 85/n5) or for at least
+half the cells. Made money after costs but short of that -> paper ledger. Lost money after all of it -> closed.
