@@ -1,0 +1,4 @@
+# Multiple Days Down (no 200-day rule) as a sixth CON vote on US Tech 100 — test 2, with the book's stop (2 Jan 2027)
+Rule: vote on when at least 4 of the last 5 closes were down and the close is under its 5-day mean; off at the first close above the 5-day mean. CON holds one position while any vote is on.
+Test: NDX daily 2000-26, close to close, 1.9bp a night funding + 1bp per entry (as vote.py), now WITH the book's disaster stop: 5 x 14-day ATR under the entry, filled at the stop (or the open if it gaps through), re-opened at that day's close if a vote is still on.
+Pass mark (fixed before the run): annual return higher with the vote than without in BOTH 2000-12 and 2013-26, and the largest fall in 2013-26 no more than 2 points deeper. If it passes: demo-only flag (US Tech 100 CON is a demo book), through the independent check. Reported either way: 2000-08 on its own, trades a year, worst year.
