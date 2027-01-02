@@ -1,0 +1,3 @@
+# Noise momentum: sit out the Fed decision day and the two sessions before (doc 530 lead) — re-run, 2 Jan 2027
+Data: the current engine's baseline trades, runs/research/nm_exit_fixes_base_trades.csv (QQQ 2016-26, ret per trade after costs). Window = a scheduled decision day in runs/fomc_dates.txt and the two NYSE sessions before it. Split by entry day.
+Pass mark (fixed before the run): trades inside the window lose money in total AND in both halves (2016-20, 2021-26); then a demo-only flag through the independent check. Reported: trades, mean and total inside and outside, each of the three days separately, by year.
