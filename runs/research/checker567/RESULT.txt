@@ -1,0 +1,72 @@
+APPROVE
+
+Checker 567 - demo overnight engine, proposal/ig_overnight_engine.py against src/ig_overnight_engine.py (2 Jan 2027).
+Own harness: runs/research/checker567/harness.py (fake IG client, fake range engine, the real BookEquity, simulated clock, yfinance
+stubbed, no broker, no network). Full output: runs/research/checker567/harness_output.txt - 45 checks, 45 passed, 0 failed.
+No fault found in the proposal, so no amended file was written.
+
+1. The diff is what was described. Two lines changed and one added, all in on_bar5 / close:
+   - line 65: "not self.ok" removed from the early return;
+   - line 73: "self.ok and" added to the entry condition;
+   - line 109 (new): a close reply whose dealStatus is not ACCEPTED logs and returns, keeping the position.
+   Everything before ma200 (imports, session_info, the live guard in __init__) is byte-identical.
+
+2. F1 reproduced on the current file, gone on the proposal.
+   Bought on the bar ending 15:55 New York on 5 Jan; runner restarted with US Tech 100 disabled for the session.
+   - Current: no close call at all; position still open at IG at 15:50 the next day.
+   - Proposal: sold on the bar ending 09:35 NY on 6 Jan, one trade row, state cleared; no new buy on 6-8 Jan while still disabled.
+     Same result in dry-run mode (paper position closed, no orders).
+
+3. F2 reproduced on the current file, gone on the proposal.
+   IG answers the 09:35 close with dealStatus REJECTED.
+   - Current: trade row written with exit nan, state cleared, position still open at IG. Left running to 8 Jan, the orphan stayed open
+     and the engine bought twice more on top of it (two positions open at once).
+   - Proposal: position kept in state, nothing written to the trades file, book unchanged, log line "close not accepted by IG -
+     position kept, trying again on the next bar: MARKET_CLOSED_WITH_EDITS". Closed on the 09:40 bar when IG accepts: one trade
+     row with a real exit (25000 -> 25110, +2.20 at 0.02 a point) and the profit added to the book.
+
+4. Replay: current and proposal identical, bar for bar.
+   Every 5-minute bar from 3 Jan to 26 Mar 2027 (23,640 bars; MLK day, Presidents' day, the 14 Mar US clock change), market never
+   disabled, closes always accepted, synthetic prices above the 200-day on some days and below on others.
+   - Both versions: 28 buys and 28 sells; same times, deals, sizes and prices; same trades file, same final state, same book
+     equity, same log text.
+   - Both equal my own independent coding of the rule: a buy on every one of the 28 eligible weeknights with the 15:55 price above
+     the 200-day, none on the 17 below; every buy on the bar ending 15:55 NY; every sell on the bar ending 09:35 NY the next day;
+     no buy on a Friday or before a holiday; UTC times move by an hour at the clock change.
+   - With bars missing (09:35-10:40 every third day, the 15:55 bar every fifth day): identical again - the sell falls on the first
+     later bar seen (10:45), and a missed 15:55 bar means no buy.
+   - Also identical with the 200-day taken from the (stubbed) Yahoo path, in dry-run mode, and over the Thanksgiving fortnight
+     (holiday 25 Nov, half day 26 Nov 2027: no buy on 24 or 26 Nov).
+
+5. Entries are still gated when the market is disabled.
+   Four weeks of bars with the market disabled every session: no position opened, no order call of any kind. A single 15:55 bar above
+   the 200-day while disabled: no buy, and the 200-day is not even fetched.
+
+6. No new way to crash, loop or trade twice.
+   - IG rejects every close for 2.5 days: no exception; exactly one close attempt per bar (376 of them, from 09:35 to midnight NY on
+     each session day), one log line each, nothing booked, position kept. There is no loop inside a bar - each attempt is one
+     positions read and one close order. The 15:55 bars on those days pass with no second buy; one position at IG throughout.
+     When IG accepts, it closes once and books one row.
+   - Close finally accepted on a 15:55 bar: sold there, no buy on the same bar.
+   - IG says "not accepted" but the position has in fact gone: no second sell order. On the next bar the engine sees the deal is no
+     longer open and books it once from IG's history at the real exit level. (The row is labelled "IG disaster stop", which is a
+     wrong label but the right price and P&L. Cosmetic.)
+   - Odd replies (no dealStatus, dealStatus None, reply None): no exception, position kept, closed on the next bar.
+   - Runner restart straight after a rejected close: the state file still holds the position; closed once on the next bar.
+   - 3% stop hit overnight with the next session disabled: booked once as a stop at the stop level, loss in the book, no order sent.
+   - Disabled with a position held: nothing happens before 09:35 NY; bars from other markets never touch it.
+   - Unchanged paths still behave (close call raising once, rejected open).
+
+7. No path to a live trade as things stand.
+   - config/live_pot.json intraday engines are Ignition, spike, noise, coil, score. "overnight" is in no book's engine list.
+   - .github/workflows/ig-live.yml does not mention IG_OVERNIGHT. The only workflow that sets it is ig-demo.yml, which sets neither
+     live mode nor the live confirmation string. The runner builds the engine only when IG_OVERNIGHT is "1".
+   - Second lock: forced into live mode with today's config, the proposal's constructor refuses to start ("not in the live intraday
+     engines"); the runner catches that and carries on without the engine.
+
+Notes (not faults in the proposal, nothing to change before applying):
+   a. The fix closes a position when the market is marked disabled. It cannot help in a session where IG returns no epic for US Tech
+      100 at all (no bars arrive, so the engine is never called). The 3% stop at IG is the only cover in that case, as before.
+   b. During a long run of rejections the log gains one line every five minutes. That is the intended behaviour, but nothing raises
+      an alarm beyond the log line.
+   c. The harness runs the engine with a simulated clock; the real yfinance and IG clients were not exercised (by design).

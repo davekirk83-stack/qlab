@@ -1,0 +1,64 @@
+=== checker 567: current = /home/claude/qlab/src/ig_overnight_engine.py 
+                proposal = /home/claude/qlab/runs/research/checker567/proposal/ig_overnight_engine.py
+
+################ current
+  F1 [current]: bought [('2027-01-05 15:55', 'BUY', 'DEAL1', 0.02, 25000.0)]; next session starts DISABLED -> sells []; still open at IG 15:50 next day: True; close calls 0
+PASS F1 reproduced on current: position open, next session disabled -> NOT sold at the next open
+  F2 [current]: after the REJECTED close at 09:35: open at IG True; engine state pos False; trades file ['2027-01-05T20:55:00+00:00,2027-01-06T14:35:00+00:00,25000.0,nan,0.02,nan,nan,next open']; log: [overnight] CLOSED (next open) +nan pts, +nan GBP
+PASS F2 reproduced on current: rejected close booked as closed with exit nan, state cleared, position still open at IG
+     consequence on current: orphan DEAL1 still open at IG on 8 Jan: True; further BUYs made on top of it: 2; most positions open at once: 2
+
+################ proposal
+  F1 [proposal]: bought [('2027-01-05 15:55', 'BUY', 'DEAL1', 0.02, 25000.0)]; next session starts DISABLED -> sells [('2027-01-06 09:35', 'SELL', 'DEAL1', 0.02, 25000.0)]; still open at IG 15:50 next day: False; close calls 1
+PASS F1 gone on proposal: sold on the first bar of the next session (09:35 NY) although disabled  | ['2027-01-05T20:55:00+00:00,2027-01-06T14:35:00+00:00,25000.0,25000.0,0.02,0.0,0.00,next open']
+PASS F1 [proposal]: while still disabled no new BUY afterwards (6-8 Jan)
+PASS F1 [proposal] dry run: paper position closed at next open when disabled, no orders sent  | ['2027-01-05T20:55:00+00:00,2027-01-06T14:35:00+00:00,25000.0,25000.0,0.02,0.0,0.00,next open']
+  F2 [proposal]: after the REJECTED close at 09:35: open at IG True; engine state pos True; trades file []; log: [overnight] close not accepted by IG - position kept, trying again on the next bar: MARKET_CLOSED_WITH_EDITS
+PASS F2 gone on proposal: rejected close -> position kept in state, nothing written to the trades file, book unchanged
+PASS F2 [proposal]: closed on the next bar (09:40) when IG accepts; one trade row with a real exit; P&L in the book  | ['2027-01-05T20:55:00+00:00,2027-01-06T14:40:00+00:00,25000.0,25110.0,0.02,110.0,2.20,next open']
+PASS 3 [proposal]: market disabled for every session, 4 weeks of bars: NO position opened, no order calls
+PASS 3 [proposal]: disabled at the 15:55 bar with the price above the 200-day: no BUY, 200-day not even fetched  | ''
+PASS 4 [proposal]: IG rejects every close for 2.5 days: no exception, one close try per bar from 09:35 to midnight NY on each session day, one log line each, nothing booked  | 376 tries, 376 log lines, expected 376; exception None
+PASS 4 [proposal]: during those rejections never a second BUY (15:55 bars on 6 and 7 Jan pass with the position held); one position at IG throughout
+PASS 4 [proposal]: as soon as IG accepts: closed once, one trade row, then flat (8 Jan is a Friday: no new BUY)  | ['2027-01-05T20:55:00+00:00,2027-01-08T17:05:00+00:00,25000.0,25050.0,0.02,50.0,1.00,next open']
+     rejected all day, accepted at the 15:55 bar: events [('2027-01-05 15:55', 'BUY'), ('2027-01-06 15:55', 'SELL')]
+PASS 4 [proposal]: close finally accepted on the 15:55 bar itself: sold there, no BUY on the same bar (no flip), at most one position
+PASS 4 [proposal]: IG answers 'not accepted' but the position is in fact gone: NO second SELL order; booked once on the next bar from IG's history at the real exit  | ['2027-01-05T20:55:00+00:00,2027-01-06T14:40:00+00:00,25000.0,25100.0,0.02,100.0,2.00,IG disaster stop']
+PASS 4 [proposal]: reply without dealStatus: no exception, position kept, closed on the next bar  | None | [overnight] close not accepted by IG - position kept, trying again on the next bar: None
+PASS 4 [proposal]: reply is None: no exception, position kept, closed on the next bar  | None | [overnight] close: 'NoneType' object has no attribute 'get'
+PASS 4 [proposal]: reply with dealStatus None: no exception, position kept, closed on the next bar  | None | [overnight] close not accepted by IG - position kept, trying again on the next bar: None
+PASS 4 [proposal]: close call raises once (unchanged path): kept, closed on the next bar
+PASS 4 [proposal]: 3% stop hit overnight and the next session is disabled: booked once as 'IG disaster stop' at the stop level, no order sent, loss in the book  | ['2027-01-05T20:55:00+00:00,2027-01-06T14:35:00+00:00,25000.0,24250.0,0.02,-750.0,-15.00,IG disaster stop']
+PASS 4 [proposal]: runner restarts right after a rejected close: state file still holds the position, closed once on the next bar, no re-entry while disabled
+PASS 4 [proposal]: disabled, position held: no sell before 09:35 NY (evening, night and pre-market bars do nothing)
+PASS 4 [proposal]: bars of other markets never close (or open) the position
+PASS 4 [proposal]: a rejected OPEN (unchanged path): no position, nothing to close
+
+################ 2. replay 2027-01-03 17:00 to 2027-03-26 20:00 NY, every 5-minute bar, market never disabled, closes always accepted
+PASS 2 [current]: entries and exits equal my own coding of the rule, bar for bar  | 28 buys, 28 sells over 23640 bars
+PASS 2 [proposal]: entries and exits equal my own coding of the rule, bar for bar  | 28 buys, 28 sells over 23640 bars
+PASS 2: current and proposal IDENTICAL: same orders (time, side, deal, size, price), same trades file, same final state, same book equity, same log text  | book equity 444.756 / 444.756; trades rows 28 / 28
+PASS 2: every BUY is on a bar ending 15:55 NY  | 28 buys
+PASS 2: every SELL is on the bar ending 09:35 NY of the next calendar day
+PASS 2: no BUY on a Friday or on the eve of a holiday (15 Jan before MLK is a Friday; 12 Feb likewise)
+PASS 2: a BUY on every eligible weeknight with the 15:55 price above the 200-day, none when below  | 45 eligible nights, 28 above the 200-day, 17 below
+PASS 2: times in UTC move with the 14 Mar US clock change (buy 20:55 UTC before, 19:55 UTC after)
+     first trades: [('2027-01-04 15:55', 'BUY', 0.02, np.float64(24198.2)), ('2027-01-05 09:35', 'SELL', 0.02, np.float64(23846.5)), ('2027-01-07 15:55', 'BUY', 0.02, np.float64(24118.2)), ('2027-01-08 09:35', 'SELL', 0.02, np.float64(24116.5)), ('2027-01-12 15:55', 'BUY', 0.02, np.float64(24198.2)), ('2027-01-13 09:35', 'SELL', 0.02, np.float64(23846.5))]
+PASS 2 [current]: with bars missing (09:35-10:40 every third day, the 15:55 bar every fifth): equals my rule - sell on the first later bar seen, no buy if 15:55 is missed
+PASS 2 [proposal]: with bars missing (09:35-10:40 every third day, the 15:55 bar every fifth): equals my rule - sell on the first later bar seen, no buy if 15:55 is missed
+PASS 2: with gaps, current and proposal identical (orders, trades file, book, log)  | late sells at ['09:35', '10:45']
+PASS 2: 200-day taken from the (stubbed) Yahoo path instead of the IG fallback: current and proposal identical and equal to my rule
+PASS 2: dry run: no orders in either; paper trades file and log identical
+PASS 2: Thanksgiving fortnight (holiday Thu 25 Nov, half day Fri 26 Nov 2027): current and proposal identical and equal to my rule; no buy on Wed 24 or Fri 26  | ['2027-11-22 15:55', '2027-11-23 15:55', '2027-11-30 15:55', '2027-12-02 15:55']
+
+################ 5. no path to a live trade
+PASS 5: 'overnight' is not in config/live_pot.json books.intraday.engines  | ['ignition', 'spike', 'noise', 'coil', 'score']
+PASS 5: 'overnight' is in no other book's engine list either
+PASS 5: .github/workflows/ig-live.yml does not mention IG_OVERNIGHT
+PASS 5: the only workflow that sets IG_OVERNIGHT is ig-demo.yml, which does not set live mode  | IG_OVERNIGHT in ['ig-demo.yml']; live-mode workflows ['ig-daily-live.yml', 'ig-live.yml']
+PASS 5: no workflow writes IG_OVERNIGHT into the job environment another way (GITHUB_ENV / export)
+PASS 5: the runner builds the engine only when IG_OVERNIGHT == '1'
+PASS 5 [proposal]: forced into live mode with today's config, the engine refuses to start (SystemExit; the runner catches it and runs without it)  | overnight engine: not in the live intraday engines (config/live_pot.json)
+PASS diff: exactly 2 lines changed and 1 added, all inside on_bar5/close; the live guard in __init__ untouched  | 5 diff lines
+
+=== 45 passed, 0 FAILED

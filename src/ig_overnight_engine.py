@@ -62,7 +62,7 @@ class OvernightEngine:
         except Exception: log("daily history:", traceback.format_exc()); return None
 
     def on_bar5(self, epic, c):
-        if not self.ok or self.eng.epic2name.get(epic) != self.name: return
+        if self.eng.epic2name.get(epic) != self.name: return                               # checker 566 F1: self.ok gates ENTRIES only (below) - an open position must still be closed
         ts = pd.Timestamp(c["ts"]); ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts
         ny = (ts + pd.Timedelta(minutes=5)).tz_convert(TZ); m = ny.hour * 60 + ny.minute; day = ny.date()
         if ny.weekday() >= 5: return
@@ -70,7 +70,7 @@ class OvernightEngine:
         if cm is None: return
         p = self.st.get("pos")
         if p and p["day"] != str(day) and m >= 575: self.close("next open"); return          # first bar of a later session
-        if m == cm - 5 and not p:
+        if self.ok and m == cm - 5 and not p:
             if (pd.Timestamp(nxt) - pd.Timestamp(day)).days != 1: log("no hold tonight: next session is not tomorrow (weekend/holiday)"); return
             px = float(c["close"]); ma = self.ma200()
             if ma is None: log("no hold tonight: no 200-day history"); return
@@ -106,6 +106,7 @@ class OvernightEngine:
                     lv = self.eng.exit_levels(self.name, [dict(deal_id=p["deal_id"], px=p["px"], sz=p["sz"])]); px = lv.get(p["deal_id"], np.nan); how = "IG disaster stop"
                 else:
                     r = self.ig.close_open_position(deal_id=p["deal_id"], direction="SELL", epic=None, expiry=None, level=None, order_type="MARKET", quote_id=None, size=p["sz"])
+                    if r.get("dealStatus") != "ACCEPTED": log("close not accepted by IG - position kept, trying again on the next bar:", r.get("reason")); return   # checker 566 F2
                     px = float(r.get("level") or np.nan)
             except Exception as ex: log("close:", ex); return
         self.st["pos"] = None; pts = px - p["px"] if np.isfinite(px) else np.nan; gbp = pts * p["sz"] if np.isfinite(pts) else np.nan
